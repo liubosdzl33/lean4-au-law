@@ -1,0 +1,101 @@
+{
+  "created_at_utc": "2026-12-14T01:39:18.861438+00:00",
+  "source_checked_at": "2026-12-14",
+  "mode": "gga-lean-proposal",
+  "models": [
+    "qwen3:8b",
+    "qwen3:4b-instruct-2507-q4_K_M",
+    "qwen3:30b-a3b-instruct-2507-q4_K_M"
+  ],
+  "source_results": [
+    {
+      "key": "governor-general-act-1974",
+      "title": "Governor-General Act 1974",
+      "version_id": "C2026C00257",
+      "version_date": "2026-07-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "provision": "4AA(1)",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "excerpt_chars": 972,
+      "source_section_chars": 972,
+      "excerpt_truncated": false,
+      "matching_heading_groups": 1,
+      "prepare_elapsed_ms": 607.18
+    }
+  ],
+  "model_runs": [
+    {
+      "model": "qwen3:8b",
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "provision": "4AA(1)",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "excerpt_chars": 972,
+      "excerpt_truncated": false,
+      "elapsed_ms": 3205.6,
+      "prompt_tokens": 543,
+      "generated_tokens": 163,
+      "load_duration_ns": 132306174,
+      "total_duration_ns": 3204610717,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": \"Governor-General Act 1974, C2026C00257, section 4AA(1)\",\n  \"assumptions\": [\n    \"The terms 'deathPathA', 'deathPathB', and 'lastDayQualified' are Boolean inputs representing the conditions in the excerpt.\",\n    \"The model does not encode the meaning of the terms, only their Boolean scope.\",\n    \"The model is limited to the grammatical scope of subsection (1) as inferred from the excerpt.\"\n  ],\n  \"lean_model_sketch\": \"def candidateScope (deathPathA : Bool) (deathPathB : Bool) (lastDayQualified : Bool) : Bool := deathPathA || deathPathB && lastDayQualified\"\n}",
+      "citation_contains_version_id": true
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "provision": "4AA(1)",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "excerpt_chars": 972,
+      "excerpt_truncated": false,
+      "elapsed_ms": 3893.82,
+      "prompt_tokens": 535,
+      "generated_tokens": 177,
+      "load_duration_ns": 2689053718,
+      "total_duration_ns": 3893152696,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": \"Governor-General Act 1974, C2026C00257, section 4AA(1)\",\n  \"assumptions\": [\n    \"The terms 'deathPathA', 'deathPathB', and 'lastDayQualified' are Boolean inputs with no semantic definition provided.\",\n    \"The condition in subsection (1) is evaluated solely on the truth of these Boolean inputs.\",\n    \"The grammatical scope of the final condition is determined by the structure of the excerpt, not by external interpretation.\"\n  ],\n  \"lean_model_sketch\": \"def candidateScope (deathPathA : Bool) (deathPathB : Bool) (lastDayQualified : Bool) : Bool := if deathPathA then true else if deathPathB then true else if lastDayQualified then false else true\"\n}",
+      "citation_contains_version_id": true
+    },
+    {
+      "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "provision": "4AA(1)",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "excerpt_chars": 972,
+      "excerpt_truncated": false,
+      "elapsed_ms": 16514.23,
+      "prompt_tokens": 535,
+      "generated_tokens": 222,
+      "load_duration_ns": 5484103514,
+      "total_duration_ns": 16513595080,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": \"Governor-General Act 1974, C2026C00257, section 4AA(1)\",\n  \"assumptions\": [\n    \"The terms 'spouse' and 'spouses' are treated as Boolean indicators for presence of one or multiple spouses.\",\n    \"The death of a spouse or the person is considered to occur on a specific day, and 'on or after 1 July 2006' is a Boolean condition.\",\n    \"The 'last day on which the person held office' is a fixed point in time, and 'not a qualified employee' is a Boolean condition.\",\n    \"The structure of the conditional logic is purely Boolean and does not depend on external definitions or values.\"\n  ],\n  \"lean_model_sketch\": \"def candidateScope (deathPathA : Bool) (deathPathB : Bool) (lastDayQualified : Bool) : Bool :=\\n  (deathPathA && !lastDayQualified) || (deathPathB && !lastDayQualified)\"\n}",
+      "citation_contains_version_id": true
+    }
+  ],
+  "limitations": [
+    "A local model response is a proposal, not a proved legal interpretation.",
+    "Each run uses one bounded provision excerpt; it does not measure full-document semantics.",
+    "No Luna run or Luna Usage reading is included."
+  ],
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_terms_url": "https://www.legislation.gov.au/terms-of-use",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+}

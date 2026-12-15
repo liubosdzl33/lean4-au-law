@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T22:49:14.657692+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "42",
+      "title": "Meaning of managing the funding for supports under a participant’s plan",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "d7fb09d686d6795721182c97d0fff07ab3b31c48bb7fa0b8fb9fa1389951034a",
+      "excerpt_chars": 921,
+      "source_section_chars": 921,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:cb5c2d923944d299d5c994ab9df88231e9dc3cf8ae1f10b55b3346c9989a3be8",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 42 Meaning of managing the funding for supports under a participant’s plan",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1668.7,
+      "load_duration_ns": 137801025,
+      "total_duration_ns": 1668134369,
+      "prompt_tokens": 532,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 93536000,
+      "generated_tokens": 154,
+      "eval_duration_ns": 1386033000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 42\"],\n  \"conditions\": [\"Managing funding includes purchasing supports and paying indirect costs\", \"Specifying management requires mentioning the participant, provider, Agency, or nominee\"],\n  \"consequence\": [\"Failure to specify management may affect plan validity\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits explicitly stated\"],\n  \"unresolved_terms\": [\"'Indirect costs' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Section 42 defines 'managing funding' as purchasing supports, receiving funds, and acquitting funds. It requires plans to specify who manages funding, with options including the participant, provider, Agency, or nominee.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1668.7,
+          "prompt_tokens": 532,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 93536000,
+          "generated_tokens": 154,
+          "eval_duration_ns": 1386033000,
+          "load_duration_ns": 137801025,
+          "total_duration_ns": 1668134369,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 42\"],\n  \"conditions\": [\"Managing funding includes purchasing supports and paying indirect costs\", \"Specifying management requires mentioning the participant, provider, Agency, or nominee\"],\n  \"consequence\": [\"Failure to specify management may affect plan validity\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits explicitly stated\"],\n  \"unresolved_terms\": [\"'Indirect costs' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Section 42 defines 'managing funding' as purchasing supports, receiving funds, and acquitting funds. It requires plans to specify who manages funding, with options including the participant, provider, Agency, or nominee.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 532,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 154,
+    "prompt_eval_duration_ns_total": 93536000,
+    "eval_duration_ns_total": 1386033000,
+    "model_elapsed_ms_total": 1668.7,
+    "wall_elapsed_ms": 1668.78,
+    "wall_elapsed_ms_total": 1668.79
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 09:37 AEDT
+## Live status: 16 December 2026, runtime and validation check at 09:54 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -19,10 +19,10 @@ prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
 
-At 09:37 AEDT, the proposal service remained active with zero
+At 09:54 AEDT, the proposal service remained active with zero
 restarts and exit status 0. Qwen3 8B remained resident on the RTX 3080 at 100%
-GPU placement; utilization was 0% with 7,512 MiB of 10,240 MiB in use. The
-ledger has 813 reviewed records across 248 title-section pairs. NDIS Act
+GPU placement; utilization was 0% with 7,511 MiB of 10,240 MiB in use. The
+ledger has 815 reviewed records across 249 title-section pairs. NDIS Act
 sections 31-32 add seven formulas over 3,184 assignments; selected section 33
 rules now cover subsections (1)-(6), (8), the (2A)-(2D) funding screens and
 schedule rules, and selected (2E)-(2H) delegation rules, with fifteen formulas
@@ -38,11 +38,14 @@ section 40A proposal was truncated by the default character cap and was
 replaced by a complete untruncated run. The complete Qwen3 8B pass used 2,390
 prompt and 470 generated tokens in 5.068 seconds; cached-token counts were
 unavailable. Full source and provision hashes
-regenerated all 813 records. The 38-job Lean build passed, and the axiom audit
-checked 9,009 public theorem
+regenerated all 815 records. Section 42 adds two formulas over 80 assignments.
+Its fresh 532-prompt-token Qwen3 8B draft missed subsection (1)(ba), broadened
+the registered-provider category, omitted the whole-or-specified-extent
+condition, and invented a plan-validity consequence. Source review corrected
+these points. The 38-job Lean build passed, and the axiom audit checked 9,034 public theorem
 declarations with no `sorry`, `native_decide`, or unapproved project axiom
-dependency. The bounded Commonwealth logic inventory covers 774 predicates
-and 93,180 assignments: 773 tables and 60,412 rows are checked in Lean, and
+dependency. The bounded Commonwealth logic inventory covers 776 predicates
+and 93,260 assignments: 775 tables and 60,492 rows are checked in Lean, and
 one 15-input Migration Act section 46 table is enumerated in Python. Every
 predicate has both satisfying and rejecting assignments. These checks do not
 establish nationwide legal consistency or a real-world conflict-free corpus.

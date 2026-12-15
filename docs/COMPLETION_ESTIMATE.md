@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026, 09:37 AEDT; local source-verification, build,
-and axiom-audit checks after NDIS Act sections 40-41. The ledger covers 813
-Commonwealth rule records across 248 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026, 09:54 AEDT; local source-verification, build,
+and axiom-audit checks after NDIS Act section 42. The ledger covers 815
+Commonwealth rule records across 249 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other
 provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
@@ -12,9 +12,16 @@ date.
 
 ## Current local run
 
-At 09:37 AEDT, the queue service was enabled and active with zero restarts and
+At 09:54 AEDT, the queue service was enabled and active with zero restarts and
 exit status 0. Qwen3 8B remained resident indefinitely on the RTX 3080 at 100%
-GPU placement; utilization was 0% with 7,512 MiB of 10,240 MiB in use. Sections
+GPU placement; utilization was 0% with 7,511 MiB of 10,240 MiB in use. Section
+42 used 532 prompt and 154 generated tokens in 1.669 seconds. Its reported
+model-load duration was 0.138 seconds; cached-token counts were unavailable.
+The fresh proposal omitted section 42(1)(ba)'s separate action of managing
+Agency funding and replaced “registered plan management provider” with the
+broader “provider.” It also invented a plan-validity consequence and omitted
+the whole-or-specified-extent requirement. The reviewed formulas follow the
+source text. Sections
 40, 40A, and 41 used 2,390 prompt and 470 generated tokens in 5.068 seconds.
 The first pass truncated section 40A at the 3,000-character default, so I
 reran it with a 5,000-character cap; the complete pass recorded all three
@@ -28,11 +35,11 @@ generated tokens in 2.581 seconds; the section 33(2D)(b)-(e) proposal used
 and (7) proposal used 815 prompt and 190 generated tokens in 2.078 seconds;
 the complete section 36 proposal used 1,203 prompt and 194 generated tokens
 in 2.233 seconds.
-Cached-token counts were unavailable. Local source and full-provision hashes
-regenerated all 813 records. The 38-job Lean build passed, and the axiom audit
-passed across 9,009 public declarations with only standard Lean dependencies.
-The bounded Commonwealth logic inventory contains 774 predicates and 93,180
-assignments: 773 Lean tables cover 60,412 rows, and the
+Local source and full-provision hashes regenerated all 815 records. The 38-job
+Lean build passed, and the axiom audit passed across 9,034 public declarations
+with only standard Lean dependencies. The bounded Commonwealth logic inventory
+contains 776 predicates and 93,260 assignments: 775 Lean tables cover 60,492
+rows, and the
 15-input Migration Act section 46
 table's 32,768 rows are enumerated in Python. Every predicate has both
 satisfying and rejecting assignments. This selected-scope consistency check

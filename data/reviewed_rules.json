@@ -42734,6 +42734,92 @@
           }
         ]
       }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "42",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 42 Meaning of managing the funding for supports under a participant’s plan",
+      "provision_key": "v3:cb5c2d923944d299d5c994ab9df88231e9dc3cf8ae1f10b55b3346c9989a3be8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d7fb09d686d6795721182c97d0fff07ab3b31c48bb7fa0b8fb9fa1389951034a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_42_subsection_1_managing_funding_scope",
+      "review_note": "Models section 42(1): managing funding means doing one or more of the four listed actions. Purchasing supports includes applicable associated indirect costs. It does not model the funding amount or whether a support is otherwise funded under the plan.",
+      "boolean_inputs": [
+        "purchases_funded_supports_including_associated_indirect_costs",
+        "receives_funding_provided_by_agency",
+        "manages_funding_provided_by_agency",
+        "acquits_funding_provided_by_agency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "purchases_funded_supports_including_associated_indirect_costs"
+          },
+          {
+            "var": "receives_funding_provided_by_agency"
+          },
+          {
+            "var": "manages_funding_provided_by_agency"
+          },
+          {
+            "var": "acquits_funding_provided_by_agency"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "42",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 42 Meaning of managing the funding for supports under a participant’s plan",
+      "provision_key": "v3:cb5c2d923944d299d5c994ab9df88231e9dc3cf8ae1f10b55b3346c9989a3be8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d7fb09d686d6795721182c97d0fff07ab3b31c48bb7fa0b8fb9fa1389951034a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_42_subsection_2_plan_management_specification",
+      "review_note": "Models the plan-content requirement in section 42(2) when funding management is specified for section 32D(2)(f) or 33(2)(d): the statement must identify whole management or a specified extent and at least one listed manager. The referenced plan clauses, role qualifications, and any amount or allocation among managers remain abstract inputs.",
+      "boolean_inputs": [
+        "management_detail_under_section_32d_or_33_is_being_specified",
+        "whole_management_or_a_specified_extent_is_stated",
+        "participant_is_specified_as_manager",
+        "registered_plan_management_provider_is_specified_as_manager",
+        "agency_is_specified_as_manager",
+        "plan_nominee_is_specified_as_manager"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "management_detail_under_section_32d_or_33_is_being_specified"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "whole_management_or_a_specified_extent_is_stated"
+              },
+              {
+                "or": [
+                  {
+                    "var": "participant_is_specified_as_manager"
+                  },
+                  {
+                    "var": "registered_plan_management_provider_is_specified_as_manager"
+                  },
+                  {
+                    "var": "agency_is_specified_as_manager"
+                  },
+                  {
+                    "var": "plan_nominee_is_specified_as_manager"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -738,6 +738,13 @@ theorem section_40a_suspension_composes_with_section_41_without_ending_plan :
         true section41Suspension = true := by
   decide
 
+theorem section_42_funding_definition_and_plan_specification_can_coexist :
+    ndis_act_section_42_subsection_1_managing_funding_scope
+      false false true false = true ∧
+      ndis_act_section_42_subsection_2_plan_management_specification
+        true true false false true false = true := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧

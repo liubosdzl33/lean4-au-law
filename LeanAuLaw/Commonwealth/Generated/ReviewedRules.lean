@@ -19008,6 +19008,60 @@ theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_depend
 theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_rejecting_assignment :
     ndis_act_section_41_subsection_3_rules_classification_power_scope false true true = false := rfl
 
+/- Reviewed on 2026-12-16. Models section 42(1): managing funding means doing one or more of the four listed actions. Purchasing supports includes applicable associated indirect costs. It does not model the funding amount or whether a support is otherwise funded under the plan.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 42 Meaning of managing the funding for supports under a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d7fb09d686d6795721182c97d0fff07ab3b31c48bb7fa0b8fb9fa1389951034a. -/
+def ndis_act_section_42_subsection_1_managing_funding_scope (purchases_funded_supports_including_associated_indirect_costs receives_funding_provided_by_agency manages_funding_provided_by_agency acquits_funding_provided_by_agency : Bool) : Bool :=
+  (purchases_funded_supports_including_associated_indirect_costs || receives_funding_provided_by_agency || manages_funding_provided_by_agency || acquits_funding_provided_by_agency)
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_satisfying_assignment :
+    ndis_act_section_42_subsection_1_managing_funding_scope false false false true = true := rfl
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_depends_on_purchases_funded_supports_including_associated_indirect_costs :
+    (ndis_act_section_42_subsection_1_managing_funding_scope false false false false = false) ∧
+      ndis_act_section_42_subsection_1_managing_funding_scope true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_depends_on_receives_funding_provided_by_agency :
+    (ndis_act_section_42_subsection_1_managing_funding_scope false false false false = false) ∧
+      ndis_act_section_42_subsection_1_managing_funding_scope false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_depends_on_manages_funding_provided_by_agency :
+    (ndis_act_section_42_subsection_1_managing_funding_scope false false false false = false) ∧
+      ndis_act_section_42_subsection_1_managing_funding_scope false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_depends_on_acquits_funding_provided_by_agency :
+    (ndis_act_section_42_subsection_1_managing_funding_scope false false false false = false) ∧
+      ndis_act_section_42_subsection_1_managing_funding_scope false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_rejecting_assignment :
+    ndis_act_section_42_subsection_1_managing_funding_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the plan-content requirement in section 42(2) when funding management is specified for section 32D(2)(f) or 33(2)(d): the statement must identify whole management or a specified extent and at least one listed manager. The referenced plan clauses, role qualifications, and any amount or allocation among managers remain abstract inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 42 Meaning of managing the funding for supports under a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d7fb09d686d6795721182c97d0fff07ab3b31c48bb7fa0b8fb9fa1389951034a. -/
+def ndis_act_section_42_subsection_2_plan_management_specification (management_detail_under_section_32d_or_33_is_being_specified whole_management_or_a_specified_extent_is_stated participant_is_specified_as_manager registered_plan_management_provider_is_specified_as_manager agency_is_specified_as_manager plan_nominee_is_specified_as_manager : Bool) : Bool :=
+  ((!management_detail_under_section_32d_or_33_is_being_specified) || (whole_management_or_a_specified_extent_is_stated && (participant_is_specified_as_manager || registered_plan_management_provider_is_specified_as_manager || agency_is_specified_as_manager || plan_nominee_is_specified_as_manager)))
+theorem ndis_act_section_42_subsection_2_plan_management_specification_satisfying_assignment :
+    ndis_act_section_42_subsection_2_plan_management_specification false false false false false false = true := rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_management_detail_under_section_32d_or_33_is_being_specified :
+    (ndis_act_section_42_subsection_2_plan_management_specification false false false false false false = true) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_whole_management_or_a_specified_extent_is_stated :
+    (ndis_act_section_42_subsection_2_plan_management_specification true false false false false true = false) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_participant_is_specified_as_manager :
+    (ndis_act_section_42_subsection_2_plan_management_specification true true false false false false = false) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true true true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_registered_plan_management_provider_is_specified_as_manager :
+    (ndis_act_section_42_subsection_2_plan_management_specification true true false false false false = false) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true true false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_agency_is_specified_as_manager :
+    (ndis_act_section_42_subsection_2_plan_management_specification true true false false false false = false) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true true false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_on_plan_nominee_is_specified_as_manager :
+    (ndis_act_section_42_subsection_2_plan_management_specification true true false false false false = false) ∧
+      ndis_act_section_42_subsection_2_plan_management_specification true true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_42_subsection_2_plan_management_specification_rejecting_assignment :
+    ndis_act_section_42_subsection_2_plan_management_specification true false false false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -28291,6 +28345,30 @@ theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_input_
 theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_truth_table_true_count : booleanTrueCount ndis_act_section_41_subsection_3_rules_classification_power_scope_truth_table = 4 := by decide
 theorem ndis_act_section_41_subsection_3_rules_classification_power_scope_truth_table_false_count : booleanFalseCount ndis_act_section_41_subsection_3_rules_classification_power_scope_truth_table = 4 := by decide
+
+def ndis_act_section_42_subsection_1_managing_funding_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [purchases_funded_supports_including_associated_indirect_costs, receives_funding_provided_by_agency, manages_funding_provided_by_agency, acquits_funding_provided_by_agency] =>
+        ndis_act_section_42_subsection_1_managing_funding_scope purchases_funded_supports_including_associated_indirect_costs receives_funding_provided_by_agency manages_funding_provided_by_agency acquits_funding_provided_by_agency
+    | _ => false)
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_truth_table_row_count : ndis_act_section_42_subsection_1_managing_funding_scope_truth_table.length = 16 := by simp [ndis_act_section_42_subsection_1_managing_funding_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_truth_table_true_count : booleanTrueCount ndis_act_section_42_subsection_1_managing_funding_scope_truth_table = 15 := by decide
+theorem ndis_act_section_42_subsection_1_managing_funding_scope_truth_table_false_count : booleanFalseCount ndis_act_section_42_subsection_1_managing_funding_scope_truth_table = 1 := by decide
+
+def ndis_act_section_42_subsection_2_plan_management_specification_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [management_detail_under_section_32d_or_33_is_being_specified, whole_management_or_a_specified_extent_is_stated, participant_is_specified_as_manager, registered_plan_management_provider_is_specified_as_manager, agency_is_specified_as_manager, plan_nominee_is_specified_as_manager] =>
+        ndis_act_section_42_subsection_2_plan_management_specification management_detail_under_section_32d_or_33_is_being_specified whole_management_or_a_specified_extent_is_stated participant_is_specified_as_manager registered_plan_management_provider_is_specified_as_manager agency_is_specified_as_manager plan_nominee_is_specified_as_manager
+    | _ => false)
+theorem ndis_act_section_42_subsection_2_plan_management_specification_truth_table_row_count : ndis_act_section_42_subsection_2_plan_management_specification_truth_table.length = 64 := by simp [ndis_act_section_42_subsection_2_plan_management_specification_truth_table, booleanAssignments_length]
+theorem ndis_act_section_42_subsection_2_plan_management_specification_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_42_subsection_2_plan_management_specification_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_42_subsection_2_plan_management_specification_truth_table_true_count : booleanTrueCount ndis_act_section_42_subsection_2_plan_management_specification_truth_table = 47 := by decide
+theorem ndis_act_section_42_subsection_2_plan_management_specification_truth_table_false_count : booleanFalseCount ndis_act_section_42_subsection_2_plan_management_specification_truth_table = 17 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

@@ -763,6 +763,25 @@ theorem section_43_no_request_requires_whole_agency_management :
       ndis_act_section_43_subsection_8_no_request_default false true = true := by
   decide
 
+theorem section_44_actor_specific_triggers_can_coexist_with_section_43_exceptions :
+    ndis_act_section_43_subsection_1_valid_request_form
+      true true false false = true ∧
+      ndis_act_section_44_subsection_1_participant_applicability
+        true true false false false false = true ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement
+        true true false = true ∧
+      ndis_act_section_43_subsection_1_valid_request_form
+        true false true false = true ∧
+      ndis_act_section_44_subsection_2_provider_unreasonable_risk
+        true true = true ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement
+        true true false = true ∧
+      ndis_act_section_44_subsection_2aa_provider_s46_acquittal
+        true true = true ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability
+        true true false false false = true := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧

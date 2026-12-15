@@ -19125,6 +19125,99 @@ theorem ndis_act_section_43_subsection_8_no_request_default_depends_on_statement
 theorem ndis_act_section_43_subsection_8_no_request_default_rejecting_assignment :
     ndis_act_section_43_subsection_8_no_request_default false false = false := rfl
 
+/- Reviewed on 2026-12-16. The subsection applies iff one of its five listed triggers holds. The conviction input includes both CEO awareness and the statutory test (punishable by imprisonment for at least 2 years, or involving fraud or dishonesty); each management assessment includes the particular extent. This models applicability for section 43(3)(b), not a general ban or the downstream management outcome.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e. -/
+def ndis_act_section_44_subsection_1_participant_applicability (s44_1_participant_circumstance_applies participant_is_insolvent_under_administration ceo_aware_participant_has_qualifying_conviction ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter ceo_satisfied_s46_unlikely_if_participant_manages_extent : Bool) : Bool :=
+  (((!s44_1_participant_circumstance_applies) || (participant_is_insolvent_under_administration || ceo_aware_participant_has_qualifying_conviction || ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk || ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter || ceo_satisfied_s46_unlikely_if_participant_manages_extent)) && ((!(participant_is_insolvent_under_administration || ceo_aware_participant_has_qualifying_conviction || ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk || ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter || ceo_satisfied_s46_unlikely_if_participant_manages_extent)) || s44_1_participant_circumstance_applies))
+theorem ndis_act_section_44_subsection_1_participant_applicability_satisfying_assignment :
+    ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true := rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_s44_1_participant_circumstance_applies :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_participant_is_insolvent_under_administration :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability false true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_ceo_aware_participant_has_qualifying_conviction :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability false false true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability false false false true false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability false false false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_depends_on_ceo_satisfied_s46_unlikely_if_participant_manages_extent :
+    (ndis_act_section_44_subsection_1_participant_applicability false false false false false false = true) ∧
+      ndis_act_section_44_subsection_1_participant_applicability false false false false false true = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_1_participant_applicability_rejecting_assignment :
+    ndis_act_section_44_subsection_1_participant_applicability false false false false false true = false := rfl
+
+/- Reviewed on 2026-12-16. For section 43(4)(b), subsection 44(2) applies iff the CEO is satisfied that this provider’s management to the particular extent would present an unreasonable risk to the participant. The management extent and CEO satisfaction are abstracted into one input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e. -/
+def ndis_act_section_44_subsection_2_provider_unreasonable_risk (s44_2_provider_circumstance_applies ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk : Bool) : Bool :=
+  (((!s44_2_provider_circumstance_applies) || ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk) && ((!ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk) || s44_2_provider_circumstance_applies))
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_satisfying_assignment :
+    ndis_act_section_44_subsection_2_provider_unreasonable_risk false false = true := rfl
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_depends_on_s44_2_provider_circumstance_applies :
+    (ndis_act_section_44_subsection_2_provider_unreasonable_risk false false = true) ∧
+      ndis_act_section_44_subsection_2_provider_unreasonable_risk true false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_depends_on_ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk :
+    (ndis_act_section_44_subsection_2_provider_unreasonable_risk false false = true) ∧
+      ndis_act_section_44_subsection_2_provider_unreasonable_risk false true = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_rejecting_assignment :
+    ndis_act_section_44_subsection_2_provider_unreasonable_risk false true = false := rfl
+
+/- Reviewed on 2026-12-16. For section 43(4A)(b), subsection 44(2AA) applies iff the CEO is satisfied section 46 would be unlikely to be complied with if this provider managed funding to the particular extent. This section 46 assessment is an abstract input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e. -/
+def ndis_act_section_44_subsection_2aa_provider_s46_acquittal (s44_2aa_provider_circumstance_applies ceo_satisfied_s46_unlikely_if_provider_manages_extent : Bool) : Bool :=
+  (((!s44_2aa_provider_circumstance_applies) || ceo_satisfied_s46_unlikely_if_provider_manages_extent) && ((!ceo_satisfied_s46_unlikely_if_provider_manages_extent) || s44_2aa_provider_circumstance_applies))
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_satisfying_assignment :
+    ndis_act_section_44_subsection_2aa_provider_s46_acquittal false false = true := rfl
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_depends_on_s44_2aa_provider_circumstance_applies :
+    (ndis_act_section_44_subsection_2aa_provider_s46_acquittal false false = true) ∧
+      ndis_act_section_44_subsection_2aa_provider_s46_acquittal true false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_depends_on_ceo_satisfied_s46_unlikely_if_provider_manages_extent :
+    (ndis_act_section_44_subsection_2aa_provider_s46_acquittal false false = true) ∧
+      ndis_act_section_44_subsection_2aa_provider_s46_acquittal false true = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_rejecting_assignment :
+    ndis_act_section_44_subsection_2aa_provider_s46_acquittal false true = false := rfl
+
+/- Reviewed on 2026-12-16. For sections 43(5)(b) and 43(6)(b), subsection 44(2A) applies iff one of its four listed triggers holds. The conviction input includes CEO awareness and the statutory offence test; each CEO assessment includes management to the particular extent. Downstream effects and the nominee appointment terms are outside this formula.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e. -/
+def ndis_act_section_44_subsection_2a_nominee_applicability (s44_2a_plan_nominee_circumstance_applies plan_nominee_is_insolvent_under_administration ceo_aware_plan_nominee_has_qualifying_conviction ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk ceo_satisfied_s46_unlikely_if_nominee_manages_extent : Bool) : Bool :=
+  (((!s44_2a_plan_nominee_circumstance_applies) || (plan_nominee_is_insolvent_under_administration || ceo_aware_plan_nominee_has_qualifying_conviction || ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk || ceo_satisfied_s46_unlikely_if_nominee_manages_extent)) && ((!(plan_nominee_is_insolvent_under_administration || ceo_aware_plan_nominee_has_qualifying_conviction || ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk || ceo_satisfied_s46_unlikely_if_nominee_manages_extent)) || s44_2a_plan_nominee_circumstance_applies))
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_satisfying_assignment :
+    ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true := rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_s44_2a_plan_nominee_circumstance_applies :
+    (ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true) ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_plan_nominee_is_insolvent_under_administration :
+    (ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true) ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability false true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_ceo_aware_plan_nominee_has_qualifying_conviction :
+    (ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true) ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability false false true false false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk :
+    (ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true) ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability false false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_ceo_satisfied_s46_unlikely_if_nominee_manages_extent :
+    (ndis_act_section_44_subsection_2a_nominee_applicability false false false false false = true) ∧
+      ndis_act_section_44_subsection_2a_nominee_applicability false false false false true = false := by constructor <;> rfl
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_rejecting_assignment :
+    ndis_act_section_44_subsection_2a_nominee_applicability false false false false true = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -28468,6 +28561,54 @@ theorem ndis_act_section_43_subsection_8_no_request_default_input_assignments_ar
 theorem ndis_act_section_43_subsection_8_no_request_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_section_43_subsection_8_no_request_default_truth_table_true_count : booleanTrueCount ndis_act_section_43_subsection_8_no_request_default_truth_table = 3 := by decide
 theorem ndis_act_section_43_subsection_8_no_request_default_truth_table_false_count : booleanFalseCount ndis_act_section_43_subsection_8_no_request_default_truth_table = 1 := by decide
+
+def ndis_act_section_44_subsection_1_participant_applicability_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [s44_1_participant_circumstance_applies, participant_is_insolvent_under_administration, ceo_aware_participant_has_qualifying_conviction, ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk, ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter, ceo_satisfied_s46_unlikely_if_participant_manages_extent] =>
+        ndis_act_section_44_subsection_1_participant_applicability s44_1_participant_circumstance_applies participant_is_insolvent_under_administration ceo_aware_participant_has_qualifying_conviction ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter ceo_satisfied_s46_unlikely_if_participant_manages_extent
+    | _ => false)
+theorem ndis_act_section_44_subsection_1_participant_applicability_truth_table_row_count : ndis_act_section_44_subsection_1_participant_applicability_truth_table.length = 64 := by simp [ndis_act_section_44_subsection_1_participant_applicability_truth_table, booleanAssignments_length]
+theorem ndis_act_section_44_subsection_1_participant_applicability_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_44_subsection_1_participant_applicability_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_44_subsection_1_participant_applicability_truth_table_true_count : booleanTrueCount ndis_act_section_44_subsection_1_participant_applicability_truth_table = 32 := by decide
+theorem ndis_act_section_44_subsection_1_participant_applicability_truth_table_false_count : booleanFalseCount ndis_act_section_44_subsection_1_participant_applicability_truth_table = 32 := by decide
+
+def ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [s44_2_provider_circumstance_applies, ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk] =>
+        ndis_act_section_44_subsection_2_provider_unreasonable_risk s44_2_provider_circumstance_applies ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk
+    | _ => false)
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table_row_count : ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table.length = 4 := by simp [ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table, booleanAssignments_length]
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table_true_count : booleanTrueCount ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table = 2 := by decide
+theorem ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table_false_count : booleanFalseCount ndis_act_section_44_subsection_2_provider_unreasonable_risk_truth_table = 2 := by decide
+
+def ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [s44_2aa_provider_circumstance_applies, ceo_satisfied_s46_unlikely_if_provider_manages_extent] =>
+        ndis_act_section_44_subsection_2aa_provider_s46_acquittal s44_2aa_provider_circumstance_applies ceo_satisfied_s46_unlikely_if_provider_manages_extent
+    | _ => false)
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table_row_count : ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table.length = 4 := by simp [ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table, booleanAssignments_length]
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table_true_count : booleanTrueCount ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table = 2 := by decide
+theorem ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table_false_count : booleanFalseCount ndis_act_section_44_subsection_2aa_provider_s46_acquittal_truth_table = 2 := by decide
+
+def ndis_act_section_44_subsection_2a_nominee_applicability_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [s44_2a_plan_nominee_circumstance_applies, plan_nominee_is_insolvent_under_administration, ceo_aware_plan_nominee_has_qualifying_conviction, ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk, ceo_satisfied_s46_unlikely_if_nominee_manages_extent] =>
+        ndis_act_section_44_subsection_2a_nominee_applicability s44_2a_plan_nominee_circumstance_applies plan_nominee_is_insolvent_under_administration ceo_aware_plan_nominee_has_qualifying_conviction ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk ceo_satisfied_s46_unlikely_if_nominee_manages_extent
+    | _ => false)
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_truth_table_row_count : ndis_act_section_44_subsection_2a_nominee_applicability_truth_table.length = 32 := by simp [ndis_act_section_44_subsection_2a_nominee_applicability_truth_table, booleanAssignments_length]
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_truth_table_true_count : booleanTrueCount ndis_act_section_44_subsection_2a_nominee_applicability_truth_table = 16 := by decide
+theorem ndis_act_section_44_subsection_2a_nominee_applicability_truth_table_false_count : booleanFalseCount ndis_act_section_44_subsection_2a_nominee_applicability_truth_table = 16 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

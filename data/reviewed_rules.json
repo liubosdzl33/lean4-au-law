@@ -42916,6 +42916,247 @@
           }
         ]
       }
+    },
+    {
+      "id": "ndis_act_section_44_subsection_1_participant_applicability",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "44",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding",
+      "provision_key": "v3:1f316e73d25d04105055cd5bc641dbe7dd3d8678848cc69c7247a4387a36ef10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e",
+      "reviewed_on": "2026-12-16",
+      "review_note": "The subsection applies iff one of its five listed triggers holds. The conviction input includes both CEO awareness and the statutory test (punishable by imprisonment for at least 2 years, or involving fraud or dishonesty); each management assessment includes the particular extent. This models applicability for section 43(3)(b), not a general ban or the downstream management outcome.",
+      "boolean_inputs": [
+        "s44_1_participant_circumstance_applies",
+        "participant_is_insolvent_under_administration",
+        "ceo_aware_participant_has_qualifying_conviction",
+        "ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk",
+        "ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter",
+        "ceo_satisfied_s46_unlikely_if_participant_manages_extent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s44_1_participant_circumstance_applies"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "participant_is_insolvent_under_administration"
+                  },
+                  {
+                    "var": "ceo_aware_participant_has_qualifying_conviction"
+                  },
+                  {
+                    "var": "ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk"
+                  },
+                  {
+                    "var": "ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter"
+                  },
+                  {
+                    "var": "ceo_satisfied_s46_unlikely_if_participant_manages_extent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "participant_is_insolvent_under_administration"
+                    },
+                    {
+                      "var": "ceo_aware_participant_has_qualifying_conviction"
+                    },
+                    {
+                      "var": "ceo_satisfied_participant_management_to_extent_presents_unreasonable_risk"
+                    },
+                    {
+                      "var": "ceo_satisfied_participant_management_to_extent_would_manage_rules_prohibited_matter"
+                    },
+                    {
+                      "var": "ceo_satisfied_s46_unlikely_if_participant_manages_extent"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s44_1_participant_circumstance_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_44_subsection_2_provider_unreasonable_risk",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "44",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding",
+      "provision_key": "v3:1f316e73d25d04105055cd5bc641dbe7dd3d8678848cc69c7247a4387a36ef10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e",
+      "reviewed_on": "2026-12-16",
+      "review_note": "For section 43(4)(b), subsection 44(2) applies iff the CEO is satisfied that this provider’s management to the particular extent would present an unreasonable risk to the participant. The management extent and CEO satisfaction are abstracted into one input.",
+      "boolean_inputs": [
+        "s44_2_provider_circumstance_applies",
+        "ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s44_2_provider_circumstance_applies"
+                }
+              },
+              {
+                "var": "ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "ceo_satisfied_provider_management_to_extent_presents_unreasonable_risk"
+                }
+              },
+              {
+                "var": "s44_2_provider_circumstance_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_44_subsection_2aa_provider_s46_acquittal",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "44",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding",
+      "provision_key": "v3:1f316e73d25d04105055cd5bc641dbe7dd3d8678848cc69c7247a4387a36ef10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e",
+      "reviewed_on": "2026-12-16",
+      "review_note": "For section 43(4A)(b), subsection 44(2AA) applies iff the CEO is satisfied section 46 would be unlikely to be complied with if this provider managed funding to the particular extent. This section 46 assessment is an abstract input.",
+      "boolean_inputs": [
+        "s44_2aa_provider_circumstance_applies",
+        "ceo_satisfied_s46_unlikely_if_provider_manages_extent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s44_2aa_provider_circumstance_applies"
+                }
+              },
+              {
+                "var": "ceo_satisfied_s46_unlikely_if_provider_manages_extent"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "ceo_satisfied_s46_unlikely_if_provider_manages_extent"
+                }
+              },
+              {
+                "var": "s44_2aa_provider_circumstance_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_44_subsection_2a_nominee_applicability",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "44",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 44 Circumstances in which persons must not manage funding",
+      "provision_key": "v3:1f316e73d25d04105055cd5bc641dbe7dd3d8678848cc69c7247a4387a36ef10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1be58555a04215d65102b790f8330b8c566d382666227858d83b583ffca3e42e",
+      "reviewed_on": "2026-12-16",
+      "review_note": "For sections 43(5)(b) and 43(6)(b), subsection 44(2A) applies iff one of its four listed triggers holds. The conviction input includes CEO awareness and the statutory offence test; each CEO assessment includes management to the particular extent. Downstream effects and the nominee appointment terms are outside this formula.",
+      "boolean_inputs": [
+        "s44_2a_plan_nominee_circumstance_applies",
+        "plan_nominee_is_insolvent_under_administration",
+        "ceo_aware_plan_nominee_has_qualifying_conviction",
+        "ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk",
+        "ceo_satisfied_s46_unlikely_if_nominee_manages_extent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s44_2a_plan_nominee_circumstance_applies"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "plan_nominee_is_insolvent_under_administration"
+                  },
+                  {
+                    "var": "ceo_aware_plan_nominee_has_qualifying_conviction"
+                  },
+                  {
+                    "var": "ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk"
+                  },
+                  {
+                    "var": "ceo_satisfied_s46_unlikely_if_nominee_manages_extent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "plan_nominee_is_insolvent_under_administration"
+                    },
+                    {
+                      "var": "ceo_aware_plan_nominee_has_qualifying_conviction"
+                    },
+                    {
+                      "var": "ceo_satisfied_nominee_management_to_extent_presents_unreasonable_risk"
+                    },
+                    {
+                      "var": "ceo_satisfied_s46_unlikely_if_nominee_manages_extent"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s44_2a_plan_nominee_circumstance_applies"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

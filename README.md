@@ -88,6 +88,8 @@ The section 42 funding-management definition and plan-content requirement are
 documented in [`docs/NDIS_ACT_42.md`](docs/NDIS_ACT_42.md).
 Section 43's participant request routes, request-effect duty, and no-request
 Agency-management default are documented in [`docs/NDIS_ACT_43.md`](docs/NDIS_ACT_43.md).
+Section 44's participant, provider, and nominee applicability grounds are
+documented in [`docs/NDIS_ACT_44.md`](docs/NDIS_ACT_44.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)
@@ -222,7 +224,7 @@ Validation scope and the reviewed revisions are recorded in
 
 ## Status
 
-The repository now has 818 source-reviewed Commonwealth rule records across 250
+The repository now has 822 source-reviewed Commonwealth rule records across 251
 title-section pairs, plus narrow South Australian and Western Australian pilots. The
 Evidence Act 1995 increments cover section 4 and selected provisions from
 sections 135–197, with gaps recorded rather than treated as coverage. Other represented provisions include Governor-General Act 1974,
@@ -230,7 +232,7 @@ Acts Interpretation Act 1901, Income Tax Assessment Act 1997, NDIS Act and
 Rules, Corporations Act 2001, Fair Work Act 2009, Migration Act 1958,
 Competition and Consumer Act 2010 (Australian Consumer Law), Criminal Code
 Act 1995 (selected provisions through section 72.45), National Disability
-Insurance Scheme Act 2013 (selected provisions across sections 24-43, with sections 33, 36, and 43 partial and section 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
+Insurance Scheme Act 2013 (selected provisions across sections 24-44, with sections 33, 36, 43, and 44 partial and section 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
 not whole-Act formalizations. The ten-document local model benchmark is
 recorded separately.
 Criminal Code Act 1995 sections 9.1-9.5, 10.1-10.5, and 11.1-11.5 are documented in

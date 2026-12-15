@@ -1,4 +1,4 @@
-# Ling4 AU Law
+# Lean4 AU Law
 
 A gradual, source-linked formalization of Australian legislation in Lean 4. The project grows by instrument and
 provision, beginning with Commonwealth Acts and legislative instruments. Current work includes a ten-document
@@ -92,6 +92,8 @@ Section 44's participant, provider, and nominee applicability grounds are
 documented in [`docs/NDIS_ACT_44.md`](docs/NDIS_ACT_44.md).
 Section 45's payment duties, information-request safeguards, funding caps, and
 exceptions are documented in [`docs/NDIS_ACT_45.md`](docs/NDIS_ACT_45.md).
+Section 45A's claim requirements are documented in
+[`docs/NDIS_ACT_45A.md`](docs/NDIS_ACT_45A.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)
@@ -226,7 +228,7 @@ Validation scope and the reviewed revisions are recorded in
 
 ## Status
 
-The repository now has 833 source-reviewed Commonwealth rule records across 252
+The repository now has 841 source-reviewed Commonwealth rule records across 253
 title-section pairs, plus narrow South Australian and Western Australian pilots. The
 Evidence Act 1995 increments cover section 4 and selected provisions from
 sections 135–197, with gaps recorded rather than treated as coverage. Other represented provisions include Governor-General Act 1974,
@@ -234,7 +236,7 @@ Acts Interpretation Act 1901, Income Tax Assessment Act 1997, NDIS Act and
 Rules, Corporations Act 2001, Fair Work Act 2009, Migration Act 1958,
 Competition and Consumer Act 2010 (Australian Consumer Law), Criminal Code
 Act 1995 (selected provisions through section 72.45), National Disability
-Insurance Scheme Act 2013 (selected provisions across sections 24-45, with sections 33, 36, and 43-45 partial and section 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
+Insurance Scheme Act 2013 (selected provisions across sections 24-45A, with sections 33, 36, and 43-45A partial and section 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
 not whole-Act formalizations. The ten-document local model benchmark is
 recorded separately.
 Criminal Code Act 1995 sections 9.1-9.5, 10.1-10.5, and 11.1-11.5 are documented in

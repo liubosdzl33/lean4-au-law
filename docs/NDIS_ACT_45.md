@@ -80,8 +80,8 @@ exercises the notice and extension conditions, and shows that a subsection
 (6) exclusion removes the paragraph (5)(c) exception while other exceptions
 can lift the subsection (4) cap bar.
 
-The full ledger now contains 833 reviewed Commonwealth rule records across
-252 title-section pairs. It has 794 Boolean predicates and covers 94,288
+At the section 45 checkpoint, the ledger contained 833 reviewed Commonwealth
+rule records across 252 title-section pairs. It had 794 Boolean predicates and covered 94,288
 assignments: 793 exhaustive tables with 61,520 rows are checked in Lean, and
 the 15-input Migration Act section 46 table's 32,768 assignments are
 enumerated in Python. `lake build` passed all 38 jobs. The axiom audit checked

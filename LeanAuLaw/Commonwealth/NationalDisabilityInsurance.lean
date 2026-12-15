@@ -811,6 +811,31 @@ theorem section_45_payment_rules_and_exceptions_compose :
         true true false = true := by
   decide
 
+theorem section_45a_claimant_form_deadline_and_withdrawal_routes_compose :
+    ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim
+      true true = true ∧
+      ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim
+        true false = false ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant
+        true false true false = true ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant
+        true true false true = true ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant
+        false true true false = true ∧
+      ndis_act_section_45a_subsection_3_claim_requirements
+        true true true true = true ∧
+      ndis_act_section_45a_subsection_4_treatment_authority
+        true false true = true ∧
+      ndis_act_section_45a_subsection_5_claim_deadline
+        true true true false = true ∧
+      ndis_act_section_45a_subsection_6_late_claim_treatment_authority
+        true true true true = true ∧
+      ndis_act_section_45a_subsection_7_withdrawal_authority
+        true true = true ∧
+      ndis_act_section_45a_subsection_7_withdrawal_removes_required_action
+        true false = true := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧

@@ -19509,6 +19509,177 @@ theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_depends_on
 theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_rejecting_assignment :
     ndis_act_section_45_subsection_4_payment_bar_after_exceptions false true false = false := rfl
 
+/- Reviewed on 2026-12-16. Section 45A(1) makes a CEO-satisfied claim in accordance with subsections (2), (3), and (5) a necessary condition for an amount to be payable for a support under a participant plan. This is deliberately an implication, not a claim that satisfying this precondition is sufficient for payment. The CEO-satisfaction input includes that a claim was made to the CEO.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim (amount_is_payable_for_support_under_participant_plan ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5 : Bool) : Bool :=
+  ((!amount_is_payable_for_support_under_participant_plan) || ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5)
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_satisfying_assignment :
+    ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim false false = true := rfl
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_depends_on_amount_is_payable_for_support_under_participant_plan :
+    (ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim false false = true) ∧
+      ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim true false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_depends_on_ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5 :
+    (ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim true false = false) ∧
+      ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim true true = true := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_rejecting_assignment :
+    ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45A(2): when the statement assigns funding management to a non-Agency person, only that manager may claim; when the Agency is the manager, the support provider may claim. The actor and funding-manager classifications are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_2_authorized_claimant (s45a_claimant_is_authorized person_under_statement_of_supports_is_the_agency claimant_is_person_who_manages_funding_for_this_support claimant_provides_this_support_to_participant : Bool) : Bool :=
+  (((!s45a_claimant_is_authorized) || (((!person_under_statement_of_supports_is_the_agency) && claimant_is_person_who_manages_funding_for_this_support) || (person_under_statement_of_supports_is_the_agency && claimant_provides_this_support_to_participant))) && ((!(((!person_under_statement_of_supports_is_the_agency) && claimant_is_person_who_manages_funding_for_this_support) || (person_under_statement_of_supports_is_the_agency && claimant_provides_this_support_to_participant))) || s45a_claimant_is_authorized))
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_satisfying_assignment :
+    ndis_act_section_45a_subsection_2_authorized_claimant false false false false = true := rfl
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_depends_on_s45a_claimant_is_authorized :
+    (ndis_act_section_45a_subsection_2_authorized_claimant false false false false = true) ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_depends_on_person_under_statement_of_supports_is_the_agency :
+    (ndis_act_section_45a_subsection_2_authorized_claimant false false false true = true) ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant false true false true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_depends_on_claimant_is_person_who_manages_funding_for_this_support :
+    (ndis_act_section_45a_subsection_2_authorized_claimant false false false false = true) ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_depends_on_claimant_provides_this_support_to_participant :
+    (ndis_act_section_45a_subsection_2_authorized_claimant false true false false = true) ∧
+      ndis_act_section_45a_subsection_2_authorized_claimant false true false true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_rejecting_assignment :
+    ndis_act_section_45a_subsection_2_authorized_claimant false false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45A(3): any approved form as interpreted consistently with the note that strict form compliance is not required, any CEO-approved manner in writing (which may vary by claim class under subsection (3A)), and information/documents required by the CEO.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_3_claim_requirements (s45a_claim_meets_subsection_3 claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class claim_includes_all_information_and_documents_required_by_ceo : Bool) : Bool :=
+  (((!s45a_claim_meets_subsection_3) || (claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c && claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class && claim_includes_all_information_and_documents_required_by_ceo)) && ((!(claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c && claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class && claim_includes_all_information_and_documents_required_by_ceo)) || s45a_claim_meets_subsection_3))
+theorem ndis_act_section_45a_subsection_3_claim_requirements_satisfying_assignment :
+    ndis_act_section_45a_subsection_3_claim_requirements false false false false = true := rfl
+theorem ndis_act_section_45a_subsection_3_claim_requirements_depends_on_s45a_claim_meets_subsection_3 :
+    (ndis_act_section_45a_subsection_3_claim_requirements false false false false = true) ∧
+      ndis_act_section_45a_subsection_3_claim_requirements true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_3_claim_requirements_depends_on_claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c :
+    (ndis_act_section_45a_subsection_3_claim_requirements false false true true = true) ∧
+      ndis_act_section_45a_subsection_3_claim_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_3_claim_requirements_depends_on_claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class :
+    (ndis_act_section_45a_subsection_3_claim_requirements false true false true = true) ∧
+      ndis_act_section_45a_subsection_3_claim_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_3_claim_requirements_depends_on_claim_includes_all_information_and_documents_required_by_ceo :
+    (ndis_act_section_45a_subsection_3_claim_requirements false true true false = true) ∧
+      ndis_act_section_45a_subsection_3_claim_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_3_claim_requirements_rejecting_assignment :
+    ndis_act_section_45a_subsection_3_claim_requirements false true true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection 45A(4) permission to treat a claim that does not meet subsection (3) as if it did when the CEO is satisfied that the treatment is appropriate. This records authority, not a duty or actual exercise of discretion.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_4_treatment_authority (s45a_subsection_4_treatment_authorized s45a_claim_meets_subsection_3 ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate : Bool) : Bool :=
+  (((!s45a_subsection_4_treatment_authorized) || ((!s45a_claim_meets_subsection_3) && ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate)) && ((!((!s45a_claim_meets_subsection_3) && ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate)) || s45a_subsection_4_treatment_authorized))
+theorem ndis_act_section_45a_subsection_4_treatment_authority_satisfying_assignment :
+    ndis_act_section_45a_subsection_4_treatment_authority false false false = true := rfl
+theorem ndis_act_section_45a_subsection_4_treatment_authority_depends_on_s45a_subsection_4_treatment_authorized :
+    (ndis_act_section_45a_subsection_4_treatment_authority false false false = true) ∧
+      ndis_act_section_45a_subsection_4_treatment_authority true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_4_treatment_authority_depends_on_s45a_claim_meets_subsection_3 :
+    (ndis_act_section_45a_subsection_4_treatment_authority false false true = false) ∧
+      ndis_act_section_45a_subsection_4_treatment_authority false true true = true := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_4_treatment_authority_depends_on_ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate :
+    (ndis_act_section_45a_subsection_4_treatment_authority false false false = true) ∧
+      ndis_act_section_45a_subsection_4_treatment_authority false false true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_4_treatment_authority_rejecting_assignment :
+    ndis_act_section_45a_subsection_4_treatment_authority false false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45A(5): the default deadline is 90 days from provision of the support; a shorter period prescribed by the NDIS Rules for that kind of claim replaces the default. The time comparisons and existence of a shorter Rule period are abstract inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_5_claim_deadline (s45a_claim_within_subsection_5_period national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind claim_was_made_within_the_prescribed_shorter_period claim_was_made_within_90_days_of_support_provision : Bool) : Bool :=
+  (((!s45a_claim_within_subsection_5_period) || ((national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind && claim_was_made_within_the_prescribed_shorter_period) || ((!national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind) && claim_was_made_within_90_days_of_support_provision))) && ((!((national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind && claim_was_made_within_the_prescribed_shorter_period) || ((!national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind) && claim_was_made_within_90_days_of_support_provision))) || s45a_claim_within_subsection_5_period))
+theorem ndis_act_section_45a_subsection_5_claim_deadline_satisfying_assignment :
+    ndis_act_section_45a_subsection_5_claim_deadline false false false false = true := rfl
+theorem ndis_act_section_45a_subsection_5_claim_deadline_depends_on_s45a_claim_within_subsection_5_period :
+    (ndis_act_section_45a_subsection_5_claim_deadline false false false false = true) ∧
+      ndis_act_section_45a_subsection_5_claim_deadline true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_5_claim_deadline_depends_on_national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind :
+    (ndis_act_section_45a_subsection_5_claim_deadline false false false true = false) ∧
+      ndis_act_section_45a_subsection_5_claim_deadline false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_5_claim_deadline_depends_on_claim_was_made_within_the_prescribed_shorter_period :
+    (ndis_act_section_45a_subsection_5_claim_deadline false true false false = true) ∧
+      ndis_act_section_45a_subsection_5_claim_deadline false true true false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_5_claim_deadline_depends_on_claim_was_made_within_90_days_of_support_provision :
+    (ndis_act_section_45a_subsection_5_claim_deadline false false false false = true) ∧
+      ndis_act_section_45a_subsection_5_claim_deadline false false false true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_5_claim_deadline_rejecting_assignment :
+    ndis_act_section_45a_subsection_5_claim_deadline false false false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection 45A(6) permission to treat a late claim as complying with subsection (5), requiring both CEO satisfaction about exceptional circumstances and a claim made within a reasonable period having regard to them. This records authority, not actual exercise.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_6_late_claim_treatment_authority (s45a_late_claim_treatment_authorized claim_was_made_after_the_applicable_subsection_5_period ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances : Bool) : Bool :=
+  (((!s45a_late_claim_treatment_authorized) || (claim_was_made_after_the_applicable_subsection_5_period && ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim && claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances)) && ((!(claim_was_made_after_the_applicable_subsection_5_period && ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim && claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances)) || s45a_late_claim_treatment_authorized))
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_satisfying_assignment :
+    ndis_act_section_45a_subsection_6_late_claim_treatment_authority false false false false = true := rfl
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_depends_on_s45a_late_claim_treatment_authorized :
+    (ndis_act_section_45a_subsection_6_late_claim_treatment_authority false false false false = true) ∧
+      ndis_act_section_45a_subsection_6_late_claim_treatment_authority true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_depends_on_claim_was_made_after_the_applicable_subsection_5_period :
+    (ndis_act_section_45a_subsection_6_late_claim_treatment_authority false false true true = true) ∧
+      ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_depends_on_ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim :
+    (ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true false true = true) ∧
+      ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_depends_on_claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances :
+    (ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true true false = true) ∧
+      ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_rejecting_assignment :
+    ndis_act_section_45a_subsection_6_late_claim_treatment_authority false true true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45A(7): the claimant may withdraw the claim. The identity of the withdrawing person is abstracted.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_7_withdrawal_authority (s45a_claim_withdrawal_is_authorized withdrawal_is_made_by_the_person_who_made_the_claim : Bool) : Bool :=
+  (((!s45a_claim_withdrawal_is_authorized) || withdrawal_is_made_by_the_person_who_made_the_claim) && ((!withdrawal_is_made_by_the_person_who_made_the_claim) || s45a_claim_withdrawal_is_authorized))
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_satisfying_assignment :
+    ndis_act_section_45a_subsection_7_withdrawal_authority false false = true := rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_depends_on_s45a_claim_withdrawal_is_authorized :
+    (ndis_act_section_45a_subsection_7_withdrawal_authority false false = true) ∧
+      ndis_act_section_45a_subsection_7_withdrawal_authority true false = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_depends_on_withdrawal_is_made_by_the_person_who_made_the_claim :
+    (ndis_act_section_45a_subsection_7_withdrawal_authority false false = true) ∧
+      ndis_act_section_45a_subsection_7_withdrawal_authority false true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_rejecting_assignment :
+    ndis_act_section_45a_subsection_7_withdrawal_authority false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the final sentence of section 45A(7): the CEO is not required to take action in relation to a claim withdrawn by its maker. The proposition is a no-duty constraint, not a prohibition on voluntary action.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57. -/
+def ndis_act_section_45a_subsection_7_withdrawal_removes_required_action (claim_has_been_withdrawn_by_its_maker ceo_is_required_to_take_action_in_relation_to_withdrawn_claim : Bool) : Bool :=
+  ((!claim_has_been_withdrawn_by_its_maker) || (!ceo_is_required_to_take_action_in_relation_to_withdrawn_claim))
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_satisfying_assignment :
+    ndis_act_section_45a_subsection_7_withdrawal_removes_required_action false false = true := rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_depends_on_claim_has_been_withdrawn_by_its_maker :
+    (ndis_act_section_45a_subsection_7_withdrawal_removes_required_action false true = true) ∧
+      ndis_act_section_45a_subsection_7_withdrawal_removes_required_action true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_depends_on_ceo_is_required_to_take_action_in_relation_to_withdrawn_claim :
+    (ndis_act_section_45a_subsection_7_withdrawal_removes_required_action true false = true) ∧
+      ndis_act_section_45a_subsection_7_withdrawal_removes_required_action true true = false := by constructor <;> rfl
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_rejecting_assignment :
+    ndis_act_section_45a_subsection_7_withdrawal_removes_required_action true true = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -29032,6 +29203,102 @@ theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_input_assi
 theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table = 4 := by decide
 theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table = 4 := by decide
+
+def ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amount_is_payable_for_support_under_participant_plan, ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5] =>
+        ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim amount_is_payable_for_support_under_participant_plan ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5
+    | _ => false)
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table_row_count : ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table.length = 4 := by simp [ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table = 3 := by decide
+theorem ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim_truth_table = 1 := by decide
+
+def ndis_act_section_45a_subsection_2_authorized_claimant_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45a_claimant_is_authorized, person_under_statement_of_supports_is_the_agency, claimant_is_person_who_manages_funding_for_this_support, claimant_provides_this_support_to_participant] =>
+        ndis_act_section_45a_subsection_2_authorized_claimant s45a_claimant_is_authorized person_under_statement_of_supports_is_the_agency claimant_is_person_who_manages_funding_for_this_support claimant_provides_this_support_to_participant
+    | _ => false)
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_truth_table_row_count : ndis_act_section_45a_subsection_2_authorized_claimant_truth_table.length = 16 := by simp [ndis_act_section_45a_subsection_2_authorized_claimant_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_2_authorized_claimant_truth_table = 8 := by decide
+theorem ndis_act_section_45a_subsection_2_authorized_claimant_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_2_authorized_claimant_truth_table = 8 := by decide
+
+def ndis_act_section_45a_subsection_3_claim_requirements_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45a_claim_meets_subsection_3, claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c, claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class, claim_includes_all_information_and_documents_required_by_ceo] =>
+        ndis_act_section_45a_subsection_3_claim_requirements s45a_claim_meets_subsection_3 claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class claim_includes_all_information_and_documents_required_by_ceo
+    | _ => false)
+theorem ndis_act_section_45a_subsection_3_claim_requirements_truth_table_row_count : ndis_act_section_45a_subsection_3_claim_requirements_truth_table.length = 16 := by simp [ndis_act_section_45a_subsection_3_claim_requirements_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_3_claim_requirements_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45a_subsection_3_claim_requirements_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45a_subsection_3_claim_requirements_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_3_claim_requirements_truth_table = 8 := by decide
+theorem ndis_act_section_45a_subsection_3_claim_requirements_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_3_claim_requirements_truth_table = 8 := by decide
+
+def ndis_act_section_45a_subsection_4_treatment_authority_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s45a_subsection_4_treatment_authorized, s45a_claim_meets_subsection_3, ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate] =>
+        ndis_act_section_45a_subsection_4_treatment_authority s45a_subsection_4_treatment_authorized s45a_claim_meets_subsection_3 ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate
+    | _ => false)
+theorem ndis_act_section_45a_subsection_4_treatment_authority_truth_table_row_count : ndis_act_section_45a_subsection_4_treatment_authority_truth_table.length = 8 := by simp [ndis_act_section_45a_subsection_4_treatment_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_4_treatment_authority_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_45a_subsection_4_treatment_authority_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_45a_subsection_4_treatment_authority_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_4_treatment_authority_truth_table = 4 := by decide
+theorem ndis_act_section_45a_subsection_4_treatment_authority_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_4_treatment_authority_truth_table = 4 := by decide
+
+def ndis_act_section_45a_subsection_5_claim_deadline_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45a_claim_within_subsection_5_period, national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind, claim_was_made_within_the_prescribed_shorter_period, claim_was_made_within_90_days_of_support_provision] =>
+        ndis_act_section_45a_subsection_5_claim_deadline s45a_claim_within_subsection_5_period national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind claim_was_made_within_the_prescribed_shorter_period claim_was_made_within_90_days_of_support_provision
+    | _ => false)
+theorem ndis_act_section_45a_subsection_5_claim_deadline_truth_table_row_count : ndis_act_section_45a_subsection_5_claim_deadline_truth_table.length = 16 := by simp [ndis_act_section_45a_subsection_5_claim_deadline_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_5_claim_deadline_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45a_subsection_5_claim_deadline_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45a_subsection_5_claim_deadline_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_5_claim_deadline_truth_table = 8 := by decide
+theorem ndis_act_section_45a_subsection_5_claim_deadline_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_5_claim_deadline_truth_table = 8 := by decide
+
+def ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45a_late_claim_treatment_authorized, claim_was_made_after_the_applicable_subsection_5_period, ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim, claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances] =>
+        ndis_act_section_45a_subsection_6_late_claim_treatment_authority s45a_late_claim_treatment_authorized claim_was_made_after_the_applicable_subsection_5_period ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances
+    | _ => false)
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table_row_count : ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table.length = 16 := by simp [ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table = 8 := by decide
+theorem ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_6_late_claim_treatment_authority_truth_table = 8 := by decide
+
+def ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [s45a_claim_withdrawal_is_authorized, withdrawal_is_made_by_the_person_who_made_the_claim] =>
+        ndis_act_section_45a_subsection_7_withdrawal_authority s45a_claim_withdrawal_is_authorized withdrawal_is_made_by_the_person_who_made_the_claim
+    | _ => false)
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table_row_count : ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table.length = 4 := by simp [ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table = 2 := by decide
+theorem ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_7_withdrawal_authority_truth_table = 2 := by decide
+
+def ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [claim_has_been_withdrawn_by_its_maker, ceo_is_required_to_take_action_in_relation_to_withdrawn_claim] =>
+        ndis_act_section_45a_subsection_7_withdrawal_removes_required_action claim_has_been_withdrawn_by_its_maker ceo_is_required_to_take_action_in_relation_to_withdrawn_claim
+    | _ => false)
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table_row_count : ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table.length = 4 := by simp [ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table = 3 := by decide
+theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

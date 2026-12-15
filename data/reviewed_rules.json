@@ -44040,6 +44040,487 @@
           }
         ]
       }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_1_payment_requires_satisfied_claim",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Section 45A(1) makes a CEO-satisfied claim in accordance with subsections (2), (3), and (5) a necessary condition for an amount to be payable for a support under a participant plan. This is deliberately an implication, not a claim that satisfying this precondition is sufficient for payment. The CEO-satisfaction input includes that a claim was made to the CEO.",
+      "boolean_inputs": [
+        "amount_is_payable_for_support_under_participant_plan",
+        "ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "amount_is_payable_for_support_under_participant_plan"
+            }
+          },
+          {
+            "var": "ceo_is_satisfied_claim_was_made_to_ceo_in_accordance_with_s45a_2_3_5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_2_authorized_claimant",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45A(2): when the statement assigns funding management to a non-Agency person, only that manager may claim; when the Agency is the manager, the support provider may claim. The actor and funding-manager classifications are inputs.",
+      "boolean_inputs": [
+        "s45a_claimant_is_authorized",
+        "person_under_statement_of_supports_is_the_agency",
+        "claimant_is_person_who_manages_funding_for_this_support",
+        "claimant_provides_this_support_to_participant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_claimant_is_authorized"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "person_under_statement_of_supports_is_the_agency"
+                        }
+                      },
+                      {
+                        "var": "claimant_is_person_who_manages_funding_for_this_support"
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "person_under_statement_of_supports_is_the_agency"
+                      },
+                      {
+                        "var": "claimant_provides_this_support_to_participant"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "and": [
+                        {
+                          "not": {
+                            "var": "person_under_statement_of_supports_is_the_agency"
+                          }
+                        },
+                        {
+                          "var": "claimant_is_person_who_manages_funding_for_this_support"
+                        }
+                      ]
+                    },
+                    {
+                      "and": [
+                        {
+                          "var": "person_under_statement_of_supports_is_the_agency"
+                        },
+                        {
+                          "var": "claimant_provides_this_support_to_participant"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45a_claimant_is_authorized"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_3_claim_requirements",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45A(3): any approved form as interpreted consistently with the note that strict form compliance is not required, any CEO-approved manner in writing (which may vary by claim class under subsection (3A)), and information/documents required by the CEO.",
+      "boolean_inputs": [
+        "s45a_claim_meets_subsection_3",
+        "claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c",
+        "claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class",
+        "claim_includes_all_information_and_documents_required_by_ceo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_claim_meets_subsection_3"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c"
+                  },
+                  {
+                    "var": "claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class"
+                  },
+                  {
+                    "var": "claim_includes_all_information_and_documents_required_by_ceo"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "claim_form_complies_with_any_approved_form_as_interpreted_under_aia_s25c"
+                    },
+                    {
+                      "var": "claim_conforms_to_any_approved_manner_in_writing_by_ceo_for_its_claim_class"
+                    },
+                    {
+                      "var": "claim_includes_all_information_and_documents_required_by_ceo"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45a_claim_meets_subsection_3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_4_treatment_authority",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the subsection 45A(4) permission to treat a claim that does not meet subsection (3) as if it did when the CEO is satisfied that the treatment is appropriate. This records authority, not a duty or actual exercise of discretion.",
+      "boolean_inputs": [
+        "s45a_subsection_4_treatment_authorized",
+        "s45a_claim_meets_subsection_3",
+        "ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_subsection_4_treatment_authorized"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "s45a_claim_meets_subsection_3"
+                    }
+                  },
+                  {
+                    "var": "ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "not": {
+                        "var": "s45a_claim_meets_subsection_3"
+                      }
+                    },
+                    {
+                      "var": "ceo_is_satisfied_treating_noncompliant_claim_as_compliant_is_appropriate"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45a_subsection_4_treatment_authorized"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_5_claim_deadline",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45A(5): the default deadline is 90 days from provision of the support; a shorter period prescribed by the NDIS Rules for that kind of claim replaces the default. The time comparisons and existence of a shorter Rule period are abstract inputs.",
+      "boolean_inputs": [
+        "s45a_claim_within_subsection_5_period",
+        "national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind",
+        "claim_was_made_within_the_prescribed_shorter_period",
+        "claim_was_made_within_90_days_of_support_provision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_claim_within_subsection_5_period"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "var": "national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind"
+                      },
+                      {
+                        "var": "claim_was_made_within_the_prescribed_shorter_period"
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind"
+                        }
+                      },
+                      {
+                        "var": "claim_was_made_within_90_days_of_support_provision"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "and": [
+                        {
+                          "var": "national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind"
+                        },
+                        {
+                          "var": "claim_was_made_within_the_prescribed_shorter_period"
+                        }
+                      ]
+                    },
+                    {
+                      "and": [
+                        {
+                          "not": {
+                            "var": "national_disability_insurance_scheme_rules_prescribe_a_shorter_period_for_this_claim_kind"
+                          }
+                        },
+                        {
+                          "var": "claim_was_made_within_90_days_of_support_provision"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45a_claim_within_subsection_5_period"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_6_late_claim_treatment_authority",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the subsection 45A(6) permission to treat a late claim as complying with subsection (5), requiring both CEO satisfaction about exceptional circumstances and a claim made within a reasonable period having regard to them. This records authority, not actual exercise.",
+      "boolean_inputs": [
+        "s45a_late_claim_treatment_authorized",
+        "claim_was_made_after_the_applicable_subsection_5_period",
+        "ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim",
+        "claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_late_claim_treatment_authorized"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "claim_was_made_after_the_applicable_subsection_5_period"
+                  },
+                  {
+                    "var": "ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim"
+                  },
+                  {
+                    "var": "claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "claim_was_made_after_the_applicable_subsection_5_period"
+                    },
+                    {
+                      "var": "ceo_is_satisfied_exceptional_circumstances_justify_the_late_claim"
+                    },
+                    {
+                      "var": "claim_was_made_within_a_reasonable_period_having_regard_to_those_circumstances"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45a_late_claim_treatment_authorized"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_7_withdrawal_authority",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45A(7): the claimant may withdraw the claim. The identity of the withdrawing person is abstracted.",
+      "boolean_inputs": [
+        "s45a_claim_withdrawal_is_authorized",
+        "withdrawal_is_made_by_the_person_who_made_the_claim"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45a_claim_withdrawal_is_authorized"
+                }
+              },
+              {
+                "var": "withdrawal_is_made_by_the_person_who_made_the_claim"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "withdrawal_is_made_by_the_person_who_made_the_claim"
+                }
+              },
+              {
+                "var": "s45a_claim_withdrawal_is_authorized"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45a_subsection_7_withdrawal_removes_required_action",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45A Payment of amounts payable under the National Disability Insurance Scheme—need for a claim",
+      "provision_key": "v3:f095b5bca56a80f65b1f68980320babf8ad8d6862aa08dd9df1fe1ef1f7c7725",
+      "extractor_version": 5,
+      "excerpt_sha256": "311ef4050fefc8843664a8262ef9e66d1e36e50f2f2a562f0e3ebe9275d0cb57",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the final sentence of section 45A(7): the CEO is not required to take action in relation to a claim withdrawn by its maker. The proposition is a no-duty constraint, not a prohibition on voluntary action.",
+      "boolean_inputs": [
+        "claim_has_been_withdrawn_by_its_maker",
+        "ceo_is_required_to_take_action_in_relation_to_withdrawn_claim"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "claim_has_been_withdrawn_by_its_maker"
+            }
+          },
+          {
+            "not": {
+              "var": "ceo_is_required_to_take_action_in_relation_to_withdrawn_claim"
+            }
+          }
+        ]
+      }
     }
   ]
 }

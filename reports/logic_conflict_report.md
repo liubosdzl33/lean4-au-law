@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot at 09:54 AEDT after NDIS Act section 42
+**Prepared:** 16 December 2026; current snapshot at 10:07 AEDT after NDIS Act sections 42-43
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 815 source-reviewed
-Commonwealth rule records across 249 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 818 source-reviewed
+Commonwealth rule records across 250 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 776 predicates, Lean's kernel checks 775 exhaustive truth tables over
-60,492 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 779 predicates, Lean's kernel checks 778 exhaustive truth tables over
+60,520 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 93,260 assignments. Each predicate has at least one
+Together the tables cover 93,288 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -57,15 +57,21 @@ plan-content checks. Section 42 adds two formulas over 80 assignments. Its fresh
 532-prompt-token Qwen3 8B proposal omitted subsection (1)(ba), generalized the
 registered-provider category, omitted the extent requirement, and invented an
 effect on plan validity. Source review retained the four-action definition and
-the conditional plan-content requirement. Local source and full-provision
-hashes regenerated all 815 records; the 38-job build passed and the axiom audit
-checked 9,034 public theorem declarations. This is an individual-rule sanity
+the conditional plan-content requirement. Section 43 adds three formulas over
+28 assignments. Its Qwen3 8B draft used 1,816 prompt and 175 generated tokens
+in 2.193 seconds; source review removed the false new-framework prerequisite,
+captured the three routes and extent terms, and added the omitted no-request
+default. Local source and full-provision hashes regenerated all 818 records;
+the 38-job build passed and the axiom audit checked 9,066 public theorem
+declarations. This is an individual-rule sanity
 check plus selected compatibility witnesses. The section 42 witness shows
 that managing Agency funding can coexist with specifying the Agency as manager
-for the plan. A separate section 40A-to-section 41 witness shows that suspension
-of the supports statement can coexist with the plan remaining in effect. These
-do not prove pairwise consistency across all encoded provisions or find
-conflicts in laws that remain unmodeled.
+for the plan. The section 43 witnesses check that an Agency request and its
+effect can coexist with section 42's management definition, and that a missing
+request triggers the whole-Agency default. A separate section 40A-to-section
+41 witness shows that suspension of the supports statement can coexist with the
+plan remaining in effect. These do not prove pairwise consistency across all
+encoded provisions or find conflicts in laws that remain unmodeled.
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

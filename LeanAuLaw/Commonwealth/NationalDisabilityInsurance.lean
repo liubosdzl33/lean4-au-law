@@ -745,6 +745,24 @@ theorem section_42_funding_definition_and_plan_specification_can_coexist :
         true true false false true false = true := by
   decide
 
+theorem section_43_agency_request_composes_with_section_42_management_rules :
+    ndis_act_section_43_subsection_1_valid_request_form
+      true false false true = true ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement
+        true false true = true ∧
+      ndis_act_section_43_subsection_8_no_request_default
+        true false = true ∧
+      ndis_act_section_42_subsection_1_managing_funding_scope
+        false false true false = true ∧
+      ndis_act_section_42_subsection_2_plan_management_specification
+        true true false false true false = true := by
+  decide
+
+theorem section_43_no_request_requires_whole_agency_management :
+    ndis_act_section_43_subsection_8_no_request_default false false = false ∧
+      ndis_act_section_43_subsection_8_no_request_default false true = true := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧

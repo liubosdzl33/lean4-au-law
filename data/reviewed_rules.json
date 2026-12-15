@@ -42820,6 +42820,102 @@
           }
         ]
       }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "43",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management",
+      "provision_key": "v3:5664985d5f871885059b0602c43d5f6e86bb25ac8ea7fc0942a8968802f785a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_43_subsection_1_valid_request_form",
+      "review_note": "Models section 43(1): a participant with a plan in effect or being prepared may make a request to manage the funding themself, nominate a registered plan management provider, or request Agency management. Each route abstracts the stated whole-or-specified-extent form; the provider route includes the participant nomination.",
+      "boolean_inputs": [
+        "plan_is_in_effect_or_being_prepared",
+        "participant_requests_self_management_wholly_or_to_specified_extent",
+        "participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent",
+        "participant_requests_agency_management_wholly_or_to_specified_extent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "plan_is_in_effect_or_being_prepared"
+          },
+          {
+            "or": [
+              {
+                "var": "participant_requests_self_management_wholly_or_to_specified_extent"
+              },
+              {
+                "var": "participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent"
+              },
+              {
+                "var": "participant_requests_agency_management_wholly_or_to_specified_extent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "43",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management",
+      "provision_key": "v3:5664985d5f871885059b0602c43d5f6e86bb25ac8ea7fc0942a8968802f785a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_43_subsection_2_request_effect_requirement",
+      "review_note": "Models the section 43(2) effect requirement: when a participant makes a plan management request, the statement must give effect to it except to the extent an exception in subsections (2A)-(6) applies. Those exceptions are represented by one abstract input and are not individually formalized here.",
+      "boolean_inputs": [
+        "participant_makes_plan_management_request",
+        "an_exception_under_subsections_2a_through_6_applies",
+        "statement_of_participant_supports_gives_effect_to_request"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "participant_makes_plan_management_request"
+            }
+          },
+          {
+            "var": "an_exception_under_subsections_2a_through_6_applies"
+          },
+          {
+            "var": "statement_of_participant_supports_gives_effect_to_request"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "43",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management",
+      "provision_key": "v3:5664985d5f871885059b0602c43d5f6e86bb25ac8ea7fc0942a8968802f785a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_43_subsection_8_no_request_default",
+      "review_note": "Models section 43(8): when the participant makes no plan management request, the plan statement must provide for the funding for supports to be wholly managed by the Agency.",
+      "boolean_inputs": [
+        "participant_makes_plan_management_request",
+        "statement_provides_for_whole_agency_management"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "participant_makes_plan_management_request"
+          },
+          {
+            "var": "statement_provides_for_whole_agency_management"
+          }
+        ]
+      }
     }
   ]
 }

@@ -19062,6 +19062,69 @@ theorem ndis_act_section_42_subsection_2_plan_management_specification_depends_o
 theorem ndis_act_section_42_subsection_2_plan_management_specification_rejecting_assignment :
     ndis_act_section_42_subsection_2_plan_management_specification true false false false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Models section 43(1): a participant with a plan in effect or being prepared may make a request to manage the funding themself, nominate a registered plan management provider, or request Agency management. Each route abstracts the stated whole-or-specified-extent form; the provider route includes the participant nomination.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee. -/
+def ndis_act_section_43_subsection_1_valid_request_form (plan_is_in_effect_or_being_prepared participant_requests_self_management_wholly_or_to_specified_extent participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent participant_requests_agency_management_wholly_or_to_specified_extent : Bool) : Bool :=
+  (plan_is_in_effect_or_being_prepared && (participant_requests_self_management_wholly_or_to_specified_extent || participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent || participant_requests_agency_management_wholly_or_to_specified_extent))
+theorem ndis_act_section_43_subsection_1_valid_request_form_satisfying_assignment :
+    ndis_act_section_43_subsection_1_valid_request_form true false false true = true := rfl
+theorem ndis_act_section_43_subsection_1_valid_request_form_depends_on_plan_is_in_effect_or_being_prepared :
+    (ndis_act_section_43_subsection_1_valid_request_form false false false true = false) ∧
+      ndis_act_section_43_subsection_1_valid_request_form true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_1_valid_request_form_depends_on_participant_requests_self_management_wholly_or_to_specified_extent :
+    (ndis_act_section_43_subsection_1_valid_request_form true false false false = false) ∧
+      ndis_act_section_43_subsection_1_valid_request_form true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_1_valid_request_form_depends_on_participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent :
+    (ndis_act_section_43_subsection_1_valid_request_form true false false false = false) ∧
+      ndis_act_section_43_subsection_1_valid_request_form true false true false = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_1_valid_request_form_depends_on_participant_requests_agency_management_wholly_or_to_specified_extent :
+    (ndis_act_section_43_subsection_1_valid_request_form true false false false = false) ∧
+      ndis_act_section_43_subsection_1_valid_request_form true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_1_valid_request_form_rejecting_assignment :
+    ndis_act_section_43_subsection_1_valid_request_form false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the section 43(2) effect requirement: when a participant makes a plan management request, the statement must give effect to it except to the extent an exception in subsections (2A)-(6) applies. Those exceptions are represented by one abstract input and are not individually formalized here.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee. -/
+def ndis_act_section_43_subsection_2_request_effect_requirement (participant_makes_plan_management_request an_exception_under_subsections_2a_through_6_applies statement_of_participant_supports_gives_effect_to_request : Bool) : Bool :=
+  ((!participant_makes_plan_management_request) || an_exception_under_subsections_2a_through_6_applies || statement_of_participant_supports_gives_effect_to_request)
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_satisfying_assignment :
+    ndis_act_section_43_subsection_2_request_effect_requirement false false false = true := rfl
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_depends_on_participant_makes_plan_management_request :
+    (ndis_act_section_43_subsection_2_request_effect_requirement false false false = true) ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement true false false = false := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_depends_on_an_exception_under_subsections_2a_through_6_applies :
+    (ndis_act_section_43_subsection_2_request_effect_requirement true false false = false) ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement true true false = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_depends_on_statement_of_participant_supports_gives_effect_to_request :
+    (ndis_act_section_43_subsection_2_request_effect_requirement true false false = false) ∧
+      ndis_act_section_43_subsection_2_request_effect_requirement true false true = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_rejecting_assignment :
+    ndis_act_section_43_subsection_2_request_effect_requirement true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 43(8): when the participant makes no plan management request, the plan statement must provide for the funding for supports to be wholly managed by the Agency.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 43 Choice for the participant in relation to plan management.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 49c93497eb288e78004abd526769ea4e5a949b0b10f250344fd0c0c5ce5355ee. -/
+def ndis_act_section_43_subsection_8_no_request_default (participant_makes_plan_management_request statement_provides_for_whole_agency_management : Bool) : Bool :=
+  (participant_makes_plan_management_request || statement_provides_for_whole_agency_management)
+theorem ndis_act_section_43_subsection_8_no_request_default_satisfying_assignment :
+    ndis_act_section_43_subsection_8_no_request_default false true = true := rfl
+theorem ndis_act_section_43_subsection_8_no_request_default_depends_on_participant_makes_plan_management_request :
+    (ndis_act_section_43_subsection_8_no_request_default false false = false) ∧
+      ndis_act_section_43_subsection_8_no_request_default true false = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_8_no_request_default_depends_on_statement_provides_for_whole_agency_management :
+    (ndis_act_section_43_subsection_8_no_request_default false false = false) ∧
+      ndis_act_section_43_subsection_8_no_request_default false true = true := by constructor <;> rfl
+theorem ndis_act_section_43_subsection_8_no_request_default_rejecting_assignment :
+    ndis_act_section_43_subsection_8_no_request_default false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -28369,6 +28432,42 @@ theorem ndis_act_section_42_subsection_2_plan_management_specification_input_ass
 theorem ndis_act_section_42_subsection_2_plan_management_specification_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem ndis_act_section_42_subsection_2_plan_management_specification_truth_table_true_count : booleanTrueCount ndis_act_section_42_subsection_2_plan_management_specification_truth_table = 47 := by decide
 theorem ndis_act_section_42_subsection_2_plan_management_specification_truth_table_false_count : booleanFalseCount ndis_act_section_42_subsection_2_plan_management_specification_truth_table = 17 := by decide
+
+def ndis_act_section_43_subsection_1_valid_request_form_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [plan_is_in_effect_or_being_prepared, participant_requests_self_management_wholly_or_to_specified_extent, participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent, participant_requests_agency_management_wholly_or_to_specified_extent] =>
+        ndis_act_section_43_subsection_1_valid_request_form plan_is_in_effect_or_being_prepared participant_requests_self_management_wholly_or_to_specified_extent participant_requests_management_by_nominated_registered_provider_wholly_or_to_specified_extent participant_requests_agency_management_wholly_or_to_specified_extent
+    | _ => false)
+theorem ndis_act_section_43_subsection_1_valid_request_form_truth_table_row_count : ndis_act_section_43_subsection_1_valid_request_form_truth_table.length = 16 := by simp [ndis_act_section_43_subsection_1_valid_request_form_truth_table, booleanAssignments_length]
+theorem ndis_act_section_43_subsection_1_valid_request_form_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_43_subsection_1_valid_request_form_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_43_subsection_1_valid_request_form_truth_table_true_count : booleanTrueCount ndis_act_section_43_subsection_1_valid_request_form_truth_table = 7 := by decide
+theorem ndis_act_section_43_subsection_1_valid_request_form_truth_table_false_count : booleanFalseCount ndis_act_section_43_subsection_1_valid_request_form_truth_table = 9 := by decide
+
+def ndis_act_section_43_subsection_2_request_effect_requirement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [participant_makes_plan_management_request, an_exception_under_subsections_2a_through_6_applies, statement_of_participant_supports_gives_effect_to_request] =>
+        ndis_act_section_43_subsection_2_request_effect_requirement participant_makes_plan_management_request an_exception_under_subsections_2a_through_6_applies statement_of_participant_supports_gives_effect_to_request
+    | _ => false)
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_truth_table_row_count : ndis_act_section_43_subsection_2_request_effect_requirement_truth_table.length = 8 := by simp [ndis_act_section_43_subsection_2_request_effect_requirement_truth_table, booleanAssignments_length]
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_truth_table_true_count : booleanTrueCount ndis_act_section_43_subsection_2_request_effect_requirement_truth_table = 7 := by decide
+theorem ndis_act_section_43_subsection_2_request_effect_requirement_truth_table_false_count : booleanFalseCount ndis_act_section_43_subsection_2_request_effect_requirement_truth_table = 1 := by decide
+
+def ndis_act_section_43_subsection_8_no_request_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [participant_makes_plan_management_request, statement_provides_for_whole_agency_management] =>
+        ndis_act_section_43_subsection_8_no_request_default participant_makes_plan_management_request statement_provides_for_whole_agency_management
+    | _ => false)
+theorem ndis_act_section_43_subsection_8_no_request_default_truth_table_row_count : ndis_act_section_43_subsection_8_no_request_default_truth_table.length = 4 := by simp [ndis_act_section_43_subsection_8_no_request_default_truth_table, booleanAssignments_length]
+theorem ndis_act_section_43_subsection_8_no_request_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_43_subsection_8_no_request_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_43_subsection_8_no_request_default_truth_table_true_count : booleanTrueCount ndis_act_section_43_subsection_8_no_request_default_truth_table = 3 := by decide
+theorem ndis_act_section_43_subsection_8_no_request_default_truth_table_false_count : booleanFalseCount ndis_act_section_43_subsection_8_no_request_default_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

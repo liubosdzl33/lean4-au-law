@@ -1,0 +1,158 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-14",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "governor-general-act-1974",
+      "title": "Governor-General Act 1974",
+      "series_id": "C2004A00075",
+      "version_id": "C2026C00257",
+      "version_date": "2026-07-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "title": "Acts Interpretation Act 1901",
+      "series_id": "C1901A00002",
+      "version_id": "C2026C00117",
+      "version_date": "2026-03-28",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/pdf",
+      "sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383"
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "title": "National Disability Insurance Scheme (Supports for Participants) Rules 2013",
+      "series_id": "F2013L01063",
+      "version_id": "F2025C00323",
+      "version_date": "2025-03-04",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "pdf",
+      "url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+      "sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9"
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "title": "National Disability Insurance Scheme Act 2013",
+      "series_id": "C2013A00020",
+      "version_id": "C2026C00517",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+    },
+    {
+      "key": "migration-act-1958",
+      "title": "Migration Act 1958",
+      "series_id": "C1958A00062",
+      "version_id": "C2026C00522",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+    },
+    {
+      "key": "migration-regulations-1994",
+      "title": "Migration Regulations 1994",
+      "series_id": "F1996B03551",
+      "version_id": "F2026C01289",
+      "version_date": "2026-11-28",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+      "sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f"
+    },
+    {
+      "key": "corporations-act-2001",
+      "title": "Corporations Act 2001",
+      "series_id": "C2004A00818",
+      "version_id": "C2026C00545",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "title": "Corporations Regulations 2001",
+      "series_id": "F2001B00274",
+      "version_id": "F2026C00854",
+      "version_date": "2026-09-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+      "sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340"
+    },
+    {
+      "key": "fair-work-act-2009",
+      "title": "Fair Work Act 2009",
+      "series_id": "C2009A00028",
+      "version_id": "C2026C00355",
+      "version_date": "2026-07-07",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "title": "Income Tax Assessment Act 1997",
+      "series_id": "C2004A05138",
+      "version_id": "C2026C00471",
+      "version_date": "2026-10-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+    },
+    {
+      "key": "competition-consumer-act-2010",
+      "title": "Competition and Consumer Act 2010",
+      "series_id": "C2004A00109",
+      "version_id": "C2026C00486",
+      "version_date": "2026-10-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+    },
+    {
+      "key": "biosecurity-act-2015",
+      "title": "Biosecurity Act 2015",
+      "series_id": "C2015A00061",
+      "version_id": "C2026C00403",
+      "version_date": "2026-09-16",
+      "status": "inForce",
+      "status_as_at": "2026-12-14",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub",
+      "sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d"
+    }
+  ],
+  "purpose": "Schedule-aware v3 cohort plus the next staged current Commonwealth Biosecurity Act compilation."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "collection": "LegislativeInstrument",
+  "status": "pass",
+  "first_snapshot": "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_2026-12-14.json",
+  "first_snapshot_sha256": "1dc8a8f93743fcc61cf7ea0e97b699f198e5a2664fdc0fcb93cd995ba883f10c",
+  "second_snapshot": "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_verify_2026-12-14.json",
+  "second_snapshot_sha256": "07d1fcde4a79401fa070944fd47072ad68e83b380bd52ae8e4e405efec80a0fb",
+  "aggregate_count": 24168,
+  "first_raw_row_count": 24168,
+  "second_raw_row_count": 24168,
+  "first_unique_title_id_count": 24161,
+  "second_unique_title_id_count": 24161,
+  "first_in_force_unique_title_id_count": 24160,
+  "second_in_force_unique_title_id_count": 24160,
+  "first_repeated_raw_row_count": 7,
+  "second_repeated_raw_row_count": 7,
+  "first_duplicate_id_count": 7,
+  "second_duplicate_id_count": 7,
+  "first_duplicate_title_ids": [
+    "F2006B07408",
+    "F2006L01049",
+    "F2006L01050",
+    "F2007B00392",
+    "F2017L01526",
+    "F2022L00835",
+    "F2023L00569"
+  ],
+  "second_duplicate_title_ids": [
+    "F2006B07408",
+    "F2006L01049",
+    "F2006L01050",
+    "F2007B00392",
+    "F2017L01526",
+    "F2022L00835",
+    "F2023L00569"
+  ],
+  "excluded_not_in_force_title_ids": [
+    "F2026L00773"
+  ],
+  "excluded_not_in_force_title_metadata": {
+    "F2026L00773": {
+      "id": "F2026L00773",
+      "name": "Private Health Insurance (Medical Devices and Human Tissue Products) Rules (No. 3) 2026",
+      "collection": "LegislativeInstrument",
+      "isPrincipal": true,
+      "isInForce": false,
+      "status": "Repealed"
+    }
+  },
+  "report_file": "reports/inventory_reconciliation.md"
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Capture current in-force Federal Register version metadata
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/pandaguo/lean-au-law
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/inventory_federal_register_current_versions.py --resume --max-pages 1000 --overlap 50 --off-peak-only
+TimeoutStartSec=infinity

@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T11:43:51.059505+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "15.4",
+      "title": "Extended geographical jurisdiction—category D",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "8815a3098080dbe9bb6dd3904d522a8f760454126c01cacacfb4a1bc19de46f5",
+      "excerpt_chars": 478,
+      "source_section_chars": 478,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:08d40ee6a57aafbae5b7516eb785714dd8425191152967cd8b50cfe78b7c0567",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 15 — Extended geographical jurisdiction / section 15.4 Extended geographical jurisdiction—category D",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2005.15,
+      "load_duration_ns": 138994089,
+      "total_duration_ns": 2004478315,
+      "prompt_tokens": 439,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 72707000,
+      "generated_tokens": 191,
+      "eval_duration_ns": 1711660000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, Schedule, Chapter 2, Part 2.7, Division 15, section 15.4\"],\n  \"conditions\": [\"law of the Commonwealth provides that this section applies to a particular offence\", \"offence applies regardless of location of conduct or result\"],\n  \"consequence\": [\"offence applies irrespective of where conduct or result occurs\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"expression offence is given an extended meaning by subsections 11.2(1) and 11.2A(1), section 11.3 and subsection 11.6(1)\"],\n  \"lean_model_sketch\": \"This section extends jurisdiction to offences where the Commonwealth law applies, regardless of conduct or result location. It relies on extended definitions of 'offence' from other subsections.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2005.15,
+          "prompt_tokens": 439,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 72707000,
+          "generated_tokens": 191,
+          "eval_duration_ns": 1711660000,
+          "load_duration_ns": 138994089,
+          "total_duration_ns": 2004478315,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, Schedule, Chapter 2, Part 2.7, Division 15, section 15.4\"],\n  \"conditions\": [\"law of the Commonwealth provides that this section applies to a particular offence\", \"offence applies regardless of location of conduct or result\"],\n  \"consequence\": [\"offence applies irrespective of where conduct or result occurs\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"expression offence is given an extended meaning by subsections 11.2(1) and 11.2A(1), section 11.3 and subsection 11.6(1)\"],\n  \"lean_model_sketch\": \"This section extends jurisdiction to offences where the Commonwealth law applies, regardless of conduct or result location. It relies on extended definitions of 'offence' from other subsections.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 439,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 191,
+    "prompt_eval_duration_ns_total": 72707000,
+    "eval_duration_ns_total": 1711660000,
+    "model_elapsed_ms_total": 2005.15,
+    "wall_elapsed_ms": 2005.23,
+    "wall_elapsed_ms_total": 2005.23
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

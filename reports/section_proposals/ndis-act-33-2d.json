@@ -1,0 +1,107 @@
+{
+  "created_at_utc": "2026-12-15T21:20:34.655748+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "extractor_version": 5,
+    "source_section_sha256": "840d5f01794326e206d7b983a1c5c39be00bec400311e0e7bd56333dbb0c201a",
+    "excerpt_sha256": "be27d3f6f40a5485e2bb5ff7054e1d9ebb29d0ce713af56847a9995193944afc",
+    "excerpt_chars": 1398,
+    "truncated": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "keep_alive": "-1",
+    "prompt_version": "statute-excerpt-json-v1"
+  },
+  "proposal_run": {
+    "model": "qwen3:8b",
+    "prompt_version": "statute-excerpt-json-v1",
+    "source_key": "national-disability-insurance-scheme-act-2013",
+    "version_id": "C2026C00517",
+    "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "provision": "33(2D)(b)-(e)",
+    "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+    "excerpt_sha256": "be27d3f6f40a5485e2bb5ff7054e1d9ebb29d0ce713af56847a9995193944afc",
+    "excerpt_chars": 1398,
+    "excerpt_truncated": false,
+    "elapsed_ms": 1926.19,
+    "prompt_tokens": 587,
+    "prompt_cached_tokens": null,
+    "prompt_eval_duration_ns": 106745000,
+    "generated_tokens": 169,
+    "eval_duration_ns": 1516868000,
+    "load_duration_ns": 140771714,
+    "total_duration_ns": 1919911037,
+    "done_reason": "stop",
+    "response_json_valid": true,
+    "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 33(2D)(b)-(e)\"],\n  \"conditions\": [\"funding periods must be no more than 12 months\", \"duration of funding periods may vary between periods\"],\n  \"consequence\": [\"no explicit sanctions or enforcement mechanisms mentioned\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits explicitly stated in the excerpt\", \"no mention of enforcement or sanctions\"],\n  \"unresolved_terms\": [\"'requirements determined under subsection (2E)' is not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt outlines rules for funding period durations and start dates, but does not establish sanctions, enforcement, or specific definitions for referenced terms.\"\n}",
+    "response_attempts": [
+      {
+        "prompt_variant": "primary",
+        "elapsed_ms": 1926.19,
+        "prompt_tokens": 587,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 106745000,
+        "generated_tokens": 169,
+        "eval_duration_ns": 1516868000,
+        "load_duration_ns": 140771714,
+        "total_duration_ns": 1919911037,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 33(2D)(b)-(e)\"],\n  \"conditions\": [\"funding periods must be no more than 12 months\", \"duration of funding periods may vary between periods\"],\n  \"consequence\": [\"no explicit sanctions or enforcement mechanisms mentioned\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits explicitly stated in the excerpt\", \"no mention of enforcement or sanctions\"],\n  \"unresolved_terms\": [\"'requirements determined under subsection (2E)' is not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt outlines rules for funding period durations and start dates, but does not establish sanctions, enforcement, or specific definitions for referenced terms.\"\n}"
+      }
+    ]
+  },
+  "review_status": "source reviewed and formalized in the reviewed-rule ledger and Lean model",
+  "limitations": [
+    "Local LLM output is a proposal, not legal authority or verification.",
+    "The subsection 2E instrument, its date requirements, actual dates, and conversions to ordinal days remain external inputs.",
+    "This is a selected formalization of section 33(2D), not a complete model of section 33 or the Act."
+  ],
+  "source_review": {
+    "reviewed_on": "2026-12-16",
+    "method": "Compared the bounded excerpt and modeled conditions against the complete subsection (2D) extracted from the local hash-verified compilation.",
+    "source_section_sha256": "840d5f01794326e206d7b983a1c5c39be00bec400311e0e7bd56333dbb0c201a",
+    "model_omissions": [
+      "The draft did not state that each first funding period must start on the day worked out under subsection (2E).",
+      "The draft omitted the requirement that each later whole-plan period starts immediately after the preceding period ends.",
+      "The draft omitted the same immediate-succession requirement within each support group.",
+      "The draft did not distinguish the extra subsection (2D)(c) permission for period durations to differ between support groups."
+    ],
+    "reviewed_model": [
+      "Separate whole-plan and per-group screens require the corresponding first-period start to match the subsection (2E) day and each subsequent period to start immediately after its predecessor.",
+      "Subsection (2D)(b)-(c) permits differing period durations; Lean examples accept six- and twelve-month periods both within a plan and across support groups, without requiring them to differ.",
+      "The twelve-month maximum is modeled separately; day adjacency is checked with inclusive ordinal-day intervals."
+    ],
+    "external_inputs": [
+      "The day determined under subsection (2E), actual dates, and date-to-ordinal classification remain inputs.",
+      "The content of the delegated instrument under subsection (2E) is not modeled in this increment."
+    ]
+  },
+  "formalization": {
+    "reviewed_rule_ids": [
+      "ndis_act_section_33_subsection_2d_d_whole_plan_schedule",
+      "ndis_act_section_33_subsection_2d_e_group_schedule"
+    ],
+    "lean_module": "LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean",
+    "build": "lake build passed (38 jobs)",
+    "axiom_audit": "8,532 public theorem declarations audited; no sorry, native_decide, or unapproved project axiom dependency."
+  }
+}

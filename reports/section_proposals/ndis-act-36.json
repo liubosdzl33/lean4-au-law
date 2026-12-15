@@ -1,0 +1,118 @@
+{
+  "created_at_utc": "2026-12-15T21:47:50.545627+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "extractor_version": 5,
+    "source_section_sha256": "3301b9e1f4b71606a3ceef96b0262f500172ebae94a29b0db7203d24f5cd4825",
+    "excerpt_sha256": "3301b9e1f4b71606a3ceef96b0262f500172ebae94a29b0db7203d24f5cd4825",
+    "excerpt_chars": 4301,
+    "truncated": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "keep_alive": "-1",
+    "prompt_version": "statute-excerpt-json-v1"
+  },
+  "proposal_run": {
+    "model": "qwen3:8b",
+    "prompt_version": "statute-excerpt-json-v1",
+    "source_key": "national-disability-insurance-scheme-act-2013",
+    "version_id": "C2026C00517",
+    "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "provision": "36",
+    "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+    "excerpt_sha256": "3301b9e1f4b71606a3ceef96b0262f500172ebae94a29b0db7203d24f5cd4825",
+    "excerpt_chars": 4301,
+    "excerpt_truncated": false,
+    "elapsed_ms": 2233.14,
+    "prompt_tokens": 1203,
+    "prompt_cached_tokens": null,
+    "prompt_eval_duration_ns": 250394000,
+    "generated_tokens": 194,
+    "eval_duration_ns": 1770033000,
+    "load_duration_ns": 141065236,
+    "total_duration_ns": 2226911898,
+    "done_reason": "stop",
+    "response_json_valid": true,
+    "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 36(1)-(5)\"],\n  \"conditions\": [\"Requests must be made in writing\", \"Requests for assessment or examination require reports in approved form\"],\n  \"consequence\": [\"Suspension of framework plan preparation if information is not received within 28 days\", \"CEO must make further request if non-compliance is deemed reasonable\"],\n  \"exceptions_or_limits\": [\"Period may be varied under Acts Interpretation Act 1901\", \"CEO must consider specific factors when determining reasonableness\"],\n  \"unresolved_terms\": [\"'Reasonable opportunity' is not defined\"],\n  \"lean_model_sketch\": \"The CEO can request info for assessments or plans. If info isn't received, the plan may be suspended. The CEO must consider reasonableness and may ask again.\"\n}",
+    "response_attempts": [
+      {
+        "prompt_variant": "primary",
+        "elapsed_ms": 2233.14,
+        "prompt_tokens": 1203,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 250394000,
+        "generated_tokens": 194,
+        "eval_duration_ns": 1770033000,
+        "load_duration_ns": 141065236,
+        "total_duration_ns": 2226911898,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 36(1)-(5)\"],\n  \"conditions\": [\"Requests must be made in writing\", \"Requests for assessment or examination require reports in approved form\"],\n  \"consequence\": [\"Suspension of framework plan preparation if information is not received within 28 days\", \"CEO must make further request if non-compliance is deemed reasonable\"],\n  \"exceptions_or_limits\": [\"Period may be varied under Acts Interpretation Act 1901\", \"CEO must consider specific factors when determining reasonableness\"],\n  \"unresolved_terms\": [\"'Reasonable opportunity' is not defined\"],\n  \"lean_model_sketch\": \"The CEO can request info for assessments or plans. If info isn't received, the plan may be suspended. The CEO must consider reasonableness and may ask again.\"\n}"
+      }
+    ]
+  },
+  "review_status": "source reviewed and selected subsection 36(1)-(5) rules formalized",
+  "limitations": [
+    "Local LLM output is a proposal, not legal authority or verification.",
+    "The subsection 33(3) time-variation rules, actual date calculations, legal/factual classifications and subsequent plan variation or reassessment remain outside the model.",
+    "This models selected section 36 rules from compilation C2026C00517; it is not a complete model of the NDIS Act."
+  ],
+  "source_review": {
+    "reviewed_on": "2026-12-16",
+    "method": "Compared the complete 4,301-character section extracted from the local hash-verified compilation against each encoded request route, trigger, exception and mandatory consequence.",
+    "source_section_sha256": "3301b9e1f4b71606a3ceef96b0262f500172ebae94a29b0db7203d24f5cd4825",
+    "model_omissions_or_errors": [
+      "The draft omitted all three purpose limits in subsection (1) and the reasonable-necessity limit on information requests to a participant or another person.",
+      "It omitted the participant-specific assessment route, the appropriately qualified examiner condition and the approved-form requirements for reports.",
+      "It generalized the 28-day period without limiting it to requests for the subsection (1)(a) assessment purpose; it also described suspension as optional, although subsection (3)(b)(i) makes it mandatory unless the reasonableness route applies.",
+      "It compressed but did not enumerate subsection (3A)(a)-(g), and omitted subsection (4)(a)-(c) written notice, effects on any other plan, and recommencement.",
+      "It omitted subsection (5)(b) reasonable opportunity and did not capture subsection (5)(a)’s permission to prepare or decide before all requested information is received."
+    ],
+    "reviewed_model": [
+      "Separate predicates cover the three request purposes and the allowed information, assessment and examination routes.",
+      "A written-request predicate and a 28-day minimum predicate are conditional on the correct subsection (1)(a) purpose.",
+      "Late nonreceipt requires suspension unless the CEO is satisfied noncompliance was reasonable, in which case a further request is required; a separate predicate checks all seven subsection (3A) factors.",
+      "Suspension predicates cover participant notice, effects on another plan until receipt, and recommencement when requested information later arrives.",
+      "The subsection (5)(b) predicate requires a reasonable opportunity without a wait-for-complete-information condition; a Lean witness demonstrates the early-action route."
+    ],
+    "external_inputs": [
+      "Purpose, reasonable necessity, report form, examiner qualification, receipt timing, reasonableness and factor classifications remain inputs.",
+      "Date arithmetic, the Acts Interpretation Act 1901 subsection 33(3) variation powers, and subsequent variation or reassessment after late information remain outside this increment."
+    ]
+  },
+  "formalization": {
+    "reviewed_rule_ids": [
+      "ndis_act_section_36_subsection_1_purpose_scope",
+      "ndis_act_section_36_subsection_2_request_content_routes",
+      "ndis_act_section_36_subsection_2a_written_request",
+      "ndis_act_section_36_subsection_3_paragraph_a_minimum_28_day_period",
+      "ndis_act_section_36_subsection_3_paragraph_b_nonreceipt_actions",
+      "ndis_act_section_36_subsection_3a_reasonableness_factors",
+      "ndis_act_section_36_subsection_4_paragraph_a_written_suspension_notice",
+      "ndis_act_section_36_subsection_4_paragraph_b_other_plan_suspension",
+      "ndis_act_section_36_subsection_4_paragraph_c_recommencement",
+      "ndis_act_section_36_subsection_5_paragraph_b_reasonable_opportunity"
+    ],
+    "lean_module": "LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean",
+    "build": "lake build passed (38 jobs)",
+    "axiom_audit": "8,698 public theorem declarations audited; no sorry, native_decide, or unapproved project axiom dependency."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T09:13:42.846039+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 3,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "11.2",
+      "title": "Complicity and common purpose",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "6a46fbfa9d5dd293066cae7966b4321727aeaadda9335f8c64d34f2c867b40b1",
+      "excerpt_chars": 1967,
+      "source_section_chars": 1967,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:9ca703b1c9c345b225d10ee2aba5d5f9bdf9273aa5dedd3f63c164e52daa05da",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.4 — Extensions of criminal responsibility / Division 11 / section 11.2 Complicity and common purpose",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2091.07,
+      "load_duration_ns": 131266327,
+      "total_duration_ns": 2090462771,
+      "prompt_tokens": 752,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 26462000,
+      "generated_tokens": 214,
+      "eval_duration_ns": 1928625000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, Schedule, Chapter 2, Part 2.4, Division 11, section 11.2\"],\n  \"conditions\": [\"conduct must have aided, abetted, counselled or procured the commission of the offence\", \"offence must have been committed by the other person\"],\n  \"consequence\": [\"person is taken to have committed that offence and is punishable accordingly\"],\n  \"exceptions_or_limits\": [\"person cannot be found guilty if they terminated involvement and took all reasonable steps to prevent the offence\", \"special liability provisions apply for determining guilt under subsection (1)\"],\n  \"unresolved_terms\": [\"'fault elements' are not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt defines complicity as aiding, abetting, counselling, or procuring an offence, with conditions on intent or recklessness. It outlines when a person may be held guilty, including exceptions for termination of involvement and application of special liability provisions.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2091.07,
+          "prompt_tokens": 752,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 26462000,
+          "generated_tokens": 214,
+          "eval_duration_ns": 1928625000,
+          "load_duration_ns": 131266327,
+          "total_duration_ns": 2090462771,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, Schedule, Chapter 2, Part 2.4, Division 11, section 11.2\"],\n  \"conditions\": [\"conduct must have aided, abetted, counselled or procured the commission of the offence\", \"offence must have been committed by the other person\"],\n  \"consequence\": [\"person is taken to have committed that offence and is punishable accordingly\"],\n  \"exceptions_or_limits\": [\"person cannot be found guilty if they terminated involvement and took all reasonable steps to prevent the offence\", \"special liability provisions apply for determining guilt under subsection (1)\"],\n  \"unresolved_terms\": [\"'fault elements' are not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt defines complicity as aiding, abetting, counselling, or procuring an offence, with conditions on intent or recklessness. It outlines when a person may be held guilty, including exceptions for termination of involvement and application of special liability provisions.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 752,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 214,
+    "prompt_eval_duration_ns_total": 26462000,
+    "eval_duration_ns_total": 1928625000,
+    "model_elapsed_ms_total": 2091.07,
+    "wall_elapsed_ms": 2091.16,
+    "wall_elapsed_ms_total": 2091.16
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

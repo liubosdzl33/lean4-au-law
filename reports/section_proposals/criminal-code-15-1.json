@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T11:17:19.682199+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 6000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "15.1",
+      "title": "Extended geographical jurisdiction—category A",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "56a11f41d58cfad508455199e25dcd0ad45ffe5cf13b1849f264275bad0bbf12",
+      "excerpt_chars": 4340,
+      "source_section_chars": 4340,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:71bf7c70b63b4c1339df1b85b28ce2d78b13765cc7d01d526e44a4af90f8e13e",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 15 — Extended geographical jurisdiction / section 15.1 Extended geographical jurisdiction—category A",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2436.44,
+      "load_duration_ns": 135729749,
+      "total_duration_ns": 2435824799,
+      "prompt_tokens": 1282,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 263315000,
+      "generated_tokens": 213,
+      "eval_duration_ns": 1947232000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 15 — Extended geographical jurisdiction / section 15.1\"],\n  \"conditions\": [\"Conduct occurs wholly or partly in Australia or on Australian aircraft/ship\", \"Result of conduct occurs wholly or partly in Australia or on Australian aircraft/ship\"],\n  \"consequence\": [\"Person does not commit the offence unless conditions are met\"],\n  \"exceptions_or_limits\": [\"Defence for primary offence if no corresponding foreign law\", \"Defence for ancillary offence if no corresponding foreign law\"],\n  \"unresolved_terms\": [\"'Ancillary offence' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"This section extends jurisdiction for certain offences if conduct or its effects occur in Australia or on Australian vessels, but excludes cases where no corresponding foreign law exists.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2436.44,
+          "prompt_tokens": 1282,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 263315000,
+          "generated_tokens": 213,
+          "eval_duration_ns": 1947232000,
+          "load_duration_ns": 135729749,
+          "total_duration_ns": 2435824799,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 15 — Extended geographical jurisdiction / section 15.1\"],\n  \"conditions\": [\"Conduct occurs wholly or partly in Australia or on Australian aircraft/ship\", \"Result of conduct occurs wholly or partly in Australia or on Australian aircraft/ship\"],\n  \"consequence\": [\"Person does not commit the offence unless conditions are met\"],\n  \"exceptions_or_limits\": [\"Defence for primary offence if no corresponding foreign law\", \"Defence for ancillary offence if no corresponding foreign law\"],\n  \"unresolved_terms\": [\"'Ancillary offence' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"This section extends jurisdiction for certain offences if conduct or its effects occur in Australia or on Australian vessels, but excludes cases where no corresponding foreign law exists.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1282,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 213,
+    "prompt_eval_duration_ns_total": 263315000,
+    "eval_duration_ns_total": 1947232000,
+    "model_elapsed_ms_total": 2436.44,
+    "wall_elapsed_ms": 2436.53,
+    "wall_elapsed_ms_total": 2436.53
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

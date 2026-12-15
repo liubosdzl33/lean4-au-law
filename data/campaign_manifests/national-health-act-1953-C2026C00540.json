@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-15",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "national-health-act-1953",
+      "title": "National Health Act 1953",
+      "series_id": "C1953A00095",
+      "version_id": "C2026C00540",
+      "version_date": "2026-12-03",
+      "status": "inForce",
+      "status_as_at": "2026-12-15",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub",
+      "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

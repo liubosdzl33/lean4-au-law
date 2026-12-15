@@ -1,0 +1,77 @@
+{
+  "checked_at_melbourne": "2026-12-15T01:21:58.846169+11:00",
+  "jurisdiction": "Victoria",
+  "publisher": "Office of the Chief Parliamentary Counsel Victoria",
+  "source_terms_url": "https://www.legislation.vic.gov.au/copyright",
+  "scope": "metadata-only current in-force listing; no legislation text",
+  "law_text_downloaded": false,
+  "collections": [
+    {
+      "collection": "Acts in force",
+      "source_url": "https://www.legislation.vic.gov.au/in-force/acts",
+      "expected_records": 826,
+      "expected_pages": 21,
+      "scans": [
+        {
+          "pass": "first_scan",
+          "page_count": 21,
+          "record_count": 826,
+          "distinct_url_count": 826,
+          "canonical_metadata_sha256": "b08f37f58f34409078b4d6de15cee8cf723a27b4c93ad945b3e956d2c069bd82",
+          "capture_file_mtime_utc_range": [
+            "2026-12-14T13:52:24.783580+00:00",
+            "2026-12-14T13:53:51.408848+00:00"
+          ]
+        },
+        {
+          "pass": "second_scan",
+          "page_count": 21,
+          "record_count": 826,
+          "distinct_url_count": 826,
+          "canonical_metadata_sha256": "b08f37f58f34409078b4d6de15cee8cf723a27b4c93ad945b3e956d2c069bd82",
+          "capture_file_mtime_utc_range": [
+            "2026-12-14T13:58:17.309361+00:00",
+            "2026-12-14T13:59:22.043404+00:00"
+          ]
+        }
+      ],
+      "same_records": true
+    },
+    {
+      "collection": "Statutory rules in force",
+      "source_url": "https://www.legislation.vic.gov.au/in-force/statutory-rules",
+      "expected_records": 470,
+      "expected_pages": 12,
+      "scans": [
+        {
+          "pass": "first_scan",
+          "page_count": 12,
+          "record_count": 470,
+          "distinct_url_count": 470,
+          "canonical_metadata_sha256": "35ad6efab6a0c585f2566f7a18232cef6cafc10fa243efda2aa1e4dd0e963842",
+          "capture_file_mtime_utc_range": [
+            "2026-12-14T13:54:12.235489+00:00",
+            "2026-12-14T13:54:50.643198+00:00"
+          ]
+        },
+        {
+          "pass": "second_scan",
+          "page_count": 12,
+          "record_count": 470,
+          "distinct_url_count": 470,
+          "canonical_metadata_sha256": "35ad6efab6a0c585f2566f7a18232cef6cafc10fa243efda2aa1e4dd0e963842",
+          "capture_file_mtime_utc_range": [
+            "2026-12-14T14:11:47.937638+00:00",
+            "2026-12-14T14:12:28.197467+00:00"
+          ]
+        }
+      ],
+      "same_records": true
+    }
+  ],
+  "record_count": 1296,
+  "status": "pass",
+  "errors": [],
+  "local_capture_file": ".firecrawl/victoria_inventory_snapshot_2026-12-15.json",
+  "reuse_note": "For this local personal research workflow only. The source site states that authorized electronic legislation is for personal use and restricts reproduction. Check permission before publishing or redistributing the catalogue or source text."
+}

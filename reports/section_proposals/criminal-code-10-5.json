@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T08:49:52.281896+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 4,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "10.5",
+      "title": "Lawful authority",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "ba08e8d63bb78b721feb50bf181fa85c005a9de7b912e9ae96089a609805a80a",
+      "excerpt_chars": 158,
+      "source_section_chars": 158,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:6beb7ff7f58fa16ea8e5e8d996cd48b0ac32400d5c31a066f60484581368ecfb",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 10 — Circumstances involving external factors / section 10.5 Lawful authority",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2000.21,
+      "load_duration_ns": 139115111,
+      "total_duration_ns": 1999628252,
+      "prompt_tokens": 368,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 50809000,
+      "generated_tokens": 196,
+      "eval_duration_ns": 1748575000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 10 — Circumstances involving external factors / section 10.5 Lawful authority\"],\n  \"conditions\": [\"Conduct constituting the offence is justified or excused by or under a law\", \"The person is not criminally responsible\"],\n  \"consequence\": [\"No criminal responsibility for the offence\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'justified or excused by or under a law'\"],\n  \"lean_model_sketch\": \"Section 10.5 excuses criminal responsibility if conduct is justified or excused by law. It does not establish which laws qualify or how justification is determined.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2000.21,
+          "prompt_tokens": 368,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 50809000,
+          "generated_tokens": 196,
+          "eval_duration_ns": 1748575000,
+          "load_duration_ns": 139115111,
+          "total_duration_ns": 1999628252,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 10 — Circumstances involving external factors / section 10.5 Lawful authority\"],\n  \"conditions\": [\"Conduct constituting the offence is justified or excused by or under a law\", \"The person is not criminally responsible\"],\n  \"consequence\": [\"No criminal responsibility for the offence\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'justified or excused by or under a law'\"],\n  \"lean_model_sketch\": \"Section 10.5 excuses criminal responsibility if conduct is justified or excused by law. It does not establish which laws qualify or how justification is determined.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 368,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 196,
+    "prompt_eval_duration_ns_total": 50809000,
+    "eval_duration_ns_total": 1748575000,
+    "model_elapsed_ms_total": 2000.21,
+    "wall_elapsed_ms": 2000.3,
+    "wall_elapsed_ms_total": 2000.3
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

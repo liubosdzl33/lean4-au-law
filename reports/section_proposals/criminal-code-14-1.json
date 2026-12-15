@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T11:07:27.567666+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "14.1",
+      "title": "Standard geographical jurisdiction",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "cc6119206a106dd78d7fad3609c4779e369c726bf259feaa2fdf9cdfd08460fe",
+      "excerpt_chars": 4129,
+      "source_section_chars": 4129,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:03095dcfe42c182ef4eec51c00203df307ba7e96cc2e8a17e42a1bfe8f18bb46",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 14 — Standard geographical jurisdiction / section 14.1 Standard geographical jurisdiction",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2205.39,
+      "load_duration_ns": 138284639,
+      "total_duration_ns": 2204682862,
+      "prompt_tokens": 1222,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 252128000,
+      "generated_tokens": 193,
+      "eval_duration_ns": 1764425000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 14 — Standard geographical jurisdiction / section 14.1\"],\n  \"conditions\": [\"conduct occurs wholly or partly in Australia\", \"result of conduct occurs wholly or partly in Australia\"],\n  \"consequence\": [\"person does not commit the offence\"],\n  \"exceptions_or_limits\": [\"defence for primary offence in foreign country\", \"defence for ancillary offence in foreign country\"],\n  \"unresolved_terms\": [\"corresponds to the first ‑ mentioned offence\"],\n  \"lean_model_sketch\": \"Section 14.1 defines when an offence is committed based on geographical location, with defences for primary and ancillary offences occurring entirely outside Australia.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2205.39,
+          "prompt_tokens": 1222,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 252128000,
+          "generated_tokens": 193,
+          "eval_duration_ns": 1764425000,
+          "load_duration_ns": 138284639,
+          "total_duration_ns": 2204682862,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.7 — Geographical jurisdiction / Division 14 — Standard geographical jurisdiction / section 14.1\"],\n  \"conditions\": [\"conduct occurs wholly or partly in Australia\", \"result of conduct occurs wholly or partly in Australia\"],\n  \"consequence\": [\"person does not commit the offence\"],\n  \"exceptions_or_limits\": [\"defence for primary offence in foreign country\", \"defence for ancillary offence in foreign country\"],\n  \"unresolved_terms\": [\"corresponds to the first ‑ mentioned offence\"],\n  \"lean_model_sketch\": \"Section 14.1 defines when an offence is committed based on geographical location, with defences for primary and ancillary offences occurring entirely outside Australia.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1222,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 193,
+    "prompt_eval_duration_ns_total": 252128000,
+    "eval_duration_ns_total": 1764425000,
+    "model_elapsed_ms_total": 2205.39,
+    "wall_elapsed_ms": 2205.47,
+    "wall_elapsed_ms_total": 2205.47
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

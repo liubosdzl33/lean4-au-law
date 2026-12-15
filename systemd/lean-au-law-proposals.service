@@ -1,0 +1,18 @@
+[Unit]
+Description=Lean AU law local proposal queue
+After=default.target
+StartLimitIntervalSec=15min
+StartLimitBurst=5
+OnSuccess=lean-au-law-model-matrix.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pandaguo/lean-au-law
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/run_manifest_proposals.py --model qwen3:8b --batch-size 25 --keep-alive=-1
+Restart=on-failure
+RestartSec=30s
+KillSignal=SIGTERM
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

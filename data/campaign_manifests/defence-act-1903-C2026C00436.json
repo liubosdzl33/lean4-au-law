@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-15",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "defence-act-1903",
+      "title": "Defence Act 1903",
+      "series_id": "C1903A00020",
+      "version_id": "C2026C00436",
+      "version_date": "2026-09-29",
+      "status": "inForce",
+      "status_as_at": "2026-12-15",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub",
+      "sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

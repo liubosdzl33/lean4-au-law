@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T08:56:57.071516+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 4,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "11.1",
+      "title": "Attempt",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "fd667f3af66eb1c781f189ca117502343358c63d8fa50c1b67fc15d0361cab08",
+      "excerpt_chars": 1645,
+      "source_section_chars": 1645,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:95a7364fa4206f1db9758161e44eaf9dbd6df2491b8c77f4ed75618b68c93d21",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.4 — Extensions of criminal responsibility / Division 11 / section 11.1 Attempt",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2261.78,
+      "load_duration_ns": 138500389,
+      "total_duration_ns": 2261129567,
+      "prompt_tokens": 678,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 130257000,
+      "generated_tokens": 216,
+      "eval_duration_ns": 1948265000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.4 — Extensions of criminal responsibility / Division 11 / section 11.1 Attempt\"],\n  \"conditions\": [\"Conduct must be more than merely preparatory\", \"Intention and knowledge are required for each physical element\"],\n  \"consequence\": [\"Attempted offence is punishable as if completed\", \"Cannot be charged with completed offence after conviction for attempt\"],\n  \"exceptions_or_limits\": [\"Attempt to commit complicity-related offences is not an offence\", \"Defences and limitations apply to attempt as they do to the completed offence\"],\n  \"unresolved_terms\": [\"'More than merely preparatory' is a question of fact\"],\n  \"lean_model_sketch\": \"Attempt is treated as a completed offence with intent and knowledge. Exceptions exist for complicity-related attempts. Defences apply as for the completed offence.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2261.78,
+          "prompt_tokens": 678,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 130257000,
+          "generated_tokens": 216,
+          "eval_duration_ns": 1948265000,
+          "load_duration_ns": 138500389,
+          "total_duration_ns": 2261129567,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.4 — Extensions of criminal responsibility / Division 11 / section 11.1 Attempt\"],\n  \"conditions\": [\"Conduct must be more than merely preparatory\", \"Intention and knowledge are required for each physical element\"],\n  \"consequence\": [\"Attempted offence is punishable as if completed\", \"Cannot be charged with completed offence after conviction for attempt\"],\n  \"exceptions_or_limits\": [\"Attempt to commit complicity-related offences is not an offence\", \"Defences and limitations apply to attempt as they do to the completed offence\"],\n  \"unresolved_terms\": [\"'More than merely preparatory' is a question of fact\"],\n  \"lean_model_sketch\": \"Attempt is treated as a completed offence with intent and knowledge. Exceptions exist for complicity-related attempts. Defences apply as for the completed offence.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 678,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 216,
+    "prompt_eval_duration_ns_total": 130257000,
+    "eval_duration_ns_total": 1948265000,
+    "model_elapsed_ms_total": 2261.78,
+    "wall_elapsed_ms": 2261.87,
+    "wall_elapsed_ms_total": 2261.87
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

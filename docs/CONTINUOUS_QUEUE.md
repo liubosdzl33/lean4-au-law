@@ -1,0 +1,321 @@
+# Continuous local proposal queue
+
+**Snapshot:** 16 December 2026, 01:32 AEDT. The persistent queue uses one
+installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
+intake and proposal worker; it does not approve legal interpretations or mark
+law as formally verified.
+
+## Current queue and operation
+
+The campaign inbox is [`data/campaign_manifests/`](../data/campaign_manifests/).
+It contains 25 pinned source versions across 14 manifests. The 14:15 offline
+v4 coverage audit verified all 25 cached source hashes, extracted 27,250
+provision candidates, and matched every candidate to a valid proposal identity.
+It found zero missing proposals, 2,468 valid drafts based on truncated
+3,000-character excerpts, and zero source or report issues. Taxation
+Administration Act `C2026C00516` completed at 1,261/1,261 after a malformed
+section 15-15 response was recovered by a schema-constrained compact retry.
+All 25 queue jobs are proposal-complete. The enabled service remains active
+and watching for new manifests; at 14:15 Qwen3 8B was resident on the RTX 3080
+(5.6 GB, 100% GPU, 8,192-token
+context, keep-alive forever). These are proposal drafts, not source review or
+Lean coverage.
+
+At 23:46 AEDT, a live check confirmed the queue service was active with zero
+restarts and exit status 0. Qwen3 8B remained resident on the RTX 3080 at 100%
+GPU placement; utilization was 0%, with 7,521 MiB of 10,240 MiB in use. The
+worker is idle while it waits for new pinned manifests. The latest measured
+proposal batch remains the 23:42 section 70.1 and 70.2A run: 2,626 prompt
+tokens, 393 generated tokens, and 4.581 seconds total. Cached-token counts
+were unavailable.
+
+At 00:37 AEDT on 16 December, the queue service remained active with zero
+restarts and exit status 0. Qwen3 8B remained resident indefinitely on the RTX
+3080 at 100% GPU placement; compute was 4%, with 7,518 MiB of 10,240 MiB in
+use. The latest proposal batch, sections 70.5B and 70.6, used 736 prompt tokens
+and generated 330 in 3.361 seconds wall time at 00:31; cached-token counts were
+unavailable. The proposals required source review before the three formulas
+were added to the Lean ledger. The queue waits for manifested sources and does
+not perform source review or Lean generation automatically.
+
+At 01:32 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B remained resident indefinitely at 100% GPU placement; the RTX 3080
+was at 0% utilization with 7,504 MiB of 10,240 MiB in use. The section 71.8
+proposal used 669 prompt tokens and 209 generated tokens in 2.183 seconds. The
+worker handles proposals only; the six reviewed rules were added through the
+source-hash and Lean workflow.
+
+At 01:04 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B was resident indefinitely at 100% GPU placement on the RTX 3080;
+GPU utilization was 0%, with 7,504 MiB of 10,240 MiB in use. The separate
+sections 71.4-71.5 proposal run used 1,055 prompt tokens and 305 generated
+tokens in 3.273 seconds wall time. The worker remains a proposal intake; the
+six reviewed formulas and penalty tiers were added through the explicit source
+review and Lean-generation steps.
+
+At 00:51 AEDT, the queue was active with zero restarts and exit status 0.
+Qwen3 8B was resident indefinitely at 100% GPU placement on the RTX 3080;
+utilization was 0%, with 7,494 MiB of 10,240 MiB in use while the queue
+awaited manifests. A local proposal batch for sections 71.2-71.3 used 979
+prompt and 270 generated tokens in 2.919 seconds wall time at 00:43. The
+reviewed rules were added separately after source comparison and Lean review.
+
+At 22:56 AEDT on 15 December, the enabled campaign service was active with zero systemd restarts and exit status 0. Qwen3 8B remained resident indefinitely and fully on the RTX 3080; GPU utilization was 0%, with 7,550 MiB of 10,240 MiB in use. The worker is waiting for new pinned manifests. Four complete sections 16.1-16.4 proposals used 1,913 prompt tokens and generated 766 tokens in 7.868 seconds; local queueing still stops at proposal generation.
+
+At 23:10 AEDT, the service was still active with zero restarts and exit status
+0. Qwen3 8B remained resident indefinitely at 100% GPU placement; the RTX 3080
+reported 4% utilization and 7,504 MiB of 10,240 MiB in use. Two complete
+Criminal Code proposals for sections 70.2 and 70.5 used 1,458 prompt tokens
+and generated 431 tokens in 4.517 seconds. Cached-token counts were not
+reported. The queue remains an intake and proposal worker; source review and
+Lean validation are separate stages.
+
+At 18:39 AEDT, a fresh check again found the service active with zero
+restarts and exit status 0. Qwen3 8B remained resident indefinitely on the
+RTX 3080 at 100% GPU placement; compute was idle at 0%, with 7,504 MiB of
+10,240 MiB in use. The Federal Register metadata-refresh timer was enabled,
+but the proposal worker still waits for validated manifests to be added to its
+inbox.
+
+At 19:25 AEDT, the user service was still active with zero restarts and exit
+status 0. Qwen3 8B remained resident indefinitely and 100% on the RTX 3080;
+GPU compute was idle at 0%, with 7,504 MiB of 10,240 MiB in use. The proposal
+worker was waiting for another source manifest. A separate, serialized local
+Qwen request for Criminal Code section 9.1 used `keep_alive=-1`; it processed
+480 prompt tokens and generated 155 tokens in 1.676 seconds. Prompt evaluation
+took 0.092 seconds and generation 1.393 seconds. The response did not include a
+cached-token count. Its output remained a proposal and required source review
+before the checked rules were updated.
+
+At 19:45 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B was still resident indefinitely and 100% on the RTX 3080; GPU
+compute was idle at 0%, with 7,504 MiB of 10,240 MiB in use. Two serialized,
+hash-pinned proposal batches for Criminal Code sections 9.2-9.5 and 10.1-10.4
+made eight local Qwen3 calls. Together they used 3,994 prompt tokens and
+generated 1,521 tokens in 15.683 seconds. Ollama reported 0.631 seconds of
+prompt evaluation, 13.670 seconds of generation, and 1.052 seconds cumulative
+load duration. The model remained resident after the calls; cached-token
+counts were unavailable, so legal-text prefix reuse cannot be measured from
+these responses.
+
+At 20:09 AEDT, the user service was still active with zero restarts and exit
+status 0. Qwen3 8B remained resident indefinitely at 100% GPU placement; the
+RTX 3080 was idle at 0% compute with 7,504 MiB of 10,240 MiB in use while the
+worker waited for pinned manifests. The serialized section 11.1 proposal used
+`keep_alive=-1`, 678 prompt tokens, and 216 generated tokens in 2.262 seconds.
+Ollama reported 0.130 seconds of prompt evaluation, 1.948 seconds of
+generation, and 0.139 seconds of model-load duration; the cache-token count was
+unavailable. The subsequent source review, Lean generation, and axiom audit
+remain explicit steps outside the proposal worker.
+
+At 20:18 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B stayed resident indefinitely at 100% GPU placement; the RTX 3080
+was at 0% compute with 7,505 MiB of 10,240 MiB in use. The serialized §11.2
+proposal used 752 prompt tokens and generated 214 tokens in 2.091 seconds,
+with 0.027 seconds prompt evaluation and 0.131 seconds reported model-load
+duration. It used `keep_alive=-1`; cached-token counts were unavailable. The
+worker remains a proposal intake, with source review and Lean generation
+performed as separate steps.
+
+At 20:29 AEDT, the service was active with zero restarts and exit status 0.
+Qwen3 8B remained resident indefinitely at 100% GPU placement; the RTX 3080
+was idle at 0% compute with 7,504 MiB of 10,240 MiB in use. The serialized
+§11.2A proposal used 928 prompt tokens and generated 155 tokens in 1.786
+seconds, with 0.175 seconds of prompt evaluation and 0.142 seconds reported
+model-load duration. Cached-token counts were unavailable; source review and
+Lean generation remain separate from this warm-model proposal worker.
+
+At 20:33 AEDT, a fresh health check found the service still active with zero
+restarts and exit status 0. The queue state held 25 current v4 jobs marked
+`proposal_complete`, 24 superseded v3 records, and no manifest errors. Qwen3
+8B remained resident indefinitely at 100% GPU placement; the RTX 3080 was idle
+at 0% compute with 7,504 MiB of 10,240 MiB in use. The worker continued its
+60-second inbox scan while awaiting new manifests. This confirms the current
+proposal service is alive and resumable; the national intake and human review
+gates remain outside it.
+
+At 20:49 AEDT, the service was still active with zero restarts and exit status
+0. Qwen3 8B remained resident indefinitely on the RTX 3080; the GPU was idle at
+0% compute with 7,504 MiB of 10,240 MiB in use. Two separately locked local
+proposals for Criminal Code sections 11.3 and 11.4 used 409/809 prompt tokens
+and generated 186/219 tokens in 1.931/2.318 seconds. The worker remained
+available for additional manifested sources.
+
+At 22:03 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B was resident on the RTX 3080 at 100% GPU placement; compute was
+idle at 0%, with 7,504 MiB of 10,240 MiB used while the watcher awaited new
+manifests. A separately locked six-provision proposal for Criminal Code
+sections 13.1-13.6 used 2,519 prompt and 1,134 generated tokens in 11.506
+seconds; all six responses were valid JSON, but cached-token counts were not
+reported. Those proposals were manually source-reviewed before fourteen
+formulas entered the reviewed-rule ledger. The 38-job Lean build and 4,204-
+declaration axiom audit passed. The watcher remains at proposal intake and
+does not perform the legal-review or Lean-generation steps automatically.
+
+At 22:14 AEDT, Qwen3 8B remained resident at 100% GPU placement with 7,504
+MiB in use and 0% GPU compute while the campaign watcher awaited manifests.
+A separate local proposal for the complete 4,129-character Criminal Code
+section 14.1 used 1,222 prompt and 193 generated tokens in 2.205 seconds;
+cached-token counts were unavailable. Seven manually source-reviewed formulas
+now cover the section's application rules, geographic routes, and foreign
+defences. The 38-job build and 4,290-declaration axiom audit passed. The
+proposal service still stops before source review, rule generation, and Lean
+validation.
+
+At 22:22 AEDT, Qwen3 8B remained resident on the GPU while the watcher waited
+for manifests. The complete 4,340-character Criminal Code section 15.1
+proposal used 1,282 prompt and 213 generated tokens in 2.436 seconds; cached
+tokens were unavailable. Seven manually source-reviewed formulas now model
+category A jurisdiction and its distinct foreign-country defences. The
+38-job Lean build and 4,375-declaration axiom audit passed. Queue intake still
+does not perform these review and verification steps.
+
+Extractor v5 is available as an explicit opt-in and stops EPUB provision
+blocks at the compilation's `ENotes` heading. The standing campaign remains on
+v4, preserving its completed job identities. The manifest runner can use v5 in
+the separate `manifest_queue_v5` checkpoint directory; Evidence Act Dictionary
+section 11 uses v5 because the older extraction included endnotes.
+
+For the section 15-15 recovery, the malformed primary call and valid retry
+took 4.94 seconds combined. The retry used 680 prompt tokens and generated 252
+tokens; Ollama reported about 0.128 seconds of load time for that request.
+The resident-model check after completion still showed Qwen3 on the GPU. This
+fallback improves JSON recovery, while its extra prompt evaluation remains
+measurable work.
+The per-title audit is in
+[`../reports/campaign_coverage_audit.md`](../reports/campaign_coverage_audit.md).
+Source hashes, versions, and six unresolved current-version rows are documented in
+[`COMMONWEALTH_SOURCE_INTAKE.md`](COMMONWEALTH_SOURCE_INTAKE.md).
+
+The service is enabled in the lingering user systemd manager and now runs
+extractor version 4. On each start, its `ExecStartPre` runs
+[`warm_local_model.py`](../tools/warm_local_model.py), waits up to five minutes
+for Ollama, loads Qwen3, and evaluates the fixed prompt prefix used by the
+proposal worker. At 16:39, the startup call reported an Ollama
+`load_duration` of 0.129 seconds, 0.011 seconds for prompt evaluation, and
+0.149 seconds total. This was a warm-run measurement, not a cold reboot load.
+`ollama
+ps` then confirmed `keep_alive=-1`, 100% GPU placement, and the 8,192-token
+context. Because the user manager has `Linger=yes`, this preload also runs
+after reboot. The warm-up takes the same shared model lock as the proposal
+queues and benchmark, so it does not overlap another local-model workload.
+Exact cache-token counts are still unavailable; the source-specific legal text
+must be evaluated for each new provision.
+
+The worker uses one Qwen3 process and polls the inbox every 60
+seconds when idle. It processes one
+source version per scan and re-scans immediately after each source completes,
+so manifests added during a long job join the warm-model queue promptly. A job
+identity includes the
+source key, version, source hash, model tag, parser version, excerpt limit, and
+prompt version. When the shared prompt changes, increment
+`PROMPT_VERSION` in `tools/benchmark_local.py` so the worker does not treat an
+older draft as a response to the new prompt. Each source version gets its own
+report directory and durable state entry in
+`reports/campaign_queue_state.json`. The proposal runner checkpoints each
+provision; after interruption, the worker resumes from the first missing or
+invalid response. A malformed primary JSON response gets one compact,
+JSON-schema-constrained recovery request; both raw responses and usage metrics
+are retained. If recovery also fails, the checkpoint remains intact and the
+service schedules its normal retry. Operational failures back off from five minutes to a maximum
+of six hours and then retry. Invalid or unsupported manifests remain visible
+in the state file and journal until corrected. A source that parses to zero
+provision headings receives `parser_review_required`; the queue does not mark
+an empty parse proposal-complete.
+
+One shared file lock serializes the campaign worker, existing manifest queues,
+one-off proposal calls, and the installed-model matrix. This prevents a
+benchmark from unloading Qwen3 while a production batch is running. The worker
+processes one source version at a time and uses `keep_alive=-1`, so model
+weights stay resident across jobs and idle periods. After a machine restart,
+the startup hook loads the model once and primes the shared prompt prefix;
+subsequent source jobs avoid another weight load. Stop the user service and
+run `ollama stop qwen3:8b` if the GPU is needed for other work; starting the
+service again will warm the model.
+
+```sh
+systemctl --user status lean-au-law-campaign-queue.service
+journalctl --user -u lean-au-law-campaign-queue.service -f
+ollama ps
+```
+
+The service is enabled under the lingering user manager, so it starts after
+reboot and continues after logout. To stop it, run
+`systemctl --user stop lean-au-law-campaign-queue.service`; to resume it, run
+`systemctl --user start lean-au-law-campaign-queue.service`.
+
+A separate enabled timer refreshes the Federal Register's current in-force
+version metadata daily at 03:15 Melbourne time. The resumable crawler applies
+the Register's 10-second request minimum. It only updates metadata; newly seen
+versions still need their official rendition identified, retrieved,
+hash-pinned, parsed, and reviewed before becoming model jobs. See
+[`FEDERAL_VERSION_INVENTORY.md`](FEDERAL_VERSION_INVENTORY.md).
+
+## Model and prefill measurements
+
+In the measured Qwen3 8B baseline (22,682 valid response rows in the selected
+checkpoints), the
+weighted mean was 2.284 seconds per call: 0.308 seconds of prompt evaluation
+and 1.673 seconds of generation. The runs used 13,620,515 prompt tokens and
+3,606,604 generated tokens. The latest v4 audit found 27,250 valid proposal
+identities across the current 25-source cohort, with 2,468 drafts based on
+truncated excerpts. The saved responses omit the cached-token count.
+`keep_alive=-1` avoids
+repeated weight loads across queued sources; it does not eliminate evaluation
+of each unique statutory excerpt. The latest audit counts 2,468 valid drafts
+marked `excerpt_truncated` because their extracted provision exceeds
+the current 3,000-character prompt limit. Those model responses only saw a
+prefix and are not complete provision inputs. Ollama exposes load, prompt-cache,
+prompt-evaluation, and generation counters in its
+[chat API](https://docs.ollama.com/api/chat), and documents model residency
+through [`keep_alive`](https://docs.ollama.com/faq).
+
+For this measured cohort, prompt evaluation accounts for about 13.5% of mean
+wall time, while generation accounts for about 73%. Eliminating every observed
+prefill would therefore have a limited average speed benefit; long provisions
+may differ. Keep the shared prompt prefix stable. The installed API omitted
+`prompt_eval_cached_count`. A synthetic probe on 15 December used a shared
+4,842-token prefix. Prompt evaluation fell from 1.150 seconds on the first
+request to 0.020 seconds on the next. Across eight further requests, mean prompt
+evaluation was 0.023 seconds (median 0.021 seconds). This is consistent with
+prefix reuse, but the synthetic prompt does not establish cache savings for
+legal documents. New statutory text still must be evaluated at least once. See
+[`../reports/local_prefix_reuse_probe_2026-12-15.json`](../reports/local_prefix_reuse_probe_2026-12-15.json).
+
+The Family Law batch used 413,074 prompt and 111,098 generated tokens over
+1,329.3 seconds (1.846 seconds per request), with 0.204 seconds mean prompt
+evaluation and 1.469 seconds mean generation. The Electoral Act batch used
+388,179 prompt and 107,258 generated tokens over 1,295.7 seconds (1.975
+seconds per request), with 0.220 seconds mean prompt evaluation and 1.580
+seconds mean generation. Both had zero invalid JSON; the cached-token count
+was not returned. At 09:56, the Defence Act batch had 44/438 proposals, all valid. Qwen3
+was resident on the RTX 3080, fully offloaded to GPU with an 8,192-token
+context and `Forever` residency. NVIDIA reported 7,508 MiB used out of 10,240
+MiB and 98% compute utilization during generation.
+
+The ten-source, 14-model matrix finished at 07:09 AEDT: 13 model tags returned
+ten syntactically valid JSON samples, while DeepSeek R1 7B returned none after
+30 invalid-JSON attempts. Thus 130 of 140 model/source pairs had parseable
+JSON. JSON parsing is not strict schema validation or legal fidelity. The
+reports contain no Luna Usage session or usage export, so there is no measured
+Luna comparison.
+
+## Formalization gate and remaining scope
+
+The worker ends at `proposal_complete`. The next stages stay separate:
+
+`source reviewed → reviewed rule recorded → deterministic Lean generated →
+Lean build and axiom audit → semantic review complete`
+
+Only a source-reviewed rule can enter the existing reviewed-rule generator. A
+build proves the generated proposition inside Lean; source review checks that
+proposition against the pinned law. The continuous proposal service cannot
+complete that review gate on its own.
+
+The current inbox is not the full Australian corpus. National source discovery,
+complete inventories for all nine jurisdictions, point-in-time versions,
+parser coverage, and scope decisions for historical, Gazette, local-government,
+and future publications remain necessary before the worker can have a complete
+legal backlog. See [`ALL_LAWS_CAMPAIGN.md`](ALL_LAWS_CAMPAIGN.md) and
+[`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for the campaign acceptance
+standard and workload scenarios.

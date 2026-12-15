@@ -1,0 +1,13 @@
+[Unit]
+Description=Lean AU law Federal Register inventory count and independent scan reconciliation
+OnSuccess=lean-au-law-inventory-notifiableinstrument.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=/home/pandaguo/lean-au-law
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/reconcile_inventory_pair.py
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group

@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T18:41:30.942711+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "72.36",
+      "title": "Definitions",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "52bbae12a48538ef7c045a412945f9c1bb595cba6083901be148fb1c56747e3d",
+      "excerpt_chars": 3658,
+      "source_section_chars": 3658,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:30b53fedf4cb7a9d724850c715c05e6bea298689f068effc6e878f9191588a42",
+      "locator": "Schedule — The Criminal Code / Chapter 4 — The integrity and security of the international community and foreign governments / Subdivision B—Plastic explosives / section 72.36 Definitions",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1847.24,
+      "load_duration_ns": 133695692,
+      "total_duration_ns": 1846545063,
+      "prompt_tokens": 1137,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 219301000,
+      "generated_tokens": 155,
+      "eval_duration_ns": 1417330000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule / Chapter 4 / Subdivision B—Plastic explosives / section 72.36 Definitions\"],\n  \"conditions\": [\"Definitions apply to this Subdivision\", \"Convention on the Marking of Plastic Explosives includes amendments binding Australia\"],\n  \"consequence\": [\"No direct legal consequence stated\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits mentioned\"],\n  \"unresolved_terms\": [\"'high explosive' is defined but not universally recognized\"],\n  \"lean_model_sketch\": \"This section defines terms related to plastic explosives and their marking requirements, establishing meanings for legal use without prescribing actions or sanctions.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1847.24,
+          "prompt_tokens": 1137,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 219301000,
+          "generated_tokens": 155,
+          "eval_duration_ns": 1417330000,
+          "load_duration_ns": 133695692,
+          "total_duration_ns": 1846545063,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule / Chapter 4 / Subdivision B—Plastic explosives / section 72.36 Definitions\"],\n  \"conditions\": [\"Definitions apply to this Subdivision\", \"Convention on the Marking of Plastic Explosives includes amendments binding Australia\"],\n  \"consequence\": [\"No direct legal consequence stated\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits mentioned\"],\n  \"unresolved_terms\": [\"'high explosive' is defined but not universally recognized\"],\n  \"lean_model_sketch\": \"This section defines terms related to plastic explosives and their marking requirements, establishing meanings for legal use without prescribing actions or sanctions.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1137,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 155,
+    "prompt_eval_duration_ns_total": 219301000,
+    "eval_duration_ns_total": 1417330000,
+    "model_elapsed_ms_total": 1847.24,
+    "wall_elapsed_ms": 1847.32,
+    "wall_elapsed_ms_total": 1847.32
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

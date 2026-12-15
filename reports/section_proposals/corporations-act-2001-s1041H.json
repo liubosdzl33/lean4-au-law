@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-12-14T04:17:37.799548+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 4332,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000
+  },
+  "proposal_runs": [
+    {
+      "provision": "1041H",
+      "title": "Misleading or deceptive conduct (civil liability only)",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "e7ad55d00850729c714475b0fc67732593fdfe16399d9dcbb9c6da445cad0d74",
+      "excerpt_chars": 3581,
+      "source_section_chars": 3581,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_5/document_5.html",
+      "elapsed_ms": 4316.12,
+      "prompt_tokens": 1149,
+      "generated_tokens": 185,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Corporations Act 2001, section 1041H\"],\n  \"conditions\": [\"Conduct must be misleading or deceptive\", \"Conduct must relate to a financial product or service\"],\n  \"consequence\": [\"Civil liability under section 1041I\"], \n  \"exceptions_or_limits\": [\"Non-contravention if section 670A, 728, 738Y, 1021NA, or 1021NB apply\", \"Non-contravention if disclosure document or statement applies\"],\n  \"unresolved_terms\": [\"'Misleading or deceptive' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Section 1041H prohibits misleading conduct in financial products, imposing civil liability. It excludes certain regulated disclosures and actions under specific sections.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 1149,
+    "generated_tokens_total": 185,
+    "model_elapsed_ms_total": 4316.12,
+    "wall_elapsed_ms": 4316.17
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

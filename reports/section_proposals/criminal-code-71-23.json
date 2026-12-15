@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T16:17:02.042021+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 4000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "71.23",
+      "title": "Definitions",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "c7d82da4977cdff3a16e023e6dc6b3fc6111cf131e6896240f80e7504ead07d1",
+      "excerpt_chars": 3121,
+      "source_section_chars": 3121,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:0d2b836361b048d3d0a427dc435189545045bce53780f080f87a68ce91d38763",
+      "locator": "Schedule — The Criminal Code / Chapter 4 — The integrity and security of the international community and foreign governments / Division 71 — Offences against United Nations and associated personnel / section 71.23 Definitions",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2005.91,
+      "load_duration_ns": 132802446,
+      "total_duration_ns": 2005297063,
+      "prompt_tokens": 944,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 176432000,
+      "generated_tokens": 181,
+      "eval_duration_ns": 1646807000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule, Chapter 4, Division 71, section 71.23\"],\n  \"conditions\": [\"person must be engaged in activities supporting UN operation\", \"person must be associated personnel, UN personnel, or involved in UN enforcement action\"],\n  \"consequence\": [\"conduct causing death or harm is defined as substantially contributing to death or harm\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits explicitly stated\"],\n  \"unresolved_terms\": [\"'substantially contributes to the death or harm' is not defined\"],\n  \"lean_model_sketch\": \"This section defines terms related to UN personnel and operations. It establishes when conduct is considered causing death or harm by substantially contributing to it, without specifying how this contribution is determined.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2005.91,
+          "prompt_tokens": 944,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 176432000,
+          "generated_tokens": 181,
+          "eval_duration_ns": 1646807000,
+          "load_duration_ns": 132802446,
+          "total_duration_ns": 2005297063,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule, Chapter 4, Division 71, section 71.23\"],\n  \"conditions\": [\"person must be engaged in activities supporting UN operation\", \"person must be associated personnel, UN personnel, or involved in UN enforcement action\"],\n  \"consequence\": [\"conduct causing death or harm is defined as substantially contributing to death or harm\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits explicitly stated\"],\n  \"unresolved_terms\": [\"'substantially contributes to the death or harm' is not defined\"],\n  \"lean_model_sketch\": \"This section defines terms related to UN personnel and operations. It establishes when conduct is considered causing death or harm by substantially contributing to it, without specifying how this contribution is determined.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 944,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 181,
+    "prompt_eval_duration_ns_total": 176432000,
+    "eval_duration_ns_total": 1646807000,
+    "model_elapsed_ms_total": 2005.91,
+    "wall_elapsed_ms": 2006.0,
+    "wall_elapsed_ms_total": 2006.0
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

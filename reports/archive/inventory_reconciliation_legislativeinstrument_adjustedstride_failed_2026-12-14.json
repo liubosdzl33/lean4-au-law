@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "collection": "LegislativeInstrument",
+  "status": "fail",
+  "first_snapshot": "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json",
+  "first_snapshot_sha256": "30b79809e301998814965baf3680730fd54867408e4099bcafa91e4795613e0f",
+  "second_snapshot": "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_overlap50_adjustedstride_verify_2026-12-14.json",
+  "second_snapshot_sha256": "25f8c81bcb3cfa75895d1281a3db0b8c3e5f33efea5f38a559086e3671c978f7",
+  "aggregate_count": 24168,
+  "report_file": "reports/inventory_reconciliation.md"
+}

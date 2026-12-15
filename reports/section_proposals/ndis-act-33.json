@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T20:51:33.418200+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 15000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "33",
+      "title": "Matters that must be included in a participant’s plan",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "840d5f01794326e206d7b983a1c5c39be00bec400311e0e7bd56333dbb0c201a",
+      "excerpt_chars": 11366,
+      "source_section_chars": 11366,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:923ad1b02284d3d1c62fa380034a11f454a7c0e3a1fbd57ec2340e541c3c3feb",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 33 Matters that must be included in a participant’s plan",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2580.61,
+      "load_duration_ns": 137971316,
+      "total_duration_ns": 2579894919,
+      "prompt_tokens": 2674,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 576981000,
+      "generated_tokens": 184,
+      "eval_duration_ns": 1792550000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 33\"],\n  \"conditions\": [\"Participant’s plan must include a statement of goals and aspirations prepared by the participant\", \"Statement of participant supports must be prepared with the participant and approved by the CEO\"],\n  \"consequence\": [\"Mandatory inclusion of specified elements in the participant’s plan\", \"Funding details and management must be clearly outlined\"],\n  \"exceptions_or_limits\": [\"Funding periods may vary in duration\", \"Supports may be specified generally or specifically\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined in the excerpt\", \"'Environmental and personal context' not elaborated\"],\n  \"lean_model_sketch\": \"The excerpt mandates specific content in a participant’s plan, including goals, supports, and funding details, with conditions on approval and management by the CEO.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2580.61,
+          "prompt_tokens": 2674,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 576981000,
+          "generated_tokens": 184,
+          "eval_duration_ns": 1792550000,
+          "load_duration_ns": 137971316,
+          "total_duration_ns": 2579894919,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 33\"],\n  \"conditions\": [\"Participant’s plan must include a statement of goals and aspirations prepared by the participant\", \"Statement of participant supports must be prepared with the participant and approved by the CEO\"],\n  \"consequence\": [\"Mandatory inclusion of specified elements in the participant’s plan\", \"Funding details and management must be clearly outlined\"],\n  \"exceptions_or_limits\": [\"Funding periods may vary in duration\", \"Supports may be specified generally or specifically\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined in the excerpt\", \"'Environmental and personal context' not elaborated\"],\n  \"lean_model_sketch\": \"The excerpt mandates specific content in a participant’s plan, including goals, supports, and funding details, with conditions on approval and management by the CEO.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 2674,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 184,
+    "prompt_eval_duration_ns_total": 576981000,
+    "eval_duration_ns_total": 1792550000,
+    "model_elapsed_ms_total": 2580.61,
+    "wall_elapsed_ms": 2580.7,
+    "wall_elapsed_ms_total": 2580.7
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

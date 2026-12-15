@@ -9,6 +9,7 @@ namespace LeanAuLaw
 
 inductive LegalStatus where
   | inForce
+  | notYetInForce
   | repealed
   | notYetCommenced
   deriving DecidableEq, Repr
@@ -27,6 +28,16 @@ structure InstrumentEvidence where
 structure ProvisionReference where
   sourceProvision : String
   targetProvision : String
+  deriving DecidableEq, Repr
+
+/-- Deterministic metadata and parser counts for one pinned source version. -/
+structure StructuralSnapshot where
+  evidence : InstrumentEvidence
+  format : String
+  sourceBytes : Nat
+  headingCandidates : Nat
+  uniqueHeadingLabels : Nat
+  referenceCandidates : Nat
   deriving DecidableEq, Repr
 
 end LeanAuLaw

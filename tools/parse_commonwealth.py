@@ -26,12 +26,21 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.source_files import configured_source_dir, load_local_source
+
+
 DEFAULT_MANIFEST = ROOT / "data" / "manifest.json"
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
 USER_AGENT = "lean-au-law-source-check/0.1"
 SECTION_LABEL = re.compile(
+    r"^(?P<label>(?:\d+[A-Z]{0,3}(?:\s*[-‑–.]\s*\d+[A-Z]{0,3})*|[A-Z]?\d+[A-Z]{0,3})\.?)"
+    r"(?:\s+(?P<title>\S.*))?$"
+)
+# Frozen matcher/normalizer for the original extractor-v3 identity scheme.
+# Version 4 adds headings without titles and strips a terminal punctuation dot.
+SECTION_LABEL_V3 = re.compile(
     r"^(?P<label>(?:\d+[A-Z]{0,3}(?:\s*[-‑–.]\s*\d+[A-Z]{0,3})*|[A-Z]?\d+[A-Z]{0,3}))\s+(?P<title>\S.*)$"
 )
 PDF_HEADING = re.compile(
@@ -81,7 +90,7 @@ class ActHTMLParser(HTMLParser):
                     {
                         "heading_class": class_name,
                         "label": normalize_label(match.group("label")),
-                        "title": match.group("title").strip(),
+                        "title": (match.group("title") or "").strip(),
                         "text": text,
                     }
                 )
@@ -95,6 +104,12 @@ def normalize_text(value: str) -> str:
 
 
 def normalize_label(value: str) -> str:
+    value = value.replace("‑", "-").replace("–", "-").replace("−", "-")
+    return re.sub(r"\s*([-.])\s*", r"\1", value).removesuffix(".")
+
+
+def normalize_label_v3(value: str) -> str:
+    """Preserve extractor-v3's historical label normalization exactly."""
     value = value.replace("‑", "-").replace("–", "-").replace("−", "-")
     return re.sub(r"\s*([-.])\s*", r"\1", value)
 
@@ -225,7 +240,7 @@ def read_pdf(payload: bytes) -> tuple[list[dict[str, str]], str, int]:
     return headings, normalize_text(text), max(1, text.count("\f") + 1)
 
 
-def analyze_payload(source: dict, payload: bytes, content_type: str, http_status: int) -> dict:
+def analyze_payload(source: dict, payload: bytes, content_type: str, http_status: int | None) -> dict:
     analysis_started = time.perf_counter()
     digest = sha256(payload).hexdigest()
     if digest != source["sha256"]:
@@ -275,23 +290,32 @@ def analyze_payload(source: dict, payload: bytes, content_type: str, http_status
 
 def verify_sources(sources: list[dict]) -> list[dict]:
     results = []
+    source_dir = configured_source_dir()
     for source in sources:
-        request = Request(source["url"], headers={"User-Agent": USER_AGENT})
         fetch_started = time.perf_counter()
-        try:
-            with urlopen(request, timeout=90) as response:
-                payload = response.read(MAX_SOURCE_BYTES + 1)
-                content_type = response.headers.get("Content-Type", "")
-                status = response.status
-        except (HTTPError, URLError, TimeoutError) as exc:
-            raise RuntimeError(f"failed to fetch {source['key']}: {exc}") from exc
+        if source_dir is not None:
+            payload = load_local_source(source, source_dir)
+            content_type = "application/pdf" if source["format"] == "pdf" else "application/epub+zip"
+            status = None
+            transport = "local-file"
+        else:
+            request = Request(source["url"], headers={"User-Agent": USER_AGENT})
+            try:
+                with urlopen(request, timeout=90) as response:
+                    payload = response.read(MAX_SOURCE_BYTES + 1)
+                    content_type = response.headers.get("Content-Type", "")
+                    status = response.status
+            except (HTTPError, URLError, TimeoutError) as exc:
+                raise RuntimeError(f"failed to fetch {source['key']}: {exc}") from exc
+            transport = "https"
         if len(payload) > MAX_SOURCE_BYTES:
             raise ValueError(f"source exceeds {MAX_SOURCE_BYTES} bytes: {source['key']}")
-        if status != 200:
+        if status is not None and status != 200:
             raise ValueError(f"HTTP {status} for {source['key']}")
         fetch_ms = round((time.perf_counter() - fetch_started) * 1000, 2)
         total_started = time.perf_counter()
         result = analyze_payload(source, payload, content_type, status)
+        result["transport"] = transport
         result["fetch_ms"] = fetch_ms
         result["total_ms"] = round(fetch_ms + (time.perf_counter() - total_started) * 1000, 2)
         results.append(result)
@@ -312,7 +336,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     actions = parser.add_mutually_exclusive_group()
-    actions.add_argument("--verify-source", action="store_true", help="fetch, hash, and parse each pinned source in memory")
+    actions.add_argument(
+        "--verify-source",
+        action="store_true",
+        help="read local hash-pinned sources when configured, otherwise fetch, then parse in memory",
+    )
     actions.add_argument("--check-fixture", type=Path, help="check deterministic EPUB-style heading extraction offline")
     args = parser.parse_args()
 

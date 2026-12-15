@@ -1,0 +1,17 @@
+[Unit]
+Description=Lean AU law continuous hash-pinned local proposal queue
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pandaguo/lean-au-law
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/warm_local_model.py --model qwen3:8b --keep-alive=-1 --wait-seconds 300
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/run_campaign_queue.py --model qwen3:8b --extractor-version 4 --char-limit 3000 --keep-alive=-1 --poll-seconds 60
+Restart=always
+RestartSec=1min
+KillSignal=SIGTERM
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

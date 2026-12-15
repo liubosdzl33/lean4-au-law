@@ -1,4 +1,5 @@
 import LeanAuLaw.Kernel.Document
+import LeanAuLaw.Commonwealth.Generated.ReviewedRules
 
 /-!
 # Governor-General Act 1974 structural and logic pilot
@@ -54,7 +55,8 @@ circumstances; their detailed statutory definitions are not modeled here.
 
 def scopeWithSharedQualification
     (pathA pathB lastDayQualified : Bool) : Bool :=
-  (pathA || pathB) && !lastDayQualified
+  LeanAuLaw.Commonwealth.Generated.ReviewedRules.governor_general_section_4aa_1_scope
+    pathA pathB lastDayQualified
 
 /-!
 Qwen3 30B proposed the following distributed Boolean encoding for this

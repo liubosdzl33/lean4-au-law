@@ -1,0 +1,70 @@
+{
+  "created_at_utc": "2026-12-14T05:33:03.260003+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "https",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "version_date": "2026-11-27",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 958,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000
+  },
+  "proposal_runs": [
+    {
+      "provision": "48",
+      "title": "Non ‑ citizen refused a visa or whose visa cancelled may only apply for particular visas",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_transport": "https",
+      "excerpt_sha256": "78ff366359d45ff0d187d4986e420bbcdb05861195b276614dd79da5971d73f7",
+      "excerpt_chars": 3921,
+      "source_section_chars": 3921,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 16870.76,
+      "prompt_tokens": 1247,
+      "generated_tokens": 230,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": \"Migration Act 1958, section 48\",\n  \"conditions\": [\n    \"Non-citizen in migration zone without substantive visa\",\n    \"Refusal of visa (excluding bridging visa or section 501 refusals) or visa cancellation under specified sections\"\n  ],\n  \"consequence\": \"May apply only for prescribed visa classes, not other classes\",\n  \"exceptions_or_limits\": [\n    \"Subject to regulations\",\n    \"Applies only while non-citizen is in migration zone\"\n  ],\n  \"unresolved_terms\": [\n    \"What constitutes 'prescribed' visa classes\",\n    \"How 'continuously in migration zone' is determined beyond the listed scenarios\"\n  ],\n  \"lean_model_sketch\": [\n    \"A non-citizen in the migration zone without a substantive visa may apply only for specific visa classes if they were refused a visa (excluding certain refusals) or had a visa cancelled under specified grounds.\",\n    \"Certain removals or re-entries are treated as continuous presence in the migration zone for the purpose of this section.\"\n  ]\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 958,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 1247,
+    "generated_tokens_total": 230,
+    "model_elapsed_ms_total": 16870.76,
+    "wall_elapsed_ms": 16870.82,
+    "wall_elapsed_ms_total": 16870.82
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

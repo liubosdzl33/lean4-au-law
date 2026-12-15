@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-12-14T12:31:10.398948+00:00",
+  "publisher": "Office of Parliamentary Counsel, Commonwealth of Australia",
+  "registry": "Federal Register of Legislation",
+  "registry_url": "https://www.legislation.gov.au/",
+  "api_base_url": "https://api.prod.legislation.gov.au/v1",
+  "api_metadata_url": "https://api.prod.legislation.gov.au/v1/$metadata",
+  "query": "OData aggregate counts only; no legal document text downloaded",
+  "total_title_records": 133206,
+  "in_force_title_records": 51705,
+  "principal_title_records": 82391,
+  "in_force_records_by_collection": {
+    "Act": 4799,
+    "AdministrativeArrangementsOrder": 1,
+    "Constitution": 1,
+    "ContinuedLaw": 213,
+    "Gazette": 18761,
+    "LegislativeInstrument": 24168,
+    "NotifiableInstrument": 3605,
+    "PrerogativeInstrument": 157
+  },
+  "collection_count_sum": 51705,
+  "collection_counts_match_in_force_total": true,
+  "non_gazette_in_force_records": 32944,
+  "interpretation_limits": [
+    "These are API title-record counts, not a title-level inventory or a count of unique operative laws.",
+    "The Register's in-force listing may include legislation made but not yet commenced.",
+    "The collection counts include principal and amending material unless independently filtered and audited.",
+    "The principal-title aggregate is not limited to current force status; the combined isInForce/isPrincipal filter returned an API error during schema probing.",
+    "Gazette records are not all legislative rules; the non-Gazette subtotal is not a verified law count.",
+    "This snapshot covers Commonwealth Register records only, not states, territories, local laws, or common law."
+  ],
+  "status": "aggregate_probe_only"
+}

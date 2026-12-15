@@ -1,0 +1,513 @@
+{
+  "schema_version": 3,
+  "checked_at": "2026-12-15",
+  "purpose": "Seed registry of official legislation publishers and partial inventory snapshots. No entry claims complete jurisdictional inventory or legal coverage.",
+  "proposed_first_milestone": "Catalogue every current in-force Act and binding legislative instrument from the Commonwealth, six states, and two territories, with an official source identifier, version/date, status, URL, format, and content hash.",
+  "later_milestones": [
+    "Catalogue repealed and historical point-in-time versions.",
+    "Audit local government laws, gazetted instruments, and other binding publications that may not appear in a central legislation register.",
+    "Decide whether and how common law judgments and other non-legislative sources are in scope."
+  ],
+  "status_legend": {
+    "registered_not_catalogued": "Official publisher identified; no complete title-level inventory has been captured or validated yet.",
+    "partial_catalogued": "A dated catalogue covers one or more specified collections, while other classes, versions, or boundaries remain incomplete."
+  },
+  "jurisdictions": [
+    {
+      "key": "commonwealth",
+      "name": "Commonwealth of Australia",
+      "publisher": "Office of Parliamentary Counsel",
+      "registry_name": "Federal Register of Legislation",
+      "registry_url": "https://www.legislation.gov.au/",
+      "api_url": "https://api.prod.legislation.gov.au/v1/",
+      "discovery_urls": [
+        "https://www.legislation.gov.au/Acts",
+        "https://www.legislation.gov.au/"
+      ],
+      "known_classes": [
+        "Acts",
+        "legislative instruments",
+        "notifiable instruments",
+        "compilations",
+        "as-made and historical material"
+      ],
+      "inventory_status": "partial_catalogued",
+      "title_count": 51697,
+      "gaps": [
+        "Captured title metadata is not law text and includes no verified point-in-time versions, rendition URLs, or content hashes",
+        "Historical and point-in-time versions are not catalogued",
+        "Gazette notices and related publication records are not necessarily operative legislation; class-by-class scope still needs a legal-source audit",
+        "Other binding publications, local laws, and source boundaries still need an audit"
+      ],
+      "partial_catalogues": [
+        {
+          "collection": "Act",
+          "query": "isInForce eq true and collection eq 'Act'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_act_in_force_2026-12-14.json",
+          "record_count": 4799,
+          "records_marked_principal": 1264,
+          "capture_started_at_utc": "2026-12-14T09:00:06.878076+00:00",
+          "capture_completed_at_utc": "2026-12-14T09:06:06.869460+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "AdministrativeArrangementsOrder",
+          "query": "isInForce eq true and collection eq 'AdministrativeArrangementsOrder'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_administrativearrangementsorder_in_force_2026-12-14.json",
+          "record_count": 1,
+          "records_marked_principal": 0,
+          "capture_started_at_utc": "2026-12-14T10:03:18.250432+00:00",
+          "capture_completed_at_utc": "2026-12-14T10:03:18.592597+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "Constitution",
+          "query": "isInForce eq true and collection eq 'Constitution'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_constitution_in_force_2026-12-14.json",
+          "record_count": 1,
+          "records_marked_principal": 1,
+          "capture_started_at_utc": "2026-12-14T10:03:18.673529+00:00",
+          "capture_completed_at_utc": "2026-12-14T10:03:28.677864+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "ContinuedLaw",
+          "query": "isInForce eq true and collection eq 'ContinuedLaw'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_continuedlaw_in_force_2026-12-14.json",
+          "record_count": 213,
+          "records_marked_principal": 213,
+          "capture_started_at_utc": "2026-12-14T10:03:28.759274+00:00",
+          "capture_completed_at_utc": "2026-12-14T10:03:39.196203+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "Gazette",
+          "query": "isInForce eq true and collection eq 'Gazette'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_gazette_in_force_500_overlap50_adjustedstride_2026-12-14.json",
+          "reconciliation_file": "reports/inventory_reconciliation_gazette.json",
+          "record_count": 18761,
+          "records_marked_principal": 16657,
+          "capture_started_at_utc": "2026-12-14T12:15:10.596560+00:00",
+          "capture_completed_at_utc": "2026-12-14T12:22:10.266079+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "LegislativeInstrument",
+          "query": "isInForce eq true and collection eq 'LegislativeInstrument'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_2026-12-14.json",
+          "reconciliation_file": "reports/inventory_reconciliation.json",
+          "record_count": 24160,
+          "raw_api_row_count": 24168,
+          "distinct_api_title_ids": 24161,
+          "records_marked_principal": 23582,
+          "capture_started_at_utc": "2026-12-14T10:41:34.462410+00:00",
+          "capture_completed_at_utc": "2026-12-14T10:49:35.576429+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "NotifiableInstrument",
+          "query": "isInForce eq true and collection eq 'NotifiableInstrument'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json",
+          "reconciliation_file": "reports/inventory_reconciliation_notifiableinstrument.json",
+          "record_count": 3605,
+          "records_marked_principal": 3519,
+          "capture_started_at_utc": "2026-12-14T12:10:30.886229+00:00",
+          "capture_completed_at_utc": "2026-12-14T12:11:50.684253+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "PrerogativeInstrument",
+          "query": "isInForce eq true and collection eq 'PrerogativeInstrument'",
+          "snapshot_file": "data/inventory_snapshots/commonwealth_frl_prerogativeinstrument_in_force_2026-12-14.json",
+          "record_count": 157,
+          "records_marked_principal": 76,
+          "capture_started_at_utc": "2026-12-14T10:03:39.277831+00:00",
+          "capture_completed_at_utc": "2026-12-14T10:03:48.913269+00:00",
+          "pagination_complete": true,
+          "source_text_downloaded": false
+        }
+      ],
+      "partial_catalogue_record_count": 51697
+    },
+    {
+      "key": "new-south-wales",
+      "name": "New South Wales",
+      "publisher": "Parliamentary Counsel's Office NSW",
+      "registry_name": "NSW Legislation",
+      "registry_url": "https://legislation.nsw.gov.au/",
+      "discovery_urls": [
+        "https://legislation.nsw.gov.au/inforce"
+      ],
+      "known_classes": [
+        "Acts",
+        "regulations",
+        "planning instruments and other statutory instruments",
+        "historical and repealed material"
+      ],
+      "inventory_status": "registered_not_catalogued",
+      "title_count": null,
+      "gaps": [
+        "Complete current title and instrument list not yet captured",
+        "Local government and gazette instruments not yet audited",
+        "Historical/version scope not yet catalogued"
+      ]
+    },
+    {
+      "key": "victoria",
+      "name": "Victoria",
+      "publisher": "Office of the Chief Parliamentary Counsel Victoria",
+      "registry_name": "Victorian Legislation",
+      "registry_url": "https://www.legislation.vic.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.vic.gov.au/in-force"
+      ],
+      "known_classes": [
+        "Acts",
+        "statutory rules",
+        "current and superseded versions",
+        "as-made and repealed material"
+      ],
+      "inventory_status": "partial_catalogued",
+      "title_count": 1296,
+      "gaps": [
+        "This local metadata-only catalogue covers 826 in-force Acts and 470 in-force statutory rules; the source listing is not a complete catalogue of all Victorian legislative classes",
+        "Other legislative instruments, local laws, Gazette publications, and historical or as-made versions remain unaudited",
+        "The official copyright notice says authorized electronic legislation is for personal use; verify permission before publishing or redistributing this local catalogue or source text"
+      ],
+      "partial_catalogues": [
+        {
+          "collection": "Acts in force",
+          "source_url": "https://www.legislation.vic.gov.au/in-force/acts",
+          "record_count": 826,
+          "independent_scan_count": 2,
+          "independent_scans_match": true,
+          "canonical_metadata_sha256": "b08f37f58f34409078b4d6de15cee8cf723a27b4c93ad945b3e956d2c069bd82",
+          "pagination_complete": true,
+          "source_text_downloaded": false,
+          "local_snapshot_file": ".firecrawl/victoria_inventory_snapshot_2026-12-15.json",
+          "reconciliation_file": "reports/victoria_inventory_reconciliation.json"
+        },
+        {
+          "collection": "Statutory rules in force",
+          "source_url": "https://www.legislation.vic.gov.au/in-force/statutory-rules",
+          "record_count": 470,
+          "independent_scan_count": 2,
+          "independent_scans_match": true,
+          "canonical_metadata_sha256": "35ad6efab6a0c585f2566f7a18232cef6cafc10fa243efda2aa1e4dd0e963842",
+          "pagination_complete": true,
+          "source_text_downloaded": false,
+          "local_snapshot_file": ".firecrawl/victoria_inventory_snapshot_2026-12-15.json",
+          "reconciliation_file": "reports/victoria_inventory_reconciliation.json"
+        }
+      ],
+      "partial_catalogue_record_count": 1296,
+      "reuse_terms_url": "https://www.legislation.vic.gov.au/copyright"
+    },
+    {
+      "key": "queensland",
+      "name": "Queensland",
+      "publisher": "Office of the Queensland Parliamentary Counsel",
+      "registry_name": "Queensland Legislation",
+      "registry_url": "https://www.legislation.qld.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.qld.gov.au/browse/inforce",
+        "https://www.legislation.qld.gov.au/tables"
+      ],
+      "known_classes": [
+        "Acts",
+        "subordinate legislation",
+        "as-made and point-in-time reprints"
+      ],
+      "inventory_status": "partial_catalogued",
+      "title_count": 950,
+      "gaps": [
+        "The 15 December 2026 capture covers only the official Acts-in-force and subordinate-legislation-in-force tables; it does not establish the full scope of Queensland binding publications.",
+        "The subordinate-legislation table returned 430 rows for 416 distinct item IDs; 14 repeated IDs were preserved in the capture audit and deduplicated by stable item ID.",
+        "Uncommenced Acts, as-made or repealed instruments, point-in-time versions, local-government laws, Gazette material, and case law remain outside this snapshot.",
+        "This metadata inventory contains titles and official links only; it has no source-text bytes, content hashes, provision parsing, or legal verification.",
+        "The publisher warns that some historical information before 2016 may not have been checked; each linked item may also have specific reuse terms or third-party material."
+      ],
+      "partial_catalogues": [
+        {
+          "collection": "Acts in force and subordinate legislation in force",
+          "source_url": "https://www.legislation.qld.gov.au/tables",
+          "table_guidance_url": "https://www.legislation.qld.gov.au/information/legislativetables",
+          "copyright_notice_url": "https://www.legislation.qld.gov.au/copyright",
+          "snapshot_date": "2026-12-15",
+          "capture_time_brisbane": "2026-12-15T02:15:04.261370+10:00",
+          "record_count": 950,
+          "collection_counts": {
+            "acts": 534,
+            "subordinate_legislation": 416
+          },
+          "raw_table_row_counts_per_capture": {
+            "acts": 534,
+            "subordinate_legislation": 430
+          },
+          "repeated_subordinate_legislation_id_rows": 14,
+          "capture_requests_per_collection": 2,
+          "captures_agree_by_item_id": true,
+          "publisher_aggregate_total_available": false,
+          "metadata_snapshot_file": "data/inventory_snapshots/queensland_in_force_2026-12-15_20261215T021504261370.json",
+          "validation_report": "reports/queensland_inventory_validation_2026-12-15_20261215T021504261370.md",
+          "source_page_cache_files": {
+            "acts": [
+              "/home/pandaguo/.cache/lean-au-law/sources/queensland/tables/2026-12-15_acts_capture_1_20261215T021504261370.html",
+              "/home/pandaguo/.cache/lean-au-law/sources/queensland/tables/2026-12-15_acts_capture_2_20261215T021504261370.html"
+            ],
+            "subordinate_legislation": [
+              "/home/pandaguo/.cache/lean-au-law/sources/queensland/tables/2026-12-15_subordinate_legislation_capture_1_20261215T021504261370.html",
+              "/home/pandaguo/.cache/lean-au-law/sources/queensland/tables/2026-12-15_subordinate_legislation_capture_2_20261215T021504261370.html"
+            ]
+          },
+          "source_response_sha256_by_collection": {
+            "acts": [
+              "181d66f65af61e14e37aaeb4456fbd86c64818e8d381b2bbdfdfdf375f1742e2",
+              "5b6b0667b049cf7eb80a1ee53b8cb53b977062033d8430512b33283e9e205eb1"
+            ],
+            "subordinate_legislation": [
+              "75caea0d5a060614dd429285d6b17b21851f74add6c8038366ee91f01012ad30",
+              "a9b03add2b4cb121f5dbea630410642bb7a740d8ccb1baa3d826be6d9bcd60b3"
+            ]
+          },
+          "law_text_downloaded": false
+        }
+      ],
+      "partial_catalogue_record_count": 950,
+      "reuse_terms_url": "https://www.legislation.qld.gov.au/copyright",
+      "reuse_license": "Creative Commons Attribution 4.0 International (CC BY 4.0) for most website material, subject to exclusions and item-specific terms.",
+      "required_attribution": "Based on content from the Queensland Legislation website at 15 December 2026. For the latest information on Queensland Government legislation please go to https://www.legislation.qld.gov.au."
+    },
+    {
+      "key": "south-australia",
+      "name": "South Australia",
+      "publisher": "Office of Parliamentary Counsel South Australia",
+      "registry_name": "South Australian Legislation",
+      "registry_url": "https://www.legislation.sa.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.sa.gov.au/legislation",
+        "https://www.legislation.sa.gov.au/lists-and-index-to-sa-legislation/current-titles"
+      ],
+      "known_classes": [
+        "Acts",
+        "regulations and rules",
+        "proclamations and notices",
+        "selected policies and directions"
+      ],
+      "inventory_status": "partial_catalogued",
+      "title_count": 1073,
+      "gaps": [
+        "The latest linked current-titles PDF is dated 20 November 2026, and the publisher notes the current-titles list can lag daily publication",
+        "Ten records are expressly marked uncommenced; the other listed entries have not each been independently checked for commencement or in-force status",
+        "The PDF does not supply stable IDs, item URLs, or source-text hashes for each title",
+        "As-made amendments, notices, proclamations, local laws, historical versions, and other binding publications remain unaudited"
+      ],
+      "partial_catalogues": [
+        {
+          "collection": "Current-titles PDF: Acts and subordinate legislation",
+          "source_url": "https://www.legislation.sa.gov.au/lists-and-index-to-sa-legislation/current-titles",
+          "source_pdf_url": "https://www.legislation.sa.gov.au/lists-and-index-to-sa-legislation/current-titles/2026-titles/2026.11.20-Current-Titles.pdf",
+          "source_snapshot_date": "2026-11-20",
+          "capture_date": "2026-12-15",
+          "record_count": 1073,
+          "collection_counts": {
+            "acts": 581,
+            "subordinate_legislation": 492
+          },
+          "explicitly_uncommenced_count": 10,
+          "source_pdf_pages": 33,
+          "text_extraction_modes_match": true,
+          "canonical_metadata_sha256": "fce6dcae187b787e20a6712ad335c7b537dd00552a47d75e9361a30e791baf05",
+          "source_pdf_sha256": "135fdf92a90377a3ac677738000dce54f099d86c6c923940960da4c133436e44",
+          "metadata_snapshot_file": "data/inventory_snapshots/south_australia_current_titles_2026-11-20.json",
+          "validation_report": "reports/south_australia_inventory_validation.md",
+          "source_law_text_downloaded": false
+        }
+      ],
+      "partial_catalogue_record_count": 1073,
+      "reuse_terms_url": "https://www.legislation.sa.gov.au/copyright",
+      "required_attribution_and_disclaimer_in_snapshot": true,
+      "pinned_source_manifest": "data/manifest_south_australia.json",
+      "pinned_source_count": 1
+    },
+    {
+      "key": "western-australia",
+      "name": "Western Australia",
+      "publisher": "Parliamentary Counsel's Office Western Australia",
+      "registry_name": "Western Australian Legislation",
+      "registry_url": "https://www.legislation.wa.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.wa.gov.au/legislation/statutes.nsf/actsif.html",
+        "https://www.legislation.wa.gov.au/"
+      ],
+      "known_classes": [
+        "Acts",
+        "subsidiary legislation",
+        "selected legislative instruments",
+        "government gazettes",
+        "as-made and historical material"
+      ],
+      "inventory_status": "partial_catalogued",
+      "title_count": 1579,
+      "gaps": [
+        "The 15 December 2026 capture covers only the official Acts-in-force and subsidiary-legislation-in-force A–Z indexes; it is metadata-only and not a publisher-certified total.",
+        "The two indexes returned 909 Act rows for 812 unique IDs and 848 subsidiary-legislation rows for 767 unique IDs. The captures match, but 178 repeated ID rows remain, including 160 IDs with multiple displayed titles; those title variants are preserved and their cause is not inferred.",
+        "Publisher scope notes exclude specified Acts and some subsidiary instruments; the subsidiary information omits local laws, town-planning schemes, some temporary instruments, and instruments amending Acts.",
+        "The separate Government Gazette, local-government laws, planning schemes, as-made texts, repealed and point-in-time versions, Bills, and common-law materials are not captured.",
+        "The index capture is metadata-only. Current official versions of the Interpretation Act 1984 (PCO 07-k0-00) and Criminal Code Act Compilation Act 1913 (PCO 19-aq0-01) are pinned; narrow Lean pilots cover Interpretation Act sections 41(1)(a) and 41(2), and Criminal Code sections 23(1)-(2), 23A(1)-(2), and 23B(1)-(4). Neither pilot determines the legal status or effect of a real instrument or a person’s criminal responsibility."
+      ],
+      "partial_catalogues": [
+        {
+          "collection": "Acts in force A–Z title index",
+          "source_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/actsif.html",
+          "capture_date": "2026-12-15",
+          "listing_page_count": 25,
+          "raw_listing_rows": 909,
+          "unique_ids": 812,
+          "repeated_id_rows": 97,
+          "ids_with_multiple_displayed_titles": 88,
+          "independent_captures": 2,
+          "captures_match": true,
+          "metadata_snapshot_file": "data/inventory_snapshots/western_australia_in_force_20261215T004952774939.json",
+          "validation_report": "reports/western_australia_inventory_validation_20261215T004952774939.md",
+          "source_law_text_downloaded": false
+        },
+        {
+          "collection": "Subsidiary legislation in force A–Z title index",
+          "source_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/subsif.html",
+          "capture_date": "2026-12-15",
+          "listing_page_count": 25,
+          "raw_listing_rows": 848,
+          "unique_ids": 767,
+          "repeated_id_rows": 81,
+          "ids_with_multiple_displayed_titles": 72,
+          "independent_captures": 2,
+          "captures_match": true,
+          "metadata_snapshot_file": "data/inventory_snapshots/western_australia_in_force_20261215T004952774939.json",
+          "validation_report": "reports/western_australia_inventory_validation_20261215T004952774939.md",
+          "source_law_text_downloaded": false
+        }
+      ],
+      "pinned_sources": [
+        {
+          "source_key": "wa-interpretation-act-1984",
+          "manifest_file": "data/manifest_western_australia.json",
+          "official_item_id": "a384",
+          "version_id": "07-k0-00",
+          "version_date": "2025-12-18",
+          "status_as_at": "2026-12-15",
+          "source_sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+          "formalized_provisions": [
+            "41(1)(a)",
+            "41(2)"
+          ],
+          "lean_module": "LeanAuLaw/WesternAustralia/InterpretationAct1984.lean",
+          "source_text_outside_repository": true
+        },
+        {
+          "source_key": "wa-criminal-code-1913",
+          "manifest_file": "data/manifest_western_australia.json",
+          "official_item_id": "a196",
+          "version_id": "19-aq0-01",
+          "version_date": "2026-05-01",
+          "status_as_at": "2026-12-15",
+          "source_sha256": "22b280635ed54fd9af681ce69e35139e0b9f752701247a342bf05004c8cfeae8",
+          "formalized_provisions": [
+            "23(1)-(2)",
+            "23A(1)-(2)",
+            "23B(1)-(4)"
+          ],
+          "lean_module": "LeanAuLaw/WesternAustralia/CriminalCode1913.lean",
+          "source_text_outside_repository": true
+        }
+      ],
+      "partial_catalogue_record_count": 1579,
+      "reuse_terms_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/copyright.html",
+      "reuse_license": "Creative Commons Attribution 4.0 International (CC BY 4.0) for Licensed Material, subject to stated exclusions.",
+      "required_attribution_and_notice_in_snapshot": true
+    },
+    {
+      "key": "tasmania",
+      "name": "Tasmania",
+      "publisher": "Tasmanian Office of Parliamentary Counsel",
+      "registry_name": "Tasmanian Legislation Online",
+      "registry_url": "https://www.legislation.tas.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.tas.gov.au/tables",
+        "https://www.legislation.tas.gov.au/search"
+      ],
+      "known_classes": [
+        "Acts",
+        "statutory rules",
+        "consolidated and as-made texts",
+        "point-in-time material for supported dates"
+      ],
+      "inventory_status": "registered_not_catalogued",
+      "title_count": null,
+      "gaps": [
+        "Complete current title and instrument list not yet captured",
+        "Local laws and gazette instruments not yet audited",
+        "Historical/version ranges vary by document class"
+      ]
+    },
+    {
+      "key": "northern-territory",
+      "name": "Northern Territory",
+      "publisher": "Northern Territory Government",
+      "registry_name": "Northern Territory Legislation",
+      "registry_url": "https://www.legislation.nt.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.nt.gov.au/en/LegislationPortal/Acts/By-Title",
+        "https://www.legislation.nt.gov.au/en/LegislationPortal/Subordinate-Legislation/By-Title"
+      ],
+      "known_classes": [
+        "Acts",
+        "subordinate legislation",
+        "by-laws",
+        "current, historical and as-made material"
+      ],
+      "inventory_status": "registered_not_catalogued",
+      "title_count": null,
+      "gaps": [
+        "Complete current title and instrument list not yet captured",
+        "Historical/version scope not yet catalogued",
+        "Coverage of local and community laws requires explicit audit"
+      ]
+    },
+    {
+      "key": "australian-capital-territory",
+      "name": "Australian Capital Territory",
+      "publisher": "ACT Government",
+      "registry_name": "ACT Legislation Register",
+      "registry_url": "https://www.legislation.act.gov.au/",
+      "discovery_urls": [
+        "https://www.legislation.act.gov.au/Static/Help/About/about_the_register.html"
+      ],
+      "known_classes": [
+        "Acts",
+        "subordinate laws",
+        "disallowable and notifiable instruments",
+        "commencement notices",
+        "current, as-made and point-in-time material"
+      ],
+      "inventory_status": "registered_not_catalogued",
+      "title_count": null,
+      "gaps": [
+        "Complete current title and instrument list not yet captured",
+        "Direct automated requests to the register's robots.txt, about page, and register copyright page returned HTTP 999 in this environment; no automated crawl was attempted",
+        "The register copyright page links to the ACT Justice and Community Safety copyright policy, but the register's robots policy could not be read from this environment",
+        "Local laws and gazette instruments not yet audited",
+        "Historical/version scope not yet catalogued"
+      ],
+      "register_copyright_url": "https://www.legislation.act.gov.au/Static/Footerlinks/Copyright/copyright.html",
+      "linked_government_copyright_policy_url": "https://www.justice.act.gov.au/copyright"
+    }
+  ]
+}

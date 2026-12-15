@@ -9,6 +9,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import posixpath
 import re
@@ -31,11 +32,14 @@ from tools.parse_commonwealth import (
     normalize_text,
     validate_manifest,
 )
+from tools.source_files import fetch_or_load_source
+from tools.model_workload_lock import acquire_model_workload_lock
 
 
 DEFAULT_OUTPUT = ROOT / "reports" / "local_model_benchmark.json"
 OLLAMA_URL = "http://127.0.0.1:11434"
 EXCERPT_LIMIT = 5_000
+PROMPT_VERSION = "statute-excerpt-json-v1"
 SAMPLES = {
     "governor-general-act-1974": {"label": "4AA", "subsection": "(1)"},
     "acts-interpretation-act-1901": {"label": "15AA"},
@@ -75,21 +79,9 @@ class ParagraphCollector(HTMLParser):
             self._parts = []
 
 
-def fetch_payload(source: dict) -> bytes:
-    request = Request(source["url"], headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=90) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status} for {source['key']}")
-        payload = response.read(64 * 1024 * 1024 + 1)
-        content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
-    if len(payload) > 64 * 1024 * 1024:
-        raise ValueError(f"source exceeds 64 MiB: {source['key']}")
-    if sha256(payload).hexdigest() != source["sha256"]:
-        raise ValueError(f"source hash mismatch: {source['key']}")
-    expected_type = "application/pdf" if source["format"] == "pdf" else "application/epub+zip"
-    if content_type != expected_type and not (source["format"] == "epub" and content_type == "application/zip"):
-        raise ValueError(f"unexpected content type for {source['key']}: {content_type}")
-    return payload
+def fetch_payload(source: dict, *, return_transport: bool = False):
+    payload, transport = fetch_or_load_source(source, user_agent=USER_AGENT)
+    return (payload, transport) if return_transport else payload
 
 
 def read_pdf_lines(payload: bytes) -> list[str]:
@@ -105,7 +97,9 @@ def read_pdf_lines(payload: bytes) -> list[str]:
     return result.stdout.decode("utf-8", "replace").splitlines()
 
 
-def extract_pdf_sample(payload: bytes, label: str, subsection: str | None) -> tuple[str, int]:
+def extract_pdf_sample(
+    payload: bytes, label: str, subsection: str | None, source_title: str
+) -> tuple[str, int]:
     lines = read_pdf_lines(payload)
     candidates = []
     for index, raw_line in enumerate(lines):
@@ -113,8 +107,12 @@ def extract_pdf_sample(payload: bytes, label: str, subsection: str | None) -> tu
         match = PDF_HEADING.match(line)
         if not match:
             continue
-        title = match.group("title").strip()
-        if re.search(r"(?:\.{2,}|(?:\s+\.){3,})\s*\d+\s*$", title):
+        title = normalize_text(match.group("title").strip())
+        if re.search(r"(?:\.{2,}|(?:\s+\.){2,})", title):
+            continue
+        if title.casefold() == normalize_text(source_title).casefold():
+            continue
+        if re.fullmatch(r"(?:19|20)\d{2}", normalize_label(match.group("label"))):
             continue
         candidates.append((index, normalize_label(match.group("label")), line))
     matches = []
@@ -196,7 +194,9 @@ def extract_epub_sample(payload: bytes, label: str) -> tuple[str, int]:
 def extract_sample(source: dict, payload: bytes) -> dict:
     spec = SAMPLES[source["key"]]
     if source["format"] == "pdf":
-        excerpt, match_count = extract_pdf_sample(payload, spec["label"], spec.get("subsection"))
+        excerpt, match_count = extract_pdf_sample(
+            payload, spec["label"], spec.get("subsection"), source["title"]
+        )
     else:
         excerpt, match_count = extract_epub_sample(payload, spec["label"])
     original_length = len(excerpt)
@@ -223,8 +223,16 @@ def ollama_models() -> set[str]:
     return {model["name"] for model in data.get("models", [])}
 
 
-def propose(model: str, source: dict, sample: dict, *, lean_code: bool = False) -> dict:
-    citation = f"{source['title']}, {source['version_id']}, section {sample['provision']}"
+def propose(
+    model: str,
+    source: dict,
+    sample: dict,
+    *,
+    lean_code: bool = False,
+    keep_alive: str | int = "30m",
+) -> dict:
+    citation_locator = sample.get("locator") or f"section {sample['provision']}"
+    citation = f"{source['title']}, {source['version_id']}, {citation_locator}"
     if lean_code:
         prompt = (
             "Analyze only this excerpt from subsection 4AA(1). Return exactly one JSON object with "
@@ -256,36 +264,110 @@ def propose(model: str, source: dict, sample: dict, *, lean_code: bool = False) 
         f"Excerpt (truncated={sample['truncated']}):\n{sample['excerpt']}"
         )
         max_predict = 700
-    body = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": "You propose formal models; do not claim legal verification."},
-            {"role": "user", "content": prompt},
-        ],
-        "format": "json",
-        "stream": False,
-        "think": False,
-        "options": {"temperature": 0, "num_ctx": 8192, "num_predict": max_predict},
-    }
-    started = time.perf_counter()
-    request = Request(
-        f"{OLLAMA_URL}/api/chat",
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urlopen(request, timeout=900) as response:
-        result = json.load(response)
-    elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
-    message = result.get("message", {})
-    response_text = message.get("content", "")
-    try:
-        json.loads(response_text)
-        response_json_valid = True
-    except (TypeError, json.JSONDecodeError):
-        response_json_valid = False
+    ollama_keep_alive: str | int = -1 if keep_alive == "-1" else keep_alive
+    system_message = {"role": "system", "content": "You propose formal models; do not claim legal verification."}
+
+    def request_completion(user_prompt: str, output_format: object, predict: int) -> tuple[dict, float]:
+        body = {
+            "model": model,
+            "keep_alive": ollama_keep_alive,
+            "messages": [system_message, {"role": "user", "content": user_prompt}],
+            "format": output_format,
+            "stream": False,
+            "think": False,
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": predict},
+        }
+        started = time.perf_counter()
+        request = Request(
+            f"{OLLAMA_URL}/api/chat",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request, timeout=900) as response:
+            result = json.load(response)
+        return result, round((time.perf_counter() - started) * 1000, 2)
+
+    def decode_json(result: dict) -> tuple[str, bool]:
+        response_text = result.get("message", {}).get("content", "")
+        try:
+            json.loads(response_text)
+            return response_text, True
+        except (TypeError, json.JSONDecodeError):
+            return response_text, False
+
+    result, elapsed_ms = request_completion(prompt, "json", max_predict)
+    response_text, response_json_valid = decode_json(result)
+    response_attempts = [{
+        "prompt_variant": "primary",
+        "elapsed_ms": elapsed_ms,
+        "prompt_tokens": result.get("prompt_eval_count"),
+        "prompt_cached_tokens": result.get("prompt_eval_cached_count"),
+        "prompt_eval_duration_ns": result.get("prompt_eval_duration"),
+        "generated_tokens": result.get("eval_count"),
+        "eval_duration_ns": result.get("eval_duration"),
+        "load_duration_ns": result.get("load_duration"),
+        "total_duration_ns": result.get("total_duration"),
+        "done_reason": result.get("done_reason"),
+        "response_json_valid": response_json_valid,
+        "response": response_text,
+    }]
+    if not response_json_valid and not lean_code:
+        recovery_schema = {
+            "type": "object",
+            "properties": {
+                "citation": {"type": "array", "items": {"type": "string"}},
+                "conditions": {"type": "array", "items": {"type": "string"}},
+                "consequence": {"type": "array", "items": {"type": "string"}},
+                "exceptions_or_limits": {"type": "array", "items": {"type": "string"}},
+                "unresolved_terms": {"type": "array", "items": {"type": "string"}},
+                "lean_model_sketch": {"type": "string"},
+            },
+            "required": [
+                "citation", "conditions", "consequence", "exceptions_or_limits",
+                "unresolved_terms", "lean_model_sketch",
+            ],
+            "additionalProperties": False,
+        }
+        recovery_prompt = (
+            "The previous response was not valid JSON. Return a complete replacement as exactly one JSON object. "
+            "Use the six required keys and their specified array/string types. Keep each array to at most one "
+            "short item and the Lean sketch to one short sentence. Summarize operative wording; do not copy "
+            "explanatory notes or long quotations. Do not add keys or text outside the object.\n\n"
+            f"Source citation: {citation}\nSource URL: {source['url']}\n"
+            f"Excerpt SHA-256: {sample['excerpt_sha256']}\nExcerpt:\n{sample['excerpt']}"
+        )
+        recovery_result, recovery_elapsed_ms = request_completion(
+            recovery_prompt, recovery_schema, 350
+        )
+        recovery_text, recovery_valid = decode_json(recovery_result)
+        response_attempts.append({
+            "prompt_variant": "invalid-json-recovery-v1",
+            "elapsed_ms": recovery_elapsed_ms,
+            "prompt_tokens": recovery_result.get("prompt_eval_count"),
+            "prompt_cached_tokens": recovery_result.get("prompt_eval_cached_count"),
+            "prompt_eval_duration_ns": recovery_result.get("prompt_eval_duration"),
+            "generated_tokens": recovery_result.get("eval_count"),
+            "eval_duration_ns": recovery_result.get("eval_duration"),
+            "load_duration_ns": recovery_result.get("load_duration"),
+            "total_duration_ns": recovery_result.get("total_duration"),
+            "done_reason": recovery_result.get("done_reason"),
+            "response_json_valid": recovery_valid,
+            "response": recovery_text,
+        })
+        result = recovery_result
+        response_text = recovery_text
+        response_json_valid = recovery_valid
+        elapsed_ms = round(elapsed_ms + recovery_elapsed_ms, 2)
+
+    def sum_metric(name: str) -> int | None:
+        values = [attempt.get(name) for attempt in response_attempts]
+        numeric = [value for value in values if isinstance(value, int) and not isinstance(value, bool)]
+        return sum(numeric) if numeric else None
+
     return {
         "model": model,
+        "prompt_version": PROMPT_VERSION,
         "source_key": source["key"],
         "version_id": source["version_id"],
         "source_url": source["url"],
@@ -295,13 +377,17 @@ def propose(model: str, source: dict, sample: dict, *, lean_code: bool = False) 
         "excerpt_chars": sample["excerpt_chars"],
         "excerpt_truncated": sample["truncated"],
         "elapsed_ms": elapsed_ms,
-        "prompt_tokens": result.get("prompt_eval_count"),
-        "generated_tokens": result.get("eval_count"),
-        "load_duration_ns": result.get("load_duration"),
-        "total_duration_ns": result.get("total_duration"),
+        "prompt_tokens": sum_metric("prompt_tokens"),
+        "prompt_cached_tokens": sum_metric("prompt_cached_tokens"),
+        "prompt_eval_duration_ns": sum_metric("prompt_eval_duration_ns"),
+        "generated_tokens": sum_metric("generated_tokens"),
+        "eval_duration_ns": sum_metric("eval_duration_ns"),
+        "load_duration_ns": sum_metric("load_duration_ns"),
+        "total_duration_ns": sum_metric("total_duration_ns"),
         "done_reason": result.get("done_reason"),
         "response_json_valid": response_json_valid,
         "response": response_text,
+        "response_attempts": response_attempts,
     }
 
 
@@ -330,16 +416,22 @@ def main() -> int:
         if missing:
             raise RuntimeError(f"requested models are not installed; no models were downloaded: {sorted(missing)}")
 
+    workload_lock = None
+    if models and os.environ.get("LEAN_AU_LAW_MODEL_WORKLOAD_LOCK_HELD") != "1":
+        workload_lock = acquire_model_workload_lock()
+
     output_path = args.output or (
         ROOT / "reports" / "gga_lean_proposals.json" if args.propose_gga_lean else DEFAULT_OUTPUT
     )
     report = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "prompt_version": PROMPT_VERSION,
         "source_checked_at": manifest.get("checked_at"),
         "source_license": manifest.get("reuse", {}).get("license"),
         "source_license_url": manifest.get("reuse", {}).get("license_url"),
         "source_terms_url": manifest.get("reuse", {}).get("terms_url"),
         "source_attribution": manifest.get("reuse", {}).get("attribution_template"),
+        "source_transport": "hash-verified user cache or official HTTPS",
         "mode": "gga-lean-proposal" if args.propose_gga_lean else "local-proposal-run" if args.run else "plan-only",
         "models": [args.primary_model, *args.additional_model] if args.run or args.propose_gga_lean else [],
         "source_results": [],
@@ -358,7 +450,7 @@ def main() -> int:
     )
     for source in selected_sources:
         started = time.perf_counter()
-        payload = fetch_payload(source)
+        payload, source_transport = fetch_payload(source, return_transport=True)
         sample = extract_sample(source, payload)
         record = {
             "key": source["key"],
@@ -371,6 +463,7 @@ def main() -> int:
             "source_url": source["url"],
             "provision": sample["provision"],
             "source_sha256": source["sha256"],
+            "source_transport": source_transport,
             "excerpt_sha256": sample["excerpt_sha256"],
             "excerpt_chars": sample["excerpt_chars"],
             "source_section_chars": sample["source_section_chars"],
@@ -381,7 +474,7 @@ def main() -> int:
         report["source_results"].append(record)
         print(
             f"{source['key']}: section {sample['provision']}, {sample['excerpt_chars']} chars, "
-            f"truncated={sample['truncated']}, SHA-256 verified"
+            f"truncated={sample['truncated']}, SHA-256 verified via {source_transport}"
         )
         if args.plan:
             continue

@@ -1,0 +1,132 @@
+{
+  "observed_at_aedt": "2026-12-15 16:13",
+  "ollama_version": "0.30.11",
+  "model": "qwen3:8b",
+  "model_id": "500a1f067a9f",
+  "request_path": "/api/chat",
+  "shared_lock_acquired": true,
+  "model_keep_alive": -1,
+  "probe": "Two JSON requests used the same system message and a 4,800-character repeated user-prompt prefix, with only the final trial label changed. This is a synthetic cache probe, not legal text.",
+  "gpu_snapshot_sampled_at_aedt": "2026-12-15 16:09",
+  "gpu_snapshot": {
+    "device": "NVIDIA GeForce RTX 3080",
+    "utilization_percent": 0,
+    "memory_used_mib": 7535,
+    "memory_total_mib": 10240,
+    "model_placement": "100% GPU",
+    "model_residency": "Forever"
+  },
+  "results": [
+    {
+      "trial": "A",
+      "elapsed_ms": 1440.49,
+      "load_duration_ns": 136991594,
+      "prompt_eval_count": 4842,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 1149945000,
+      "eval_count": 6,
+      "eval_duration_ns": 56224000,
+      "response_json_valid": true
+    },
+    {
+      "trial": "B",
+      "elapsed_ms": 234.34,
+      "load_duration_ns": 136083932,
+      "prompt_eval_count": 4842,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20493000,
+      "eval_count": 6,
+      "eval_duration_ns": 56145000,
+      "response_json_valid": true
+    }
+  ],
+  "interpretation": "The first request took 1.150 s of prompt evaluation; the next used the same 4,842-token prefix and took 0.020 s. Across eight further requests with the same long prefix, prompt evaluation averaged 0.023 s (median 0.021 s). This repeatable drop is consistent with prefix reuse. It is a synthetic prompt benchmark, not a legal-workload cache rate. Ollama 0.30.11 omitted prompt_eval_cached_count, so cached tokens remain unquantified. Non-zero load_duration values are preserved rather than treated as weight reloads; ollama ps showed the model resident.",
+  "repeat_probe_at_aedt": "2026-12-15 16:20",
+  "repeat_trials": [
+    {
+      "trial": 1,
+      "elapsed_ms": 256.6,
+      "load_duration_ns": 135577505,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 36102000,
+      "eval_count": 6,
+      "eval_duration_ns": 56484000
+    },
+    {
+      "trial": 2,
+      "elapsed_ms": 232.24,
+      "load_duration_ns": 134263715,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20656000,
+      "eval_count": 6,
+      "eval_duration_ns": 55296000
+    },
+    {
+      "trial": 3,
+      "elapsed_ms": 232.14,
+      "load_duration_ns": 133839558,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 21437000,
+      "eval_count": 6,
+      "eval_duration_ns": 55308000
+    },
+    {
+      "trial": 4,
+      "elapsed_ms": 231.47,
+      "load_duration_ns": 134019651,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20714000,
+      "eval_count": 6,
+      "eval_duration_ns": 55258000
+    },
+    {
+      "trial": 5,
+      "elapsed_ms": 227.85,
+      "load_duration_ns": 130279742,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20565000,
+      "eval_count": 6,
+      "eval_duration_ns": 55842000
+    },
+    {
+      "trial": 6,
+      "elapsed_ms": 234.22,
+      "load_duration_ns": 136583150,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20715000,
+      "eval_count": 6,
+      "eval_duration_ns": 55245000
+    },
+    {
+      "trial": 7,
+      "elapsed_ms": 234.54,
+      "load_duration_ns": 137422593,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20654000,
+      "eval_count": 6,
+      "eval_duration_ns": 55163000
+    },
+    {
+      "trial": 8,
+      "elapsed_ms": 234.2,
+      "load_duration_ns": 136298126,
+      "prompt_eval_count": 4844,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_duration_ns": 20697000,
+      "eval_count": 6,
+      "eval_duration_ns": 55146000
+    }
+  ],
+  "repeat_summary": {
+    "mean_prompt_eval_ms": 22.69,
+    "median_prompt_eval_ms": 20.71,
+    "prompt_eval_cached_count_returned": false
+  }
+}

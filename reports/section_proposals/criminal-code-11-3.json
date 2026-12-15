@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T09:38:25.003813+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "11.3",
+      "title": "Commission by proxy",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "04c24daba8d309f828cf9e43ddde13dda159da7f9e336a1723b4f3ccbb903290",
+      "excerpt_chars": 423,
+      "source_section_chars": 423,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:b9d18d51ff217ecd88548afbc3cf9f9cd38eb39cb1625c6d99293eb25de1576c",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.4 — Extensions of criminal responsibility / Division 11 / section 11.3 Commission by proxy",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1931.39,
+      "load_duration_ns": 140466902,
+      "total_duration_ns": 1930836441,
+      "prompt_tokens": 409,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 60401000,
+      "generated_tokens": 186,
+      "eval_duration_ns": 1660658000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule, Chapter 2, Part 2.4, Division 11, section 11.3\"],\n  \"conditions\": [\"A person has, in relation to each physical element of an offence, a fault element applicable to that physical element\", \"The person procures conduct of another person that would have constituted an offence if the procurer had engaged in it\"],\n  \"consequence\": [\"Is taken to have committed that offence\", \"Is punishable accordingly\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"Fault element applicable to that physical element\"],\n  \"lean_model_sketch\": \"The section extends criminal responsibility to a procurer who causes another to commit an offence, provided the procurer has fault for each physical element of the offence.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1931.39,
+          "prompt_tokens": 409,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 60401000,
+          "generated_tokens": 186,
+          "eval_duration_ns": 1660658000,
+          "load_duration_ns": 140466902,
+          "total_duration_ns": 1930836441,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule, Chapter 2, Part 2.4, Division 11, section 11.3\"],\n  \"conditions\": [\"A person has, in relation to each physical element of an offence, a fault element applicable to that physical element\", \"The person procures conduct of another person that would have constituted an offence if the procurer had engaged in it\"],\n  \"consequence\": [\"Is taken to have committed that offence\", \"Is punishable accordingly\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"Fault element applicable to that physical element\"],\n  \"lean_model_sketch\": \"The section extends criminal responsibility to a procurer who causes another to commit an offence, provided the procurer has fault for each physical element of the offence.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 409,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 186,
+    "prompt_eval_duration_ns_total": 60401000,
+    "eval_duration_ns_total": 1660658000,
+    "model_elapsed_ms_total": 1931.39,
+    "wall_elapsed_ms": 1931.47,
+    "wall_elapsed_ms_total": 1931.47
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

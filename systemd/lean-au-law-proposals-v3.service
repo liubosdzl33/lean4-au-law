@@ -1,0 +1,17 @@
+[Unit]
+Description=Lean AU law schedule-aware proposal queue
+OnSuccess=lean-au-law-proposals-biosecurity.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pandaguo/lean-au-law
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/run_manifest_proposals.py --manifest /home/pandaguo/lean-au-law/data/manifest_v3.json --extractor-version 3 --model qwen3:8b --single-pass --keep-alive=-1
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

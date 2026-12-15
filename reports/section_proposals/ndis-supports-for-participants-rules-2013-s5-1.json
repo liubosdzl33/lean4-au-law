@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-12-14T04:07:42.626894+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "ndis-supports-for-participants-rules-2013",
+    "title": "National Disability Insurance Scheme (Supports for Participants) Rules 2013",
+    "version_id": "F2025C00323",
+    "version_date": "2025-03-04",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "pdf",
+    "url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+    "sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 59,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "5.1",
+      "title": "A support will not be provided or funded under the NDIS if:",
+      "source_key": "ndis-supports-for-participants-rules-2013",
+      "version_id": "F2025C00323",
+      "source_url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "cd066beb1f1cfff7bf3054b90398a5e5ba1bb890b89e2e5a655155a1deff1d3a",
+      "excerpt_chars": 451,
+      "source_section_chars": 451,
+      "excerpt_truncated": false,
+      "extraction_location": "PDF line 488",
+      "elapsed_ms": 3753.67,
+      "prompt_tokens": 388,
+      "generated_tokens": 148,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme (Supports for Participants) Rules 2013, F2025C00323, section 5.1\"],\n  \"conditions\": [\"support is likely to cause harm\", \"support is not related to disability\"],\n  \"consequence\": [\"support will not be provided or funded\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits mentioned\"],\n  \"unresolved_terms\": [\"'likely to cause harm'\"],\n  \"lean_model_sketch\": \"The excerpt prohibits funding supports that cause harm, unrelated to disability, or duplicate other NDIS supports. It does not establish criteria for assessing harm or defining 'related to disability'.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 388,
+    "generated_tokens_total": 148,
+    "model_elapsed_ms_total": 3753.67,
+    "wall_elapsed_ms": 3753.73
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

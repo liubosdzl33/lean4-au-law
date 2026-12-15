@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 *.olean
 *.ilean
+*.lock
+
+.firecrawl/
+reports/campaign_queue_state.json*
+reports/campaign_proposals/

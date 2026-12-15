@@ -1,0 +1,169 @@
+{
+  "checked_at_brisbane": "2026-12-15T02:13:25.940070+10:00",
+  "snapshot_date": "2026-12-15",
+  "jurisdiction": "Queensland",
+  "publisher": "Office of the Queensland Parliamentary Counsel",
+  "scope": "Metadata-only capture of the official Acts in force and subordinate legislation in force tables generated as at the stated date.",
+  "copyright_notice_url": "https://www.legislation.qld.gov.au/copyright",
+  "law_text_downloaded": false,
+  "collections": [
+    {
+      "key": "acts",
+      "label": "Acts in force",
+      "expected_id_prefix": "act-",
+      "source_url": "https://www.legislation.qld.gov.au/tables/pubactsif",
+      "capture_count": 2,
+      "captures": [
+        {
+          "pass": "capture_1",
+          "requested_as_at_date": "2026-12-15",
+          "sort_mode": "alpha",
+          "request_url": "https://www.legislation.qld.gov.au/tables/pubactsif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table&sort=alpha",
+          "captured_at_brisbane": "2026-12-15T02:13:05.516659+10:00",
+          "publisher_server_time": "2026-12-15T02:13:01+10:00",
+          "http": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "final_url": "https://www.legislation.qld.gov.au/tables/pubactsif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table&sort=alpha",
+            "attempts": 1
+          },
+          "response_bytes": 88022,
+          "response_sha256": "23bad71ff1f7a5043f76ee151052727122b9c459e51467f22c4e8be3715a4131",
+          "raw_table_row_count": 534,
+          "distinct_item_id_count": 534,
+          "duplicate_item_id_rows": 0,
+          "duplicate_title_count": 0,
+          "canonical_metadata_sha256": "1169d53cb50b80609f499c3ccb316346fe08ed3a2a0a2759967dca112f1129da"
+        },
+        {
+          "pass": "capture_2",
+          "requested_as_at_date": "2026-12-15",
+          "sort_mode": "chron",
+          "request_url": "https://www.legislation.qld.gov.au/tables/pubactsif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table&sort=chron",
+          "captured_at_brisbane": "2026-12-15T02:13:09.693363+10:00",
+          "publisher_server_time": "2026-12-15T02:13:05+10:00",
+          "http": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "final_url": "https://www.legislation.qld.gov.au/tables/pubactsif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table&sort=chron",
+            "attempts": 1
+          },
+          "response_bytes": 84964,
+          "response_sha256": "89c646addd932664272fb4e3c415f22726f9921368e14a67db6da186427216ce",
+          "raw_table_row_count": 534,
+          "distinct_item_id_count": 534,
+          "duplicate_item_id_rows": 0,
+          "duplicate_title_count": 0,
+          "canonical_metadata_sha256": "1169d53cb50b80609f499c3ccb316346fe08ed3a2a0a2759967dca112f1129da"
+        }
+      ],
+      "same_records": true,
+      "record_count": 534
+    },
+    {
+      "key": "subordinate_legislation",
+      "label": "Subordinate legislation in force",
+      "expected_id_prefix": "sl-",
+      "source_url": "https://www.legislation.qld.gov.au/tables/siif",
+      "capture_count": 2,
+      "captures": [
+        {
+          "pass": "capture_1",
+          "requested_as_at_date": "2026-12-15",
+          "sort_mode": "publisher_default",
+          "request_url": "https://www.legislation.qld.gov.au/tables/siif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table",
+          "captured_at_brisbane": "2026-12-15T02:13:17.821431+10:00",
+          "publisher_server_time": "2026-12-15T02:13:09+10:00",
+          "http": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "final_url": "https://www.legislation.qld.gov.au/tables/siif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table",
+            "attempts": 1
+          },
+          "response_bytes": 100257,
+          "response_sha256": "1bd7e4849c261748760764f879deee80f74039f89dc50df7281551a34be812f6",
+          "raw_table_row_count": 430,
+          "distinct_item_id_count": 416,
+          "duplicate_item_id_rows": 14,
+          "duplicate_title_count": 0,
+          "canonical_metadata_sha256": "9044f0c5a886b7389b77fd52181962c719cbc6402f367d12c0fe76159dccdea4"
+        },
+        {
+          "pass": "capture_2",
+          "requested_as_at_date": "2026-12-15",
+          "sort_mode": "publisher_default",
+          "request_url": "https://www.legislation.qld.gov.au/tables/siif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table",
+          "captured_at_brisbane": "2026-12-15T02:13:25.938810+10:00",
+          "publisher_server_time": "2026-12-15T02:13:17+10:00",
+          "http": {
+            "status": 200,
+            "content_type": "text/html; charset=utf-8",
+            "final_url": "https://www.legislation.qld.gov.au/tables/siif?pit=15%2F12%2F2026&renderas=html&generate=Generate+table",
+            "attempts": 1
+          },
+          "response_bytes": 100257,
+          "response_sha256": "ab43ff64e12904a818889c6228827c8f3b63ce0c86857bf830eb1e86cfc14b19",
+          "raw_table_row_count": 430,
+          "distinct_item_id_count": 416,
+          "duplicate_item_id_rows": 14,
+          "duplicate_title_count": 0,
+          "canonical_metadata_sha256": "9044f0c5a886b7389b77fd52181962c719cbc6402f367d12c0fe76159dccdea4"
+        }
+      ],
+      "same_records": true,
+      "record_count": 416
+    }
+  ],
+  "record_count": 950,
+  "summary": {
+    "record_count": 950,
+    "collection_counts": {
+      "acts": 534,
+      "subordinate_legislation": 416
+    },
+    "raw_table_row_counts_by_capture": {
+      "acts": [
+        534,
+        534
+      ],
+      "subordinate_legislation": [
+        430,
+        430
+      ]
+    },
+    "distinct_item_id_counts_by_capture": {
+      "acts": [
+        534,
+        534
+      ],
+      "subordinate_legislation": [
+        416,
+        416
+      ]
+    }
+  },
+  "status": "pass",
+  "errors": [],
+  "snapshot_file": "data/inventory_snapshots/queensland_in_force_2026-12-15_20261215T021301.json",
+  "limitations": [
+    "This is a metadata-only capture of the official Acts-in-force and subordinate-legislation-in-force tables as at the requested date; it is not a complete inventory of all Queensland legal publications.",
+    "The publisher's table guidance says the tables are generated from the website data on demand; the capture records the two returned HTML responses and their hashes, not a publisher-certified total.",
+    "The subordinate-legislation table repeats some identical item IDs. This snapshot preserves raw row counts and collapses exact repeated IDs in the inventory; this does not establish why the publisher table repeats them.",
+    "The capture does not include uncommenced Acts, as-made or repealed instruments, point-in-time versions, local-government laws, Gazette material, case law, or common-law doctrine.",
+    "The publisher warns that some historical information relating to pre-2016 legislation may not have been checked. The current-title table is not a point-in-time or legal-text validation.",
+    "No linked legislation text was downloaded, hashed, parsed, or checked for commencement, amendment status, or legal effect.",
+    "The publisher's copyright notice applies CC BY 4.0 to most website material, subject to exclusions; each linked item's own notices and third-party material must be checked before reuse."
+  ],
+  "required_attribution": "Based on content from the Queensland Legislation website at 15 December 2026. For the latest information on Queensland Government legislation please go to https://www.legislation.qld.gov.au.",
+  "source_response_sha256": {
+    "acts": [
+      "23bad71ff1f7a5043f76ee151052727122b9c459e51467f22c4e8be3715a4131",
+      "89c646addd932664272fb4e3c415f22726f9921368e14a67db6da186427216ce"
+    ],
+    "subordinate_legislation": [
+      "1bd7e4849c261748760764f879deee80f74039f89dc50df7281551a34be812f6",
+      "ab43ff64e12904a818889c6228827c8f3b63ce0c86857bf830eb1e86cfc14b19"
+    ]
+  },
+  "capture_stamp": "20261215T021301"
+}

@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-12-14T06:02:14.237616+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "https",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "version_date": "2026-11-27",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 958,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "keep_alive": "30m"
+  },
+  "proposal_runs": [
+    {
+      "provision": "36",
+      "title": "Protection visas—criteria provided for by this Act",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_transport": "https",
+      "excerpt_sha256": "17411d75240518a27573097606ff052d08667f479577f7f51eef0ae3abd8e39d",
+      "excerpt_chars": 6047,
+      "source_section_chars": 6047,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 2411.94,
+      "load_duration_ns": 136819998,
+      "total_duration_ns": 2411344262,
+      "prompt_tokens": 1622,
+      "generated_tokens": 203,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Migration Act 1958, C2026C00522, section 36\"],\n  \"conditions\": [\"applicant must satisfy both (1B) and (1C)\", \"applicant must satisfy at least one of (2)\"],\n  \"consequence\": [\"grant of protection visa is conditional on meeting criteria\"],\n  \"exceptions_or_limits\": [\"non-citizen may be ineligible if Minister has serious reasons\", \"protection obligations may not apply if non-citizen has not taken steps to enter another country\"],\n  \"unresolved_terms\": [\"'particularly serious crime' undefined\", \"'substantial grounds' not specified\"],\n  \"lean_model_sketch\": \"Section 36 outlines criteria for protection visas, requiring applicants to meet security and protection obligations. It defines when Australia has protection obligations and when a non-citizen may be ineligible. It does not establish how to determine 'particularly serious crime' or 'substantial grounds'.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 958,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 1622,
+    "generated_tokens_total": 203,
+    "model_elapsed_ms_total": 2411.94,
+    "wall_elapsed_ms": 2412.01,
+    "wall_elapsed_ms_total": 2412.01
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh current in-force Federal Register version metadata daily
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+Unit=lean-au-law-federal-version-inventory.service
+
+[Install]
+WantedBy=timers.target

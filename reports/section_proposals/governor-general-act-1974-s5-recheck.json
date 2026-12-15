@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-12-14T02:30:02.964798+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "governor-general-act-1974",
+    "title": "Governor-General Act 1974",
+    "version_id": "C2026C00257",
+    "version_date": "2026-07-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "pdf",
+    "url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+    "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "5",
+      "title": "Appropriation",
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "00e551a53b0262fd3fb4b9fc8d750e037c3b05d890b9c570601bd1deac7a292b",
+      "excerpt_chars": 127,
+      "source_section_chars": 127,
+      "excerpt_truncated": false,
+      "extraction_location": "PDF line 1324",
+      "elapsed_ms": 1336.78,
+      "prompt_tokens": 307,
+      "generated_tokens": 123,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Governor-General Act 1974, C2026C00257, section 5\"],\n  \"conditions\": [\"Allowance under this Act\", \"Payment out of Consolidated Revenue Fund\"],\n  \"consequence\": [\"Allowance is payable\", \"Fund is appropriated accordingly\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"Consolidated Revenue Fund\"],\n  \"lean_model_sketch\": \"Section 5 establishes that allowances under the Act are paid from the Consolidated Revenue Fund, with the fund appropriated accordingly.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 307,
+    "generated_tokens_total": 123,
+    "model_elapsed_ms_total": 1336.78,
+    "wall_elapsed_ms": 1336.83
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

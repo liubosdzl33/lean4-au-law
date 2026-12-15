@@ -1,0 +1,203 @@
+{
+  "created_at_utc": "2026-12-15T21:59:51.300964+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extractor_version": 5,
+  "source_sections": [
+    {
+      "source_section_sha256": "506be3b25f3db3fc6d650039a82eb967533ae24f2d7d7210f24b8ff6ae9b7e37",
+      "section_chars": 970,
+      "proposal": {
+        "model": "qwen3:8b",
+        "prompt_version": "statute-excerpt-json-v1",
+        "source_key": "national-disability-insurance-scheme-act-2013",
+        "version_id": "C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "provision": "37",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "excerpt_sha256": "506be3b25f3db3fc6d650039a82eb967533ae24f2d7d7210f24b8ff6ae9b7e37",
+        "excerpt_chars": 970,
+        "excerpt_truncated": false,
+        "elapsed_ms": 1899.34,
+        "prompt_tokens": 558,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 104903000,
+        "generated_tokens": 173,
+        "eval_duration_ns": 1554910000,
+        "load_duration_ns": 138555513,
+        "total_duration_ns": 1892566117,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 37\"],\n  \"conditions\": [\"CEO receives participant's statement of goals and aspirations\", \"CEO approves statement of participant supports\"],\n  \"consequence\": [\"Participant’s plan comes into effect\", \"Plan ceases to be in effect when replaced, expired, or participant no longer participates\"],\n  \"exceptions_or_limits\": [\"New framework plan may vary the period of effect\", \"Plan may be varied to change the period mentioned in (b)\"],\n  \"unresolved_terms\": [\"'Participant's statement of goals and aspirations' not defined\"],\n  \"lean_model_sketch\": \"Section 37 outlines when a participant’s plan becomes active and ends, based on CEO approval and replacement. It does not define key terms or specify how approvals are conducted.\"\n}",
+        "response_attempts": [
+          {
+            "prompt_variant": "primary",
+            "elapsed_ms": 1899.34,
+            "prompt_tokens": 558,
+            "prompt_cached_tokens": null,
+            "prompt_eval_duration_ns": 104903000,
+            "generated_tokens": 173,
+            "eval_duration_ns": 1554910000,
+            "load_duration_ns": 138555513,
+            "total_duration_ns": 1892566117,
+            "done_reason": "stop",
+            "response_json_valid": true,
+            "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 37\"],\n  \"conditions\": [\"CEO receives participant's statement of goals and aspirations\", \"CEO approves statement of participant supports\"],\n  \"consequence\": [\"Participant’s plan comes into effect\", \"Plan ceases to be in effect when replaced, expired, or participant no longer participates\"],\n  \"exceptions_or_limits\": [\"New framework plan may vary the period of effect\", \"Plan may be varied to change the period mentioned in (b)\"],\n  \"unresolved_terms\": [\"'Participant's statement of goals and aspirations' not defined\"],\n  \"lean_model_sketch\": \"Section 37 outlines when a participant’s plan becomes active and ends, based on CEO approval and replacement. It does not define key terms or specify how approvals are conducted.\"\n}"
+          }
+        ]
+      }
+    },
+    {
+      "source_section_sha256": "861ab2788d2853d679b0ec06dcee09a4106e08f0e7037b7f63b1864f865de5f4",
+      "section_chars": 149,
+      "proposal": {
+        "model": "qwen3:8b",
+        "prompt_version": "statute-excerpt-json-v1",
+        "source_key": "national-disability-insurance-scheme-act-2013",
+        "version_id": "C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "provision": "38",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "excerpt_sha256": "861ab2788d2853d679b0ec06dcee09a4106e08f0e7037b7f63b1864f865de5f4",
+        "excerpt_chars": 149,
+        "excerpt_truncated": false,
+        "elapsed_ms": 1146.74,
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 48296000,
+        "generated_tokens": 105,
+        "eval_duration_ns": 928680000,
+        "load_duration_ns": 128855229,
+        "total_duration_ns": 1146046305,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 38\"],\n  \"conditions\": [\"plan comes into effect\"],\n  \"consequence\": [\"CEO must provide a copy of the plan to the participant\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'participant'\"],\n  \"lean_model_sketch\": \"The CEO is obligated to deliver a participant's plan copy within seven days of its activation, with the term 'participant' left undefined.\"\n}",
+        "response_attempts": [
+          {
+            "prompt_variant": "primary",
+            "elapsed_ms": 1146.74,
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "prompt_eval_duration_ns": 48296000,
+            "generated_tokens": 105,
+            "eval_duration_ns": 928680000,
+            "load_duration_ns": 128855229,
+            "total_duration_ns": 1146046305,
+            "done_reason": "stop",
+            "response_json_valid": true,
+            "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 38\"],\n  \"conditions\": [\"plan comes into effect\"],\n  \"consequence\": [\"CEO must provide a copy of the plan to the participant\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'participant'\"],\n  \"lean_model_sketch\": \"The CEO is obligated to deliver a participant's plan copy within seven days of its activation, with the term 'participant' left undefined.\"\n}"
+          }
+        ]
+      }
+    },
+    {
+      "source_section_sha256": "6d9f002c3a92516c04e93c81f6464cdba064d63d4529b9917a290c655571e2f3",
+      "section_chars": 155,
+      "proposal": {
+        "model": "qwen3:8b",
+        "prompt_version": "statute-excerpt-json-v1",
+        "source_key": "national-disability-insurance-scheme-act-2013",
+        "version_id": "C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "provision": "39",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "excerpt_sha256": "6d9f002c3a92516c04e93c81f6464cdba064d63d4529b9917a290c655571e2f3",
+        "excerpt_chars": 155,
+        "excerpt_truncated": false,
+        "elapsed_ms": 1170.02,
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 49816000,
+        "generated_tokens": 109,
+        "eval_duration_ns": 964232000,
+        "load_duration_ns": 125897312,
+        "total_duration_ns": 1169397940,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 39\"],\n  \"conditions\": [\"Agency must comply with the statement of participant supports\"],\n  \"consequence\": [\"Non-compliance with the statement of participant supports\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"statement of participant supports\"],\n  \"lean_model_sketch\": \"The Act requires the Agency to follow the participant's plan supports. It does not specify how or when the supports are determined or enforced.\"\n}",
+        "response_attempts": [
+          {
+            "prompt_variant": "primary",
+            "elapsed_ms": 1170.02,
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "prompt_eval_duration_ns": 49816000,
+            "generated_tokens": 109,
+            "eval_duration_ns": 964232000,
+            "load_duration_ns": 125897312,
+            "total_duration_ns": 1169397940,
+            "done_reason": "stop",
+            "response_json_valid": true,
+            "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 39\"],\n  \"conditions\": [\"Agency must comply with the statement of participant supports\"],\n  \"consequence\": [\"Non-compliance with the statement of participant supports\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"statement of participant supports\"],\n  \"lean_model_sketch\": \"The Act requires the Agency to follow the participant's plan supports. It does not specify how or when the supports are determined or enforced.\"\n}"
+          }
+        ]
+      }
+    }
+  ],
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "keep_alive": "-1",
+    "prompt_version": "statute-excerpt-json-v1"
+  },
+  "review_status": "source reviewed; Lean formalization complete and build/axiom audit passed",
+  "source_text_saved": false,
+  "limitations": [
+    "Local LLM output is advisory and is not a legal interpretation or verification.",
+    "Section 37 of the current compilation has no extracted subsection (2); that gap is not inferred or silently filled.",
+    "Dates and participant or plan status classifications remain external inputs."
+  ],
+  "source_review": {
+    "reviewed_on": "2026-12-16",
+    "method": "Compared the three complete extracted provisions against the local hash-verified Federal Register compilation and each encoded rule.",
+    "source_hash": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+    "source_section_sha256": {
+      "37": "506be3b25f3db3fc6d650039a82eb967533ae24f2d7d7210f24b8ff6ae9b7e37",
+      "38": "861ab2788d2853d679b0ec06dcee09a4106e08f0e7037b7f63b1864f865de5f4",
+      "39": "6d9f002c3a92516c04e93c81f6464cdba064d63d4529b9917a290c655571e2f3"
+    },
+    "model_omissions_or_errors": [
+      "Section 37 proposal omitted the exact earliest-event rule and immediately-after timing in subsection (3)(b).",
+      "It failed to limit the maximum-period cessation event to new framework plans and did not fully represent subsection (4) replacement timing.",
+      "Section 39 proposal framed non-compliance as a consequence; the Act states an Agency duty and this formalization does not infer a remedy or sanction."
+    ],
+    "reviewed_model": [
+      "Section 37(1) requires both receipt of the goals-and-aspirations statement and approval of the participant-supports statement before the plan takes effect.",
+      "Section 37(3) models the earliest of replacement, participant cessation, and—only for a new framework plan—the day immediately after the specified maximum period ends.",
+      "Section 37(4) treats a plan coming into effect while another plan is in effect as replacing that other plan.",
+      "Section 38 models the CEO duty to give the participant a copy within seven days after the plan comes into effect.",
+      "Section 39 models the Agency duty to comply with the supports statement in the plan without supplying an unstated remedy."
+    ],
+    "source_structure_note": "The pinned compilation presents section 37(1), then (3)-(4), with no subsection (2) text. The missing number is not interpreted.",
+    "external_inputs": [
+      "Plan and participant classifications, event dates, and status facts remain inputs.",
+      "The model does not calculate calendar dates or legal effects outside the encoded provisions."
+    ]
+  },
+  "formalization": {
+    "reviewed_rule_ids": [
+      "ndis_act_section_37_subsection_1_plan_effective_gate",
+      "ndis_act_section_37_subsection_3_cessation_conditions",
+      "ndis_act_section_37_subsection_4_replacement_event",
+      "ndis_act_section_38_seven_day_plan_copy_duty",
+      "ndis_act_section_39_agency_compliance_duty"
+    ],
+    "additional_lean_helper": "section37CessationDay",
+    "lean_module": "LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean",
+    "validation": "Five formulas / 64 Boolean assignments; earliest-event natural-number witnesses; lake build passed (38 jobs); axiom audit passed across 8,751 public theorem declarations."
+  }
+}

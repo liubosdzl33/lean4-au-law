@@ -1,0 +1,112 @@
+{
+  "created_at_utc": "2026-12-15T21:30:24.292634+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "extractor_version": 5,
+    "source_section_sha256": "840d5f01794326e206d7b983a1c5c39be00bec400311e0e7bd56333dbb0c201a",
+    "excerpt_sha256": "b19060ff138502ef3797a1a2f3d3a334029f55cd1368158a4d67c4948ec691f0",
+    "excerpt_chars": 2378,
+    "truncated": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "keep_alive": "-1",
+    "prompt_version": "statute-excerpt-json-v1"
+  },
+  "proposal_run": {
+    "model": "qwen3:8b",
+    "prompt_version": "statute-excerpt-json-v1",
+    "source_key": "national-disability-insurance-scheme-act-2013",
+    "version_id": "C2026C00517",
+    "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "provision": "33(2E)-(2H), (7)",
+    "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+    "excerpt_sha256": "b19060ff138502ef3797a1a2f3d3a334029f55cd1368158a4d67c4948ec691f0",
+    "excerpt_chars": 2378,
+    "excerpt_truncated": false,
+    "elapsed_ms": 2078.49,
+    "prompt_tokens": 815,
+    "prompt_cached_tokens": null,
+    "prompt_eval_duration_ns": 160396000,
+    "generated_tokens": 190,
+    "eval_duration_ns": 1708475000,
+    "load_duration_ns": 140191993,
+    "total_duration_ns": 2072428577,
+    "done_reason": "stop",
+    "response_json_valid": true,
+    "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 33(2E)-(2H) and (7)\"],\n  \"conditions\": [\"Minister may determine requirements for categorising supports\", \"Minister may determine how to calculate funding component amounts\"],\n  \"consequence\": [\"Funding component amounts and periods are determined by the Minister\", \"Plans may include additional prescribed matters\"],\n  \"exceptions_or_limits\": [\"Subdelegation of power is authorised\", \"Instrument is not a legislative instrument if published\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined\", \"'Prescribed by the National Disability Insurance Scheme rules' not specified\"],\n  \"lean_model_sketch\": \"The Act allows the Minister to set rules for categorizing supports and funding, with some subdelegation permitted. Plans may include additional prescribed matters, but definitions and specifics are left to rules.\"\n}",
+    "response_attempts": [
+      {
+        "prompt_variant": "primary",
+        "elapsed_ms": 2078.49,
+        "prompt_tokens": 815,
+        "prompt_cached_tokens": null,
+        "prompt_eval_duration_ns": 160396000,
+        "generated_tokens": 190,
+        "eval_duration_ns": 1708475000,
+        "load_duration_ns": 140191993,
+        "total_duration_ns": 2072428577,
+        "done_reason": "stop",
+        "response_json_valid": true,
+        "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 33(2E)-(2H) and (7)\"],\n  \"conditions\": [\"Minister may determine requirements for categorising supports\", \"Minister may determine how to calculate funding component amounts\"],\n  \"consequence\": [\"Funding component amounts and periods are determined by the Minister\", \"Plans may include additional prescribed matters\"],\n  \"exceptions_or_limits\": [\"Subdelegation of power is authorised\", \"Instrument is not a legislative instrument if published\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined\", \"'Prescribed by the National Disability Insurance Scheme rules' not specified\"],\n  \"lean_model_sketch\": \"The Act allows the Minister to set rules for categorizing supports and funding, with some subdelegation permitted. Plans may include additional prescribed matters, but definitions and specifics are left to rules.\"\n}"
+      }
+    ]
+  },
+  "review_status": "source reviewed and selected subsections 2E-2H formalized; subsection 7 remains outside this increment",
+  "limitations": [
+    "Local LLM output is a proposal, not legal authority or verification.",
+    "The subsection (2E) sunset note, actual delegated instruments, and their contents are not modeled.",
+    "Paragraph (2E)(d) target and CEO-direction classifications remain explicit semantic inputs.",
+    "Subsection (7) and the section 38 plan-copy note remain outside this increment; the file covers selected section 33 rules only."
+  ],
+  "source_review": {
+    "reviewed_on": "2026-12-16",
+    "method": "Compared the verified local excerpt with the complete section 33 text from the same hash-checked EPUB.",
+    "source_section_sha256": "840d5f01794326e206d7b983a1c5c39be00bec400311e0e7bd56333dbb0c201a",
+    "model_omissions": [
+      "The draft omitted subsection (2E)(c) and the detailed limits on CEO requirements, methods, criteria and matters under paragraph (2E)(d).",
+      "It omitted subsection (2F), including dynamic incorporation as in force or existing from time to time, with or without modification, despite Legislation Act 2003 subsection 14(2).",
+      "It did not state the subsection (2G) trigger for writing created for incorporation, or the resulting website-publication duty and non-legislative status.",
+      "It described subdelegation generically and omitted subsection (2H)’s limit to the extent a determination makes provision under subsection (2F).",
+      "It described subsection (7) as covering prescribed matters only; the text permissively allows additional matters generally, including prescribed matters."
+    ],
+    "reviewed_model": [
+      "Subsection (2E) is screened as a Ministerial legislative instrument with at least one listed topic; CEO directions must be classified as within the listed purposes of paragraph (d).",
+      "Subsection (2F) authorization is tied to a determination under subsection (2E) incorporating an external matter as in force or existing from time to time. Lean witnesses cover both modification choices and the subsection 14(2) override.",
+      "Subsection (2G) requires website publication and non-legislative status only when a subsection (2F) determination incorporates purpose-created writing.",
+      "Subsection (2H) authorization applies only when provision is made under subsection (2F) and that provision constitutes a subdelegation."
+    ],
+    "not_formalized": [
+      "Subsection (7)’s open-ended permission to include additional plan matters.",
+      "The subsection (2E) sunset note and the contents of actual delegated instruments."
+    ]
+  },
+  "formalization": {
+    "reviewed_rule_ids": [
+      "ndis_act_section_33_subsection_2e_determination_scope",
+      "ndis_act_section_33_subsection_2f_dynamic_incorporation_authorization",
+      "ndis_act_section_33_subsection_2g_created_writing_publication_and_status",
+      "ndis_act_section_33_subsection_2h_subdelegation_authorization"
+    ],
+    "lean_module": "LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean",
+    "build": "lake build passed (38 jobs)",
+    "axiom_audit": "8,582 public theorem declarations audited; no sorry, native_decide, or unapproved project axiom dependency."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "Western Australia",
+  "publisher": "Parliamentary Counsel's Office Western Australia",
+  "checked_at": "2026-12-15",
+  "purpose": "Pin official WA legislation versions for source-linked Lean models. Source PDFs stay in the local cache, outside Git.",
+  "reuse": {
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0) for Licensed Material, subject to stated exclusions",
+    "copyright_notice_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/copyright.html",
+    "copyright_notice": "Copyright © State of Western Australia.",
+    "attribution_for_modified_material": "Based on content from the Western Australian Legislation website at 15 December 2026. For the latest information on Western Australian legislation, visit https://www.legislation.wa.gov.au.",
+    "excluded_material": [
+      "Government coat of arms, crests, logos and emblems",
+      "Trade marks",
+      "Third-party intellectual property",
+      "Western Australian Government Gazette",
+      "Website design and branding"
+    ]
+  },
+  "sources": [
+    {
+      "key": "wa-interpretation-act-1984",
+      "title": "Interpretation Act 1984",
+      "official_item_id": "a384",
+      "official_item_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a384.html&view=consolidated",
+      "version_id": "07-k0-00",
+      "version_date": "2025-12-18",
+      "status": "Current official version",
+      "status_as_at": "2026-12-15",
+      "format": "pdf",
+      "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49111.pdf/%24FILE/Interpretation%20Act%201984%20-%20%5B07-k0-00%5D.pdf?OpenElement",
+      "sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+      "source_bytes": 568504,
+      "source_provisions": [
+        "41(1)(a)",
+        "41(2)"
+      ],
+      "local_cache_path": "~/.cache/lean-au-law/sources/western-australia/interpretation-act-1984/07-k0-00.pdf",
+      "source_text_in_repository": false,
+      "lean_module": "LeanAuLaw/WesternAustralia/InterpretationAct1984.lean"
+    },
+    {
+      "key": "wa-criminal-code-1913",
+      "title": "Criminal Code Act Compilation Act 1913",
+      "official_item_id": "a196",
+      "official_item_url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/main_mrtitle_218_homepage.html",
+      "version_id": "19-aq0-01",
+      "version_date": "2026-05-01",
+      "status": "Current official version",
+      "status_as_at": "2026-12-15",
+      "format": "pdf",
+      "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_49336.pdf/%24FILE/Criminal%20Code%20Act%20Compilation%20Act%201913%20-%20%5B19-aq0-01%5D.pdf?OpenElement",
+      "sha256": "22b280635ed54fd9af681ce69e35139e0b9f752701247a342bf05004c8cfeae8",
+      "source_bytes": 1829587,
+      "source_provisions": [
+        "23(1)-(2)",
+        "23A(1)-(2)",
+        "23B(1)-(4)"
+      ],
+      "local_cache_path": "~/.cache/lean-au-law/sources/western-australia/criminal-code-act-compilation-1913/19-aq0-01.pdf",
+      "source_text_in_repository": false,
+      "lean_module": "LeanAuLaw/WesternAustralia/CriminalCode1913.lean"
+    }
+  ]
+}

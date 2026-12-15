@@ -1,0 +1,13 @@
+[Unit]
+Description=Lean AU law independent overlapped Federal Register inventory pass
+OnSuccess=lean-au-law-inventory-legislativeinstruments-reconcile.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=/home/pandaguo/lean-au-law
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/inventory_federal_register.py --collection LegislativeInstrument --output /home/pandaguo/lean-au-law/data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_overlap50_adjustedstride_verify_2026-12-14.json --page-size 500 --overlap 50 --max-pages 100 --delay 10 --resume --off-peak-only
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group

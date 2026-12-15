@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T16:02:06.337615+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "71.17",
+      "title": "Exclusion of this Division if State/Territory laws provide for corresponding offences",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "0c6fabb21cffcf56c8ca0ac878729df147b5756bd92a93d0c43e9c1fcc345537",
+      "excerpt_chars": 571,
+      "source_section_chars": 571,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:758d5488a5d656237e20c9755db17a116e140696d515e7d2c2e90175dc77e951",
+      "locator": "Schedule — The Criminal Code / Chapter 4 — The integrity and security of the international community and foreign governments / Division 71 — Offences against United Nations and associated personnel / section 71.17 Exclusion of this Division if State/Territory laws provide for corresponding offences",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1758.36,
+      "load_duration_ns": 140420358,
+      "total_duration_ns": 1757750723,
+      "prompt_tokens": 451,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 72917000,
+      "generated_tokens": 166,
+      "eval_duration_ns": 1489077000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, section 71.17\"],\n  \"conditions\": [\"Conduct must constitute an offence under this Division\", \"A corresponding State offence must exist\"],\n  \"consequence\": [\"State/Territory courts lose jurisdiction over charges under this Division\", \"Prosecution for State offence is allowed if found\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits specified in the excerpt\", \"No enforcement mechanisms mentioned\"],\n  \"unresolved_terms\": [\"'Corresponding offence' not defined\", \"'State/Territory laws' not specified\"],\n  \"lean_model_sketch\": \"This section excludes State/Territory courts from prosecuting offences under Division 71 if a corresponding State offence exists, allowing prosecution for the State offence instead.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1758.36,
+          "prompt_tokens": 451,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 72917000,
+          "generated_tokens": 166,
+          "eval_duration_ns": 1489077000,
+          "load_duration_ns": 140420358,
+          "total_duration_ns": 1757750723,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, section 71.17\"],\n  \"conditions\": [\"Conduct must constitute an offence under this Division\", \"A corresponding State offence must exist\"],\n  \"consequence\": [\"State/Territory courts lose jurisdiction over charges under this Division\", \"Prosecution for State offence is allowed if found\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits specified in the excerpt\", \"No enforcement mechanisms mentioned\"],\n  \"unresolved_terms\": [\"'Corresponding offence' not defined\", \"'State/Territory laws' not specified\"],\n  \"lean_model_sketch\": \"This section excludes State/Territory courts from prosecuting offences under Division 71 if a corresponding State offence exists, allowing prosecution for the State offence instead.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 451,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 166,
+    "prompt_eval_duration_ns_total": 72917000,
+    "eval_duration_ns_total": 1489077000,
+    "model_elapsed_ms_total": 1758.36,
+    "wall_elapsed_ms": 1758.44,
+    "wall_elapsed_ms_total": 1758.44
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

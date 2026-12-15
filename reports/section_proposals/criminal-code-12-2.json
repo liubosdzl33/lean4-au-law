@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T10:27:07.449739+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "12.2",
+      "title": "Physical elements",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "3ab5b6ef4d5ef6c9e6549a484381f4768eb33a744c4ef608301951e877d415db",
+      "excerpt_chars": 312,
+      "source_section_chars": 312,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:455239a0a6fc4fa83a871ae8141d35a67b813672731d0e09bbefaf3622ebccf2",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.2 Physical elements",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1843.62,
+      "load_duration_ns": 138756226,
+      "total_duration_ns": 1842989265,
+      "prompt_tokens": 382,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 55946000,
+      "generated_tokens": 180,
+      "eval_duration_ns": 1603505000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.2\"],\n  \"conditions\": [\"employee, agent or officer of a body corporate\", \"acting within the actual or apparent scope of his or her employment\"],\n  \"consequence\": [\"physical element of an offence must be attributed to the body corporate\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"actual or apparent scope of employment\", \"actual or apparent authority\"],\n  \"lean_model_sketch\": \"The section attributes a physical element of an offence to a body corporate if an employee, agent, or officer acts within their employment scope or authority.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1843.62,
+          "prompt_tokens": 382,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 55946000,
+          "generated_tokens": 180,
+          "eval_duration_ns": 1603505000,
+          "load_duration_ns": 138756226,
+          "total_duration_ns": 1842989265,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.2\"],\n  \"conditions\": [\"employee, agent or officer of a body corporate\", \"acting within the actual or apparent scope of his or her employment\"],\n  \"consequence\": [\"physical element of an offence must be attributed to the body corporate\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"actual or apparent scope of employment\", \"actual or apparent authority\"],\n  \"lean_model_sketch\": \"The section attributes a physical element of an offence to a body corporate if an employee, agent, or officer acts within their employment scope or authority.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 382,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 180,
+    "prompt_eval_duration_ns_total": 55946000,
+    "eval_duration_ns_total": 1603505000,
+    "model_elapsed_ms_total": 1843.62,
+    "wall_elapsed_ms": 1843.71,
+    "wall_elapsed_ms_total": 1843.71
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

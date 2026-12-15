@@ -1,0 +1,31 @@
+{
+  "checked_at_adelaide": "2026-12-15T01:22:08.169169+10:30",
+  "jurisdiction": "South Australia",
+  "source_pdf_url": "https://www.legislation.sa.gov.au/lists-and-index-to-sa-legislation/current-titles/2026-titles/2026.11.20-Current-Titles.pdf",
+  "source_pdf_sha256": "135fdf92a90377a3ac677738000dce54f099d86c6c923940960da4c133436e44",
+  "source_pdf_pages": 33,
+  "raw_extraction_count": 1073,
+  "layout_extraction_count": 1073,
+  "extraction_modes_match": true,
+  "collection_counts": {
+    "acts": 581,
+    "subordinate_legislation": 492
+  },
+  "explicitly_uncommenced_count": 10,
+  "canonical_metadata_sha256": "fce6dcae187b787e20a6712ad335c7b537dd00552a47d75e9361a30e791baf05",
+  "source_text_downloaded": false,
+  "independent_publisher_scans": 1,
+  "result": "pass",
+  "errors": [],
+  "limitations": [
+    "The latest PDF linked from the official index at capture time is dated 20 November 2026; the publisher says the current-titles list can lag daily publication.",
+    "This file lists titles and version labels, not stable instrument IDs, official item URLs, source-text hashes, or commencement status for every entry.",
+    "Ten entries are explicitly marked uncommenced. Other entries are classified only as listed in the publisher's current-titles PDF; this snapshot does not independently establish that each provision is in force.",
+    "The snapshot covers only the PDF's Acts and subordinate-legislation sections. It does not inventory all as-made amendments, notices, proclamations, local laws, historical versions, or every other binding publication.",
+    "The two text extraction modes inspect the same PDF and do not constitute two independent publisher captures or an independent publisher-total reconciliation.",
+    "No legislation text was downloaded; the cached source is the metadata-only current-titles PDF."
+  ],
+  "reuse_notice_url": "https://www.legislation.sa.gov.au/copyright",
+  "required_attribution": "Based on content from the South Australian Legislation website at 15 December 2026. For the latest information on South Australian Government legislation, please go to https://www.legislation.sa.gov.au/.",
+  "required_disclaimer": "Despite any headers, footers or other markings, this legislation is NOT published under the Legislation Revision and Publication Act 2002. To access legislation that is published under the Legislation Revision and Publication Act 2002, please go to www.legislation.sa.gov.au/."
+}

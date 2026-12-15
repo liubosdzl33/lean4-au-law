@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-12-14T02:39:22.132488+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "version_date": "2026-10-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 4653,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "6-5",
+      "title": "Income according to ordinary concepts ( ordinary income )",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "excerpt_chars": 1078,
+      "source_section_chars": 1078,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 4072.37,
+      "prompt_tokens": 512,
+      "generated_tokens": 177,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Income Tax Assessment Act 1997, section 6-5\"],\n  \"conditions\": [\"Residency status determines source-based inclusion\", \"Income must be ordinary income derived directly or indirectly\"],\n  \"consequence\": [\"Ordinary income is included in assessable income\", \"Timing of receipt is determined by application or dealing with the amount\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits explicitly stated\", \"Treatment may be affected by other provisions in section 10-5\"],\n  \"unresolved_terms\": [\"'Ordinary income' is not defined in the excerpt\", \"'Derived directly or indirectly' lacks specific criteria\"],\n  \"lean_model_sketch\": \"The section defines ordinary income as assessable, with residency determining source inclusion. It specifies timing based on application or dealing with the amount, without defining key terms.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 512,
+    "generated_tokens_total": 177,
+    "model_elapsed_ms_total": 4072.37,
+    "wall_elapsed_ms": 4072.43
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

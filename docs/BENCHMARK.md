@@ -59,8 +59,47 @@ tokens) and Qwen3 30B A3B took 16.39 seconds (478 prompt, 250 generated
 tokens). These are observed calls on the available Ollama service, not cold
 start or full-document times.
 
-A clean `lake clean` followed by `lake build` completed in 0.88 seconds on this
-run; it compiled the document model, Governor-General pilot, and root library.
+## Completed installed-model matrix
+
+The sequential matrix finished at 07:09 AEDT on 15 December 2026, after the
+proposal queues completed. It used the same ten hash-checked source samples for
+each of 14 installed model tags and downloaded no weights. Qwen3 8B reused its
+ten compatible baseline calls. The raw checkpoint is
+[`local_model_matrix.json`](../reports/local_model_matrix.json).
+
+| Installed model tag | Parseable JSON samples | Mean seconds per attempt |
+| --- | ---: | ---: |
+| `qwen3:8b` | 10/10 | 2.03 |
+| `deepseek-r1:7b` | 0/10 | 6.88 |
+| `finance-agent:latest` | 10/10 | 10.18 |
+| `finance-clean:latest` | 10/10 | 9.74 |
+| `gemma2:9b` | 10/10 | 4.99 |
+| `llama3.1:8b` | 10/10 | 2.02 |
+| `mistral:7b` | 10/10 | 4.45 |
+| `phi4:latest` | 10/10 | 13.61 |
+| `qwen2.5-coder:14b` | 10/10 | 14.21 |
+| `qwen2.5-coder:7b` | 10/10 | 1.99 |
+| `qwen2.5:14b` | 10/10 | 10.56 |
+| `qwen2.5:7b` | 10/10 | 2.00 |
+| `qwen3:30b-a3b-instruct-2507-q4_K_M` | 10/10 | 9.66 |
+| `qwen3:4b-instruct-2507-q4_K_M` | 10/10 | 1.64 |
+
+The report contains 160 attempts: 130 parseable JSON responses and 30 failed
+DeepSeek attempts. Thus 130 of 140 model/source pairs produced parseable JSON.
+The validator checked JSON syntax, not a strict field schema, legal-source
+fidelity, or Lean compilation. Across successful responses, the mean was 6.70
+seconds, 562 prompt tokens, and 190 generated tokens. The installed API response omitted its cached-token count, so cache use could
+not be quantified. These are sample timing and output-format results, not a
+legal-accuracy ranking.
+
+A clean `lake clean` followed by `lake build` completed in 0.87 seconds on the
+generated-snapshot build; it compiled the document model, generated source
+snapshots, both provision modules, and the root library.
+
+The source snapshot generator also completed over the same ten pinned
+versions. It emitted one Lean record per document and kernel-checked a count of
+10 plus the manifest-encoded in-force statuses. These are generated metadata
+claims; semantic rule extraction was not run across all ten laws.
 
 ### Review findings
 
@@ -93,9 +132,23 @@ and generated GGA Lean candidates are in
 
 ## Luna and estimate limits
 
-No Luna run was possible: this environment had no signed-in Luna Usage screen.
-There are no before/after usage values, reset details, or Luna token totals in
-this report. No Luna allowance or cost is inferred.
+The current local benchmark contains one Qwen3 8B proposal sample from each of
+the ten sources, plus Qwen3 4B and Qwen3 30B A3B comparisons on the Governor-
+General Act sample. Fourteen local Ollama model tags were present on the host
+at the latest inventory. The v2 queue was stopped at its saved checkpoint after
+finding that its parser merges equal section labels across schedules. The
+current systemd sequence runs the checkpointed schedule-aware v3 proposal
+queue, then the 700-candidate Biosecurity queue, then the sequential matrix
+over installed tags. The matrix reuses the compatible Qwen3 8B baseline and
+does not download model weights. It measures bounded samples, not a full legal
+translation.
+
+No Luna usage values were measured. The Usage screen is not available in this
+session. A 15 December in-app browser inventory showed no Luna tab or Usage
+page; the only tab was an OpenAI sign-in page. There are no before or after
+readings, reset details, or Luna token totals in this report, and no allowance
+or cost is inferred. To finish that comparison, record the visible Usage
+values before and after the same run.
 
 The measured structural source pass took 13.83 seconds across ten documents;
 one-provision Qwen3 8B proposals took 20.31 seconds total, plus the source

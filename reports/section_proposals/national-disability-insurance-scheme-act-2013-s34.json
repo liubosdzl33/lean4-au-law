@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-12-14T04:08:11.741898+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 374,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "34",
+      "title": "Reasonable and necessary supports",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "02f76dd2957e4d26b56e3225cab1542c3a44342cd4ad0af3fd1349b6072a2a6a",
+      "excerpt_chars": 1874,
+      "source_section_chars": 1874,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 3053.2,
+      "prompt_tokens": 647,
+      "generated_tokens": 141,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 34\"],\n  \"conditions\": [\"Support must be necessary to address needs from impairment or early intervention requirements\", \"Support must assist participant in pursuing goals and aspirations\"],\n  \"consequence\": [\"Support is funded if conditions are met\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits specified in the excerpt\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt establishes criteria for funding supports under the NDIS. It outlines conditions for eligibility but does not define key terms like 'reasonable and necessary'.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 647,
+    "generated_tokens_total": 141,
+    "model_elapsed_ms_total": 3053.2,
+    "wall_elapsed_ms": 3053.25
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

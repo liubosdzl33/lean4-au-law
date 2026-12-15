@@ -1,0 +1,1292 @@
+{
+  "schema_version": 2,
+  "publisher": "Office of Parliamentary Counsel, Commonwealth of Australia",
+  "registry": "Federal Register of Legislation",
+  "registry_url": "https://www.legislation.gov.au/",
+  "api_collection_url": "https://api.prod.legislation.gov.au/v1/Titles",
+  "attribution": "Sourced from the Federal Register of Legislation at the recorded snapshot date. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "license": "CC BY 4.0 except the Commonwealth Coat of Arms and identified third-party content",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "query": "isInForce eq true and collection eq 'PrerogativeInstrument'",
+  "selected_fields": [
+    "id",
+    "name",
+    "collection",
+    "isPrincipal",
+    "isInForce",
+    "status"
+  ],
+  "collection": "PrerogativeInstrument",
+  "page_size": 250,
+  "started_at_utc": "2026-12-14T10:03:39.277831+00:00",
+  "updated_at_utc": "2026-12-14T10:03:48.913269+00:00",
+  "expected_records": 157,
+  "page_count": 1,
+  "page_offset": 157,
+  "records": [
+    {
+      "id": "C2004Q00925",
+      "name": "Humanitarian Overseas Service Medal (Balkans) Declaration 1999",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00926",
+      "name": "Humanitarian Overseas Service Medal (Balkans) Amendment Declaration 2001 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00927",
+      "name": "Humanitarian Overseas Service Medal (Balkans) Amendment Declaration 2002 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00928",
+      "name": "Humanitarian Overseas Service Medal (Cambodia) Declaration 1999",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00929",
+      "name": "Humanitarian Overseas Service Medal (Cambodia) Amendment Declaration 2002 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00930",
+      "name": "Humanitarian Overseas Service Medal (East Timor) Declaration 2000",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00931",
+      "name": "Humanitarian Overseas Service Medal (East Timor) Amendment Declaration 2001 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00932",
+      "name": "Humanitarian Overseas Service Medal (East Timor) Amendment Declaration 2001 (No. 2)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00933",
+      "name": "Humanitarian Overseas Service Medal (South Sudan) Declaration 2000",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00934",
+      "name": "Humanitarian Overseas Service Medal (South Sudan) Amendment Declaration 2001 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00935",
+      "name": "Humanitarian Overseas Service Medal (South Sudan) Amendment Declaration 2002 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00936",
+      "name": "Humanitarian Overseas Service Medal (Mozambique) Declaration 2001",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00937",
+      "name": "Humanitarian Overseas Service Medal (Mozambique) Amendment Declaration 2002 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00938",
+      "name": "Humanitarian Overseas Service Medal (Great Lakes) Declaration 1999",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00939",
+      "name": "Humanitarian Overseas Service Medal (Great Lakes) Amendment Declaration 2001 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00940",
+      "name": "Humanitarian Overseas Service Medal (Great Lakes) Amendment Declaration 2002 (No. 1)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00941",
+      "name": "Appointment of Commissioner for the commission of Inquiry into Energy Efficient Homes Package - 2013",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00942",
+      "name": "Commission of inquiry into Energy Efficient Homes Package (Amendment) - 2014",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00943",
+      "name": "Appointment of Commissioner for the commission of inquiry into unions - 2014",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00944",
+      "name": "Commission of inquiry into institutional responses to child sexual abuse (Amendment) - 2014",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00945",
+      "name": "Appointment of Commissioner for the commission of Inquiry into Manipulation of the Oil-for-Food Programme by the Iraqi Regime",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00946",
+      "name": "Commission of Inquiry into Manipulation of the Oil-for-Food Programme by the Iraqi Regime - 10/11/2005 (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00947",
+      "name": "Appointment of Commissioner for the commission of inquiry into certain matters relating to the leasing by the Commonwealth of accommodation for the Australian National Audit Office",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00949",
+      "name": "Commission of inquiry into certain matters relating to the building and construction industry - 8/8/2001 (Revocation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00950",
+      "name": "Appointment of Commissioner for the commission of inquiry into certain matters relating to the building and construction industry",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00951",
+      "name": "Commission of inquiry into certain matters relating to the building and construction industry - 29/8/2001 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00952",
+      "name": "Commission of inquiry into certain matters relating to the building and construction industry - 29/8/2001 (Further Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00954",
+      "name": "Commission of inquiry into certain matters relating to the failure of HIH Insurance Group - 8/8/2001 (Revocation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00955",
+      "name": "Appointment of Commissioner for the commission of inquiry into the failure of the HIH Insurance group",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00956",
+      "name": "Commission of inquiry into the failure of the HIH Insurance group - 29/8/2001 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00957",
+      "name": "Commission of inquiry into the failure of the HIH Insurance group - 29/8/2001 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00960",
+      "name": "Commission of inquiry into the administration of the Civil Aviation Authority - 25/10/1994 (Discharge)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00961",
+      "name": "Appointment of Commissioner of for the commission of inquiry into the administration of the Civil Aviation Authority",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00962",
+      "name": "Commission of inquiry into the administration of the Civil Aviation Authority - 29/12/1994 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00963",
+      "name": "Commission of inquiry into the administration of the Civil Aviation Authority - 29/12/1994 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00964",
+      "name": "Commission of inquiry into the administration of the Civil Aviation Authority - 29/12/1994 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00965",
+      "name": "Commission of inquiry into the administration of the Civil Aviation Authority - 29/12/1994 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00966",
+      "name": "Appointment of Commissioner for the commission of inquiry into the leasing by the Commonwealth of accommodation for the Australian National Audit Office",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00967",
+      "name": "Commission of inquiry into the leasing by the Commonwealth of accommodation for the Australian National Audit Office - 16/5/1994 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00968",
+      "name": "Appointment of Commissioner for the commission of inquiry into matters relating to the Australian Security Intelligence Service",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00969",
+      "name": "Appointment of Commissioner for the commission of inquiry into matters relating to the Australian Security Intelligence Service",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00970",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00971",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 16/10/1987 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00972",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 16/10/1987 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00974",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00975",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00976",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 16/10/1987 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00977",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 6/5/1988 - (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00978",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 6/5/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00979",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 6/5/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00980",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 27/10/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00981",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00982",
+      "name": "Resignation of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00983",
+      "name": "Revocation of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00984",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00985",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 6/5/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00986",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 6/5/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00987",
+      "name": "Commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody - 27/10/1988 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00988",
+      "name": "Appointment of Commissioner for the commission of inquiry into deaths of Aboriginals and Torres Strait Islanders in custody",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00989",
+      "name": "Appointment of Commissioner for the commission of inquiry into grain storage, handling and transport",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00990",
+      "name": "Commission of inquiry into grain storage, handling and transport - 13/10/1986 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00991",
+      "name": "Commission of inquiry into grain storage, handling and transport - 13/10/1986 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00992",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into doubts or questions as to the guilt or evidence in the trial leading to the conviction of Alice Lynne Chamberlain",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00993",
+      "name": "Appointment of Commissioner for the commission of inquiry into certain aspects of the British nuclear tests that were conducted in Australia during the period of 12 years commencing on 1 January 1952",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00994",
+      "name": "Commission of inquiry into certain aspects of the British nuclear tests that were conducted in Australia during the period of 12 years commencing on 1 January 1952 - 16/7/1984 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00995",
+      "name": "Commission of inquiry into certain aspects of the British nuclear tests that were conducted in Australia during the period of 12 years commencing on 1 January 1952 - 16/7/1984 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00996",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry to determine appropriate compensation to be paid to former defendants in the Social Security Conspiracy case",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00997",
+      "name": "Commission to conduct an inquiry to determine appropriate compensation to be paid to former defendants in the Social Security Conspiracy case - 9/2/1984 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00998",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into Australia’s Security and Intelligence Agencies",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q00999",
+      "name": "Commission to conduct an inquiry into Australia’s Security and Intelligence Agencies - 17/5/1983 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01000",
+      "name": "Appointment of Commissioner for the commission conduct an inquiry into the effects of the use of chemical agents in Vietnam from 1962 to 1973",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01001",
+      "name": "Commission conduct an inquiry into the effects of the use of chemical agents in Vietnam from 1962 to 1973 - 13/5/1983 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01002",
+      "name": "Commission conduct an inquiry into the effects of the use of chemical agents in Vietnam from 1962 to 1973 - 13/5/1983 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01003",
+      "name": "Commission conduct an inquiry into the effects of the use of chemical agents in Vietnam from 1962 to 1973 - 13/5/1983 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01004",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the handling of meat for export or the exportation of meat",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01005",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the handling of meat for export or the exportation of meat",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01006",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the handling of meat for export or the exportation of meat - 12/9/1981 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01007",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the Australian Building Construction Employees’ and Builders Labourers’ Federation has been or is engaged in activities contrary to a law of the Commonwealth",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01008",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the Australian Building Construction Employees’ and Builders Labourers’ Federation has been or is engaged in activities contrary to a law of the Commonwealth",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01009",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01011",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01012",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01013",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01014",
+      "name": "Commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth - 25/6/1981 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01015",
+      "name": "Extension of time for the report of the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01016",
+      "name": "Further extension of time for the report of the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01017",
+      "name": "Further extension of time for the report of the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01018",
+      "name": "Commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs - 25/6/1981 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01019",
+      "name": "Further extension of time for the report of the commission to conduct an inquiry into Terrence John Clark in respect of the deaths of Douglas Robert Wilson and Isabel Martha Wilson by engaging in activities in contravention to laws of the Commonwealth, in particular relating to the importation, exportation or possession of drugs",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01020",
+      "name": "Appointment of Commissioner for the commission to conduct an inquiry into the activities of the Federated Ship Painters and Dockers Union",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01021",
+      "name": "Extension of time for the report of the commission to conduct an inquiry into the activities of the Federated Ship Painters and Dockers Union",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01022",
+      "name": "Further extension of time for the report of the commission to conduct an inquiry into the activities of the Federated Ship Painters and Dockers Union",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01023",
+      "name": "Further extension of time for the report of the commission to conduct an inquiry into the activities of the Federated Ship Painters and Dockers Union",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01024",
+      "name": "Appointment of Commissioners for the Commission to conduct an inquiry into the efficiency and administration of hospitals",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01025",
+      "name": "Appointment of Commissioner for the Commission to conduct an inquiry into the electoral redistribution in 1977 of the State of Queensland into Electoral Divisions",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01026",
+      "name": "Commission to conduct an inquiry into the electoral redistribution in 1977 of the State of Queensland into Electoral Divisions - 24/4/1978 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2004Q01027",
+      "name": "Commission to conduct an inquiry into the electoral redistribution in 1977 of the State of Queensland into Electoral Divisions - 24/4/1978 (Variation)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2009Q00096",
+      "name": "Council Ordinance - Order of Australia - As made",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00003",
+      "name": "Australian Antarctic Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00004",
+      "name": "Emergency Services Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00006",
+      "name": "Unit Citations Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00010",
+      "name": "Unit Citations Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00015",
+      "name": "Australian Conspicuous Service Decorations Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00018",
+      "name": "Conspicuous Service Decorations Determinations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00024",
+      "name": "Victoria Cross Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00025",
+      "name": "Victoria Cross Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00026",
+      "name": "Gallantry Decorations Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00027",
+      "name": "Gallantry Decorations Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00028",
+      "name": "Gallantry Decorations Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00029",
+      "name": "Distinguished Service Decorations Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00030",
+      "name": "Distinguished Service Decorations Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00031",
+      "name": "Constitution of the Order of Australia",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00032",
+      "name": "Terminations and Cancellations Ordinance (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00033",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00035",
+      "name": "Terminations and Cancellations Ordinance",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00036",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00037",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00038",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00039",
+      "name": "Designations and Insignia Ordinance",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00040",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00041",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00042",
+      "name": "Designations and Insignia Ordinance (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00043",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00044",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00046",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00047",
+      "name": "Constitution of the Order of Australia (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00048",
+      "name": "Australian Police Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00050",
+      "name": "Antarctic Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00051",
+      "name": "Antarctic Medal Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00052",
+      "name": "Champion Shots Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00053",
+      "name": "Ambulance Service Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00054",
+      "name": "Public Service Medal Determination 1991",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00055",
+      "name": "Australian Fire Service Medal Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00056",
+      "name": "Australian Bravery Decorations Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00057",
+      "name": "Australian Bravery Decorations Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00058",
+      "name": "Australian Bravery Decorations Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00059",
+      "name": "Australian Bravery Decorations Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00061",
+      "name": "Australian Bravery Decorations Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00062",
+      "name": "Emergency Services Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00063",
+      "name": "Champion Shots Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00065",
+      "name": "Australian Police Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00066",
+      "name": "Ambulance Service Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00067",
+      "name": "Australian Fire Service Medal Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00068",
+      "name": "Australian Fire Service Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00072",
+      "name": "Australian Fire Service Medal Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00074",
+      "name": "Australian Bravery Decorations Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00075",
+      "name": "Public Service Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00076",
+      "name": "Public Service Medal Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00077",
+      "name": "Public Service Medal Regulations (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00080",
+      "name": "Insignia Ordinance - Order of Australia - As made",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00082",
+      "name": "National Medal Regulations 1999 (Amendment)",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00084",
+      "name": "Nursing Service Cross Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2010Q00085",
+      "name": "Nursing Service Cross Determination",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2019Q00001",
+      "name": "Office of Governor-General of the Commonwealth of Australia",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2019Q00023",
+      "name": "Australian Sports Medal Regulations",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2026Q00002",
+      "name": "National Emergency Medal Regulations 2011 Amendments",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": false,
+      "isInForce": true,
+      "status": "InForce"
+    },
+    {
+      "id": "C2026Q00003",
+      "name": "Public Service Medal Determination 2023",
+      "collection": "PrerogativeInstrument",
+      "isPrincipal": true,
+      "isInForce": true,
+      "status": "InForce"
+    }
+  ],
+  "next_url": null,
+  "last_request_started_at_utc": "2026-12-14T10:03:48.251078+00:00",
+  "status": "complete",
+  "source_text_downloaded": false,
+  "minimum_request_interval_seconds": 10.0,
+  "request_starts_at_utc": [
+    "2026-12-14T10:03:48.251078+00:00"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "created_at_utc": "2026-12-14T04:24:40.226412+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "version_date": "2026-07-07",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 1517,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "340",
+      "title": "Protection",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "73c65270de26371d94b86266a133e1e3b8ccb1f688cbd8ca56826536bfef6e16",
+      "excerpt_chars": 819,
+      "source_section_chars": 819,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_2/document_2.html",
+      "elapsed_ms": 3845.57,
+      "prompt_tokens": 476,
+      "generated_tokens": 144,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Fair Work Act 2009, section 340\"],\n  \"conditions\": [\"Adverse action cannot be taken against someone for exercising a workplace right\", \"Adverse action cannot be taken to prevent someone from exercising a workplace right\"],\n  \"consequence\": [\"Prohibition on taking adverse action based on workplace rights\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'Workplace right' not defined in this section\"],\n  \"lean_model_sketch\": \"Section 340 prohibits adverse action against individuals for exercising or attempting to exercise workplace rights, and for third parties acting on their behalf, without defining what constitutes a workplace right.\"\n}"
+    },
+    {
+      "provision": "345",
+      "title": "Misrepresentations",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "48560bd2bc8f03baa38a38eb3ccc33b29c94baa224b55bbc5756932581b56d59",
+      "excerpt_chars": 476,
+      "source_section_chars": 476,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_2/document_2.html",
+      "elapsed_ms": 1430.12,
+      "prompt_tokens": 394,
+      "generated_tokens": 136,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Fair Work Act 2009, section 345\"],\n  \"conditions\": [\"knowingly or recklessly make a false or misleading representation\", \"about workplace rights or their exercise\"],\n  \"consequence\": [\"civil remedy provision under Part 4 ‑ 1\"],\n  \"exceptions_or_limits\": [\"representation not relied on by the recipient\"],\n  \"unresolved_terms\": [\"'workplace rights' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Section 345 prohibits false representations about workplace rights, applying civil remedies, but excludes cases where the recipient would not rely on the information.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 2,
+    "completed_provisions": 2,
+    "valid_json_responses": 2,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 2,
+    "prompt_tokens_total": 870,
+    "generated_tokens_total": 280,
+    "model_elapsed_ms_total": 5275.69,
+    "wall_elapsed_ms": 5276.06
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

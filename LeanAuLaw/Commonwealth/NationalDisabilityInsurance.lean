@@ -1,0 +1,804 @@
+import LeanAuLaw.Commonwealth.Generated.ReviewedRules
+
+set_option maxRecDepth 10000
+
+/-!
+# National Disability Insurance Scheme access and support criteria
+
+Source A: National Disability Insurance Scheme Act 2013, compilation
+C2026C00517, sections 24-34 and selected rules in section 36.
+
+Source B: National Disability Insurance Scheme (Supports for Participants)
+Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
+
+The generated predicates model disability and early-intervention access
+requirements, CEO request powers and deadlines, section 30 and 30A revocation
+safeguards, participant-plan principles, and selected plan-content duties.
+The existing support predicates model the Act's all-of satisfaction
+criteria and the Rules' disjunctive exclusions. `passesEncodedScreens` means only that both
+selected rule screens pass. It is not a conclusion that a support must or will
+be funded.
+-/
+
+namespace LeanAuLaw.Commonwealth.NationalDisabilityInsurance
+
+open LeanAuLaw.Commonwealth.Generated.ReviewedRules
+
+def section34CriteriaSatisfied :=
+  LeanAuLaw.Commonwealth.Generated.ReviewedRules.ndis_act_section_34_criteria
+
+def excludedBySection51 :=
+  LeanAuLaw.Commonwealth.Generated.ReviewedRules.ndis_supports_rules_section_5_1_exclusions
+
+/-- Section 33(2B)'s total is the sum of the listed nonempty component amounts. -/
+def section33TotalFundingAmountMatchesComponents (totalAmount : Nat) (components : List Nat) : Prop :=
+  components ≠ [] ∧ totalAmount = components.sum
+
+/-- Section 33(2D)(a) limits each funding period to twelve months. -/
+def section33FundingPeriodWithinTwelveMonths (durationInMonths : Nat) : Prop :=
+  durationInMonths ≤ 12
+
+def section33AllFundingPeriodsWithinTwelveMonths (durationsInMonths : List Nat) : Prop :=
+  durationsInMonths ≠ [] ∧ ∀ duration, duration ∈ durationsInMonths → duration ≤ 12
+
+/-- Section 33(2D)(c) permits each support group to have its own period lengths. -/
+def section33SupportGroupFundingPeriodsWithinTwelveMonths (groups : List (List Nat)) : Prop :=
+  groups ≠ [] ∧
+    ∀ durations, durations ∈ groups → section33AllFundingPeriodsWithinTwelveMonths durations
+
+def section33FundingPeriodsConsecutive : List (Nat × Nat) → Prop
+  | [] => False
+  | first :: rest =>
+      first.1 ≤ first.2 ∧
+        match rest with
+        | [] => True
+        | second :: _ =>
+            second.1 = first.2 + 1 ∧ section33FundingPeriodsConsecutive rest
+
+def section33CarryForwardIsCorrect
+    (baseFunding previousPeriodCouldProvide previousPeriodActuallyProvided specifiedFunding : Nat) : Prop :=
+  previousPeriodActuallyProvided ≤ previousPeriodCouldProvide ∧
+    specifiedFunding = baseFunding + (previousPeriodCouldProvide - previousPeriodActuallyProvided)
+
+/-- Section 33(2F) permits dynamic incorporation despite LA 2003 s 14(2), with or without modification. -/
+def section33Subsection2fDynamicIncorporationAuthorized
+    (determinationUnder2E incorporatesExternalMatter matterAsInForceOrExisting
+      _modified _legislationAct14_2WouldOtherwisePrevent : Bool) : Bool :=
+  determinationUnder2E && incorporatesExternalMatter && matterAsInForceOrExisting
+
+theorem section33_subsection_2f_authority_ignores_modification_and_s14_2
+    (modified legislationAct14_2WouldOtherwisePrevent : Bool) :
+    section33Subsection2fDynamicIncorporationAuthorized
+      true true true modified legislationAct14_2WouldOtherwisePrevent = true := by
+  cases modified <;> cases legislationAct14_2WouldOtherwisePrevent <;> rfl
+
+/-- Section 36(5)(a)-(b) allows early preparation or approval after a reasonable opportunity. -/
+def section36Subsection5EarlyProceedPermitted
+    (requestForPreparationOrApproval allRequestedInformationReceived
+      reasonableOpportunityGiven : Bool) : Bool :=
+  requestForPreparationOrApproval && !allRequestedInformationReceived && reasonableOpportunityGiven
+
+/-- Earliest of two supplied event days; absent events are ignored. -/
+def earliestAvailableEventDay : Option Nat → Option Nat → Option Nat
+  | none, other => other
+  | some day, none => some day
+  | some first, some second => some (min first second)
+
+/-- Section 37(3): a new-framework plan expires the day after its specified maximum period. -/
+def section37CessationDay
+    (replacementDay maximumPeriodEndDay participantCessationDay : Option Nat)
+    (isNewFrameworkPlan : Bool) : Option Nat :=
+  let maximumPeriodCessationDay :=
+    if isNewFrameworkPlan then maximumPeriodEndDay.map Nat.succ else none
+  earliestAvailableEventDay
+    (earliestAvailableEventDay replacementDay maximumPeriodCessationDay)
+    participantCessationDay
+
+/-- Section 40(2): the default grace period is six weeks; an extension needs each statutory condition. -/
+def section40GracePeriodDays
+    (extensionRequested : Bool) (extendedPeriodDays : Nat)
+    (ceoSatisfiedAppropriate hadRegardToMatters appliedPrescribedCriteria : Bool) : Option Nat :=
+  if extensionRequested then
+    if 42 < extendedPeriodDays && ceoSatisfiedAppropriate &&
+        hadRegardToMatters && appliedPrescribedCriteria then
+      some extendedPeriodDays
+    else none
+  else some 42
+
+/-- Section 40A(7): suspension ends at the first contact or participant-status revocation event. -/
+def section40aSuspensionEndDay (participantContactDay statusRevocationDay : Option Nat) : Option Nat :=
+  earliestAvailableEventDay participantContactDay statusRevocationDay
+
+theorem section33_one_component_total_matches (amount : Nat) :
+    section33TotalFundingAmountMatchesComponents amount [amount] := by
+  simp [section33TotalFundingAmountMatchesComponents]
+
+theorem section33_multiple_component_total_is_sum (first second : Nat) :
+    section33TotalFundingAmountMatchesComponents (first + second) [first, second] := by
+  simp [section33TotalFundingAmountMatchesComponents]
+
+theorem section33_mismatched_component_total_rejected :
+    ¬ section33TotalFundingAmountMatchesComponents 19 [8, 12] := by
+  simp [section33TotalFundingAmountMatchesComponents]
+
+theorem section33_funding_period_twelve_month_limit_examples :
+    section33FundingPeriodWithinTwelveMonths 12 ∧
+      ¬ section33FundingPeriodWithinTwelveMonths 13 := by
+  change 12 ≤ 12 ∧ ¬13 ≤ 12
+  decide
+
+theorem section33_multiple_funding_periods_respect_limit :
+    section33AllFundingPeriodsWithinTwelveMonths [3, 6, 12] := by
+  simp [section33AllFundingPeriodsWithinTwelveMonths]
+
+/-- Section 33(2D)(b) does not require equal durations across plan-wide periods. -/
+theorem section33_different_plan_period_durations_are_permitted :
+    section33AllFundingPeriodsWithinTwelveMonths [6, 12] := by
+  simp [section33AllFundingPeriodsWithinTwelveMonths]
+
+/-- Section 33(2D)(c) does not require equal durations across support groups. -/
+theorem section33_different_group_period_durations_are_permitted :
+    section33SupportGroupFundingPeriodsWithinTwelveMonths [[6], [12]] := by
+  simp [section33SupportGroupFundingPeriodsWithinTwelveMonths,
+    section33AllFundingPeriodsWithinTwelveMonths]
+
+theorem section33_funding_period_over_twelve_months_rejected :
+    ¬ section33AllFundingPeriodsWithinTwelveMonths [3, 13] := by
+  simp [section33AllFundingPeriodsWithinTwelveMonths]
+
+theorem section33_successive_funding_periods_are_adjacent :
+    section33FundingPeriodsConsecutive [(1, 5), (6, 9), (10, 12)] := by
+  simp [section33FundingPeriodsConsecutive]
+
+theorem section33_gap_between_funding_periods_rejected :
+    ¬ section33FundingPeriodsConsecutive [(1, 5), (7, 9)] := by
+  simp [section33FundingPeriodsConsecutive]
+
+theorem section33_reversed_funding_period_rejected :
+    ¬ section33FundingPeriodsConsecutive [(5, 1)] := by
+  simp [section33FundingPeriodsConsecutive]
+
+theorem section33_carry_forward_uses_prior_unused_funding :
+    section33CarryForwardIsCorrect 100 60 45 115 := by
+  simp [section33CarryForwardIsCorrect]
+
+theorem section33_incorrect_carry_forward_rejected :
+    ¬ section33CarryForwardIsCorrect 100 60 45 114 := by
+  simp [section33CarryForwardIsCorrect]
+
+theorem section_28_start_date_and_notice :
+    ndis_act_section_28_subsection_1_participant_start_date
+      true true true = true ∧
+      ndis_act_section_28_subsection_1_participant_start_date
+        true true false = false ∧
+      ndis_act_section_28_subsection_2_notice_basis_matches_decision
+        true true false true false = true ∧
+      ndis_act_section_28_subsection_2_notice_basis_matches_decision
+        true true false false false = false ∧
+      ndis_act_section_28_subsection_2_written_notice_requirements
+        true true true true true true = true ∧
+      ndis_act_section_28_subsection_2_written_notice_requirements
+        true true true true false true = false := by
+  decide
+
+theorem section_29_cessation_and_payment_cutoff :
+    ndis_act_section_29_subsection_1b_permanent_aged_care_cessation_route
+      true true false true = true ∧
+      ndis_act_section_29_subsection_1b_permanent_aged_care_cessation_route
+        true true true true = false ∧
+      ndis_act_section_29_subsection_1_cessation_event_routes
+        true false false false true = true ∧
+      ndis_act_section_29_subsection_2_post_cessation_payment_bar
+        true true true = true ∧
+      ndis_act_section_29_subsection_3_rules_timing_classification_scope
+        true true true false = true := by
+  decide
+
+theorem section_29a_cooling_off_and_nominee_notice_rules :
+    ndis_act_section_29a_subsection_1_request_route
+      true true true = true ∧
+      ndis_act_section_29a_subsection_2_notice_content_and_timing
+        true true true true true true true = true ∧
+      ndis_act_section_29a_subsection_3_minimum_cooling_off_period
+        true true true = true ∧
+      ndis_act_section_29a_subsection_4_extension_authority
+        true true true = true ∧
+      ndis_act_section_29a_subsection_5_withdrawal_at_period_end
+        true true true true true = true ∧
+      ndis_act_section_29a_subsection_6_correspondence_nominee_copy
+        true true true = true ∧
+      ndis_act_section_29a_subsection_6_correspondence_nominee_copy
+        true true false = false ∧
+      ndis_act_section_29a_subsection_7_plan_nominee_copy
+        true true true = true ∧
+      ndis_act_section_29a_subsection_7_plan_nominee_copy
+        true true false = false := by
+  decide
+
+def passesEncodedScreens
+    (necessaryForNeedsDirectlyFromImpairment assistsGoalsObjectivesAspirations
+      facilitatesSocialAndEconomicParticipation representsValueForMoney effectiveAndBeneficial
+      accountsForReasonableInformalSupport isNdisSupport : Bool)
+    (likelyToHarmParticipantOrRiskOthers unrelatedToDisability duplicatesAlternativeNdisSupport
+      ordinaryDailyCostNotAttributableToDisabilityNeeds : Bool) : Bool :=
+  section34CriteriaSatisfied necessaryForNeedsDirectlyFromImpairment assistsGoalsObjectivesAspirations
+      facilitatesSocialAndEconomicParticipation representsValueForMoney effectiveAndBeneficial
+      accountsForReasonableInformalSupport isNdisSupport &&
+    !(excludedBySection51 likelyToHarmParticipantOrRiskOthers unrelatedToDisability
+      duplicatesAlternativeNdisSupport ordinaryDailyCostNotAttributableToDisabilityNeeds)
+
+theorem criteria_and_no_exclusions_can_coexist :
+    passesEncodedScreens true true true true true true true false false false false = true := rfl
+
+theorem harm_exclusion_blocks_the_combined_screens :
+    passesEncodedScreens true true true true true true true true false false false = false := rfl
+
+theorem access_and_early_intervention_routes_respect_the_statutory_gates :
+    ndis_act_section_24_subsection_1c_functional_capacity_activity_routes
+      true true false false false false false = true ∧
+      ndis_act_section_24_subsection_1d_social_or_economic_participation
+        true false true = true ∧
+      ndis_act_section_24_subsection_2_intensity_variation_route
+        true true true true = true ∧
+      ndis_act_section_24_subsection_3_episodic_or_fluctuating_route
+        true true true true = true ∧
+      ndis_act_section_24_subsection_1_overall_disability_requirements
+        true true false true true false false true = true ∧
+      ndis_act_section_25_subsection_1a_episodic_permanence_route
+        true true true = true ∧
+      ndis_act_section_25_subsection_1a_and_1a_episodic_routes
+        true false false false true = true ∧
+      ndis_act_section_25_subsection_1c_benefit_routes
+        true false false false false false false false false true = true ∧
+      ndis_act_section_25_subsection_2_prescribed_impairment_deeming
+        true true = true ∧
+      ndis_act_section_25_overall_early_intervention_requirements
+        true true false false true true = true ∧
+      ndis_act_section_25_overall_early_intervention_requirements
+        true true false false true false = false := by
+  decide
+
+theorem section_24_subsection_4_preserves_the_episodic_route :
+    ndis_act_section_24_subsection_2_intensity_variation_route
+      false true true true = false ∧
+      ndis_act_section_24_subsection_3_episodic_or_fluctuating_route
+        true true true true = true ∧
+      ndis_act_section_24_subsection_1_overall_disability_requirements
+        true true false true true false false true = true := by
+  decide
+
+theorem section_26_request_deadlines_and_withdrawal_exception :
+    ndis_act_section_26_subsection_1_request_authority_routes
+      true true true false false = true ∧
+      ndis_act_section_26_subsection_1_request_authority_routes
+        true false true false false = false ∧
+      ndis_act_section_26_subsection_2_timely_receipt_condition
+        true true true true = true ∧
+      ndis_act_section_26_subsection_2_fourteen_day_action_duty
+        true true false true = true ∧
+      ndis_act_section_26_subsection_2_fourteen_day_action_duty
+        true false true false = false ∧
+      ndis_act_section_26_subsection_3_withdrawal_and_reasonableness_exception
+        false true false true = true ∧
+      ndis_act_section_26_subsection_3_withdrawal_and_reasonableness_exception
+        true true false false = true := by
+  decide
+
+theorem section_27_rulemaking_is_limited_to_its_stated_examples :
+    ndis_act_section_27_subsection_1_rulemaking_matter_scope
+      true true true = true ∧
+      ndis_act_section_27_subsection_1_rulemaking_matter_scope
+        true true false = false ∧
+      ndis_act_section_27_subsection_2a_methods_criteria_and_consideration
+        true true true false false = true ∧
+      ndis_act_section_27_subsection_2b_circumstance_presumptions
+        true true true true false = true := by
+  decide
+
+theorem section_30_contact_and_revocation_safeguards :
+    ndis_act_section_30_subsection_1b_contact_target_priority
+      true true false false true false = true ∧
+      ndis_act_section_30_subsection_1b_contact_target_priority
+        true true false true false false = false ∧
+      ndis_act_section_30_subsection_1c_contact_attempt_thresholds
+        true true true false true = true ∧
+      ndis_act_section_30_subsection_1c_contact_attempt_thresholds
+        true true true false false = false ∧
+      ndis_act_section_30_subsection_1d_excluded_contact_attempt
+        true true true true false = true ∧
+      ndis_act_section_30_subsection_4_timely_receipt_action_duty
+        true true true false = true ∧
+      ndis_act_section_30_subsection_4_timely_receipt_action_duty
+        true true false false = false ∧
+      ndis_act_section_30_subsections_5_and_6_late_noncompliance_revocation_power
+        false true true true = true ∧
+      ndis_act_section_30_subsections_5_and_6_late_noncompliance_revocation_power
+        true true true true = false ∧
+      ndis_act_section_30_subsection_6a_reasonableness_factors
+        true true true true true true true true true = true ∧
+      ndis_act_section_30_subsection_6a_reasonableness_factors
+        true true false true true true true true true = false ∧
+      ndis_act_section_30_subsection_7_revocation_notice
+        true true true true = true ∧
+      ndis_act_section_30_subsection_7_revocation_notice
+        true true false true = false := by
+  decide
+
+theorem section_30a_sequential_decision_and_revocation_duties :
+    ndis_act_section_30a_subsection_1a_early_intervention_decision_duty
+      true true true = true ∧
+      ndis_act_section_30a_subsection_1a_early_intervention_decision_duty
+        true true false = false ∧
+      ndis_act_section_30a_subsection_1b_disability_decision_duty
+        true true true true = true ∧
+      ndis_act_section_30a_subsection_1b_disability_decision_duty
+        true true true false = false ∧
+      ndis_act_section_30a_subsection_1c_revocation_duty
+        true true true true true true = true ∧
+      ndis_act_section_30a_subsection_1c_revocation_duty
+        true true true true true false = false ∧
+      ndis_act_section_30a_subsection_4_request_purpose
+        true true true = true ∧
+      ndis_act_section_30a_subsection_4_request_purpose
+        true true false = false ∧
+      ndis_act_section_30a_subsection_5_information_and_report_request_limits
+        true true true true false false false false false false = true ∧
+      ndis_act_section_30a_subsection_5_information_and_report_request_limits
+        true true false true false false false false false false = false ∧
+      ndis_act_section_30a_subsection_5aa_written_request
+        true true false false true = true ∧
+      ndis_act_section_30a_subsection_5aa_written_request
+        true true false false false = false ∧
+      ndis_act_section_30a_subsection_5a_assessment_or_examination_limit
+        true true false true = true ∧
+      ndis_act_section_30a_subsection_5a_assessment_or_examination_limit
+        true true false false = false := by
+  decide
+
+theorem section_30a_deadline_reasonableness_and_notice_rules :
+    ndis_act_section_30a_subsection_6_fourteen_day_action_duty
+      true true true true true false = true ∧
+      ndis_act_section_30a_subsection_6_fourteen_day_action_duty
+        true true true false true false = false ∧
+      ndis_act_section_30a_subsection_7_mandatory_revocation_classification
+        true true true false = true ∧
+      ndis_act_section_30a_subsection_7_mandatory_revocation_classification
+        true true true true = false ∧
+      ndis_act_section_30a_subsection_7_revocation_duty_compliance
+        true true true true false = true ∧
+      ndis_act_section_30a_subsection_7_revocation_duty_compliance
+        true true true false false = false ∧
+      ndis_act_section_30a_subsection_7a_mandatory_reasonableness_factors
+        true true true true true true true true true = true ∧
+      ndis_act_section_30a_subsection_7a_mandatory_reasonableness_factors
+        true true false true true true true true true = false ∧
+      ndis_act_section_30a_subsection_8_written_participant_notice
+        true true true true true = true ∧
+      ndis_act_section_30a_subsection_8_written_participant_notice
+        true true true true false = false ∧
+      ndis_act_section_30a_subsection_9_notice_content_and_effective_date
+        true true true true true true = true ∧
+      ndis_act_section_30a_subsection_9_notice_content_and_effective_date
+        true true true true true false = false ∧
+      ndis_act_section_30a_subsection_2_rulemaking_scope
+        true true true false false = true ∧
+      ndis_act_section_30a_subsection_3_additional_rules_preserve_s27_1
+        true true true = true ∧
+      ndis_act_section_30a_subsection_3_additional_rules_preserve_s27_1
+        true true false = false := by
+  decide
+
+theorem section_30a_revocation_flows_to_section_29_cessation :
+    ndis_act_section_30a_subsection_7_mandatory_revocation_classification
+      true true true false = true ∧
+      ndis_act_section_30a_subsection_7_revocation_duty_compliance
+        true true true false true = true ∧
+      ndis_act_section_29_subsection_1_cessation_event_routes
+        true false false true false = true := by
+  decide
+
+theorem section_31_plan_principles_keep_their_qualifications :
+    ndis_act_section_31_core_participant_control_and_choice_principles
+      true true true true true true true true true = true ∧
+      ndis_act_section_31_core_participant_control_and_choice_principles
+        true true false true true true true true true = false ∧
+      ndis_act_section_31_core_participant_control_and_choice_principles
+        true false false false false false false true false = true ∧
+      ndis_act_section_31_family_and_carer_principles
+        true true true true true true true true true true true = true ∧
+      ndis_act_section_31_family_and_carer_principles
+        true false false false false false false false false true true = true ∧
+      ndis_act_section_31_family_and_carer_principles
+        true true false false false false false false false true true = false ∧
+      ndis_act_section_31_community_support_and_service_coordination_principles
+        true true true true true true true true true = true ∧
+      ndis_act_section_31_community_support_and_service_coordination_principles
+        true true true true false true false true true = true := by
+  decide
+
+theorem section_32_initial_and_subsequent_plan_deadlines :
+    ndis_act_section_32_subsection_1_initial_plan_facilitation
+      true true true = true ∧
+      ndis_act_section_32_subsection_1_initial_plan_facilitation
+        true true false = false ∧
+      ndis_act_section_32_subsection_2_initial_plan_21_day_deadline
+        true true true = true ∧
+      ndis_act_section_32_subsection_2_initial_plan_21_day_deadline
+        true true false = false ∧
+      ndis_act_section_32_subsection_3_subsequent_plan_trigger_routes
+        true false false true false true = true ∧
+      ndis_act_section_32_subsection_3_subsequent_plan_trigger_routes
+        true false false true false false = false ∧
+      ndis_act_section_32_subsection_4_subsequent_plan_commencement_timing
+        true true true true false = true ∧
+      ndis_act_section_32_subsection_4_subsequent_plan_commencement_timing
+        true true false false true = true ∧
+      ndis_act_section_32_subsection_4_subsequent_plan_commencement_timing
+        true true true false true = false := by
+  decide
+
+theorem section_31_and_32_allow_a_prepared_participant_directed_plan :
+    ndis_act_section_32_subsection_1_initial_plan_facilitation
+      true true true = true ∧
+      ndis_act_section_31_core_participant_control_and_choice_principles
+        true true true true true true true true true = true := by
+  decide
+
+theorem section_33_plan_contents_and_approval_gates :
+    ndis_act_section_33_subsection_1_goals_and_context_statement
+      true true true true true true true true = true ∧
+      ndis_act_section_33_subsection_1_goals_and_context_statement
+        true true true true true true true false = false ∧
+      ndis_act_section_33_subsection_2_participant_supports_statement
+        true true true true true true true true true = true ∧
+      ndis_act_section_33_subsection_2_participant_supports_statement
+        true true true false true true true true true = false ∧
+      ndis_act_section_33_subsection_3_supports_specific_or_general_description
+        true true true false = true ∧
+      ndis_act_section_33_subsection_3_supports_specific_or_general_description
+        true true false false = false ∧
+      ndis_act_section_33_subsection_3_supports_specific_or_general_description
+        true false false false = true := by
+  decide
+
+theorem section_33_funding_structure_and_arithmetic :
+    ndis_act_section_33_subsection_2a_funding_structure
+      true true true true true = true ∧
+      ndis_act_section_33_subsection_2a_funding_structure
+        true true false true true = false ∧
+      section33TotalFundingAmountMatchesComponents 7 [7] ∧
+      section33TotalFundingAmountMatchesComponents 20 [8, 12] ∧
+      ¬ section33TotalFundingAmountMatchesComponents 19 [8, 12] := by
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · exact section33_one_component_total_matches 7
+  constructor
+  · exact section33_multiple_component_total_is_sum 8 12
+  · exact section33_mismatched_component_total_rejected
+
+theorem section_33_funding_periods_carry_forward_and_twelve_month_limit :
+    ndis_act_section_33_subsection_2c_funding_period_structure
+      true true true true true false false false false = true ∧
+      ndis_act_section_33_subsection_2c_funding_period_structure
+        true true true true false false false false false = false ∧
+      ndis_act_section_33_subsection_2c_funding_period_structure
+        true false false false false true true true true = true ∧
+      section33AllFundingPeriodsWithinTwelveMonths [3, 6, 12] ∧
+      ¬ section33AllFundingPeriodsWithinTwelveMonths [3, 13] ∧
+      section33FundingPeriodsConsecutive [(1, 5), (6, 9), (10, 12)] ∧
+      ¬ section33FundingPeriodsConsecutive [(1, 5), (7, 9)] ∧
+      ¬ section33FundingPeriodsConsecutive [(5, 1)] ∧
+      section33CarryForwardIsCorrect 100 60 45 115 ∧
+      ¬ section33CarryForwardIsCorrect 100 60 45 114 := by
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · exact section33_multiple_funding_periods_respect_limit
+  constructor
+  · exact section33_funding_period_over_twelve_months_rejected
+  constructor
+  · exact section33_successive_funding_periods_are_adjacent
+  constructor
+  · exact section33_gap_between_funding_periods_rejected
+  constructor
+  · exact section33_reversed_funding_period_rejected
+  constructor
+  · exact section33_carry_forward_uses_prior_unused_funding
+  · exact section33_incorrect_carry_forward_rejected
+
+theorem section_33_subsection_2d_whole_plan_and_group_schedule_rules :
+    ndis_act_section_33_subsection_2d_d_whole_plan_schedule
+      true true true = true ∧
+      ndis_act_section_33_subsection_2d_d_whole_plan_schedule
+        true true false = false ∧
+      ndis_act_section_33_subsection_2d_d_whole_plan_schedule
+        false false false = true ∧
+      ndis_act_section_33_subsection_2d_e_group_schedule
+        true true true = true ∧
+      ndis_act_section_33_subsection_2d_e_group_schedule
+        true true false = false ∧
+      ndis_act_section_33_subsection_2d_e_group_schedule
+        false false false = true ∧
+      section33AllFundingPeriodsWithinTwelveMonths [6, 12] ∧
+      section33SupportGroupFundingPeriodsWithinTwelveMonths [[6], [12]] := by
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · decide
+  constructor
+  · exact section33_different_plan_period_durations_are_permitted
+  · exact section33_different_group_period_durations_are_permitted
+
+theorem section_33_subsections_2e_to_2h_delegation_rules :
+    ndis_act_section_33_subsection_2e_determination_scope
+      true true true false false true false true = true ∧
+      ndis_act_section_33_subsection_2e_determination_scope
+        true true false true false false false true = false ∧
+      ndis_act_section_33_subsection_2e_determination_scope
+        true true true false false false true false = false ∧
+      ndis_act_section_33_subsection_2f_dynamic_incorporation_authorization
+        true true true true = true ∧
+      ndis_act_section_33_subsection_2f_dynamic_incorporation_authorization
+        true false true true = false ∧
+      section33Subsection2fDynamicIncorporationAuthorized
+        true true true false false = true ∧
+      section33Subsection2fDynamicIncorporationAuthorized
+        true true true true true = true ∧
+      ndis_act_section_33_subsection_2g_created_writing_publication_and_status
+        true true true true false = true ∧
+      ndis_act_section_33_subsection_2g_created_writing_publication_and_status
+        true true true false false = false ∧
+      ndis_act_section_33_subsection_2g_created_writing_publication_and_status
+        true true false false true = true ∧
+      ndis_act_section_33_subsection_2h_subdelegation_authorization
+        true true true = true ∧
+      ndis_act_section_33_subsection_2h_subdelegation_authorization
+        true true false = false := by
+  decide
+
+theorem section_36_request_scope_and_content_routes :
+    ndis_act_section_36_subsection_1_purpose_scope
+      true true false false = true ∧
+      ndis_act_section_36_subsection_1_purpose_scope
+        true false false false = false ∧
+      ndis_act_section_36_subsection_2_request_content_routes
+        true true true false false false false false = true ∧
+      ndis_act_section_36_subsection_2_request_content_routes
+        true true false false false false false false = false ∧
+      ndis_act_section_36_subsection_2_request_content_routes
+        true false false true true false false false = true ∧
+      ndis_act_section_36_subsection_2_request_content_routes
+        true false false false false true true true = true ∧
+      ndis_act_section_36_subsection_2a_written_request true true = true ∧
+      ndis_act_section_36_subsection_2a_written_request true false = false := by
+  decide
+
+theorem section_36_assessment_deadline_and_nonreceipt_routes :
+    ndis_act_section_36_subsection_3_paragraph_a_minimum_28_day_period
+      true true true = true ∧
+      ndis_act_section_36_subsection_3_paragraph_a_minimum_28_day_period
+        true true false = false ∧
+      ndis_act_section_36_subsection_3_paragraph_b_nonreceipt_actions
+        true false true false = true ∧
+      ndis_act_section_36_subsection_3_paragraph_b_nonreceipt_actions
+        true true false true = true ∧
+      ndis_act_section_36_subsection_3_paragraph_b_nonreceipt_actions
+        true true false false = false ∧
+      ndis_act_section_36_subsection_3_paragraph_b_nonreceipt_actions
+        true false false true = false := by
+  decide
+
+theorem section_36_reasonableness_factors_are_mandatory :
+    ndis_act_section_36_subsection_3a_reasonableness_factors
+      true true true true true true true true = true ∧
+      ndis_act_section_36_subsection_3a_reasonableness_factors
+        true true true true true true false true = false ∧
+      ndis_act_section_36_subsection_3a_reasonableness_factors
+        false false false false false false false false = true := by
+  decide
+
+theorem section_36_suspension_notice_other_plan_and_recommencement :
+    ndis_act_section_36_subsection_4_paragraph_a_written_suspension_notice
+      true true = true ∧
+      ndis_act_section_36_subsection_4_paragraph_a_written_suspension_notice
+        true false = false ∧
+      ndis_act_section_36_subsection_4_paragraph_b_other_plan_suspension
+        true true true true true = true ∧
+      ndis_act_section_36_subsection_4_paragraph_b_other_plan_suspension
+        true true false true true = false ∧
+      ndis_act_section_36_subsection_4_paragraph_c_recommencement
+        true true true = true ∧
+      ndis_act_section_36_subsection_4_paragraph_c_recommencement
+        true true false = false := by
+  decide
+
+theorem section_36_subsection_5_allows_early_action_with_reasonable_opportunity :
+    section36Subsection5EarlyProceedPermitted true false true = true ∧
+      section36Subsection5EarlyProceedPermitted true false false = false ∧
+      ndis_act_section_36_subsection_5_paragraph_b_reasonable_opportunity
+        true true = true ∧
+      ndis_act_section_36_subsection_5_paragraph_b_reasonable_opportunity
+        true false = false := by
+  decide
+
+theorem section_37_plan_cessation_uses_earliest_applicable_event :
+    section37CessationDay (some 10) (some 14) (some 20) true = some 10 ∧
+      section37CessationDay none (some 14) (some 20) true = some 15 ∧
+      section37CessationDay none (some 14) (some 20) false = some 20 ∧
+      section37CessationDay none (some 14) none false = none := by
+  decide
+
+theorem section_40_grace_period_defaults_to_six_weeks_and_limits_extensions :
+    section40GracePeriodDays false 0 false false false = some 42 ∧
+      section40GracePeriodDays true 56 true true true = some 56 ∧
+      section40GracePeriodDays true 42 true true true = none ∧
+      section40GracePeriodDays true 56 false true true = none := by
+  decide
+
+theorem section_40_temporary_absence_and_suspension_rules :
+    ndis_act_section_40_subsection_1_plan_unaffected_during_grace_period
+      true true true true = true ∧
+      ndis_act_section_40_subsection_1_plan_unaffected_during_grace_period
+        false true true true = false ∧
+      ndis_act_section_40_subsection_2b_extended_grace_period_authority
+        true true true true true = true ∧
+      ndis_act_section_40_subsection_2b_extended_grace_period_authority
+        true true true false true = false ∧
+      ndis_act_section_40_subsection_3_suspension_until_return
+        true true true true false = true ∧
+      ndis_act_section_40_subsection_3_suspension_until_return
+        false true true true false = false ∧
+      ndis_act_section_40_subsection_4_temporary_absence_residency_definition
+        true true = true := by
+  decide
+
+theorem section_40a_suspension_ends_at_the_earlier_terminal_event :
+    section40aSuspensionEndDay (some 90) (some 120) = some 90 ∧
+      section40aSuspensionEndDay none (some 120) = some 120 ∧
+      section40aSuspensionEndDay (some 130) (some 120) = some 120 ∧
+      section40aSuspensionEndDay none none = none := by
+  decide
+
+theorem section_40a_contact_safeguards_and_suspension_effects_compose :
+    ndis_act_section_40a_subsection_1a_contact_target_priority
+      true false true false true false = true ∧
+      ndis_act_section_40a_subsection_1a_contact_target_priority
+        true true false false false true = false ∧
+      ndis_act_section_40a_subsection_1b_contact_attempt_requirements
+        true true true false true = true ∧
+      ndis_act_section_40a_subsection_1b_contact_attempt_requirements
+        true true true false false = false ∧
+      ndis_act_section_40a_subsection_1c_protected_participant_attempt_exclusion
+        true true true false = false ∧
+      ndis_act_section_40a_subsection_1_suspension_authority
+        true true true true true = true ∧
+      ndis_act_section_40a_subsection_1_suspension_authority
+        true true true true false = false ∧
+      ndis_act_section_40a_subsection_2_written_notice_and_effective_day
+        true true true true true = true ∧
+      ndis_act_section_40a_subsection_2_written_notice_and_effective_day
+        true true false true true = false ∧
+      ndis_act_section_40a_subsection_3_response_after_contact_within_90_days
+        true true true true false = true ∧
+      ndis_act_section_40a_subsection_3_response_after_contact_within_90_days
+        true true false false false = false ∧
+      ndis_act_section_40a_subsection_4_required_response_routes
+        true true false = true ∧
+      ndis_act_section_40a_subsection_5_suspension_ceases_at_decision
+        true true true = true ∧
+      ndis_act_section_40a_subsection_6_response_after_requested_information_received
+        true true true true true false = true ∧
+      ndis_act_section_40a_subsection_7_section_36_routes_disapplied_after_nonreceipt
+        true true true true = true ∧
+      ndis_act_section_40a_subsection_7_suspension_continues_until_terminal_event
+        true true true true true true = true ∧
+      ndis_act_section_40a_subsection_8_discretion_after_90_days
+        true true true = true := by
+  decide
+
+theorem section_41_suspension_keeps_plan_active_and_limits_selected_rights :
+    ndis_act_section_41_subsection_1_suspension_trigger_routes
+      true false false true false = true ∧
+      ndis_act_section_41_subsection_2a_plan_remains_in_effect true true = true ∧
+      ndis_act_section_41_subsection_2a_payment_entitlement_bar true true true = true ∧
+      ndis_act_section_41_subsection_2a_payment_entitlement_bar true true false = false ∧
+      ndis_act_section_41_subsection_2b_no_duty_to_fund_other_supports true true = true ∧
+      ndis_act_section_41_subsection_2b_discretion_to_provide_other_supports
+        true true true = true ∧
+      ndis_act_section_41_subsection_2c_variation_and_reassessment_request_bar
+        true true = true ∧
+      ndis_act_section_41_subsection_3_rules_classification_power_scope
+        true true true = true := by
+  decide
+
+theorem section_40a_suspension_composes_with_section_41_without_ending_plan :
+    let section40aSuspension :=
+      ndis_act_section_40a_subsection_1_suspension_authority true true true true true
+    let section41Suspension :=
+      ndis_act_section_41_subsection_1_suspension_trigger_routes
+        true false false section40aSuspension false
+    section40aSuspension = true ∧
+      section41Suspension = true ∧
+      ndis_act_section_41_subsection_2a_plan_remains_in_effect
+        true section41Suspension = true := by
+  decide
+
+theorem section_33_approval_timing_and_provider_requirements :
+    ndis_act_section_33_subsection_4_approval_decision_timing
+      true true true false = true ∧
+      ndis_act_section_33_subsection_4_approval_decision_timing
+        true false false true = true ∧
+      ndis_act_section_33_subsection_4_approval_decision_timing
+        true false false false = false ∧
+      ndis_act_section_33_subsection_5_approval_matters
+        true true true true true true true true = true ∧
+      ndis_act_section_33_subsection_5_approval_matters
+        true true true false true true true true = false ∧
+      ndis_act_section_33_subsection_6_agency_managed_registered_provider_gate
+        true true true = true ∧
+      ndis_act_section_33_subsection_6_agency_managed_registered_provider_gate
+        true true false = false ∧
+      ndis_act_section_33_subsection_8_record_nonwritten_goals_statement
+        true false true = true ∧
+      ndis_act_section_33_subsection_8_record_nonwritten_goals_statement
+        true false false = false := by
+  decide
+
+theorem sections_32_and_33_support_a_participant_prepared_plan :
+    ndis_act_section_32_subsection_1_initial_plan_facilitation
+      true true true = true ∧
+      ndis_act_section_33_subsection_1_goals_and_context_statement
+        true true true true true true true true = true ∧
+      ndis_act_section_33_subsection_2_participant_supports_statement
+        true true true true true true true true true = true := by
+  decide
+
+/-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
+def encodedScreensTruthTable : List Bool :=
+  (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>
+    match inputs with
+    | [necessaryForNeedsDirectlyFromImpairment, assistsGoalsObjectivesAspirations,
+        facilitatesSocialAndEconomicParticipation, representsValueForMoney, effectiveAndBeneficial,
+        accountsForReasonableInformalSupport, isNdisSupport, likelyToHarmParticipantOrRiskOthers,
+        unrelatedToDisability, duplicatesAlternativeNdisSupport,
+        ordinaryDailyCostNotAttributableToDisabilityNeeds] =>
+        passesEncodedScreens necessaryForNeedsDirectlyFromImpairment assistsGoalsObjectivesAspirations
+          facilitatesSocialAndEconomicParticipation representsValueForMoney effectiveAndBeneficial
+          accountsForReasonableInformalSupport isNdisSupport likelyToHarmParticipantOrRiskOthers
+          unrelatedToDisability duplicatesAlternativeNdisSupport
+          ordinaryDailyCostNotAttributableToDisabilityNeeds
+    | _ => false)
+
+theorem encodedScreens_input_assignments_are_distinct :
+    (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).Nodup :=
+  LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments_nodup 11
+
+theorem encodedScreens_input_rows_have_eleven_bits :
+    (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).all
+      (fun row => row.length == 11) = true :=
+  LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments_width_all 11
+
+theorem encodedScreensTruthTable_has_all_2048_rows : encodedScreensTruthTable.length = 2048 := by decide
+
+theorem encodedScreensTruthTable_has_one_passing_valuation :
+    LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanTrueCount encodedScreensTruthTable = 1 := by decide
+
+theorem encodedScreensTruthTable_has_2047_rejecting_valuations :
+    LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanFalseCount encodedScreensTruthTable = 2047 := by decide
+
+end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

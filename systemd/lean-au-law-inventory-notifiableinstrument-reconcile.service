@@ -1,0 +1,13 @@
+[Unit]
+Description=Lean AU law Federal Register notifiable instrument reconciliation
+OnSuccess=lean-au-law-inventory-gazette.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=/home/pandaguo/lean-au-law
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/reconcile_inventory_pair.py --collection NotifiableInstrument --first /home/pandaguo/lean-au-law/data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json --second /home/pandaguo/lean-au-law/data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_verify_2026-12-14.json --report /home/pandaguo/lean-au-law/reports/inventory_reconciliation_notifiableinstrument.md
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group

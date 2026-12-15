@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T14:22:46.931487+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "71.8",
+      "title": "Unlawful sexual penetration",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "f3b0d6a16a03bae8825cefdf7c4391f9328505d3d7806792227eaf05bd45748e",
+      "excerpt_chars": 1408,
+      "source_section_chars": 1408,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:8f0d89b71ba2721ca930b08ea57ac2e1775484f3226ffb6bd3d3be2126cdca2b",
+      "locator": "Schedule — The Criminal Code / Chapter 4 — The integrity and security of the international community and foreign governments / Division 71 — Offences against United Nations and associated personnel / section 71.8 Unlawful sexual penetration",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2182.38,
+      "load_duration_ns": 136469831,
+      "total_duration_ns": 2181657118,
+      "prompt_tokens": 669,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 115578000,
+      "generated_tokens": 209,
+      "eval_duration_ns": 1882232000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, section 71.8\"],\n  \"conditions\": [\"sexually penetrates another person without consent\", \"other person is a UN or associated person\"],\n  \"consequence\": [\"imprisonment for 15 years\", \"imprisonment for 20 years (aggravated offence)\"],\n  \"exceptions_or_limits\": [\"strict liability applies to paragraphs (1)(b) and (c)\", \"definition of 'sexually penetrate' includes penetration by object\"],\n  \"unresolved_terms\": [\"'UN or associated person' not defined in the excerpt\", \"'aggravated offence' not detailed in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt criminalizes sexual penetration of UN personnel in non-enforcement operations without consent, with penalties up to 20 years. It defines 'sexually penetrate' broadly and includes strict liability for certain elements.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2182.38,
+          "prompt_tokens": 669,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 115578000,
+          "generated_tokens": 209,
+          "eval_duration_ns": 1882232000,
+          "load_duration_ns": 136469831,
+          "total_duration_ns": 2181657118,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, section 71.8\"],\n  \"conditions\": [\"sexually penetrates another person without consent\", \"other person is a UN or associated person\"],\n  \"consequence\": [\"imprisonment for 15 years\", \"imprisonment for 20 years (aggravated offence)\"],\n  \"exceptions_or_limits\": [\"strict liability applies to paragraphs (1)(b) and (c)\", \"definition of 'sexually penetrate' includes penetration by object\"],\n  \"unresolved_terms\": [\"'UN or associated person' not defined in the excerpt\", \"'aggravated offence' not detailed in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt criminalizes sexual penetration of UN personnel in non-enforcement operations without consent, with penalties up to 20 years. It defines 'sexually penetrate' broadly and includes strict liability for certain elements.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 669,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 209,
+    "prompt_eval_duration_ns_total": 115578000,
+    "eval_duration_ns_total": 1882232000,
+    "model_elapsed_ms_total": 2182.38,
+    "wall_elapsed_ms": 2182.46,
+    "wall_elapsed_ms_total": 2182.47
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

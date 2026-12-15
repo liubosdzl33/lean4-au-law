@@ -1,0 +1,2078 @@
+# Preliminary Australian law logic conflict check
+
+**Prepared:** 16 December 2026; current snapshot at 09:37 AEDT after NDIS Act sections 31-41
+**Scope:** selected, source-pinned Commonwealth provisions plus narrow South
+Australian and Western Australian pilots represented in Lean; this is not a
+review of all Australian legislation.
+
+## Finding
+
+The current Lean build proves the listed properties of 813 source-reviewed
+Commonwealth rule records across 248 title-section pairs, the South Australian
+sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
+Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
+and 23B. The Commonwealth rules are selected provisions, not whole statutes.
+Of 774 predicates, Lean's kernel checks 773 exhaustive truth tables over
+60,412 rows. The 15-input Migration Act section 46 table is enumerated in
+Python because reflecting all 32,768 rows into Lean exceeded practical
+recursion and memory limits; its precedence examples remain Lean-checked.
+Together the tables cover 93,180 assignments. Each predicate has at least one
+true and one false assignment; none is unsatisfiable or a tautology.
+The section 31-32 increment contributes seven formulas over 3,184
+assignments for plan principles and plan-preparation duties. The selected
+section 33 increment adds fifteen formulas over 1,944 assignments for plan
+statements, approval gates, funding structure and schedule, selected delegated
+determination, incorporation, publication and subdelegation rules, and
+provider restrictions. Section 36 adds ten formulas over 604 assignments for
+the request purpose and route scope, the conditional 28-day minimum,
+nonreceipt consequences, reasonableness factors, suspension effects, and
+reasonable-opportunity rules. Its Qwen3 8B draft used 1,203 prompt and 194
+generated tokens in 2.233 seconds; it treated suspension as optional and
+omitted important route, notice, and recommencement conditions. Source review
+restored those constraints. Sections 37-39 add five formulas over 64
+assignments for plan effect, earliest cessation and timing, replacement, the
+seven-day copy duty, and Agency compliance. Their Qwen3 8B proposals used
+1,294 prompt and 387 generated tokens in 4.216 seconds; source review restored
+section 37's precise timing and new-framework-plan condition. Sections 40,
+40A, and 41 add 23 formulas over 528 assignments for temporary absence,
+contact-attempt safeguards, follow-up decisions, and suspension effects. Their
+complete Qwen3 8B proposals used 2,390 prompt and 470 generated tokens in
+5.068 seconds. The first section 40A attempt was truncated by the 3,000-character
+cap; the model was rerun untruncated with a 5,000-character cap. Source review
+restored attempt counts, timings, contact targets, notice and follow-up duties,
+and the special nonreceipt rules. It also rejected the proposal's claim that
+receipt by itself ends suspension. Natural-number witnesses check section 33(2B)'s
+component sum for nonempty lists, the 12-month period bound in subsection
+(2D)(a), permission for differing plan and group durations, inclusive period
+adjacency, and carry-forward arithmetic. The Qwen3 8B draft for subsection
+(2D)(b)-(e) used 587 prompt and 169 generated tokens in 1.926 seconds but
+omitted the subsection (2E) first-start condition and both immediate-succession
+rules. Its later subsection (2E)-(2H) and (7) draft used 815 prompt and 190
+generated tokens in 2.078 seconds, but omitted the detailed subsection (2E)(d)
+scope, dynamic incorporation under (2F), and conditional publication effect
+under (2G). Source review restored the selected rules. Actual instrument
+contents, the subsection (2E) sunset note, and subsection (7) remain outside
+that model. Lean witnesses exercise plan-timing alternatives and selected
+plan-content checks. Local source and full-provision hashes regenerated all 813
+records; the 38-job build passed and the axiom audit checked 9,009 public theorem
+declarations. This is an individual-rule sanity check plus selected
+compatibility witnesses, including a direct section 40A-to-section 41 witness
+showing that suspension of the supports statement can coexist with the plan
+remaining in effect;
+it does not prove pairwise consistency across all encoded provisions or find
+conflicts in laws that remain unmodeled.
+
+The latest increments add eight Criminal Code section 71.23 formulas for UN
+operation and enforcement-action definitions, UN and associated personnel
+classifications, the Immigration Minister, the combined protected-person
+class, and subsection (2)'s sufficient causation direction. Sections 72.2-72.4
+add six formulas for the limited ADF prosecution protection, two explosive-
+device offence-element screens, strict-liability scope, exclusively-internal
+circumstances, and seven alternative jurisdiction grounds. Sections 72.5-72.9
+add nine formulas for saving other laws, foreign-conviction bar, prosecution
+consent and pre-consent actions, Attorney-General consideration duties,
+certificate scope and evidentiary effect, and Judiciary Act section 38.
+Section 72.10 adds five equivalence predicates mapping Subdivision A terms to
+their Convention meanings; its device classification is shared with the
+section 72.3 offence screens. Sections 72.12-72.13 add plastic-explosives
+trafficking and import/export offence screens, explicit recklessness and
+four-route authorisation gates, strict-liability scopes, and 10-year penalty
+constants. Sections 72.14-72.15 add manufacture and possession offence
+screens, separate strict-liability scopes, and their stated penalties.
+Section 72.16 models both marking defences with their different charge scopes
+and links their legal burden to sections 13.4-13.5. Sections 72.17-72.18 add
+wrapper-content and fault rules, the written authorization power, each
+eligibility ground, quantity limits, and Ministerial duties. Section 72.19 is
+represented as historical: the Compilation history table records expiry at the
+end of 25 August 2022, and a Lean theorem checks that date precedes the source
+snapshot. The effect on pre-expiry authorisations remains open. Sections 72.22-72.23
+add parallel emergency authorisation criteria for overseas ADF and AFP
+operations, plus a seven-day cessation rule and cross-rule witnesses with the
+sections 72.12-72.13 offence screens. The operation, urgency, and elapsed-day
+classifications remain inputs. Sections 72.24-72.25 add the alternative
+forfeiture and surrender routes, property transfers, and the listed ministerial
+disposition directions; sections 72.26-72.27 add service-specific destruction
+permissions. Sections 72.28-72.29 add written-delegation classes, delegated
+power limits, Defence operational constraints, and direction duties. Section
+72.30 models review eligibility for refusals and conditions; sections 72.31-
+72.32 link category-B jurisdiction and the saving clause. Sections 72.33-72.35
+model marking requirements, fixed concentration thresholds, and the
+testing-based rebuttable presumption, including its section 13.4 burden link.
+Section 72.36 adds 23 predicates for Subdivision B definitions, including the
+plastic-explosive and unmarked-explosive classifications, listed device and
+detection-agent classes, transfer/possession/import/export meanings, and all
+seven traffic routes with their stated intent or belief conditions. Chemical,
+treaty, and other real-world classifications remain inputs. Section 72.11
+records the Subdivision B purpose and marking note, not an offence element or
+standalone duty. Sections 72.37-72.38 add the cluster-munition Subdivision
+purpose, the listed-conduct offence, a distinct facilitation offence requiring
+an actual act and intent, category-B jurisdiction, the Division 11 exclusion
+for the facilitation offence, and a 10-year maximum penalty. The action,
+munition, intention, and jurisdiction classifications remain inputs. Sections
+72.39-72.40 add 13 formulas for authorized acquisition/retention, delegate
+eligibility, the written-authorisation conditions and permitted purposes, the
+treaty-party transfer route, separately scoped notice-based stockpiling/
+retention and transfer exceptions, and their distinct evidential burdens.
+Section 72.39(3)'s regulation-making power remains source context rather than
+a Boolean rule. Sections 72.41-72.42 add 11 formulas for the Australian
+military-cooperation defence and the foreign-force stockpiling/retention/
+transfer exception, including their person classes, Commonwealth-activity
+exclusions, foreign-force connection routes, citizenship/residency limits,
+and evidential-burden rules. The 72.41 model also preserves the express-request
+exclusion where the Commonwealth exclusively controls munition choice. Its
+two complete source provisions were proposed locally and source-reviewed; the
+proposal omitted several material person and connection conditions that were
+restored before formalization. Sections 72.43-72.45 add 11 formulas and 72
+truth-table assignments for the alternative forfeiture triggers, discretionary
+court power, Commonwealth ownership after a forfeiture order, equal Subdivision
+C treatment of explosive bomblets, four Convention cross-references, the three
+police-officer classes, and import/export as examples of transfer. Treaty and
+factual classifications remain inputs; the Convention text itself is not
+checked. Source-verified generation rebuilt all 711 reviewed records against
+their pinned full-provision hashes; the proposal run verified the pinned source
+hash. NDIS Act sections 24-27 add 20 formulas and 1,748 assignments for
+disability and early-intervention eligibility, alternative episodic routes,
+functional-capacity and participation criteria, section 26 request deadlines
+and the withdrawal exception, and section 27 delegated rule-making scope.
+Witnesses show the section 24 episodic route can satisfy the combined test
+without the separate intensity-variation route, and that section 25's
+prescribed-impairment deeming leaves the NDIS-support requirement in force.
+Sections 28, 29, and 29A add 15 formulas and 380 assignments for participant
+start and notice requirements, alternative cessation events, the post-
+cessation payment bar, participant-requested withdrawal, the minimum
+cooling-off period, permitted extensions, and nominee notice requirements.
+The section 29 revocation routes under sections 30 and 30A remain classified
+inputs at this stage. The source-verified generator rebuilt all 726 reviewed
+records against their pinned full-provision hashes. The 38-job Lean build
+passed and the axiom audit checked 7,952
+public theorem declarations with no `sorry`, `native_decide`, or unapproved
+project axiom dependency.
+The two life-imprisonment penalties in section 72.3 and its sentencing-warning
+note remain outside the Boolean formulas.
+
+Joint witnesses are also proved for the paired NDIS screens, the Social
+Security sections 95/98 screens, and Evidence Act exclusion, judicial-notice,
+device-process, document-authentication, sections 165/165A warning routes,
+section 165B's delay-warning conditions, section 166's seven request routes,
+section 167's reasonableness and purpose screen, section 168's four 21-day
+request screens and three late-leave routes, section 169's reasonable-cause
+and mandatory-factor screens, section 170's table and evidence-form routes,
+and section 171's authorized-person and overall-eligibility rules composed
+with section 170, sections 172-173's basis disclosure, service, and
+requested-maker rules, sections 174-176's foreign-law source routes, law-report
+evidence, and judge-alone trigger, and sections 177-181's certificate,
+fingerprint-affidavit, service screens, and Commonwealth-record extensions and
+document-inference powers, admission and consent gates, and voir-dire rules.
+The latest increments add section 190's consent and civil-order gates,
+section 191's agreed-fact routes and leave exception, section 192's terms and
+decision-factor screens, and sections 192A, 193, 195, and 197. The new
+sections add eight Boolean predicates and a generated 60-unit penalty
+constant. The current EPUB extraction has no section 194 or 196 heading; those
+are recorded as source-structure gaps, not assumed to be absent from the law.
+The section 4 increment adds two predicates for subsections (2)-(3), preserving
+the sentencing-direction scope and the mandatory significant-fact trigger. The
+Dictionary increments add section 4's person-availability definition,
+section 5's document-or-thing unavailability definition, and section 6's
+document-representation attribution rule. Section 7 adds its three witness
+and party reference inclusions; section 8 adds three document-reference
+extensions; section 9 adds two rules for references to laws; section 10 adds two rules
+for references to children and parents; section 11 adds ten predicates
+covering de facto-partner references, relationship conditions, and
+circumstance consideration.
+Criminal Code sections 6.1-6.2 add six three-input predicates separating
+whole-offence effects, particular-element effects, and preservation of other
+defences. Lean finds each predicate satisfiable and non-tautological; no
+conflict between the separately supplied strict- and absolute-liability
+classifications is asserted.
+Sections 7.1 and 8.1 add an under-10 responsibility constraint and the
+Division 8 self-induced-intoxication definition, respectively. Their Lean
+witness shows that a no-responsibility result under section 7.1 can coexist
+with the self-induced classification; it does not infer responsibility from
+section 8.1. Section 8.5 adds the no-responsibility result when offence conduct
+was caused by intoxication that was not self-induced. Its joint witness with
+section 8.1 checks the involuntary-intoxication path.
+Sections 8.2-8.4 add eleven predicates for basic intent, evidence bars and
+permissions, previous-occasion consideration, and intoxication-based
+reasonable-person standards. Each subsection standard is encoded separately;
+the model leaves their interaction open. Lean checks the subsection 8.2(5)
+route composed with its mistaken-belief permission and confirms that section
+8.4(4)'s specific bar restricts section 8.4(1)'s general permission under the
+stated inputs.
+Section 9.1 adds two predicates: subsection (1)'s non-negligence fault scope,
+mistake-or-ignorance-at-conduct-time, and fault-negation conditions; and
+subsection (2)'s permission for the tribunal of fact to consider reasonableness
+while determining whether mistake or ignorance existed. The permission is
+separate from subsection (1)'s conditions. The Qwen proposal incorrectly made
+reasonableness a required threshold, so that addition was excluded.
+Sections 9.2-9.5 add eleven predicates for the strict-liability mistake route
+and previous-occasion rule, statutory-law and subordinate-legislation
+ignorance, the subordinate-legislation availability and definition rules, and
+the claim-of-right routes with the force-offence exclusion. Lean checks that
+the §9.2(2) route can supply the consideration condition, that §9.4's due-
+diligence exception requires both unavailability conditions, and that §9.5
+does not apply its claim-of-right routes to force offences. The default
+ignorance rules are modeled as non-preclusion, not as a guilt finding.
+Sections 10.1-10.4 add eleven predicates for intervening conduct, duress,
+emergency, and self-defence. The duress, emergency, and self-defence
+definitions preserve their “if and only if” structure. Lean checks the guard-
+expectation condition, voluntary-association exclusion, emergency conditions,
+and self-defence's alternative purposes and exclusions. Section 10.5 adds one
+predicate for the lawful-authority no-responsibility result; the supplied legal
+justification remains an external classification. Section 11.1 adds nine
+predicates for the preparation and fault gates, excluded target offences,
+punishment, the no-bar rules for impossibility and actual completion, the later
+completed-offence charge bar, and the transfer of provisions to attempt
+offences. The attempt route is not a complete guilt determination. Section 11.2 adds nine
+predicates for actual assistance and commission, the alternative intent and
+recklessness routes, the withdrawal defence, independence from the principal
+person's prosecution and guilt, special-liability rules, and uncertain-route
+verdict permission. Section 11.2A adds twelve predicates for the accordance
+and in-course routes, applicable physical-element results and circumstances,
+two-party agreement intention, agreement form and timing, the withdrawal bar,
+subsection (7) no-bar cases, and special-liability transfer. Its agreement
+route is separate from attempt liability, and section 11.1(7) records the
+subsection 11.2A attempt exclusion. Section 11.3 adds three predicates for the
+fault-and-procurement route, deemed commission, and punishment consequence.
+The applicable fault elements and procurement remain inputs. The counterfactual
+offence test has separate “procured conduct alone” and “with the procurer's
+conduct” alternatives; each independently satisfies the route, and neither
+does when both classifications are false. Section 11.4 adds six predicates for
+the intent and exclusion gates, impossibility, transfer of defences and special
+liability, and the complete penalty-tier mapping, including the default
+three-year cap. Target offence, intent, special-liability, defence, and penalty
+classifications remain inputs. Section 11.5 adds 16 predicates for the
+qualifying-offence threshold, agreement/intent/overt-act route, punishment,
+separate no-bar and bar circumstances, acquittal inconsistency, withdrawal,
+transferred provisions, dismissal discretion, and DPP consent/pre-consent
+permissions. The inputs remain external legal and factual classifications;
+the no-bar predicates are not a complete guilt determination. Lean witnesses
+exercise the threshold, route gates, acquittal distinction, withdrawal
+conditions, and consent procedure. Section 12.1 adds two predicates for the
+corporate application-with-modifications screen and eligibility for a corporate
+guilt finding on any Code offence, including imprisonable offences. Section
+12.2 adds a physical-element attribution rule for corporate employees, agents,
+and officers acting within actual/apparent employment scope or authority. The
+role and scope classifications, actual guilt, and the necessary corporate
+modifications remain explicit inputs. Section 12.3 adds twelve predicates
+covering non-negligence fault attribution, board and high-managerial-agent
+methods, their due-diligence and recklessness limits, corporate-culture
+routes, subsection (4) factors, and subsection (6) definitions. The factors
+are not treated as necessary or sufficient liability conditions. Section 5.5
+adds the negligence definition; section 12.4 adds aggregated corporate
+negligence when no individual has the fault element and two separate
+evidentiary routes for deficient management/control/supervision and deficient
+information systems. The section 12.4 assessment reuses the section 5.5 test;
+all legal and factual classifications remain inputs. Sections 12.5 and 12.6
+add four constraints on corporate reliance on sections 9.2 and 10.1: the
+corporate strict-liability mistake conditions, both due-diligence failure
+evidence routes, and the employee/agent/officer intervening-event bar. Lean
+witnesses compose these restrictions with the existing section 9.2 and 10.1
+predicates. Sections 13.1-13.6 add fourteen formulas for prosecution and
+defence proof burdens, burden definitions, standards of proof, sufficient
+evidence routes, and restrictions on averments. Their factual and legal
+classifications remain inputs. Section 14.1 adds seven application,
+geographical-route, foreign-defence, and section 13.3(3) exception predicates.
+Section 15.1 adds seven category A application, route, foreign-defence, and
+section 13.3(3) exception predicates; section 15.2 adds seven corresponding
+category B predicates; and section 15.3 adds six category C application,
+location-independent scope, defence, and section 13.3(3) exception predicates; section 15.4 adds two category D application and location-independent scope predicates. The category C and D witnesses check that Australian locations do not change their stated scope formula. Sections 16.1-16.4 add thirteen formulas, including cross-section checks from the section 16.1 consent trigger to sections 14.1 and 15.1-15.4, and from section 16.4 to the section 4.1 physical-element category. The category B model includes the Australian-resident
+route and keeps residence outside the foreign-defence exclusions. Its finite
+witness confirms a resident route and a primary foreign-country defence can
+coexist as separate conditions; that is not a contradiction. Their source and
+offence classifications remain inputs. Sections 70.1 and 70.2A add 26
+predicates for foreign-bribery definitions, official and enterprise
+classifications, impropriety procedure, the mandatory disregard rule, and
+listed consideration routes. The section 70.2 offence formula now requires its
+intended target to qualify as a foreign public official; a Lean witness
+composes the foreign-government-body route, official role, overall official
+classification, and offence conditions. Sections 70.2 and 70.5 also retain five
+predicates for the offence elements, territorial/nationality gate, consent
+trigger, commencement bar, and pre-consent procedural actions. A joint Lean
+witness shows that the foreign-offence elements and Australian-resident route
+can hold together, that the consent trigger then applies, and that commencement
+and enumerated pre-consent procedure have the distinct outcomes encoded by the
+source. Sections 70.3 and 70.4 add seven predicates for the lawful-conduct
+table and its intermediary/candidate extensions, routine-government-action
+definition, facilitation-payment defence, and record contents. Section 70.5A
+adds seven predicates for eligible body-corporate routes, actual and overseas
+notional associate offences, the adequate-procedures exception, its
+independent-conviction rule, the section 12.6 associate extension, category A
+jurisdiction, and indictable status. Four constants record corporate penalty
+inputs and the turnover period. A witness shows that a section 70.1 associate
+and section 70.2 offence route can coexist with section 70.5A conditions. The
+model does not calculate the greatest-of corporate penalty or separately
+mechanize subsection 70.5A(2)'s absolute-liability scope. Section 70.5B adds
+two formulas for the unconditional ministerial guidance duty and the
+non-legislative-instrument status of that guidance. The model does not claim
+the guidance has no other legal effect or assess ministerial compliance.
+Sections 70.5C and
+70.5D add two predicates for the per-supply annual-turnover inclusion rule and
+the Corporations Act related-body cross-reference. A witness composes a
+related-body classification with an included supply. GST, enterprise, and
+related-body classifications remain inputs; the rules do not sum supply values
+to calculate annual turnover. Section 70.6 adds a saving constraint that
+rejects an in-scope Commonwealth, State, or Territory law being excluded or
+limited by Division 70; it does not resolve substantive overlap between laws.
+Sections 71.2-71.3 add death-causing offence formulas with separate death and
+serious-harm fault routes, strict-liability scope, and penalty records. Sections
+71.4-71.7 add serious-harm and harm offence formulas with separate intent and
+recklessness routes, strict-liability scope for paragraphs (1)(b) and (c), and
+ordinary/aggravated penalty tiers of 20/25, 15/19, 10/13, and 7/9 years. The
+section 71.6-71.7 formulas also require harm without the protected person's
+consent. Witnesses preserve the intent/recklessness distinctions across both
+offence pairs. Section 71.8 adds the sexual-penetration offence formula, three
+penetration-definition routes, the no-thought recklessness rule, the
+surgically-constructed-part inclusion, strict-liability scope, and 15/20-year
+penalty tiers. The one-way implications preserve the source's inclusive
+wording. Section 71.13 models the aggravated-offence classification, charge
+allegation, fault gate, and offensive-weapon definition. Sections 71.14-71.15
+model the serious-harm and good-faith medical/hygienic-procedure defences, and
+section 71.14 Note 1 records the prosecution proof obligation for less-than-
+serious harm. Section 13.3(3) burden treatment is represented separately. The
+required legal and factual classifications remain explicit. Section 71.16 adds the four jurisdictional grounds; most section 71.23
+definitions remain outside these formulas.
+Section 71.9 adds three predicates: the kidnapping conditions with three
+alternative intentions, the strict-liability scope, and the serious-offence
+definition's death-or-12-month threshold, plus a typed 15/19-year penalty
+tier. Its Lean witness exercises all three intentions independently, a
+no-intention case, both definition thresholds, and both penalty tiers.
+The victim, operation, serious-offence, aggravation, fault, and factual
+classifications remain supplied inputs.
+Section 71.10 adds predicates for the unlawful-detention conditions and its
+strict-liability scope, plus a typed 5/6-year penalty tier. Its witness
+rejects an asserted offence when the operation is an enforcement action. The
+UN/person, operation, consent, and aggravation classifications remain inputs.
+Section 71.11 adds predicates for the three listed property categories, the
+offence conditions, and the strict-liability scope, plus a typed 10-year
+penalty constant. Its witness composes a listed property category with the
+offence and rejects an asserted offence without recklessness. Property use,
+danger, person identity, operation, intention, and recklessness remain supplied
+classifications; the section states no aggravated tier. Section 71.12 adds an
+eight-row offence-condition equivalence and a typed, exhaustive penalty map for
+all ten threatened-offence sections from 71.2 to 71.11. The map assigns 10, 7,
+5, or 3 years as specified in subsection (2); its ten constructor results are
+Lean-checked individually. The local Qwen proposal stated the tier values but
+omitted their section-by-section grouping, which was taken from the full
+source. The underlying offence and threat classifications remain inputs. See
+[`CRIMINAL_CODE_71_12.md`](../docs/CRIMINAL_CODE_71_12.md). Section 71.13 adds
+four predicates over 88 assignments: a 32-row aggravated-offence definition,
+an 8-row conditional charge-allegation rule, a 16-row fault gate, and a 32-row
+offensive-weapon definition. All four tables are kernel-checked. A witness
+feeds the aggravated classification into the aggravated penalty functions for
+all seven listed offences, sections 71.4-71.10.
+Qwen3 captured only the severe-pain aggravator and missed the weapon and abuse-
+of-authority routes and the weapon-definition limbs; the complete provision
+was used for review. See
+[`CRIMINAL_CODE_71_13.md`](../docs/CRIMINAL_CODE_71_13.md).
+Sections 71.14-71.15 add three predicates over 100 assignments: the serious-
+harm defence, Note 1's lesser-harm prosecution proof trigger, and the good-faith
+medical/hygienic-procedure defence. The local Qwen batch used 916 prompt tokens
+and generated 339 tokens in 3.537 seconds; its structured section 71.15
+conditions omitted good faith, and it omitted section 71.14 Note 2's burden
+reference. Source review restored both. The Lean witness also checks both
+section 71.14 purpose routes, both section 71.15 purpose routes, and the
+separately modeled section 13.3(3) burden rule. See
+[`CRIMINAL_CODE_71_14_71_15.md`](../docs/CRIMINAL_CODE_71_14_71_15.md).
+Section 71.16 adds one 4,096-row jurisdictional equivalence, with 2,048
+satisfying and 2,048 rejecting assignments. Its local proposal used 574 prompt
+and 217 generated tokens in 2.227 seconds, but omitted the Australian-aircraft/
+ship, Australian-victim, and institutional-compulsion grounds. Source review
+modeled the complete set, and a Lean witness exercises all four grounds and
+rejects external conduct without another qualifying connection. See
+[`CRIMINAL_CODE_71_16.md`](../docs/CRIMINAL_CODE_71_16.md).
+Section 71.17 adds two one-way implications over 24 assignments for the
+State/Territory court jurisdiction bar and the subsection (2) non-preclusion
+rule. The local proposal used 451 prompt and 166 generated tokens in 1.758
+seconds. Source review retained the same-conduct and State/Territory-court
+conditions and did not model subsection (2) as an authorization to prosecute.
+The Lean witness checks both consequences and leaves outcomes unconstrained
+when their antecedents are absent. See
+[`CRIMINAL_CODE_71_17.md`](../docs/CRIMINAL_CODE_71_17.md).
+The source, extraction identity, and detailed boundary are documented in
+[`CRIMINAL_CODE_71_9.md`](../docs/CRIMINAL_CODE_71_9.md),
+[`CRIMINAL_CODE_71_10.md`](../docs/CRIMINAL_CODE_71_10.md),
+[`CRIMINAL_CODE_71_11.md`](../docs/CRIMINAL_CODE_71_11.md), and the section 71.12 report.
+None of these encoded predicates is
+unsatisfiable or tautological, and no
+contradiction was found in the specific supplied joint witnesses. This is a
+bounded consistency check of selected formulas, not a search for contradictions
+across Australian law or a proof that the models capture every legal condition.
+
+## Checks performed
+
+After adding Evidence Act 1995 section 4 and sections 135-197 where extracted, including the reviewed
+subsection scopes documented below, Social Security Act 1991 sections 95, 96,
+98, and 103, and Criminal Code Act 1995 sections 5.5, 6.1-6.2, 7.1, 8.1-8.5, and
+9.1-9.5, 10.1-10.5, 11.1-11.5, 12.1-12.6, 13.1-13.6, 14.1, 15.1-15.4,
+16.1-16.4, 70.1-70.6, and 71.2-71.17, the
+`LeanAuLaw` target built successfully in 38 jobs, and the axiom audit checked
+5,766 public theorem declarations. Both pinned Western Australian official PDFs
+matched their recorded byte counts and SHA-256 digests. The audit found no
+`sorry`, `native_decide`, or unapproved project axiom dependencies. These checks establish that Lean accepts
+the encoded claims; they do not establish that every source provision has been
+translated completely.
+
+1. **Governor-General Act 1974, sections 3 and 5.** Section 3 records an
+   annual salary of AUD 709,017 payable from the Consolidated Revenue Fund.
+   Section 5 says an allowance under the Act is payable from that fund and
+   appropriates it accordingly. Both reviewed records identify the same fund.
+   Lean proves
+   `governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund`.
+   This checks the encoded funding values; it does not establish every legal
+   interaction between salary and allowances.
+2. **Governor-General Act 1974, section 4AA(1).** Lean proves the shared
+   qualification condition is equivalent to its distributed Boolean form.
+   It also proves that two alternative local-model candidates have concrete
+   counterexamples. These are consistency checks among formulas, not conflicts
+   between statutes.
+3. **Acts Interpretation Act 1901, section 15AA.** The pinned text says the
+   interpretation that best achieves the Act's purpose or object is preferred
+   to “each other interpretation.” The Lean schema models that pairwise
+   comparison for every distinct item in the supplied alternatives list. The
+   purpose-comparison relation and complete alternatives list remain inputs,
+   so it does not decide a concrete interpretation of the Governor-General
+   Act. The Qwen3 8B proposal summarized the purpose preference but omitted the
+   “each other interpretation” comparison; the current Lean schema retains
+   that universal comparison. No cross-law contradiction was established from
+   this abstraction.
+4. **Income Tax Assessment Act 1997, section 6-5(1)-(3).** Lean checks the
+   resident branch is source independent, that foreign-resident income from a
+   foreign source is excluded when no other inclusion basis is supplied, and
+   that subsection 3(b)'s other-provision path is retained. This model leaves
+   ordinary-income status and source/inclusion facts as inputs; it does not
+   determine tax liability. No concrete taxpayer case joins this rule to the
+   Acts Interpretation Act schema, so the report makes no cross-law conflict
+   claim.
+5. **NDIS Act section 34(1)(aa)-(f) and Supports for Participants Rules
+   section 5.1(a)-(d).** One valuation satisfies the seven required criteria
+   while triggering none of the four exclusions, so the encoded screens are
+   jointly satisfiable. A second theorem shows a harm exclusion blocks the
+   combined screens even when all seven criteria are true. This models the
+   negative screen as a constraint, not as a contradiction or complete
+   funding decision.
+6. **Corporations Act 2001, section 1041H(1)-(5).** Lean checks that a
+   subsection (1) contravention requires the jurisdiction, product/service
+   relationship, and misleading-or-likely-to-mislead inputs, subject to the
+   supplied subsection (3) and (4) non-contravention cases. The encoded output
+   does not claim an offence or civil liability.
+7. **Corporations Act 2001, section 530(a)-(b).** Paragraph (a)'s predicate
+   requires two or more appointed liquidators, no contrary term in the
+   appointing order or resolution, and an acting set containing one or more
+   appointees. Paragraph (b)'s separate predicate requires multiple
+   appointments, a reference in the Act to a liquidator of that company, and a
+   resolution to one or more appointees. Each eight-row Lean table has one
+   satisfying and seven rejecting assignments. The actual appointment
+   instrument, the contextual choice among appointees, and fact classification
+   remain outside the abstraction. These checks do not conflict-check section
+   530 against other provisions.
+8. **Corporations Act 2001, section 181(1)-(2).** The subsection (1) screen
+   requires a director/officer classification and an in-scope exercise of
+   powers or discharge of duties, then flags failure of good faith, the
+   corporation’s best interests, or proper purpose. Seven of 32 assignments
+   satisfy that bounded breach screen. The subsection (2) rule requires both
+   involvement under section 79 and a subsection (1) contravention; one of four
+   assignments satisfies it. Section 187’s wholly-owned-subsidiary rule,
+   section 79’s legal classification, and the underlying fact-finding are not
+   modeled. These predicates are not joined to the other Corporations Act
+   models, so this check does not establish cross-provision consistency.
+9. **Corporations Act 2001, sections 182-183.** Section 182(1)'s screen
+   requires a listed current role, improper use of position, and at least one
+   of gaining an advantage for oneself, gaining an advantage for someone else,
+   or causing detriment to the corporation. Section 183(1)'s screen requires
+   information obtained because of a current or former corporate role,
+   improper use, and at least one of those outcomes; it preserves the express
+   continuation of the duty after the role ends. Each section's subsection (2)
+   screen requires section 79 involvement and the corresponding subsection (1)
+   contravention. The subsection (1) screens each have seven satisfying
+   assignments of 32; each subsection (2) screen has one of four. Undefined
+   terms, classifications, and facts remain inputs, so these checks establish
+   no cross-provision conflict.
+10. **Fair Work Act 2009, sections 340(1)-(2) and 345(1)-(2).** The section
+   340 predicate requires adverse action and at least one of five encoded
+   grounds, including the third-party ground in subsection (2). The section
+   345 predicate requires knowledge or recklessness, a false or misleading
+   representation about a workplace right or its exercise/effect, and expected
+   reliance; its non-reliance case evaluates to false. The model also records
+   both sections' civil-remedy status without treating that as a finding of
+   liability. These checks establish no inconsistency between the two
+   predicates, whose classifications remain inputs.
+11. **Migration Act 1958, section 46(1), (1A), (2), and (2A).** The Boolean
+   model keeps the six general validity requirements and the invalidity and
+   alternative-validity routes separate. Its precedence makes subsection
+   (2A)'s identifier failure invalidate, subsection (2)'s prescribed-class
+   route override subsection (1A), and subsection (1A) invalidate when the
+   subsection (2) route does not apply. The Qwen3 8B proposal omitted all
+   three subsection-specific conditions/routes, so it was not used as the
+   rule. This is a consistency check of the reviewed abstraction; regulatory
+   criteria and other legal classifications remain inputs.
+12. **Migration Act 1958, section 47(1)-(4), composed with section 46.** The
+   consideration predicate remains active only for a valid application that
+   has not been withdrawn, granted or refused, or blocked from further
+   consideration by section 39 or 84. Lean proves the bridge from section 46:
+   an application classified invalid by the section 46 rule does not satisfy
+   the section 47 consideration predicate. The separate section 47(4)
+   classifier suppresses a refusal classification for an invalidity-and-
+   non-consideration determination. These are consistency properties of the
+   Boolean interface; each event and classification remains an input.
+13. **Migration Act 1958, section 48(1)-(4).** The rules detect the
+   refusal and listed-cancellation routes that restrict an in-zone
+   non-citizen without a substantive visa to prescribed visa classes, subject
+   to regulations. The bridging and sections 501/501A/501B refusal exceptions
+   are represented explicitly. The on-behalf route is separate and does not
+   require applicant knowledge. Separate predicates represent the three
+   continuous-presence routes and the expanded application/cancellation
+   references. Lean exhaustively checks all finite truth tables for these
+   abstractions.
+14. **Migration Act 1958, sections 36 and 36A.** The predicates model the
+   five significant-harm types, the complementary-protection route and its
+   exceptions, the two security criteria plus one of four protection-visa
+   routes, and the subsection 36(3) exclusion for one evaluated other-country
+   right with the subsection (4)-(5A) protections. Section 36A's applicability
+   includes all three family-exception conditions; its compliance predicate
+   checks recording, order, and without-regard requirements. Each table has
+   both satisfying and rejecting assignments. The rules are not composed into
+   a complete visa decision, and the one-country screen does not aggregate
+   rights across countries.
+15. **Competition and Consumer Act 2010, Schedule 2, Australian Consumer Law,
+    section 18.** A source-reviewed predicate records the three conditions in
+    subsection (1): conduct occurs, it is in trade or commerce, and it is
+    misleading or deceptive or likely to mislead or deceive. The exact
+    Schedule 2 / Chapter 2 / Part 2-1 locator and v3 provision key distinguish
+    this from the main Act's separately numbered section 18. Lean's exhaustive
+    table has one satisfying and seven rejecting assignments. Subsection (2),
+    classification of the inputs, other ACL provisions, remedies, and
+    liability are not encoded. The predicate is not conjoined with the
+    Corporations Act predicate, so this does not establish a cross-law
+    contradiction or exhaustively analyze overlap.
+16. **Competition and Consumer Act 2010, Schedule 2, Australian Consumer Law,
+    section 29(1)(a).** The new predicate encodes only the paragraph's five
+    supplied conditions: a person makes a representation, in trade or
+    commerce, connected with supply or promotion, false or misleading, and
+    about one of the listed goods characteristics or histories. The 32-row
+    Lean truth table has one satisfying and 31 rejecting assignments. This
+    models neither the remaining paragraphs (b)-(n), the subsection (2)
+    presumption for paragraphs (e) and (f), nor penalty or liability outcomes.
+    Its inputs are not semantically linked to section 18's broader misleading
+    conduct predicate, so no implication between those provisions is claimed.
+17. **South Australian Criminal Law Consolidation Act 1935, sections 15(1)-(5)
+    and 15A(1)-(5), section 15C as applied to sections 15(1) and 15A(1), and
+    sections 15D(1)-(4) and 15E(1)-(4).** The source-pinned Boolean screen
+    separates section 15's complete-defence conditions in subsection (1), the
+    murder-to-manslaughter route in subsection (2), the purpose categories and
+    resistance restriction in subsections (3)-(4), and the burden outcome in
+    subsection (5). It computes the section 15C home-invasion path for the
+    section 15(1) branch, including the police-victim, criminal-misconduct,
+    and drug-effect limits. Lean proves that this path grants the modeled
+    complete-defence result when proportionality is false, and that the
+    composed subsection (1) and subsection (2) conditions cannot both hold.
+    For section 15A, the model represents the property-protection purposes,
+    trespass and arrest routes, death limitation, murder-reduction screen,
+    drug-effect exclusion, burden rule, and criminal-trespass definition. Lean
+    proves the modeled complete-defence and murder-reduction screens disjoint,
+    the section 15C complete-defence route despite disproportionality, the
+    subsection (2a) drug disqualification, and the murder/no-intent conditions
+    for reduction. Factual findings and legal classifications remain inputs;
+    section 15C(2)'s findings are assumed established on the balance of
+    probabilities, and section 15A(2a)'s prosecution-proof result is supplied
+    as a Boolean input. The section 15D predicate has a satisfying assignment;
+    Lean also proves that a prescribed offence and the voluntary-association
+    exception each block it, and checks the subsection (3) burden shape. For
+    section 15E, Lean proves the prescribed-offence exclusion, gives a
+    satisfying assignment with no risk of death or serious harm, proves the
+    predicate is independent of that risk input, and checks the subsection (3)
+    burden shape. These are properties of the encoded rules; they do not decide
+    whether a person has a defence. Section 15B's family-violence evidence
+    rules and section 15F remain outside the model.
+    The official current authorised version is 3.12.2026, SHA-256
+    `5c9f069b1196379c6907c3fec5ce1db557df6cff735bf77d1d9cdcc06b2f3c80`; see
+    [`SOUTH_AUSTRALIA_CRIMINAL_LAW_CONSOLIDATION.md`](../docs/SOUTH_AUSTRALIA_CRIMINAL_LAW_CONSOLIDATION.md).
+
+18. **Western Australian Interpretation Act 1984, sections 41(1)(a) and 41(2).**
+    The official current version PCO 07-k0-00, as at 18 December 2025, was
+    checked against the publisher's version-currency page on 15 December 2026.
+    Lean checks that the modeled publication requirement is met through either
+    named publication route when the assumed power is conferred and subsidiary
+    legislation is made. It also checks that the modeled power to set different
+    commencement days requires a supplied express provision. Publication,
+    authority, and the existence of an express provision remain inputs. Section
+    41(1)(b), which is subject to section 42, commencement dates, and concrete
+    instruments are not modeled. The Boolean theorems do not establish that any
+    real instrument complies or conflicts with another law; the source hash and
+    limitations are recorded in
+    [`WESTERN_AUSTRALIA_INTERPRETATION_ACT.md`](../docs/WESTERN_AUSTRALIA_INTERPRETATION_ACT.md).
+
+19. **Western Australian Criminal Code Act Compilation Act 1913, sections 23(1)-(2), 23A(1)-(2), and 23B(1)-(4).**
+    The current official compilation PCO 19-aq0-01, as at 1 May 2026, was
+    checked against the publisher's current-version page on 15 December 2026.
+    Lean checks the default rule that an intended result is immaterial unless
+    expressly declared an element, that an unwilled act and an accidental
+    event trigger the respective rules subject to the negligent-act provisions,
+    and that victim abnormality alone is not an excuse under the specified
+    section 23B conditions. Lean checks subsection 23B(4)'s independence from
+    supplied intent and foreseeability inputs, and proves that the section
+    23B(2) and 23B(3) predicates can coexist as distinct rules. All fact and
+    exception classifications remain inputs; the coexistence theorem does not
+    decide overall criminal responsibility. No cross-Act conflict is tested.
+    The source hash and boundary are recorded in
+    [`WESTERN_AUSTRALIA_CRIMINAL_CODE.md`](../docs/WESTERN_AUSTRALIA_CRIMINAL_CODE.md).
+
+20. **Income Tax Assessment Act 1997, section 8-1(1)-(3).** The reviewed
+    screen models either qualifying basis in subsection (1), with each of the
+    four subsection (2) exclusions blocking the result. Its 64-row Lean table
+    has 3 satisfying and 61 rejecting assignments. The six inputs are
+    classifications for one selected portion, not amount findings or an
+    apportionment calculation. Notes about Division 35 and recoupments,
+    defined terms, specific deductions, and the rest of an actual tax
+    assessment remain outside the model. Sections 6-5 and 8-1 are not joined
+    into a taxpayer-level calculation. Source pin and boundaries are documented in
+    [`INCOME_TAX_8_1.md`](../docs/INCOME_TAX_8_1.md).
+21. **Income Tax Assessment Act 1997, section 4-15(1), steps 1-3.** For every
+    pair of natural-number amounts, Lean proves the encoded result is their
+    difference when deductions are lower, and `none` when deductions equal or
+    exceed assessable income. This arithmetic rule consumes already-aggregated
+    inputs: sections 6-5 and 8-1 do not compute those inputs, and subsection
+    4-15(2)'s special calculations remain outside the model. Section 36-10 is
+    represented separately and has its own inputs. These income-tax models do
+    not amount to a taxpayer-level assessment or cross-provision conflict
+    check. Source and model limits are in
+    [`INCOME_TAX_4_15.md`](../docs/INCOME_TAX_4_15.md).
+22. **Income Tax Assessment Act 1997, section 36-10(1)-(4).** Lean checks that
+    the positive remainder of prior-loss-excluded deductions after assessable
+    income and adjusted net exempt income is returned, and that no positive
+    remainder is returned when those amounts meet or exceed deductions. The
+    arithmetic inputs are assumed to already reflect section 26-55, section
+    36-20, subsection 36-10(5), and any section 36-55 modification. A concrete
+    Lean witness shows section 4-15's no-taxable-income result can coexist with
+    a positive section 36-10 remainder. The two outcomes are consistent; this
+    does not check all tax provisions or taxpayer facts. See
+    [`INCOME_TAX_36_10.md`](../docs/INCOME_TAX_36_10.md).
+23. **Income Tax Assessment Act 1997, section 25-10(1)-(3).** The 32-row Lean
+    truth table has three satisfying and 29 rejecting assignments. A theorem
+    proves capital expenditure always fails the screen; another confirms that
+    a partial-use case without a reasonable deductible amount fails. The
+    section 25-10 and section 8-1 scopes have a joint satisfying valuation for
+    one non-capital repair expense. Their overlap is then passed through the
+    separate section 8-10 selection screen below. Repair/capital classification
+    and the reasonableness determination remain supplied inputs. See
+    [`INCOME_TAX_25_10.md`](../docs/INCOME_TAX_25_10.md).
+24. **Income Tax Assessment Act 1997, section 8-10.** The eight-row screen has
+    three satisfying and five rejecting assignments for one candidate
+    provision. Where another provision of the Act also allows the same amount,
+    this candidate passes only if it is supplied as most appropriate. Lean
+    composes the selection screen with the section 8-1 and section 25-10
+    eligibility predicates and proves that at most one of two candidates can
+    pass when at most one is marked most appropriate. It does not decide which
+    deduction provision is most appropriate or enumerate every competing
+    provision; see [`INCOME_TAX_8_10.md`](../docs/INCOME_TAX_8_10.md).
+25. **Income Tax Assessment Act 1997, sections 6-10 and 6-15.** The four
+    source-reviewed screens cover the statutory-income definition, the
+    nonreceipt/dealing rule, resident and foreign-resident source scope, and
+    three grounds for nonassessability. Their 4-, 4-, 16-, and 16-row tables
+    contain respectively 1, 1, 7, and 13 satisfying assignments. The section
+    6-10 Qwen3 8B proposal wrongly limited a resident's statutory income to
+    Australian sources; the pinned subsection 6-10(4) says all sources. Lean's
+    source-specific model preserves the resident all-source scope. Section
+    6-15's false result is not treated as proof that an amount is assessable.
+    These screens leave definitions and the underlying income facts as inputs;
+    they establish no conflict with another Act. See
+    [`INCOME_TAX_6_10.md`](../docs/INCOME_TAX_6_10.md).
+26. **Criminal Code Act 1995, section 4.1(1).** The three-input screen returns
+    true when a supplied classification is conduct, a result of conduct, or a
+    circumstance in which conduct or a result occurs. The generated Lean table
+    checks all eight assignments (seven true, one false). It does not classify
+    facts, model the definitions in subsection 4.1(2), or decide criminal
+    responsibility. No cross-statute contradiction is inferred from this
+    isolated taxonomy. See [`CRIMINAL_CODE_4_1.md`](../docs/CRIMINAL_CODE_4_1.md).
+27. **Criminal Code Act 1995, section 5.1(1)-(2).** The five-input screen
+    accepts the four fault-element categories named in subsection (1), plus an
+    offence-specific other category permitted by subsection (2). Its Lean table
+    checks all 32 assignments (31 true, one false). It does not classify facts
+    or define intention, knowledge, recklessness, negligence, or any other
+    fault element. No cross-statute conflict is inferred. See
+    [`CRIMINAL_CODE_5_1.md`](../docs/CRIMINAL_CODE_5_1.md).
+28. **Criminal Code Act 1995, section 5.2(1)-(3).** A seven-input,
+    category-conditional screen recognizes intention for conduct when the
+    person means to engage in it; for a circumstance when the person believes
+    it exists or will exist; and for a result when the person means to bring it
+    about or is aware it will occur in the ordinary course of events. Lean
+    checks all 128 assignments (83 true, 45 false). Element classifications
+    and mental-state facts are inputs; the model does not determine them or
+    decide criminal responsibility. See
+    [`CRIMINAL_CODE_5_2.md`](../docs/CRIMINAL_CODE_5_2.md).
+28A. **Criminal Code Act 1995, sections 6.1-6.2.** Six three-input predicates
+    encode the whole-offence and particular-element effects of strict and
+    absolute liability and the preservation of an independently available
+    other defence. Each has an exhaustive eight-row Lean table. Across all six
+    tables there are 34 satisfying and 14 rejecting assignments. Liability
+    classifications and outcomes remain supplied inputs; the predicates do
+    not claim that one offence has both classifications. See
+    [`CRIMINAL_CODE_6_1_6_2.md`](../docs/CRIMINAL_CODE_6_1_6_2.md).
+28B. **Criminal Code Act 1995, sections 7.1 and 8.1.** Section 7.1's
+    three-input screen rejects responsibility for an offence where the child
+    is under 10 (eight assignments, seven true and one false). Section 8.1's
+    seven-input definition classifies intoxication as self-induced only when
+    none of its listed exceptions applies (128 assignments, one true and 127
+    false). Lean proves all seven exception routes individually block that
+    classification. The source-specific witness keeps the section 8.1 result
+    separate from responsibility. The Qwen proposals added “no prosecution”
+    and a criminal-responsibility outcome that these provisions do not state;
+    those additions were excluded. See
+    [`CRIMINAL_CODE_7_1_8.md`](../docs/CRIMINAL_CODE_7_1_8.md).
+28C. **Criminal Code Act 1995, section 8.5.** The three-input rule requires
+    no criminal responsibility when offence conduct resulted from
+    non-self-induced intoxication. Its eight-row table has seven satisfying
+    and one rejecting assignment. Lean composes it with section 8.1's
+    involuntary-intoxication exception to witness that consequence. See
+    [`CRIMINAL_CODE_7_1_8.md`](../docs/CRIMINAL_CODE_7_1_8.md).
+28D. **Criminal Code Act 1995, sections 8.2-8.4.** Eleven predicates encode
+    the basic-intent definition, the bar and permissions for self-induced
+    intoxication evidence, the previous-occasion route, and the standard used
+    for negligence and reasonable-belief determinations. They have 108
+    exhaustive assignments across their eleven tables (95 satisfying and 13
+    rejecting). Lean proves the section 8.2(5) route supports its mistaken-
+    belief permission and that section 8.4(4)'s specific bar restricts
+    section 8.4(1)'s general permission in the stated context. The section
+    8.2 proposal added a criminal-responsibility result not stated in that
+    provision; the reviewed model excludes it. See
+    [`CRIMINAL_CODE_8_2_8_4.md`](../docs/CRIMINAL_CODE_8_2_8_4.md).
+29. **Family Law Act 1975, section 60I(6)-(7).** The four-input screen marks
+    the filing-acceptance bar only for a child-related Part VII application
+    made on or after 1 July 2008 when neither a qualifying certificate is
+    filed with the application nor a valid subsection 8A exemption is granted
+    after it. Lean checks all 16 assignments: one applies the bar and 15 do
+    not. The model keeps certificate classification and the subsection
+    8B-(9) exemption grounds as supplied legal facts. Consistent with
+    subsection 11, a true result does not mean the proceeding or order is
+    invalid. The predicate is not joined to another Act's rules, so it gives
+    no cross-statute conflict result. See
+    [`FAMILY_LAW_60I.md`](../docs/FAMILY_LAW_60I.md).
+30. **Social Security Act 1991, section 98(1)-(2).** The two-input payability
+    screen is true only when the pension rate would be nil and the specified
+    quarterly supplement election exception does not apply. Its four-row Lean
+    truth table has one satisfying and three rejecting assignments. The
+    election input is a supplied legal-fact classification; Lean does not
+    calculate the rate or decide pension qualification. This predicate is
+    satisfiable and non-tautological, and was source-checked against the full
+    hash-pinned section. See
+    [`SOCIAL_SECURITY_S98.md`](../docs/SOCIAL_SECURITY_S98.md).
+31. **Social Security Act 1991, section 103(1)-(2).** The four-input screen
+    is true if the person is already receiving a service pension or veteran
+    payment, or is receiving disability support pension when another listed
+    payment becomes payable. Its 16-row Lean truth table has 13 satisfying and
+    three rejecting assignments. Payment-category and timing classifications
+    remain inputs; subsections (3)-(7) and the wider Act are not modeled. This
+    source-reviewed screen is neither unsatisfiable nor tautological. See
+    [`SOCIAL_SECURITY_S103.md`](../docs/SOCIAL_SECURITY_S103.md).
+32. **Social Security Act 1991, section 95(1)-(2).** The five-input screen
+    captures the permanent-blindness qualification path, the age and residence
+    requirements, and the subsection (2) purpose-based disqualification. One
+    of 32 assignments satisfies the encoded screen. Residence alternatives,
+    permanent-blindness classification, and purpose remain supplied facts;
+    section 94 and other qualification routes are outside this rule. See
+    [`SOCIAL_SECURITY_S95.md`](../docs/SOCIAL_SECURITY_S95.md).
+33. **Social Security Act 1991, section 96(1)-(3).** The three-input
+    continuation screen applies when a recipient would otherwise cease to
+    qualify because of paid work in the 15-to-under-30-hour range, except
+    during the subsection (3) reviewed-starter period before the Secretary's
+    review. These legal classifications are inputs. The eight-row truth table
+    has one satisfying and seven rejecting assignments. See
+    [`SOCIAL_SECURITY_S96.md`](../docs/SOCIAL_SECURITY_S96.md).
+
+34. **Evidence Act 1995, sections 135 and 137.** The three-input section 135
+    screen captures whether one of its three danger grounds is classified as
+    substantially outweighing probative value. The three-input section 137
+    screen captures a criminal proceeding, prosecutor-adduced evidence, and
+    probative value outweighed by unfair-prejudice danger to the defendant.
+    Each eight-row truth table has both true and false assignments. Lean proves
+    one assignment where both exclusion screens apply and another where the
+    section 137 condition is met while no section 135 ground is supplied,
+    reflecting the different statutory thresholds. This finds no
+    contradiction in these screens; neither rule models a duty to admit, and
+    the weight and scope inputs are not decided by Lean. Sections 136, 138,
+    and all other admissibility rules are outside this increment. See
+    [`EVIDENCE_135_137.md`](../docs/EVIDENCE_135_137.md).
+
+35. **Evidence Act 1995, section 136 and section 138(1).** The section 136
+    predicate records whether a particular use carries a danger of unfair
+    prejudice to a party or misleading or confusing the fact-finder. It marks
+    a ground for limiting use, not an order or evidentiary fact. The section
+    138(1) predicate records evidence obtained improperly or in contravention
+    of Australian law, or as a consequence, where desirability is not found to
+    outweigh undesirability. Its three-input table has three satisfying and
+    five rejecting assignments. This increment leaves section 138(2)-(3) to
+    the separately reviewed model. Lean proves section 137 and section 138(1) exclusion
+    conditions can overlap. This does not decide a real admissibility issue or
+    show a conflict. See
+    [`EVIDENCE_136_138.md`](../docs/EVIDENCE_136_138.md).
+
+36. **Evidence Act 1995, section 139(1)-(4).** The seven-input screen models
+    statement-or-act evidence during questioning, the arrested-person and
+    no-arrest-power cautioning routes, and the exception where another
+    Australian law requires an answer or act. The 128-row Lean table has eight
+    satisfying assignments. The subsection (3) adequacy of a caution, the
+    subsection (4) other-law requirement, and the under-arrest classification
+    affected by subsections (5)-(6) are supplied inputs; the model does not
+    derive them. Lean composes one section 139(1) instance into the section
+    138(1) improper-acquisition input and checks the resulting non-admission
+    screen. This remains a narrow statutory screen, not a real evidentiary
+    ruling. See [`EVIDENCE_139.md`](../docs/EVIDENCE_139.md).
+
+37. **Evidence Act 1995, section 138(2)(a)-(b) and (3).** Paragraph (a)'s
+    five-input improper-acquisition route has three satisfying assignments
+    among 32. Paragraph (b)'s six-input route has three among 64. Each route
+    covers admission evidence made during or in consequence of questioning,
+    or evidence obtained in consequence of that admission, and models the
+    paragraph's distinct conduct, knowledge, and likely-effect conditions.
+    Lean composes each route into the section 138(1) exclusion screen when the
+    admission balance does not favor admission. Subsection (3)'s ten-input
+    process screen has one satisfying assignment among 1,024: the court is
+    applying subsection (1), and all eight listed consideration categories
+    are supplied as considered, with paragraph (c)'s two nature categories
+    represented separately. The model does not assess factor weights or
+    calculate the subsection (1) balance. Subsections 138(4)-(11) remain
+    outside this increment. See
+    [`EVIDENCE_138_2_3.md`](../docs/EVIDENCE_138_2_3.md).
+
+38. **Evidence Act 1995, sections 140-142.** Section 140(1)'s two-input
+    screen has one satisfying row of four; its subsection (2) consideration
+    screen has one of 16. Section 141(1)'s compliance predicate has seven
+    satisfying and one rejecting assignment of eight; Lean also checks that
+    it rejects a prosecution finding in a criminal proceeding when beyond
+    reasonable doubt is not supplied. Section 141(2)'s defendant-case duty has
+    one satisfying row of four. Section 142(1)'s three-input facts-on-balance
+    screen has one satisfying row of eight, and its subsection (2) required-
+    considerations screen also has one of eight. Standard satisfaction and
+    consideration are supplied inputs, not fact-finding by Lean. Section
+    142's fact-finding standard is kept distinct from section 138(1)'s
+    substantive weighing test. See
+    [`EVIDENCE_140_142.md`](../docs/EVIDENCE_140_142.md).
+
+39. **Evidence Act 1995, sections 143-145.** Section 143(1)'s seven-input
+    no-proof screen has 45 satisfying rows of 128 across the listed Act and
+    delegated-instrument categories. Section 144(1)'s four-input common-
+    knowledge screen has five of 16. The section 144(3) and (4) compliance
+    screens have three of four and seven of eight satisfying assignments;
+    targeted negative controls reject failure to account for qualifying
+    knowledge and omission of a necessary fairness opportunity. Section 145's
+    three-input Crown-certificate preservation screen has one of eight. A
+    Lean witness shows the sections 143 and 144 no-proof conditions can
+    coexist. These are formula consistency checks; knowledge classifications,
+    procedural necessity, and the preserved common-law rule remain inputs.
+    See [`EVIDENCE_143_145.md`](../docs/EVIDENCE_143_145.md).
+
+40. **Evidence Act 1995, sections 146-148.** The section 146 device/process
+    outcome-presumption screen has one satisfying assignment of 16; section
+    147's business-process variant has one of 64 after including the subsection
+    (3) excluded-purpose condition; and section 148's listed-attestation
+    presumption has one of eight. Lean checks that section 146 rejects supplied
+    sufficient-doubt evidence, section 147 rejects proceeding/investigation
+    contents, and section 148 rejects a case where the contrary is proved. A
+    joint witness shows the section 146 and 147 presumptions can coexist for a
+    supplied business document. These predicates show when a presumption is
+    available; they do not prove the underlying outcome, genuineness, or
+    admissibility. See [`EVIDENCE_146_148.md`](../docs/EVIDENCE_146_148.md).
+
+41. **Evidence Act 1995, sections 149-152.** Section 149's two-input
+    attesting-witness screen has one satisfying assignment of four and rejects
+    a testamentary document. Sections 150(1), 150(2), and 150(3) have one
+    satisfying row of eight, eight, and four respectively; section 151's seal
+    screen has one of eight. Section 152's identity screen has one of eight,
+    and the additional execution/attestation screen has one of 16. Lean checks
+    that proof to the contrary defeats the modeled presumptions and that the
+    section 152 additional presumption requires the supplied person-execution
+    classification. A joint witness shows the section 152 presumptions can
+    coexist. These are presumption-availability screens; they do not
+    authenticate actual seals, signatures, or documents. See
+    [`EVIDENCE_149_152.md`](../docs/EVIDENCE_149_152.md).
+
+42. **Evidence Act 1995, sections 153-157.** The ten official-publication,
+    record-certification, and court-document screens all have non-empty and
+    non-total truth tables. The section 153(1), 153(2) act, 153(2) date, and
+    section 154 screens have one satisfying row of 8, 16, 32, and 8. Section
+    155's original and certified-copy routes and section 155A each have one of
+    eight; section 156(1) has one of eight; section 156(2)-(3) has three of 16
+    through its two delivery alternatives; and section 157 has seven of 32
+    through its three authentication alternatives. Lean checks the listed
+    contrary-evidence, actor, date, doubt-evidence, delivery, and authentication
+    controls. These screens classify proof routes and presumptions, not the
+    authenticity, admissibility, or truth of real documents. See
+    [`EVIDENCE_153_157.md`](../docs/EVIDENCE_153_157.md).
+
+43. **Evidence Act 1995, sections 158-163.** Twelve screens cover three
+    cross-court public-document routes in section 158, the section 159
+    official-statistics evidence rule, section 160 postal receipt, five
+    separately scoped section 161 communication facts, section 162's
+    lettergram/telegram receipt rule, and section 163 Commonwealth-agency
+    letters. Each generated table has at least one satisfying and one
+    rejecting assignment: the section 158 screens have 1/16, 1/32, and 1/16;
+    section 159 has 1/4; section 160 has 7/64; section 161(a)-(d) each have
+    7/32 and section 161(e) has 7/64; section 162 has 7/32; and section 163
+    has 1/32. Lean checks the public-record scope, section 158(1)(d)'s
+    original-document condition, section 159's conjunctive descriptions,
+    section 160 and 162 rebuttal and contract exclusions, section 161's
+    provision-specific contract exceptions, and section 163's actor, letter,
+    address, date, and rebuttal conditions. Business-day arithmetic, undated
+    section 163 letters, and section 182 extensions remain outside these
+    screens. These are model consistency checks, not full evidentiary decisions.
+    See [`EVIDENCE_158_163.md`](../docs/EVIDENCE_158_163.md).
+
+44. **Evidence Act 1995, section 164.** Three screens record the subsection
+    (2) perjury/similar-offence preservation condition and the two distinct
+    subsection (3) jury-trial dispensations for warnings and directions.
+    Each two-input table has one satisfying and three rejecting assignments.
+    Lean checks that the preserved corroboration rule requires both the listed
+    offence class and an external rule requiring corroboration; it also checks
+    that each subsection (3) dispensation requires a jury and yields to another
+    applicable Evidence Act provision. A Lean witness proves all three screens
+    can hold together. “Not necessary” is represented as a narrow dispensation,
+    not a prohibition. The general subsection (1) rule,
+    external law, offence classification, and facts are not fully modeled. See
+    [`EVIDENCE_164.md`](../docs/EVIDENCE_164.md).
+
+45. **Evidence Act 1995, sections 165 and 165A.** Seven Boolean screens
+    encode section 165(1)'s seven listed unreliable-evidence categories plus
+    an open-ended “other kind” input, section 165(2)'s jury/request trigger and
+    good-reasons exception, all three warning/information duties, the three
+    represented section 165A(1) prohibitions, and the requested particular
+    non-age circumstance route in section 165A(2). All seven truth tables have
+    both true and false rows and are kernel-checked. Lean also proves a
+    coexistence witness where the section 165A(2) route and section 165(2)
+    package are active while the class-generalization, age-only, and criminal
+    general-warning screens are inactive. The evidence classifications,
+    reliability assessments, court satisfaction, section 165(5) and 165A(3)
+    powers, and complete statutory context remain outside the model. This is a
+    consistency witness for the encoded route, not a case decision or a
+    comprehensive review of judicial warnings. See
+    [`EVIDENCE_165_165A.md`](../docs/EVIDENCE_165_165A.md).
+
+46. **Evidence Act 1995, section 165B.** Six bounded screens represent the
+    criminal-jury scope; the defendant-application trigger and qualifying court
+    satisfaction; the good-reasons exception; the two required jury-information
+    matters and the prohibition on suggesting conviction is unsafe solely due
+    to delay; the separate warning route that preserves other judicial powers;
+    the inclusion of offence-to-report delay; and the limit on establishing
+    significant forensic disadvantage from delay alone. Lean proves the
+    conditions of each screen and a joint witness with a reporting delay,
+    qualifying disadvantage, required jury information, no forbidden
+    suggestion, and no delay-only finding. The factual classifications,
+    judicial satisfaction, causation, and any alternative warning power remain
+    inputs. The model does not calculate elapsed time or decide an actual
+    criminal proceeding. See [`EVIDENCE_165B.md`](../docs/EVIDENCE_165B.md).
+
+47. **Evidence Act 1995, section 166.** A nine-input definition screen
+    requires a requesting party, another party as recipient, and at least one
+    of the seven request categories in paragraphs (a)-(g). The 512-row table
+    has 127 satisfying assignments, corresponding to every non-empty subset
+    of the listed categories when both party conditions hold. Lean proves an
+    example for each paragraph and rejects a non-party requester, a recipient
+    who is not another party, and a request matching none of the listed
+    categories. The paragraph classifiers remain inputs, including the
+    specified-document, witness, adequacy, and section 92(2) conditions. This
+    does not decide a real request or its reasonableness under section 167.
+    See [`EVIDENCE_166.md`](../docs/EVIDENCE_166.md).
+
+48. **Evidence Act 1995, section 167.** A seven-input screen composes the
+    section 166 request-definition result with reasonableness and an inclusive
+    purpose test for previous representations, convictions, or document/thing
+    authenticity, identity, or admissibility. Its 128-row table has 31
+    satisfying assignments. Lean checks every listed purpose and rejects an
+    unreasonable request, an input that fails section 166, or no listed
+    purpose. The reasonableness and purpose classifications remain inputs; no
+    concrete request or proceeding is decided. The Lean witness also composes
+    one paragraph-(a) section 166 request with a qualifying section 167
+    purpose. See [`EVIDENCE_167.md`](../docs/EVIDENCE_167.md).
+
+49. **Evidence Act 1995, section 168.** Seven three-input predicates keep the
+    previous-representation, conviction, served-document, and contents-notice
+    request windows separate from the three corresponding late-leave routes.
+    Each 8-row table has both satisfying and rejecting assignments. The time
+    screens apply their 21-day requirement only when a supplied classifier says
+    the request falls within that subsection's notice/service and subject
+    matter. The leave screens require the supplied late-request and good-reason
+    classifications, but model a possible discretionary route rather than a
+    requirement to grant leave. Section 166 satisfaction is a supplied input;
+    no date arithmetic, legal deadline calculation, or concrete court decision
+    is represented. Theorem witnesses check each route separately and compose
+    one listed section 166 request with a timely section 168(1) route. See
+    [`EVIDENCE_168.md`](../docs/EVIDENCE_168.md).
+
+50. **Evidence Act 1995, section 169.** Five predicates represent the four
+    discretionary orders in subsection (1), subsection (2)'s conditional
+    reasonable-time gate for applications, subsection (3)'s narrower follow-up
+    exclusion route after noncompliance with an order under paragraph (1)(a)
+    or (b), subsection (4)'s three enumerated reasonable-cause grounds plus
+    its open-ended other-cause route, and subsection (5)'s generally applicable
+    and request-conditional factors. The truth tables have 256, 8, 16, 16, and
+    2,048 rows respectively and each has true and false results. Lean proves
+    each remedy can appear alone, enumerated reasonable cause blocks the
+    subsection (1) no-cause condition, each subsection (4) cause route, the
+    subsection (3) prerequisites, and the subsection (5) conditional-factor
+    behavior. The request-validity, reasonable cause, timing, application,
+    court-consideration, and discretion classifiers remain inputs; this does
+    not decide a real application. The local Qwen3 8B proposal used the full
+    excerpt (956 prompt tokens, 154 generated tokens, 2.062 seconds), but
+    omitted several remedies, subsection (3)'s order restriction, subsection
+    (2)'s trigger, and all subsection (5) factors. See
+    [`EVIDENCE_169.md`](../docs/EVIDENCE_169.md).
+
+51. **Evidence Act 1995, section 170.** The subsection (1) screen retains all
+    seven table entries and requires a person classified as permitted under
+    section 171. Its 256-row table has 127 satisfying assignments; Lean proves
+    each table route independently and rejects no listed route or an
+    unpermitted-person input. The subsection (2) screen has 16 rows and five
+    satisfying assignments: affidavits remain available for either document
+    type, while a written statement requires public-document evidence. The
+    section 171 person test and the table-entry classifications remain inputs;
+    the model does not determine whether a fact is proved. The local Qwen3 8B
+    proposal used the complete excerpt (520 prompt tokens, 151 generated
+    tokens, 2.098 seconds) and identified the section 171 gate, but omitted the
+    written-statement public-document condition. See
+    [`EVIDENCE_170.md`](../docs/EVIDENCE_170.md).
+
+52. **Evidence Act 1995, section 171.** Two predicates cover the subsection
+    (3) authorised-person definition and the combined subsections (1)-(2)
+    eligibility route. The definition table has 128 rows and 119 satisfying
+    assignments; Lean proves the overseas role conditions, the three general
+    categories, and rejection of an overseas-only role when the evidence is
+    not given outside Australia. The 32-row eligibility table has 19
+    satisfying assignments. Its Lean witnesses distinguish a responsible
+    person, an authorised person with either subsection (2) court finding, the
+    section 63-65 exclusion, and a nonresponsible authorised person without a
+    qualifying finding. A composition theorem supplies the eligibility result
+    to section 170(1)'s person gate. Employment, authorization, responsibility,
+    document facts, and court findings remain inputs. The local Qwen3 8B
+    proposal used the complete excerpt (756 prompt tokens, 194 generated
+    tokens, 2.126 seconds) but omitted subsection (2)'s practicability
+    exception and the detailed subsection (3) categories. See
+    [`EVIDENCE_171.md`](../docs/EVIDENCE_171.md).
+
+53. **Evidence Act 1995, sections 172-173.** Four predicates preserve the two
+    section 172(1) evidence-basis categories, the conditional source/basis
+    disclosure duty, service of an affidavit or statement on each party a
+    reasonable time before hearing, and the duty to call its maker when
+    requested. Their truth tables have 4, 4, 8, and 8 rows; each has both true
+    and false results. Lean proves the information alternative under section
+    172(1), rejects missing disclosure when its condition applies, checks both
+    service conditions, and distinguishes a requested call from an unrequested
+    one. Source/basis, service, reasonable time, tendering, request, and call
+    classifications remain inputs. The local section 172 proposal's short
+    sketch omitted the information route; the section 173 proposal preserved
+    both core duties. See
+    [`EVIDENCE_172_173.md`](../docs/EVIDENCE_172_173.md).
+
+54. **Evidence Act 1995, sections 174-176.** Five predicates encode the
+    section 174(2) statute-reference expansion, section 174(1)'s four
+    documentary routes, the distinct section 175(1) and (2) law-report routes,
+    and section 176's judge-alone trigger. Their exhaustive truth tables have
+    8, 256, 8, 8, and 8 rows, with 7, 225, 1, 1, and 1 satisfying assignments.
+    Lean composes a by-law classification through section 174(2) into the
+    section 174(1) examined-copy route; it checks each documentary route and
+    each section 176 trigger condition. The Qwen3 sketches omitted exact source
+    routes, merged section 175's separate subjects, and omitted section 176's
+    necessity condition. The conditions and source matches remain supplied
+    classifications; the witnesses find no contradiction among these screens.
+    See [`EVIDENCE_174_176.md`](../docs/EVIDENCE_174_176.md).
+
+55. **Evidence Act 1995, sections 177-181.** Twenty-five predicates represent
+    the expert-certificate content, service, deadline, request, inadmissibility,
+    and discretionary-cost clauses; the covered judicial facts and certificate
+    effects in section 178; separate State/Territory and Commonwealth
+    fingerprint-affidavit routes; and the affidavit proof and attendance rules
+    in section 181. Their truth tables contain 452 assignments in total, with
+    at least one true and one false result for each predicate. Lean composes
+    section 178(1)-(3), checks both alternative section 177(3) timing branches,
+    checks the no-force Territory mapping in section 179(3), and rejects
+    fingerprint routes missing an annexed conviction certificate. Section
+    91's judgment/conviction exclusion is explicitly outside these models.
+    The saved Qwen3 summaries omitted or compressed several statutory gates;
+    all rules were checked against the full source text. No contradiction was
+    found among the encoded screens. See
+    [`EVIDENCE_177_181.md`](../docs/EVIDENCE_177_181.md).
+
+57. **Evidence Act 1995, sections 182-183.** Eleven predicates model the
+    Commonwealth-record table scope, the non-federal hearsay-reference change,
+    the tag/label conditions and writing-on-objects definitions, separate
+    postal-article and Commonwealth-document routes, the State/Territory
+    non-derogation rule, and section 183's examination and inference powers.
+    Their tables contain 56 assignments total and each predicate has both
+    true and false results. Lean checks that section 182(2)'s federal-court
+    limit applies only to its specified hearsay-reference substitution, checks
+    the possession alternatives in subsection (4B), and composes section 183
+    with the section 182 scopes. The saved model summary was truncated and
+    incorrectly generalized the federal-court limit; the rules use the full
+    source text. No contradiction was found among these screens. See
+    [`EVIDENCE_182_183.md`](../docs/EVIDENCE_182_183.md).
+
+58. **Evidence Act 1995, sections 184-189.** Sixteen predicates cover
+    defendant admissions/consents and their advice/understanding prerequisite,
+    authenticated State/Territory acts and faith-and-credit treatment, the
+    affidavit oath routes and proceeding categories, the corporate
+    self-incrimination/penalty refusal bar, document impounding, and section
+    189's preliminary-question, jury-presence, factor, truth-issue, and
+    later-adduction rules. Their truth tables contain 344 assignments total;
+    each has both true and false results. Lean composes section 185's
+    authentication gate with its faith-and-credit effect, proves either advice
+    or the court-understanding route for section 184, checks the multiple
+    section 189 jury and exception branches, and checks that section 188's
+    route does not depend on whether the document is admitted. The Qwen3
+    drafts overclaimed section 184's effect and omitted conditions in sections
+    187–189; the rules were checked against the full text. No contradiction
+    was found among the encoded screens. See
+    [`EVIDENCE_184_189.md`](../docs/EVIDENCE_184_189.md).
+
+59. **Evidence Act 1995, sections 190-192.** Ten predicates preserve section
+    190(1)'s party-consent, order, covered-provision, and scope conditions;
+    section 190(2)'s advice-or-understanding gate; section 190(3)'s two
+    alternative civil grounds and section 190(4)'s mandatory considerations;
+    section 191's agreed-fact definition, written and oral qualification
+    routes, no-proof-needed rule, and leave exception; and section 192's
+    authority to set terms and its mandatory decision factors. Their truth
+    tables contain 396 assignments in total, with 159 satisfying and 237
+    rejecting assignments. Lean proves the alternative branches, rejects
+    missing conditions, and checks the conditional factors. The Qwen3 sketches
+    compressed separate section 190 powers and omitted several mandatory
+    factors and section 191's exact routes. The rules were reviewed against
+    the full source provisions. No contradiction was found among these
+    screens; actual case facts, statutory classifications, and cross-referenced
+    law remain outside the model. See
+    [`EVIDENCE_190_192.md`](../docs/EVIDENCE_190_192.md).
+
+60. **Evidence Act 1995, sections 192A, 193, 195, and 197.** Eight predicates
+    preserve section 192A's topic, appropriateness, and timing conditions;
+    section 193(1)'s inspection-order scope; the separate rulemaking, procedure,
+    and noncompliance screens in section 193(2)-(4); section 195's three
+    publication-prohibition classes and express-permission exception; its
+    strict-liability classification; and section 197's alternative regulation
+    grounds, consistency condition, and Governor-General action. Their truth
+    tables contain 196 assignments, with 30 satisfying and 166 rejecting
+    assignments. Section 195's 60 penalty units are a separately generated
+    natural-number constant. The saved Qwen3 sketch omitted the strict-liability
+    rule, which was added from the complete source text during review. The
+    source-structure gap for sections 194 and 196 remains open. See
+    [`EVIDENCE_192A_193_195_197.md`](../docs/EVIDENCE_192A_193_195_197.md).
+
+61. **Evidence Act 1995, section 4(2)-(3).** Two predicates model the
+    sentencing-proceeding scope under subsection (2), including a direction's
+    limitation to specified matters, and the subsection (3) mandatory-direction
+    trigger. The tables contain 40 assignments: 4 satisfying and 36 rejecting
+    assignments. The Qwen3 proposal omitted the specified-matter limit and
+    compressed the party-application and court-opinion conditions. A Lean
+    witness proves that one joint valuation satisfies both screens.
+    Subsection (4)'s interests-of-justice route and the wider scope/exceptions
+    in subsections (1), (5), and (5A) remain outside this increment. See
+    [`EVIDENCE_4.md`](../docs/EVIDENCE_4.md).
+
+62. **Evidence Act 1995, Dictionary section 4.** Two Boolean predicates model
+    all seven routes by which a person is unavailable, including the section
+    16 incompetence exception and the combined inability/impracticability
+    condition. Subsection (2)'s availability predicate is the complement of
+    subsection (1)'s complete screen. Each table has 256 assignments: the
+    unavailability predicate is true for 253; the availability predicate is
+    true for the remaining 3. Lean proves the complement relation for every
+    assignment. The saved Qwen3 sketch omitted most routes. See
+    [`EVIDENCE_DICTIONARY_4.md`](../docs/EVIDENCE_DICTIONARY_4.md).
+
+63. **Evidence Act 1995, Dictionary section 5.** The Boolean predicate models
+    the complete unavailability definition, including all five direct routes
+    and the possession/control gate on subsection (e)'s three alternatives.
+    Its table has 512 assignments: 503 satisfy and 9 reject the definition.
+    A Lean witness confirms that absence of possession/control alone is
+    insufficient. Search, destruction, practicality, offence risk, judicial
+    availability, and the other party's knowledge remain input
+    classifications. The Qwen3 proposal omitted most routes and the subsection
+    (e) gate. See [`EVIDENCE_DICTIONARY_5.md`](../docs/EVIDENCE_DICTIONARY_5.md).
+
+64. **Evidence Act 1995, Dictionary section 6.** The five-input predicate
+    attributes a representation contained in a document to a person if the
+    person produced the document or recognised the representation by signing,
+    initialling, or otherwise marking it. Its table has 32 assignments: 15
+    satisfy the rule and 17 reject it. The saved Qwen3 proposal listed the same
+    routes; the Lean examples check each route and the document-content gate.
+    See [`EVIDENCE_DICTIONARY_6.md`](../docs/EVIDENCE_DICTIONARY_6.md).
+
+65. **Evidence Act 1995, Dictionary section 7.** Three two-input predicates
+    model the general witness reference, the called-witness reference, and
+    subsection (3)'s criminal-defendant inclusion for references to a party in
+    this clause. Each 4-row table has one satisfying assignment. The saved
+    Qwen3 proposal omitted subsection (3), which the reviewed rules include.
+    A Lean witness shows the subsection (1) and (2) routes can both include the
+    same party giving evidence.
+    See [`EVIDENCE_DICTIONARY_7.md`](../docs/EVIDENCE_DICTIONARY_7.md).
+
+66. **Evidence Act 1995, Dictionary section 8.** The four-input predicate
+    extends a document reference to a part of the document, a copy, reproduction,
+    or duplicate of it or its part, and a part of such copied material. Its table
+    has 16 assignments: 7 satisfy and 9 reject the rule. A Lean example rejects
+    the listed referents when the reference is not to a document. See
+    [`EVIDENCE_DICTIONARY_8.md`](../docs/EVIDENCE_DICTIONARY_8.md).
+
+67. **Evidence Act 1995, Dictionary section 9.** Two predicates retain the
+    four specified jurisdictions in subsection (1), both written/unwritten
+    forms, and the alternatives for law “of or in force in” a place. The
+    subsection (1) table has 256 assignments (135 true, 121 false); subsection
+    (2)'s Australian-law table has 32 (9 true, 23 false). The saved proposal
+    omitted the “of” alternative, which the reviewed rules preserve. See
+    [`EVIDENCE_DICTIONARY_9.md`](../docs/EVIDENCE_DICTIONARY_9.md).
+
+68. **Evidence Act 1995, Dictionary section 10.** The child-reference table has
+    16 assignments (7 true, 9 false), preserving adopted, ex-nuptial, and
+    family-member routes. The parent-reference table has 32 assignments (13
+    true, 19 false), and gates the natural-father route on the person being an
+    ex-nuptial child. The saved Qwen proposal omitted both family-member routes
+    and that gate. See [`EVIDENCE_DICTIONARY_10.md`](../docs/EVIDENCE_DICTIONARY_10.md).
+
+69. **Evidence Act 1995, Dictionary section 11.** Ten predicates model the
+    de facto-partner reference, the relationship-as-a-couple and non-marriage
+    conditions, the general all-circumstances direction, and relevance gates
+    for each of the seven listed matters. Each table has four assignments. A
+    `dictionary_s11_4_5_status_is_context_invariant` proves the status screen
+    invariant to contextual findings and subsection (5) exclusions under any
+    two supplied contexts, in [`Evidence.lean`](../LeanAuLaw/Commonwealth/Evidence.lean).
+    The source proposal omitted the all-circumstances duty and four listed
+    matters. See [`EVIDENCE_DICTIONARY_11.md`](../docs/EVIDENCE_DICTIONARY_11.md).
+
+**Cross-provision witness: Social Security Act sections 95 and 98.** Lean
+proves that the permanent-blindness qualification screen and the section 98
+nil-rate non-payability screen can both be true for one assignment. This
+checks compatibility of the two encoded outcomes; factual dependencies among
+the pension-rate and qualification inputs are not modeled. The theorem is
+`section95_qualification_can_coexist_with_section98_nil_rate_bar` in
+[`SocialSecurity.lean`](../LeanAuLaw/Commonwealth/SocialSecurity.lean).
+
+**Cross-provision witness: Evidence Act sections 135 and 137.** Lean proves
+that both refusal screens can hold together, and that the section 137
+mandatory-refusal screen can hold when no section 135 substantially-outweighed
+ground is supplied. The latter witnesses the different thresholds in the
+source text. This is not a concrete evidence-weight finding or a full
+admissibility analysis. The theorems are in
+[`Evidence.lean`](../LeanAuLaw/Commonwealth/Evidence.lean).
+The same module proves that the section 137 and section 138(1) exclusion
+conditions can overlap. It also proves that section 139(1) and section
+138(2)(a)-(b) routes can feed section 138(1)'s improper-acquisition input.
+Section 141(1)'s negative control rejects a prosecution finding without the
+required standard input. These witnesses concern supplied inputs and are not a
+complete admissibility analysis.
+
+**Cross-provision witness: Evidence Act sections 165 and 165A.** Lean proves
+that a supplied non-age-specific section 165A(2) circumstance can satisfy the
+section 165(2) warning route while the three modeled section 165A(1)
+prohibition screens remain inactive. Court satisfaction and all underlying
+classifications are inputs, so this is a formula coexistence check only.
+
+**Cross-provision witness: Evidence Act section 165B.** Lean proves that a
+criminal-jury proceeding with a defendant application can satisfy the section
+165B warning route and its communication constraints, while recognizing a
+delay between alleged offence and reporting without treating delay alone as
+proof of significant forensic disadvantage. The relevant findings are
+supplied inputs.
+
+**Compatibility witness: Evidence Act sections 190–192.** Lean checks that the
+consent and criminal-advice routes, both civil grounds, both agreed-fact
+routes, the leave exception, terms authority, and mandatory decision-factor
+screens each have compatible assignments. These are bounded witnesses over
+supplied Boolean facts, not a judicial decision or a cross-Act conflict scan.
+
+**Compatibility witness: Evidence Act sections 192A, 193, 195, and 197.** Lean
+checks representative alternative routes and gates, including the regulation
+alternatives. These witnesses cover only the reviewed Boolean inputs; they do
+not resolve the missing section-heading extraction or establish consistency
+for the full Act.
+
+**Compatibility witness: Evidence Act section 4(2)-(3).** Lean proves a model
+in which the sentencing scope applies and the subsection (3) conditions require
+a direction. This is a satisfiability witness over the supplied classifications,
+not a ruling about a real proceeding.
+
+## Exhaustive Boolean checks
+
+The reviewed-rule generator enumerates every Boolean assignment for each
+predicate. For predicates with at most 12 inputs, Lean proves the recursive
+assignment generator complete, checks row width and distinct rows, then
+proves row and result counts against the generated predicate with kernel-
+reducing `decide`. The generated module raises `maxRecDepth` for these finite
+computations. No `native_decide` proof is used. An attempted kernel reduction
+of Migration's 15-input table exceeded recursion limits after about 45 seconds
+and 7.4 GB of memory, so the generator retains Python exhaustive enumeration
+and Lean checks only the explicit precedence examples for that rule. For rules
+within the Lean reflection limit, per-rule theorem names end in
+`_truth_table_row_count`, `_truth_table_true_count`, and
+`_truth_table_false_count` in `LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean`.
+The combined NDIS theorem is in
+`LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean`.
+
+`python3 tools/audit_lean_axioms.py` audited 5,519 public theorem declarations
+after the section 71.8 build on 16 December. Its only reported dependencies were the standard core
+axioms `propext`, `Quot.sound`, and `Classical.choice`; it found no `sorry`,
+`native_decide`, or unapproved project axiom dependency. The Migration section
+46 truth-table counts remain Python results, while its listed precedence
+theorems are Lean-checked.
+
+| Encoded predicate | Input assignments | True results | False results |
+| --- | ---: | ---: | ---: |
+| Governor-General Act section 4AA(1) scope | 8 | 3 | 5 |
+| Income Tax Assessment Act section 6-5 scope | 32 | 9 | 23 |
+| Income Tax Assessment Act section 6-10(2) statutory-income definition | 4 | 1 | 3 |
+| Income Tax Assessment Act section 6-10(3) nonreceipt/dealing rule | 4 | 1 | 3 |
+| Income Tax Assessment Act section 6-10(4)-(5) residency/source scope | 16 | 7 | 9 |
+| Income Tax Assessment Act section 6-15 nonassessability grounds | 16 | 13 | 3 |
+| Income Tax Assessment Act section 8-1 general deduction screen | 64 | 3 | 61 |
+| Income Tax Assessment Act section 8-10 no-double-deduction selection | 8 | 3 | 5 |
+| Income Tax Assessment Act section 25-10 repair deduction scope | 32 | 3 | 29 |
+| NDIS Act section 34 criteria | 128 | 1 | 127 |
+| NDIS Supports Rules section 5.1 exclusion predicate | 16 | 15 | 1 |
+| Corporations Act section 1041H scope | 32 | 1 | 31 |
+| Corporations Act section 530(a) liquidator authority | 8 | 1 | 7 |
+| Corporations Act section 530(b) liquidator-reference rule | 8 | 1 | 7 |
+| Corporations Act section 181(1) breach screen | 32 | 7 | 25 |
+| Corporations Act section 181(2) involvement screen | 4 | 1 | 3 |
+| Corporations Act section 182(1) position-use screen | 32 | 7 | 25 |
+| Corporations Act section 182(2) involvement screen | 4 | 1 | 3 |
+| Corporations Act section 183(1) information-use screen | 32 | 7 | 25 |
+| Corporations Act section 183(2) involvement screen | 4 | 1 | 3 |
+| Fair Work Act section 340 protection predicate | 64 | 31 | 33 |
+| Fair Work Act section 345 misrepresentation predicate | 16 | 1 | 15 |
+| Migration Act section 46 validity abstraction (Python exhaustive enumeration) | 32,768 | 7,483 | 25,285 |
+| Migration Act section 47(1)-(3) consideration requirement | 32 | 1 | 31 |
+| Migration Act section 47(4) refusal classifier | 4 | 1 | 3 |
+| Migration Act section 48(1)/(1A) class-bar screen | 512 | 455 | 57 |
+| Migration Act section 48(1B)-(3) continuous-presence routes | 8 | 7 | 1 |
+| Migration Act section 48(4)(a) application-reference rule | 4 | 3 | 1 |
+| Migration Act section 48(4)(b) cancellation-reference rule | 4 | 3 | 1 |
+| Migration Act section 36(2A) significant-harm types | 32 | 31 | 1 |
+| Migration Act section 36(2)(aa), (2B)-(2C) complementary-protection criterion | 256 | 1 | 255 |
+| Migration Act section 36(1A)-(2) protection-visa criterion | 64 | 15 | 49 |
+| Migration Act section 36(3)-(5A) other-country exclusion for one right | 64 | 1 | 63 |
+| Migration Act section 36A(1),(3) process applicability | 16 | 7 | 9 |
+| Migration Act section 36A(1)-(2) process compliance | 64 | 33 | 31 |
+| Competition and Consumer Act, ACL section 18(1) conditions | 8 | 1 | 7 |
+| Competition and Consumer Act, ACL section 29(1)(a) conditions | 32 | 1 | 31 |
+| Criminal Code Act section 4.1(1) physical-element category screen | 8 | 7 | 1 |
+| Criminal Code Act section 5.1(1)-(2) fault-element category screen | 32 | 31 | 1 |
+| Criminal Code Act section 5.2(1)-(3) intention definition | 128 | 83 | 45 |
+| Criminal Code Act section 6.1(1) whole-offence strict-liability effects | 8 | 5 | 3 |
+| Criminal Code Act section 6.1(2) particular-element strict-liability effects | 8 | 5 | 3 |
+| Criminal Code Act section 6.1(3) other-defence preservation | 8 | 7 | 1 |
+| Criminal Code Act section 6.2(1) whole-offence absolute-liability effects | 8 | 5 | 3 |
+| Criminal Code Act section 6.2(2) particular-element absolute-liability effects | 8 | 5 | 3 |
+| Criminal Code Act section 6.2(3) other-defence preservation | 8 | 7 | 1 |
+| Criminal Code Act section 7.1 under-10 responsibility constraint | 8 | 7 | 1 |
+| Criminal Code Act section 8.1 self-induced-intoxication definition | 128 | 1 | 127 |
+| Criminal Code Act section 8.5 non-self-induced-intoxication responsibility rule | 8 | 7 | 1 |
+| Criminal Code Act section 8.2(1) self-induced evidence bar | 8 | 7 | 1 |
+| Criminal Code Act section 8.2(2) basic-intent classification | 4 | 1 | 3 |
+| Criminal Code Act section 8.2(3) accidental-conduct evidence permission | 8 | 7 | 1 |
+| Criminal Code Act section 8.2(4) mistaken-belief evidence permission | 16 | 15 | 1 |
+| Criminal Code Act section 8.2(5) previous-occasion consideration route | 8 | 7 | 1 |
+| Criminal Code Act section 8.3(1) non-intoxicated negligence standard | 8 | 7 | 1 |
+| Criminal Code Act section 8.3(2) non-self-induced same-extent standard | 16 | 15 | 1 |
+| Criminal Code Act section 8.4(1) actual-knowledge evidence permission | 4 | 3 | 1 |
+| Criminal Code Act section 8.4(2) non-intoxicated reasonable-belief standard | 4 | 3 | 1 |
+| Criminal Code Act section 8.4(3) non-self-induced same-extent standard | 16 | 15 | 1 |
+| Criminal Code Act section 8.4(4) self-induced evidence bar for basic-intent offences | 16 | 15 | 1 |
+| Criminal Code Act section 9.1(1) mistake/ignorance fault-negation conditions | 8 | 1 | 7 |
+| Criminal Code Act section 9.1(2) reasonableness may be considered | 4 | 3 | 1 |
+| Criminal Code Act section 9.2(1) strict-liability mistake route | 32 | 1 | 31 |
+| Criminal Code Act section 9.2(2) previous-occasion deemed consideration | 8 | 7 | 1 |
+| Criminal Code Act section 9.3(1) statutory ignorance does not preclude responsibility | 8 | 7 | 1 |
+| Criminal Code Act section 9.3(2) expressly contrary Act exception | 16 | 15 | 1 |
+| Criminal Code Act section 9.4(1) subordinate-legislation ignorance default | 8 | 7 | 1 |
+| Criminal Code Act section 9.4(2)(a), (c) express-effect and unavailability exception | 64 | 59 | 5 |
+| Criminal Code Act section 9.4(3) available includes available by sale | 4 | 3 | 1 |
+| Criminal Code Act section 9.4(3) subordinate-legislation definition | 16 | 13 | 3 |
+| Criminal Code Act section 9.5(1) property claim-of-right route | 16 | 1 | 15 |
+| Criminal Code Act section 9.5(2) necessarily arising other-offence route | 16 | 1 | 15 |
+| Criminal Code Act section 9.5(3) force-offence exclusion | 4 | 3 | 1 |
+| Criminal Code Act section 10.1 uncontrolled intervening event route | 16 | 1 | 15 |
+| Criminal Code Act section 10.2(1) duress consequence | 8 | 7 | 1 |
+| Criminal Code Act section 10.2(2) duress definition (iff) | 16 | 8 | 8 |
+| Criminal Code Act section 10.2(3) voluntary-association exclusion | 16 | 15 | 1 |
+| Criminal Code Act section 10.3(2) emergency criteria (iff) | 16 | 8 | 8 |
+| Criminal Code Act section 10.3(1) emergency consequence | 4 | 3 | 1 |
+| Criminal Code Act section 10.4(1) self-defence consequence | 4 | 3 | 1 |
+| Criminal Code Act section 10.4(2) self-defence definition (iff) | 128 | 64 | 64 |
+| Criminal Code Act section 10.4(3) serious-force property/trespass exclusion | 8 | 7 | 1 |
+| Criminal Code Act section 10.4(4) known-lawful-conduct exclusion | 8 | 7 | 1 |
+| Criminal Code Act section 10.4(4) non-responsibility does not itself make conduct lawful | 4 | 3 | 1 |
+| Criminal Code Act section 10.5 lawful-authority consequence | 4 | 3 | 1 |
+| Criminal Code Act section 11.1(1)-(2),(7) attempt route | 32 | 16 | 16 |
+| Criminal Code Act section 11.1(3) intention and knowledge fault classification | 8 | 5 | 3 |
+| Criminal Code Act section 11.1(3) / s 3.2 one-fault-element route | 16 | 12 | 4 |
+| Criminal Code Act section 11.1(1) attempt punishment | 4 | 3 | 1 |
+| Criminal Code Act section 11.1(4)(a) impossibility is not a bar | 8 | 7 | 1 |
+| Criminal Code Act section 11.1(4)(b) actual completion is not a bar | 8 | 7 | 1 |
+| Criminal Code Act section 11.1(5) later completed-offence charge bar | 4 | 3 | 1 |
+| Criminal Code Act section 11.1(6) defence/procedure/limitation/qualifying-provision transfer | 8 | 7 | 1 |
+| Criminal Code Act section 11.1(6A) special-liability transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.2(2) actual-assistance route | 8 | 4 | 4 |
+| Criminal Code Act section 11.2(3) intention or recklessness fault route | 16 | 8 | 8 |
+| Criminal Code Act section 11.2(1) complicity route | 16 | 8 | 8 |
+| Criminal Code Act section 11.2(1) deemed commission and punishment | 8 | 5 | 3 |
+| Criminal Code Act section 11.2(4) withdrawal and prevention-steps bar | 16 | 15 | 1 |
+| Criminal Code Act section 11.2(5) non-prosecution does not bar guilt | 8 | 7 | 1 |
+| Criminal Code Act section 11.2(5) principal need not be found guilty | 8 | 7 | 1 |
+| Criminal Code Act section 11.2(6) special-liability transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.2(7) alternative-route verdict permission | 16 | 13 | 3 |
+| Criminal Code Act section 11.2A(2) offence in accordance with agreement | 16 | 8 | 8 |
+| Criminal Code Act section 11.2A(3) offence in course of agreement | 8 | 4 | 4 |
+| Criminal Code Act section 11.2A(1) agreement and occurrence route | 16 | 8 | 8 |
+| Criminal Code Act section 11.2A(4) two-party intent requirement | 8 | 4 | 4 |
+| Criminal Code Act section 11.2A(1),(4),(8) joint-commission guilt route | 16 | 8 | 8 |
+| Criminal Code Act section 11.2A(1) deemed commission and punishment | 8 | 5 | 3 |
+| Criminal Code Act section 11.2A(5)(a) non-verbal agreement form | 4 | 3 | 1 |
+| Criminal Code Act section 11.2A(5)(b) agreement timing | 4 | 3 | 1 |
+| Criminal Code Act section 11.2A(6) termination and prevention-step bar | 16 | 15 | 1 |
+| Criminal Code Act section 11.2A(7)(a) other-party proceeding status | 16 | 13 | 3 |
+| Criminal Code Act section 11.2A(7)(b) person's absence is no bar | 8 | 7 | 1 |
+| Criminal Code Act section 11.2A(8) special-liability transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.3(a)-(b) commission-by-proxy route | 32 | 16 | 16 |
+| Criminal Code Act section 11.3 deemed commission | 4 | 2 | 2 |
+| Criminal Code Act section 11.3 punishable accordingly | 4 | 2 | 2 |
+| Criminal Code Act section 11.4(1)-(2A),(4A),(5) incitement route | 256 | 128 | 128 |
+| Criminal Code Act section 11.4(3) impossibility no-bar | 8 | 7 | 1 |
+| Criminal Code Act section 11.4(4) defence and qualifying-provision transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.4(4A) special-liability transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.4 penalty tiers | 1,024 | 5 | 1,019 |
+| Criminal Code Act section 11.4 default imprisonment three-year cap | 16 | 4 | 12 |
+| Criminal Code Act section 11.5(1) target-offence penalty threshold | 8 | 4 | 4 |
+| Criminal Code Act section 11.5(1)-(2A),(7A) conspiracy route | 256 | 128 | 128 |
+| Criminal Code Act section 11.5(1) punishment as target offence | 4 | 3 | 1 |
+| Criminal Code Act section 11.5(3)(a) impossibility no-bar | 8 | 4 | 4 |
+| Criminal Code Act section 11.5(3)(b) body-corporate-only other party no-bar | 8 | 4 | 4 |
+| Criminal Code Act section 11.5(3)(c)(i) non-responsible other parties no-bar | 8 | 4 | 4 |
+| Criminal Code Act section 11.5(3)(c)(ii) protected other parties no-bar | 8 | 4 | 4 |
+| Criminal Code Act section 11.5(3)(d) acquittal no-bar subject to inconsistency | 16 | 15 | 1 |
+| Criminal Code Act section 11.5(4)(a) inconsistent acquittal bar | 16 | 15 | 1 |
+| Criminal Code Act section 11.5(4)(b) personal protected-person bar | 8 | 7 | 1 |
+| Criminal Code Act section 11.5(5) withdrawal and prevention-step bar | 16 | 8 | 8 |
+| Criminal Code Act section 11.5(6) interests-of-justice dismissal discretion | 4 | 2 | 2 |
+| Criminal Code Act section 11.5 defences and qualifying-provisions transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.5(7A) special-liability transfer | 4 | 3 | 1 |
+| Criminal Code Act section 11.5(8) DPP consent before proceedings | 4 | 3 | 1 |
+| Criminal Code Act section 11.5(8) pre-consent arrest/charge/remand permissions | 64 | 4 | 60 |
+| Criminal Code Act section 12.1(1) body-corporate application with modifications | 32 | 16 | 16 |
+| Criminal Code Act section 12.1(2) corporate guilt-finding eligibility including imprisonment | 16 | 8 | 8 |
+| Criminal Code Act section 12.2 physical-element corporate attribution | 16 | 13 | 3 |
+| Criminal Code Act section 12.3(1) non-negligence fault attribution | 8 | 7 | 1 |
+| Criminal Code Act section 12.3(2)(a) board intention/knowledge/authorization method | 8 | 4 | 4 |
+| Criminal Code Act section 12.3(2)(a),(5) board recklessness method | 8 | 4 | 4 |
+| Criminal Code Act section 12.3(2)(b),(3) high-managerial-agent method and due-diligence exception | 8 | 4 | 4 |
+| Criminal Code Act section 12.3(2)(b),(3),(5) high-managerial-agent recklessness method | 16 | 8 | 8 |
+| Criminal Code Act section 12.3(2)(c) corporate-culture non-compliance route | 64 | 32 | 32 |
+| Criminal Code Act section 12.3(2)(d) failure-to-maintain compliance-culture route | 4 | 2 | 2 |
+| Criminal Code Act section 12.3(4)(a) prior-authority factor | 4 | 2 | 2 |
+| Criminal Code Act section 12.3(4)(b) employee-belief/expectation factor | 4 | 2 | 2 |
+| Criminal Code Act section 12.3(6) board-of-directors definition | 4 | 2 | 2 |
+| Criminal Code Act section 12.3(6) corporate-culture definition | 8 | 4 | 4 |
+| Criminal Code Act section 12.3(6) high-managerial-agent definition | 16 | 8 | 8 |
+| Criminal Code Act section 5.5 negligence definition | 16 | 8 | 8 |
+| Criminal Code Act section 12.4(2) aggregated corporate negligence under section 5.5 | 16 | 15 | 1 |
+| Criminal Code Act section 12.4(3)(a) management/control/supervision evidence | 4 | 3 | 1 |
+| Criminal Code Act section 12.4(3)(b) information-systems evidence | 4 | 3 | 1 |
+| Criminal Code Act section 12.5(1) corporate strict-liability-mistake reliance conditions | 128 | 65 | 63 |
+| Criminal Code Act section 12.5(2)(a) due-diligence failure: management/control/supervision evidence | 4 | 3 | 1 |
+| Criminal Code Act section 12.5(2)(b) due-diligence failure: information-systems evidence | 4 | 3 | 1 |
+| Criminal Code Act section 12.6 corporate section 10.1 bar for employee/agent/officer conduct | 16 | 8 | 8 |
+| Criminal Code Act section 13.1(1) prosecution burden for each guilt-relevant offence element | 4 | 3 | 1 |
+| Criminal Code Act section 13.1(2) prosecution burden to disprove a matter with discharged evidential burden | 4 | 3 | 1 |
+| Criminal Code Act section 13.1(3) legal-burden definition | 4 | 2 | 2 |
+| Criminal Code Act section 13.2(1)-(2) prosecution standard with different-standard exception | 8 | 7 | 1 |
+| Criminal Code Act section 13.3(1) imposed defendant burden is evidential unless legal | 8 | 7 | 1 |
+| Criminal Code Act section 13.3(2) Part 2.3 evidential burden excluding section 7.3 | 8 | 7 | 1 |
+| Criminal Code Act section 13.3(3) offence-law defence burden independent of offence description | 8 | 6 | 2 |
+| Criminal Code Act section 13.3(4) sufficient prosecution or court evidence ends burden | 8 | 5 | 3 |
+| Criminal Code Act section 13.3(5) burden-discharge question is one of law | 4 | 3 | 1 |
+| Criminal Code Act section 13.3(6) evidential-burden definition | 16 | 8 | 8 |
+| Criminal Code Act section 13.4 defendant legal-burden express statutory routes | 32 | 16 | 16 |
+| Criminal Code Act section 13.5 defendant legal-burden standard | 4 | 3 | 1 |
+| Criminal Code Act section 13.6(a) averment cannot include fault element | 4 | 3 | 1 |
+| Criminal Code Act section 13.6(b) no averment for directly imprisonable offence | 8 | 7 | 1 |
+| Criminal Code Act section 14.1(1) application default, contrary intention, and express Commonwealth-law route | 128 | 64 | 64 |
+| Criminal Code Act section 14.1(2)(a)-(c) alternative geographic routes | 64 | 32 | 32 |
+| Criminal Code Act section 14.1(2) geographic gate when the section applies | 4 | 3 | 1 |
+| Criminal Code Act section 14.1(3) primary-offence foreign-country defence | 64 | 32 | 32 |
+| Criminal Code Act section 14.1(4) subsection (3) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 14.1(5) ancillary-offence foreign-country defence | 256 | 128 | 128 |
+| Criminal Code Act section 14.1(6) subsection (5) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.1(1) application by Commonwealth law | 4 | 2 | 2 |
+| Criminal Code Act section 15.1(1)(a)-(d) four category A geographic routes | 256 | 128 | 128 |
+| Criminal Code Act section 15.1(1) geographic gate | 4 | 3 | 1 |
+| Criminal Code Act section 15.1(2) primary foreign-country defence | 128 | 64 | 64 |
+| Criminal Code Act section 15.1(3) subsection (2) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.1(4) ancillary foreign-country defence | 512 | 256 | 256 |
+| Criminal Code Act section 15.1(5) subsection (4) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.2(1) application by Commonwealth law | 4 | 2 | 2 |
+| Criminal Code Act section 15.2(1)(a)-(d) four category B geographic routes | 512 | 256 | 256 |
+| Criminal Code Act section 15.2(1) geographic gate | 4 | 3 | 1 |
+| Criminal Code Act section 15.2(2) primary foreign-country defence | 128 | 64 | 64 |
+| Criminal Code Act section 15.2(3) subsection (2) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.2(4) ancillary foreign-country defence | 512 | 256 | 256 |
+| Criminal Code Act section 15.2(5) subsection (4) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.3(1) application by Commonwealth law | 4 | 2 | 2 |
+| Criminal Code Act section 15.3(1)(a)-(b) location-independent category C scope | 16 | 8 | 8 |
+| Criminal Code Act section 15.3(2) primary foreign-country defence | 128 | 64 | 64 |
+| Criminal Code Act section 15.3(3) subsection (2) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.3(4) ancillary foreign-country defence | 512 | 256 | 256 |
+| Criminal Code Act section 15.3(5) subsection (4) treated as section 13.3(3) exception | 4 | 3 | 1 |
+| Criminal Code Act section 15.4 application by Commonwealth law | 4 | 2 | 2 |
+| Criminal Code Act section 15.4(a)-(b) location-independent category D scope | 16 | 8 | 8 |
+| Criminal Code Act section 16.1(1)(a)-(c) Attorney-General consent trigger | 256 | 128 | 128 |
+| Criminal Code Act section 16.1(1) commencement consent gate | 8 | 4 | 4 |
+| Criminal Code Act section 16.1(2) pre-consent procedural action allowance | 16 | 15 | 1 |
+| Criminal Code Act section 16.2(1) thing-sending cross-border route | 16 | 8 | 8 |
+| Criminal Code Act section 16.2(2) electronic communication cross-border route | 16 | 8 | 8 |
+| Criminal Code Act section 16.2(3) mobile or potentially mobile point inclusion | 4 | 3 | 1 |
+| Criminal Code Act section 16.3(1) primary-offence geographical meaning | 4 | 3 | 1 |
+| Criminal Code Act section 16.3(2) ancillary-offence geographical meaning | 4 | 3 | 1 |
+| Criminal Code Act section 16.3(3) External Territory inclusion | 4 | 3 | 1 |
+| Criminal Code Act section 16.3(4) Australian aircraft meaning unchanged | 4 | 2 | 2 |
+| Criminal Code Act section 16.3(4) Australian citizen meaning unchanged | 4 | 2 | 2 |
+| Criminal Code Act section 16.3(4) Australian ship meaning unchanged | 4 | 2 | 2 |
+| Criminal Code Act section 16.4 result reference is a physical element | 4 | 3 | 1 |
+| Family Law Act section 60I(6)-(7) filing-acceptance bar | 16 | 1 | 15 |
+| Evidence Act section 158(1) State/Territory public-record route | 16 | 1 | 15 |
+| Evidence Act section 158(1)(d) no-further-proof route | 32 | 1 | 31 |
+| Evidence Act section 158(2) local no-proof route | 16 | 1 | 15 |
+| Evidence Act section 159 official-statistics evidence | 4 | 1 | 3 |
+| Evidence Act section 160 seventh-working-day receipt | 64 | 7 | 57 |
+| Evidence Act section 161(1)(a) communication-form presumption | 32 | 7 | 25 |
+| Evidence Act section 161(1)(b) sender presumption | 32 | 7 | 25 |
+| Evidence Act section 161(1)(c) day/time/place presumption | 32 | 7 | 25 |
+| Evidence Act section 161(1)(d) destination presumption | 32 | 7 | 25 |
+| Evidence Act section 161(1)(e) conclusion-time receipt | 64 | 7 | 57 |
+| Evidence Act section 162 24-hour receipt | 32 | 7 | 25 |
+| Evidence Act section 163 fifth-business-day posting | 32 | 1 | 31 |
+| Evidence Act section 164(2) preserved corroboration rule | 4 | 1 | 3 |
+| Evidence Act section 164(3)(a) jury warning not required | 4 | 1 | 3 |
+| Evidence Act section 164(3)(b) jury direction not required | 4 | 1 | 3 |
+| Evidence Act section 168(1) previous-representation time screen | 8 | 3 | 5 |
+| Evidence Act section 168(2) late previous-representation leave route | 8 | 1 | 7 |
+| Evidence Act section 168(3) conviction-request time screen | 8 | 3 | 5 |
+| Evidence Act section 168(4) late conviction-request leave route | 8 | 1 | 7 |
+| Evidence Act section 168(5) served-document time screen | 8 | 3 | 5 |
+| Evidence Act section 168(6) other-document contents time screen | 8 | 3 | 5 |
+| Evidence Act section 168(7) late document-request leave route | 8 | 1 | 7 |
+| Evidence Act section 169(1) four-order authority | 256 | 15 | 241 |
+| Evidence Act section 169(2) conditional application-time gate | 8 | 3 | 5 |
+| Evidence Act section 169(3) follow-up exclusion directive | 16 | 1 | 15 |
+| Evidence Act section 169(4) reasonable-cause grounds | 16 | 15 | 1 |
+| Evidence Act section 169(5) mandatory and conditional factor screen | 2,048 | 9 | 2,039 |
+| Evidence Act section 170(1) listed fact/person route | 256 | 127 | 129 |
+| Evidence Act section 170(2) affidavit/public-document statement forms | 16 | 5 | 11 |
+| Evidence Act section 171(3) authorised-person definition | 128 | 119 | 9 |
+| Evidence Act section 171(1)-(2) overall person eligibility | 32 | 19 | 13 |
+| Evidence Act section 172(1) permitted evidence bases | 4 | 3 | 1 |
+| Evidence Act section 172(2) conditional source/basis disclosure | 4 | 3 | 1 |
+| Evidence Act section 173(1) party-service compliance | 8 | 5 | 3 |
+| Evidence Act section 173(2) call-maker-on-request compliance | 8 | 7 | 1 |
+| Evidence Act section 174(2) foreign statute-reference scope | 8 | 7 | 1 |
+| Evidence Act section 174(1) foreign-law source route | 256 | 225 | 31 |
+| Evidence Act section 175(1) foreign unwritten/common-law reports | 8 | 1 | 7 |
+| Evidence Act section 175(2) foreign statutory-interpretation reports | 8 | 1 | 7 |
+| Evidence Act section 176 judge-alone foreign-law question trigger | 8 | 1 | 7 |
+| Evidence Act section 177(1) expert-certificate content | 32 | 1 | 31 |
+| Evidence Act section 177(2) tendering application gate | 8 | 1 | 7 |
+| Evidence Act section 177(3) service-period compliance | 8 | 4 | 4 |
+| Evidence Act section 177(4) affidavit service-proof route | 4 | 1 | 3 |
+| Evidence Act section 177(5) signatory-call compliance | 4 | 3 | 1 |
+| Evidence Act section 177(6) certificate inadmissibility after request | 4 | 3 | 1 |
+| Evidence Act section 177(7) discretionary costs-order basis | 8 | 1 | 7 |
+| Evidence Act section 178(1) covered fact categories | 16 | 15 | 1 |
+| Evidence Act section 178(2) judicial certificate proof route | 32 | 1 | 31 |
+| Evidence Act section 178(3) stated offence/matter particulars | 8 | 1 | 7 |
+| Evidence Act section 178(4) stated proceeding particulars | 8 | 1 | 7 |
+| Evidence Act section 178(5) stated certificate particulars | 8 | 1 | 7 |
+| Evidence Act section 178(6)(a) acquittal includes dismissal | 4 | 3 | 1 |
+| Evidence Act section 178(6)(b) applicable court categories | 4 | 3 | 1 |
+| Evidence Act section 179(1) State/Territory fingerprint affidavit | 8 | 1 | 7 |
+| Evidence Act section 179(2)(a) fingerprint identity route | 32 | 1 | 31 |
+| Evidence Act section 179(2)(b) fingerprint conviction route | 32 | 1 | 31 |
+| Evidence Act section 179(2)(c) other-offence affidavit route | 64 | 1 | 63 |
+| Evidence Act section 179(3) Territory police-force mapping | 8 | 4 | 4 |
+| Evidence Act section 180(1) AFP fingerprint affidavit | 8 | 1 | 7 |
+| Evidence Act section 180(2)(a) fingerprint identity route | 32 | 1 | 31 |
+| Evidence Act section 180(2)(b) fingerprint conviction route | 32 | 1 | 31 |
+| Evidence Act section 180(2)(c) other-offence affidavit route | 64 | 1 | 63 |
+| Evidence Act section 181(1) affidavit service-proof route | 16 | 1 | 15 |
+| Evidence Act section 181(2) cross-examination attendance | 8 | 7 | 1 |
+| Evidence Act section 182(1) Commonwealth-record application scope | 4 | 1 | 3 |
+| Evidence Act section 182(2) non-federal hearsay-reference extension | 8 | 1 | 7 |
+| Evidence Act section 182(3) qualifying tag/label scope | 8 | 1 | 7 |
+| Evidence Act section 182(4)(a) document includes writing on object | 4 | 3 | 1 |
+| Evidence Act section 182(4)(b) tag/label includes writing on object | 4 | 3 | 1 |
+| Evidence Act section 182(4A) Commonwealth postal article scope | 4 | 1 | 3 |
+| Evidence Act section 182(4B) Commonwealth-document possession scope | 8 | 3 | 5 |
+| Evidence Act section 182(5) State/Territory law preservation | 4 | 3 | 1 |
+| Evidence Act section 183(a) examination authority | 4 | 1 | 3 |
+| Evidence Act section 183(b) inference from document or thing | 4 | 1 | 3 |
+| Evidence Act section 183(b) inference from other proper matters | 4 | 1 | 3 |
+| Evidence Act section 184(1) defendant admission/consent authority | 8 | 1 | 7 |
+| Evidence Act section 184(2) admission/consent effectiveness | 8 | 3 | 5 |
+| Evidence Act section 185 authenticated State/Territory subject | 4 | 1 | 3 |
+| Evidence Act section 185 faith-and-credit effect | 8 | 1 | 7 |
+| Evidence Act section 186(1) affidavit swearing route | 8 | 3 | 5 |
+| Evidence Act section 186(2) included proceeding categories | 32 | 31 | 1 |
+| Evidence Act section 187 corporate refusal bar | 128 | 21 | 107 |
+| Evidence Act section 188 impounding route | 16 | 2 | 14 |
+| Evidence Act section 189(1) preliminary-question scope | 4 | 1 | 3 |
+| Evidence Act section 189(2) jury absence for admission/section 138 questions | 8 | 7 | 1 |
+| Evidence Act section 189(3) truth issue in admission hearing | 16 | 15 | 1 |
+| Evidence Act section 189(4) jury absence for other preliminary questions | 16 | 15 | 1 |
+| Evidence Act section 189(5) factors for ordering jury presence | 16 | 9 | 7 |
+| Evidence Act section 189(6) section 128(10) preliminary-hearing exclusion | 4 | 3 | 1 |
+| Evidence Act section 189(7) facts in issue for Chapter 3 hearing | 4 | 3 | 1 |
+| Evidence Act section 189(8) later-adduction exceptions | 64 | 3 | 61 |
+| Evidence Act section 190(1) consent order scope | 32 | 3 | 29 |
+| Evidence Act section 190(2) criminal defendant consent effectiveness | 16 | 15 | 1 |
+| Evidence Act section 190(3) civil order grounds | 64 | 3 | 61 |
+| Evidence Act section 190(4) mandatory civil-power considerations | 64 | 35 | 29 |
+| Evidence Act section 191(1) agreed-fact definition alignment | 4 | 2 | 2 |
+| Evidence Act section 191(3) qualifying agreement routes | 64 | 15 | 49 |
+| Evidence Act section 191(2)(a) no-proof-needed screen | 4 | 1 | 3 |
+| Evidence Act section 191(2)(b) contradiction/qualification leave screen | 16 | 15 | 1 |
+| Evidence Act section 192(1) terms authority | 4 | 3 | 1 |
+| Evidence Act section 192(2) mandatory leave-decision considerations | 128 | 67 | 61 |
+| Evidence Act section 192A advance-ruling scope | 64 | 7 | 57 |
+| Evidence Act section 193(1) court inspection-order scope | 32 | 3 | 29 |
+| Evidence Act section 193(2) rulemaking scope | 16 | 3 | 13 |
+| Evidence Act section 193(3) procedural-rule scope | 16 | 1 | 15 |
+| Evidence Act section 193(4) noncompliance-consequence scope | 16 | 3 | 13 |
+| Evidence Act section 195(1) publication prohibition applies | 32 | 7 | 25 |
+| Evidence Act section 195(2) strict-liability classification | 4 | 3 | 1 |
+| Evidence Act section 197 regulation scope | 16 | 3 | 13 |
+| Evidence Act section 4(2) sentencing law scope | 32 | 3 | 29 |
+| Evidence Act section 4(3) significant-fact direction trigger | 8 | 1 | 7 |
+| Evidence Act Dictionary section 4 person unavailability | 256 | 253 | 3 |
+| Evidence Act Dictionary section 4 person availability | 256 | 3 | 253 |
+| Evidence Act Dictionary section 5 unavailability definition | 512 | 503 | 9 |
+| Evidence Act Dictionary section 6 document-representation attribution | 32 | 15 | 17 |
+| Evidence Act Dictionary section 7 general witness reference | 4 | 1 | 3 |
+| Evidence Act Dictionary section 7 called-witness reference | 4 | 1 | 3 |
+| Evidence Act Dictionary section 7 party reference includes criminal defendant | 4 | 1 | 3 |
+| Evidence Act Dictionary section 8 document reference extensions | 16 | 7 | 9 |
+| Evidence Act Dictionary section 9(1) jurisdiction-law references | 256 | 135 | 121 |
+| Evidence Act Dictionary section 9(2) Australian-law references | 32 | 9 | 23 |
+| Evidence Act Dictionary section 10(1) child-reference extensions | 16 | 7 | 9 |
+| Evidence Act Dictionary section 10(2) parent-reference extensions | 32 | 13 | 19 |
+| Evidence Act Dictionary section 11(1) reference rule | 4 | 1 | 3 |
+| Evidence Act Dictionary section 11(2) relationship definition | 4 | 1 | 3 |
+| Evidence Act Dictionary section 11(3) general consideration duty | 4 | 1 | 3 |
+| Each of seven Evidence Act Dictionary section 11(3) factor gates | 4 | 3 | 1 |
+| Criminal Code section 70.2(1)-(2) foreign-bribery offence elements | 4,096 | 2,048 | 2,048 |
+| Criminal Code section 70.5(1) territorial and nationality gate | 64 | 32 | 32 |
+| Criminal Code section 70.5(2) Attorney-General consent trigger | 16 | 8 | 8 |
+| Criminal Code section 70.5(2) commencement bar | 8 | 4 | 4 |
+| Criminal Code section 70.5(3) pre-consent procedural-action allowance | 16 | 15 | 1 |
+| Criminal Code section 70.1 advantage of any kind | 8 | 4 | 4 |
+| Criminal Code section 70.1 associate routes | 256 | 128 | 128 |
+| Criminal Code section 70.1 control through arrangements or practices | 256 | 128 | 128 |
+| Criminal Code section 70.1 official duty/function/power | 16 | 8 | 8 |
+| Criminal Code section 70.1 company foreign-public-enterprise government link | 64 | 32 | 32 |
+| Criminal Code section 70.1 company foreign-public-enterprise classification | 64 | 32 | 32 |
+| Criminal Code section 70.1 other-body government link | 8 | 4 | 4 |
+| Criminal Code section 70.1 other-body foreign-public-enterprise classification | 64 | 32 | 32 |
+| Criminal Code section 70.1 overall foreign-public-enterprise classification | 8 | 4 | 4 |
+| Criminal Code section 70.1 foreign government body classification | 256 | 128 | 128 |
+| Criminal Code section 70.1 public international organisation paragraph (a) | 8 | 4 | 4 |
+| Criminal Code section 70.1 public international organisation paragraph (b) | 32 | 16 | 16 |
+| Criminal Code section 70.1 public international organisation paragraph (c) | 16 | 8 | 8 |
+| Criminal Code section 70.1 overall public international organisation | 16 | 8 | 8 |
+| Criminal Code section 70.1 foreign public official government-role routes | 256 | 128 | 128 |
+| Criminal Code section 70.1 foreign public official organisation-role routes | 32 | 16 | 16 |
+| Criminal Code section 70.1 intermediary route | 16 | 8 | 8 |
+| Criminal Code section 70.1 candidate route | 8 | 4 | 4 |
+| Criminal Code section 70.1 overall foreign public official classification | 32 | 16 | 16 |
+| Criminal Code section 70.1 share includes stock | 4 | 3 | 1 |
+| Criminal Code section 70.2A(1) impropriety decision allocated to trier of fact | 4 | 2 | 2 |
+| Criminal Code section 70.2A(2) mandatory disregard | 512 | 256 | 256 |
+| Criminal Code section 70.2A(3)(a)-(i) listed consideration categories | 4,096 | 2,048 | 2,048 |
+| Criminal Code section 70.2A(3)(j)-(k) listed consideration categories | 32 | 16 | 16 |
+| Criminal Code section 70.2A combined listed-factor classification | 8 | 4 | 4 |
+| Criminal Code section 70.2A(3)-(4) non-limiting consideration route | 8 | 4 | 4 |
+| Criminal Code section 70.3(1) lawful-conduct table route | 16 | 8 | 8 |
+| Criminal Code section 70.3(2) intermediary assumption route | 16 | 8 | 8 |
+| Criminal Code section 70.3(2A) candidate-official route | 16 | 8 | 8 |
+| Criminal Code section 70.3(3) multiple-definition route | 8 | 4 | 4 |
+| Criminal Code section 70.4(2) routine-government-action definition | 128 | 64 | 64 |
+| Criminal Code section 70.4(1) facilitation-payment defence conditions | 256 | 128 | 128 |
+| Criminal Code section 70.4(3) record-content compliance | 256 | 128 | 128 |
+| Criminal Code section 70.5A(1)(a) eligible body-corporate classification | 16 | 8 | 8 |
+| Criminal Code section 70.5A(5) adequate-procedures exception | 16 | 8 | 8 |
+| Criminal Code section 70.5A(1),(5) offence conditions | 256 | 128 | 128 |
+| Criminal Code section 70.5A(3) conviction does not require associate conviction | 8 | 4 | 4 |
+| Criminal Code section 70.5A(4) section 12.6 reference includes associate | 8 | 4 | 4 |
+| Criminal Code section 70.5A(7) category A cross-reference | 4 | 2 | 2 |
+| Criminal Code section 70.5A(8) indictable-offence classification | 4 | 2 | 2 |
+| Criminal Code section 70.5B(1) ministerial guidance-publication duty | 2 | 1 | 1 |
+| Criminal Code section 70.5B(2) guidance is not a legislative instrument | 2 | 1 | 1 |
+| Criminal Code section 70.5C annual-turnover supply inclusion | 256 | 128 | 128 |
+| Criminal Code section 70.5D related-body cross-reference | 4 | 2 | 2 |
+| Criminal Code section 70.6 saving constraint for other laws | 4 | 3 | 1 |
+| Criminal Code section 71.2(1) murder offence conditions | 512 | 256 | 256 |
+| Criminal Code section 71.2(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.2 stated life-penalty classification | 2 | 1 | 1 |
+| Criminal Code section 71.3(1) manslaughter offence conditions | 512 | 256 | 256 |
+| Criminal Code section 71.3(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.4(1) intentional serious-harm offence conditions | 128 | 64 | 64 |
+| Criminal Code section 71.4(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.5(1) reckless serious-harm offence conditions | 128 | 64 | 64 |
+| Criminal Code section 71.5(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.6(1) intentional harm without consent conditions | 256 | 128 | 128 |
+| Criminal Code section 71.6(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.7(1) reckless harm without consent conditions | 256 | 128 | 128 |
+| Criminal Code section 71.7(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.8(1) sexual-penetration offence conditions | 256 | 128 | 128 |
+| Criminal Code section 71.8(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.8(3) sexual-penetration definition routes | 16 | 8 | 8 |
+| Criminal Code section 71.8(4) no-thought recklessness inclusion | 4 | 3 | 1 |
+| Criminal Code section 71.8(5) surgically constructed parts inclusion | 4 | 3 | 1 |
+| Criminal Code section 71.9(1) kidnapping offence conditions | 512 | 256 | 256 |
+| Criminal Code section 71.9(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.9(3) serious-offence definition | 16 | 8 | 8 |
+| Criminal Code section 71.10(1) unlawful-detention conditions | 64 | 32 | 32 |
+| Criminal Code section 71.10(2) strict-liability scope | 4 | 1 | 3 |
+| Criminal Code section 71.11(1)(a) listed-property definition | 16 | 8 | 8 |
+| Criminal Code section 71.11(1) intentional property-damage offence conditions | 512 | 256 | 256 |
+| Criminal Code section 71.11(2) strict-liability scope | 8 | 1 | 7 |
+| Criminal Code section 71.12(1) threat and compulsion-intent conditions | 8 | 4 | 4 |
+| Criminal Code section 71.13(1) aggravated-offence definition | 32 | 16 | 16 |
+| Criminal Code section 71.13(2) charge-allegation requirement | 8 | 4 | 4 |
+| Criminal Code section 71.13(3) aggravated-offence fault gate | 16 | 8 | 8 |
+| Criminal Code section 71.13(4) offensive-weapon definition | 32 | 16 | 16 |
+| Criminal Code section 71.14 serious-harm defence | 32 | 16 | 16 |
+| Criminal Code section 71.14 Note 1 lesser-harm consent-proof trigger | 4 | 2 | 2 |
+| Criminal Code section 71.15 good-faith medical/hygienic defence | 64 | 32 | 32 |
+| Criminal Code section 71.16 four-ground jurisdictional requirement | 4,096 | 2,048 | 2,048 |
+| Criminal Code section 71.17(1) conditional State/Territory court jurisdiction bar | 16 | 15 | 1 |
+| Criminal Code section 71.17(2) State/Territory prosecution non-preclusion | 8 | 7 | 1 |
+| Combined NDIS section 34 and section 5.1 screens | 2,048 | 1 | 2,047 |
+
+The combined NDIS table checks that the seven criteria can hold while all four
+exclusion grounds are false. It finds exactly that one assignment. Migration
+sections 46 and 47 are explicitly composed by a Lean theorem; section 48 has
+separate class-bar, continuity, and reference predicates. Section 36 and 36A
+predicates are not composed into a visa decision. Other statutory predicates
+have separate input vocabularies and are not conjoined, so their tables do not
+test for cross-Act conflicts.
+
+Income Tax Assessment Act sections 4-15 and 36-10 are arithmetic functions over
+unbounded natural-number inputs rather than Boolean predicates. Lean checks
+their below/equal/above cases by theorem; they have no finite truth-table row
+count. A source-specific theorem checks a concrete joint valuation of both
+rules.
+
+## Source and model review
+
+For Family Law Act 1975 section 60I, the Qwen3 8B proposal used 898 prompt
+tokens and generated 184 tokens in 2.105 seconds. Its 3,000-character excerpt
+was truncated from the 6,594-character provision. The summary treated some
+subsection (8) certificate categories as exemption grounds, missed the
+1 July 2008 threshold, and omitted subsection (11)'s validity-preservation
+rule. The reviewed predicate was encoded from the complete, hash-verified
+section, not from the proposal.
+
+The selected Commonwealth models link to Federal Register compilations
+C2025C00341, C2026C00257, C2026C00117, C2026C00471, C2026C00517,
+F2025C00323, C2026C00545, C2026C00355, C2026C00522, C2026C00486,
+C2026C00550, C2026C00519, and C2025C00340. A full local-source pass verified
+the 224 prior reviewed rules against their cached manifest source hashes and
+full provision hashes. For the new Dictionary sections 9-11 rules, the
+local source loader rechecked the Evidence Act EPUB's manifest SHA-256. The
+schedule-aware parser re-extracted sections 9 and 10, while extractor v5
+stopped section 11 at the EPUB endnotes heading; each complete provision
+matched its recorded key and SHA-256 before offline regeneration. The section
+11 v5 extraction returned all 219 candidates but reduced the terminal provision
+from 16,050 characters (including endnotes) to its complete 1,376-character
+statutory text. The clean Qwen proposal omitted the all-circumstances duty and
+four listed matters; reviewed formulas preserve them. At that earlier
+523-rule snapshot, the ledger contained 523 reviewed rules across 181 unique
+source provisions. The default generator rechecked source and full-provision
+hashes for all 523 records, including
+Criminal Code sections 5.5, 6.1, 6.2, 7.1, 8.1-8.5, 9.1-9.5, and 10.1-10.5,
+11.1-11.5, 12.1-12.6, 13.1-13.6, 14.1, 15.1-15.4, 16.1-16.4, 70.1-70.6,
+and 71.2-71.17,
+against their cached pinned sources before regeneration.
+Sections 181-183 use separate section keys and
+locators from the same pinned Corporations Act compilation. Raw source
+documents are not stored in the repository.
+For Criminal Code sections 4.1, 5.1, and 5.2, full extracted-provision hashes
+were also compared against the immediately previous compilation C2026C00538;
+all three matched exactly. The version comparison is recorded in
+[`CRIMINAL_CODE_VERSION_UPDATE.md`](../docs/CRIMINAL_CODE_VERSION_UPDATE.md).
+Qwen3 8B proposed the complete sections 6.1 and 6.2 locally in 2.132 and
+2.217 seconds, respectively. Those drafts summarized the rules but did not
+clearly distinguish the whole-offence and particular-element paths; the six
+reviewed predicates encode those paths separately from the complete,
+hash-checked provisions. The section 7.1 draft used 362 prompt tokens and 178
+generated tokens in 1.822 seconds, adding a “no prosecution” result absent
+from the section. The section 8.1 draft used 399 prompt tokens and 155
+generated tokens in 1.644 seconds, adding a criminal-responsibility outcome
+to a definition. Those additions were excluded from the reviewed models.
+The section 8.5 proposal used 374 prompt tokens and 166 generated tokens in
+1.736 seconds; it narrowed “not self-induced” to involuntary intoxication.
+The reviewed rule composes the complete section 8.1 exception definition with
+section 8.5. The section 8.2 proposal used 572 prompt tokens and 240 generated
+tokens in 2.936 seconds; it added a criminal-responsibility result not stated
+by section 8.2 and compressed five subsection paths into one sketch. The
+section 8.3 proposal used 432 prompt tokens and 140 generated tokens in 1.538
+seconds; the reviewed rules encode both subsection standards separately and
+leave their interaction open. The section 8.4 proposal used 585 prompt tokens
+and 272 generated tokens in 3.261 seconds; the reviewed predicates separate
+permission, both reasonable-belief standards, and the specific evidence bar,
+leaving the standards' interaction open. Proposal responses did not provide
+cached-token counts. The section 9.1 proposal used 480 prompt tokens and 155
+generated tokens in 1.676 seconds. It incorrectly made subsection (2)'s
+reasonableness factor a condition for the subsection (1) result. The reviewed
+model keeps the tribunal's permission to consider reasonableness separate from
+the mistake-or-ignorance fault-negation conditions. Proposal responses did not
+include cached-token counts.
+The section 9.2 proposal used 522 prompt tokens and 153 generated tokens in
+1.657 seconds, but omitted the previous-occasion route. The section 9.3
+proposal used 449 prompt tokens and 143 generated tokens in 1.517 seconds; it
+captured both the default and express-contrary rules. The section 9.4 proposal
+used 575 prompt tokens and 258 generated tokens in 2.582 seconds, omitting the
+due-diligence alternative and both definitions in subsection (3). The section
+9.5 proposal used 472 prompt tokens and 217 generated tokens in 2.197 seconds;
+it omitted subsection (2)'s separate other-offence route. The reviewed rules
+restore these source conditions. Cached-token counts were not reported.
+The four Division 10 proposals used 432/184, 482/219, 446/134, and 610/213
+prompt/generated tokens for sections 10.1-10.4, in 1.902, 2.214, 1.429, and
+2.185 seconds. The section 10.1 draft omitted the reasonable-guard condition;
+10.2 and 10.3 did not preserve all “if and only if” conditions, and 10.4
+listed only the person-defence purpose from five alternatives. The reviewed
+rules preserve the complete source conditions and exclusions. Cached-token
+counts were not reported.
+The section 10.5 proposal used 368 prompt tokens and generated 196 tokens in
+2.000 seconds, with 0.051 seconds of prompt evaluation, 1.749 seconds of
+generation, and 0.139 seconds of model load duration. Its valid JSON captured
+the result and left the justification standard unresolved; cached-token counts
+were unavailable. The section 11.1 proposal used 678 prompt tokens and
+generated 216 tokens in 2.262 seconds (0.130 seconds prompt evaluation, 1.948
+seconds generation, and 0.139 seconds model-load duration). Its valid JSON did
+not preserve the subsection (4) no-bar rules, subsection (6A) transfer, the
+section 3.2 one-fault-element note, the fact-question allocation, or subsection
+(7)'s exact five-offence list. Cached-token counts were unavailable.
+The section 11.2 Qwen3 proposal used 752 prompt tokens and generated 214
+tokens in 2.091 seconds (0.026 seconds prompt evaluation, 1.929 seconds
+generation, and 0.131 seconds model-load duration). It captured the physical
+conditions, punishment, withdrawal, and special-liability rules, but omitted
+subsection (5)'s independent prosecution-status routes and subsection (7)'s
+uncertain-route verdict permission; its fault sketch also omitted the exact
+alternative tests. Cached-token counts were unavailable.
+The section 11.2A Qwen3 proposal used 928 prompt tokens and generated 155
+tokens in 1.786 seconds (0.175 seconds prompt evaluation, 1.402 seconds
+generation, and 0.142 seconds model-load duration). It omitted the result and
+circumstance elements, both-party intent, agreement form and timing, special-
+liability transfer, and absence as a ground. Its summary blurred the absent
+person condition with the status of the other party. Cached-token counts were
+unavailable.
+The section 11.3 proposal used 409 prompt tokens and generated 186 tokens in
+1.931 seconds (0.060 seconds prompt evaluation, 1.661 seconds generation, and
+0.140 seconds model-load duration). It identified the route and consequences;
+“procures” and the counterfactual offence alternatives remain explicit
+inputs. Cached-token counts were unavailable.
+The section 11.4 proposal used 809 prompt tokens and generated 219 tokens in
+2.318 seconds (0.154 seconds prompt evaluation, 1.974 seconds generation, and
+0.141 seconds model-load duration). It added an unsupported Criminal-Code-only
+limit and omitted several exclusions, impossibility, transfer rules, and most
+penalty tiers. Cached-token counts were unavailable.
+The 15 December Register reconciliation also found newer current rows without
+registered version IDs for the Corporations Act, Income Tax Assessment Act
+1997, Migration Regulations, and Corporations Regulations. Rules for those
+titles remain verified against their explicitly pinned older compilations;
+this report does not claim those rules describe the latest compilation. See
+[`source_intake_reconciliation_2026-12-15.md`](source_intake_reconciliation_2026-12-15.md).
+The local Qwen3 8B run processed 34 extracted Governor-General Act section
+candidates. Its initial section 5 response added a possible non-compliance
+consequence that the provision does not state; a fresh proposal using the
+cleaned section boundary did not repeat that claim. Its section 6 response
+also omitted several finance-law classifications. The section 6-5 Qwen3 8B
+proposal omitted subsection 3(b)'s alternative inclusion basis. The section
+8-1 proposal omitted subsection 1(b)'s separate business basis and the
+exempt/NANE exclusion, and treated notes around the section as operative
+rules. Model proposals were not treated as rules. Six excerpts in the initial
+Governor-General Act run were truncated to the 3,000-character prompt limit,
+so those responses have reduced context.
+
+The complete Qwen3 proposal for Income Tax Assessment Act section 4-15 used 853
+prompt tokens and generated 166 in 2.31 seconds; its excerpt was complete, but
+Ollama supplied no cached-prompt-token count. The proposal omitted the
+equal-deductions case, most subsection (2) special calculations, and the
+Division 36 tax-loss note. The reviewed rule was built from the complete
+hash-pinned section instead of importing that proposal.
+
+The Qwen3 8B proposal for section 36-10 used 584 prompt tokens and generated
+168 in 2.09 seconds from the complete, untruncated excerpt. The response did
+not report cached prompt tokens. It mentioned sections 26-55 and 36-55, but
+omitted subsection (5)'s 90% shipping-income adjustment. The model takes an
+already-adjusted net exempt income amount as an explicit input.
+
+The NDIS section 34 proposal listed two of seven criteria and asserted a
+sufficiency result absent from the text. The section 5.1 proposal failed to
+preserve the risk-to-others wording and day-to-day-cost exclusion in its
+conditions list; it also omitted duplication there. The generated NDIS models
+use all seven criteria and all four exclusions.
+
+The Corporations Act section 1041H proposal omitted the jurisdiction and
+likely-to-mislead conditions and turned the possible section 1041I civil
+liability into a direct consequence. The source distinguishes contravention,
+offence status, and possible civil liability; the model keeps them separate.
+
+The ACL section 18 and section 29(1)(a) rules were encoded directly from
+their hash-verified source provisions; no model proposal was used as legal
+meaning. Their Boolean inputs remain classifications supplied by the caller.
+Section 29(1)(a) models one paragraph only; see
+[`ACL_SECTION_29_1A.md`](../docs/ACL_SECTION_29_1A.md).
+
+For Fair Work Act section 340, the Qwen3 8B proposal omitted the “has a
+workplace right” ground and compressed the not-exercised and proposed-not-to-
+exercise grounds; the reviewed formula keeps the grounds separate. Its section
+345 proposal preserved the modeled conjunction and non-reliance limit. Those
+model outputs are review evidence only.
+
+The Migration Act section 46 proposal used 1,402 prompt tokens and generated
+205 tokens in 4.56 seconds. It did not enumerate the subsection (1A)
+invalidity conditions, subsection (2)'s alternative-validity route, or
+subsection (2A)'s personal-identifier condition. The reviewed predicate
+encodes these clauses explicitly and keeps the six general subsection (1)
+conditions separate.
+
+The Migration Act section 47 proposal used 430 prompt tokens and generated
+159 tokens in 3.88 seconds. It omitted subsection (3)'s prohibition on
+considering invalid applications and subsection (2)(b)'s grant endpoint. The
+reviewed rules preserve both source clauses.
+
+Three local Qwen variants processed the same untruncated section 48 excerpt.
+The 4B model wrongly made the on-behalf route depend on lack of knowledge due
+to impairment or minority; the 8B model omitted listed cancellation
+provisions; the 30B A3B model mentioned continuous-presence rules but omitted
+subsection (1A)'s details and some refusal exceptions. The reviewed rules
+represent subsections 48(1)-(4) as separate predicates with event
+classifications left as inputs. Usage, hashes, and responses are recorded in
+the linked proposal reports and [`MIGRATION_S48.md`](../docs/MIGRATION_S48.md).
+
+For Migration Act section 36, the full-excerpt Qwen3 8B proposal used 1,622
+prompt tokens and 203 generated tokens in 2.41 seconds. It omitted detailed
+security conditions, separate subsection (2) routes, and most of the (2B)-(5A)
+limits. Section 36A used 694 prompt and 195 generated tokens in 4.29 seconds;
+the proposal omitted the recorded findings, statutory-bar ordering, and
+without-regard rules, and asserted a possible visa-grant consequence not
+stated in the section. Neither proposal was used as a rule. The reviewed
+abstractions were checked against the complete hash-verified provisions and
+are documented in [`MIGRATION_S36.md`](../docs/MIGRATION_S36.md).
+
+At the 14 December 2026, 20:17 AEDT snapshot, the stopped v2 Qwen3 8B proposal
+queue has 4,651 valid JSON responses across seven of ten source reports. Six
+reports reached their v2 candidate totals; the Corporations Act has
+2,398/4,332 candidates. Those seven reports list 6,585 headings, with
+2,593,399 prompt tokens, 726,200 generated tokens, and 10,456.1 seconds of
+cumulative call time. No response was invalid; 474 excerpts reached the
+3,000-character cap. These are drafts, not reviewed or Lean-encoded coverage.
+The v2 parser merges equal labels across schedules, so its counts are not
+reliable coverage. The checkpoints were preserved. The first installed-model
+matrix attempt reused the Qwen3 8B baseline, then stopped after three
+invalid-JSON DeepSeek R1 attempts. Those attempts are saved in
+`reports/local_model_matrix.json`; the current runner records exhausted samples
+and continues through remaining samples and installed models. At the 06:06
+AEDT snapshot, ten v3 sources were complete with 14,416 valid proposals; the
+Competition and Consumer Act source was at 667/1,913 and Biosecurity at
+675/700. Across the 16,329-candidate v3 cohort, 15,083 proposals were saved
+with zero invalid responses. The missing-manifest handoff bug was fixed; the
+coordinator resumed from checkpoints and Qwen3 remained resident. The two
+queue services share that resident model. The matrix waits until both exit
+successfully before switching models. These proposal counts do not
+increase reviewed or Lean-checked coverage.
+The v3 queue parses each source once per pass and checkpoints each response. See
+[`parser_v3_validation.md`](parser_v3_validation.md) for parser spot checks.
+Each new provision still requires prompt evaluation. These proposals are not
+reviewed rules and are not counted as Lean coverage.
+
+## Limits
+
+- The PDF parser reports heading candidates; it does not prove complete
+  provision coverage or correct legal interpretation.
+- Only sections 3 and 5 currently contribute to the funding consistency
+  theorem. The section 4AA model covers one Boolean scope abstraction.
+- Section 15AA leaves legal purpose, the comparison relation, and the set of
+  alternative interpretations as explicit inputs.
+- Section 6-5 leaves ordinary-income status, derivation, source, and other
+  provision inclusion as inputs; subsection (4) timing is unmodeled.
+- Section 8-1 leaves all statutory classifications as inputs and models one
+  selected portion only; it does not calculate apportionment, deduction
+  amounts, definition/case-law questions, or interactions with other tax
+  provisions.
+- Section 25-10 leaves repair, property, income-use, capital, and partial-use
+  reasonableness classifications as inputs. It does not calculate the
+  reasonable amount. Section 8-10 leaves the competing provision set and
+  “most appropriate” classification as inputs; the two-provision theorem
+  assumes at most one candidate is marked most appropriate.
+- Section 4-15 consumes aggregate assessable-income and deduction amounts; it
+  does not derive them from sections 6-5 and 8-1, apply subsection (2), or
+  compute a tax loss. Section 36-10 separately consumes already-adjusted net
+  exempt income and eligible-deduction amounts; it does not implement its
+  subsection (5) adjustment or determine the statutory input classifications.
+- The NDIS model treats each criterion and exclusion as a supplied Boolean;
+  it does not determine them or represent all administrative guidance.
+- The Corporations Act model leaves conduct classification and the
+  subsection (3)/(4) conditions as inputs; civil liability is not decided.
+- The Fair Work Act models leave adverse-action, workplace-right,
+  representation, and expected-reliance classifications as inputs; remedies
+  and liability are not decided.
+- The Migration Act model leaves prescribed classes, regulations, meanings of
+  migration-zone and section 41 conditions, other-law effects, and personal-
+  identifier requirements as inputs. It omits subsections 46(3)-(5). The
+  section 47 model leaves validity, withdrawal, grant/refusal, and section
+  39/84 effects as inputs; visa grant/refusal criteria under section 65 are
+  unmodeled.
+- The section 48 rules leave status and route classifications, prescribed
+  classes, regulations, travel events, and deemed-application status as inputs.
+  They do not derive those facts or resolve referenced provisions.
+- The section 36 model leaves harm and risk findings, refugee and family-route
+  classifications, subsection 36(2C) grounds, and section 36A process facts as
+  inputs. Its other-country screen covers one right at a time and does not
+  aggregate multiple countries. The section 36 and 36A predicates are not
+  composed into a whole protection-visa decision.
+- The Biosecurity Act 2015 is pinned as a proposal source, but no reviewed
+  Biosecurity rule is included in this logic check.
+- The South Australian model covers sections 15(1)-(5) and 15A(1)-(5), section
+  15C as applied to both complete-defence branches, and sections 15D(1)-(4)
+  and 15E(1)-(4). It omits section 15B, section 15F, other Act provisions,
+  evidential reasoning, and case-law interpretation; it does not formalize the
+  Act as a whole or connect South Australian predicates to the Commonwealth
+  models.
+- The Western Australian Interpretation Act model covers section 41(1)(a) and
+  41(2) only. Its facts are inputs, it does not calculate a commencement day,
+  and it does not check any concrete instrument or relation to another Act.
+- The Western Australian Criminal Code model covers sections 23(1)-(2),
+  23A(1)-(2), and 23B(1)-(4). It does not identify offence elements, classify
+  negligence-provision applicability or other facts, model the remaining
+  Criminal Code, or decide criminal responsibility.
+- The truth tables establish finite properties of the encoded Boolean
+  predicates only. They do not connect variables with similar legal meanings
+  across different Acts or decide any concrete person's legal position.
+- A successful Lean build proves statements about the encoded definitions. It
+  does not prove that all relevant source wording has been modeled.
+
+## Reproduction
+
+The Western Australia source cache can be re-verified with
+`python3 tools/verify_western_australia_source.py`; source metadata, byte counts,
+and SHA-256 values are in `data/manifest_western_australia.json`. For a fully
+offline regeneration from already reviewed records, run
+`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 523
+records' stored full-provision digests without verifying current source bytes.
+To re-check source and provision hashes offline, set `LEAN_AU_LAW_SOURCE_DIR` to the local folder of
+hash-pinned documents and omit `--offline`; without that variable, the default
+generator fetches from the Register. Then run
+`/home/pandaguo/.elan/bin/lake build`. The current build succeeds, including
+the funding consistency theorem, the Family Law section 60I proof, generated
+scope proofs for sections 6-5, 6-10, 6-15, 8-1, 8-10, 25-10, and section
+530(a)-(b), NDIS screen
+compatibility checks, Migration Act sections 36, 36A, and 46-48 rules, the
+section 46-to-47 bridge, the Criminal Code sections 4.1, 5.1, and 5.2 rules,
+the Social Security Act sections 95, 96, 98, and 103 screens and the section
+95/98 compatibility witness, Evidence Act section 4, Dictionary sections 4-11,
+and sections 135-197 where headings were extracted, including
+sections 138(1)-(3), and their
+coexistence witnesses, exhaustive Boolean truth-table checks, and the South Australian sections
+15/15C/15D/15E pilot. None is a whole-statute or whole-corpus
+conflict analysis.

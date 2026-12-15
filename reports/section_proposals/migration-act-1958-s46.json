@@ -1,0 +1,70 @@
+{
+  "created_at_utc": "2026-12-14T05:01:46.174000+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "https",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "version_date": "2026-11-27",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 958,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000
+  },
+  "proposal_runs": [
+    {
+      "provision": "46",
+      "title": "Valid visa application",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_transport": "https",
+      "excerpt_sha256": "8911e0705b2390a8f97696845ce8993a58ddc6204526533ba33c93ddea68c4a4",
+      "excerpt_chars": 4731,
+      "source_section_chars": 4731,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 4558.19,
+      "prompt_tokens": 1402,
+      "generated_tokens": 205,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Migration Act 1958, C2026C00522, section 46\"],\n  \"conditions\": [\"it is for a visa of a class specified in the application\", \"it satisfies the criteria and requirements prescribed under this section\"],\n  \"consequence\": [\"the application is invalid\", \"it cannot give rise to an obligation under section 65 to grant a visa\"],\n  \"exceptions_or_limits\": [\"subject to subsections (1A), (2) and (2A)\", \"subject to subsection (2A)\"],\n  \"unresolved_terms\": [\"'migration zone' is not defined in the excerpt\", \"personal identifiers under section 257A are not defined\"],\n  \"lean_model_sketch\": \"Section 46 outlines when a visa application is valid, with conditions on visa class, fees, and compliance with other provisions. It invalidates applications under certain circumstances and limits validity based on subsections.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 958,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 1402,
+    "generated_tokens_total": 205,
+    "model_elapsed_ms_total": 4558.19,
+    "wall_elapsed_ms": 4558.25,
+    "wall_elapsed_ms_total": 4558.25
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

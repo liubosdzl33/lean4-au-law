@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T10:20:39.559760+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "12.1",
+      "title": "General principles",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "0d783fdf3dc517b50606ef1acc24cde61b2b21739dcb625d7a08745e3b2fc282",
+      "excerpt_chars": 558,
+      "source_section_chars": 558,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:8c719e6f7b1e87a8db7bc8176e0c6310154ed8d362e5f34deac8e4a4b7fadc2f",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.1 General principles",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2007.43,
+      "load_duration_ns": 140273867,
+      "total_duration_ns": 2006825823,
+      "prompt_tokens": 433,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 73296000,
+      "generated_tokens": 192,
+      "eval_duration_ns": 1720227000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.1 General principles\"],\n  \"conditions\": [\"Code applies to bodies corporate similarly to individuals\", \"Modifications are required for corporate liability\"],\n  \"consequence\": [\"Body corporate may be found guilty of any offence\", \"Imprisonment is a possible penalty for corporate offences\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'Bodies corporate' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt establishes that corporate bodies can be held criminally responsible, with modifications to apply the Code to them, but does not specify how liability is determined or what constitutes a corporate offence.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2007.43,
+          "prompt_tokens": 433,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 73296000,
+          "generated_tokens": 192,
+          "eval_duration_ns": 1720227000,
+          "load_duration_ns": 140273867,
+          "total_duration_ns": 2006825823,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.5 — Corporate criminal responsibility / Division 12 / section 12.1 General principles\"],\n  \"conditions\": [\"Code applies to bodies corporate similarly to individuals\", \"Modifications are required for corporate liability\"],\n  \"consequence\": [\"Body corporate may be found guilty of any offence\", \"Imprisonment is a possible penalty for corporate offences\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'Bodies corporate' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The excerpt establishes that corporate bodies can be held criminally responsible, with modifications to apply the Code to them, but does not specify how liability is determined or what constitutes a corporate offence.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 433,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 192,
+    "prompt_eval_duration_ns_total": 73296000,
+    "eval_duration_ns_total": 1720227000,
+    "model_elapsed_ms_total": 2007.43,
+    "wall_elapsed_ms": 2007.51,
+    "wall_elapsed_ms_total": 2007.51
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

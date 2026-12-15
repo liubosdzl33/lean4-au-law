@@ -1,0 +1,16 @@
+[Unit]
+Description=Lean AU law local model benchmark matrix
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=/home/pandaguo/lean-au-law
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/benchmark_local_matrix.py
+# The matrix checkpoints each attempt, records exhausted model samples, and
+# keeps processing the remaining installed models. Operational failures retry
+# from the saved report after a five-minute delay.
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group

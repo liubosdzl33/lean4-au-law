@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-12-14T02:34:08.297763+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "version_date": "2026-03-28",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "pdf",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/pdf",
+    "sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 86,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000
+  },
+  "proposal_runs": [
+    {
+      "provision": "15AA",
+      "title": "Interpretation best achieving Act’s purpose or object",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/pdf",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "ab8c7076b0240bf79894e41db270b510284a87592b75ba57e6ebc2278775d211",
+      "excerpt_chars": 293,
+      "source_section_chars": 293,
+      "excerpt_truncated": false,
+      "extraction_location": "PDF line 1342",
+      "elapsed_ms": 1408.88,
+      "prompt_tokens": 346,
+      "generated_tokens": 133,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Acts Interpretation Act 1901, C2026C00117, section 15AA\"],\n  \"conditions\": [\"Interpretation must best achieve the Act’s purpose or object\"],\n  \"consequence\": [\"Preferred interpretation is the one that best achieves the Act’s purpose or object\"],\n  \"exceptions_or_limits\": [],\n  \"unresolved_terms\": [\"'Purpose or object' not defined in the Act\"],\n  \"lean_model_sketch\": \"Section 15AA prioritizes interpretations that best achieve an Act’s purpose, without defining what constitutes the purpose or object.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 346,
+    "generated_tokens_total": 133,
+    "model_elapsed_ms_total": 1408.88,
+    "wall_elapsed_ms": 1408.93
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

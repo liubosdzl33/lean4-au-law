@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-12-14T06:01:55.216066+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "https",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "version_date": "2026-11-27",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "extraction": {
+    "segmenter_version": 2,
+    "candidate_provisions": 958,
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "keep_alive": "30m"
+  },
+  "proposal_runs": [
+    {
+      "provision": "36A",
+      "title": "Consideration of protection obligations",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_transport": "https",
+      "excerpt_sha256": "956979bbf55f39faf6753be37a9c7f0bbf1a7b27ae7af38001123c1d95b6a2cc",
+      "excerpt_chars": 1663,
+      "source_section_chars": 1663,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "elapsed_ms": 4290.34,
+      "load_duration_ns": 2248934454,
+      "total_duration_ns": 4289823813,
+      "prompt_tokens": 694,
+      "generated_tokens": 195,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Migration Act 1958, C2026C00522, section 36A\"],\n  \"conditions\": [\"Minister must consider specific criteria for protection visas\", \"Consideration must occur before visa decision and other criteria\"],\n  \"consequence\": [\"Minister must record consideration of criteria\", \"Non-compliance may affect visa grant\"],\n  \"exceptions_or_limits\": [\"Exemption if family applicant is part of same family unit as visa holder\", \"Exemption if visa holder is mentioned in 36(2)(a) or (aa)\"],\n  \"unresolved_terms\": [\"'Protection visa' not defined in excerpt\", \"'Non-citizen' not defined in excerpt\"],\n  \"lean_model_sketch\": \"Section 36A mandates that the Minister evaluate specific criteria for protection visas before granting or refusing them, with exceptions for family applicants and visa holders meeting certain conditions.\"\n}"
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 958,
+    "completed_provisions": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "prompt_tokens_total": 694,
+    "generated_tokens_total": 195,
+    "model_elapsed_ms_total": 4290.34,
+    "wall_elapsed_ms": 4290.4,
+    "wall_elapsed_ms_total": 4290.4
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

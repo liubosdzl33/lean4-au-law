@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T14:59:26.189007+00:00",
+  "source_checked_at": "2026-12-15",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 2026-12-15. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "version_date": "2026-12-06",
+    "status": "inForce",
+    "status_as_at": "2026-12-15",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1222,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "71.11",
+      "title": "Intentionally causing damage to UN or associated person’s property etc.",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "excerpt_sha256": "0cf6c3809fb63755a7af75127d0983f9aa3184ee97e59c4992d52a7b903de7f7",
+      "excerpt_chars": 955,
+      "source_section_chars": 955,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:4ba9f5cc61300763cbe5bf15475a231707f057a26d4f13b49d49773ad8a1c591",
+      "locator": "Schedule — The Criminal Code / Chapter 4 — The integrity and security of the international community and foreign governments / Division 71 — Offences against United Nations and associated personnel / section 71.11 Intentionally causing damage to UN or associated person’s property etc.",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1695.51,
+      "load_duration_ns": 135616324,
+      "total_duration_ns": 1694958998,
+      "prompt_tokens": 566,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 94603000,
+      "generated_tokens": 157,
+      "eval_duration_ns": 1411757000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, section 71.11\"],\n  \"conditions\": [\"conduct causes damage to property occupied by UN or associated person\", \"conduct gives rise to danger of serious harm\"],\n  \"consequence\": [\"imprisonment for 10 years\"],\n  \"exceptions_or_limits\": [\"strict liability applies to (b), (d), and (e)\"],\n  \"unresolved_terms\": [\"definition of UN operation\", \"definition of UN enforcement action\"],\n  \"lean_model_sketch\": \"The section criminalizes intentional damage to UN property with serious harm risk, requiring intent and recklessness, with strict liability for certain elements.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1695.51,
+          "prompt_tokens": 566,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 94603000,
+          "generated_tokens": 157,
+          "eval_duration_ns": 1411757000,
+          "load_duration_ns": 135616324,
+          "total_duration_ns": 1694958998,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Criminal Code Act 1995, C2026C00550, section 71.11\"],\n  \"conditions\": [\"conduct causes damage to property occupied by UN or associated person\", \"conduct gives rise to danger of serious harm\"],\n  \"consequence\": [\"imprisonment for 10 years\"],\n  \"exceptions_or_limits\": [\"strict liability applies to (b), (d), and (e)\"],\n  \"unresolved_terms\": [\"definition of UN operation\", \"definition of UN enforcement action\"],\n  \"lean_model_sketch\": \"The section criminalizes intentional damage to UN property with serious harm risk, requiring intent and recklessness, with strict liability for certain elements.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1222,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 566,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 157,
+    "prompt_eval_duration_ns_total": 94603000,
+    "eval_duration_ns_total": 1411757000,
+    "model_elapsed_ms_total": 1695.51,
+    "wall_elapsed_ms": 1695.59,
+    "wall_elapsed_ms_total": 1695.59
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

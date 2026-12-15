@@ -1,0 +1,576 @@
+# Australia-wide legislation campaign
+
+This plan turns the broad “every published law” goal into an auditable
+campaign. It does not claim that the current finite proposal services already
+cover Australia.
+
+## Live status: 16 December 2026, runtime and validation check at 09:37 AEDT
+
+The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
+and keeps the model resident between pinned source jobs. Its current inbox has
+25 Commonwealth source versions; all are proposal-complete. The latest offline
+coverage audit found 27,250 valid proposal identities, zero missing proposals,
+2,468 truncated drafts, and zero source or report issues. The queue checkpoints
+proposals reliably, but it does not discover every official
+source, perform legal source review, or write arbitrary model output into Lean.
+All 25 inputs are complete, so the service is waiting for new manifests while
+keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
+prefix after a reboot; unique provision text still has to be evaluated. It
+scans every 60 seconds and restarts after an
+operational failure; it is not currently formalizing the national corpus.
+
+At 09:37 AEDT, the proposal service remained active with zero
+restarts and exit status 0. Qwen3 8B remained resident on the RTX 3080 at 100%
+GPU placement; utilization was 0% with 7,512 MiB of 10,240 MiB in use. The
+ledger has 813 reviewed records across 248 title-section pairs. NDIS Act
+sections 31-32 add seven formulas over 3,184 assignments; selected section 33
+rules now cover subsections (1)-(6), (8), the (2A)-(2D) funding screens and
+schedule rules, and selected (2E)-(2H) delegation rules, with fifteen formulas
+over 1,944 assignments. Section 36 adds ten formulas over 604 assignments for
+request routes, deadlines, nonreceipt duties, suspension consequences, and
+reasonable-opportunity rules. Sections 37-39 add five formulas over 64
+assignments for plan effect and replacement, earliest cessation timing, the
+seven-day plan copy, and Agency compliance. The earlier offline generation
+rebuilt 790 records from stored digests. Sections 40, 40A, and 41 add 23
+formulas over 528 assignments for temporary absence, contact-attempt
+safeguards, suspension response routes, and suspension effects. The first
+section 40A proposal was truncated by the default character cap and was
+replaced by a complete untruncated run. The complete Qwen3 8B pass used 2,390
+prompt and 470 generated tokens in 5.068 seconds; cached-token counts were
+unavailable. Full source and provision hashes
+regenerated all 813 records. The 38-job Lean build passed, and the axiom audit
+checked 9,009 public theorem
+declarations with no `sorry`, `native_decide`, or unapproved project axiom
+dependency. The bounded Commonwealth logic inventory covers 774 predicates
+and 93,180 assignments: 773 tables and 60,412 rows are checked in Lean, and
+one 15-input Migration Act section 46 table is enumerated in Python. Every
+predicate has both satisfying and rejecting assignments. These checks do not
+establish nationwide legal consistency or a real-world conflict-free corpus.
+
+The section 72.41-72.42 Qwen3 8B batch used 1,349 prompt and 488 generated
+tokens in 5.022 seconds across two complete, untruncated provisions. Cached
+prompt-token counts were unavailable. Source review restored omitted person
+classes, foreign-force connections, and citizenship/residency limits before
+Lean generation; model output remains advisory.
+
+The section 72.43-72.45 Qwen3 8B batch used 1,450 prompt and 539 generated
+tokens in 5.610 seconds across three complete, untruncated provisions. Cached
+prompt-token counts were unavailable. Source review restored the alternative
+forfeiture trigger, the Convention cross-references, police-officer classes,
+and the non-exhaustive import/export examples before Lean generation.
+
+The NDIS Act 28-29A Qwen3 8B batch used 1,612 prompt and 433 generated tokens
+in 4.674 seconds across three complete, untruncated provisions. Cached prompt-
+token counts were unavailable. Source review restored section 28 notice
+content, section 29's alternative cessation routes and aged-care limits, and
+section 29A's notice, cancellation, cooling-off, and nominee-copy conditions.
+
+The NDIS Act 24-27 Qwen3 8B batch used 2,683 prompt and 717 generated tokens
+in 7.693 seconds across four complete, untruncated provisions. Cached prompt-
+token counts were unavailable. Source review restored eligibility and benefit
+routes, the prescribed-impairment deeming rule, and section 26's deadline and
+reasonableness exception before Lean generation.
+
+The section 72.39-72.40 Qwen3 8B batch used 1,374 prompt and 451 generated
+tokens in 4.678 seconds across two complete, untruncated provisions. Ollama
+did not report cached-token counts. Source review corrected a wrong Minister
+label and missing defence/burden routes in the proposals before Lean
+generation; model output remains advisory. The combined 72.11, 72.36-72.40
+local runs in this update used 3,883 prompt and 1,143 generated tokens over
+six proposals, with measured model elapsed time of 12.101 seconds.
+
+At 02:59 AEDT, the campaign service was active with zero restarts and exit
+status 0. Qwen3 8B remained resident indefinitely at 100% GPU placement on the
+RTX 3080; utilization was 0%, with 7,504 MiB of 10,240 MiB in use. The section
+71.16 proposal used 574 prompt tokens and generated 217 tokens in 2.227 seconds;
+cached-token counts were unavailable. Source review added one 12-input formula
+covering the four jurisdictional grounds. The ledger has 521 rules across 180
+provisions. The source-pinned generator rechecked all 521 source and complete-
+provision hashes. The 38-job Lean build passed and the axiom audit found no
+`sorry`, `native_decide`, or unapproved project axioms across 5,744 public
+theorem declarations. The bounded Commonwealth logic inventory covers 497
+Boolean predicates and 70,138 assignments; 496 tables are checked in Lean and
+one 15-input Migration Act section 46 table is enumerated in Python. No
+predicate is unsatisfiable or a tautology. These selected models do not
+establish a nationwide conflict result.
+
+At 02:44 AEDT, the campaign service was active with zero restarts and exit
+status 0. Qwen3 8B remained resident indefinitely at 100% GPU placement on the
+RTX 3080; utilization was 4%, with 7,504 MiB of 10,240 MiB in use. The latest
+local proposal batch, sections 71.14-71.15, used 916 prompt tokens and generated
+339 tokens in 3.537 seconds total; cached-token counts were unavailable. Source
+review added two defence rules and a Note 1 proof-obligation rule. The ledger
+has 520 rules across 179 provisions. The source-pinned generator rechecked all
+520 source and complete-provision hashes. The 38-job Lean build passed and the
+axiom audit found no `sorry`, `native_decide`, or unapproved project axioms
+across 5,724 public theorem declarations. The bounded Commonwealth logic
+inventory now covers 496 Boolean predicates and 66,042 assignments: 495 tables
+are checked in Lean and one 15-input Migration Act section 46 table is
+enumerated in Python. Every modeled predicate has both true and false rows.
+This selected-scope check does not establish a nationwide conflict result.
+
+At 02:36 AEDT, the campaign service was active with zero restarts and exit
+status 0. Qwen3 8B remained resident indefinitely at 100% GPU placement on the
+RTX 3080; utilization was 0%, with 7,504 MiB of 10,240 MiB in use. The section
+71.13 local proposal used 596 prompt tokens and generated 217 tokens in 2.253
+seconds wall time; cached-token counts were unavailable. Source review added
+four rules for aggravated-offence criteria, charge allegation, the fault gate,
+and the offensive-weapon definition. The ledger now has 517 rules across 177
+provisions. The source-pinned generator verified all 517 source and complete-
+provision hashes; the 38-job Lean build passed and the axiom audit checked
+5,689 public theorem declarations. The bounded Commonwealth inventory covers
+493 Boolean predicates and 65,942 assignments; 492 tables are checked in
+Lean and one 15-input Migration Act section 46 table is enumerated in
+Python. No modeled predicate is unsatisfiable or tautological. These checks
+remain limited to selected models and do not establish a nationwide conflict
+result.
+
+At 01:04 AEDT, the queue service was active with zero restarts and exit status
+0. Qwen3 8B remained resident indefinitely on the RTX 3080 at 100% GPU
+placement; utilization was 0%, with 7,504 MiB of 10,240 MiB in use. The
+sections 71.4-71.5 Qwen proposal batch used 1,055 prompt tokens and generated
+305 tokens in 3.273 seconds wall time. Source review added six records for two
+offence formulas, two strict-liability-scope formulas, and two typed penalty
+tiers. The generator rechecked all 488 complete-provision hashes, the Lean
+build passed in 38 jobs, and the axiom audit checked 5,409 public theorem
+declarations. The bounded conflict inventory covers 471 Boolean predicates
+and 63,890 assignments; 470 tables are checked in Lean and one in Python. No
+predicate is unsatisfiable or tautological. These checks still cover selected
+models, not every Australian law or every substantive law-to-law overlap.
+
+At 00:13 AEDT on 16 December, the queue service was active with zero restarts
+and exit status 0. Qwen3 8B remained resident on the RTX 3080 at 100% GPU
+placement; utilization was 0%, with 7,504 MiB of 10,240 MiB in use. The latest
+measured proposal batch, sections 70.3, 70.4, and 70.5A, ran at 23:52 on 15
+December and used 3,541 prompt tokens and 593 generated tokens in 6.785 seconds
+wall time. Cached-token counts were unavailable. The proposal worker remains
+separate from source review and Lean generation.
+
+The repository has 647 source-reviewed Commonwealth rule records across 219
+source provisions and narrow South Australian and Western Australian pilots.
+Criminal Code Act 1995 sections 9.1-9.5, 10.1-10.5, 11.1-11.5, 12.1-12.6,
+13.1-13.6, 14.1, 15.1-15.4, 16.1-16.4, and 70.1-70.6, 71.2-71.23, 72.2-72.10, 72.12-72.19, and 72.22-72.36 are among the reviewed
+provisions. See [`CRIMINAL_CODE_70_1_70_2A.md`](CRIMINAL_CODE_70_1_70_2A.md),
+[`CRIMINAL_CODE_70_2_70_5.md`](CRIMINAL_CODE_70_2_70_5.md), and
+[`CRIMINAL_CODE_70_3_70_5A.md`](CRIMINAL_CODE_70_3_70_5A.md),
+[`CRIMINAL_CODE_70_5B_70_6.md`](CRIMINAL_CODE_70_5B_70_6.md), and
+[`CRIMINAL_CODE_70_5C_70_5D.md`](CRIMINAL_CODE_70_5C_70_5D.md). The
+[`CRIMINAL_CODE_71_2_71_3.md`](CRIMINAL_CODE_71_2_71_3.md),
+[`CRIMINAL_CODE_71_4_71_5.md`](CRIMINAL_CODE_71_4_71_5.md),
+[`CRIMINAL_CODE_71_6_71_7.md`](CRIMINAL_CODE_71_6_71_7.md),
+[`CRIMINAL_CODE_71_8.md`](CRIMINAL_CODE_71_8.md),
+[`CRIMINAL_CODE_71_9.md`](CRIMINAL_CODE_71_9.md), and
+[`CRIMINAL_CODE_71_10.md`](CRIMINAL_CODE_71_10.md), and
+[`CRIMINAL_CODE_71_11.md`](CRIMINAL_CODE_71_11.md) report the latest
+offence-element increments. Sections 71.12-71.17 are documented in
+[`CRIMINAL_CODE_71_12.md`](CRIMINAL_CODE_71_12.md) and
+[`CRIMINAL_CODE_71_13.md`](CRIMINAL_CODE_71_13.md).
+Sections 71.18-71.22 and 71.23 are documented in
+[`CRIMINAL_CODE_71_18_71_22.md`](CRIMINAL_CODE_71_18_71_22.md) and
+[`CRIMINAL_CODE_71_23.md`](CRIMINAL_CODE_71_23.md).
+Sections 72.2-72.4 are documented in
+[`CRIMINAL_CODE_72_2_72_4.md`](CRIMINAL_CODE_72_2_72_4.md).
+Sections 72.5-72.9 are documented in
+[`CRIMINAL_CODE_72_5_72_9.md`](CRIMINAL_CODE_72_5_72_9.md).
+Section 72.10 is documented in
+[`CRIMINAL_CODE_72_10.md`](CRIMINAL_CODE_72_10.md).
+Sections 72.12-72.13 are documented in
+[`CRIMINAL_CODE_72_12_72_13.md`](CRIMINAL_CODE_72_12_72_13.md).
+Sections 72.14-72.16 are documented in
+[`CRIMINAL_CODE_72_14_72_16.md`](CRIMINAL_CODE_72_14_72_16.md).
+[`CRIMINAL_CODE_72_17_72_19.md`](CRIMINAL_CODE_72_17_72_19.md).
+[`CRIMINAL_CODE_72_22_72_23.md`](CRIMINAL_CODE_72_22_72_23.md).
+[`CRIMINAL_CODE_72_24_72_27.md`](CRIMINAL_CODE_72_24_72_27.md).
+Sections 72.28-72.32 and 72.33-72.35 are documented in
+[`CRIMINAL_CODE_72_28_72_32.md`](CRIMINAL_CODE_72_28_72_32.md) and
+[`CRIMINAL_CODE_72_33_72_35.md`](CRIMINAL_CODE_72_33_72_35.md).
+Section 72.36 is documented in [`CRIMINAL_CODE_72_36.md`](CRIMINAL_CODE_72_36.md).
+latest Evidence Act increments cover section 4, Dictionary sections 4-11, and
+sections 190–197, with the current EPUB
+extractor returning no headings for sections 194 or 196; see the source-structure
+gap note in the Evidence increment report.
+Four state/territory registers have partial title catalogues, four have no
+catalogue, and no national manifest of every law version or provision exists.
+A proposal batch can finish in
+minutes; that is not an ETA for formalizing the national corpus. The current
+measured workload scenarios and their limits are in
+[`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md).
+
+At 00:37 AEDT, the queue remained active with zero restarts and exit status 0.
+Qwen3 8B remained resident at 100% GPU placement on the RTX 3080; utilization
+was 4%, with 7,518 MiB of 10,240 MiB in use. The sections 70.5B and 70.6
+proposal batch, run at 00:31, used 736 prompt tokens and generated 330 tokens
+in 3.361 seconds wall time; cached-token counts were unavailable. Source review
+added three formulas, and the source-pinned generator rechecked all 476 source
+and full-provision hashes. The Lean build passed in 38 jobs; the axiom audit
+checked 5,295 public theorem declarations. The bounded conflict check now
+covers 462 Boolean predicates and 62,592 assignments, with 461 tables checked
+in Lean and one 15-input Migration Act section 46 table exhaustively evaluated
+in Python. This does not amount to a search over all Australian law.
+
+At 00:51 AEDT, a fresh check found the queue active with zero restarts and
+exit status 0. Qwen3 8B remained on the RTX 3080 at 100% GPU placement and
+8,192-token context; utilization was 0%, with 7,494 MiB of 10,240 MiB in use.
+The sections 71.2-71.3 proposal batch ran at 00:43 and used 979 prompt tokens
+and generated 270 tokens in 2.919 seconds wall time; cached-token counts were
+unavailable. Source review added six records, including five formulas for the
+death and serious-harm offences and a 25-year penalty constant. The source
+generator verified all 482 complete-provision hashes, the Lean build passed in
+38 jobs, and the axiom audit checked 5,357 public theorem declarations. The
+bounded conflict inventory now covers 467 Boolean predicates and 63,626 rows;
+466 tables are checked in Lean and the 15-input Migration Act section 46 table
+is enumerated in Python. No predicate is unsatisfiable or tautological. This
+still does not check every Australian law or substantive law-to-law overlap.
+
+At 18:39 AEDT, the proposal service was active with zero restarts and Qwen3 8B
+resident on the RTX 3080. The worker was idle because its 25 pinned source jobs
+were complete. The daily Commonwealth timer refreshes version metadata, while
+the user service processes only manifested sources; neither stage yet covers
+automatic nationwide source intake or unattended semantic approval.
+
+At 20:49 AEDT, the service remained active with zero restarts and Qwen3 8B
+resident on the RTX 3080. The 25 current v4 proposal jobs remained complete,
+and the worker awaited new manifests. The reviewed-rule ledger now has 322
+records across 131 source provisions. Criminal Code sections 11.3 and 11.4
+were added from the hash-pinned compilation, then built and axiom-audited; the
+queue still does not perform source review automatically.
+
+At 21:14 AEDT, a live check again found the queue active with zero restarts,
+Qwen3 8B resident at 100% GPU placement, and the RTX 3080 idle at 0% compute
+with 7,508 MiB of 10,240 MiB in use. The ledger now contains 338 reviewed
+rules across 132 source provisions, including 16 source-reviewed formulas for
+Criminal Code section 11.5. The Lean build passed in 38 jobs and the axiom
+audit checked 3,811 public theorem declarations. The service remains idle until
+new source manifests arrive.
+
+
+At 21:24 AEDT, the queue was active with zero restarts and exit status 0.
+Qwen3 8B remained resident on the RTX 3080 at 100% GPU placement; GPU compute
+was idle at 0%, with 7,504 MiB of 10,240 MiB in use. The ledger now contains
+340 reviewed rules across 133 source provisions, including two rules for
+Criminal Code section 12.1. The 38-job Lean build passed, and the axiom audit
+checked 3,835 public theorem declarations.
+
+
+At 21:29 AEDT, the service remained active with zero restarts. Qwen3 8B was
+resident at 100% GPU placement on the RTX 3080; GPU compute was idle at 0%,
+with 7,504 MiB of 10,240 MiB in use. The ledger now contains 341 reviewed
+rules across 134 source provisions, including two section 12.1 rules and one
+section 12.2 attribution rule. The 38-job Lean build passed, and the axiom
+audit checked 3,847 public theorem declarations.
+
+
+At 21:36 AEDT, the campaign service was active with zero restarts. Qwen3 8B
+remained resident at 100% GPU placement on the RTX 3080; compute was idle at
+0%, with 7,504 MiB of 10,240 MiB in use. The ledger now has 353 reviewed
+rules across 135 source provisions. Criminal Code sections 12.1-12.3 add 15
+source-reviewed rules. The 38-job Lean build passed and the axiom audit checked
+3,973 public theorem declarations.
+
+
+At 21:42 AEDT, the service was active with zero restarts. Qwen3 8B remained
+resident at 100% GPU placement on the RTX 3080; measured GPU compute was 4%,
+with 7,504 MiB of 10,240 MiB in use. The ledger now has 357 reviewed rules
+across 137 source provisions. Criminal Code sections 5.5 and 12.1-12.4 add 19
+source-reviewed rules. The 38-job Lean build passed, and the axiom audit
+checked 4,016 public theorem declarations.
+
+
+At 21:49 AEDT, the queue remained active with zero restarts. Qwen3 8B was
+resident at 100% GPU placement on the RTX 3080; measured GPU compute was 4%,
+with 7,504 MiB of 10,240 MiB in use. The ledger now contains 361 reviewed
+rules across 139 source provisions. Sections 5.5 and 12.1-12.6 now have
+source-reviewed rules. The 38-job build passed, and the axiom audit checked
+4,062 public theorem declarations.
+
+At 22:03 AEDT, the service remained active with zero restarts and exit status
+0. Qwen3 8B remained resident at 100% GPU placement with 7,504 MiB in use;
+compute was idle at 0% while the worker awaited manifests. The ledger now
+contains 375 reviewed rules across 145 source provisions. Criminal Code
+sections 13.1-13.6 add fourteen source-reviewed proof-burden and averment
+formulas. The 38-job Lean build passed, and the axiom audit checked 4,204
+public theorem declarations. The bounded conflict report covers 370 Boolean
+predicates across 47,416 assignments: 369 truth tables are Lean-checked, and
+the 15-input Migration Act section 46 table is exhaustively checked in Python.
+
+At 22:14 AEDT, the queue remained active with zero restarts. Qwen3 8B was
+resident at 100% GPU placement; compute was idle at 0%, with 7,504 MiB of
+10,240 MiB in use while awaiting manifests. Section 14.1 added seven
+source-reviewed jurisdiction and foreign-defence formulas to the ledger, now
+382 rules across 146 provisions. The full 38-job Lean build passed, and the
+axiom audit checked 4,290 public theorem declarations. The conflict check now
+covers 377 Boolean predicates and 47,940 assignments, with 376 Lean truth
+tables and one Python exhaustive table; none was unsatisfiable or tautological.
+
+At 22:56 AEDT, the service remained active with zero restarts. Qwen3 8B was
+resident indefinitely on the RTX 3080 at 100% model placement; GPU utilization
+was 0% with 7,550 MiB used while the queue awaited new manifests. Criminal
+Code sections 16.1-16.4 added 13 source-reviewed consent, cross-border,
+geographical-definition, and result-element formulas. The ledger now has 417
+rules across 154 source provisions. The 38-job Lean build passed, and the axiom
+audit checked 4,686 public declarations. The bounded logic report covers 412
+Boolean rules and 51,052 truth-table rows: 411 Lean-checked tables and one
+Python-exhaustive table. None was unsatisfiable or tautological. Four complete
+section proposals returned valid JSON in 7.868 seconds total, using 1,913
+prompt and 766 generated tokens. This does not establish a nationwide
+completion ETA.
+
+## Completion target
+
+Completion must be stated against a dated, finite corpus snapshot. The initial
+workable milestone is **current in-force primary and subordinate legislation
+from all nine Australian jurisdiction registers as of a recorded date**. A
+separate expansion must include as-made instruments, repealed and historical
+versions, operative Gazette instruments, and local government legislation.
+Case law and common-law doctrine require separate corpus inventories and are
+not covered by the legislation-register baseline.
+
+For any snapshot, identify the included publishers and source classes. A
+published item counts only after the official inventory is reconciled; a title
+row is not itself a unique operative law. A later publication creates a new
+frontier item or source version and can make existing dependent work stale.
+There is therefore a finish date for a fixed snapshot, followed by rolling
+maintenance for new publications.
+
+## Evidence required for a completed item
+
+Track each version and provision separately through these states:
+
+`discovered → pinned → parsed → proposal complete → source reviewed → Lean
+generated → Lean checked → semantic review complete`
+
+An item may reach `Lean checked` only when deterministic generation builds,
+the relevant propositions are proved by Lean's kernel, and the axiom audit
+passes. It may reach `semantic review complete` only when a reviewer has
+checked the exact source provision and its definitions, exceptions,
+cross-references, and declared assumptions against the encoded rule. The
+reviewer need not be a lawyer, but model output or a successful build alone
+cannot satisfy this gate. Unresolved interpretation, missing source context,
+parser omissions, and unmodeled legal effects stay visible as gaps.
+
+A title is complete only when its in-scope versions and provision inventory
+have no unreviewed or stale items, and each excluded provision has an explicit
+reason. The project-wide snapshot is complete only when every reconciled
+inventory entry is at that standard. “No Lean conflict found” must not be
+reported for a source whose relevant rules or cross-links have not been
+modeled.
+
+## Processing pipeline
+
+1. **Reconcile inventory.** Save the publisher, jurisdiction, stable ID,
+   title, status, version date, and source URL. Check pagination, duplicate
+   IDs, current status, and publisher totals. Keep historical versions as
+   separate rows.
+2. **Pin bytes and terms.** Record retrieval time, source hash, format, and
+   reuse terms. Cache original files outside Git. A changed hash creates a
+   new source-version job and marks dependent evidence stale.
+3. **Parse and audit structure.** Extract provision identities with stable
+   locators, headings, schedules, annexes, and cross-references. Compare parser
+   output to source structure. Record every truncation or unparsed region.
+4. **Draft locally.** Keep one selected local model resident for a long queue.
+   Store model tag, prompt version, source and excerpt hashes, JSON response,
+   token counts, load/prompt/generation times, and cache counts. Never promote
+   a draft automatically.
+5. **Review and encode.** Compare the proposal with the full source provision
+   and its referenced definitions. Record assumptions and gaps. Approved
+   narrow schemas feed deterministic Lean generators; arbitrary model-written
+   Lean is not trusted as the source of truth.
+6. **Check and report.** Run the package build, axiom audit, source-coverage
+   audit, counterexample checks, and supported cross-law consistency checks.
+   Save the exact results against the source hash and provision identity.
+7. **Maintain the frontier.** Poll official inventories on a documented
+   cadence. New IDs enter the queue; changed versions reopen affected jobs.
+   Do not overwrite old evidence.
+
+The durable queue key should include jurisdiction, publisher ID, version ID,
+source hash, parser version, and provision locator. Checkpoint each model
+response before starting the next provision. A retry must reuse the same key;
+it must not duplicate a completed response or turn an operational failure into
+a legal result.
+
+## Keep the local run efficient
+
+The completed Qwen3 service used `keep_alive=-1`, parsed each source once per
+single pass, wrote resumable checkpoints, and ran Biosecurity before the
+installed-model matrix. User-systemd restarts failed work after a five-minute
+delay, the queue lock prevents concurrent writers, and `Linger=yes` keeps the
+user manager available after logout. The new campaign watcher reads validated
+manifests from `data/campaign_manifests/`, assigns a stable job key to each
+source version, reuses compatible existing checkpoints, and retries operational
+failures with capped backoff. A shared model lock keeps its queue, older
+manifest queues, one-off proposals, and the benchmark matrix from using or
+unloading Ollama at the same time. Operations and recovery commands are in
+[`CONTINUOUS_QUEUE.md`](CONTINUOUS_QUEUE.md).
+
+Weights can stay resident between requests; distinct statutory excerpts still
+need prompt evaluation. Across the completed 17,029-proposal run, mean request
+time was 2.359 s, with 0.130 s model load, 0.338 s prompt evaluation, and 1.701
+s generation. No proposal returned a cached-prompt-token count. Keep the common
+system instruction and prompt prefix byte-for-byte stable, and measure Ollama's
+`prompt_eval_cached_count` on later runs. Only test multi-provision batching
+after a paired accuracy and completeness review; its possible prefill savings
+are modest relative to model generation and could make omissions harder to
+spot. Ollama's [chat API](https://docs.ollama.com/api/chat) exposes load,
+prompt-cache, prompt-evaluation, and generation counters, and supports
+`keep_alive` for model residency.
+The official [Victoria copyright notice](https://www.legislation.vic.gov.au/copyright)
+is the current source-reuse reference for that local listing.
+
+Keep the long Qwen3 proposal queue on one model. The completed 14-model matrix
+is a bounded benchmark and does not help produce every law. It switches and
+unloads models, so the shared lock waits for any active campaign batch to
+finish first. Do not download new weights as part of the campaign without a
+separate capacity decision.
+
+## Current gates and realistic forecast
+
+The audited inventory covers 51,697 distinct Commonwealth in-force title IDs
+from eight Federal Register collections. It includes Gazette records and is
+metadata, not a count of unique operative laws. Victoria has a partial,
+independently reconciled listing of 826 in-force Acts and 470 in-force
+statutory rules. South Australia has a 1,073-entry current-titles metadata
+snapshot parsed in two extraction modes, with ten entries explicitly
+uncommenced; that one-PDF check is not an independent publisher reconciliation.
+One current-authorised South Australian Criminal Law Consolidation Act 1935
+source is pinned and sections 15(1)-(5) and 15A(1)-(5), 15C's routes for both
+complete-defence provisions, and 15D(1)-(4) and 15E(1)-(4) have a narrow Lean
+pilot; this is not whole-Act formalization. Queensland now has a metadata-only
+snapshot with 534 Acts and 416 unique in-force subordinate-legislation IDs;
+two official table captures match after deduplicating 14 repeated rows; see
+[`QUEENSLAND_INVENTORY.md`](QUEENSLAND_INVENTORY.md). No Queensland law text
+has been downloaded or verified. Western Australia now
+has a partial two-pass metadata capture of 812 Act IDs and 767
+subsidiary-legislation IDs, with 178 repeated-ID rows and 160 multi-title IDs
+preserved. A separate official current version of the Interpretation Act 1984
+is source-pinned for a narrow section 41(1)(a), 41(2) Lean pilot. The current
+Criminal Code Act Compilation Act 1913 is also source-pinned for sections
+23(1)-(2), 23A(1)-(2), and 23B(1)-(4). See [`WESTERN_AUSTRALIA_INVENTORY.md`](WESTERN_AUSTRALIA_INVENTORY.md),
+[`WESTERN_AUSTRALIA_INTERPRETATION_ACT.md`](WESTERN_AUSTRALIA_INTERPRETATION_ACT.md),
+and [`WESTERN_AUSTRALIA_CRIMINAL_CODE.md`](WESTERN_AUSTRALIA_CRIMINAL_CODE.md).
+Four state and territory jurisdictions remain without a catalogue.
+The Victorian source's reuse notice restricts
+authorized electronic versions to personal use, so its paired metadata
+captures remain ignored and local pending reuse review. The local queue drafted
+16,329 v3 candidate provisions plus 700 Biosecurity candidates; that says
+nothing about source review or formalized coverage.
+
+At 08:22 AEDT on 15 December 2026, both original proposal queues had exited successfully:
+16,329/16,329 v3 and 700/700 Biosecurity proposals are valid JSON, for 17,029
+draft records with zero invalid responses. The earlier missing-manifest
+handoff bug was repaired; the coordinator resumed from checkpoints and Qwen3
+stayed resident during the queue. The 14-model matrix then finished at 07:09
+with failures: 13 tags returned ten syntactically valid JSON samples; DeepSeek
+R1 7B failed all ten samples after three attempts each. It validates JSON
+parsing and timing, not strict schema conformity or legal fidelity. The active
+continuous watcher reused the 12 existing source versions, then processed the
+pinned Crimes Act 1914 compilation (C2026C00528), extracting 672 unique
+headings and producing 672 valid JSON proposals. It then processed Criminal
+Code Act 1995 compilation C2026C00538; 1,217 unique headings produced 1,217
+valid JSON proposals. At 08:57 all 14 source jobs were proposal-complete:
+18,918 drafts total with no invalid JSON responses. These drafts remain
+unreviewed and do not count as Lean coverage. Qwen3 stayed resident after the
+queue became idle.
+
+At 10:02, seven additional current Commonwealth source versions had valid
+hash-pinned manifests: Family Law, Judiciary, Commonwealth Electoral, Taxation
+Administration, Defence, National Health, and Banking. The Family Law batch
+completed 720/720 valid JSON proposals, and the Electoral Act batch completed
+656/656, bringing the total to 20,294 proposals across 16 completed sources
+with no invalid JSON. The service then started the Defence Act 1903 (438
+extracted headings; 185 proposals complete at this snapshot). The inbox also
+has Judiciary, Taxation Administration, National Health, and Banking queued;
+the running worker will discover the two latest manifests on its next rescan.
+Privacy and EPBC were held because their live current rows had null register
+IDs and `isLatest=false`; details are in
+[`../reports/source_intake_reconciliation_2026-12-15.md`](../reports/source_intake_reconciliation_2026-12-15.md).
+Separately, Family Law Act section 60I(6)-(7) now has one source-reviewed rule
+in generated Lean, checked by the kernel. That single provision does not
+establish coverage of the Act; the 20,294 model proposals remain drafts.
+
+At 10:08 AEDT, six source-version jobs remained after the 16 completed jobs.
+The Federal Register had published a newer Criminal Code compilation,
+`C2026C00550` (compilation 176). The new source was hash-pinned with 1,222
+extracted headings and added as a separate job; its earlier `C2026C00538`
+proposal report is preserved as a historical version. Full extracted hashes
+for Criminal Code sections 4.1, 5.1, and 5.2 matched exactly between the two
+versions, so those three rules were re-pinned to the current source. Details
+are in [`CRIMINAL_CODE_VERSION_UPDATE.md`](CRIMINAL_CODE_VERSION_UPDATE.md).
+
+At 10:28 AEDT, the queue had completed 18 of the 22 pinned source versions,
+with 20,884 completed proposals and 21,257 valid drafts including resumable
+partial work. Defence and Judiciary had joined the completed sources. Banking
+was at 207/249 and Taxation retained 166/1,261; National Health and current
+Criminal Code remained queued. The worker now rescans the inbox after each
+source job, and Qwen3 stayed resident through the worker restart. Current
+throughput across the 21,257 valid drafts is 2.295 seconds per call. The stored
+responses omit Ollama's cached-token count. Four other pinned Commonwealth titles still have newer
+current rows without registered IDs; their older versions are not counted as
+current coverage.
+
+At 10:38 AEDT, the inbox had 23 pinned versions and 19 completed jobs. Banking
+had finished 249/249; the current Criminal Code compilation had saved 225/1,222
+proposals, the Constitution 21/137, and Taxation 166/1,261. A parser update
+recognized the Constitution's numbered headings, including two bare-number
+section labels, and source-hash verification passed. The parser now places a
+zero-heading source in `parser_review_required` rather than treating it as an
+empty successful job. Qwen3 stayed resident through the worker restart.
+
+At 10:54 AEDT, the local inbox held 25 pinned Commonwealth source versions,
+with 20 proposal-complete. Their reports contained 21,997 valid JSON drafts
+and no invalid responses; the current Criminal Code was at 561/1,222 and
+Taxation Administration at 166/1,261. The Evidence Act (219 candidates) and
+National Health Act are waiting in the queue. I added the current Social
+Security Act 1991 compilation `C2026C00519` (compilation 235, dated
+27 November 2026); its 1,732,061-byte official EPUB hash verifies and the v3
+parser extracts 1,299 provision candidates. It will be processed sequentially
+after the active jobs. The local queue uses Qwen3 8B at `keep_alive=-1`; at the
+10:54 hardware sample, `ollama ps` showed 100% GPU placement, and NVIDIA
+reported 7,536/10,240 MiB memory use and 98% utilization. These source drafts
+do not pass legal review or Lean verification automatically. Weighted local
+proposal time is 2.289 seconds per call, including 0.310 seconds prompt
+evaluation; the installed API response omits its cached-token count, so the cached-token
+metric is unavailable. This avoids model
+weight reloads across jobs but does not remove per-provision prompt evaluation.
+The existing proposal reports mark 2,070 of 21,997 saved run records as
+truncated at the 3,000-character excerpt limit. Social Security alone has 160
+of 1,299 extracted provisions above that limit; those outputs require full-text
+handling before any formalization claim.
+
+At 11:18 AEDT, I froze the prior section-heading behavior as extractor v3 and
+made the broadened titleless and trailing-period rules extractor v4. The
+service now runs v4. Its read-only coverage audit hash-verified all 25 pinned
+source files and counted 27,250 provision candidates; 22,655 had distinct
+valid JSON drafts, and 4,595 lacked a valid draft. The old Migration
+Regulations report had 748 drafts while v4 finds 2,429 candidates. All 748
+old rows matched the same v4 source excerpts by hash, so the worker reused them
+and began drafting the 1,681 omitted candidates. At the audit snapshot the v4
+job had reached 864/2,429. The audit is in
+[`../reports/campaign_coverage_audit.md`](../reports/campaign_coverage_audit.md)
+with a machine-readable JSON companion. The queue stays serial and Qwen3
+remained at 100% GPU placement after the restart.
+
+A national calendar estimate is not supportable until all included inventories
+exist and at least 100 representative provisions have measured end-to-end
+source-review and Lean-generation times. The current one-GPU inference rate
+alone cannot predict legal formalization time; single-reviewer source review
+scenarios for the Commonwealth-only title baseline already range from tens to
+more than a thousand person-years under optimistic assumed provision counts.
+See [`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for the transparent
+scenario table and exclusions.
+
+The Federal Register now has a resumable current-version metadata crawler and
+an enabled daily user-systemd timer at 03:15 Melbourne time. Its first dated
+capture uses the official `Versions` API with `isCurrent=true` and
+`status=InForce`; it found 51,717 distinct version IDs, but the publisher count
+changed by one during the crawl and 24 title IDs remain mismatched against the
+51,697-ID title snapshot. It captures metadata only and
+does not yet discover/download text, pin hashes, or create campaign manifests.
+See [`FEDERAL_VERSION_INVENTORY.md`](FEDERAL_VERSION_INVENTORY.md). The daily
+index helps detect a changing Commonwealth frontier; it does not make the
+proposal queue a national autonomous legal-verification system.
+
+The campaign must not declare completion while a source publisher is missing,
+a version is unpinned, a provision is unparsed, or any formalization/review
+state is pending. If the user means case law, local laws, repealed versions, or
+all historic versions by “every published law,” those corpora must be inventoried
+as explicit phases before the phrase can be used as a completion claim.

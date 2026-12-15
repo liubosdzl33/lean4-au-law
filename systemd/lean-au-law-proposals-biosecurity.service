@@ -1,0 +1,15 @@
+[Unit]
+Description=Lean AU law local Biosecurity Act proposal queue
+OnSuccess=lean-au-law-model-matrix.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pandaguo/lean-au-law
+Environment=LEAN_AU_LAW_SOURCE_DIR=/home/pandaguo/.cache/lean-au-law/sources
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/linuxbrew/.linuxbrew/bin/python3 /home/pandaguo/lean-au-law/tools/run_manifest_proposals.py --manifest /home/pandaguo/lean-au-law/data/manifest_v4.json --source-key biosecurity-act-2015 --extractor-version 3 --model qwen3:8b --single-pass --keep-alive=-1 --report-dir /home/pandaguo/lean-au-law/reports/section_proposals/biosecurity_queue
+Restart=on-failure
+RestartSec=5min
+KillSignal=SIGTERM
+KillMode=control-group

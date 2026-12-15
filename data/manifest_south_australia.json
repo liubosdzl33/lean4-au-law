@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "South Australia",
+  "publisher": "Office of Parliamentary Counsel South Australia",
+  "checked_at": "2026-12-15",
+  "purpose": "Pin official South Australian source versions for offline parsing and source-linked Lean models. Source PDFs stay in the local cache, outside Git.",
+  "reuse": {
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0), subject to the publisher's exclusions and additional conditions",
+    "copyright_notice_url": "https://www.legislation.sa.gov.au/copyright",
+    "attribution": "Based on content from the South Australian Legislation website at 15 December 2026. For the latest information on South Australian Government legislation, please go to https://www.legislation.sa.gov.au/.",
+    "required_disclaimer": "Despite any headers, footers or other markings, this legislation is NOT published under the Legislation Revision and Publication Act 2002. To access legislation that is published under the Legislation Revision and Publication Act 2002, please go to www.legislation.sa.gov.au/."
+  },
+  "sources": [
+    {
+      "key": "sa-criminal-law-consolidation-act-1935",
+      "title": "Criminal Law Consolidation Act 1935",
+      "official_item_path": "/C/A/criminal-law-consolidation-act-1935",
+      "version_id": "3.12.2026",
+      "version_date": "2026-12-03",
+      "status": "Current (Authorised)",
+      "status_as_at": "2026-12-15",
+      "format": "pdf",
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf",
+      "sha256": "5c9f069b1196379c6907c3fec5ce1db557df6cff735bf77d1d9cdcc06b2f3c80",
+      "source_bytes": 1999032,
+      "page_count": 329,
+      "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/criminal-law-consolidation-act-1935/current-auth.pdf",
+      "cached_outside_repository": true,
+      "source_notice": "The official item page states that uncommenced amendments are not incorporated and only amendments that have commenced are included.",
+      "related_current_titles_entry": {
+        "pdf_snapshot_date": "2026-11-20",
+        "listed_version_date": "2026-11-18",
+        "note": "The current authorised PDF was updated on 3 December 2026; the periodic current-titles PDF lagged this version."
+      },
+      "source_text_in_repository": false
+    }
+  ]
+}

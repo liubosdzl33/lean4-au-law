@@ -72,9 +72,10 @@ whose exception input applies. This is a compatibility witness for the
 abstracted inputs, not a formalization of section 43's downstream management
 outcomes.
 
-The full ledger now contains 822 reviewed Commonwealth rule records across
-251 title-section pairs. It has 783 Boolean predicates and covers 93,392
-assignments: 782 exhaustive tables with 60,624 rows are checked in Lean, and
+At the section 44 checkpoint, the ledger contained 822 reviewed Commonwealth
+rule records across 251 title-section pairs. It had 783 Boolean predicates
+and covered 93,392 assignments: 782 exhaustive tables with 60,624 rows were
+checked in Lean, and
 the 15-input Migration Act section 46 table's 32,768 assignments are
 enumerated in Python. `lake build` passed all 38 jobs. The Lean axiom audit
 checked 9,110 public theorem declarations and found no `sorry`,

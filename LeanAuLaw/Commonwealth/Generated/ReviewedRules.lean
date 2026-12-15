@@ -19218,6 +19218,297 @@ theorem ndis_act_section_44_subsection_2a_nominee_applicability_depends_on_ceo_s
 theorem ndis_act_section_44_subsection_2a_nominee_applicability_rejecting_assignment :
     ndis_act_section_44_subsection_2a_nominee_applicability false false false false true = false := rfl
 
+/- Reviewed on 2026-12-16. When an amount is payable for a participant plan, section 45(1) requires payment to the person determined by the CEO and compliance with prescribed payment rules, or, if none are prescribed, the CEO-determined manner. The amount-payable and manner details are abstract inputs; subsection (2) payment scheduling is not separately expanded.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_1_payee_and_method_duty (s45_1_payment_duty_satisfied amount_is_payable_under_the_scheme_for_a_participant_plan payment_is_to_person_determined_by_ceo rules_are_prescribed_for_s45_1b payment_is_in_accordance_with_prescribed_rules ceo_has_determined_payment_manner_when_no_rules_are_prescribed payment_is_in_ceo_determined_manner : Bool) : Bool :=
+  (((!s45_1_payment_duty_satisfied) || ((!amount_is_payable_under_the_scheme_for_a_participant_plan) || (payment_is_to_person_determined_by_ceo && ((rules_are_prescribed_for_s45_1b && payment_is_in_accordance_with_prescribed_rules) || ((!rules_are_prescribed_for_s45_1b) && ceo_has_determined_payment_manner_when_no_rules_are_prescribed && payment_is_in_ceo_determined_manner))))) && ((!((!amount_is_payable_under_the_scheme_for_a_participant_plan) || (payment_is_to_person_determined_by_ceo && ((rules_are_prescribed_for_s45_1b && payment_is_in_accordance_with_prescribed_rules) || ((!rules_are_prescribed_for_s45_1b) && ceo_has_determined_payment_manner_when_no_rules_are_prescribed && payment_is_in_ceo_determined_manner))))) || s45_1_payment_duty_satisfied))
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_satisfying_assignment :
+    ndis_act_section_45_subsection_1_payee_and_method_duty false true false false false false false = true := rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_s45_1_payment_duty_satisfied :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false false false false false false false = false) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty true false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_amount_is_payable_under_the_scheme_for_a_participant_plan :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false false false false false false false = false) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_payment_is_to_person_determined_by_ceo :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false true false false false true true = true) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_rules_are_prescribed_for_s45_1b :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false true true = false) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_payment_is_in_accordance_with_prescribed_rules :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false true true true false false false = true) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true true true true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_ceo_has_determined_payment_manner_when_no_rules_are_prescribed :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false false true = true) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_depends_on_payment_is_in_ceo_determined_manner :
+    (ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false true false = true) ∧
+      ndis_act_section_45_subsection_1_payee_and_method_duty false true true false false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_rejecting_assignment :
+    ndis_act_section_45_subsection_1_payee_and_method_duty false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the conditional effect allowed by section 45(3): if a National Disability Insurance Scheme rule prescribes bank-account nomination as a precondition for this amount, the amount is not payable until nomination. Whether any particular rule prescribes that condition is an input; the Rules themselves are not modeled here.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3_conditional_bank_account_payability (s45_3_amount_payable_after_bank_account_condition amount_is_otherwise_payable rules_prescribe_bank_account_nomination_for_this_amount person_has_nominated_the_bank_account : Bool) : Bool :=
+  (((!s45_3_amount_payable_after_bank_account_condition) || (amount_is_otherwise_payable && ((!rules_prescribe_bank_account_nomination_for_this_amount) || person_has_nominated_the_bank_account))) && ((!(amount_is_otherwise_payable && ((!rules_prescribe_bank_account_nomination_for_this_amount) || person_has_nominated_the_bank_account))) || s45_3_amount_payable_after_bank_account_condition))
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_satisfying_assignment :
+    ndis_act_section_45_subsection_3_conditional_bank_account_payability false false false false = true := rfl
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_depends_on_s45_3_amount_payable_after_bank_account_condition :
+    (ndis_act_section_45_subsection_3_conditional_bank_account_payability false false false false = true) ∧
+      ndis_act_section_45_subsection_3_conditional_bank_account_payability true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_depends_on_amount_is_otherwise_payable :
+    (ndis_act_section_45_subsection_3_conditional_bank_account_payability false false false false = true) ∧
+      ndis_act_section_45_subsection_3_conditional_bank_account_payability false true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_depends_on_rules_prescribe_bank_account_nomination_for_this_amount :
+    (ndis_act_section_45_subsection_3_conditional_bank_account_payability false true false false = false) ∧
+      ndis_act_section_45_subsection_3_conditional_bank_account_payability false true true false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_depends_on_person_has_nominated_the_bank_account :
+    (ndis_act_section_45_subsection_3_conditional_bank_account_payability false true true false = true) ∧
+      ndis_act_section_45_subsection_3_conditional_bank_account_payability false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_rejecting_assignment :
+    ndis_act_section_45_subsection_3_conditional_bank_account_payability false true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 45(3A) bars payment when information requested under a valid subsection (3B) notice is not given by the applicable deadline, unless the Agency lawfully exercises subsection (3E) discretion to treat the requirement as met. The deadline includes any valid extension. This predicate models the bar, not the separate section 45A claim rules.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar (s45_3a_payment_bar_applies a_valid_section_45_3b_notice_applies_to_the_claim required_information_was_not_given_by_the_current_deadline section_45_3e_deeming_is_authorized agency_exercises_section_45_3e_deeming_discretion : Bool) : Bool :=
+  (((!s45_3a_payment_bar_applies) || (a_valid_section_45_3b_notice_applies_to_the_claim && required_information_was_not_given_by_the_current_deadline && ((!section_45_3e_deeming_is_authorized) || (!agency_exercises_section_45_3e_deeming_discretion)))) && ((!(a_valid_section_45_3b_notice_applies_to_the_claim && required_information_was_not_given_by_the_current_deadline && ((!section_45_3e_deeming_is_authorized) || (!agency_exercises_section_45_3e_deeming_discretion)))) || s45_3a_payment_bar_applies))
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_satisfying_assignment :
+    ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false false false false false = true := rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_depends_on_s45_3a_payment_bar_applies :
+    (ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false false false false false = true) ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_depends_on_a_valid_section_45_3b_notice_applies_to_the_claim :
+    (ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false false true false false = true) ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_depends_on_required_information_was_not_given_by_the_current_deadline :
+    (ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true false false false = true) ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_depends_on_section_45_3e_deeming_is_authorized :
+    (ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true false true = false) ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_depends_on_agency_exercises_section_45_3e_deeming_discretion :
+    (ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true true false = false) ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_rejecting_assignment :
+    ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar false true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the mandatory conditions for a valid further-information notice under sections 45(3B) and (3BA): the CEO reasonably requires the information, gives written notice, and is satisfied the requirement would not unreasonably interfere with or prejudice privacy.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3b_3ba_information_notice_requirements (s45_3b_notice_conditions_satisfied ceo_reasonably_requires_the_information_or_documents notice_is_in_writing ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy : Bool) : Bool :=
+  (((!s45_3b_notice_conditions_satisfied) || (ceo_reasonably_requires_the_information_or_documents && notice_is_in_writing && ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy)) && ((!(ceo_reasonably_requires_the_information_or_documents && notice_is_in_writing && ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy)) || s45_3b_notice_conditions_satisfied))
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_satisfying_assignment :
+    ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false false false false = true := rfl
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_depends_on_s45_3b_notice_conditions_satisfied :
+    (ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false false false false = true) ∧
+      ndis_act_section_45_subsection_3b_3ba_information_notice_requirements true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_depends_on_ceo_reasonably_requires_the_information_or_documents :
+    (ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false false true true = true) ∧
+      ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_depends_on_notice_is_in_writing :
+    (ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true false true = true) ∧
+      ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_depends_on_ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy :
+    (ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true true false = true) ∧
+      ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_rejecting_assignment :
+    ndis_act_section_45_subsection_3b_3ba_information_notice_requirements false true true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45(3C): if a subsection (3B) notice is issued, its specified response period must be at least 14 days. The duration comparison is abstracted as a Boolean input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3c_minimum_notice_period (s45_3c_notice_period_requirement_satisfied a_subsection_3b_notice_is_issued specified_period_is_at_least_14_days : Bool) : Bool :=
+  (((!s45_3c_notice_period_requirement_satisfied) || ((!a_subsection_3b_notice_is_issued) || specified_period_is_at_least_14_days)) && ((!((!a_subsection_3b_notice_is_issued) || specified_period_is_at_least_14_days)) || s45_3c_notice_period_requirement_satisfied))
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_satisfying_assignment :
+    ndis_act_section_45_subsection_3c_minimum_notice_period false true false = true := rfl
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_depends_on_s45_3c_notice_period_requirement_satisfied :
+    (ndis_act_section_45_subsection_3c_minimum_notice_period false false false = false) ∧
+      ndis_act_section_45_subsection_3c_minimum_notice_period true false false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_depends_on_a_subsection_3b_notice_is_issued :
+    (ndis_act_section_45_subsection_3c_minimum_notice_period false false false = false) ∧
+      ndis_act_section_45_subsection_3c_minimum_notice_period false true false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_depends_on_specified_period_is_at_least_14_days :
+    (ndis_act_section_45_subsection_3c_minimum_notice_period false true false = true) ∧
+      ndis_act_section_45_subsection_3c_minimum_notice_period false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_rejecting_assignment :
+    ndis_act_section_45_subsection_3c_minimum_notice_period false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45(3D): a valid extension is given to the person in writing before the current period ends and extends that deadline. The subsection permits more than one extension; no numerical limit is imposed.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3d_extension_conditions (s45_3d_extension_is_valid an_extension_notice_is_given_to_the_person extension_notice_is_in_writing extension_notice_is_given_before_the_current_period_ends new_deadline_is_later_than_the_current_deadline : Bool) : Bool :=
+  (((!s45_3d_extension_is_valid) || (an_extension_notice_is_given_to_the_person && extension_notice_is_in_writing && extension_notice_is_given_before_the_current_period_ends && new_deadline_is_later_than_the_current_deadline)) && ((!(an_extension_notice_is_given_to_the_person && extension_notice_is_in_writing && extension_notice_is_given_before_the_current_period_ends && new_deadline_is_later_than_the_current_deadline)) || s45_3d_extension_is_valid))
+theorem ndis_act_section_45_subsection_3d_extension_conditions_satisfying_assignment :
+    ndis_act_section_45_subsection_3d_extension_conditions false false false false false = true := rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_depends_on_s45_3d_extension_is_valid :
+    (ndis_act_section_45_subsection_3d_extension_conditions false false false false false = true) ∧
+      ndis_act_section_45_subsection_3d_extension_conditions true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_depends_on_an_extension_notice_is_given_to_the_person :
+    (ndis_act_section_45_subsection_3d_extension_conditions false false true true true = true) ∧
+      ndis_act_section_45_subsection_3d_extension_conditions false true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_depends_on_extension_notice_is_in_writing :
+    (ndis_act_section_45_subsection_3d_extension_conditions false true false true true = true) ∧
+      ndis_act_section_45_subsection_3d_extension_conditions false true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_depends_on_extension_notice_is_given_before_the_current_period_ends :
+    (ndis_act_section_45_subsection_3d_extension_conditions false true true false true = true) ∧
+      ndis_act_section_45_subsection_3d_extension_conditions false true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_depends_on_new_deadline_is_later_than_the_current_deadline :
+    (ndis_act_section_45_subsection_3d_extension_conditions false true true true false = true) ∧
+      ndis_act_section_45_subsection_3d_extension_conditions false true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3d_extension_conditions_rejecting_assignment :
+    ndis_act_section_45_subsection_3d_extension_conditions false true true true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the authority in section 45(3E) to treat a relevant claim as compliant when the CEO is satisfied that doing so is appropriate. The power does not depend on information actually having been given or given within time; the Agency still chooses whether to exercise it.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_3e_deeming_authority (s45_3e_deeming_is_authorized a_section_45a_claim_for_the_amount_exists ceo_is_satisfied_treating_information_as_given_is_appropriate : Bool) : Bool :=
+  (((!s45_3e_deeming_is_authorized) || (a_section_45a_claim_for_the_amount_exists && ceo_is_satisfied_treating_information_as_given_is_appropriate)) && ((!(a_section_45a_claim_for_the_amount_exists && ceo_is_satisfied_treating_information_as_given_is_appropriate)) || s45_3e_deeming_is_authorized))
+theorem ndis_act_section_45_subsection_3e_deeming_authority_satisfying_assignment :
+    ndis_act_section_45_subsection_3e_deeming_authority false false false = true := rfl
+theorem ndis_act_section_45_subsection_3e_deeming_authority_depends_on_s45_3e_deeming_is_authorized :
+    (ndis_act_section_45_subsection_3e_deeming_authority false false false = true) ∧
+      ndis_act_section_45_subsection_3e_deeming_authority true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3e_deeming_authority_depends_on_a_section_45a_claim_for_the_amount_exists :
+    (ndis_act_section_45_subsection_3e_deeming_authority false false true = true) ∧
+      ndis_act_section_45_subsection_3e_deeming_authority false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3e_deeming_authority_depends_on_ceo_is_satisfied_treating_information_as_given_is_appropriate :
+    (ndis_act_section_45_subsection_3e_deeming_authority false true false = true) ∧
+      ndis_act_section_45_subsection_3e_deeming_authority false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_3e_deeming_authority_rejecting_assignment :
+    ndis_act_section_45_subsection_3e_deeming_authority false true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the eight distinct payment-limit outcomes in section 45(4)(a)-(c): new-framework flexible funding totals and periods, stated-support totals and periods, and old-framework plan totals, group components, whole-plan periods, and support-group periods. Each input includes whether its plan/funding-period scope applies and whether this payment would cause the statutory amount to be exceeded.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_4_payment_limit_triggers (s45_4_payment_limit_breach payment_would_exceed_new_framework_flexible_total_funding_amount payment_would_exceed_new_framework_flexible_funding_period_amount payment_would_exceed_new_framework_stated_support_total_funding_amount payment_would_exceed_new_framework_stated_support_period_amount payment_would_exceed_old_framework_total_reasonable_and_necessary_funding payment_would_exceed_old_framework_support_group_funding_component payment_would_exceed_old_framework_whole_plan_funding_period_amount payment_would_exceed_old_framework_support_group_funding_period_amount : Bool) : Bool :=
+  (((!s45_4_payment_limit_breach) || (payment_would_exceed_new_framework_flexible_total_funding_amount || payment_would_exceed_new_framework_flexible_funding_period_amount || payment_would_exceed_new_framework_stated_support_total_funding_amount || payment_would_exceed_new_framework_stated_support_period_amount || payment_would_exceed_old_framework_total_reasonable_and_necessary_funding || payment_would_exceed_old_framework_support_group_funding_component || payment_would_exceed_old_framework_whole_plan_funding_period_amount || payment_would_exceed_old_framework_support_group_funding_period_amount)) && ((!(payment_would_exceed_new_framework_flexible_total_funding_amount || payment_would_exceed_new_framework_flexible_funding_period_amount || payment_would_exceed_new_framework_stated_support_total_funding_amount || payment_would_exceed_new_framework_stated_support_period_amount || payment_would_exceed_old_framework_total_reasonable_and_necessary_funding || payment_would_exceed_old_framework_support_group_funding_component || payment_would_exceed_old_framework_whole_plan_funding_period_amount || payment_would_exceed_old_framework_support_group_funding_period_amount)) || s45_4_payment_limit_breach))
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_satisfying_assignment :
+    ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true := rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_s45_4_payment_limit_breach :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers true false false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_new_framework_flexible_total_funding_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false true false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_new_framework_flexible_funding_period_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_new_framework_stated_support_total_funding_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_new_framework_stated_support_period_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false false true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_old_framework_total_reasonable_and_necessary_funding :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_old_framework_support_group_funding_component :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_old_framework_whole_plan_funding_period_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_depends_on_payment_would_exceed_old_framework_support_group_funding_period_amount :
+    (ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_rejecting_assignment :
+    ndis_act_section_45_subsection_4_payment_limit_triggers false false false false false false false false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the five section 45(5) exceptions to the subsection (4) limit bar. The CEO-satisfaction conditions are abstract inputs; the crisis/emergency input includes the specified section 47A request route and the absence of either effective decision listed in paragraph (d). Paragraph (c) is gated by the section 45(6) exclusion.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_5_payment_limit_exception_grounds (s45_5_payment_limit_exception_applies ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support s45_6_reassessment_exclusion_applies qualifying_crisis_or_emergency_variation_request_has_no_effective_decision a_prescribed_rule_circumstance_exists : Bool) : Bool :=
+  (((!s45_5_payment_limit_exception_applies) || (ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation || ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat || (ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support && (!s45_6_reassessment_exclusion_applies)) || qualifying_crisis_or_emergency_variation_request_has_no_effective_decision || a_prescribed_rule_circumstance_exists)) && ((!(ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation || ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat || (ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support && (!s45_6_reassessment_exclusion_applies)) || qualifying_crisis_or_emergency_variation_request_has_no_effective_decision || a_prescribed_rule_circumstance_exists)) || s45_5_payment_limit_exception_applies))
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_satisfying_assignment :
+    ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true := rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_s45_5_payment_limit_exception_applies :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_s45_6_reassessment_exclusion_applies :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false true false false false = false) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_qualifying_crisis_or_emergency_variation_request_has_no_effective_decision :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_depends_on_a_prescribed_rule_circumstance_exists :
+    (ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false false = true) ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_rejecting_assignment :
+    ndis_act_section_45_subsection_5_payment_limit_exception_grounds false false false false false false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 45(6): the paragraph 45(5)(c) exception does not extend to a participant-requested reassessment that is not conducted because section 48A conditions are unsatisfied.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_6_reassessment_exclusion (s45_6_reassessment_exclusion_applies participant_has_requested_a_reassessment reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied : Bool) : Bool :=
+  (((!s45_6_reassessment_exclusion_applies) || (participant_has_requested_a_reassessment && reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied)) && ((!(participant_has_requested_a_reassessment && reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied)) || s45_6_reassessment_exclusion_applies))
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_satisfying_assignment :
+    ndis_act_section_45_subsection_6_reassessment_exclusion false false false = true := rfl
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_depends_on_s45_6_reassessment_exclusion_applies :
+    (ndis_act_section_45_subsection_6_reassessment_exclusion false false false = true) ∧
+      ndis_act_section_45_subsection_6_reassessment_exclusion true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_depends_on_participant_has_requested_a_reassessment :
+    (ndis_act_section_45_subsection_6_reassessment_exclusion false false true = true) ∧
+      ndis_act_section_45_subsection_6_reassessment_exclusion false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_depends_on_reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied :
+    (ndis_act_section_45_subsection_6_reassessment_exclusion false true false = true) ∧
+      ndis_act_section_45_subsection_6_reassessment_exclusion false true true = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_rejecting_assignment :
+    ndis_act_section_45_subsection_6_reassessment_exclusion false true true = false := rfl
+
+/- Reviewed on 2026-12-16. Combines the section 45(4) limit trigger with subsection (5): the payment bar applies when a listed limit would be exceeded and no subsection (5) exception applies. The section 45(4) and (5) component predicates separately preserve each trigger category.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00. -/
+def ndis_act_section_45_subsection_4_payment_bar_after_exceptions (s45_4_payment_bar_applies_after_s45_5 s45_4_payment_limit_breach s45_5_payment_limit_exception_applies : Bool) : Bool :=
+  (((!s45_4_payment_bar_applies_after_s45_5) || (s45_4_payment_limit_breach && (!s45_5_payment_limit_exception_applies))) && ((!(s45_4_payment_limit_breach && (!s45_5_payment_limit_exception_applies))) || s45_4_payment_bar_applies_after_s45_5))
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_satisfying_assignment :
+    ndis_act_section_45_subsection_4_payment_bar_after_exceptions false false false = true := rfl
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_depends_on_s45_4_payment_bar_applies_after_s45_5 :
+    (ndis_act_section_45_subsection_4_payment_bar_after_exceptions false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_bar_after_exceptions true false false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_depends_on_s45_4_payment_limit_breach :
+    (ndis_act_section_45_subsection_4_payment_bar_after_exceptions false false false = true) ∧
+      ndis_act_section_45_subsection_4_payment_bar_after_exceptions false true false = false := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_depends_on_s45_5_payment_limit_exception_applies :
+    (ndis_act_section_45_subsection_4_payment_bar_after_exceptions false true false = false) ∧
+      ndis_act_section_45_subsection_4_payment_bar_after_exceptions false true true = true := by constructor <;> rfl
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_rejecting_assignment :
+    ndis_act_section_45_subsection_4_payment_bar_after_exceptions false true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -28609,6 +28900,138 @@ theorem ndis_act_section_44_subsection_2a_nominee_applicability_input_assignment
 theorem ndis_act_section_44_subsection_2a_nominee_applicability_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem ndis_act_section_44_subsection_2a_nominee_applicability_truth_table_true_count : booleanTrueCount ndis_act_section_44_subsection_2a_nominee_applicability_truth_table = 16 := by decide
 theorem ndis_act_section_44_subsection_2a_nominee_applicability_truth_table_false_count : booleanFalseCount ndis_act_section_44_subsection_2a_nominee_applicability_truth_table = 16 := by decide
+
+def ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [s45_1_payment_duty_satisfied, amount_is_payable_under_the_scheme_for_a_participant_plan, payment_is_to_person_determined_by_ceo, rules_are_prescribed_for_s45_1b, payment_is_in_accordance_with_prescribed_rules, ceo_has_determined_payment_manner_when_no_rules_are_prescribed, payment_is_in_ceo_determined_manner] =>
+        ndis_act_section_45_subsection_1_payee_and_method_duty s45_1_payment_duty_satisfied amount_is_payable_under_the_scheme_for_a_participant_plan payment_is_to_person_determined_by_ceo rules_are_prescribed_for_s45_1b payment_is_in_accordance_with_prescribed_rules ceo_has_determined_payment_manner_when_no_rules_are_prescribed payment_is_in_ceo_determined_manner
+    | _ => false)
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table_row_count : ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table.length = 128 := by simp [ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table = 64 := by decide
+theorem ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_1_payee_and_method_duty_truth_table = 64 := by decide
+
+def ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45_3_amount_payable_after_bank_account_condition, amount_is_otherwise_payable, rules_prescribe_bank_account_nomination_for_this_amount, person_has_nominated_the_bank_account] =>
+        ndis_act_section_45_subsection_3_conditional_bank_account_payability s45_3_amount_payable_after_bank_account_condition amount_is_otherwise_payable rules_prescribe_bank_account_nomination_for_this_amount person_has_nominated_the_bank_account
+    | _ => false)
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table_row_count : ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table.length = 16 := by simp [ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table = 8 := by decide
+theorem ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3_conditional_bank_account_payability_truth_table = 8 := by decide
+
+def ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [s45_3a_payment_bar_applies, a_valid_section_45_3b_notice_applies_to_the_claim, required_information_was_not_given_by_the_current_deadline, section_45_3e_deeming_is_authorized, agency_exercises_section_45_3e_deeming_discretion] =>
+        ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar s45_3a_payment_bar_applies a_valid_section_45_3b_notice_applies_to_the_claim required_information_was_not_given_by_the_current_deadline section_45_3e_deeming_is_authorized agency_exercises_section_45_3e_deeming_discretion
+    | _ => false)
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table_row_count : ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table.length = 32 := by simp [ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table = 16 := by decide
+theorem ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar_truth_table = 16 := by decide
+
+def ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s45_3b_notice_conditions_satisfied, ceo_reasonably_requires_the_information_or_documents, notice_is_in_writing, ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy] =>
+        ndis_act_section_45_subsection_3b_3ba_information_notice_requirements s45_3b_notice_conditions_satisfied ceo_reasonably_requires_the_information_or_documents notice_is_in_writing ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy
+    | _ => false)
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table_row_count : ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table.length = 16 := by simp [ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table = 8 := by decide
+theorem ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3b_3ba_information_notice_requirements_truth_table = 8 := by decide
+
+def ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s45_3c_notice_period_requirement_satisfied, a_subsection_3b_notice_is_issued, specified_period_is_at_least_14_days] =>
+        ndis_act_section_45_subsection_3c_minimum_notice_period s45_3c_notice_period_requirement_satisfied a_subsection_3b_notice_is_issued specified_period_is_at_least_14_days
+    | _ => false)
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table_row_count : ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table.length = 8 := by simp [ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table = 4 := by decide
+theorem ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3c_minimum_notice_period_truth_table = 4 := by decide
+
+def ndis_act_section_45_subsection_3d_extension_conditions_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [s45_3d_extension_is_valid, an_extension_notice_is_given_to_the_person, extension_notice_is_in_writing, extension_notice_is_given_before_the_current_period_ends, new_deadline_is_later_than_the_current_deadline] =>
+        ndis_act_section_45_subsection_3d_extension_conditions s45_3d_extension_is_valid an_extension_notice_is_given_to_the_person extension_notice_is_in_writing extension_notice_is_given_before_the_current_period_ends new_deadline_is_later_than_the_current_deadline
+    | _ => false)
+theorem ndis_act_section_45_subsection_3d_extension_conditions_truth_table_row_count : ndis_act_section_45_subsection_3d_extension_conditions_truth_table.length = 32 := by simp [ndis_act_section_45_subsection_3d_extension_conditions_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3d_extension_conditions_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_45_subsection_3d_extension_conditions_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_45_subsection_3d_extension_conditions_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3d_extension_conditions_truth_table = 16 := by decide
+theorem ndis_act_section_45_subsection_3d_extension_conditions_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3d_extension_conditions_truth_table = 16 := by decide
+
+def ndis_act_section_45_subsection_3e_deeming_authority_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s45_3e_deeming_is_authorized, a_section_45a_claim_for_the_amount_exists, ceo_is_satisfied_treating_information_as_given_is_appropriate] =>
+        ndis_act_section_45_subsection_3e_deeming_authority s45_3e_deeming_is_authorized a_section_45a_claim_for_the_amount_exists ceo_is_satisfied_treating_information_as_given_is_appropriate
+    | _ => false)
+theorem ndis_act_section_45_subsection_3e_deeming_authority_truth_table_row_count : ndis_act_section_45_subsection_3e_deeming_authority_truth_table.length = 8 := by simp [ndis_act_section_45_subsection_3e_deeming_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_3e_deeming_authority_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_45_subsection_3e_deeming_authority_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_45_subsection_3e_deeming_authority_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_3e_deeming_authority_truth_table = 4 := by decide
+theorem ndis_act_section_45_subsection_3e_deeming_authority_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_3e_deeming_authority_truth_table = 4 := by decide
+
+def ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [s45_4_payment_limit_breach, payment_would_exceed_new_framework_flexible_total_funding_amount, payment_would_exceed_new_framework_flexible_funding_period_amount, payment_would_exceed_new_framework_stated_support_total_funding_amount, payment_would_exceed_new_framework_stated_support_period_amount, payment_would_exceed_old_framework_total_reasonable_and_necessary_funding, payment_would_exceed_old_framework_support_group_funding_component, payment_would_exceed_old_framework_whole_plan_funding_period_amount, payment_would_exceed_old_framework_support_group_funding_period_amount] =>
+        ndis_act_section_45_subsection_4_payment_limit_triggers s45_4_payment_limit_breach payment_would_exceed_new_framework_flexible_total_funding_amount payment_would_exceed_new_framework_flexible_funding_period_amount payment_would_exceed_new_framework_stated_support_total_funding_amount payment_would_exceed_new_framework_stated_support_period_amount payment_would_exceed_old_framework_total_reasonable_and_necessary_funding payment_would_exceed_old_framework_support_group_funding_component payment_would_exceed_old_framework_whole_plan_funding_period_amount payment_would_exceed_old_framework_support_group_funding_period_amount
+    | _ => false)
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table_row_count : ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table.length = 512 := by simp [ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table = 256 := by decide
+theorem ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_4_payment_limit_triggers_truth_table = 256 := by decide
+
+def ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [s45_5_payment_limit_exception_applies, ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation, ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat, ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support, s45_6_reassessment_exclusion_applies, qualifying_crisis_or_emergency_variation_request_has_no_effective_decision, a_prescribed_rule_circumstance_exists] =>
+        ndis_act_section_45_subsection_5_payment_limit_exception_grounds s45_5_payment_limit_exception_applies ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support s45_6_reassessment_exclusion_applies qualifying_crisis_or_emergency_variation_request_has_no_effective_decision a_prescribed_rule_circumstance_exists
+    | _ => false)
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table_row_count : ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table.length = 128 := by simp [ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table = 64 := by decide
+theorem ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_5_payment_limit_exception_grounds_truth_table = 64 := by decide
+
+def ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s45_6_reassessment_exclusion_applies, participant_has_requested_a_reassessment, reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied] =>
+        ndis_act_section_45_subsection_6_reassessment_exclusion s45_6_reassessment_exclusion_applies participant_has_requested_a_reassessment reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied
+    | _ => false)
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table_row_count : ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table.length = 8 := by simp [ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table = 4 := by decide
+theorem ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_6_reassessment_exclusion_truth_table = 4 := by decide
+
+def ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s45_4_payment_bar_applies_after_s45_5, s45_4_payment_limit_breach, s45_5_payment_limit_exception_applies] =>
+        ndis_act_section_45_subsection_4_payment_bar_after_exceptions s45_4_payment_bar_applies_after_s45_5 s45_4_payment_limit_breach s45_5_payment_limit_exception_applies
+    | _ => false)
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table_row_count : ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table.length = 8 := by simp [ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table, booleanAssignments_length]
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table_true_count : booleanTrueCount ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table = 4 := by decide
+theorem ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table_false_count : booleanFalseCount ndis_act_section_45_subsection_4_payment_bar_after_exceptions_truth_table = 4 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

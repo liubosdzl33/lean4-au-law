@@ -43157,6 +43157,889 @@
           }
         ]
       }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_1_payee_and_method_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "When an amount is payable for a participant plan, section 45(1) requires payment to the person determined by the CEO and compliance with prescribed payment rules, or, if none are prescribed, the CEO-determined manner. The amount-payable and manner details are abstract inputs; subsection (2) payment scheduling is not separately expanded.",
+      "boolean_inputs": [
+        "s45_1_payment_duty_satisfied",
+        "amount_is_payable_under_the_scheme_for_a_participant_plan",
+        "payment_is_to_person_determined_by_ceo",
+        "rules_are_prescribed_for_s45_1b",
+        "payment_is_in_accordance_with_prescribed_rules",
+        "ceo_has_determined_payment_manner_when_no_rules_are_prescribed",
+        "payment_is_in_ceo_determined_manner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_1_payment_duty_satisfied"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "amount_is_payable_under_the_scheme_for_a_participant_plan"
+                    }
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "payment_is_to_person_determined_by_ceo"
+                      },
+                      {
+                        "or": [
+                          {
+                            "and": [
+                              {
+                                "var": "rules_are_prescribed_for_s45_1b"
+                              },
+                              {
+                                "var": "payment_is_in_accordance_with_prescribed_rules"
+                              }
+                            ]
+                          },
+                          {
+                            "and": [
+                              {
+                                "not": {
+                                  "var": "rules_are_prescribed_for_s45_1b"
+                                }
+                              },
+                              {
+                                "var": "ceo_has_determined_payment_manner_when_no_rules_are_prescribed"
+                              },
+                              {
+                                "var": "payment_is_in_ceo_determined_manner"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "amount_is_payable_under_the_scheme_for_a_participant_plan"
+                      }
+                    },
+                    {
+                      "and": [
+                        {
+                          "var": "payment_is_to_person_determined_by_ceo"
+                        },
+                        {
+                          "or": [
+                            {
+                              "and": [
+                                {
+                                  "var": "rules_are_prescribed_for_s45_1b"
+                                },
+                                {
+                                  "var": "payment_is_in_accordance_with_prescribed_rules"
+                                }
+                              ]
+                            },
+                            {
+                              "and": [
+                                {
+                                  "not": {
+                                    "var": "rules_are_prescribed_for_s45_1b"
+                                  }
+                                },
+                                {
+                                  "var": "ceo_has_determined_payment_manner_when_no_rules_are_prescribed"
+                                },
+                                {
+                                  "var": "payment_is_in_ceo_determined_manner"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_1_payment_duty_satisfied"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3_conditional_bank_account_payability",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the conditional effect allowed by section 45(3): if a National Disability Insurance Scheme rule prescribes bank-account nomination as a precondition for this amount, the amount is not payable until nomination. Whether any particular rule prescribes that condition is an input; the Rules themselves are not modeled here.",
+      "boolean_inputs": [
+        "s45_3_amount_payable_after_bank_account_condition",
+        "amount_is_otherwise_payable",
+        "rules_prescribe_bank_account_nomination_for_this_amount",
+        "person_has_nominated_the_bank_account"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3_amount_payable_after_bank_account_condition"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "amount_is_otherwise_payable"
+                  },
+                  {
+                    "or": [
+                      {
+                        "not": {
+                          "var": "rules_prescribe_bank_account_nomination_for_this_amount"
+                        }
+                      },
+                      {
+                        "var": "person_has_nominated_the_bank_account"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "amount_is_otherwise_payable"
+                    },
+                    {
+                      "or": [
+                        {
+                          "not": {
+                            "var": "rules_prescribe_bank_account_nomination_for_this_amount"
+                          }
+                        },
+                        {
+                          "var": "person_has_nominated_the_bank_account"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3_amount_payable_after_bank_account_condition"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Section 45(3A) bars payment when information requested under a valid subsection (3B) notice is not given by the applicable deadline, unless the Agency lawfully exercises subsection (3E) discretion to treat the requirement as met. The deadline includes any valid extension. This predicate models the bar, not the separate section 45A claim rules.",
+      "boolean_inputs": [
+        "s45_3a_payment_bar_applies",
+        "a_valid_section_45_3b_notice_applies_to_the_claim",
+        "required_information_was_not_given_by_the_current_deadline",
+        "section_45_3e_deeming_is_authorized",
+        "agency_exercises_section_45_3e_deeming_discretion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3a_payment_bar_applies"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "a_valid_section_45_3b_notice_applies_to_the_claim"
+                  },
+                  {
+                    "var": "required_information_was_not_given_by_the_current_deadline"
+                  },
+                  {
+                    "or": [
+                      {
+                        "not": {
+                          "var": "section_45_3e_deeming_is_authorized"
+                        }
+                      },
+                      {
+                        "not": {
+                          "var": "agency_exercises_section_45_3e_deeming_discretion"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "a_valid_section_45_3b_notice_applies_to_the_claim"
+                    },
+                    {
+                      "var": "required_information_was_not_given_by_the_current_deadline"
+                    },
+                    {
+                      "or": [
+                        {
+                          "not": {
+                            "var": "section_45_3e_deeming_is_authorized"
+                          }
+                        },
+                        {
+                          "not": {
+                            "var": "agency_exercises_section_45_3e_deeming_discretion"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3a_payment_bar_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3b_3ba_information_notice_requirements",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the mandatory conditions for a valid further-information notice under sections 45(3B) and (3BA): the CEO reasonably requires the information, gives written notice, and is satisfied the requirement would not unreasonably interfere with or prejudice privacy.",
+      "boolean_inputs": [
+        "s45_3b_notice_conditions_satisfied",
+        "ceo_reasonably_requires_the_information_or_documents",
+        "notice_is_in_writing",
+        "ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3b_notice_conditions_satisfied"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "ceo_reasonably_requires_the_information_or_documents"
+                  },
+                  {
+                    "var": "notice_is_in_writing"
+                  },
+                  {
+                    "var": "ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "ceo_reasonably_requires_the_information_or_documents"
+                    },
+                    {
+                      "var": "notice_is_in_writing"
+                    },
+                    {
+                      "var": "ceo_is_satisfied_the_requirement_would_not_unreasonably_interfere_with_or_prejudice_privacy"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3b_notice_conditions_satisfied"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3c_minimum_notice_period",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45(3C): if a subsection (3B) notice is issued, its specified response period must be at least 14 days. The duration comparison is abstracted as a Boolean input.",
+      "boolean_inputs": [
+        "s45_3c_notice_period_requirement_satisfied",
+        "a_subsection_3b_notice_is_issued",
+        "specified_period_is_at_least_14_days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3c_notice_period_requirement_satisfied"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "a_subsection_3b_notice_is_issued"
+                    }
+                  },
+                  {
+                    "var": "specified_period_is_at_least_14_days"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "a_subsection_3b_notice_is_issued"
+                      }
+                    },
+                    {
+                      "var": "specified_period_is_at_least_14_days"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3c_notice_period_requirement_satisfied"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3d_extension_conditions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45(3D): a valid extension is given to the person in writing before the current period ends and extends that deadline. The subsection permits more than one extension; no numerical limit is imposed.",
+      "boolean_inputs": [
+        "s45_3d_extension_is_valid",
+        "an_extension_notice_is_given_to_the_person",
+        "extension_notice_is_in_writing",
+        "extension_notice_is_given_before_the_current_period_ends",
+        "new_deadline_is_later_than_the_current_deadline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3d_extension_is_valid"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "an_extension_notice_is_given_to_the_person"
+                  },
+                  {
+                    "var": "extension_notice_is_in_writing"
+                  },
+                  {
+                    "var": "extension_notice_is_given_before_the_current_period_ends"
+                  },
+                  {
+                    "var": "new_deadline_is_later_than_the_current_deadline"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "an_extension_notice_is_given_to_the_person"
+                    },
+                    {
+                      "var": "extension_notice_is_in_writing"
+                    },
+                    {
+                      "var": "extension_notice_is_given_before_the_current_period_ends"
+                    },
+                    {
+                      "var": "new_deadline_is_later_than_the_current_deadline"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3d_extension_is_valid"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_3e_deeming_authority",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the authority in section 45(3E) to treat a relevant claim as compliant when the CEO is satisfied that doing so is appropriate. The power does not depend on information actually having been given or given within time; the Agency still chooses whether to exercise it.",
+      "boolean_inputs": [
+        "s45_3e_deeming_is_authorized",
+        "a_section_45a_claim_for_the_amount_exists",
+        "ceo_is_satisfied_treating_information_as_given_is_appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_3e_deeming_is_authorized"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "a_section_45a_claim_for_the_amount_exists"
+                  },
+                  {
+                    "var": "ceo_is_satisfied_treating_information_as_given_is_appropriate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "a_section_45a_claim_for_the_amount_exists"
+                    },
+                    {
+                      "var": "ceo_is_satisfied_treating_information_as_given_is_appropriate"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_3e_deeming_is_authorized"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_4_payment_limit_triggers",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the eight distinct payment-limit outcomes in section 45(4)(a)-(c): new-framework flexible funding totals and periods, stated-support totals and periods, and old-framework plan totals, group components, whole-plan periods, and support-group periods. Each input includes whether its plan/funding-period scope applies and whether this payment would cause the statutory amount to be exceeded.",
+      "boolean_inputs": [
+        "s45_4_payment_limit_breach",
+        "payment_would_exceed_new_framework_flexible_total_funding_amount",
+        "payment_would_exceed_new_framework_flexible_funding_period_amount",
+        "payment_would_exceed_new_framework_stated_support_total_funding_amount",
+        "payment_would_exceed_new_framework_stated_support_period_amount",
+        "payment_would_exceed_old_framework_total_reasonable_and_necessary_funding",
+        "payment_would_exceed_old_framework_support_group_funding_component",
+        "payment_would_exceed_old_framework_whole_plan_funding_period_amount",
+        "payment_would_exceed_old_framework_support_group_funding_period_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_4_payment_limit_breach"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "payment_would_exceed_new_framework_flexible_total_funding_amount"
+                  },
+                  {
+                    "var": "payment_would_exceed_new_framework_flexible_funding_period_amount"
+                  },
+                  {
+                    "var": "payment_would_exceed_new_framework_stated_support_total_funding_amount"
+                  },
+                  {
+                    "var": "payment_would_exceed_new_framework_stated_support_period_amount"
+                  },
+                  {
+                    "var": "payment_would_exceed_old_framework_total_reasonable_and_necessary_funding"
+                  },
+                  {
+                    "var": "payment_would_exceed_old_framework_support_group_funding_component"
+                  },
+                  {
+                    "var": "payment_would_exceed_old_framework_whole_plan_funding_period_amount"
+                  },
+                  {
+                    "var": "payment_would_exceed_old_framework_support_group_funding_period_amount"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "payment_would_exceed_new_framework_flexible_total_funding_amount"
+                    },
+                    {
+                      "var": "payment_would_exceed_new_framework_flexible_funding_period_amount"
+                    },
+                    {
+                      "var": "payment_would_exceed_new_framework_stated_support_total_funding_amount"
+                    },
+                    {
+                      "var": "payment_would_exceed_new_framework_stated_support_period_amount"
+                    },
+                    {
+                      "var": "payment_would_exceed_old_framework_total_reasonable_and_necessary_funding"
+                    },
+                    {
+                      "var": "payment_would_exceed_old_framework_support_group_funding_component"
+                    },
+                    {
+                      "var": "payment_would_exceed_old_framework_whole_plan_funding_period_amount"
+                    },
+                    {
+                      "var": "payment_would_exceed_old_framework_support_group_funding_period_amount"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_4_payment_limit_breach"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_5_payment_limit_exception_grounds",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models the five section 45(5) exceptions to the subsection (4) limit bar. The CEO-satisfaction conditions are abstract inputs; the crisis/emergency input includes the specified section 47A request route and the absence of either effective decision listed in paragraph (d). Paragraph (c) is gated by the section 45(6) exclusion.",
+      "boolean_inputs": [
+        "s45_5_payment_limit_exception_applies",
+        "ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation",
+        "ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat",
+        "ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support",
+        "s45_6_reassessment_exclusion_applies",
+        "qualifying_crisis_or_emergency_variation_request_has_no_effective_decision",
+        "a_prescribed_rule_circumstance_exists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_5_payment_limit_exception_applies"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation"
+                  },
+                  {
+                    "var": "ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support"
+                      },
+                      {
+                        "not": {
+                          "var": "s45_6_reassessment_exclusion_applies"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "var": "qualifying_crisis_or_emergency_variation_request_has_no_effective_decision"
+                  },
+                  {
+                    "var": "a_prescribed_rule_circumstance_exists"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "ceo_satisfied_payment_overage_results_from_fraud_or_financial_exploitation"
+                    },
+                    {
+                      "var": "ceo_satisfied_payment_is_necessary_to_prevent_or_lessen_imminent_threat"
+                    },
+                    {
+                      "and": [
+                        {
+                          "var": "ceo_satisfied_participant_unable_to_request_due_to_impairment_or_lack_of_decision_support"
+                        },
+                        {
+                          "not": {
+                            "var": "s45_6_reassessment_exclusion_applies"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "var": "qualifying_crisis_or_emergency_variation_request_has_no_effective_decision"
+                    },
+                    {
+                      "var": "a_prescribed_rule_circumstance_exists"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_5_payment_limit_exception_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_6_reassessment_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Models section 45(6): the paragraph 45(5)(c) exception does not extend to a participant-requested reassessment that is not conducted because section 48A conditions are unsatisfied.",
+      "boolean_inputs": [
+        "s45_6_reassessment_exclusion_applies",
+        "participant_has_requested_a_reassessment",
+        "reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_6_reassessment_exclusion_applies"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "participant_has_requested_a_reassessment"
+                  },
+                  {
+                    "var": "reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "participant_has_requested_a_reassessment"
+                    },
+                    {
+                      "var": "reassessment_is_not_conducted_because_section_48a_conditions_are_not_satisfied"
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_6_reassessment_exclusion_applies"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ndis_act_section_45_subsection_4_payment_bar_after_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "45",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 45 Payment of amounts payable under the National Disability Insurance Scheme—general",
+      "provision_key": "v3:474be1e4d850b7a71840f14a29874e31bd23c138a5faec82a45bea8044133ea8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bea847a21d44ebaccdcdf8384d75b804a613f38362e80fb25c36aa50ffaba00",
+      "reviewed_on": "2026-12-16",
+      "review_note": "Combines the section 45(4) limit trigger with subsection (5): the payment bar applies when a listed limit would be exceeded and no subsection (5) exception applies. The section 45(4) and (5) component predicates separately preserve each trigger category.",
+      "boolean_inputs": [
+        "s45_4_payment_bar_applies_after_s45_5",
+        "s45_4_payment_limit_breach",
+        "s45_5_payment_limit_exception_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "s45_4_payment_bar_applies_after_s45_5"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "s45_4_payment_limit_breach"
+                  },
+                  {
+                    "not": {
+                      "var": "s45_5_payment_limit_exception_applies"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "s45_4_payment_limit_breach"
+                    },
+                    {
+                      "not": {
+                        "var": "s45_5_payment_limit_exception_applies"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "s45_4_payment_bar_applies_after_s45_5"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after NDIS Act section 44. The ledger covers 822 Commonwealth rule
-records across 251 title-section pairs, including Criminal Code sections
+checks after NDIS Act section 45. The ledger covers 833 Commonwealth rule
+records across 252 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other
 provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
@@ -12,12 +12,12 @@ date.
 
 ## Latest local section run
 
-Section 44 used the resident Qwen3 8B model on the RTX 3080. It processed the
-complete 3,876-character provision in 1.761 seconds (1,135 prompt and 141
-generated tokens); Ollama reported 0.136 seconds of model load time. The
-systemd proposal queue was active with zero restarts, Qwen3 remained at 100%
-GPU placement, and the GPU was idle after the proposal. The measured counters
-are a warm local run, not a cold-start or end-to-end law-review rate. Cached
+Section 45 used resident Qwen3 8B on the RTX 3080. It processed the complete
+6,380-character provision in 2.691 seconds (1,642 prompt and 229 generated
+tokens); Ollama reported 0.138 seconds of model-load time. The queue remained
+active with zero restarts and the model at 100% GPU placement. The latest
+hardware sample showed 5% utilization and 7,504 MiB in use. This is a warm
+local inference run, not a cold-start or end-to-end law-review rate. Cached
 prompt-token counts were unavailable.
 
 ## Earlier local section runs
@@ -51,10 +51,10 @@ generated tokens in 2.581 seconds; the section 33(2D)(b)-(e) proposal used
 and (7) proposal used 815 prompt and 190 generated tokens in 2.078 seconds;
 the complete section 36 proposal used 1,203 prompt and 194 generated tokens
 in 2.233 seconds.
-Local source and full-provision hashes regenerated all 822 records. The 38-job
-Lean build passed, and the axiom audit passed across 9,110 public declarations
+Local source and full-provision hashes regenerated all 833 records. The 38-job
+Lean build passed, and the axiom audit passed across 9,241 public declarations
 with only standard Lean dependencies. The bounded Commonwealth logic inventory
-contains 783 predicates and 93,392 assignments: 782 Lean tables cover 60,624
+contains 794 predicates and 94,288 assignments: 793 Lean tables cover 61,520
 rows, and the
 15-input Migration Act section 46
 table's 32,768 rows are enumerated in Python. Every predicate has both

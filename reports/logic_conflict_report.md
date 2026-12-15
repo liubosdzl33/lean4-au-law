@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot after NDIS Act section 44
+**Prepared:** 16 December 2026; current snapshot after NDIS Act section 45
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 822 source-reviewed
-Commonwealth rule records across 251 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 833 source-reviewed
+Commonwealth rule records across 252 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 783 predicates, Lean's kernel checks 782 exhaustive truth tables over
-60,624 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 794 predicates, Lean's kernel checks 793 exhaustive truth tables over
+61,520 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 93,392 assignments. Each predicate has at least one
+Together the tables cover 94,288 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -67,8 +67,15 @@ Its Qwen3 8B proposal used 1,135 prompt and 141 generated tokens in 1.761
 seconds, but collapsed the separate grounds into a broad prohibition; source
 review preserved the subsection-specific triggers. The NDIS Rules criteria,
 section 46 details, and downstream section 43 effects remain outside this
-slice. Local source and full-provision hashes regenerated all 822 records;
-the 38-job build passed and the axiom audit checked 9,110 public theorem
+slice. Section 45 adds eleven formulas over 896 assignments for payee and
+payment manner, the conditional bank-account rule, information-request
+deadlines and extensions, payment limits, and exceptions. Its Qwen3 8B draft
+treated 14 days as a fixed response period and omitted the privacy, extension,
+deeming, and most limit-exception rules; source review restored these
+conditions. A Lean witness composes the information bar with valid deeming and
+shows the section 48A exclusion removes the paragraph 45(5)(c) path. Local
+source and full-provision hashes regenerated all 833 records; the 38-job build
+passed and the axiom audit checked 9,241 public theorem
 declarations. This is an individual-rule sanity
 check plus selected compatibility witnesses. The section 42 witness shows
 that managing Agency funding can coexist with specifying the Agency as manager

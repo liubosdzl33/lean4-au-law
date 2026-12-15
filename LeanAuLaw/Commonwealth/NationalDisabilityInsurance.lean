@@ -782,6 +782,35 @@ theorem section_44_actor_specific_triggers_can_coexist_with_section_43_exception
         true true false false false = true := by
   decide
 
+theorem section_45_payment_rules_and_exceptions_compose :
+    ndis_act_section_45_subsection_1_payee_and_method_duty
+      true true true true true false false = true ∧
+      ndis_act_section_45_subsection_3_conditional_bank_account_payability
+        false true true false = true ∧
+      ndis_act_section_45_subsection_3b_3ba_information_notice_requirements
+        true true true true = true ∧
+      ndis_act_section_45_subsection_3c_minimum_notice_period
+        true true true = true ∧
+      ndis_act_section_45_subsection_3d_extension_conditions
+        true true true true true = true ∧
+      ndis_act_section_45_subsection_3e_deeming_authority
+        true true true = true ∧
+      ndis_act_section_45_subsection_3a_unmet_information_request_payment_bar
+        false true true true true = true ∧
+      ndis_act_section_45_subsection_4_payment_limit_triggers
+        true true false false false false false false false = true ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds
+        true false true false false false false = true ∧
+      ndis_act_section_45_subsection_4_payment_bar_after_exceptions
+        false true true = true ∧
+      ndis_act_section_45_subsection_6_reassessment_exclusion
+        true true true = true ∧
+      ndis_act_section_45_subsection_5_payment_limit_exception_grounds
+        false false false true true false false = true ∧
+      ndis_act_section_45_subsection_4_payment_bar_after_exceptions
+        true true false = true := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧

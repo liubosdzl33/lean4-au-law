@@ -1,0 +1,134 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "98",
+  "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+  "provision_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 455,
+      "sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a"
+    },
+    "98(1)": {
+      "start": 62,
+      "end": 210,
+      "sha256": "23455cb8308ba0fcffd49072184165c9df84e2d2790983e28efbdc5a751f253f"
+    },
+    "98(2)": {
+      "start": 88,
+      "end": 455,
+      "sha256": "e019c85fbf2e78086511e6d7e19ae289319d26099939f03772d9158268f1e6af"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_security_act_1991_s98_dsp_payability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "pensionRateWouldBeNil",
+        "nilMerelyBecauseSpecifiedSupplementElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pensionRateWouldBeNil"
+          },
+          {
+            "not": {
+              "var": "nilMerelyBecauseSpecifiedSupplementElectionInForce"
+            }
+          }
+        ]
+      },
+      "review_note": "Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act.",
+      "passage_ids": [
+        "98(1)",
+        "98(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_specified_election_in_force",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "election915A",
+        "election1061VA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "election915A"
+          },
+          {
+            "var": "election1061VA"
+          }
+        ]
+      },
+      "review_note": "Either an election under 915A(1) or one under 1061VA(1) must be in force.",
+      "passage_ids": [
+        "98(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_nil_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "solelyBecauseSpecifiedElection",
+        "specifiedElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "solelyBecauseSpecifiedElection"
+          },
+          {
+            "var": "specifiedElectionInForce"
+          }
+        ]
+      },
+      "review_note": "The nil rate must be merely because of a specified election in force.",
+      "passage_ids": [
+        "98(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_nil_rate_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nilRate",
+        "solelyBecauseSpecifiedElection",
+        "specifiedElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nilRate"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "solelyBecauseSpecifiedElection"
+                },
+                {
+                  "var": "specifiedElectionInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The nil-rate bar does not apply where the rate would be nil merely because of a specified election in force.",
+      "passage_ids": [
+        "98(1)",
+        "98(2)"
+      ]
+    }
+  ]
+}

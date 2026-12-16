@@ -1,0 +1,29 @@
+{
+  "updated_at_utc": "2026-12-16T12:33:54.223506+00:00",
+  "jobs_sha256": "11da073e5b3e05bb284b994d2f372e01dac1349796d0aafe86bdb3b44af818b4",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "evidence-relevance-55",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "63e8a1a8531639541d65497ba52ac51b12b400bce093d3cff35f0fc26999f65c"
+    },
+    {
+      "name": "evidence-admissibility-56",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9bb24a462c3cee33aaa11710180fcdcb1ae6d874f87e8322e192247a3e8eb64f"
+    },
+    {
+      "name": "evidence-provisional-57",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 367, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 334, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: further_evidence_admitted\n",
+      "failure_report": "reports/candidates/evidence_relevance/evidence-provisional-57.failure.json",
+      "failure_report_sha256": "cc4cf3d9c06458a46de7080ac97f2dafa7acdbf370ae599281c45a5df9996bb5"
+    },
+    {
+      "name": "evidence-inference-58",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "eec2b3b4aedde4656d66a381fc1dbfebdb431946d6e8776c58c3e254b643ea4a"
+    }
+  ]
+}

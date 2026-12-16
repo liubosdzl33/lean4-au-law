@@ -70,3 +70,7 @@ import LeanAuLaw.Commonwealth.AgePension
 import LeanAuLaw.Commonwealth.DisabilitySupport
 
 import LeanAuLaw.Commonwealth.PermanentBlindness
+
+import LeanAuLaw.Commonwealth.DisabilityPayability
+
+import LeanAuLaw.Commonwealth.EvidenceRelevance

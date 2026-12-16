@@ -1,5 +1,16 @@
 # Completion estimate and long-run operation
 
+The [Evidence Act relevance increment](EVIDENCE_RELEVANCE.md) adds six
+source-bound rules across sections 55–58. The ledger has 2,166 records across
+539 title-section pairs. The pinned-source audit matches 540 headings, with
+21,061 unmatched. National coverage remains incomplete.
+
+The [disability-payability increment](SOCIAL_SECURITY_S98.md) adds three
+net source-bound rules for section 98 and checks their interaction with
+qualification and multiple-entitlement screens. The ledger has 2,160
+records across 535 title-section pairs. The pinned-source audit matches 536
+headings, with 21,065 unmatched. National coverage remains incomplete.
+
 The [permanent-blindness increment](SOCIAL_SECURITY_S95.md) expands section
 95 residence and purpose rules, adding five net source-bound records. The
 ledger has 2,157 records across 535 title-section pairs. The pinned-source

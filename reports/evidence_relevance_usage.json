@@ -1,0 +1,128 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/evidence_relevance_drafts.json",
+      "sha256": "0f285d10d28074e1ea3b9619334b11f4cffb8a959886892bb558309c0d5b6671",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "evidence-relevance-55",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1473.99,
+                "prompt_sha256": "a34c3da6111e555c6e620d0833baa643543f08c05a8f55518ab06ba33e38dad2",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 306,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 133,
+                "load_duration_ns": 135288411
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "evidence-admissibility-56",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1728.78,
+                "prompt_sha256": "25cf33037ba4f8da357fbe99fb347fa238b44abbfbe4b366db3c50b54db18503",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 292,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 129703299
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "evidence-provisional-57",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1638.01,
+                "prompt_sha256": "15bbcfa5b831eeacceff2aee7efb381123ff74ece204443be9f91c3417b5b784",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 131,
+                "load_duration_ns": 138825515
+              },
+              "validation_error": "input does not affect the predicate: further_evidence_admitted"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1402.93,
+                "prompt_sha256": "6efdc0e5bcb566fd4bb3136092e57a271553b9e67a442cd9d57f4855ba8771e5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 517,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 129,
+                "load_duration_ns": 135263667
+              },
+              "validation_error": "input does not affect the predicate: further_evidence_admitted"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1638.86,
+                "prompt_sha256": "6efdc0e5bcb566fd4bb3136092e57a271553b9e67a442cd9d57f4855ba8771e5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 517,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 129,
+                "load_duration_ns": 131984638
+              },
+              "validation_error": "input does not affect the predicate: further_evidence_admitted"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "evidence-inference-58",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1465.4,
+                "prompt_sha256": "645c2d1f863badb65e88aaad011ee28293e38f2124d2951d0d0367c5a1f0d9d9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 310,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 134,
+                "load_duration_ns": 138133037
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 6,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 2304,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 808,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 9347.97,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "dsp-nil-98-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "focus": "1",
+      "task": "When does the nil-rate bar apply, accounting for subsection 2?"
+    },
+    {
+      "name": "dsp-nil-98-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "focus": "2",
+      "task": "When does the election exception apply?"
+    }
+  ]
+}

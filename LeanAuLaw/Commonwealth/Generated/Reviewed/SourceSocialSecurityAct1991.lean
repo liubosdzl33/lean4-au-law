@@ -4,24 +4,6 @@ set_option maxRecDepth 10000
 
 namespace LeanAuLaw.Commonwealth.Generated.ReviewedRules
 
-/- Reviewed on 2026-12-15. Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act.
-   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil.
-   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
-   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
-   Extracted provision SHA-256: 9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a. -/
-def social_security_act_1991_s98_dsp_payability (pensionRateWouldBeNil nilMerelyBecauseSpecifiedSupplementElectionInForce : Bool) : Bool :=
-  (pensionRateWouldBeNil && (!nilMerelyBecauseSpecifiedSupplementElectionInForce))
-theorem social_security_act_1991_s98_dsp_payability_satisfying_assignment :
-    social_security_act_1991_s98_dsp_payability true false = true := rfl
-theorem social_security_act_1991_s98_dsp_payability_depends_on_pensionRateWouldBeNil :
-    (social_security_act_1991_s98_dsp_payability false false = false) ∧
-      social_security_act_1991_s98_dsp_payability true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s98_dsp_payability_depends_on_nilMerelyBecauseSpecifiedSupplementElectionInForce :
-    (social_security_act_1991_s98_dsp_payability true false = true) ∧
-      social_security_act_1991_s98_dsp_payability true true = false := by constructor <;> rfl
-theorem social_security_act_1991_s98_dsp_payability_rejecting_assignment :
-    social_security_act_1991_s98_dsp_payability false false = false := rfl
-
 /- Reviewed on 2026-12-16. The general route requires pension age and a qualifying residence or specified prior-payment route. The historical route has its own dates and payment list.
    Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1).
    Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
@@ -1108,17 +1090,80 @@ theorem ssa_blind_purpose_exclusion_depends_on_broughtAboutForListedExemption :
 theorem ssa_blind_purpose_exclusion_rejecting_assignment :
     ssa_blind_purpose_exclusion false false = false := rfl
 
-def social_security_act_1991_s98_dsp_payability_truth_table : List Bool :=
-  (booleanAssignments 2).map (fun inputs =>
-    match inputs with
-    | [pensionRateWouldBeNil, nilMerelyBecauseSpecifiedSupplementElectionInForce] =>
-        social_security_act_1991_s98_dsp_payability pensionRateWouldBeNil nilMerelyBecauseSpecifiedSupplementElectionInForce
-    | _ => false)
-theorem social_security_act_1991_s98_dsp_payability_truth_table_row_count : social_security_act_1991_s98_dsp_payability_truth_table.length = 4 := by simp [social_security_act_1991_s98_dsp_payability_truth_table, booleanAssignments_length]
-theorem social_security_act_1991_s98_dsp_payability_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
-theorem social_security_act_1991_s98_dsp_payability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
-theorem social_security_act_1991_s98_dsp_payability_truth_table_true_count : booleanTrueCount social_security_act_1991_s98_dsp_payability_truth_table = 1 := by decide
-theorem social_security_act_1991_s98_dsp_payability_truth_table_false_count : booleanFalseCount social_security_act_1991_s98_dsp_payability_truth_table = 3 := by decide
+/- Reviewed on 2026-12-16. Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a. -/
+def social_security_act_1991_s98_dsp_payability (pensionRateWouldBeNil nilMerelyBecauseSpecifiedSupplementElectionInForce : Bool) : Bool :=
+  (pensionRateWouldBeNil && (!nilMerelyBecauseSpecifiedSupplementElectionInForce))
+theorem social_security_act_1991_s98_dsp_payability_satisfying_assignment :
+    social_security_act_1991_s98_dsp_payability true false = true := rfl
+theorem social_security_act_1991_s98_dsp_payability_depends_on_pensionRateWouldBeNil :
+    (social_security_act_1991_s98_dsp_payability false false = false) ∧
+      social_security_act_1991_s98_dsp_payability true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s98_dsp_payability_depends_on_nilMerelyBecauseSpecifiedSupplementElectionInForce :
+    (social_security_act_1991_s98_dsp_payability true false = true) ∧
+      social_security_act_1991_s98_dsp_payability true true = false := by constructor <;> rfl
+theorem social_security_act_1991_s98_dsp_payability_rejecting_assignment :
+    social_security_act_1991_s98_dsp_payability false false = false := rfl
+
+/- Reviewed on 2026-12-16. Either an election under 915A(1) or one under 1061VA(1) must be in force.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a. -/
+def ssa_dsp_specified_election_in_force (election915A election1061VA : Bool) : Bool :=
+  (election915A || election1061VA)
+theorem ssa_dsp_specified_election_in_force_satisfying_assignment :
+    ssa_dsp_specified_election_in_force false true = true := rfl
+theorem ssa_dsp_specified_election_in_force_depends_on_election915A :
+    (ssa_dsp_specified_election_in_force false false = false) ∧
+      ssa_dsp_specified_election_in_force true false = true := by constructor <;> rfl
+theorem ssa_dsp_specified_election_in_force_depends_on_election1061VA :
+    (ssa_dsp_specified_election_in_force false false = false) ∧
+      ssa_dsp_specified_election_in_force false true = true := by constructor <;> rfl
+theorem ssa_dsp_specified_election_in_force_rejecting_assignment :
+    ssa_dsp_specified_election_in_force false false = false := rfl
+
+/- Reviewed on 2026-12-16. The nil rate must be merely because of a specified election in force.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a. -/
+def ssa_dsp_nil_exception (solelyBecauseSpecifiedElection specifiedElectionInForce : Bool) : Bool :=
+  (solelyBecauseSpecifiedElection && specifiedElectionInForce)
+theorem ssa_dsp_nil_exception_satisfying_assignment :
+    ssa_dsp_nil_exception true true = true := rfl
+theorem ssa_dsp_nil_exception_depends_on_solelyBecauseSpecifiedElection :
+    (ssa_dsp_nil_exception false true = false) ∧
+      ssa_dsp_nil_exception true true = true := by constructor <;> rfl
+theorem ssa_dsp_nil_exception_depends_on_specifiedElectionInForce :
+    (ssa_dsp_nil_exception true false = false) ∧
+      ssa_dsp_nil_exception true true = true := by constructor <;> rfl
+theorem ssa_dsp_nil_exception_rejecting_assignment :
+    ssa_dsp_nil_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. The nil-rate bar does not apply where the rate would be nil merely because of a specified election in force.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a. -/
+def ssa_dsp_nil_rate_bar (nilRate solelyBecauseSpecifiedElection specifiedElectionInForce : Bool) : Bool :=
+  (nilRate && (!(solelyBecauseSpecifiedElection && specifiedElectionInForce)))
+theorem ssa_dsp_nil_rate_bar_satisfying_assignment :
+    ssa_dsp_nil_rate_bar true false false = true := rfl
+theorem ssa_dsp_nil_rate_bar_depends_on_nilRate :
+    (ssa_dsp_nil_rate_bar false false false = false) ∧
+      ssa_dsp_nil_rate_bar true false false = true := by constructor <;> rfl
+theorem ssa_dsp_nil_rate_bar_depends_on_solelyBecauseSpecifiedElection :
+    (ssa_dsp_nil_rate_bar true false true = true) ∧
+      ssa_dsp_nil_rate_bar true true true = false := by constructor <;> rfl
+theorem ssa_dsp_nil_rate_bar_depends_on_specifiedElectionInForce :
+    (ssa_dsp_nil_rate_bar true true false = true) ∧
+      ssa_dsp_nil_rate_bar true true true = false := by constructor <;> rfl
+theorem ssa_dsp_nil_rate_bar_rejecting_assignment :
+    ssa_dsp_nil_rate_bar false false false = false := rfl
 
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
@@ -1623,5 +1668,53 @@ theorem ssa_blind_purpose_exclusion_input_assignments_are_distinct : (booleanAss
 theorem ssa_blind_purpose_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ssa_blind_purpose_exclusion_truth_table_true_count : booleanTrueCount ssa_blind_purpose_exclusion_truth_table = 3 := by decide
 theorem ssa_blind_purpose_exclusion_truth_table_false_count : booleanFalseCount ssa_blind_purpose_exclusion_truth_table = 1 := by decide
+
+def social_security_act_1991_s98_dsp_payability_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pensionRateWouldBeNil, nilMerelyBecauseSpecifiedSupplementElectionInForce] =>
+        social_security_act_1991_s98_dsp_payability pensionRateWouldBeNil nilMerelyBecauseSpecifiedSupplementElectionInForce
+    | _ => false)
+theorem social_security_act_1991_s98_dsp_payability_truth_table_row_count : social_security_act_1991_s98_dsp_payability_truth_table.length = 4 := by simp [social_security_act_1991_s98_dsp_payability_truth_table, booleanAssignments_length]
+theorem social_security_act_1991_s98_dsp_payability_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_security_act_1991_s98_dsp_payability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_security_act_1991_s98_dsp_payability_truth_table_true_count : booleanTrueCount social_security_act_1991_s98_dsp_payability_truth_table = 1 := by decide
+theorem social_security_act_1991_s98_dsp_payability_truth_table_false_count : booleanFalseCount social_security_act_1991_s98_dsp_payability_truth_table = 3 := by decide
+
+def ssa_dsp_specified_election_in_force_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [election915A, election1061VA] =>
+        ssa_dsp_specified_election_in_force election915A election1061VA
+    | _ => false)
+theorem ssa_dsp_specified_election_in_force_truth_table_row_count : ssa_dsp_specified_election_in_force_truth_table.length = 4 := by simp [ssa_dsp_specified_election_in_force_truth_table, booleanAssignments_length]
+theorem ssa_dsp_specified_election_in_force_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_dsp_specified_election_in_force_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_dsp_specified_election_in_force_truth_table_true_count : booleanTrueCount ssa_dsp_specified_election_in_force_truth_table = 3 := by decide
+theorem ssa_dsp_specified_election_in_force_truth_table_false_count : booleanFalseCount ssa_dsp_specified_election_in_force_truth_table = 1 := by decide
+
+def ssa_dsp_nil_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [solelyBecauseSpecifiedElection, specifiedElectionInForce] =>
+        ssa_dsp_nil_exception solelyBecauseSpecifiedElection specifiedElectionInForce
+    | _ => false)
+theorem ssa_dsp_nil_exception_truth_table_row_count : ssa_dsp_nil_exception_truth_table.length = 4 := by simp [ssa_dsp_nil_exception_truth_table, booleanAssignments_length]
+theorem ssa_dsp_nil_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_dsp_nil_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_dsp_nil_exception_truth_table_true_count : booleanTrueCount ssa_dsp_nil_exception_truth_table = 1 := by decide
+theorem ssa_dsp_nil_exception_truth_table_false_count : booleanFalseCount ssa_dsp_nil_exception_truth_table = 3 := by decide
+
+def ssa_dsp_nil_rate_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nilRate, solelyBecauseSpecifiedElection, specifiedElectionInForce] =>
+        ssa_dsp_nil_rate_bar nilRate solelyBecauseSpecifiedElection specifiedElectionInForce
+    | _ => false)
+theorem ssa_dsp_nil_rate_bar_truth_table_row_count : ssa_dsp_nil_rate_bar_truth_table.length = 8 := by simp [ssa_dsp_nil_rate_bar_truth_table, booleanAssignments_length]
+theorem ssa_dsp_nil_rate_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_nil_rate_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_nil_rate_bar_truth_table_true_count : booleanTrueCount ssa_dsp_nil_rate_bar_truth_table = 3 := by decide
+theorem ssa_dsp_nil_rate_bar_truth_table_false_count : booleanFalseCount ssa_dsp_nil_rate_bar_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

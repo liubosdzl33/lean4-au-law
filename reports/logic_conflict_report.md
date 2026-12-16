@@ -1,9 +1,32 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the permanent-blindness review
+**Prepared:** 16 December 2026, after the Evidence Act relevance review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Evidence relevance
+
+The [relevance model](../docs/EVIDENCE_RELEVANCE.md) separates the
+hypothetical section 55 test, section 56 exclusions, and sections 57–58
+permissions. A protected topic alone does not establish relevance. Permission
+to make a provisional finding does not establish that the court made it.
+
+The [local comparisons](evidence_relevance_bindings.json) found 1/8, 0/4
+and 1/4 differences on the recorded domains. One draft failed validation.
+No statutory contradiction was established by these checks.
+
+## Disability payability
+
+The [section 98 model](../docs/SOCIAL_SECURITY_S98.md) separates the nil-rate
+exception from qualification and the section 103 multiple-entitlement bar.
+Lean checks equivalence with the existing section 98 screen and the section 44
+nil-rate structure. A specified election cannot remove an independent
+multiple-entitlement bar.
+
+The [local draft comparisons](dsp_nil_bindings.json) found 3/12 and 4/12
+differences under their recorded assumptions. No statutory contradiction
+was established by these checks.
 
 ## Permanent blindness
 
@@ -116,7 +139,7 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,157 source-bound records across 535 title-section
+The ledger contains 2,166 source-bound records across 539 title-section
 pairs. The current build and axiom audit are recorded in the
 [ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.

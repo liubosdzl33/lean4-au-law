@@ -1,0 +1,169 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/dsp_nil/dsp-nil-98-1.json",
+      "candidate_sha256": "d0b29c724e34359202ace05a16a8bfe2cb9980edf5c5949b7d5ae129083216c1",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "reviewed_rule": "ssa_dsp_nil_rate_bar",
+      "reviewed_formula_sha256": "f468bbaaee1016517ae4cac40aea5a519c97a63a73603886ed9516365aa6b23c",
+      "assumptions": "The draft states nil rate only. Solely means nil merely because of a specified election. Energy and pension denote elections under 915A(1) and 1061VA(1) in force.",
+      "assignments": 12,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nil": true,
+            "solely": true,
+            "energy": false,
+            "pension": true
+          },
+          "candidate_inputs": {
+            "disability_support_pension_rate_nil": true
+          },
+          "reviewed_inputs": {
+            "nilRate": true,
+            "solelyBecauseSpecifiedElection": true,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nil": true,
+            "solely": true,
+            "energy": true,
+            "pension": false
+          },
+          "candidate_inputs": {
+            "disability_support_pension_rate_nil": true
+          },
+          "reviewed_inputs": {
+            "nilRate": true,
+            "solelyBecauseSpecifiedElection": true,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nil": true,
+            "solely": true,
+            "energy": true,
+            "pension": true
+          },
+          "candidate_inputs": {
+            "disability_support_pension_rate_nil": true
+          },
+          "reviewed_inputs": {
+            "nilRate": true,
+            "solelyBecauseSpecifiedElection": true,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/dsp_nil/dsp-nil-98-2.json",
+      "candidate_sha256": "d9d42658141dcf2ce46557afa26d383475114ce5ec7c06d37d011987fe6fd4f7",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "reviewed_rule": "ssa_dsp_nil_exception",
+      "reviewed_formula_sha256": "552d067f0ad55534022b6ff034e93de220d6671342ca431cd8405873d7ace4ad",
+      "assumptions": "The exception requires nil merely because of a specified election in force. The draft has no separate sole-cause finding. A sole-cause finding implies nil rate.",
+      "assignments": 12,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nil": false,
+            "solely": false,
+            "energy": true,
+            "pension": true
+          },
+          "candidate_inputs": {
+            "election_915a_1_in_force": true,
+            "election_1061va_1_in_force": true,
+            "rate_would_be_nil": false
+          },
+          "reviewed_inputs": {
+            "solelyBecauseSpecifiedElection": false,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nil": true,
+            "solely": false,
+            "energy": false,
+            "pension": true
+          },
+          "candidate_inputs": {
+            "election_915a_1_in_force": false,
+            "election_1061va_1_in_force": true,
+            "rate_would_be_nil": true
+          },
+          "reviewed_inputs": {
+            "solelyBecauseSpecifiedElection": false,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nil": true,
+            "solely": false,
+            "energy": true,
+            "pension": false
+          },
+          "candidate_inputs": {
+            "election_915a_1_in_force": true,
+            "election_1061va_1_in_force": false,
+            "rate_would_be_nil": true
+          },
+          "reviewed_inputs": {
+            "solelyBecauseSpecifiedElection": false,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nil": true,
+            "solely": false,
+            "energy": true,
+            "pension": true
+          },
+          "candidate_inputs": {
+            "election_915a_1_in_force": true,
+            "election_1061va_1_in_force": true,
+            "rate_would_be_nil": true
+          },
+          "reviewed_inputs": {
+            "solelyBecauseSpecifiedElection": false,
+            "specifiedElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "632ff8e33bf494d9de04dffd4aa38341e4f2163984b417dad52be54c8340b130"
+}

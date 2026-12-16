@@ -32,3 +32,5 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/age_pension.json --output reports/age_pension_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/disability_support.json --output reports/disability_support_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/permanent_blindness.json --output reports/permanent_blindness_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/dsp_nil.json --output reports/dsp_nil_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/evidence_relevance.json --output reports/evidence_relevance_bindings.json --check

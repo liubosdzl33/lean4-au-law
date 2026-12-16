@@ -1,0 +1,86 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-relevance-55.json",
+      "candidate_sha256": "63e8a1a8531639541d65497ba52ac51b12b400bce093d3cff35f0fc26999f65c",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+      "reviewed_rule": "evidence_relevance",
+      "reviewed_formula_sha256": "76dd89391ecb358858385ccadc0f3c045bd660630522b9028a517148de29c1d2",
+      "assumptions": "Rational means a possible rational effect on the probability assessment if the evidence were accepted. Accepted means actual acceptance. Section 55 uses the hypothetical.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fact": true,
+            "accepted": false,
+            "rational": true
+          },
+          "candidate_inputs": {
+            "fact_in_issue": true,
+            "evidence_accepted": false,
+            "rational_effect": true
+          },
+          "reviewed_inputs": {
+            "couldRationallyAffectFactInIssueProbability": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-admissibility-56.json",
+      "candidate_sha256": "9bb24a462c3cee33aaa11710180fcdcb1ae6d874f87e8322e192247a3e8eb64f",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:349ab76a0f19ed8938ce1dd307fdb7ee6fa4f14911e78c9c7dfd265593f8ebd7",
+      "reviewed_rule": "evidence_admissible_under_56",
+      "reviewed_formula_sha256": "666e08ea637bb27e0ded53bde632e50e0496ec7991f6e310d2ee6d6080af7683",
+      "assumptions": "The exception flag means an applicable exclusion under the Act. Other statutory questions are supplied.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-inference-58.json",
+      "candidate_sha256": "eec2b3b4aedde4656d66a381fc1dbfebdb431946d6e8776c58c3e254b643ea4a",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:cf6ba07cd870cb2c2dd9696ef8c45986eec50a87e0b5a3759d4aa5eddbcb8f15",
+      "reviewed_rule": "evidence_document_inference_permission",
+      "reviewed_formula_sha256": "251f7c137a346cd28663fc3f8aa7f78dadb518f2044a9d9cabc1fc58a3bb63fe",
+      "assumptions": "The draft mentions a relevance question alone. The section 58 permission concerns a document or thing.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "question": true,
+            "document": false
+          },
+          "candidate_inputs": {
+            "question_relevance_arises": true
+          },
+          "reviewed_inputs": {
+            "relevanceQuestion": true,
+            "documentOrThing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "205a17d5138fc3edd1fb4ac2c13b6c4e8b74e05751586de5f1285b49a81e9cab"
+}

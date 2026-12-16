@@ -1053,34 +1053,6 @@
       "review_note": "Models only the section 60I(7) filing-acceptance prohibition within the scope in subsection (6): an application for a Part VII order in relation to a child made on or after 1 July 2008 is barred from acceptance for filing when neither a subsection (8) certificate is filed together with the application nor a valid subsection (8A) exemption is granted after the application. The last two inputs are legal-fact classifications: this rule does not decide certificate content or whether the subsection (8B)-(9) exemption grounds are established. A true result means only that the section 60I(7) filing bar applies; consistent with subsection (11), it does not mean proceedings or an order are invalid. The rule does not model other application requirements, court discretion, merits, or outcomes."
     },
     {
-      "id": "social_security_act_1991_s98_dsp_payability",
-      "kind": "reviewed_boolean_formula",
-      "source_key": "social-security-act-1991",
-      "provision": "98",
-      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil",
-      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
-      "extractor_version": 3,
-      "excerpt_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
-      "reviewed_on": "2026-12-15",
-      "boolean_inputs": [
-        "pensionRateWouldBeNil",
-        "nilMerelyBecauseSpecifiedSupplementElectionInForce"
-      ],
-      "formula": {
-        "and": [
-          {
-            "var": "pensionRateWouldBeNil"
-          },
-          {
-            "not": {
-              "var": "nilMerelyBecauseSpecifiedSupplementElectionInForce"
-            }
-          }
-        ]
-      },
-      "review_note": "Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act."
-    },
-    {
       "id": "evidence_act_1995_s135_discretionary_refusal_ground",
       "kind": "reviewed_boolean_formula",
       "source_key": "evidence-act-1995",
@@ -83052,6 +83024,284 @@
       "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (2)"
+    },
+    {
+      "id": "social_security_act_1991_s98_dsp_payability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act.",
+      "boolean_inputs": [
+        "pensionRateWouldBeNil",
+        "nilMerelyBecauseSpecifiedSupplementElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pensionRateWouldBeNil"
+          },
+          {
+            "not": {
+              "var": "nilMerelyBecauseSpecifiedSupplementElectionInForce"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "98",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil"
+    },
+    {
+      "id": "ssa_dsp_specified_election_in_force",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either an election under 915A(1) or one under 1061VA(1) must be in force.",
+      "boolean_inputs": [
+        "election915A",
+        "election1061VA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "election915A"
+          },
+          {
+            "var": "election1061VA"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "98",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_nil_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The nil rate must be merely because of a specified election in force.",
+      "boolean_inputs": [
+        "solelyBecauseSpecifiedElection",
+        "specifiedElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "solelyBecauseSpecifiedElection"
+          },
+          {
+            "var": "specifiedElectionInForce"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "98",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_nil_rate_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The nil-rate bar does not apply where the rate would be nil merely because of a specified election in force.",
+      "boolean_inputs": [
+        "nilRate",
+        "solelyBecauseSpecifiedElection",
+        "specifiedElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nilRate"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "solelyBecauseSpecifiedElection"
+                },
+                {
+                  "var": "specifiedElectionInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "98",
+      "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil / subsection (1)"
+    },
+    {
+      "id": "evidence_relevance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevance depends on whether the evidence, if accepted, could rationally affect the probability assessment of a fact in issue, directly or indirectly.",
+      "boolean_inputs": [
+        "couldRationallyAffectFactInIssueProbability"
+      ],
+      "formula": {
+        "var": "couldRationallyAffectFactInIssueProbability"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "55",
+      "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 55 Relevant evidence / subsection (1)"
+    },
+    {
+      "id": "evidence_relevance_listed_topic_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed topic alone cannot make evidence irrelevant. This protection does not itself establish relevance.",
+      "boolean_inputs": [
+        "credibilityOnly",
+        "otherAdmissibilityOnly",
+        "failureToAdduceOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "credibilityOnly"
+          },
+          {
+            "var": "otherAdmissibilityOnly"
+          },
+          {
+            "var": "failureToAdduceOnly"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "55",
+      "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 55 Relevant evidence / subsection (2)"
+    },
+    {
+      "id": "evidence_admissible_under_56",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant evidence is admissible subject to other provisions of the Act. The exclusion finding is supplied.",
+      "boolean_inputs": [
+        "relevant",
+        "otherwiseExcludedByAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevant"
+          },
+          {
+            "not": {
+              "var": "otherwiseExcludedByAct"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "56",
+      "provision_key": "v3:349ab76a0f19ed8938ce1dd307fdb7ee6fa4f14911e78c9c7dfd265593f8ebd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c01ba94720748a66295964d52905872bd8ee3094d8e61a2d75743648480eb0ca",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 56 Relevant evidence to be admissible / subsection (1)"
+    },
+    {
+      "id": "evidence_provisional_relevance_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may find relevance when it depends on another finding and that finding is reasonably open or will become reasonably open subject to later evidence.",
+      "boolean_inputs": [
+        "dependsOnAnotherFinding",
+        "reasonablyOpen",
+        "furtherEvidenceWillMakeReasonablyOpen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dependsOnAnotherFinding"
+          },
+          {
+            "or": [
+              {
+                "var": "reasonablyOpen"
+              },
+              {
+                "var": "furtherEvidenceWillMakeReasonablyOpen"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "57",
+      "provision_key": "v3:70d38999207d197746722549ccbdf0ccc971d16581fb6c9a0cb37efe65729f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 57 Provisional relevance / subsection (1)"
+    },
+    {
+      "id": "evidence_common_purpose_self_support_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified common-purpose finding, the court may use the evidence itself. The permission does not establish the common purpose.",
+      "boolean_inputs": [
+        "actEvidence",
+        "relevanceDependsOnCommonPurposeFinding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actEvidence"
+          },
+          {
+            "var": "relevanceDependsOnCommonPurposeFinding"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "57",
+      "provision_key": "v3:70d38999207d197746722549ccbdf0ccc971d16581fb6c9a0cb37efe65729f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 57 Provisional relevance / subsection (2)"
+    },
+    {
+      "id": "evidence_document_inference_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a relevance question about a document or thing, the court may examine it and draw reasonable inferences, including authenticity or identity.",
+      "boolean_inputs": [
+        "relevanceQuestion",
+        "documentOrThing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevanceQuestion"
+          },
+          {
+            "var": "documentOrThing"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "58",
+      "provision_key": "v3:cf6ba07cd870cb2c2dd9696ef8c45986eec50a87e0b5a3759d4aa5eddbcb8f15",
+      "extractor_version": 5,
+      "excerpt_sha256": "1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 58 Inferences as to relevance / subsection (1)"
     }
   ]
 }

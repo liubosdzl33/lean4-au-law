@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T12:29:55.608290+00:00",
+  "jobs_sha256": "68ca5576e9aee3a6fce9bb5c89683cccdec641bdbe3dab0ff9f8277721c28181",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "dsp-nil-98-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d0b29c724e34359202ace05a16a8bfe2cb9980edf5c5949b7d5ae129083216c1"
+    },
+    {
+      "name": "dsp-nil-98-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d9d42658141dcf2ce46557afa26d383475114ce5ec7c06d37d011987fe6fd4f7"
+    }
+  ]
+}

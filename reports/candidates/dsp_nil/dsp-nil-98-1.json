@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:29:49.025740+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "98",
+  "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil",
+  "extractor_version": 5,
+  "provision_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 211,
+    "sha256": "d42968efc8ad01aa84cdb2a12d7a8498078800c96a03272dc9063de66e2f0118"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the nil-rate bar apply, accounting for subsection 2?",
+  "usage": {
+    "elapsed_ms": 1326.87,
+    "prompt_sha256": "6cf969666445bb841f13e8b804a120c0693fb40e7d10dcef7202b6fd07002026",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 331,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 94,
+    "load_duration_ns": 130685633
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1326.87,
+        "prompt_sha256": "6cf969666445bb841f13e8b804a120c0693fb40e7d10dcef7202b6fd07002026",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 331,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 94,
+        "load_duration_ns": 130685633
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "nil_rate_bar_applies",
+    "meaning": "true means the disability support pension is not payable because the rate would be nil",
+    "inputs": [
+      "disability_support_pension_rate_nil"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "disability_support_pension_rate_nil",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "subsections not modeled",
+      "other conditions in subsection (2) not modeled"
+    ]
+  },
+  "formula": {
+    "var": "disability_support_pension_rate_nil"
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 210,
+    "sha256": "23455cb8308ba0fcffd49072184165c9df84e2d2790983e28efbdc5a751f253f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

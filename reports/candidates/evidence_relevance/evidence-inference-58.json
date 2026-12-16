@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:33:54.210978+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "58",
+  "provision_key": "v3:cf6ba07cd870cb2c2dd9696ef8c45986eec50a87e0b5a3759d4aa5eddbcb8f15",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 58 Inferences as to relevance",
+  "extractor_version": 5,
+  "provision_sha256": "1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed",
+  "focus": "1",
+  "focus_span": {
+    "start": 30,
+    "end": 230,
+    "sha256": "0e4e22ba4938d2497e2d029c771cb0585104365ea35a63417c3054782961acec"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court examine a document or thing for relevance?",
+  "usage": {
+    "elapsed_ms": 1465.4,
+    "prompt_sha256": "645c2d1f863badb65e88aaad011ee28293e38f2124d2951d0d0367c5a1f0d9d9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 310,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 134,
+    "load_duration_ns": 138133037
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1465.4,
+        "prompt_sha256": "645c2d1f863badb65e88aaad011ee28293e38f2124d2951d0d0367c5a1f0d9d9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 310,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 134,
+        "load_duration_ns": 138133037
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_examine_document",
+    "meaning": "true means the court is permitted to examine a document or thing for relevance",
+    "inputs": [
+      "question_relevance_arises"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "question_relevance_arises",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model what constitutes a 'reasonable inference'",
+      "does not model the scope of 'document or thing'",
+      "does not model the criteria for 'relevance'"
+    ]
+  },
+  "formula": {
+    "var": "question_relevance_arises"
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 229,
+    "sha256": "ce47c041ff4adf4ba86c59dd02bf8478114caf7478908a447f41a8e3f7694df1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

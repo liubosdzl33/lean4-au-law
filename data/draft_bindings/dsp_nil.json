@@ -1,0 +1,99 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/dsp_nil/dsp-nil-98-1.json",
+      "reviewed_rule": "ssa_dsp_nil_rate_bar",
+      "variables": [
+        "nil",
+        "solely",
+        "energy",
+        "pension"
+      ],
+      "candidate_bindings": {
+        "disability_support_pension_rate_nil": {
+          "var": "nil"
+        }
+      },
+      "reviewed_bindings": {
+        "nilRate": {
+          "var": "nil"
+        },
+        "solelyBecauseSpecifiedElection": {
+          "var": "solely"
+        },
+        "specifiedElectionInForce": {
+          "or": [
+            {
+              "var": "energy"
+            },
+            {
+              "var": "pension"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft states nil rate only. Solely means nil merely because of a specified election. Energy and pension denote elections under 915A(1) and 1061VA(1) in force.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "solely"
+            }
+          },
+          {
+            "var": "nil"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/dsp_nil/dsp-nil-98-2.json",
+      "reviewed_rule": "ssa_dsp_nil_exception",
+      "variables": [
+        "nil",
+        "solely",
+        "energy",
+        "pension"
+      ],
+      "candidate_bindings": {
+        "election_915a_1_in_force": {
+          "var": "energy"
+        },
+        "election_1061va_1_in_force": {
+          "var": "pension"
+        },
+        "rate_would_be_nil": {
+          "var": "nil"
+        }
+      },
+      "reviewed_bindings": {
+        "solelyBecauseSpecifiedElection": {
+          "var": "solely"
+        },
+        "specifiedElectionInForce": {
+          "or": [
+            {
+              "var": "energy"
+            },
+            {
+              "var": "pension"
+            }
+          ]
+        }
+      },
+      "assumptions": "The exception requires nil merely because of a specified election in force. The draft has no separate sole-cause finding. A sole-cause finding implies nil rate.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "solely"
+            }
+          },
+          {
+            "var": "nil"
+          }
+        ]
+      }
+    }
+  ]
+}

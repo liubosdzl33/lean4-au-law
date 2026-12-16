@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "evidence-relevance-55",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+      "focus": "1",
+      "task": "When is evidence relevant?"
+    },
+    {
+      "name": "evidence-admissibility-56",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:349ab76a0f19ed8938ce1dd307fdb7ee6fa4f14911e78c9c7dfd265593f8ebd7",
+      "focus": "1",
+      "task": "When does section 56 admit evidence?"
+    },
+    {
+      "name": "evidence-provisional-57",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:70d38999207d197746722549ccbdf0ccc971d16581fb6c9a0cb37efe65729f9b",
+      "focus": "1",
+      "task": "When may the court find provisional relevance?"
+    },
+    {
+      "name": "evidence-inference-58",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:cf6ba07cd870cb2c2dd9696ef8c45986eec50a87e0b5a3759d4aa5eddbcb8f15",
+      "focus": "1",
+      "task": "When may the court examine a document or thing for relevance?"
+    }
+  ]
+}

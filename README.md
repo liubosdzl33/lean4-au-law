@@ -3,6 +3,12 @@
 The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
 The Web3Jenks copy is retained for a possible later migration.
 
+Evidence Act relevance and provisional admissibility are documented in
+[`docs/EVIDENCE_RELEVANCE.md`](docs/EVIDENCE_RELEVANCE.md).
+
+Disability-support payment interactions are documented in
+[`docs/SOCIAL_SECURITY_S98.md`](docs/SOCIAL_SECURITY_S98.md).
+
 Permanent-blindness qualification is documented in
 [`docs/SOCIAL_SECURITY_S95.md`](docs/SOCIAL_SECURITY_S95.md).
 

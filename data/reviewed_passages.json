@@ -10907,6 +10907,27 @@
               "sha256": "cb72ca281ce71dc37d4b76879bae7330a9215bd15a389e1e489770bafb963d08"
             }
           }
+        },
+        "98": {
+          "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+          "text_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+          "passages": {
+            "98": {
+              "start": 0,
+              "end": 455,
+              "sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a"
+            },
+            "98(1)": {
+              "start": 62,
+              "end": 210,
+              "sha256": "23455cb8308ba0fcffd49072184165c9df84e2d2790983e28efbdc5a751f253f"
+            },
+            "98(2)": {
+              "start": 88,
+              "end": 455,
+              "sha256": "e019c85fbf2e78086511e6d7e19ae289319d26099939f03772d9158268f1e6af"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -11078,6 +11099,134 @@
         ],
         "ssa_blind_purpose_exclusion": [
           "95(2)"
+        ],
+        "social_security_act_1991_s98_dsp_payability": [
+          "98(1)",
+          "98(2)"
+        ],
+        "ssa_dsp_specified_election_in_force": [
+          "98(2)"
+        ],
+        "ssa_dsp_nil_exception": [
+          "98(2)"
+        ],
+        "ssa_dsp_nil_rate_bar": [
+          "98(1)",
+          "98(2)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "extractor_version": 5,
+      "provisions": {
+        "55": {
+          "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+          "text_sha256": "5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a",
+          "passages": {
+            "55": {
+              "start": 0,
+              "end": 453,
+              "sha256": "5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a"
+            },
+            "55(1)": {
+              "start": 21,
+              "end": 247,
+              "sha256": "e9d641300a9de2845d5d94dcf5647f13c3a7d27e64738c72722716100f360481"
+            },
+            "55(2)": {
+              "start": 248,
+              "end": 453,
+              "sha256": "311ae8a551e8326d9afa2b5dc038a74223d383eea587e294768e5440216737b0"
+            }
+          }
+        },
+        "56": {
+          "provision_key": "v3:349ab76a0f19ed8938ce1dd307fdb7ee6fa4f14911e78c9c7dfd265593f8ebd7",
+          "text_sha256": "c01ba94720748a66295964d52905872bd8ee3094d8e61a2d75743648480eb0ca",
+          "passages": {
+            "56": {
+              "start": 0,
+              "end": 229,
+              "sha256": "c01ba94720748a66295964d52905872bd8ee3094d8e61a2d75743648480eb0ca"
+            },
+            "56(1)": {
+              "start": 38,
+              "end": 158,
+              "sha256": "20a5ac6a5e80c69aad7822798e307bff6949e12f8c36295366849df17c3af1b0"
+            },
+            "56(2)": {
+              "start": 159,
+              "end": 229,
+              "sha256": "ca613e39194d8785a7438974ac4d25b82ec14650fb23098faf03021402ee489a"
+            }
+          }
+        },
+        "57": {
+          "provision_key": "v3:70d38999207d197746722549ccbdf0ccc971d16581fb6c9a0cb37efe65729f9b",
+          "text_sha256": "5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8",
+          "passages": {
+            "57": {
+              "start": 0,
+              "end": 853,
+              "sha256": "5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8"
+            },
+            "57(1)": {
+              "start": 25,
+              "end": 474,
+              "sha256": "94a05097b461da0be584b72613e6de5db2905f4e9397fb62250d33756c5caa0f"
+            },
+            "57(2)": {
+              "start": 475,
+              "end": 853,
+              "sha256": "fab95966b08886643a98f4314e2700c5e31ba35213a1413a72d37f9d4dbb0095"
+            }
+          }
+        },
+        "58": {
+          "provision_key": "v3:cf6ba07cd870cb2c2dd9696ef8c45986eec50a87e0b5a3759d4aa5eddbcb8f15",
+          "text_sha256": "1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed",
+          "passages": {
+            "58": {
+              "start": 0,
+              "end": 320,
+              "sha256": "1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed"
+            },
+            "58(1)": {
+              "start": 30,
+              "end": 229,
+              "sha256": "ce47c041ff4adf4ba86c59dd02bf8478114caf7478908a447f41a8e3f7694df1"
+            },
+            "58(2)": {
+              "start": 230,
+              "end": 320,
+              "sha256": "0b6c2945bfe8af29ff8910b53ce4ed26d8272a1638f9b930dc2a20c24e3ca33a"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "evidence_relevance": [
+          "55(1)"
+        ],
+        "evidence_relevance_listed_topic_protection": [
+          "55(2)"
+        ],
+        "evidence_admissible_under_56": [
+          "56(1)",
+          "56(2)"
+        ],
+        "evidence_provisional_relevance_permission": [
+          "57(1)"
+        ],
+        "evidence_common_purpose_self_support_permission": [
+          "57(2)"
+        ],
+        "evidence_document_inference_permission": [
+          "58(1)"
         ]
       }
     }

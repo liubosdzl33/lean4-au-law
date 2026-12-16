@@ -4423,6 +4423,117 @@ theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_g
 theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_rejecting_assignment :
     evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate true false = false := rfl
 
+/- Reviewed on 2026-12-16. Relevance depends on whether the evidence, if accepted, could rationally affect the probability assessment of a fact in issue, directly or indirectly.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 55 Relevant evidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a. -/
+def evidence_relevance (couldRationallyAffectFactInIssueProbability : Bool) : Bool :=
+  couldRationallyAffectFactInIssueProbability
+theorem evidence_relevance_satisfying_assignment :
+    evidence_relevance true = true := rfl
+theorem evidence_relevance_depends_on_couldRationallyAffectFactInIssueProbability :
+    (evidence_relevance false = false) ∧
+      evidence_relevance true = true := by constructor <;> rfl
+theorem evidence_relevance_rejecting_assignment :
+    evidence_relevance false = false := rfl
+
+/- Reviewed on 2026-12-16. A listed topic alone cannot make evidence irrelevant. This protection does not itself establish relevance.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 55 Relevant evidence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a. -/
+def evidence_relevance_listed_topic_protection (credibilityOnly otherAdmissibilityOnly failureToAdduceOnly : Bool) : Bool :=
+  (credibilityOnly || otherAdmissibilityOnly || failureToAdduceOnly)
+theorem evidence_relevance_listed_topic_protection_satisfying_assignment :
+    evidence_relevance_listed_topic_protection false false true = true := rfl
+theorem evidence_relevance_listed_topic_protection_depends_on_credibilityOnly :
+    (evidence_relevance_listed_topic_protection false false false = false) ∧
+      evidence_relevance_listed_topic_protection true false false = true := by constructor <;> rfl
+theorem evidence_relevance_listed_topic_protection_depends_on_otherAdmissibilityOnly :
+    (evidence_relevance_listed_topic_protection false false false = false) ∧
+      evidence_relevance_listed_topic_protection false true false = true := by constructor <;> rfl
+theorem evidence_relevance_listed_topic_protection_depends_on_failureToAdduceOnly :
+    (evidence_relevance_listed_topic_protection false false false = false) ∧
+      evidence_relevance_listed_topic_protection false false true = true := by constructor <;> rfl
+theorem evidence_relevance_listed_topic_protection_rejecting_assignment :
+    evidence_relevance_listed_topic_protection false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Relevant evidence is admissible subject to other provisions of the Act. The exclusion finding is supplied.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 56 Relevant evidence to be admissible / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: c01ba94720748a66295964d52905872bd8ee3094d8e61a2d75743648480eb0ca. -/
+def evidence_admissible_under_56 (relevant otherwiseExcludedByAct : Bool) : Bool :=
+  (relevant && (!otherwiseExcludedByAct))
+theorem evidence_admissible_under_56_satisfying_assignment :
+    evidence_admissible_under_56 true false = true := rfl
+theorem evidence_admissible_under_56_depends_on_relevant :
+    (evidence_admissible_under_56 false false = false) ∧
+      evidence_admissible_under_56 true false = true := by constructor <;> rfl
+theorem evidence_admissible_under_56_depends_on_otherwiseExcludedByAct :
+    (evidence_admissible_under_56 true false = true) ∧
+      evidence_admissible_under_56 true true = false := by constructor <;> rfl
+theorem evidence_admissible_under_56_rejecting_assignment :
+    evidence_admissible_under_56 false false = false := rfl
+
+/- Reviewed on 2026-12-16. The court may find relevance when it depends on another finding and that finding is reasonably open or will become reasonably open subject to later evidence.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 57 Provisional relevance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8. -/
+def evidence_provisional_relevance_permission (dependsOnAnotherFinding reasonablyOpen furtherEvidenceWillMakeReasonablyOpen : Bool) : Bool :=
+  (dependsOnAnotherFinding && (reasonablyOpen || furtherEvidenceWillMakeReasonablyOpen))
+theorem evidence_provisional_relevance_permission_satisfying_assignment :
+    evidence_provisional_relevance_permission true false true = true := rfl
+theorem evidence_provisional_relevance_permission_depends_on_dependsOnAnotherFinding :
+    (evidence_provisional_relevance_permission false false true = false) ∧
+      evidence_provisional_relevance_permission true false true = true := by constructor <;> rfl
+theorem evidence_provisional_relevance_permission_depends_on_reasonablyOpen :
+    (evidence_provisional_relevance_permission true false false = false) ∧
+      evidence_provisional_relevance_permission true true false = true := by constructor <;> rfl
+theorem evidence_provisional_relevance_permission_depends_on_furtherEvidenceWillMakeReasonablyOpen :
+    (evidence_provisional_relevance_permission true false false = false) ∧
+      evidence_provisional_relevance_permission true false true = true := by constructor <;> rfl
+theorem evidence_provisional_relevance_permission_rejecting_assignment :
+    evidence_provisional_relevance_permission false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For the specified common-purpose finding, the court may use the evidence itself. The permission does not establish the common purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 57 Provisional relevance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5df4e842c6c89c85db6e7d1fdc002e1f8522c9579bee4c7f81753756b3ba5dc8. -/
+def evidence_common_purpose_self_support_permission (actEvidence relevanceDependsOnCommonPurposeFinding : Bool) : Bool :=
+  (actEvidence && relevanceDependsOnCommonPurposeFinding)
+theorem evidence_common_purpose_self_support_permission_satisfying_assignment :
+    evidence_common_purpose_self_support_permission true true = true := rfl
+theorem evidence_common_purpose_self_support_permission_depends_on_actEvidence :
+    (evidence_common_purpose_self_support_permission false true = false) ∧
+      evidence_common_purpose_self_support_permission true true = true := by constructor <;> rfl
+theorem evidence_common_purpose_self_support_permission_depends_on_relevanceDependsOnCommonPurposeFinding :
+    (evidence_common_purpose_self_support_permission true false = false) ∧
+      evidence_common_purpose_self_support_permission true true = true := by constructor <;> rfl
+theorem evidence_common_purpose_self_support_permission_rejecting_assignment :
+    evidence_common_purpose_self_support_permission false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a relevance question about a document or thing, the court may examine it and draw reasonable inferences, including authenticity or identity.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 58 Inferences as to relevance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed. -/
+def evidence_document_inference_permission (relevanceQuestion documentOrThing : Bool) : Bool :=
+  (relevanceQuestion && documentOrThing)
+theorem evidence_document_inference_permission_satisfying_assignment :
+    evidence_document_inference_permission true true = true := rfl
+theorem evidence_document_inference_permission_depends_on_relevanceQuestion :
+    (evidence_document_inference_permission false true = false) ∧
+      evidence_document_inference_permission true true = true := by constructor <;> rfl
+theorem evidence_document_inference_permission_depends_on_documentOrThing :
+    (evidence_document_inference_permission true false = false) ∧
+      evidence_document_inference_permission true true = true := by constructor <;> rfl
+theorem evidence_document_inference_permission_rejecting_assignment :
+    evidence_document_inference_permission false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -6678,5 +6789,77 @@ theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_g
 theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_truth_table_true_count : booleanTrueCount evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_truth_table = 3 := by decide
 theorem evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_truth_table_false_count : booleanFalseCount evidence_act_1995_dictionary_s11_3_reputation_public_aspects_relevance_gate_truth_table = 1 := by decide
+
+def evidence_relevance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [couldRationallyAffectFactInIssueProbability] =>
+        evidence_relevance couldRationallyAffectFactInIssueProbability
+    | _ => false)
+theorem evidence_relevance_truth_table_row_count : evidence_relevance_truth_table.length = 2 := by simp [evidence_relevance_truth_table, booleanAssignments_length]
+theorem evidence_relevance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_relevance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_relevance_truth_table_true_count : booleanTrueCount evidence_relevance_truth_table = 1 := by decide
+theorem evidence_relevance_truth_table_false_count : booleanFalseCount evidence_relevance_truth_table = 1 := by decide
+
+def evidence_relevance_listed_topic_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [credibilityOnly, otherAdmissibilityOnly, failureToAdduceOnly] =>
+        evidence_relevance_listed_topic_protection credibilityOnly otherAdmissibilityOnly failureToAdduceOnly
+    | _ => false)
+theorem evidence_relevance_listed_topic_protection_truth_table_row_count : evidence_relevance_listed_topic_protection_truth_table.length = 8 := by simp [evidence_relevance_listed_topic_protection_truth_table, booleanAssignments_length]
+theorem evidence_relevance_listed_topic_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_relevance_listed_topic_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_relevance_listed_topic_protection_truth_table_true_count : booleanTrueCount evidence_relevance_listed_topic_protection_truth_table = 7 := by decide
+theorem evidence_relevance_listed_topic_protection_truth_table_false_count : booleanFalseCount evidence_relevance_listed_topic_protection_truth_table = 1 := by decide
+
+def evidence_admissible_under_56_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevant, otherwiseExcludedByAct] =>
+        evidence_admissible_under_56 relevant otherwiseExcludedByAct
+    | _ => false)
+theorem evidence_admissible_under_56_truth_table_row_count : evidence_admissible_under_56_truth_table.length = 4 := by simp [evidence_admissible_under_56_truth_table, booleanAssignments_length]
+theorem evidence_admissible_under_56_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_admissible_under_56_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_admissible_under_56_truth_table_true_count : booleanTrueCount evidence_admissible_under_56_truth_table = 1 := by decide
+theorem evidence_admissible_under_56_truth_table_false_count : booleanFalseCount evidence_admissible_under_56_truth_table = 3 := by decide
+
+def evidence_provisional_relevance_permission_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dependsOnAnotherFinding, reasonablyOpen, furtherEvidenceWillMakeReasonablyOpen] =>
+        evidence_provisional_relevance_permission dependsOnAnotherFinding reasonablyOpen furtherEvidenceWillMakeReasonablyOpen
+    | _ => false)
+theorem evidence_provisional_relevance_permission_truth_table_row_count : evidence_provisional_relevance_permission_truth_table.length = 8 := by simp [evidence_provisional_relevance_permission_truth_table, booleanAssignments_length]
+theorem evidence_provisional_relevance_permission_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_provisional_relevance_permission_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_provisional_relevance_permission_truth_table_true_count : booleanTrueCount evidence_provisional_relevance_permission_truth_table = 3 := by decide
+theorem evidence_provisional_relevance_permission_truth_table_false_count : booleanFalseCount evidence_provisional_relevance_permission_truth_table = 5 := by decide
+
+def evidence_common_purpose_self_support_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actEvidence, relevanceDependsOnCommonPurposeFinding] =>
+        evidence_common_purpose_self_support_permission actEvidence relevanceDependsOnCommonPurposeFinding
+    | _ => false)
+theorem evidence_common_purpose_self_support_permission_truth_table_row_count : evidence_common_purpose_self_support_permission_truth_table.length = 4 := by simp [evidence_common_purpose_self_support_permission_truth_table, booleanAssignments_length]
+theorem evidence_common_purpose_self_support_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_common_purpose_self_support_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_common_purpose_self_support_permission_truth_table_true_count : booleanTrueCount evidence_common_purpose_self_support_permission_truth_table = 1 := by decide
+theorem evidence_common_purpose_self_support_permission_truth_table_false_count : booleanFalseCount evidence_common_purpose_self_support_permission_truth_table = 3 := by decide
+
+def evidence_document_inference_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevanceQuestion, documentOrThing] =>
+        evidence_document_inference_permission relevanceQuestion documentOrThing
+    | _ => false)
+theorem evidence_document_inference_permission_truth_table_row_count : evidence_document_inference_permission_truth_table.length = 4 := by simp [evidence_document_inference_permission_truth_table, booleanAssignments_length]
+theorem evidence_document_inference_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_document_inference_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_document_inference_permission_truth_table_true_count : booleanTrueCount evidence_document_inference_permission_truth_table = 1 := by decide
+theorem evidence_document_inference_permission_truth_table_false_count : booleanFalseCount evidence_document_inference_permission_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

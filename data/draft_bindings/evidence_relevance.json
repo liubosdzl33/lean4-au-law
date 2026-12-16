@@ -1,0 +1,84 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-relevance-55.json",
+      "reviewed_rule": "evidence_relevance",
+      "variables": [
+        "fact",
+        "accepted",
+        "rational"
+      ],
+      "candidate_bindings": {
+        "fact_in_issue": {
+          "var": "fact"
+        },
+        "evidence_accepted": {
+          "var": "accepted"
+        },
+        "rational_effect": {
+          "var": "rational"
+        }
+      },
+      "reviewed_bindings": {
+        "couldRationallyAffectFactInIssueProbability": {
+          "and": [
+            {
+              "var": "fact"
+            },
+            {
+              "var": "rational"
+            }
+          ]
+        }
+      },
+      "assumptions": "Rational means a possible rational effect on the probability assessment if the evidence were accepted. Accepted means actual acceptance. Section 55 uses the hypothetical."
+    },
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-admissibility-56.json",
+      "reviewed_rule": "evidence_admissible_under_56",
+      "variables": [
+        "relevant",
+        "excluded"
+      ],
+      "candidate_bindings": {
+        "evidence_relevant": {
+          "var": "relevant"
+        },
+        "exception_applies": {
+          "var": "excluded"
+        }
+      },
+      "reviewed_bindings": {
+        "relevant": {
+          "var": "relevant"
+        },
+        "otherwiseExcludedByAct": {
+          "var": "excluded"
+        }
+      },
+      "assumptions": "The exception flag means an applicable exclusion under the Act. Other statutory questions are supplied."
+    },
+    {
+      "candidate": "reports/candidates/evidence_relevance/evidence-inference-58.json",
+      "reviewed_rule": "evidence_document_inference_permission",
+      "variables": [
+        "question",
+        "document"
+      ],
+      "candidate_bindings": {
+        "question_relevance_arises": {
+          "var": "question"
+        }
+      },
+      "reviewed_bindings": {
+        "relevanceQuestion": {
+          "var": "question"
+        },
+        "documentOrThing": {
+          "var": "document"
+        }
+      },
+      "assumptions": "The draft mentions a relevance question alone. The section 58 permission concerns a document or thing."
+    }
+  ]
+}

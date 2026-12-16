@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:29:55.594042+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "98",
+  "provision_key": "v3:83e244bcfbda5823eca4979a3b216bec48e6ba4ccbc797d4d2db0931b5275826",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 98 Disability support pension not payable if pension rate nil",
+  "extractor_version": 5,
+  "provision_sha256": "9c72ce3f7b235215394758cb958b814af95bd77f24ebf62256b5823dc4dfe19a",
+  "focus": "2",
+  "focus_span": {
+    "start": 211,
+    "end": 455,
+    "sha256": "7c74aa646f0c0271a5bce592d266eaffc45e2c852a3e99a8722cb4e63eb9a10a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the election exception apply?",
+  "usage": {
+    "elapsed_ms": 2765.32,
+    "prompt_sha256": "b027dce8c8142c6b610119feca37b766cf02fb30b4496311057592c6a4bc139f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 358,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 243,
+    "load_duration_ns": 130636448
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2765.32,
+        "prompt_sha256": "b027dce8c8142c6b610119feca37b766cf02fb30b4496311057592c6a4bc139f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 243,
+        "load_duration_ns": 130636448
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "election_exception_applies",
+    "meaning": "true means the election by the person under subsection 915A(1) or 1061VA(1) is in force and the person’s rate would be nil",
+    "inputs": [
+      "election_915a_1_in_force",
+      "election_1061va_1_in_force",
+      "rate_would_be_nil"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "election_915a_1_in_force",
+          "value": true
+        },
+        {
+          "input": "election_1061va_1_in_force",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "election_915a_1_in_force",
+          "value": true
+        },
+        {
+          "input": "rate_would_be_nil",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "election_1061va_1_in_force",
+          "value": true
+        },
+        {
+          "input": "rate_would_be_nil",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interaction between the election and the nil rate is not modeled",
+      "the absence of the election is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "election_915a_1_in_force"
+          },
+          {
+            "var": "election_1061va_1_in_force"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "election_915a_1_in_force"
+          },
+          {
+            "var": "rate_would_be_nil"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "election_1061va_1_in_force"
+          },
+          {
+            "var": "rate_would_be_nil"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 211,
+    "end": 455,
+    "sha256": "7c74aa646f0c0271a5bce592d266eaffc45e2c852a3e99a8722cb4e63eb9a10a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 4,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

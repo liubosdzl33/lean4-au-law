@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:33:40.208205+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "55",
+  "provision_key": "v3:deb0dbb6366c90468cc9e154d6fb994f41a04472586ad6f13a06a5c015103b4d",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 55 Relevant evidence",
+  "extractor_version": 5,
+  "provision_sha256": "5e21d64198e5ed3cdbbe2dbb6d021a0e1a089f319b4b0e958dbd4ade141df98a",
+  "focus": "1",
+  "focus_span": {
+    "start": 21,
+    "end": 248,
+    "sha256": "be465d8b107919f39019fab8c0f1897447bd0edcc4923fc978dc5fad98486959"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is evidence relevant?",
+  "usage": {
+    "elapsed_ms": 1473.99,
+    "prompt_sha256": "a34c3da6111e555c6e620d0833baa643543f08c05a8f55518ab06ba33e38dad2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 306,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 135288411
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1473.99,
+        "prompt_sha256": "a34c3da6111e555c6e620d0833baa643543f08c05a8f55518ab06ba33e38dad2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 306,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 135288411
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "evidence_relevant",
+    "meaning": "evidence is relevant if its acceptance could rationally affect the assessment of the probability of the existence of a fact in issue",
+    "inputs": [
+      "fact_in_issue",
+      "evidence_accepted",
+      "rational_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fact_in_issue",
+          "value": true
+        },
+        {
+          "input": "evidence_accepted",
+          "value": true
+        },
+        {
+          "input": "rational_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the rational effect must be assessed in context",
+      "the fact in issue must be clearly defined"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fact_in_issue"
+      },
+      {
+        "var": "evidence_accepted"
+      },
+      {
+        "var": "rational_effect"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 21,
+    "end": 247,
+    "sha256": "e9d641300a9de2845d5d94dcf5647f13c3a7d27e64738c72722716100f360481"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

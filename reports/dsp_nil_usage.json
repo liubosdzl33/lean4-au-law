@@ -1,0 +1,66 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/dsp_nil_drafts.json",
+      "sha256": "9991337cf7fba5feea3f4b0ac4deff2f2263810f143bde0d36211e12d10ccd05",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "dsp-nil-98-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1326.87,
+                "prompt_sha256": "6cf969666445bb841f13e8b804a120c0693fb40e7d10dcef7202b6fd07002026",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 331,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 94,
+                "load_duration_ns": 130685633
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "dsp-nil-98-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2765.32,
+                "prompt_sha256": "b027dce8c8142c6b610119feca37b766cf02fb30b4496311057592c6a4bc139f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 358,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 243,
+                "load_duration_ns": 130636448
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 2,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 689,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 337,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 4092.19,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

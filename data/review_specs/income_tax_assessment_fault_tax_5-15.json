@@ -1,0 +1,56 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "5-15",
+  "provision_key": "v3:e0e23b7491fb8024b1265ec83c6ac44dd94fbb70e9b05288813e04ec00465fab",
+  "provision_sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5-15": {
+      "start": 0,
+      "end": 867,
+      "sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_general_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "liableIncomeTaxOrShortfall",
+        "unpaidAfterDueTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liableIncomeTaxOrShortfall"
+          },
+          {
+            "var": "unpaidAfterDueTime"
+          }
+        ]
+      },
+      "review_note": "General interest charge applies to unpaid tax or shortfall interest after the due time.",
+      "passage_ids": [
+        "5-15"
+      ]
+    },
+    {
+      "id": "tax_general_interest_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "taxOrShortfallOrRelatedInterestUnpaidAtDayEnd"
+      ],
+      "formula": {
+        "var": "taxOrShortfallOrRelatedInterestUnpaidAtDayEnd"
+      },
+      "review_note": "The period runs from the beginning of the due day through the last day with a listed amount unpaid at day end.",
+      "passage_ids": [
+        "5-15"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "5.4",
+  "provision_key": "v3:2f6e9da4e7e40210e18b2a7c9c9fd2a2283e5e43bfabc1a790e5e8e7ac693660",
+  "provision_sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5.4": {
+      "start": 0,
+      "end": 724,
+      "sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae"
+    },
+    "5.4(1)": {
+      "start": 17,
+      "end": 268,
+      "sha256": "b7e32c7f78dc3948c688d89719927a90eb652894f01ffe0955ae670710ba92ea"
+    },
+    "5.4(2)": {
+      "start": 268,
+      "end": 497,
+      "sha256": "3715c4c93b13eeab3cee65646a77317fd809d3602adec18942180e65dd46f293"
+    },
+    "5.4(3)": {
+      "start": 497,
+      "end": 569,
+      "sha256": "f37c707f8bfe2e0dbf88f36a10126e12b7531f2949423f7dd85e4d055bf48b2a"
+    },
+    "5.4(4)": {
+      "start": 569,
+      "end": 724,
+      "sha256": "a4e573fe10621acb5844ea95fc134faaaac323f87f354f10009e7ccb6519d12c"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_reckless_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awareSubstantialCircumstanceRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareSubstantialCircumstanceRisk"
+          },
+          {
+            "var": "unjustifiableKnownCircumstances"
+          }
+        ]
+      },
+      "review_note": "Recklessness as to circumstance requires awareness of substantial risk and unjustifiability in the circumstances known.",
+      "passage_ids": [
+        "5.4(1)"
+      ]
+    },
+    {
+      "id": "code_reckless_result",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "awareSubstantialResultRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareSubstantialResultRisk"
+          },
+          {
+            "var": "unjustifiableKnownCircumstances"
+          }
+        ]
+      },
+      "review_note": "Recklessness as to result requires awareness of substantial risk and unjustifiability in the circumstances known.",
+      "passage_ids": [
+        "5.4(2)"
+      ]
+    },
+    {
+      "id": "code_reckless_fact",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "assessingUnjustifiability"
+      ],
+      "formula": {
+        "var": "assessingUnjustifiability"
+      },
+      "review_note": "Whether taking a risk is unjustifiable is a question of fact.",
+      "passage_ids": [
+        "5.4(3)"
+      ]
+    },
+    {
+      "id": "code_reckless_proof",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "intentionProved",
+        "knowledgeProved",
+        "recklessnessProved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "intentionProved"
+          },
+          {
+            "var": "knowledgeProved"
+          },
+          {
+            "var": "recklessnessProved"
+          }
+        ]
+      },
+      "review_note": "Proof of intention, knowledge or recklessness satisfies a recklessness fault element.",
+      "passage_ids": [
+        "5.4(4)"
+      ]
+    }
+  ]
+}

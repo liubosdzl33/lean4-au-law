@@ -1,0 +1,41 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "4-25",
+  "provision_key": "v3:34af03ba7f057ea9ae5662e3c8eca88b8cad95883722dc0639730d3bdc38854b",
+  "provision_sha256": "965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4-25": {
+      "start": 0,
+      "end": 594,
+      "sha256": "965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_basic_increase",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section119_10Applies",
+        "section392_35Applies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section119_10Applies"
+          },
+          {
+            "var": "section392_35Applies"
+          }
+        ]
+      },
+      "review_note": "The specified provisions may increase the basic liability calculated from taxable income.",
+      "passage_ids": [
+        "4-25"
+      ]
+    }
+  ]
+}

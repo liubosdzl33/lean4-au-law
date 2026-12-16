@@ -1,0 +1,156 @@
+{
+  "jobs": [
+    {
+      "name": "draft-eef46fa594de3171aa8a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:828b9a47742d916a4712ffdf10c4d4b9af45604a4300860ec2fe493737bc5507",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_eef46fa594de3171aa8a."
+    },
+    {
+      "name": "draft-1628b27eba29844125a3",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:e3a3f2de117206cab9f8e40958ef9edc43cd1e259b46c4aa89cf01a17abac4c0",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1628b27eba29844125a3."
+    },
+    {
+      "name": "draft-f8a4ff1b3535ff12fafb",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f8a4ff1b3535ff12fafb."
+    },
+    {
+      "name": "draft-864544dca0b4a1d9f1c2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:435b87997b4066d5c1705bee386d6263bdc28a84b63349cbf190e34ca79a9951",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_864544dca0b4a1d9f1c2."
+    },
+    {
+      "name": "draft-f9d82f856f140280baba",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f9d82f856f140280baba."
+    },
+    {
+      "name": "draft-17b19ef4c6e603f9e533",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_17b19ef4c6e603f9e533."
+    },
+    {
+      "name": "draft-18b01e261ab8d9c5d840",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_18b01e261ab8d9c5d840."
+    },
+    {
+      "name": "draft-c27902f25a8474753b07",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c61c533c98da9df148b86fa443785dc34178d777eab5623143e5b8bd8fb35181",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c27902f25a8474753b07."
+    },
+    {
+      "name": "draft-ba1943e301b27161275e",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a3b9d7a9de54b7996fb7e6e19ef1e4fccaaddcfa36bf678a9cf82997f42ddee4",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ba1943e301b27161275e."
+    },
+    {
+      "name": "draft-3aa71b2fff2fdbc595ab",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:8e9c163096bf7e49274f932a33c6c261a11197708c72662c3d10707fcfc5a838",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_3aa71b2fff2fdbc595ab."
+    },
+    {
+      "name": "draft-cb081f54b8c906cfcac5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:aad4e7591df062b3a37a0c7d6e6e2bccf191c236b83d5bd95f45349fa39c819b",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_cb081f54b8c906cfcac5."
+    },
+    {
+      "name": "draft-6fcd98cf289bde1da8c1",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:bc400d329c197b99af4865f0810b6628ee6afb214d13ce52299087473748eecb",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_6fcd98cf289bde1da8c1."
+    },
+    {
+      "name": "draft-fff9ee55ae8765926187",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ff1efa0cddc3c12d75246ec174adc0bbcb502ee22d361339d420298d4a6dad20",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fff9ee55ae8765926187."
+    },
+    {
+      "name": "draft-9b5fe742bee96a852cc0",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:c72de1f5e782be31dc311b67431f36b8de6994183853b85e5286c4258e6b2e62",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9b5fe742bee96a852cc0."
+    },
+    {
+      "name": "draft-677e9f1fa4987da31ece",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_677e9f1fa4987da31ece."
+    },
+    {
+      "name": "draft-6f309b2c3e63289e1dfc",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:939918e8efdf64112ba1a701886b46043031e10119ce12b0cb313d78aad97d90",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_6f309b2c3e63289e1dfc."
+    },
+    {
+      "name": "draft-4fad60251d2c165f72aa",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:39877db5e8c12ae8f7d2a27e388a987c6b421de46cb14d8277a6d1d55cc15c48",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4fad60251d2c165f72aa."
+    },
+    {
+      "name": "draft-2806943d50d9779ad39c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fd0961b09dff5c80a30bd446acbe6fbad214d96291f97a8c54bb7c9c2386e748",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2806943d50d9779ad39c."
+    },
+    {
+      "name": "draft-2a693cc3245db1efa244",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:517e7914a800a623a6143b1106dacadc0226f831d1308423c269857300cd0e1b",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2a693cc3245db1efa244."
+    },
+    {
+      "name": "draft-aacf523a57ffc52607b0",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aacf523a57ffc52607b0."
+    }
+  ],
+  "skipped": [
+    {
+      "item_id": "3944a55dc72e39df9ffc6eb53420db4da075351e39514f0bb62b013649511663",
+      "focus": "8",
+      "reason": "span exceeds model context limit"
+    }
+  ],
+  "offset": 0,
+  "total_jobs": 71,
+  "remaining_jobs": 51,
+  "limits": "Drafts are unreviewed. Review source context and cross-references before promotion.",
+  "worklist_sha256": "f285fd39d3b181df3f4e0989665b991562fff9dd892c7c596b1f021ae88df9ae"
+}

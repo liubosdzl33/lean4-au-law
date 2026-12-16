@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "107A",
+  "provision_key": "v3:2371884c4cfc55770a45b51b7600a9dc990ae9c4a84df54993ea26e3b4336499",
+  "provision_sha256": "c2cd688467abbc9622dde860eba9f9900df406b7e3eb1de46801870b5aff3ad8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "107A": {
+      "start": 0,
+      "end": 494,
+      "sha256": "c2cd688467abbc9622dde860eba9f9900df406b7e3eb1de46801870b5aff3ad8"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_previous_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncomplianceOccurred"
+      ],
+      "formula": {
+        "var": "noncomplianceOccurred"
+      },
+      "review_note": "Possible noncompliance may include an instance at any time, including for a previous visa.",
+      "passage_ids": [
+        "107A"
+      ]
+    }
+  ]
+}

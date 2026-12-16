@@ -1,0 +1,112 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66C",
+  "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+  "provision_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66C": {
+      "start": 0,
+      "end": 770,
+      "sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182"
+    },
+    "66C(1)": {
+      "start": 53,
+      "end": 152,
+      "sha256": "395f371ea0cbe115485aebb204e49489587798f57618e76ccc4c843c7de0c993"
+    },
+    "66C(2)": {
+      "start": 152,
+      "end": 770,
+      "sha256": "0d8dbd77145b245a777f84bcb7bfb972a8203d49792e0fec0d11769a3654d2a0"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parent_primary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentOfChild",
+        "subjectToDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentOfChild"
+          },
+          {
+            "var": "subjectToDivision"
+          }
+        ]
+      },
+      "review_note": "Parents have the primary duty to maintain the child subject to the Division.",
+      "passage_ids": [
+        "66C(1)"
+      ]
+    },
+    {
+      "id": "family_parent_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentDuty"
+      ],
+      "formula": {
+        "var": "parentDuty"
+      },
+      "review_note": "The duty has priority over commitments except those necessary for the parent or other persons the parent must maintain.",
+      "passage_ids": [
+        "66C(2)"
+      ]
+    },
+    {
+      "id": "family_parent_priority_peer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentDuty",
+        "otherChildOrPersonDuty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDuty"
+          },
+          {
+            "var": "otherChildOrPersonDuty"
+          }
+        ]
+      },
+      "review_note": "The duty is not lower in priority than the parent’s duty to maintain another child or person.",
+      "passage_ids": [
+        "66C(2)"
+      ]
+    },
+    {
+      "id": "family_parent_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentDuty",
+        "otherPersonDutyOrIncomeTestedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDuty"
+          },
+          {
+            "var": "otherPersonDutyOrIncomeTestedBenefit"
+          }
+        ]
+      },
+      "review_note": "Another person’s duty or an income-tested benefit does not affect the parent’s duty.",
+      "passage_ids": [
+        "66C(2)"
+      ]
+    }
+  ]
+}

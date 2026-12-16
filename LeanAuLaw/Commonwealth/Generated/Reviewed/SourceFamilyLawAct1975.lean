@@ -2059,6 +2059,435 @@ theorem family_retain_pending_exception_depends_on_reasonableAsPerceived :
 theorem family_retain_pending_exception_rejecting_assignment :
     family_retain_pending_exception false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The specified circumstances apply to a carrier under an existing parenting order, subject to reasonable excuse.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1. -/
+def family_carrier_ordered_elements (coveredOrderInForce captainOwnerOrCharterer servedCompliantDeclaration declarationWithinSevenDays permitsDeparture destinationOutside withCarerOrConsent qualifyingCourtOrder : Bool) : Bool :=
+  (coveredOrderInForce && captainOwnerOrCharterer && servedCompliantDeclaration && declarationWithinSevenDays && permitsDeparture && destinationOutside && (!(withCarerOrConsent || qualifyingCourtOrder)))
+theorem family_carrier_ordered_elements_satisfying_assignment :
+    family_carrier_ordered_elements true true true true true true false false = true := rfl
+theorem family_carrier_ordered_elements_depends_on_coveredOrderInForce :
+    (family_carrier_ordered_elements false true true true true true false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_captainOwnerOrCharterer :
+    (family_carrier_ordered_elements true false true true true true false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_servedCompliantDeclaration :
+    (family_carrier_ordered_elements true true false true true true false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_declarationWithinSevenDays :
+    (family_carrier_ordered_elements true true true false true true false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_permitsDeparture :
+    (family_carrier_ordered_elements true true true true false true false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_destinationOutside :
+    (family_carrier_ordered_elements true true true true true false false false = false) ∧
+      family_carrier_ordered_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_withCarerOrConsent :
+    (family_carrier_ordered_elements true true true true true true false false = true) ∧
+      family_carrier_ordered_elements true true true true true true true false = false := by constructor <;> rfl
+theorem family_carrier_ordered_elements_depends_on_qualifyingCourtOrder :
+    (family_carrier_ordered_elements true true true true true true false false = true) ∧
+      family_carrier_ordered_elements true true true true true true false true = false := by constructor <;> rfl
+theorem family_carrier_ordered_elements_rejecting_assignment :
+    family_carrier_ordered_elements false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A reasonable excuse disapplies subsection (1).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1. -/
+def family_carrier_ordered_excuse (reasonableExcuse : Bool) : Bool :=
+  reasonableExcuse
+theorem family_carrier_ordered_excuse_satisfying_assignment :
+    family_carrier_ordered_excuse true = true := rfl
+theorem family_carrier_ordered_excuse_depends_on_reasonableExcuse :
+    (family_carrier_ordered_excuse false = false) ∧
+      family_carrier_ordered_excuse true = true := by constructor <;> rfl
+theorem family_carrier_ordered_excuse_rejecting_assignment :
+    family_carrier_ordered_excuse false = false := rfl
+
+/- Reviewed on 2026-12-17. The declaration must contain the order particulars and prescribed matters.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1. -/
+def family_carrier_ordered_declaration (orderParticulars childNameBirth partiesNames orderTerms otherPrescribedMatters : Bool) : Bool :=
+  (orderParticulars && childNameBirth && partiesNames && orderTerms && otherPrescribedMatters)
+theorem family_carrier_ordered_declaration_satisfying_assignment :
+    family_carrier_ordered_declaration true true true true true = true := rfl
+theorem family_carrier_ordered_declaration_depends_on_orderParticulars :
+    (family_carrier_ordered_declaration false true true true true = false) ∧
+      family_carrier_ordered_declaration true true true true true = true := by constructor <;> rfl
+theorem family_carrier_ordered_declaration_depends_on_childNameBirth :
+    (family_carrier_ordered_declaration true false true true true = false) ∧
+      family_carrier_ordered_declaration true true true true true = true := by constructor <;> rfl
+theorem family_carrier_ordered_declaration_depends_on_partiesNames :
+    (family_carrier_ordered_declaration true true false true true = false) ∧
+      family_carrier_ordered_declaration true true true true true = true := by constructor <;> rfl
+theorem family_carrier_ordered_declaration_depends_on_orderTerms :
+    (family_carrier_ordered_declaration true true true false true = false) ∧
+      family_carrier_ordered_declaration true true true true true = true := by constructor <;> rfl
+theorem family_carrier_ordered_declaration_depends_on_otherPrescribedMatters :
+    (family_carrier_ordered_declaration true true true true false = false) ∧
+      family_carrier_ordered_declaration true true true true true = true := by constructor <;> rfl
+theorem family_carrier_ordered_declaration_rejecting_assignment :
+    family_carrier_ordered_declaration false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified circumstances apply while covered proceedings are pending, subject to reasonable excuse.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808. -/
+def family_carrier_pending_elements (coveredProceedingsPending captainOwnerOrCharterer servedCompliantDeclaration declarationWithinSevenDays permitsDeparture destinationOutside withCarerOrConsent qualifyingCourtOrder : Bool) : Bool :=
+  (coveredProceedingsPending && captainOwnerOrCharterer && servedCompliantDeclaration && declarationWithinSevenDays && permitsDeparture && destinationOutside && (!(withCarerOrConsent || qualifyingCourtOrder)))
+theorem family_carrier_pending_elements_satisfying_assignment :
+    family_carrier_pending_elements true true true true true true false false = true := rfl
+theorem family_carrier_pending_elements_depends_on_coveredProceedingsPending :
+    (family_carrier_pending_elements false true true true true true false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_captainOwnerOrCharterer :
+    (family_carrier_pending_elements true false true true true true false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_servedCompliantDeclaration :
+    (family_carrier_pending_elements true true false true true true false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_declarationWithinSevenDays :
+    (family_carrier_pending_elements true true true false true true false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_permitsDeparture :
+    (family_carrier_pending_elements true true true true false true false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_destinationOutside :
+    (family_carrier_pending_elements true true true true true false false false = false) ∧
+      family_carrier_pending_elements true true true true true true false false = true := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_withCarerOrConsent :
+    (family_carrier_pending_elements true true true true true true false false = true) ∧
+      family_carrier_pending_elements true true true true true true true false = false := by constructor <;> rfl
+theorem family_carrier_pending_elements_depends_on_qualifyingCourtOrder :
+    (family_carrier_pending_elements true true true true true true false false = true) ∧
+      family_carrier_pending_elements true true true true true true false true = false := by constructor <;> rfl
+theorem family_carrier_pending_elements_rejecting_assignment :
+    family_carrier_pending_elements false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A reasonable excuse disapplies subsection (1).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808. -/
+def family_carrier_pending_excuse (reasonableExcuse : Bool) : Bool :=
+  reasonableExcuse
+theorem family_carrier_pending_excuse_satisfying_assignment :
+    family_carrier_pending_excuse true = true := rfl
+theorem family_carrier_pending_excuse_depends_on_reasonableExcuse :
+    (family_carrier_pending_excuse false = false) ∧
+      family_carrier_pending_excuse true = true := by constructor <;> rfl
+theorem family_carrier_pending_excuse_rejecting_assignment :
+    family_carrier_pending_excuse false = false := rfl
+
+/- Reviewed on 2026-12-17. The declaration requires the listed particulars and a statement that proceedings are pending.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808. -/
+def family_carrier_pending_declaration (proceedingParticulars childNameBirth partiesNames courtNatureDate appealDetailsIfApplicable pendingAtDeclaration otherPrescribedMatters : Bool) : Bool :=
+  (proceedingParticulars && childNameBirth && partiesNames && courtNatureDate && appealDetailsIfApplicable && pendingAtDeclaration && otherPrescribedMatters)
+theorem family_carrier_pending_declaration_satisfying_assignment :
+    family_carrier_pending_declaration true true true true true true true = true := rfl
+theorem family_carrier_pending_declaration_depends_on_proceedingParticulars :
+    (family_carrier_pending_declaration false true true true true true true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_childNameBirth :
+    (family_carrier_pending_declaration true false true true true true true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_partiesNames :
+    (family_carrier_pending_declaration true true false true true true true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_courtNatureDate :
+    (family_carrier_pending_declaration true true true false true true true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_appealDetailsIfApplicable :
+    (family_carrier_pending_declaration true true true true false true true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_pendingAtDeclaration :
+    (family_carrier_pending_declaration true true true true true false true = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_depends_on_otherPrescribedMatters :
+    (family_carrier_pending_declaration true true true true true true false = false) ∧
+      family_carrier_pending_declaration true true true true true true true = true := by constructor <;> rfl
+theorem family_carrier_pending_declaration_rejecting_assignment :
+    family_carrier_pending_declaration false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified recipients may be served by registered post at their principal place of business.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc. -/
+def family_carrier_postal_service (registeredPost addressedToPrincipalBusiness ownerChartererOrOwnerAgent : Bool) : Bool :=
+  (registeredPost && addressedToPrincipalBusiness && ownerChartererOrOwnerAgent)
+theorem family_carrier_postal_service_satisfying_assignment :
+    family_carrier_postal_service true true true = true := rfl
+theorem family_carrier_postal_service_depends_on_registeredPost :
+    (family_carrier_postal_service false true true = false) ∧
+      family_carrier_postal_service true true true = true := by constructor <;> rfl
+theorem family_carrier_postal_service_depends_on_addressedToPrincipalBusiness :
+    (family_carrier_postal_service true false true = false) ∧
+      family_carrier_postal_service true true true = true := by constructor <;> rfl
+theorem family_carrier_postal_service_depends_on_ownerChartererOrOwnerAgent :
+    (family_carrier_postal_service true true false = false) ∧
+      family_carrier_postal_service true true true = true := by constructor <;> rfl
+theorem family_carrier_postal_service_rejecting_assignment :
+    family_carrier_postal_service false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Covered persons are protected from civil and criminal liability for good-faith compliance.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc. -/
+def family_carrier_good_faith (coveredCarrierOrOwnerAgent goodFaith purposeComplying65ZAorB : Bool) : Bool :=
+  (coveredCarrierOrOwnerAgent && goodFaith && purposeComplying65ZAorB)
+theorem family_carrier_good_faith_satisfying_assignment :
+    family_carrier_good_faith true true true = true := rfl
+theorem family_carrier_good_faith_depends_on_coveredCarrierOrOwnerAgent :
+    (family_carrier_good_faith false true true = false) ∧
+      family_carrier_good_faith true true true = true := by constructor <;> rfl
+theorem family_carrier_good_faith_depends_on_goodFaith :
+    (family_carrier_good_faith true false true = false) ∧
+      family_carrier_good_faith true true true = true := by constructor <;> rfl
+theorem family_carrier_good_faith_depends_on_purposeComplying65ZAorB :
+    (family_carrier_good_faith true true false = false) ∧
+      family_carrier_good_faith true true true = true := by constructor <;> rfl
+theorem family_carrier_good_faith_rejecting_assignment :
+    family_carrier_good_faith false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Other prosecution and conviction are possible, but this subsection does not impose double punishment.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc. -/
+def family_carrier_no_double_punishment (sameActOrOmission offenceUnderCarrierAndOtherLaw : Bool) : Bool :=
+  (sameActOrOmission && offenceUnderCarrierAndOtherLaw)
+theorem family_carrier_no_double_punishment_satisfying_assignment :
+    family_carrier_no_double_punishment true true = true := rfl
+theorem family_carrier_no_double_punishment_depends_on_sameActOrOmission :
+    (family_carrier_no_double_punishment false true = false) ∧
+      family_carrier_no_double_punishment true true = true := by constructor <;> rfl
+theorem family_carrier_no_double_punishment_depends_on_offenceUnderCarrierAndOtherLaw :
+    (family_carrier_no_double_punishment true false = false) ∧
+      family_carrier_no_double_punishment true true = true := by constructor <;> rfl
+theorem family_carrier_no_double_punishment_rejecting_assignment :
+    family_carrier_no_double_punishment false false = false := rfl
+
+/- Reviewed on 2026-12-17. Parents have the primary duty to maintain the child subject to the Division.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182. -/
+def family_parent_primary (parentOfChild subjectToDivision : Bool) : Bool :=
+  (parentOfChild && subjectToDivision)
+theorem family_parent_primary_satisfying_assignment :
+    family_parent_primary true true = true := rfl
+theorem family_parent_primary_depends_on_parentOfChild :
+    (family_parent_primary false true = false) ∧
+      family_parent_primary true true = true := by constructor <;> rfl
+theorem family_parent_primary_depends_on_subjectToDivision :
+    (family_parent_primary true false = false) ∧
+      family_parent_primary true true = true := by constructor <;> rfl
+theorem family_parent_primary_rejecting_assignment :
+    family_parent_primary false false = false := rfl
+
+/- Reviewed on 2026-12-17. The duty has priority over commitments except those necessary for the parent or other persons the parent must maintain.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182. -/
+def family_parent_priority (parentDuty : Bool) : Bool :=
+  parentDuty
+theorem family_parent_priority_satisfying_assignment :
+    family_parent_priority true = true := rfl
+theorem family_parent_priority_depends_on_parentDuty :
+    (family_parent_priority false = false) ∧
+      family_parent_priority true = true := by constructor <;> rfl
+theorem family_parent_priority_rejecting_assignment :
+    family_parent_priority false = false := rfl
+
+/- Reviewed on 2026-12-17. The duty is not lower in priority than the parent’s duty to maintain another child or person.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182. -/
+def family_parent_priority_peer (parentDuty otherChildOrPersonDuty : Bool) : Bool :=
+  (parentDuty && otherChildOrPersonDuty)
+theorem family_parent_priority_peer_satisfying_assignment :
+    family_parent_priority_peer true true = true := rfl
+theorem family_parent_priority_peer_depends_on_parentDuty :
+    (family_parent_priority_peer false true = false) ∧
+      family_parent_priority_peer true true = true := by constructor <;> rfl
+theorem family_parent_priority_peer_depends_on_otherChildOrPersonDuty :
+    (family_parent_priority_peer true false = false) ∧
+      family_parent_priority_peer true true = true := by constructor <;> rfl
+theorem family_parent_priority_peer_rejecting_assignment :
+    family_parent_priority_peer false false = false := rfl
+
+/- Reviewed on 2026-12-17. Another person’s duty or an income-tested benefit does not affect the parent’s duty.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182. -/
+def family_parent_independent (parentDuty otherPersonDutyOrIncomeTestedBenefit : Bool) : Bool :=
+  (parentDuty && otherPersonDutyOrIncomeTestedBenefit)
+theorem family_parent_independent_satisfying_assignment :
+    family_parent_independent true true = true := rfl
+theorem family_parent_independent_depends_on_parentDuty :
+    (family_parent_independent false true = false) ∧
+      family_parent_independent true true = true := by constructor <;> rfl
+theorem family_parent_independent_depends_on_otherPersonDutyOrIncomeTestedBenefit :
+    (family_parent_independent true false = false) ∧
+      family_parent_independent true true = true := by constructor <;> rfl
+theorem family_parent_independent_rejecting_assignment :
+    family_parent_independent false false = false := rfl
+
+/- Reviewed on 2026-12-17. A step-parent has a duty only if the court determines it proper under section 66M, subject to the Division.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66D Principles—when step ‑ parents have a duty to maintain / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60. -/
+def family_step_parent_duty (stepParent properOrderUnder66M : Bool) : Bool :=
+  (stepParent && properOrderUnder66M)
+theorem family_step_parent_duty_satisfying_assignment :
+    family_step_parent_duty true true = true := rfl
+theorem family_step_parent_duty_depends_on_stepParent :
+    (family_step_parent_duty false true = false) ∧
+      family_step_parent_duty true true = true := by constructor <;> rfl
+theorem family_step_parent_duty_depends_on_properOrderUnder66M :
+    (family_step_parent_duty true false = false) ∧
+      family_step_parent_duty true true = true := by constructor <;> rfl
+theorem family_step_parent_duty_rejecting_assignment :
+    family_step_parent_duty false false = false := rfl
+
+/- Reviewed on 2026-12-17. A step-parent duty is secondary and does not derogate from the parents’ primary duty.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66D Principles—when step ‑ parents have a duty to maintain / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60. -/
+def family_step_secondary (stepParentDuty : Bool) : Bool :=
+  stepParentDuty
+theorem family_step_secondary_satisfying_assignment :
+    family_step_secondary true = true := rfl
+theorem family_step_secondary_depends_on_stepParentDuty :
+    (family_step_secondary false = false) ∧
+      family_step_secondary true = true := by constructor <;> rfl
+theorem family_step_secondary_rejecting_assignment :
+    family_step_secondary false = false := rfl
+
+/- Reviewed on 2026-12-17. The court must not make, revive or vary the order where a proper administrative assessment application could be made.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816. -/
+def family_maintenance_bar (coveredCourt makeReviveOrVary properAdministrativeAssessmentPossible : Bool) : Bool :=
+  (coveredCourt && makeReviveOrVary && properAdministrativeAssessmentPossible)
+theorem family_maintenance_bar_satisfying_assignment :
+    family_maintenance_bar true true true = true := rfl
+theorem family_maintenance_bar_depends_on_coveredCourt :
+    (family_maintenance_bar false true true = false) ∧
+      family_maintenance_bar true true true = true := by constructor <;> rfl
+theorem family_maintenance_bar_depends_on_makeReviveOrVary :
+    (family_maintenance_bar true false true = false) ∧
+      family_maintenance_bar true true true = true := by constructor <;> rfl
+theorem family_maintenance_bar_depends_on_properAdministrativeAssessmentPossible :
+    (family_maintenance_bar true true false = false) ∧
+      family_maintenance_bar true true true = true := by constructor <;> rfl
+theorem family_maintenance_bar_rejecting_assignment :
+    family_maintenance_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The bar applies whether or not an administrative application was actually made.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816. -/
+def family_maintenance_actual_application (properAdministrativeAssessmentPossible : Bool) : Bool :=
+  properAdministrativeAssessmentPossible
+theorem family_maintenance_actual_application_satisfying_assignment :
+    family_maintenance_actual_application true = true := rfl
+theorem family_maintenance_actual_application_depends_on_properAdministrativeAssessmentPossible :
+    (family_maintenance_actual_application false = false) ∧
+      family_maintenance_actual_application true = true := by constructor <;> rfl
+theorem family_maintenance_actual_application_rejecting_assignment :
+    family_maintenance_actual_application false = false := rfl
+
+/- Reviewed on 2026-12-17. The section does not apply to proceedings under the specified regulations.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816. -/
+def family_maintenance_bar_exception (proceedingsUnder110or111ARegulations : Bool) : Bool :=
+  proceedingsUnder110or111ARegulations
+theorem family_maintenance_bar_exception_satisfying_assignment :
+    family_maintenance_bar_exception true = true := rfl
+theorem family_maintenance_bar_exception_depends_on_proceedingsUnder110or111ARegulations :
+    (family_maintenance_bar_exception false = false) ∧
+      family_maintenance_bar_exception true = true := by constructor <;> rfl
+theorem family_maintenance_bar_exception_rejecting_assignment :
+    family_maintenance_bar_exception false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed persons may apply unless subsection (2) applies.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66F Who may apply for a child maintenance order / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04. -/
+def family_maintenance_applicant (childWelfareCare parent child grandparent concernedWithCareWelfareDevelopment : Bool) : Bool :=
+  ((!childWelfareCare) && (parent || child || grandparent || concernedWithCareWelfareDevelopment))
+theorem family_maintenance_applicant_satisfying_assignment :
+    family_maintenance_applicant false false false false true = true := rfl
+theorem family_maintenance_applicant_depends_on_childWelfareCare :
+    (family_maintenance_applicant false false false false true = true) ∧
+      family_maintenance_applicant true false false false true = false := by constructor <;> rfl
+theorem family_maintenance_applicant_depends_on_parent :
+    (family_maintenance_applicant false false false false false = false) ∧
+      family_maintenance_applicant false true false false false = true := by constructor <;> rfl
+theorem family_maintenance_applicant_depends_on_child :
+    (family_maintenance_applicant false false false false false = false) ∧
+      family_maintenance_applicant false false true false false = true := by constructor <;> rfl
+theorem family_maintenance_applicant_depends_on_grandparent :
+    (family_maintenance_applicant false false false false false = false) ∧
+      family_maintenance_applicant false false false true false = true := by constructor <;> rfl
+theorem family_maintenance_applicant_depends_on_concernedWithCareWelfareDevelopment :
+    (family_maintenance_applicant false false false false false = false) ∧
+      family_maintenance_applicant false false false false true = true := by constructor <;> rfl
+theorem family_maintenance_applicant_rejecting_assignment :
+    family_maintenance_applicant false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a child under the specified welfare care, only the listed applicants may apply.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66F Who may apply for a child maintenance order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04. -/
+def family_maintenance_welfare_applicant (childWelfareCare child dailyCareParent dailyCareRelative relevantChildWelfareOfficer : Bool) : Bool :=
+  (childWelfareCare && (child || dailyCareParent || dailyCareRelative || relevantChildWelfareOfficer))
+theorem family_maintenance_welfare_applicant_satisfying_assignment :
+    family_maintenance_welfare_applicant true false false false true = true := rfl
+theorem family_maintenance_welfare_applicant_depends_on_childWelfareCare :
+    (family_maintenance_welfare_applicant false false false false true = false) ∧
+      family_maintenance_welfare_applicant true false false false true = true := by constructor <;> rfl
+theorem family_maintenance_welfare_applicant_depends_on_child :
+    (family_maintenance_welfare_applicant true false false false false = false) ∧
+      family_maintenance_welfare_applicant true true false false false = true := by constructor <;> rfl
+theorem family_maintenance_welfare_applicant_depends_on_dailyCareParent :
+    (family_maintenance_welfare_applicant true false false false false = false) ∧
+      family_maintenance_welfare_applicant true false true false false = true := by constructor <;> rfl
+theorem family_maintenance_welfare_applicant_depends_on_dailyCareRelative :
+    (family_maintenance_welfare_applicant true false false false false = false) ∧
+      family_maintenance_welfare_applicant true false false true false = true := by constructor <;> rfl
+theorem family_maintenance_welfare_applicant_depends_on_relevantChildWelfareOfficer :
+    (family_maintenance_welfare_applicant true false false false false = false) ∧
+      family_maintenance_welfare_applicant true false false false true = true := by constructor <;> rfl
+theorem family_maintenance_welfare_applicant_rejecting_assignment :
+    family_maintenance_welfare_applicant false false false false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -3318,5 +3747,245 @@ theorem family_retain_pending_exception_input_assignments_are_distinct : (boolea
 theorem family_retain_pending_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem family_retain_pending_exception_truth_table_true_count : booleanTrueCount family_retain_pending_exception_truth_table = 1 := by decide
 theorem family_retain_pending_exception_truth_table_false_count : booleanFalseCount family_retain_pending_exception_truth_table = 7 := by decide
+
+def family_carrier_ordered_elements_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [coveredOrderInForce, captainOwnerOrCharterer, servedCompliantDeclaration, declarationWithinSevenDays, permitsDeparture, destinationOutside, withCarerOrConsent, qualifyingCourtOrder] =>
+        family_carrier_ordered_elements coveredOrderInForce captainOwnerOrCharterer servedCompliantDeclaration declarationWithinSevenDays permitsDeparture destinationOutside withCarerOrConsent qualifyingCourtOrder
+    | _ => false)
+theorem family_carrier_ordered_elements_truth_table_row_count : family_carrier_ordered_elements_truth_table.length = 256 := by simp [family_carrier_ordered_elements_truth_table, booleanAssignments_length]
+theorem family_carrier_ordered_elements_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem family_carrier_ordered_elements_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem family_carrier_ordered_elements_truth_table_true_count : booleanTrueCount family_carrier_ordered_elements_truth_table = 1 := by decide
+theorem family_carrier_ordered_elements_truth_table_false_count : booleanFalseCount family_carrier_ordered_elements_truth_table = 255 := by decide
+
+def family_carrier_ordered_excuse_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableExcuse] =>
+        family_carrier_ordered_excuse reasonableExcuse
+    | _ => false)
+theorem family_carrier_ordered_excuse_truth_table_row_count : family_carrier_ordered_excuse_truth_table.length = 2 := by simp [family_carrier_ordered_excuse_truth_table, booleanAssignments_length]
+theorem family_carrier_ordered_excuse_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_carrier_ordered_excuse_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_carrier_ordered_excuse_truth_table_true_count : booleanTrueCount family_carrier_ordered_excuse_truth_table = 1 := by decide
+theorem family_carrier_ordered_excuse_truth_table_false_count : booleanFalseCount family_carrier_ordered_excuse_truth_table = 1 := by decide
+
+def family_carrier_ordered_declaration_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [orderParticulars, childNameBirth, partiesNames, orderTerms, otherPrescribedMatters] =>
+        family_carrier_ordered_declaration orderParticulars childNameBirth partiesNames orderTerms otherPrescribedMatters
+    | _ => false)
+theorem family_carrier_ordered_declaration_truth_table_row_count : family_carrier_ordered_declaration_truth_table.length = 32 := by simp [family_carrier_ordered_declaration_truth_table, booleanAssignments_length]
+theorem family_carrier_ordered_declaration_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_carrier_ordered_declaration_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_carrier_ordered_declaration_truth_table_true_count : booleanTrueCount family_carrier_ordered_declaration_truth_table = 1 := by decide
+theorem family_carrier_ordered_declaration_truth_table_false_count : booleanFalseCount family_carrier_ordered_declaration_truth_table = 31 := by decide
+
+def family_carrier_pending_elements_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [coveredProceedingsPending, captainOwnerOrCharterer, servedCompliantDeclaration, declarationWithinSevenDays, permitsDeparture, destinationOutside, withCarerOrConsent, qualifyingCourtOrder] =>
+        family_carrier_pending_elements coveredProceedingsPending captainOwnerOrCharterer servedCompliantDeclaration declarationWithinSevenDays permitsDeparture destinationOutside withCarerOrConsent qualifyingCourtOrder
+    | _ => false)
+theorem family_carrier_pending_elements_truth_table_row_count : family_carrier_pending_elements_truth_table.length = 256 := by simp [family_carrier_pending_elements_truth_table, booleanAssignments_length]
+theorem family_carrier_pending_elements_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem family_carrier_pending_elements_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem family_carrier_pending_elements_truth_table_true_count : booleanTrueCount family_carrier_pending_elements_truth_table = 1 := by decide
+theorem family_carrier_pending_elements_truth_table_false_count : booleanFalseCount family_carrier_pending_elements_truth_table = 255 := by decide
+
+def family_carrier_pending_excuse_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableExcuse] =>
+        family_carrier_pending_excuse reasonableExcuse
+    | _ => false)
+theorem family_carrier_pending_excuse_truth_table_row_count : family_carrier_pending_excuse_truth_table.length = 2 := by simp [family_carrier_pending_excuse_truth_table, booleanAssignments_length]
+theorem family_carrier_pending_excuse_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_carrier_pending_excuse_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_carrier_pending_excuse_truth_table_true_count : booleanTrueCount family_carrier_pending_excuse_truth_table = 1 := by decide
+theorem family_carrier_pending_excuse_truth_table_false_count : booleanFalseCount family_carrier_pending_excuse_truth_table = 1 := by decide
+
+def family_carrier_pending_declaration_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [proceedingParticulars, childNameBirth, partiesNames, courtNatureDate, appealDetailsIfApplicable, pendingAtDeclaration, otherPrescribedMatters] =>
+        family_carrier_pending_declaration proceedingParticulars childNameBirth partiesNames courtNatureDate appealDetailsIfApplicable pendingAtDeclaration otherPrescribedMatters
+    | _ => false)
+theorem family_carrier_pending_declaration_truth_table_row_count : family_carrier_pending_declaration_truth_table.length = 128 := by simp [family_carrier_pending_declaration_truth_table, booleanAssignments_length]
+theorem family_carrier_pending_declaration_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem family_carrier_pending_declaration_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem family_carrier_pending_declaration_truth_table_true_count : booleanTrueCount family_carrier_pending_declaration_truth_table = 1 := by decide
+theorem family_carrier_pending_declaration_truth_table_false_count : booleanFalseCount family_carrier_pending_declaration_truth_table = 127 := by decide
+
+def family_carrier_postal_service_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [registeredPost, addressedToPrincipalBusiness, ownerChartererOrOwnerAgent] =>
+        family_carrier_postal_service registeredPost addressedToPrincipalBusiness ownerChartererOrOwnerAgent
+    | _ => false)
+theorem family_carrier_postal_service_truth_table_row_count : family_carrier_postal_service_truth_table.length = 8 := by simp [family_carrier_postal_service_truth_table, booleanAssignments_length]
+theorem family_carrier_postal_service_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_carrier_postal_service_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_carrier_postal_service_truth_table_true_count : booleanTrueCount family_carrier_postal_service_truth_table = 1 := by decide
+theorem family_carrier_postal_service_truth_table_false_count : booleanFalseCount family_carrier_postal_service_truth_table = 7 := by decide
+
+def family_carrier_good_faith_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredCarrierOrOwnerAgent, goodFaith, purposeComplying65ZAorB] =>
+        family_carrier_good_faith coveredCarrierOrOwnerAgent goodFaith purposeComplying65ZAorB
+    | _ => false)
+theorem family_carrier_good_faith_truth_table_row_count : family_carrier_good_faith_truth_table.length = 8 := by simp [family_carrier_good_faith_truth_table, booleanAssignments_length]
+theorem family_carrier_good_faith_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_carrier_good_faith_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_carrier_good_faith_truth_table_true_count : booleanTrueCount family_carrier_good_faith_truth_table = 1 := by decide
+theorem family_carrier_good_faith_truth_table_false_count : booleanFalseCount family_carrier_good_faith_truth_table = 7 := by decide
+
+def family_carrier_no_double_punishment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameActOrOmission, offenceUnderCarrierAndOtherLaw] =>
+        family_carrier_no_double_punishment sameActOrOmission offenceUnderCarrierAndOtherLaw
+    | _ => false)
+theorem family_carrier_no_double_punishment_truth_table_row_count : family_carrier_no_double_punishment_truth_table.length = 4 := by simp [family_carrier_no_double_punishment_truth_table, booleanAssignments_length]
+theorem family_carrier_no_double_punishment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_carrier_no_double_punishment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_carrier_no_double_punishment_truth_table_true_count : booleanTrueCount family_carrier_no_double_punishment_truth_table = 1 := by decide
+theorem family_carrier_no_double_punishment_truth_table_false_count : booleanFalseCount family_carrier_no_double_punishment_truth_table = 3 := by decide
+
+def family_parent_primary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentOfChild, subjectToDivision] =>
+        family_parent_primary parentOfChild subjectToDivision
+    | _ => false)
+theorem family_parent_primary_truth_table_row_count : family_parent_primary_truth_table.length = 4 := by simp [family_parent_primary_truth_table, booleanAssignments_length]
+theorem family_parent_primary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_primary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_primary_truth_table_true_count : booleanTrueCount family_parent_primary_truth_table = 1 := by decide
+theorem family_parent_primary_truth_table_false_count : booleanFalseCount family_parent_primary_truth_table = 3 := by decide
+
+def family_parent_priority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [parentDuty] =>
+        family_parent_priority parentDuty
+    | _ => false)
+theorem family_parent_priority_truth_table_row_count : family_parent_priority_truth_table.length = 2 := by simp [family_parent_priority_truth_table, booleanAssignments_length]
+theorem family_parent_priority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_parent_priority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_parent_priority_truth_table_true_count : booleanTrueCount family_parent_priority_truth_table = 1 := by decide
+theorem family_parent_priority_truth_table_false_count : booleanFalseCount family_parent_priority_truth_table = 1 := by decide
+
+def family_parent_priority_peer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentDuty, otherChildOrPersonDuty] =>
+        family_parent_priority_peer parentDuty otherChildOrPersonDuty
+    | _ => false)
+theorem family_parent_priority_peer_truth_table_row_count : family_parent_priority_peer_truth_table.length = 4 := by simp [family_parent_priority_peer_truth_table, booleanAssignments_length]
+theorem family_parent_priority_peer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_priority_peer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_priority_peer_truth_table_true_count : booleanTrueCount family_parent_priority_peer_truth_table = 1 := by decide
+theorem family_parent_priority_peer_truth_table_false_count : booleanFalseCount family_parent_priority_peer_truth_table = 3 := by decide
+
+def family_parent_independent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentDuty, otherPersonDutyOrIncomeTestedBenefit] =>
+        family_parent_independent parentDuty otherPersonDutyOrIncomeTestedBenefit
+    | _ => false)
+theorem family_parent_independent_truth_table_row_count : family_parent_independent_truth_table.length = 4 := by simp [family_parent_independent_truth_table, booleanAssignments_length]
+theorem family_parent_independent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_independent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_independent_truth_table_true_count : booleanTrueCount family_parent_independent_truth_table = 1 := by decide
+theorem family_parent_independent_truth_table_false_count : booleanFalseCount family_parent_independent_truth_table = 3 := by decide
+
+def family_step_parent_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stepParent, properOrderUnder66M] =>
+        family_step_parent_duty stepParent properOrderUnder66M
+    | _ => false)
+theorem family_step_parent_duty_truth_table_row_count : family_step_parent_duty_truth_table.length = 4 := by simp [family_step_parent_duty_truth_table, booleanAssignments_length]
+theorem family_step_parent_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_step_parent_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_step_parent_duty_truth_table_true_count : booleanTrueCount family_step_parent_duty_truth_table = 1 := by decide
+theorem family_step_parent_duty_truth_table_false_count : booleanFalseCount family_step_parent_duty_truth_table = 3 := by decide
+
+def family_step_secondary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stepParentDuty] =>
+        family_step_secondary stepParentDuty
+    | _ => false)
+theorem family_step_secondary_truth_table_row_count : family_step_secondary_truth_table.length = 2 := by simp [family_step_secondary_truth_table, booleanAssignments_length]
+theorem family_step_secondary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_step_secondary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_step_secondary_truth_table_true_count : booleanTrueCount family_step_secondary_truth_table = 1 := by decide
+theorem family_step_secondary_truth_table_false_count : booleanFalseCount family_step_secondary_truth_table = 1 := by decide
+
+def family_maintenance_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredCourt, makeReviveOrVary, properAdministrativeAssessmentPossible] =>
+        family_maintenance_bar coveredCourt makeReviveOrVary properAdministrativeAssessmentPossible
+    | _ => false)
+theorem family_maintenance_bar_truth_table_row_count : family_maintenance_bar_truth_table.length = 8 := by simp [family_maintenance_bar_truth_table, booleanAssignments_length]
+theorem family_maintenance_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_maintenance_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_maintenance_bar_truth_table_true_count : booleanTrueCount family_maintenance_bar_truth_table = 1 := by decide
+theorem family_maintenance_bar_truth_table_false_count : booleanFalseCount family_maintenance_bar_truth_table = 7 := by decide
+
+def family_maintenance_actual_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [properAdministrativeAssessmentPossible] =>
+        family_maintenance_actual_application properAdministrativeAssessmentPossible
+    | _ => false)
+theorem family_maintenance_actual_application_truth_table_row_count : family_maintenance_actual_application_truth_table.length = 2 := by simp [family_maintenance_actual_application_truth_table, booleanAssignments_length]
+theorem family_maintenance_actual_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_maintenance_actual_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_maintenance_actual_application_truth_table_true_count : booleanTrueCount family_maintenance_actual_application_truth_table = 1 := by decide
+theorem family_maintenance_actual_application_truth_table_false_count : booleanFalseCount family_maintenance_actual_application_truth_table = 1 := by decide
+
+def family_maintenance_bar_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proceedingsUnder110or111ARegulations] =>
+        family_maintenance_bar_exception proceedingsUnder110or111ARegulations
+    | _ => false)
+theorem family_maintenance_bar_exception_truth_table_row_count : family_maintenance_bar_exception_truth_table.length = 2 := by simp [family_maintenance_bar_exception_truth_table, booleanAssignments_length]
+theorem family_maintenance_bar_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_maintenance_bar_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_maintenance_bar_exception_truth_table_true_count : booleanTrueCount family_maintenance_bar_exception_truth_table = 1 := by decide
+theorem family_maintenance_bar_exception_truth_table_false_count : booleanFalseCount family_maintenance_bar_exception_truth_table = 1 := by decide
+
+def family_maintenance_applicant_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [childWelfareCare, parent, child, grandparent, concernedWithCareWelfareDevelopment] =>
+        family_maintenance_applicant childWelfareCare parent child grandparent concernedWithCareWelfareDevelopment
+    | _ => false)
+theorem family_maintenance_applicant_truth_table_row_count : family_maintenance_applicant_truth_table.length = 32 := by simp [family_maintenance_applicant_truth_table, booleanAssignments_length]
+theorem family_maintenance_applicant_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_maintenance_applicant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_maintenance_applicant_truth_table_true_count : booleanTrueCount family_maintenance_applicant_truth_table = 15 := by decide
+theorem family_maintenance_applicant_truth_table_false_count : booleanFalseCount family_maintenance_applicant_truth_table = 17 := by decide
+
+def family_maintenance_welfare_applicant_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [childWelfareCare, child, dailyCareParent, dailyCareRelative, relevantChildWelfareOfficer] =>
+        family_maintenance_welfare_applicant childWelfareCare child dailyCareParent dailyCareRelative relevantChildWelfareOfficer
+    | _ => false)
+theorem family_maintenance_welfare_applicant_truth_table_row_count : family_maintenance_welfare_applicant_truth_table.length = 32 := by simp [family_maintenance_welfare_applicant_truth_table, booleanAssignments_length]
+theorem family_maintenance_welfare_applicant_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_maintenance_welfare_applicant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_maintenance_welfare_applicant_truth_table_true_count : booleanTrueCount family_maintenance_welfare_applicant_truth_table = 15 := by decide
+theorem family_maintenance_welfare_applicant_truth_table_false_count : booleanFalseCount family_maintenance_welfare_applicant_truth_table = 17 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

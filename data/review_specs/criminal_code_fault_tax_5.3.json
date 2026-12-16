@@ -1,0 +1,41 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "5.3",
+  "provision_key": "v3:bc3ae16b697694cd6865137fdaf773d87f60119e242dfea2a7b38d85de23f2fb",
+  "provision_sha256": "ce6a21b85cd911c859f016f7fe1ab609394d93b6446945a2d376c6837add87e5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5.3": {
+      "start": 0,
+      "end": 151,
+      "sha256": "ce6a21b85cd911c859f016f7fe1ab609394d93b6446945a2d376c6837add87e5"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "awareExists",
+        "awareWillExistOrdinaryCourse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "awareExists"
+          },
+          {
+            "var": "awareWillExistOrdinaryCourse"
+          }
+        ]
+      },
+      "review_note": "Knowledge includes awareness that a circumstance or result exists or will exist in the ordinary course.",
+      "passage_ids": [
+        "5.3"
+      ]
+    }
+  ]
+}

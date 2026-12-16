@@ -1,0 +1,102 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201R",
+  "provision_key": "v3:45f7fd281a29885fbad926f13acc5205471d6f47d0d63f22336a997ae2f8ebff",
+  "provision_sha256": "e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201R": {
+      "start": 0,
+      "end": 1108,
+      "sha256": "e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542"
+    },
+    "201R(1)": {
+      "start": 66,
+      "end": 224,
+      "sha256": "1f487d4ebf67fed2cf3114994e81adbb3d13a2dae0d1d34f308455da1b2a4521"
+    },
+    "201R(2)": {
+      "start": 224,
+      "end": 516,
+      "sha256": "16a0328e0e9f80282a7ea3480d7f4309c8dba0da5e24384d3db82ee3df6bffe2"
+    },
+    "201R(3)": {
+      "start": 516,
+      "end": 1108,
+      "sha256": "ee9c789564a9dae9f980e96003c5904f8082cd87cbab677d2fddcb9cddbaf4dd"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_poll_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "pollDulyDemanded",
+        "pollRequiredUnder250JA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pollDulyDemanded"
+          },
+          {
+            "var": "pollRequiredUnder250JA"
+          }
+        ]
+      },
+      "review_note": "A duly demanded or otherwise required poll triggers the record section.",
+      "passage_ids": [
+        "201R(1)"
+      ]
+    },
+    {
+      "id": "corp_board_poll_personal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "pollSectionApplies",
+        "memberVotesInPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pollSectionApplies"
+          },
+          {
+            "var": "memberVotesInPerson"
+          }
+        ]
+      },
+      "review_note": "Record the member’s name and votes for and against in writing.",
+      "passage_ids": [
+        "201R(2)"
+      ]
+    },
+    {
+      "id": "corp_board_poll_proxy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "pollSectionApplies",
+        "memberVotesByProxyOrRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pollSectionApplies"
+          },
+          {
+            "var": "memberVotesByProxyOrRepresentative"
+          }
+        ]
+      },
+      "review_note": "Record the member, proxy or representative and the votes cast for and against in writing.",
+      "passage_ids": [
+        "201R(3)"
+      ]
+    }
+  ]
+}

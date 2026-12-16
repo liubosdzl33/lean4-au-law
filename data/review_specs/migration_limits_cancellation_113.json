@@ -1,0 +1,45 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "113",
+  "provision_key": "v3:81646c89bfe5ebd72bcf1ec81c47ec186c9dfdff071b9847aaceb93bdfb5191f",
+  "provision_sha256": "6055f15efaf53887b0a2a4ae286d4ecd012d00f5ef4c6bcf46c8f3d9a13e1467",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "113": {
+      "start": 0,
+      "end": 280,
+      "sha256": "6055f15efaf53887b0a2a4ae286d4ecd012d00f5ef4c6bcf46c8f3d9a13e1467"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_disclosure_no_cancel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "holderImmigrationCleared",
+        "compliedWith101To105",
+        "matterFullyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holderImmigrationCleared"
+          },
+          {
+            "var": "compliedWith101To105"
+          },
+          {
+            "var": "matterFullyDisclosed"
+          }
+        ]
+      },
+      "review_note": "The visa cannot be cancelled under the subdivision because of a matter fully disclosed in complying.",
+      "passage_ids": [
+        "113"
+      ]
+    }
+  ]
+}

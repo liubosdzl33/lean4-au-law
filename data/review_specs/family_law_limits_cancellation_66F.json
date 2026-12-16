@@ -1,0 +1,108 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66F",
+  "provision_key": "v3:20ad1a948dc9b4c595b0c99ff9782891b0c617434d220d2607e1fc83056df73c",
+  "provision_sha256": "2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66F": {
+      "start": 0,
+      "end": 739,
+      "sha256": "2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04"
+    },
+    "66F(1)": {
+      "start": 48,
+      "end": 338,
+      "sha256": "6996e9c7786ab626272df9a2bc18147ff0135b866afc485d7840cfac7e2fa6a2"
+    },
+    "66F(2)": {
+      "start": 338,
+      "end": 739,
+      "sha256": "848195be924a48286c11d8ecd101f45875f611a9dcb149f618ca6994e5a4cbfd"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_maintenance_applicant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "childWelfareCare",
+        "parent",
+        "child",
+        "grandparent",
+        "concernedWithCareWelfareDevelopment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "childWelfareCare"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "parent"
+              },
+              {
+                "var": "child"
+              },
+              {
+                "var": "grandparent"
+              },
+              {
+                "var": "concernedWithCareWelfareDevelopment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed persons may apply unless subsection (2) applies.",
+      "passage_ids": [
+        "66F(1)"
+      ]
+    },
+    {
+      "id": "family_maintenance_welfare_applicant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "childWelfareCare",
+        "child",
+        "dailyCareParent",
+        "dailyCareRelative",
+        "relevantChildWelfareOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childWelfareCare"
+          },
+          {
+            "or": [
+              {
+                "var": "child"
+              },
+              {
+                "var": "dailyCareParent"
+              },
+              {
+                "var": "dailyCareRelative"
+              },
+              {
+                "var": "relevantChildWelfareOfficer"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a child under the specified welfare care, only the listed applicants may apply.",
+      "passage_ids": [
+        "66F(2)"
+      ]
+    }
+  ]
+}

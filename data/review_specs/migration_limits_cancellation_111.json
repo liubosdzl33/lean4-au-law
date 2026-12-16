@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "111",
+  "provision_key": "v3:f10c1a36c0ce6533986454b81d433eccdedf61e09af52ad1a67948f54cff2639",
+  "provision_sha256": "e48d0c57051f7af9d5048a6e2c8a7c0729f693fd766b87ea832924d833c4e98b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 184,
+      "sha256": "e48d0c57051f7af9d5048a6e2c8a7c0729f693fd766b87ea832924d833c4e98b"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_intent_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncompliance"
+      ],
+      "formula": {
+        "var": "noncompliance"
+      },
+      "review_note": "Sections 107–109 apply whether noncompliance was deliberate or inadvertent.",
+      "passage_ids": [
+        "111"
+      ]
+    }
+  ]
+}

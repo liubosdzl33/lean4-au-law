@@ -1,0 +1,144 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65ZB",
+  "provision_key": "v3:9f91cc3bf3ac41b357227fc88fc7ec87ce8331fd0d4b05797c8eba46f0917cce",
+  "provision_sha256": "f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65ZB": {
+      "start": 0,
+      "end": 2109,
+      "sha256": "f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808"
+    },
+    "65ZB(1)": {
+      "start": 126,
+      "end": 1226,
+      "sha256": "c37ca24fd384d957d92f77b8f8e107165d1e6a0852e7c34ed6dec72ed265b262"
+    },
+    "65ZB(2)": {
+      "start": 1226,
+      "end": 1442,
+      "sha256": "a244b0c8070f59b7ea84c00ffc2a1046697206d312d344c7d3c45cca987cd7bb"
+    },
+    "65ZB(4)": {
+      "start": 1442,
+      "end": 2109,
+      "sha256": "3f6b06af84516f6c259c7d7c21756f1c9b2e9355c11100224c9a8528c134e81b"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_carrier_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "captainOwnerOrCharterer",
+        "servedCompliantDeclaration",
+        "declarationWithinSevenDays",
+        "permitsDeparture",
+        "destinationOutside",
+        "withCarerOrConsent",
+        "qualifyingCourtOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "captainOwnerOrCharterer"
+          },
+          {
+            "var": "servedCompliantDeclaration"
+          },
+          {
+            "var": "declarationWithinSevenDays"
+          },
+          {
+            "var": "permitsDeparture"
+          },
+          {
+            "var": "destinationOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "withCarerOrConsent"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The specified circumstances apply while covered proceedings are pending, subject to reasonable excuse.",
+      "passage_ids": [
+        "65ZB(1)"
+      ]
+    },
+    {
+      "id": "family_carrier_pending_excuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "review_note": "A reasonable excuse disapplies subsection (1).",
+      "passage_ids": [
+        "65ZB(2)"
+      ]
+    },
+    {
+      "id": "family_carrier_pending_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "proceedingParticulars",
+        "childNameBirth",
+        "partiesNames",
+        "courtNatureDate",
+        "appealDetailsIfApplicable",
+        "pendingAtDeclaration",
+        "otherPrescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingParticulars"
+          },
+          {
+            "var": "childNameBirth"
+          },
+          {
+            "var": "partiesNames"
+          },
+          {
+            "var": "courtNatureDate"
+          },
+          {
+            "var": "appealDetailsIfApplicable"
+          },
+          {
+            "var": "pendingAtDeclaration"
+          },
+          {
+            "var": "otherPrescribedMatters"
+          }
+        ]
+      },
+      "review_note": "The declaration requires the listed particulars and a statement that proceedings are pending.",
+      "passage_ids": [
+        "65ZB(4)"
+      ]
+    }
+  ]
+}

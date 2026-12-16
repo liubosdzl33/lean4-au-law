@@ -1,0 +1,216 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "4.2",
+  "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+  "provision_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4.2": {
+      "start": 0,
+      "end": 1052,
+      "sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b"
+    },
+    "4.2(1)": {
+      "start": 18,
+      "end": 81,
+      "sha256": "0a6ab1e75a5ab74e403eccbfafd57ef237ce18345c17f9ee694899034c961ebf"
+    },
+    "4.2(2)": {
+      "start": 81,
+      "end": 177,
+      "sha256": "537a319f2a8063570d0b23cd62b1e3b88cd8e85ce163ad75027f627818eec2a9"
+    },
+    "4.2(3)": {
+      "start": 177,
+      "end": 447,
+      "sha256": "da0a75e61f36d9103df12151090ff8faef90ef6b1243265569dd7b319d1a4153"
+    },
+    "4.2(4)": {
+      "start": 447,
+      "end": 568,
+      "sha256": "b77d108e87fab1a7cca35349e31b5f249ed8c78a3095297f88e9721880de7f9c"
+    },
+    "4.2(5)": {
+      "start": 568,
+      "end": 756,
+      "sha256": "bd7d33fbad3ecba3844b8610562484431350763af55ddc28823da1a7b9784054"
+    },
+    "4.2(6)": {
+      "start": 756,
+      "end": 866,
+      "sha256": "5588c06b69964f446281ba7585ab3ca20fbdbc5111f79c7fdf37b9d8a781e8af"
+    },
+    "4.2(7)": {
+      "start": 866,
+      "end": 1052,
+      "sha256": "90116949c754b0369b867dff4c2ee3b5c5bab23da21735e8d54047822973f450"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_voluntary_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "physicalConduct",
+        "voluntary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalConduct"
+          },
+          {
+            "var": "voluntary"
+          }
+        ]
+      },
+      "review_note": "Conduct can be a physical element only if voluntary.",
+      "passage_ids": [
+        "4.2(1)"
+      ]
+    },
+    {
+      "id": "code_voluntary_will",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "productOfPersonsWill"
+      ],
+      "formula": {
+        "var": "productOfPersonsWill"
+      },
+      "review_note": "Conduct is voluntary only if it is a product of the person’s will.",
+      "passage_ids": [
+        "4.2(2)"
+      ]
+    },
+    {
+      "id": "code_unwilled_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "unwilledMovement",
+        "sleepOrUnconscious",
+        "impairedWithoutWill"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unwilledMovement"
+          },
+          {
+            "var": "sleepOrUnconscious"
+          },
+          {
+            "var": "impairedWithoutWill"
+          }
+        ]
+      },
+      "review_note": "The listed examples are non-voluntary conduct.",
+      "passage_ids": [
+        "4.2(3)"
+      ]
+    },
+    {
+      "id": "code_omission_capacity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "capableOfPerforming"
+      ],
+      "formula": {
+        "var": "capableOfPerforming"
+      },
+      "review_note": "An omission is voluntary only if the person could perform the act.",
+      "passage_ids": [
+        "4.2(4)"
+      ]
+    },
+    {
+      "id": "code_state_control",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "capableOfControl"
+      ],
+      "formula": {
+        "var": "capableOfControl"
+      },
+      "review_note": "A state of affairs is voluntary only if the person can exercise control over it.",
+      "passage_ids": [
+        "4.2(5)"
+      ]
+    },
+    {
+      "id": "code_exclude_self_intoxication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "selfInducedIntoxicationEvidence"
+      ],
+      "formula": {
+        "var": "selfInducedIntoxicationEvidence"
+      },
+      "review_note": "Evidence of self-induced intoxication cannot be considered in determining voluntariness.",
+      "passage_ids": [
+        "4.2(6)"
+      ]
+    },
+    {
+      "id": "code_self_induced_intoxication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "intoxication",
+        "involuntary",
+        "fraud",
+        "suddenOrExtraordinaryEmergency",
+        "accident",
+        "reasonableMistake",
+        "duress",
+        "force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intoxication"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "involuntary"
+                },
+                {
+                  "var": "fraud"
+                },
+                {
+                  "var": "suddenOrExtraordinaryEmergency"
+                },
+                {
+                  "var": "accident"
+                },
+                {
+                  "var": "reasonableMistake"
+                },
+                {
+                  "var": "duress"
+                },
+                {
+                  "var": "force"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Intoxication is self-induced unless one of the listed circumstances applies.",
+      "passage_ids": [
+        "4.2(7)"
+      ]
+    }
+  ]
+}

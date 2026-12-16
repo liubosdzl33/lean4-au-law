@@ -1,0 +1,90 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66E",
+  "provision_key": "v3:8b92829ed768a900fc90ef5073bf2813b86b9bd05761978f57a1eba264900366",
+  "provision_sha256": "16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66E": {
+      "start": 0,
+      "end": 887,
+      "sha256": "16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816"
+    },
+    "66E(1)": {
+      "start": 124,
+      "end": 572,
+      "sha256": "db5ea9f800a1fed11296f500bfe75a098892be3bc8f3c1a73e87e790359070b3"
+    },
+    "66E(2)": {
+      "start": 572,
+      "end": 777,
+      "sha256": "3727591d5422280cf91d8b8b94a996d1f469fc27c54018bd31a3c2a3ba68215a"
+    },
+    "66E(3)": {
+      "start": 777,
+      "end": 887,
+      "sha256": "2cd9ddb0c460339b65157c91092d93171fa2ac533f7d6dcbf6dc974dcf6f20aa"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredCourt",
+        "makeReviveOrVary",
+        "properAdministrativeAssessmentPossible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCourt"
+          },
+          {
+            "var": "makeReviveOrVary"
+          },
+          {
+            "var": "properAdministrativeAssessmentPossible"
+          }
+        ]
+      },
+      "review_note": "The court must not make, revive or vary the order where a proper administrative assessment application could be made.",
+      "passage_ids": [
+        "66E(1)"
+      ]
+    },
+    {
+      "id": "family_maintenance_actual_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "properAdministrativeAssessmentPossible"
+      ],
+      "formula": {
+        "var": "properAdministrativeAssessmentPossible"
+      },
+      "review_note": "The bar applies whether or not an administrative application was actually made.",
+      "passage_ids": [
+        "66E(2)"
+      ]
+    },
+    {
+      "id": "family_maintenance_bar_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "proceedingsUnder110or111ARegulations"
+      ],
+      "formula": {
+        "var": "proceedingsUnder110or111ARegulations"
+      },
+      "review_note": "The section does not apply to proceedings under the specified regulations.",
+      "passage_ids": [
+        "66E(3)"
+      ]
+    }
+  ]
+}

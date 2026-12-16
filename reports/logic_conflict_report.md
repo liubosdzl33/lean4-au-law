@@ -1,9 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the directors and application accuracy review
+**Prepared:** 17 December 2026, after the fault and tax review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Fault, tax, board limits and cancellation
+
+The [fault and tax models](../docs/FAULT_AND_TAX.md) add eleven scenarios
+covering fault defaults, risk awareness, assessment and payment timing.
+The [board, maintenance and cancellation models](../docs/LIMITS_CANCELLATION.md)
+add sixteen scenarios covering statutory exceptions, notice requirements
+and cancellation validity. Expected overlaps represent distinct legal
+conditions or an exception to a general rule.
+
+The [local draft comparison](limits_cancellation_bindings.json) finds a
+difference for the section 66C draft under the supplied bindings. These
+checks do not establish that all laws are mutually consistent.
 
 ## Directors, parenting travel and application accuracy
 

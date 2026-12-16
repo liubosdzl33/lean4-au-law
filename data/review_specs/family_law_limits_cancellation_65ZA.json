@@ -1,0 +1,136 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65ZA",
+  "provision_key": "v3:3dc4123565c5b4b5eef242616e1447fda9138a968e4ba99caf6962a9f6146add",
+  "provision_sha256": "65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65ZA": {
+      "start": 0,
+      "end": 1706,
+      "sha256": "65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1"
+    },
+    "65ZA(1)": {
+      "start": 89,
+      "end": 1145,
+      "sha256": "9e2f80122362de7905617013c4723dfec167caebd060a9af5a4433dbdde1baa5"
+    },
+    "65ZA(2)": {
+      "start": 1145,
+      "end": 1361,
+      "sha256": "a244b0c8070f59b7ea84c00ffc2a1046697206d312d344c7d3c45cca987cd7bb"
+    },
+    "65ZA(4)": {
+      "start": 1361,
+      "end": 1706,
+      "sha256": "030c42e12ed59ed65fab73784adfad7dcd7431aa82ef03f9181f1ddbfa049b06"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_carrier_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "captainOwnerOrCharterer",
+        "servedCompliantDeclaration",
+        "declarationWithinSevenDays",
+        "permitsDeparture",
+        "destinationOutside",
+        "withCarerOrConsent",
+        "qualifyingCourtOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "captainOwnerOrCharterer"
+          },
+          {
+            "var": "servedCompliantDeclaration"
+          },
+          {
+            "var": "declarationWithinSevenDays"
+          },
+          {
+            "var": "permitsDeparture"
+          },
+          {
+            "var": "destinationOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "withCarerOrConsent"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The specified circumstances apply to a carrier under an existing parenting order, subject to reasonable excuse.",
+      "passage_ids": [
+        "65ZA(1)"
+      ]
+    },
+    {
+      "id": "family_carrier_ordered_excuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "review_note": "A reasonable excuse disapplies subsection (1).",
+      "passage_ids": [
+        "65ZA(2)"
+      ]
+    },
+    {
+      "id": "family_carrier_ordered_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "orderParticulars",
+        "childNameBirth",
+        "partiesNames",
+        "orderTerms",
+        "otherPrescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderParticulars"
+          },
+          {
+            "var": "childNameBirth"
+          },
+          {
+            "var": "partiesNames"
+          },
+          {
+            "var": "orderTerms"
+          },
+          {
+            "var": "otherPrescribedMatters"
+          }
+        ]
+      },
+      "review_note": "The declaration must contain the order particulars and prescribed matters.",
+      "passage_ids": [
+        "65ZA(4)"
+      ]
+    }
+  ]
+}

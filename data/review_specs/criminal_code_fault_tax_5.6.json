@@ -1,0 +1,82 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "5.6",
+  "provision_key": "v3:02ddc487e8615188a187d4c0d35654d0452a90b0abef99751a7e9648558f8f26",
+  "provision_sha256": "2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5.6": {
+      "start": 0,
+      "end": 538,
+      "sha256": "2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3"
+    },
+    "5.6(1)": {
+      "start": 48,
+      "end": 229,
+      "sha256": "fe1bc480736ff8924cab868d1453cab607cb50ac676192c00bc6224fa871fc52"
+    },
+    "5.6(2)": {
+      "start": 229,
+      "end": 538,
+      "sha256": "7211dcc645f5e9f6b598bc580c14e311aec152685457a2404a56f41e25b4901d"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_default_conduct_fault",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noSpecifiedFault",
+        "conductOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedFault"
+          },
+          {
+            "var": "conductOnly"
+          }
+        ]
+      },
+      "review_note": "Intention is the default fault element for conduct alone where none is specified.",
+      "passage_ids": [
+        "5.6(1)"
+      ]
+    },
+    {
+      "id": "code_default_result_fault",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noSpecifiedFault",
+        "circumstance",
+        "result"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedFault"
+          },
+          {
+            "or": [
+              {
+                "var": "circumstance"
+              },
+              {
+                "var": "result"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Recklessness is the default for a circumstance or result where no fault element is specified.",
+      "passage_ids": [
+        "5.6(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "114",
+  "provision_key": "v3:8d1077fe487803057635801867f7d8278afec544aaefe8120c426a3f3f0b5594",
+  "provision_sha256": "c9db8b89146ccf154136f66739c48eae9bfd31e0d79eaa529d4f1d378726ec38",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "114": {
+      "start": 0,
+      "end": 564,
+      "sha256": "c9db8b89146ccf154136f66739c48eae9bfd31e0d79eaa529d4f1d378726ec38"
+    },
+    "114(1)": {
+      "start": 52,
+      "end": 267,
+      "sha256": "317f4d002a480e8824f6e9b7d452398619a98d90a5512b98e41602d608542aad"
+    },
+    "114(2)": {
+      "start": 267,
+      "end": 564,
+      "sha256": "840acd4e153645bbf55c894b52683650280bed1085272eddf84577079b722e3a"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_setaside_never_cancelled",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedCourtOrArtSetsAside109"
+      ],
+      "formula": {
+        "var": "specifiedCourtOrArtSetsAside109"
+      },
+      "review_note": "The visa is taken never to have been cancelled when the specified decision is set aside.",
+      "passage_ids": [
+        "114(1)"
+      ]
+    },
+    {
+      "id": "migration_interim_detention_lawful",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "detentionBetweenPurportedCancellationAndSettingAside"
+      ],
+      "formula": {
+        "var": "detentionBetweenPurportedCancellationAndSettingAside"
+      },
+      "review_note": "Despite subsection (1), the specified intervening detention is lawful and does not give rise to a claim.",
+      "passage_ids": [
+        "114(2)"
+      ]
+    }
+  ]
+}

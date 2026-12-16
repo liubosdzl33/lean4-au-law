@@ -1,0 +1,110 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65ZC",
+  "provision_key": "v3:e14ad4310f1ff39e19800740d531a59d4febeef65da391cfa308762a428b0985",
+  "provision_sha256": "8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65ZC": {
+      "start": 0,
+      "end": 972,
+      "sha256": "8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc"
+    },
+    "65ZC(1)": {
+      "start": 61,
+      "end": 385,
+      "sha256": "a8e0693a19c52938b7f4c51cf2dfd9c19e4ef2c580591768b5200dc4321bd3a1"
+    },
+    "65ZC(2)": {
+      "start": 385,
+      "end": 648,
+      "sha256": "d9b395ea9422ce4873244fbb03176a1e20cf065729d38093ccb487a0aaeb1709"
+    },
+    "65ZC(3)": {
+      "start": 648,
+      "end": 972,
+      "sha256": "9d808b96f513ac802084bf21b074e0d26e01cdfd8d5a604d3767ac30fd0bb6f9"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_carrier_postal_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "registeredPost",
+        "addressedToPrincipalBusiness",
+        "ownerChartererOrOwnerAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredPost"
+          },
+          {
+            "var": "addressedToPrincipalBusiness"
+          },
+          {
+            "var": "ownerChartererOrOwnerAgent"
+          }
+        ]
+      },
+      "review_note": "The specified recipients may be served by registered post at their principal place of business.",
+      "passage_ids": [
+        "65ZC(1)"
+      ]
+    },
+    {
+      "id": "family_carrier_good_faith",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "coveredCarrierOrOwnerAgent",
+        "goodFaith",
+        "purposeComplying65ZAorB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCarrierOrOwnerAgent"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "purposeComplying65ZAorB"
+          }
+        ]
+      },
+      "review_note": "Covered persons are protected from civil and criminal liability for good-faith compliance.",
+      "passage_ids": [
+        "65ZC(2)"
+      ]
+    },
+    {
+      "id": "family_carrier_no_double_punishment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sameActOrOmission",
+        "offenceUnderCarrierAndOtherLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameActOrOmission"
+          },
+          {
+            "var": "offenceUnderCarrierAndOtherLaw"
+          }
+        ]
+      },
+      "review_note": "Other prosecution and conviction are possible, but this subsection does not impose double punishment.",
+      "passage_ids": [
+        "65ZC(3)"
+      ]
+    }
+  ]
+}

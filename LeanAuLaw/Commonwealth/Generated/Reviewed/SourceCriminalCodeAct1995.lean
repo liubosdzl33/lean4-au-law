@@ -10447,6 +10447,288 @@ theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_
 theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_rejecting_assignment :
     criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples false true false = false := rfl
 
+/- Reviewed on 2026-12-17. Conduct can be a physical element only if voluntary.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_voluntary_required (physicalConduct voluntary : Bool) : Bool :=
+  (physicalConduct && voluntary)
+theorem code_voluntary_required_satisfying_assignment :
+    code_voluntary_required true true = true := rfl
+theorem code_voluntary_required_depends_on_physicalConduct :
+    (code_voluntary_required false true = false) ∧
+      code_voluntary_required true true = true := by constructor <;> rfl
+theorem code_voluntary_required_depends_on_voluntary :
+    (code_voluntary_required true false = false) ∧
+      code_voluntary_required true true = true := by constructor <;> rfl
+theorem code_voluntary_required_rejecting_assignment :
+    code_voluntary_required false false = false := rfl
+
+/- Reviewed on 2026-12-17. Conduct is voluntary only if it is a product of the person’s will.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_voluntary_will (productOfPersonsWill : Bool) : Bool :=
+  productOfPersonsWill
+theorem code_voluntary_will_satisfying_assignment :
+    code_voluntary_will true = true := rfl
+theorem code_voluntary_will_depends_on_productOfPersonsWill :
+    (code_voluntary_will false = false) ∧
+      code_voluntary_will true = true := by constructor <;> rfl
+theorem code_voluntary_will_rejecting_assignment :
+    code_voluntary_will false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed examples are non-voluntary conduct.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_unwilled_examples (unwilledMovement sleepOrUnconscious impairedWithoutWill : Bool) : Bool :=
+  (unwilledMovement || sleepOrUnconscious || impairedWithoutWill)
+theorem code_unwilled_examples_satisfying_assignment :
+    code_unwilled_examples false false true = true := rfl
+theorem code_unwilled_examples_depends_on_unwilledMovement :
+    (code_unwilled_examples false false false = false) ∧
+      code_unwilled_examples true false false = true := by constructor <;> rfl
+theorem code_unwilled_examples_depends_on_sleepOrUnconscious :
+    (code_unwilled_examples false false false = false) ∧
+      code_unwilled_examples false true false = true := by constructor <;> rfl
+theorem code_unwilled_examples_depends_on_impairedWithoutWill :
+    (code_unwilled_examples false false false = false) ∧
+      code_unwilled_examples false false true = true := by constructor <;> rfl
+theorem code_unwilled_examples_rejecting_assignment :
+    code_unwilled_examples false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An omission is voluntary only if the person could perform the act.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_omission_capacity (capableOfPerforming : Bool) : Bool :=
+  capableOfPerforming
+theorem code_omission_capacity_satisfying_assignment :
+    code_omission_capacity true = true := rfl
+theorem code_omission_capacity_depends_on_capableOfPerforming :
+    (code_omission_capacity false = false) ∧
+      code_omission_capacity true = true := by constructor <;> rfl
+theorem code_omission_capacity_rejecting_assignment :
+    code_omission_capacity false = false := rfl
+
+/- Reviewed on 2026-12-17. A state of affairs is voluntary only if the person can exercise control over it.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_state_control (capableOfControl : Bool) : Bool :=
+  capableOfControl
+theorem code_state_control_satisfying_assignment :
+    code_state_control true = true := rfl
+theorem code_state_control_depends_on_capableOfControl :
+    (code_state_control false = false) ∧
+      code_state_control true = true := by constructor <;> rfl
+theorem code_state_control_rejecting_assignment :
+    code_state_control false = false := rfl
+
+/- Reviewed on 2026-12-17. Evidence of self-induced intoxication cannot be considered in determining voluntariness.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_exclude_self_intoxication (selfInducedIntoxicationEvidence : Bool) : Bool :=
+  selfInducedIntoxicationEvidence
+theorem code_exclude_self_intoxication_satisfying_assignment :
+    code_exclude_self_intoxication true = true := rfl
+theorem code_exclude_self_intoxication_depends_on_selfInducedIntoxicationEvidence :
+    (code_exclude_self_intoxication false = false) ∧
+      code_exclude_self_intoxication true = true := by constructor <;> rfl
+theorem code_exclude_self_intoxication_rejecting_assignment :
+    code_exclude_self_intoxication false = false := rfl
+
+/- Reviewed on 2026-12-17. Intoxication is self-induced unless one of the listed circumstances applies.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b. -/
+def code_self_induced_intoxication (intoxication involuntary fraud suddenOrExtraordinaryEmergency accident reasonableMistake duress force : Bool) : Bool :=
+  (intoxication && (!(involuntary || fraud || suddenOrExtraordinaryEmergency || accident || reasonableMistake || duress || force)))
+theorem code_self_induced_intoxication_satisfying_assignment :
+    code_self_induced_intoxication true false false false false false false false = true := rfl
+theorem code_self_induced_intoxication_depends_on_intoxication :
+    (code_self_induced_intoxication false false false false false false false false = false) ∧
+      code_self_induced_intoxication true false false false false false false false = true := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_involuntary :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true true false false false false false false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_fraud :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false true false false false false false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_suddenOrExtraordinaryEmergency :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false false true false false false false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_accident :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false false false true false false false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_reasonableMistake :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false false false false true false false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_duress :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false false false false false true false = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_depends_on_force :
+    (code_self_induced_intoxication true false false false false false false false = true) ∧
+      code_self_induced_intoxication true false false false false false false true = false := by constructor <;> rfl
+theorem code_self_induced_intoxication_rejecting_assignment :
+    code_self_induced_intoxication false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An omission can be a physical element where the offence law expressly provides for it or impliedly covers breach of a legal duty.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992. -/
+def code_omission_physical (expressOmissionElement impliedOmissionDutyUnderLaw : Bool) : Bool :=
+  (expressOmissionElement || impliedOmissionDutyUnderLaw)
+theorem code_omission_physical_satisfying_assignment :
+    code_omission_physical false true = true := rfl
+theorem code_omission_physical_depends_on_expressOmissionElement :
+    (code_omission_physical false false = false) ∧
+      code_omission_physical true false = true := by constructor <;> rfl
+theorem code_omission_physical_depends_on_impliedOmissionDutyUnderLaw :
+    (code_omission_physical false false = false) ∧
+      code_omission_physical false true = true := by constructor <;> rfl
+theorem code_omission_physical_rejecting_assignment :
+    code_omission_physical false false = false := rfl
+
+/- Reviewed on 2026-12-17. Knowledge includes awareness that a circumstance or result exists or will exist in the ordinary course.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.3 Knowledge.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: ce6a21b85cd911c859f016f7fe1ab609394d93b6446945a2d376c6837add87e5. -/
+def code_knowledge (awareExists awareWillExistOrdinaryCourse : Bool) : Bool :=
+  (awareExists || awareWillExistOrdinaryCourse)
+theorem code_knowledge_satisfying_assignment :
+    code_knowledge false true = true := rfl
+theorem code_knowledge_depends_on_awareExists :
+    (code_knowledge false false = false) ∧
+      code_knowledge true false = true := by constructor <;> rfl
+theorem code_knowledge_depends_on_awareWillExistOrdinaryCourse :
+    (code_knowledge false false = false) ∧
+      code_knowledge false true = true := by constructor <;> rfl
+theorem code_knowledge_rejecting_assignment :
+    code_knowledge false false = false := rfl
+
+/- Reviewed on 2026-12-17. Recklessness as to circumstance requires awareness of substantial risk and unjustifiability in the circumstances known.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae. -/
+def code_reckless_circumstance (awareSubstantialCircumstanceRisk unjustifiableKnownCircumstances : Bool) : Bool :=
+  (awareSubstantialCircumstanceRisk && unjustifiableKnownCircumstances)
+theorem code_reckless_circumstance_satisfying_assignment :
+    code_reckless_circumstance true true = true := rfl
+theorem code_reckless_circumstance_depends_on_awareSubstantialCircumstanceRisk :
+    (code_reckless_circumstance false true = false) ∧
+      code_reckless_circumstance true true = true := by constructor <;> rfl
+theorem code_reckless_circumstance_depends_on_unjustifiableKnownCircumstances :
+    (code_reckless_circumstance true false = false) ∧
+      code_reckless_circumstance true true = true := by constructor <;> rfl
+theorem code_reckless_circumstance_rejecting_assignment :
+    code_reckless_circumstance false false = false := rfl
+
+/- Reviewed on 2026-12-17. Recklessness as to result requires awareness of substantial risk and unjustifiability in the circumstances known.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae. -/
+def code_reckless_result (awareSubstantialResultRisk unjustifiableKnownCircumstances : Bool) : Bool :=
+  (awareSubstantialResultRisk && unjustifiableKnownCircumstances)
+theorem code_reckless_result_satisfying_assignment :
+    code_reckless_result true true = true := rfl
+theorem code_reckless_result_depends_on_awareSubstantialResultRisk :
+    (code_reckless_result false true = false) ∧
+      code_reckless_result true true = true := by constructor <;> rfl
+theorem code_reckless_result_depends_on_unjustifiableKnownCircumstances :
+    (code_reckless_result true false = false) ∧
+      code_reckless_result true true = true := by constructor <;> rfl
+theorem code_reckless_result_rejecting_assignment :
+    code_reckless_result false false = false := rfl
+
+/- Reviewed on 2026-12-17. Whether taking a risk is unjustifiable is a question of fact.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae. -/
+def code_reckless_fact (assessingUnjustifiability : Bool) : Bool :=
+  assessingUnjustifiability
+theorem code_reckless_fact_satisfying_assignment :
+    code_reckless_fact true = true := rfl
+theorem code_reckless_fact_depends_on_assessingUnjustifiability :
+    (code_reckless_fact false = false) ∧
+      code_reckless_fact true = true := by constructor <;> rfl
+theorem code_reckless_fact_rejecting_assignment :
+    code_reckless_fact false = false := rfl
+
+/- Reviewed on 2026-12-17. Proof of intention, knowledge or recklessness satisfies a recklessness fault element.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae. -/
+def code_reckless_proof (intentionProved knowledgeProved recklessnessProved : Bool) : Bool :=
+  (intentionProved || knowledgeProved || recklessnessProved)
+theorem code_reckless_proof_satisfying_assignment :
+    code_reckless_proof false false true = true := rfl
+theorem code_reckless_proof_depends_on_intentionProved :
+    (code_reckless_proof false false false = false) ∧
+      code_reckless_proof true false false = true := by constructor <;> rfl
+theorem code_reckless_proof_depends_on_knowledgeProved :
+    (code_reckless_proof false false false = false) ∧
+      code_reckless_proof false true false = true := by constructor <;> rfl
+theorem code_reckless_proof_depends_on_recklessnessProved :
+    (code_reckless_proof false false false = false) ∧
+      code_reckless_proof false false true = true := by constructor <;> rfl
+theorem code_reckless_proof_rejecting_assignment :
+    code_reckless_proof false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Intention is the default fault element for conduct alone where none is specified.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.6 Offences that do not specify fault elements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3. -/
+def code_default_conduct_fault (noSpecifiedFault conductOnly : Bool) : Bool :=
+  (noSpecifiedFault && conductOnly)
+theorem code_default_conduct_fault_satisfying_assignment :
+    code_default_conduct_fault true true = true := rfl
+theorem code_default_conduct_fault_depends_on_noSpecifiedFault :
+    (code_default_conduct_fault false true = false) ∧
+      code_default_conduct_fault true true = true := by constructor <;> rfl
+theorem code_default_conduct_fault_depends_on_conductOnly :
+    (code_default_conduct_fault true false = false) ∧
+      code_default_conduct_fault true true = true := by constructor <;> rfl
+theorem code_default_conduct_fault_rejecting_assignment :
+    code_default_conduct_fault false false = false := rfl
+
+/- Reviewed on 2026-12-17. Recklessness is the default for a circumstance or result where no fault element is specified.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.6 Offences that do not specify fault elements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3. -/
+def code_default_result_fault (noSpecifiedFault circumstance result : Bool) : Bool :=
+  (noSpecifiedFault && (circumstance || result))
+theorem code_default_result_fault_satisfying_assignment :
+    code_default_result_fault true false true = true := rfl
+theorem code_default_result_fault_depends_on_noSpecifiedFault :
+    (code_default_result_fault false false true = false) ∧
+      code_default_result_fault true false true = true := by constructor <;> rfl
+theorem code_default_result_fault_depends_on_circumstance :
+    (code_default_result_fault true false false = false) ∧
+      code_default_result_fault true true false = true := by constructor <;> rfl
+theorem code_default_result_fault_depends_on_result :
+    (code_default_result_fault true false false = false) ∧
+      code_default_result_fault true false true = true := by constructor <;> rfl
+theorem code_default_result_fault_rejecting_assignment :
+    code_default_result_fault false false false = false := rfl
+
 def criminal_code_act_1995_s4_1_physical_element_category_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15510,5 +15792,185 @@ theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_
 theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_truth_table_true_count : booleanTrueCount criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_truth_table = 5 := by decide
 theorem criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_truth_table_false_count : booleanFalseCount criminal_code_act_1995_s72_45_imports_and_exports_are_transfer_examples_truth_table = 3 := by decide
+
+def code_voluntary_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [physicalConduct, voluntary] =>
+        code_voluntary_required physicalConduct voluntary
+    | _ => false)
+theorem code_voluntary_required_truth_table_row_count : code_voluntary_required_truth_table.length = 4 := by simp [code_voluntary_required_truth_table, booleanAssignments_length]
+theorem code_voluntary_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_voluntary_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_voluntary_required_truth_table_true_count : booleanTrueCount code_voluntary_required_truth_table = 1 := by decide
+theorem code_voluntary_required_truth_table_false_count : booleanFalseCount code_voluntary_required_truth_table = 3 := by decide
+
+def code_voluntary_will_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [productOfPersonsWill] =>
+        code_voluntary_will productOfPersonsWill
+    | _ => false)
+theorem code_voluntary_will_truth_table_row_count : code_voluntary_will_truth_table.length = 2 := by simp [code_voluntary_will_truth_table, booleanAssignments_length]
+theorem code_voluntary_will_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_voluntary_will_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_voluntary_will_truth_table_true_count : booleanTrueCount code_voluntary_will_truth_table = 1 := by decide
+theorem code_voluntary_will_truth_table_false_count : booleanFalseCount code_voluntary_will_truth_table = 1 := by decide
+
+def code_unwilled_examples_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unwilledMovement, sleepOrUnconscious, impairedWithoutWill] =>
+        code_unwilled_examples unwilledMovement sleepOrUnconscious impairedWithoutWill
+    | _ => false)
+theorem code_unwilled_examples_truth_table_row_count : code_unwilled_examples_truth_table.length = 8 := by simp [code_unwilled_examples_truth_table, booleanAssignments_length]
+theorem code_unwilled_examples_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_unwilled_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_unwilled_examples_truth_table_true_count : booleanTrueCount code_unwilled_examples_truth_table = 7 := by decide
+theorem code_unwilled_examples_truth_table_false_count : booleanFalseCount code_unwilled_examples_truth_table = 1 := by decide
+
+def code_omission_capacity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [capableOfPerforming] =>
+        code_omission_capacity capableOfPerforming
+    | _ => false)
+theorem code_omission_capacity_truth_table_row_count : code_omission_capacity_truth_table.length = 2 := by simp [code_omission_capacity_truth_table, booleanAssignments_length]
+theorem code_omission_capacity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_omission_capacity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_omission_capacity_truth_table_true_count : booleanTrueCount code_omission_capacity_truth_table = 1 := by decide
+theorem code_omission_capacity_truth_table_false_count : booleanFalseCount code_omission_capacity_truth_table = 1 := by decide
+
+def code_state_control_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [capableOfControl] =>
+        code_state_control capableOfControl
+    | _ => false)
+theorem code_state_control_truth_table_row_count : code_state_control_truth_table.length = 2 := by simp [code_state_control_truth_table, booleanAssignments_length]
+theorem code_state_control_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_state_control_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_state_control_truth_table_true_count : booleanTrueCount code_state_control_truth_table = 1 := by decide
+theorem code_state_control_truth_table_false_count : booleanFalseCount code_state_control_truth_table = 1 := by decide
+
+def code_exclude_self_intoxication_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [selfInducedIntoxicationEvidence] =>
+        code_exclude_self_intoxication selfInducedIntoxicationEvidence
+    | _ => false)
+theorem code_exclude_self_intoxication_truth_table_row_count : code_exclude_self_intoxication_truth_table.length = 2 := by simp [code_exclude_self_intoxication_truth_table, booleanAssignments_length]
+theorem code_exclude_self_intoxication_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_exclude_self_intoxication_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_exclude_self_intoxication_truth_table_true_count : booleanTrueCount code_exclude_self_intoxication_truth_table = 1 := by decide
+theorem code_exclude_self_intoxication_truth_table_false_count : booleanFalseCount code_exclude_self_intoxication_truth_table = 1 := by decide
+
+def code_self_induced_intoxication_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [intoxication, involuntary, fraud, suddenOrExtraordinaryEmergency, accident, reasonableMistake, duress, force] =>
+        code_self_induced_intoxication intoxication involuntary fraud suddenOrExtraordinaryEmergency accident reasonableMistake duress force
+    | _ => false)
+theorem code_self_induced_intoxication_truth_table_row_count : code_self_induced_intoxication_truth_table.length = 256 := by simp [code_self_induced_intoxication_truth_table, booleanAssignments_length]
+theorem code_self_induced_intoxication_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem code_self_induced_intoxication_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem code_self_induced_intoxication_truth_table_true_count : booleanTrueCount code_self_induced_intoxication_truth_table = 1 := by decide
+theorem code_self_induced_intoxication_truth_table_false_count : booleanFalseCount code_self_induced_intoxication_truth_table = 255 := by decide
+
+def code_omission_physical_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [expressOmissionElement, impliedOmissionDutyUnderLaw] =>
+        code_omission_physical expressOmissionElement impliedOmissionDutyUnderLaw
+    | _ => false)
+theorem code_omission_physical_truth_table_row_count : code_omission_physical_truth_table.length = 4 := by simp [code_omission_physical_truth_table, booleanAssignments_length]
+theorem code_omission_physical_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_omission_physical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_omission_physical_truth_table_true_count : booleanTrueCount code_omission_physical_truth_table = 3 := by decide
+theorem code_omission_physical_truth_table_false_count : booleanFalseCount code_omission_physical_truth_table = 1 := by decide
+
+def code_knowledge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [awareExists, awareWillExistOrdinaryCourse] =>
+        code_knowledge awareExists awareWillExistOrdinaryCourse
+    | _ => false)
+theorem code_knowledge_truth_table_row_count : code_knowledge_truth_table.length = 4 := by simp [code_knowledge_truth_table, booleanAssignments_length]
+theorem code_knowledge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_knowledge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_knowledge_truth_table_true_count : booleanTrueCount code_knowledge_truth_table = 3 := by decide
+theorem code_knowledge_truth_table_false_count : booleanFalseCount code_knowledge_truth_table = 1 := by decide
+
+def code_reckless_circumstance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [awareSubstantialCircumstanceRisk, unjustifiableKnownCircumstances] =>
+        code_reckless_circumstance awareSubstantialCircumstanceRisk unjustifiableKnownCircumstances
+    | _ => false)
+theorem code_reckless_circumstance_truth_table_row_count : code_reckless_circumstance_truth_table.length = 4 := by simp [code_reckless_circumstance_truth_table, booleanAssignments_length]
+theorem code_reckless_circumstance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_reckless_circumstance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_reckless_circumstance_truth_table_true_count : booleanTrueCount code_reckless_circumstance_truth_table = 1 := by decide
+theorem code_reckless_circumstance_truth_table_false_count : booleanFalseCount code_reckless_circumstance_truth_table = 3 := by decide
+
+def code_reckless_result_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [awareSubstantialResultRisk, unjustifiableKnownCircumstances] =>
+        code_reckless_result awareSubstantialResultRisk unjustifiableKnownCircumstances
+    | _ => false)
+theorem code_reckless_result_truth_table_row_count : code_reckless_result_truth_table.length = 4 := by simp [code_reckless_result_truth_table, booleanAssignments_length]
+theorem code_reckless_result_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_reckless_result_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_reckless_result_truth_table_true_count : booleanTrueCount code_reckless_result_truth_table = 1 := by decide
+theorem code_reckless_result_truth_table_false_count : booleanFalseCount code_reckless_result_truth_table = 3 := by decide
+
+def code_reckless_fact_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [assessingUnjustifiability] =>
+        code_reckless_fact assessingUnjustifiability
+    | _ => false)
+theorem code_reckless_fact_truth_table_row_count : code_reckless_fact_truth_table.length = 2 := by simp [code_reckless_fact_truth_table, booleanAssignments_length]
+theorem code_reckless_fact_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_reckless_fact_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_reckless_fact_truth_table_true_count : booleanTrueCount code_reckless_fact_truth_table = 1 := by decide
+theorem code_reckless_fact_truth_table_false_count : booleanFalseCount code_reckless_fact_truth_table = 1 := by decide
+
+def code_reckless_proof_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [intentionProved, knowledgeProved, recklessnessProved] =>
+        code_reckless_proof intentionProved knowledgeProved recklessnessProved
+    | _ => false)
+theorem code_reckless_proof_truth_table_row_count : code_reckless_proof_truth_table.length = 8 := by simp [code_reckless_proof_truth_table, booleanAssignments_length]
+theorem code_reckless_proof_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_reckless_proof_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_reckless_proof_truth_table_true_count : booleanTrueCount code_reckless_proof_truth_table = 7 := by decide
+theorem code_reckless_proof_truth_table_false_count : booleanFalseCount code_reckless_proof_truth_table = 1 := by decide
+
+def code_default_conduct_fault_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noSpecifiedFault, conductOnly] =>
+        code_default_conduct_fault noSpecifiedFault conductOnly
+    | _ => false)
+theorem code_default_conduct_fault_truth_table_row_count : code_default_conduct_fault_truth_table.length = 4 := by simp [code_default_conduct_fault_truth_table, booleanAssignments_length]
+theorem code_default_conduct_fault_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_default_conduct_fault_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_default_conduct_fault_truth_table_true_count : booleanTrueCount code_default_conduct_fault_truth_table = 1 := by decide
+theorem code_default_conduct_fault_truth_table_false_count : booleanFalseCount code_default_conduct_fault_truth_table = 3 := by decide
+
+def code_default_result_fault_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noSpecifiedFault, circumstance, result] =>
+        code_default_result_fault noSpecifiedFault circumstance result
+    | _ => false)
+theorem code_default_result_fault_truth_table_row_count : code_default_result_fault_truth_table.length = 8 := by simp [code_default_result_fault_truth_table, booleanAssignments_length]
+theorem code_default_result_fault_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_default_result_fault_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_default_result_fault_truth_table_true_count : booleanTrueCount code_default_result_fault_truth_table = 3 := by decide
+theorem code_default_result_fault_truth_table_false_count : booleanFalseCount code_default_result_fault_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

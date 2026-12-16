@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "110",
+  "provision_key": "v3:4a5dc0f65a171aca6dd04abdfdec874b0579eba041a576403d09b7ea8f04b357",
+  "provision_sha256": "1f574cd11b6f9465c24a9208235883bc8dd834ec21a2a5d001495a161768ed79",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "110": {
+      "start": 0,
+      "end": 239,
+      "sha256": "1f574cd11b6f9465c24a9208235883bc8dd834ec21a2a5d001495a161768ed79"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_source_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncomplianceKnown"
+      ],
+      "formula": {
+        "var": "noncomplianceKnown"
+      },
+      "review_note": "Sections 107–109 apply regardless of whether the holder supplied the information.",
+      "passage_ids": [
+        "110"
+      ]
+    }
+  ]
+}

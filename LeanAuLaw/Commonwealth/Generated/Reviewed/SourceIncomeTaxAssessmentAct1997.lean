@@ -4789,6 +4789,204 @@ theorem tax_group_subgroup_in_group_depends_on_membersInWhollyOwnedGroup :
 theorem tax_group_subgroup_in_group_rejecting_assignment :
     tax_group_subgroup_in_group false = false := rfl
 
+/- Reviewed on 2026-12-17. Individuals, companies and certain other entities are subject to income tax; the amount may be nil.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-1 Who must pay income tax.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97. -/
+def tax_entity_income_tax (individual company otherTaxableEntity : Bool) : Bool :=
+  (individual || company || otherTaxableEntity)
+theorem tax_entity_income_tax_satisfying_assignment :
+    tax_entity_income_tax false false true = true := rfl
+theorem tax_entity_income_tax_depends_on_individual :
+    (tax_entity_income_tax false false false = false) ∧
+      tax_entity_income_tax true false false = true := by constructor <;> rfl
+theorem tax_entity_income_tax_depends_on_company :
+    (tax_entity_income_tax false false false = false) ∧
+      tax_entity_income_tax false true false = true := by constructor <;> rfl
+theorem tax_entity_income_tax_depends_on_otherTaxableEntity :
+    (tax_entity_income_tax false false false = false) ∧
+      tax_entity_income_tax false false true = true := by constructor <;> rfl
+theorem tax_entity_income_tax_rejecting_assignment :
+    tax_entity_income_tax false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified provisions may increase the basic liability calculated from taxable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-25 Special provisions for working out your basic income tax liability.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38. -/
+def tax_basic_increase (section119_10Applies section392_35Applies : Bool) : Bool :=
+  (section119_10Applies || section392_35Applies)
+theorem tax_basic_increase_satisfying_assignment :
+    tax_basic_increase false true = true := rfl
+theorem tax_basic_increase_depends_on_section119_10Applies :
+    (tax_basic_increase false false = false) ∧
+      tax_basic_increase true false = true := by constructor <;> rfl
+theorem tax_basic_increase_depends_on_section392_35Applies :
+    (tax_basic_increase false false = false) ∧
+      tax_basic_increase false true = true := by constructor <;> rfl
+theorem tax_basic_increase_rejecting_assignment :
+    tax_basic_increase false false = false := rfl
+
+/- Reviewed on 2026-12-17. A shortfall interest charge is due 21 days after notice of the charge.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-10 When shortfall interest charge is payable.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8. -/
+def tax_shortfall_due (liableShortfallCharge noticeGiven : Bool) : Bool :=
+  (liableShortfallCharge && noticeGiven)
+theorem tax_shortfall_due_satisfying_assignment :
+    tax_shortfall_due true true = true := rfl
+theorem tax_shortfall_due_depends_on_liableShortfallCharge :
+    (tax_shortfall_due false true = false) ∧
+      tax_shortfall_due true true = true := by constructor <;> rfl
+theorem tax_shortfall_due_depends_on_noticeGiven :
+    (tax_shortfall_due true false = false) ∧
+      tax_shortfall_due true true = true := by constructor <;> rfl
+theorem tax_shortfall_due_rejecting_assignment :
+    tax_shortfall_due false false = false := rfl
+
+/- Reviewed on 2026-12-17. General interest charge applies to unpaid tax or shortfall interest after the due time.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-15 General interest charge payable on unpaid income tax or shortfall interest charge.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff. -/
+def tax_general_interest (liableIncomeTaxOrShortfall unpaidAfterDueTime : Bool) : Bool :=
+  (liableIncomeTaxOrShortfall && unpaidAfterDueTime)
+theorem tax_general_interest_satisfying_assignment :
+    tax_general_interest true true = true := rfl
+theorem tax_general_interest_depends_on_liableIncomeTaxOrShortfall :
+    (tax_general_interest false true = false) ∧
+      tax_general_interest true true = true := by constructor <;> rfl
+theorem tax_general_interest_depends_on_unpaidAfterDueTime :
+    (tax_general_interest true false = false) ∧
+      tax_general_interest true true = true := by constructor <;> rfl
+theorem tax_general_interest_rejecting_assignment :
+    tax_general_interest false false = false := rfl
+
+/- Reviewed on 2026-12-17. The period runs from the beginning of the due day through the last day with a listed amount unpaid at day end.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-15 General interest charge payable on unpaid income tax or shortfall interest charge.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff. -/
+def tax_general_interest_period (taxOrShortfallOrRelatedInterestUnpaidAtDayEnd : Bool) : Bool :=
+  taxOrShortfallOrRelatedInterestUnpaidAtDayEnd
+theorem tax_general_interest_period_satisfying_assignment :
+    tax_general_interest_period true = true := rfl
+theorem tax_general_interest_period_depends_on_taxOrShortfallOrRelatedInterestUnpaidAtDayEnd :
+    (tax_general_interest_period false = false) ∧
+      tax_general_interest_period true = true := by constructor <;> rfl
+theorem tax_general_interest_period_rejecting_assignment :
+    tax_general_interest_period false = false := rfl
+
+/- Reviewed on 2026-12-17. Income tax is due and payable only if the Commissioner makes an assessment.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_due_assessment (assessmentMade : Bool) : Bool :=
+  assessmentMade
+theorem tax_due_assessment_satisfying_assignment :
+    tax_due_assessment true = true := rfl
+theorem tax_due_assessment_depends_on_assessmentMade :
+    (tax_due_assessment false = false) ∧
+      tax_due_assessment true = true := by constructor <;> rfl
+theorem tax_due_assessment_rejecting_assignment :
+    tax_due_assessment false = false := rfl
+
+/- Reviewed on 2026-12-17. An assessment can cause the tax to be taken as due before assessment.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_due_before_assessment (assessmentMade earlierDueTimeApplies : Bool) : Bool :=
+  (assessmentMade && earlierDueTimeApplies)
+theorem tax_due_before_assessment_satisfying_assignment :
+    tax_due_before_assessment true true = true := rfl
+theorem tax_due_before_assessment_depends_on_assessmentMade :
+    (tax_due_before_assessment false true = false) ∧
+      tax_due_before_assessment true true = true := by constructor <;> rfl
+theorem tax_due_before_assessment_depends_on_earlierDueTimeApplies :
+    (tax_due_before_assessment true false = false) ∧
+      tax_due_before_assessment true true = true := by constructor <;> rfl
+theorem tax_due_before_assessment_rejecting_assignment :
+    tax_due_before_assessment false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a self-assessment entity the original due date is the first day of the sixth month after the income year ends.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_self_original_due (selfAssessmentEntity originalAssessment : Bool) : Bool :=
+  (selfAssessmentEntity && originalAssessment)
+theorem tax_self_original_due_satisfying_assignment :
+    tax_self_original_due true true = true := rfl
+theorem tax_self_original_due_depends_on_selfAssessmentEntity :
+    (tax_self_original_due false true = false) ∧
+      tax_self_original_due true true = true := by constructor <;> rfl
+theorem tax_self_original_due_depends_on_originalAssessment :
+    (tax_self_original_due true false = false) ∧
+      tax_self_original_due true true = true := by constructor <;> rfl
+theorem tax_self_original_due_rejecting_assignment :
+    tax_self_original_due false false = false := rfl
+
+/- Reviewed on 2026-12-17. For another entity the ordinary original due date is 21 days after the return day, subject to subsection (6).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_other_original_due (selfAssessmentEntity originalAssessment : Bool) : Bool :=
+  ((!selfAssessmentEntity) && originalAssessment)
+theorem tax_other_original_due_satisfying_assignment :
+    tax_other_original_due false true = true := rfl
+theorem tax_other_original_due_depends_on_selfAssessmentEntity :
+    (tax_other_original_due false true = true) ∧
+      tax_other_original_due true true = false := by constructor <;> rfl
+theorem tax_other_original_due_depends_on_originalAssessment :
+    (tax_other_original_due false false = false) ∧
+      tax_other_original_due false true = true := by constructor <;> rfl
+theorem tax_other_original_due_rejecting_assignment :
+    tax_other_original_due false false = false := rfl
+
+/- Reviewed on 2026-12-17. Where the return was timely and the original assessment notice follows the return day, tax is due 21 days after notice.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_late_notice_due (returnTimely originalAssessment noticeAfterReturnDay : Bool) : Bool :=
+  (returnTimely && originalAssessment && noticeAfterReturnDay)
+theorem tax_late_notice_due_satisfying_assignment :
+    tax_late_notice_due true true true = true := rfl
+theorem tax_late_notice_due_depends_on_returnTimely :
+    (tax_late_notice_due false true true = false) ∧
+      tax_late_notice_due true true true = true := by constructor <;> rfl
+theorem tax_late_notice_due_depends_on_originalAssessment :
+    (tax_late_notice_due true false true = false) ∧
+      tax_late_notice_due true true true = true := by constructor <;> rfl
+theorem tax_late_notice_due_depends_on_noticeAfterReturnDay :
+    (tax_late_notice_due true true false = false) ∧
+      tax_late_notice_due true true true = true := by constructor <;> rfl
+theorem tax_late_notice_due_rejecting_assignment :
+    tax_late_notice_due false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Extra tax from an amended assessment is due 21 days after notice.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d. -/
+def tax_amended_extra_due (amendedAssessment extraIncomeTax : Bool) : Bool :=
+  (amendedAssessment && extraIncomeTax)
+theorem tax_amended_extra_due_satisfying_assignment :
+    tax_amended_extra_due true true = true := rfl
+theorem tax_amended_extra_due_depends_on_amendedAssessment :
+    (tax_amended_extra_due false true = false) ∧
+      tax_amended_extra_due true true = true := by constructor <;> rfl
+theorem tax_amended_extra_due_depends_on_extraIncomeTax :
+    (tax_amended_extra_due true false = false) ∧
+      tax_amended_extra_due true true = true := by constructor <;> rfl
+theorem tax_amended_extra_due_rejecting_assignment :
+    tax_amended_extra_due false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -7540,5 +7738,137 @@ theorem tax_group_subgroup_in_group_input_assignments_are_distinct : (booleanAss
 theorem tax_group_subgroup_in_group_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_group_subgroup_in_group_truth_table_true_count : booleanTrueCount tax_group_subgroup_in_group_truth_table = 1 := by decide
 theorem tax_group_subgroup_in_group_truth_table_false_count : booleanFalseCount tax_group_subgroup_in_group_truth_table = 1 := by decide
+
+def tax_entity_income_tax_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [individual, company, otherTaxableEntity] =>
+        tax_entity_income_tax individual company otherTaxableEntity
+    | _ => false)
+theorem tax_entity_income_tax_truth_table_row_count : tax_entity_income_tax_truth_table.length = 8 := by simp [tax_entity_income_tax_truth_table, booleanAssignments_length]
+theorem tax_entity_income_tax_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_entity_income_tax_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_entity_income_tax_truth_table_true_count : booleanTrueCount tax_entity_income_tax_truth_table = 7 := by decide
+theorem tax_entity_income_tax_truth_table_false_count : booleanFalseCount tax_entity_income_tax_truth_table = 1 := by decide
+
+def tax_basic_increase_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section119_10Applies, section392_35Applies] =>
+        tax_basic_increase section119_10Applies section392_35Applies
+    | _ => false)
+theorem tax_basic_increase_truth_table_row_count : tax_basic_increase_truth_table.length = 4 := by simp [tax_basic_increase_truth_table, booleanAssignments_length]
+theorem tax_basic_increase_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_basic_increase_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_basic_increase_truth_table_true_count : booleanTrueCount tax_basic_increase_truth_table = 3 := by decide
+theorem tax_basic_increase_truth_table_false_count : booleanFalseCount tax_basic_increase_truth_table = 1 := by decide
+
+def tax_shortfall_due_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [liableShortfallCharge, noticeGiven] =>
+        tax_shortfall_due liableShortfallCharge noticeGiven
+    | _ => false)
+theorem tax_shortfall_due_truth_table_row_count : tax_shortfall_due_truth_table.length = 4 := by simp [tax_shortfall_due_truth_table, booleanAssignments_length]
+theorem tax_shortfall_due_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shortfall_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shortfall_due_truth_table_true_count : booleanTrueCount tax_shortfall_due_truth_table = 1 := by decide
+theorem tax_shortfall_due_truth_table_false_count : booleanFalseCount tax_shortfall_due_truth_table = 3 := by decide
+
+def tax_general_interest_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [liableIncomeTaxOrShortfall, unpaidAfterDueTime] =>
+        tax_general_interest liableIncomeTaxOrShortfall unpaidAfterDueTime
+    | _ => false)
+theorem tax_general_interest_truth_table_row_count : tax_general_interest_truth_table.length = 4 := by simp [tax_general_interest_truth_table, booleanAssignments_length]
+theorem tax_general_interest_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_general_interest_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_general_interest_truth_table_true_count : booleanTrueCount tax_general_interest_truth_table = 1 := by decide
+theorem tax_general_interest_truth_table_false_count : booleanFalseCount tax_general_interest_truth_table = 3 := by decide
+
+def tax_general_interest_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [taxOrShortfallOrRelatedInterestUnpaidAtDayEnd] =>
+        tax_general_interest_period taxOrShortfallOrRelatedInterestUnpaidAtDayEnd
+    | _ => false)
+theorem tax_general_interest_period_truth_table_row_count : tax_general_interest_period_truth_table.length = 2 := by simp [tax_general_interest_period_truth_table, booleanAssignments_length]
+theorem tax_general_interest_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_general_interest_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_general_interest_period_truth_table_true_count : booleanTrueCount tax_general_interest_period_truth_table = 1 := by decide
+theorem tax_general_interest_period_truth_table_false_count : booleanFalseCount tax_general_interest_period_truth_table = 1 := by decide
+
+def tax_due_assessment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [assessmentMade] =>
+        tax_due_assessment assessmentMade
+    | _ => false)
+theorem tax_due_assessment_truth_table_row_count : tax_due_assessment_truth_table.length = 2 := by simp [tax_due_assessment_truth_table, booleanAssignments_length]
+theorem tax_due_assessment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_due_assessment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_due_assessment_truth_table_true_count : booleanTrueCount tax_due_assessment_truth_table = 1 := by decide
+theorem tax_due_assessment_truth_table_false_count : booleanFalseCount tax_due_assessment_truth_table = 1 := by decide
+
+def tax_due_before_assessment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [assessmentMade, earlierDueTimeApplies] =>
+        tax_due_before_assessment assessmentMade earlierDueTimeApplies
+    | _ => false)
+theorem tax_due_before_assessment_truth_table_row_count : tax_due_before_assessment_truth_table.length = 4 := by simp [tax_due_before_assessment_truth_table, booleanAssignments_length]
+theorem tax_due_before_assessment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_due_before_assessment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_due_before_assessment_truth_table_true_count : booleanTrueCount tax_due_before_assessment_truth_table = 1 := by decide
+theorem tax_due_before_assessment_truth_table_false_count : booleanFalseCount tax_due_before_assessment_truth_table = 3 := by decide
+
+def tax_self_original_due_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [selfAssessmentEntity, originalAssessment] =>
+        tax_self_original_due selfAssessmentEntity originalAssessment
+    | _ => false)
+theorem tax_self_original_due_truth_table_row_count : tax_self_original_due_truth_table.length = 4 := by simp [tax_self_original_due_truth_table, booleanAssignments_length]
+theorem tax_self_original_due_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_self_original_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_self_original_due_truth_table_true_count : booleanTrueCount tax_self_original_due_truth_table = 1 := by decide
+theorem tax_self_original_due_truth_table_false_count : booleanFalseCount tax_self_original_due_truth_table = 3 := by decide
+
+def tax_other_original_due_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [selfAssessmentEntity, originalAssessment] =>
+        tax_other_original_due selfAssessmentEntity originalAssessment
+    | _ => false)
+theorem tax_other_original_due_truth_table_row_count : tax_other_original_due_truth_table.length = 4 := by simp [tax_other_original_due_truth_table, booleanAssignments_length]
+theorem tax_other_original_due_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_other_original_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_other_original_due_truth_table_true_count : booleanTrueCount tax_other_original_due_truth_table = 1 := by decide
+theorem tax_other_original_due_truth_table_false_count : booleanFalseCount tax_other_original_due_truth_table = 3 := by decide
+
+def tax_late_notice_due_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [returnTimely, originalAssessment, noticeAfterReturnDay] =>
+        tax_late_notice_due returnTimely originalAssessment noticeAfterReturnDay
+    | _ => false)
+theorem tax_late_notice_due_truth_table_row_count : tax_late_notice_due_truth_table.length = 8 := by simp [tax_late_notice_due_truth_table, booleanAssignments_length]
+theorem tax_late_notice_due_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_late_notice_due_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_late_notice_due_truth_table_true_count : booleanTrueCount tax_late_notice_due_truth_table = 1 := by decide
+theorem tax_late_notice_due_truth_table_false_count : booleanFalseCount tax_late_notice_due_truth_table = 7 := by decide
+
+def tax_amended_extra_due_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amendedAssessment, extraIncomeTax] =>
+        tax_amended_extra_due amendedAssessment extraIncomeTax
+    | _ => false)
+theorem tax_amended_extra_due_truth_table_row_count : tax_amended_extra_due_truth_table.length = 4 := by simp [tax_amended_extra_due_truth_table, booleanAssignments_length]
+theorem tax_amended_extra_due_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amended_extra_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amended_extra_due_truth_table_true_count : booleanTrueCount tax_amended_extra_due_truth_table = 1 := by decide
+theorem tax_amended_extra_due_truth_table_false_count : booleanFalseCount tax_amended_extra_due_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

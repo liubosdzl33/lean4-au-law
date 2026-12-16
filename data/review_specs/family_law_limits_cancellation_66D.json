@@ -1,0 +1,66 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66D",
+  "provision_key": "v3:575db20d313dfe38c37415f5db5fb59be43c4e6c96c24d15962978b90d9aaf46",
+  "provision_sha256": "ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66D": {
+      "start": 0,
+      "end": 527,
+      "sha256": "ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60"
+    },
+    "66D(1)": {
+      "start": 59,
+      "end": 279,
+      "sha256": "34fc043f5b8085888dea1d5b52822d6a25d12c32a51aed4fa8d72df83eb3246c"
+    },
+    "66D(2)": {
+      "start": 279,
+      "end": 527,
+      "sha256": "834627830e87f88a6453dd3a69afd82b6058ac0d3a2763230ab20615683caf6d"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_step_parent_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stepParent",
+        "properOrderUnder66M"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stepParent"
+          },
+          {
+            "var": "properOrderUnder66M"
+          }
+        ]
+      },
+      "review_note": "A step-parent has a duty only if the court determines it proper under section 66M, subject to the Division.",
+      "passage_ids": [
+        "66D(1)"
+      ]
+    },
+    {
+      "id": "family_step_secondary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stepParentDuty"
+      ],
+      "formula": {
+        "var": "stepParentDuty"
+      },
+      "review_note": "A step-parent duty is secondary and does not derogate from the parents’ primary duty.",
+      "passage_ids": [
+        "66D(2)"
+      ]
+    }
+  ]
+}

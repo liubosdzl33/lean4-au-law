@@ -99651,6 +99651,2381 @@
       "excerpt_sha256": "b45256dd82a4018f4ad15c5a5b8432c7bc79571de3ebbf864b1ee10efa9b65b1",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 106 Obligations to give etc. information is not affected by other sources of information"
+    },
+    {
+      "id": "corp_board_limit_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subdivision applies to a public company whose constitution allows directors to set a lower board limit.",
+      "boolean_inputs": [
+        "publicCompany",
+        "constitutionAllowsDirectorLimit",
+        "limitBelowConstitutionMaximum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "constitutionAllowsDirectorLimit"
+          },
+          {
+            "var": "limitBelowConstitutionMaximum"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201N",
+      "provision_key": "v3:289fbfb24a5d5031ac25d3cd9700af03031ab79fbe1580d86a6542f3978ebd92",
+      "extractor_version": 5,
+      "excerpt_sha256": "0861fae86c8cf4f625271c90554f5033810980513132af61edd9f136ed9f67af",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201N Application of Subdivision / subsection (1)"
+    },
+    {
+      "id": "corp_board_limit_number",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A lower number determined by directors, including a further lowering, is a board limit in the specified case.",
+      "boolean_inputs": [
+        "constitutionHasSpecifiedMaximum",
+        "directorDeterminedNumberBelowSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitutionHasSpecifiedMaximum"
+          },
+          {
+            "var": "directorDeterminedNumberBelowSpecified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201N",
+      "provision_key": "v3:289fbfb24a5d5031ac25d3cd9700af03031ab79fbe1580d86a6542f3978ebd92",
+      "extractor_version": 5,
+      "excerpt_sha256": "0861fae86c8cf4f625271c90554f5033810980513132af61edd9f136ed9f67af",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201N Application of Subdivision / subsection (2)"
+    },
+    {
+      "id": "corp_board_limit_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The directors must not set the limit unless the resolution and notice conditions are met.",
+      "boolean_inputs": [
+        "resolutionPassed",
+        "noticeStatesIntentionAndResolution",
+        "compliantStatementAccompanies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "var": "noticeStatesIntentionAndResolution"
+          },
+          {
+            "var": "compliantStatementAccompanies"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (1)"
+    },
+    {
+      "id": "corp_board_limit_effect_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resolution has effect until immediately before the first subsequent AGM starts.",
+      "boolean_inputs": [
+        "firstAgmAboutToStartAfterMeeting"
+      ],
+      "formula": {
+        "var": "firstAgmAboutToStartAfterMeeting"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (2)"
+    },
+    {
+      "id": "corp_board_limit_between_meetings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A board limit resolution does not prevent the specified appointment between general meetings.",
+      "boolean_inputs": [
+        "resolutionInEffect",
+        "appointmentByOtherDirectorsBetweenMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolutionInEffect"
+          },
+          {
+            "var": "appointmentByOtherDirectorsBetweenMeetings"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (3)"
+    },
+    {
+      "id": "corp_board_limit_confirm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The next AGM must confirm an appointment made while the resolution has effect.",
+      "boolean_inputs": [
+        "appointedByOtherDirectors",
+        "resolutionInEffectAtAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByOtherDirectors"
+          },
+          {
+            "var": "resolutionInEffectAtAppointment"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (4)"
+    },
+    {
+      "id": "corp_board_limit_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent confirmation the director ceases at the end of the next AGM.",
+      "boolean_inputs": [
+        "appointedByOtherDirectors",
+        "resolutionInEffectAtAppointment",
+        "nextAgmEnded",
+        "confirmedAtNextAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByOtherDirectors"
+          },
+          {
+            "var": "resolutionInEffectAtAppointment"
+          },
+          {
+            "var": "nextAgmEnded"
+          },
+          {
+            "not": {
+              "var": "confirmedAtNextAgm"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (4)"
+    },
+    {
+      "id": "corp_board_limit_constitution_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1), (2) and (4) operate despite the constitution.",
+      "boolean_inputs": [
+        "subsectionOneTwoOrFour"
+      ],
+      "formula": {
+        "var": "subsectionOneTwoOrFour"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201P",
+      "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (5)"
+    },
+    {
+      "id": "corp_board_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The accompanying statement must include reasons and all reasonably required information known to the company or directors.",
+      "boolean_inputs": [
+        "written",
+        "clearConciseEffective",
+        "reasonsSetOut",
+        "allRequiredKnownInformationSetOut"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "clearConciseEffective"
+          },
+          {
+            "var": "reasonsSetOut"
+          },
+          {
+            "var": "allRequiredKnownInformationSetOut"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201Q",
+      "provision_key": "v3:049ba85b8f765f09fd283fc887686ce306a0dde86c685a5bff5129d11bc7e4dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201Q Requirements for explanatory statement to members"
+    },
+    {
+      "id": "corp_board_required_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both reasonable member need and company or director knowledge are required for other information.",
+      "boolean_inputs": [
+        "reasonablyRequiredByMembers",
+        "knownToCompanyOrDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyRequiredByMembers"
+          },
+          {
+            "var": "knownToCompanyOrDirector"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201Q",
+      "provision_key": "v3:049ba85b8f765f09fd283fc887686ce306a0dde86c685a5bff5129d11bc7e4dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201Q Requirements for explanatory statement to members"
+    },
+    {
+      "id": "corp_board_poll_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A duly demanded or otherwise required poll triggers the record section.",
+      "boolean_inputs": [
+        "pollDulyDemanded",
+        "pollRequiredUnder250JA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pollDulyDemanded"
+          },
+          {
+            "var": "pollRequiredUnder250JA"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201R",
+      "provision_key": "v3:45f7fd281a29885fbad926f13acc5205471d6f47d0d63f22336a997ae2f8ebff",
+      "extractor_version": 5,
+      "excerpt_sha256": "e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (1)"
+    },
+    {
+      "id": "corp_board_poll_personal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Record the member’s name and votes for and against in writing.",
+      "boolean_inputs": [
+        "pollSectionApplies",
+        "memberVotesInPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pollSectionApplies"
+          },
+          {
+            "var": "memberVotesInPerson"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201R",
+      "provision_key": "v3:45f7fd281a29885fbad926f13acc5205471d6f47d0d63f22336a997ae2f8ebff",
+      "extractor_version": 5,
+      "excerpt_sha256": "e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (2)"
+    },
+    {
+      "id": "corp_board_poll_proxy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Record the member, proxy or representative and the votes cast for and against in writing.",
+      "boolean_inputs": [
+        "pollSectionApplies",
+        "memberVotesByProxyOrRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pollSectionApplies"
+          },
+          {
+            "var": "memberVotesByProxyOrRepresentative"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201R",
+      "provision_key": "v3:45f7fd281a29885fbad926f13acc5205471d6f47d0d63f22336a997ae2f8ebff",
+      "extractor_version": 5,
+      "excerpt_sha256": "e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (3)"
+    },
+    {
+      "id": "corp_board_lodge_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must lodge the resolution text within 14 days after passage.",
+      "boolean_inputs": [
+        "boardLimitResolutionPassed"
+      ],
+      "formula": {
+        "var": "boardLimitResolutionPassed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201S",
+      "provision_key": "v3:607637cb8b15d200df1e3cc223305893666d359a3d75e70e29edc831e6ddc1ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "e0c1b6c35b5d3f9b39776a6092a451ba35d04403e21814699c1e9b24a6f56649",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201S Notice of resolution to be lodged"
+    },
+    {
+      "id": "corp_board_substantial_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may declare a section 201Q, 201R or 201S requirement satisfied on substantial compliance.",
+      "boolean_inputs": [
+        "courtFindsSubstantialCompliance",
+        "requirementUnderQROrS"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtFindsSubstantialCompliance"
+          },
+          {
+            "var": "requirementUnderQROrS"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201T",
+      "provision_key": "v3:64095fb172f44c9ac7d8718d6768bc74acfa16c0e3a2bd6cb88dd202aad1d4ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201T Declaration by court of substantial compliance / subsection (1)"
+    },
+    {
+      "id": "corp_board_declaration_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A declaration may be made only on an interested person’s application.",
+      "boolean_inputs": [
+        "interestedPersonApplied"
+      ],
+      "formula": {
+        "var": "interestedPersonApplied"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201T",
+      "provision_key": "v3:64095fb172f44c9ac7d8718d6768bc74acfa16c0e3a2bd6cb88dd202aad1d4ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201T Declaration by court of substantial compliance / subsection (2)"
+    },
+    {
+      "id": "corp_board_limit_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A limit set in contravention and acts relying on it have no effect for the stated purposes, except this section.",
+      "boolean_inputs": [
+        "limitSetInContravention201P"
+      ],
+      "formula": {
+        "var": "limitSetInContravention201P"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (2)"
+    },
+    {
+      "id": "corp_board_appointments_invalid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appointments by resolution at the meeting are invalid in the specified circumstances.",
+      "boolean_inputs": [
+        "directorsAppointedAtMeeting",
+        "opportunityRestrictedBecauseOfLimit",
+        "wouldExceedLimit",
+        "shortageWasReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorsAppointedAtMeeting"
+          },
+          {
+            "var": "opportunityRestrictedBecauseOfLimit"
+          },
+          {
+            "var": "wouldExceedLimit"
+          },
+          {
+            "not": {
+              "var": "shortageWasReason"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (3)"
+    },
+    {
+      "id": "corp_board_effect_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consequences remain subject to sections 128, 129 and 201M.",
+      "boolean_inputs": [
+        "assumptionUnder128or129",
+        "actUnder201M"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "assumptionUnder128or129"
+          },
+          {
+            "var": "actUnder201M"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (4)"
+    },
+    {
+      "id": "corp_board_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company or qualifying candidate suffering loss may be a suffering party.",
+      "boolean_inputs": [
+        "lossBecauseOfContravention",
+        "company",
+        "writtenCandidate",
+        "meetingDeniedOpportunityBecauseOfLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lossBecauseOfContravention"
+          },
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "and": [
+                  {
+                    "var": "writtenCandidate"
+                  },
+                  {
+                    "var": "meetingDeniedOpportunityBecauseOfLimit"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (5)"
+    },
+    {
+      "id": "corp_board_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A suffering party may institute court proceedings for the contravention.",
+      "boolean_inputs": [
+        "sufferingParty"
+      ],
+      "formula": {
+        "var": "sufferingParty"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (6)"
+    },
+    {
+      "id": "corp_board_no_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contravention does not itself give rise to an offence.",
+      "boolean_inputs": [
+        "contravention201P"
+      ],
+      "formula": {
+        "var": "contravention201P"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201U",
+      "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (7)"
+    },
+    {
+      "id": "family_carrier_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified circumstances apply to a carrier under an existing parenting order, subject to reasonable excuse.",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "captainOwnerOrCharterer",
+        "servedCompliantDeclaration",
+        "declarationWithinSevenDays",
+        "permitsDeparture",
+        "destinationOutside",
+        "withCarerOrConsent",
+        "qualifyingCourtOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "captainOwnerOrCharterer"
+          },
+          {
+            "var": "servedCompliantDeclaration"
+          },
+          {
+            "var": "declarationWithinSevenDays"
+          },
+          {
+            "var": "permitsDeparture"
+          },
+          {
+            "var": "destinationOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "withCarerOrConsent"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZA",
+      "provision_key": "v3:3dc4123565c5b4b5eef242616e1447fda9138a968e4ba99caf6962a9f6146add",
+      "extractor_version": 5,
+      "excerpt_sha256": "65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (1)"
+    },
+    {
+      "id": "family_carrier_ordered_excuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reasonable excuse disapplies subsection (1).",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZA",
+      "provision_key": "v3:3dc4123565c5b4b5eef242616e1447fda9138a968e4ba99caf6962a9f6146add",
+      "extractor_version": 5,
+      "excerpt_sha256": "65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (2)"
+    },
+    {
+      "id": "family_carrier_ordered_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The declaration must contain the order particulars and prescribed matters.",
+      "boolean_inputs": [
+        "orderParticulars",
+        "childNameBirth",
+        "partiesNames",
+        "orderTerms",
+        "otherPrescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderParticulars"
+          },
+          {
+            "var": "childNameBirth"
+          },
+          {
+            "var": "partiesNames"
+          },
+          {
+            "var": "orderTerms"
+          },
+          {
+            "var": "otherPrescribedMatters"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZA",
+      "provision_key": "v3:3dc4123565c5b4b5eef242616e1447fda9138a968e4ba99caf6962a9f6146add",
+      "extractor_version": 5,
+      "excerpt_sha256": "65893d663314f7f8d135b4afded3c640c194f3cbf2e40d3a787a8b2bf55828a1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZA Obligations of owners etc. of aircraft and vessels if certain parenting orders made / subsection (4)"
+    },
+    {
+      "id": "family_carrier_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified circumstances apply while covered proceedings are pending, subject to reasonable excuse.",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "captainOwnerOrCharterer",
+        "servedCompliantDeclaration",
+        "declarationWithinSevenDays",
+        "permitsDeparture",
+        "destinationOutside",
+        "withCarerOrConsent",
+        "qualifyingCourtOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "captainOwnerOrCharterer"
+          },
+          {
+            "var": "servedCompliantDeclaration"
+          },
+          {
+            "var": "declarationWithinSevenDays"
+          },
+          {
+            "var": "permitsDeparture"
+          },
+          {
+            "var": "destinationOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "withCarerOrConsent"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZB",
+      "provision_key": "v3:9f91cc3bf3ac41b357227fc88fc7ec87ce8331fd0d4b05797c8eba46f0917cce",
+      "extractor_version": 5,
+      "excerpt_sha256": "f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (1)"
+    },
+    {
+      "id": "family_carrier_pending_excuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reasonable excuse disapplies subsection (1).",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZB",
+      "provision_key": "v3:9f91cc3bf3ac41b357227fc88fc7ec87ce8331fd0d4b05797c8eba46f0917cce",
+      "extractor_version": 5,
+      "excerpt_sha256": "f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (2)"
+    },
+    {
+      "id": "family_carrier_pending_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The declaration requires the listed particulars and a statement that proceedings are pending.",
+      "boolean_inputs": [
+        "proceedingParticulars",
+        "childNameBirth",
+        "partiesNames",
+        "courtNatureDate",
+        "appealDetailsIfApplicable",
+        "pendingAtDeclaration",
+        "otherPrescribedMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingParticulars"
+          },
+          {
+            "var": "childNameBirth"
+          },
+          {
+            "var": "partiesNames"
+          },
+          {
+            "var": "courtNatureDate"
+          },
+          {
+            "var": "appealDetailsIfApplicable"
+          },
+          {
+            "var": "pendingAtDeclaration"
+          },
+          {
+            "var": "otherPrescribedMatters"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZB",
+      "provision_key": "v3:9f91cc3bf3ac41b357227fc88fc7ec87ce8331fd0d4b05797c8eba46f0917cce",
+      "extractor_version": 5,
+      "excerpt_sha256": "f803c6262282798e0a8b8d3c9c10022c0cd5374ff41578ff326598148a774808",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZB Obligations of owners etc. of aircraft and vessels if proceedings for the making of certain parenting orders are pending / subsection (4)"
+    },
+    {
+      "id": "family_carrier_postal_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified recipients may be served by registered post at their principal place of business.",
+      "boolean_inputs": [
+        "registeredPost",
+        "addressedToPrincipalBusiness",
+        "ownerChartererOrOwnerAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredPost"
+          },
+          {
+            "var": "addressedToPrincipalBusiness"
+          },
+          {
+            "var": "ownerChartererOrOwnerAgent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZC",
+      "provision_key": "v3:e14ad4310f1ff39e19800740d531a59d4febeef65da391cfa308762a428b0985",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (1)"
+    },
+    {
+      "id": "family_carrier_good_faith",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Covered persons are protected from civil and criminal liability for good-faith compliance.",
+      "boolean_inputs": [
+        "coveredCarrierOrOwnerAgent",
+        "goodFaith",
+        "purposeComplying65ZAorB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCarrierOrOwnerAgent"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "purposeComplying65ZAorB"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZC",
+      "provision_key": "v3:e14ad4310f1ff39e19800740d531a59d4febeef65da391cfa308762a428b0985",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (2)"
+    },
+    {
+      "id": "family_carrier_no_double_punishment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other prosecution and conviction are possible, but this subsection does not impose double punishment.",
+      "boolean_inputs": [
+        "sameActOrOmission",
+        "offenceUnderCarrierAndOtherLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameActOrOmission"
+          },
+          {
+            "var": "offenceUnderCarrierAndOtherLaw"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZC",
+      "provision_key": "v3:e14ad4310f1ff39e19800740d531a59d4febeef65da391cfa308762a428b0985",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d18ebe130e97fcb50c3a1d80711046050bff1a4aa7763a4b5b976c8cc2d2ecc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZC General provisions applicable to sections 65ZA and 65ZB / subsection (3)"
+    },
+    {
+      "id": "family_parent_primary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parents have the primary duty to maintain the child subject to the Division.",
+      "boolean_inputs": [
+        "parentOfChild",
+        "subjectToDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentOfChild"
+          },
+          {
+            "var": "subjectToDivision"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66C",
+      "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (1)"
+    },
+    {
+      "id": "family_parent_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The duty has priority over commitments except those necessary for the parent or other persons the parent must maintain.",
+      "boolean_inputs": [
+        "parentDuty"
+      ],
+      "formula": {
+        "var": "parentDuty"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66C",
+      "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2)"
+    },
+    {
+      "id": "family_parent_priority_peer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The duty is not lower in priority than the parent’s duty to maintain another child or person.",
+      "boolean_inputs": [
+        "parentDuty",
+        "otherChildOrPersonDuty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDuty"
+          },
+          {
+            "var": "otherChildOrPersonDuty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66C",
+      "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2)"
+    },
+    {
+      "id": "family_parent_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Another person’s duty or an income-tested benefit does not affect the parent’s duty.",
+      "boolean_inputs": [
+        "parentDuty",
+        "otherPersonDutyOrIncomeTestedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDuty"
+          },
+          {
+            "var": "otherPersonDutyOrIncomeTestedBenefit"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66C",
+      "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain / subsection (2)"
+    },
+    {
+      "id": "family_step_parent_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A step-parent has a duty only if the court determines it proper under section 66M, subject to the Division.",
+      "boolean_inputs": [
+        "stepParent",
+        "properOrderUnder66M"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stepParent"
+          },
+          {
+            "var": "properOrderUnder66M"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66D",
+      "provision_key": "v3:575db20d313dfe38c37415f5db5fb59be43c4e6c96c24d15962978b90d9aaf46",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66D Principles—when step ‑ parents have a duty to maintain / subsection (1)"
+    },
+    {
+      "id": "family_step_secondary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A step-parent duty is secondary and does not derogate from the parents’ primary duty.",
+      "boolean_inputs": [
+        "stepParentDuty"
+      ],
+      "formula": {
+        "var": "stepParentDuty"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66D",
+      "provision_key": "v3:575db20d313dfe38c37415f5db5fb59be43c4e6c96c24d15962978b90d9aaf46",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed4e11b03ea80058817f8d1d65ade58c4fdcb44c11d0d7de75fb649d1ce37d60",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66D Principles—when step ‑ parents have a duty to maintain / subsection (2)"
+    },
+    {
+      "id": "family_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must not make, revive or vary the order where a proper administrative assessment application could be made.",
+      "boolean_inputs": [
+        "coveredCourt",
+        "makeReviveOrVary",
+        "properAdministrativeAssessmentPossible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCourt"
+          },
+          {
+            "var": "makeReviveOrVary"
+          },
+          {
+            "var": "properAdministrativeAssessmentPossible"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66E",
+      "provision_key": "v3:8b92829ed768a900fc90ef5073bf2813b86b9bd05761978f57a1eba264900366",
+      "extractor_version": 5,
+      "excerpt_sha256": "16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (1)"
+    },
+    {
+      "id": "family_maintenance_actual_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bar applies whether or not an administrative application was actually made.",
+      "boolean_inputs": [
+        "properAdministrativeAssessmentPossible"
+      ],
+      "formula": {
+        "var": "properAdministrativeAssessmentPossible"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66E",
+      "provision_key": "v3:8b92829ed768a900fc90ef5073bf2813b86b9bd05761978f57a1eba264900366",
+      "extractor_version": 5,
+      "excerpt_sha256": "16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (2)"
+    },
+    {
+      "id": "family_maintenance_bar_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply to proceedings under the specified regulations.",
+      "boolean_inputs": [
+        "proceedingsUnder110or111ARegulations"
+      ],
+      "formula": {
+        "var": "proceedingsUnder110or111ARegulations"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66E",
+      "provision_key": "v3:8b92829ed768a900fc90ef5073bf2813b86b9bd05761978f57a1eba264900366",
+      "extractor_version": 5,
+      "excerpt_sha256": "16a7e89fa3700c4c839985ccb530a8009ac88260ae9aff9bafb83455224ab816",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision C — Relationship with Child Support (Assessment) Act / section 66E Child maintenance order not to be made etc. if application for administrative assessment of child support could be made / subsection (3)"
+    },
+    {
+      "id": "family_maintenance_applicant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed persons may apply unless subsection (2) applies.",
+      "boolean_inputs": [
+        "childWelfareCare",
+        "parent",
+        "child",
+        "grandparent",
+        "concernedWithCareWelfareDevelopment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "childWelfareCare"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "parent"
+              },
+              {
+                "var": "child"
+              },
+              {
+                "var": "grandparent"
+              },
+              {
+                "var": "concernedWithCareWelfareDevelopment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66F",
+      "provision_key": "v3:20ad1a948dc9b4c595b0c99ff9782891b0c617434d220d2607e1fc83056df73c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66F Who may apply for a child maintenance order / subsection (1)"
+    },
+    {
+      "id": "family_maintenance_welfare_applicant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a child under the specified welfare care, only the listed applicants may apply.",
+      "boolean_inputs": [
+        "childWelfareCare",
+        "child",
+        "dailyCareParent",
+        "dailyCareRelative",
+        "relevantChildWelfareOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childWelfareCare"
+          },
+          {
+            "or": [
+              {
+                "var": "child"
+              },
+              {
+                "var": "dailyCareParent"
+              },
+              {
+                "var": "dailyCareRelative"
+              },
+              {
+                "var": "relevantChildWelfareOfficer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66F",
+      "provision_key": "v3:20ad1a948dc9b4c595b0c99ff9782891b0c617434d220d2607e1fc83056df73c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2db4ccdb47f6c2261db3ee69bd10a7554cdea2e29c5c611f0c9c4f9820297a04",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66F Who may apply for a child maintenance order / subsection (2)"
+    },
+    {
+      "id": "migration_notice_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may give written notice of the specified possible noncompliance.",
+      "boolean_inputs": [
+        "visaHolderImmigrationCleared",
+        "ministerConsidersNoncompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaHolderImmigrationCleared"
+          },
+          {
+            "var": "ministerConsidersNoncompliance"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (1)"
+    },
+    {
+      "id": "migration_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must include the prescribed particulars, response, timing, effects, duties and address information.",
+      "boolean_inputs": [
+        "particulars",
+        "responseOpportunityAndTiming",
+        "cancellationConsiderationTiming",
+        "effectsSetOut",
+        "continuingDutiesStated",
+        "addressRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particulars"
+          },
+          {
+            "var": "responseOpportunityAndTiming"
+          },
+          {
+            "var": "cancellationConsiderationTiming"
+          },
+          {
+            "var": "effectsSetOut"
+          },
+          {
+            "var": "continuingDutiesStated"
+          },
+          {
+            "var": "addressRequirements"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (1)"
+    },
+    {
+      "id": "migration_notice_temp_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a temporary visa, use the prescribed period or otherwise a reasonable period.",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "prescribedPeriodExists",
+        "prescribedPeriodUsed",
+        "reasonablePeriodUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "temporaryVisa"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "prescribedPeriodExists"
+                  },
+                  {
+                    "var": "prescribedPeriodUsed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "prescribedPeriodExists"
+                    }
+                  },
+                  {
+                    "var": "reasonablePeriodUsed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (1A)"
+    },
+    {
+      "id": "migration_notice_other_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For other visa holders the response period is 14 days.",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "fourteenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "temporaryVisa"
+            }
+          },
+          {
+            "var": "fourteenDays"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (1A)"
+    },
+    {
+      "id": "migration_notice_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must be given in the prescribed way.",
+      "boolean_inputs": [
+        "noticeUnderOne"
+      ],
+      "formula": {
+        "var": "noticeUnderOne"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (1C)"
+    },
+    {
+      "id": "migration_response_accuracy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A response must contain no incorrect statement.",
+      "boolean_inputs": [
+        "holderResponds"
+      ],
+      "formula": {
+        "var": "holderResponds"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107",
+      "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107 Notice of incorrect applications / subsection (2)"
+    },
+    {
+      "id": "migration_previous_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Possible noncompliance may include an instance at any time, including for a previous visa.",
+      "boolean_inputs": [
+        "noncomplianceOccurred"
+      ],
+      "formula": {
+        "var": "noncomplianceOccurred"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "107A",
+      "provision_key": "v3:2371884c4cfc55770a45b51b7600a9dc990ae9c4a84df54993ea26e3b4336499",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2cd688467abbc9622dde860eba9f9900df406b7e3eb1de46801870b5aff3ad8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 107A Possible non ‑ compliances in connection with a previous visa may be grounds for cancellation of current visa"
+    },
+    {
+      "id": "migration_consider_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must consider a response given in the required way.",
+      "boolean_inputs": [
+        "responseInRequiredWay"
+      ],
+      "formula": {
+        "var": "responseInRequiredWay"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "108",
+      "provision_key": "v3:074e74de3338e16b23fbea6783c0f4249c24b3a7a2cacb4f95a676f0285b1164",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6514bfb2419aa2c6d848fe913a9c4679bf8e33df9f1b02be1f6b883988b0dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 108 Decision about non ‑ compliance"
+    },
+    {
+      "id": "migration_decide_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister is to decide whether there was noncompliance in the way described in the notice.",
+      "boolean_inputs": [
+        "noticeDescribesNoncompliance"
+      ],
+      "formula": {
+        "var": "noticeDescribesNoncompliance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "108",
+      "provision_key": "v3:074e74de3338e16b23fbea6783c0f4249c24b3a7a2cacb4f95a676f0285b1164",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6514bfb2419aa2c6d848fe913a9c4679bf8e33df9f1b02be1f6b883988b0dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 108 Decision about non ‑ compliance"
+    },
+    {
+      "id": "migration_cancel_may",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After the listed steps the Minister may cancel the visa.",
+      "boolean_inputs": [
+        "decidedNoncomplianceUnder108",
+        "consideredRequiredResponse",
+        "regardPrescribedCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decidedNoncomplianceUnder108"
+          },
+          {
+            "var": "consideredRequiredResponse"
+          },
+          {
+            "var": "regardPrescribedCircumstances"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_must",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cancellation is mandatory where prescribed mandatory circumstances exist and the Minister may cancel.",
+      "boolean_inputs": [
+        "mayCancel",
+        "mandatoryCircumstancesExist"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mayCancel"
+          },
+          {
+            "var": "mandatoryCircumstancesExist"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The former holder must receive written notice of the decision, grounds and any applicable review information.",
+      "boolean_inputs": [
+        "cancelledUnderOne"
+      ],
+      "formula": {
+        "var": "cancelledUnderOne"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_notice_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must be given in the prescribed way.",
+      "boolean_inputs": [
+        "noticeUnderThree"
+      ],
+      "formula": {
+        "var": "noticeUnderThree"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (4)"
+    },
+    {
+      "id": "migration_cancel_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to notify does not affect the decision’s validity.",
+      "boolean_inputs": [
+        "failureToNotifyDecision"
+      ],
+      "formula": {
+        "var": "failureToNotifyDecision"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (5)"
+    },
+    {
+      "id": "migration_cancel_art_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ART Act section 267 does not apply to these notifications.",
+      "boolean_inputs": [
+        "notificationUnderThree"
+      ],
+      "formula": {
+        "var": "notificationUnderThree"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (6)"
+    },
+    {
+      "id": "migration_cancel_art_reasons",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ART Act section 268 does not apply to these cancellation decisions.",
+      "boolean_inputs": [
+        "decisionToCancelUnder109"
+      ],
+      "formula": {
+        "var": "decisionToCancelUnder109"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "109",
+      "provision_key": "v3:cbe9ce0493c7febfda1cacc3f43f9ec8542aac4da61f6ede14293b561ef9a7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "def33a7b1e1c0c12b97f86d58a62ab7d2a58f3a10b3d9be114b1b1efaaa0475c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 109 Cancellation of visa if information incorrect / subsection (7)"
+    },
+    {
+      "id": "migration_source_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 107–109 apply regardless of whether the holder supplied the information.",
+      "boolean_inputs": [
+        "noncomplianceKnown"
+      ],
+      "formula": {
+        "var": "noncomplianceKnown"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "110",
+      "provision_key": "v3:4a5dc0f65a171aca6dd04abdfdec874b0579eba041a576403d09b7ea8f04b357",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f574cd11b6f9465c24a9208235883bc8dd834ec21a2a5d001495a161768ed79",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 110 Cancellation provisions apply whatever source of knowledge of non ‑ compliance"
+    },
+    {
+      "id": "migration_intent_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 107–109 apply whether noncompliance was deliberate or inadvertent.",
+      "boolean_inputs": [
+        "noncompliance"
+      ],
+      "formula": {
+        "var": "noncompliance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "111",
+      "provision_key": "v3:f10c1a36c0ce6533986454b81d433eccdedf61e09af52ad1a67948f54cff2639",
+      "extractor_version": 5,
+      "excerpt_sha256": "e48d0c57051f7af9d5048a6e2c8a7c0729f693fd766b87ea832924d833c4e98b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 111 Cancellation provisions apply whether or not non ‑ compliance deliberate"
+    },
+    {
+      "id": "migration_other_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice for one possible instance does not prevent another notice for another instance.",
+      "boolean_inputs": [
+        "priorNoticeForDifferentInstance"
+      ],
+      "formula": {
+        "var": "priorNoticeForDifferentInstance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "112",
+      "provision_key": "v3:be3e5de0ffb1964693c2304768529ff21a267158401afa39de4916b2ad81610e",
+      "extractor_version": 5,
+      "excerpt_sha256": "9888f96e27d848a8a5e2ccb04208031ac1eb7ad5999d240a3d9a420fe5919e38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 112 Action because of one non ‑ compliance does not prevent action because of other non ‑ compliance / subsection (1)"
+    },
+    {
+      "id": "migration_other_cancel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-cancellation for one instance does not prevent cancellation steps for another.",
+      "boolean_inputs": [
+        "notCancelledForDifferentInstance"
+      ],
+      "formula": {
+        "var": "notCancelledForDifferentInstance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "112",
+      "provision_key": "v3:be3e5de0ffb1964693c2304768529ff21a267158401afa39de4916b2ad81610e",
+      "extractor_version": 5,
+      "excerpt_sha256": "9888f96e27d848a8a5e2ccb04208031ac1eb7ad5999d240a3d9a420fe5919e38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 112 Action because of one non ‑ compliance does not prevent action because of other non ‑ compliance / subsection (2)"
+    },
+    {
+      "id": "migration_disclosure_no_cancel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The visa cannot be cancelled under the subdivision because of a matter fully disclosed in complying.",
+      "boolean_inputs": [
+        "holderImmigrationCleared",
+        "compliedWith101To105",
+        "matterFullyDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holderImmigrationCleared"
+          },
+          {
+            "var": "compliedWith101To105"
+          },
+          {
+            "var": "matterFullyDisclosed"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "113",
+      "provision_key": "v3:81646c89bfe5ebd72bcf1ec81c47ec186c9dfdff071b9847aaceb93bdfb5191f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6055f15efaf53887b0a2a4ae286d4ecd012d00f5ef4c6bcf46c8f3d9a13e1467",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 113 No cancellation if full disclosure"
+    },
+    {
+      "id": "migration_setaside_never_cancelled",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The visa is taken never to have been cancelled when the specified decision is set aside.",
+      "boolean_inputs": [
+        "specifiedCourtOrArtSetsAside109"
+      ],
+      "formula": {
+        "var": "specifiedCourtOrArtSetsAside109"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "114",
+      "provision_key": "v3:8d1077fe487803057635801867f7d8278afec544aaefe8120c426a3f3f0b5594",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9db8b89146ccf154136f66739c48eae9bfd31e0d79eaa529d4f1d378726ec38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 114 Effect of setting aside decision to cancel visa / subsection (1)"
+    },
+    {
+      "id": "migration_interim_detention_lawful",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Despite subsection (1), the specified intervening detention is lawful and does not give rise to a claim.",
+      "boolean_inputs": [
+        "detentionBetweenPurportedCancellationAndSettingAside"
+      ],
+      "formula": {
+        "var": "detentionBetweenPurportedCancellationAndSettingAside"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "114",
+      "provision_key": "v3:8d1077fe487803057635801867f7d8278afec544aaefe8120c426a3f3f0b5594",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9db8b89146ccf154136f66739c48eae9bfd31e0d79eaa529d4f1d378726ec38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 114 Effect of setting aside decision to cancel visa / subsection (2)"
+    },
+    {
+      "id": "code_voluntary_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct can be a physical element only if voluntary.",
+      "boolean_inputs": [
+        "physicalConduct",
+        "voluntary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalConduct"
+          },
+          {
+            "var": "voluntary"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (1)"
+    },
+    {
+      "id": "code_voluntary_will",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct is voluntary only if it is a product of the person’s will.",
+      "boolean_inputs": [
+        "productOfPersonsWill"
+      ],
+      "formula": {
+        "var": "productOfPersonsWill"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (2)"
+    },
+    {
+      "id": "code_unwilled_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed examples are non-voluntary conduct.",
+      "boolean_inputs": [
+        "unwilledMovement",
+        "sleepOrUnconscious",
+        "impairedWithoutWill"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unwilledMovement"
+          },
+          {
+            "var": "sleepOrUnconscious"
+          },
+          {
+            "var": "impairedWithoutWill"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (3)"
+    },
+    {
+      "id": "code_omission_capacity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An omission is voluntary only if the person could perform the act.",
+      "boolean_inputs": [
+        "capableOfPerforming"
+      ],
+      "formula": {
+        "var": "capableOfPerforming"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (4)"
+    },
+    {
+      "id": "code_state_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A state of affairs is voluntary only if the person can exercise control over it.",
+      "boolean_inputs": [
+        "capableOfControl"
+      ],
+      "formula": {
+        "var": "capableOfControl"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (5)"
+    },
+    {
+      "id": "code_exclude_self_intoxication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence of self-induced intoxication cannot be considered in determining voluntariness.",
+      "boolean_inputs": [
+        "selfInducedIntoxicationEvidence"
+      ],
+      "formula": {
+        "var": "selfInducedIntoxicationEvidence"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (6)"
+    },
+    {
+      "id": "code_self_induced_intoxication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intoxication is self-induced unless one of the listed circumstances applies.",
+      "boolean_inputs": [
+        "intoxication",
+        "involuntary",
+        "fraud",
+        "suddenOrExtraordinaryEmergency",
+        "accident",
+        "reasonableMistake",
+        "duress",
+        "force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intoxication"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "involuntary"
+                },
+                {
+                  "var": "fraud"
+                },
+                {
+                  "var": "suddenOrExtraordinaryEmergency"
+                },
+                {
+                  "var": "accident"
+                },
+                {
+                  "var": "reasonableMistake"
+                },
+                {
+                  "var": "duress"
+                },
+                {
+                  "var": "force"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.2",
+      "provision_key": "v3:b1fe8df41c25463f34ec9620ad4433d3a5c9002a410a3efa135bbafe18ed6884",
+      "extractor_version": 5,
+      "excerpt_sha256": "77609faafb4c6e6d6760ba61778a9a6ac84f87cad5fe35fdacf571c562458e8b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.2 Voluntariness / subsection (7)"
+    },
+    {
+      "id": "code_omission_physical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An omission can be a physical element where the offence law expressly provides for it or impliedly covers breach of a legal duty.",
+      "boolean_inputs": [
+        "expressOmissionElement",
+        "impliedOmissionDutyUnderLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "expressOmissionElement"
+          },
+          {
+            "var": "impliedOmissionDutyUnderLaw"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.3",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions"
+    },
+    {
+      "id": "code_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Knowledge includes awareness that a circumstance or result exists or will exist in the ordinary course.",
+      "boolean_inputs": [
+        "awareExists",
+        "awareWillExistOrdinaryCourse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "awareExists"
+          },
+          {
+            "var": "awareWillExistOrdinaryCourse"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.3",
+      "provision_key": "v3:bc3ae16b697694cd6865137fdaf773d87f60119e242dfea2a7b38d85de23f2fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6a21b85cd911c859f016f7fe1ab609394d93b6446945a2d376c6837add87e5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.3 Knowledge"
+    },
+    {
+      "id": "code_reckless_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recklessness as to circumstance requires awareness of substantial risk and unjustifiability in the circumstances known.",
+      "boolean_inputs": [
+        "awareSubstantialCircumstanceRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareSubstantialCircumstanceRisk"
+          },
+          {
+            "var": "unjustifiableKnownCircumstances"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.4",
+      "provision_key": "v3:2f6e9da4e7e40210e18b2a7c9c9fd2a2283e5e43bfabc1a790e5e8e7ac693660",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (1)"
+    },
+    {
+      "id": "code_reckless_result",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recklessness as to result requires awareness of substantial risk and unjustifiability in the circumstances known.",
+      "boolean_inputs": [
+        "awareSubstantialResultRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awareSubstantialResultRisk"
+          },
+          {
+            "var": "unjustifiableKnownCircumstances"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.4",
+      "provision_key": "v3:2f6e9da4e7e40210e18b2a7c9c9fd2a2283e5e43bfabc1a790e5e8e7ac693660",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (2)"
+    },
+    {
+      "id": "code_reckless_fact",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Whether taking a risk is unjustifiable is a question of fact.",
+      "boolean_inputs": [
+        "assessingUnjustifiability"
+      ],
+      "formula": {
+        "var": "assessingUnjustifiability"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.4",
+      "provision_key": "v3:2f6e9da4e7e40210e18b2a7c9c9fd2a2283e5e43bfabc1a790e5e8e7ac693660",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (3)"
+    },
+    {
+      "id": "code_reckless_proof",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proof of intention, knowledge or recklessness satisfies a recklessness fault element.",
+      "boolean_inputs": [
+        "intentionProved",
+        "knowledgeProved",
+        "recklessnessProved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "intentionProved"
+          },
+          {
+            "var": "knowledgeProved"
+          },
+          {
+            "var": "recklessnessProved"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.4",
+      "provision_key": "v3:2f6e9da4e7e40210e18b2a7c9c9fd2a2283e5e43bfabc1a790e5e8e7ac693660",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e032f6e15db189dd1f05e542d5123b54dd91d6544304d88b71570819254f9ae",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.4 Recklessness / subsection (4)"
+    },
+    {
+      "id": "code_default_conduct_fault",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intention is the default fault element for conduct alone where none is specified.",
+      "boolean_inputs": [
+        "noSpecifiedFault",
+        "conductOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedFault"
+          },
+          {
+            "var": "conductOnly"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.6",
+      "provision_key": "v3:02ddc487e8615188a187d4c0d35654d0452a90b0abef99751a7e9648558f8f26",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.6 Offences that do not specify fault elements / subsection (1)"
+    },
+    {
+      "id": "code_default_result_fault",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recklessness is the default for a circumstance or result where no fault element is specified.",
+      "boolean_inputs": [
+        "noSpecifiedFault",
+        "circumstance",
+        "result"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedFault"
+          },
+          {
+            "or": [
+              {
+                "var": "circumstance"
+              },
+              {
+                "var": "result"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "5.6",
+      "provision_key": "v3:02ddc487e8615188a187d4c0d35654d0452a90b0abef99751a7e9648558f8f26",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ee6e184f15aa515cd2324cd22a5455d468e25f381ffe2e8f71fd1422a755ef3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 5 — Fault elements / section 5.6 Offences that do not specify fault elements / subsection (2)"
+    },
+    {
+      "id": "tax_entity_income_tax",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Individuals, companies and certain other entities are subject to income tax; the amount may be nil.",
+      "boolean_inputs": [
+        "individual",
+        "company",
+        "otherTaxableEntity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "company"
+          },
+          {
+            "var": "otherTaxableEntity"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-1",
+      "provision_key": "v3:e8d2ab321676f9051e5ef117ef0dd528c3220a43acd9c6a2a80b5f4bbfc41e77",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-1 Who must pay income tax"
+    },
+    {
+      "id": "tax_basic_increase",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified provisions may increase the basic liability calculated from taxable income.",
+      "boolean_inputs": [
+        "section119_10Applies",
+        "section392_35Applies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section119_10Applies"
+          },
+          {
+            "var": "section392_35Applies"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-25",
+      "provision_key": "v3:34af03ba7f057ea9ae5662e3c8eca88b8cad95883722dc0639730d3bdc38854b",
+      "extractor_version": 5,
+      "excerpt_sha256": "965cefb1466f0277f2d983256c4d4ead7c1c119989b044a962054d33a346db38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-25 Special provisions for working out your basic income tax liability"
+    },
+    {
+      "id": "tax_shortfall_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A shortfall interest charge is due 21 days after notice of the charge.",
+      "boolean_inputs": [
+        "liableShortfallCharge",
+        "noticeGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liableShortfallCharge"
+          },
+          {
+            "var": "noticeGiven"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-10",
+      "provision_key": "v3:d75825d44039b6333d46cf766e6c9fade66976737f37f60f6dfb4d5ab48dd6a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-10 When shortfall interest charge is payable"
+    },
+    {
+      "id": "tax_general_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "General interest charge applies to unpaid tax or shortfall interest after the due time.",
+      "boolean_inputs": [
+        "liableIncomeTaxOrShortfall",
+        "unpaidAfterDueTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liableIncomeTaxOrShortfall"
+          },
+          {
+            "var": "unpaidAfterDueTime"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-15",
+      "provision_key": "v3:e0e23b7491fb8024b1265ec83c6ac44dd94fbb70e9b05288813e04ec00465fab",
+      "extractor_version": 5,
+      "excerpt_sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-15 General interest charge payable on unpaid income tax or shortfall interest charge"
+    },
+    {
+      "id": "tax_general_interest_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period runs from the beginning of the due day through the last day with a listed amount unpaid at day end.",
+      "boolean_inputs": [
+        "taxOrShortfallOrRelatedInterestUnpaidAtDayEnd"
+      ],
+      "formula": {
+        "var": "taxOrShortfallOrRelatedInterestUnpaidAtDayEnd"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-15",
+      "provision_key": "v3:e0e23b7491fb8024b1265ec83c6ac44dd94fbb70e9b05288813e04ec00465fab",
+      "extractor_version": 5,
+      "excerpt_sha256": "0209ec4d29fd28ab0448f8bbca5040c78dd6c6c9e99e2d3861d895be59e81dff",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-15 General interest charge payable on unpaid income tax or shortfall interest charge"
+    },
+    {
+      "id": "tax_due_assessment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Income tax is due and payable only if the Commissioner makes an assessment.",
+      "boolean_inputs": [
+        "assessmentMade"
+      ],
+      "formula": {
+        "var": "assessmentMade"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (2)"
+    },
+    {
+      "id": "tax_due_before_assessment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An assessment can cause the tax to be taken as due before assessment.",
+      "boolean_inputs": [
+        "assessmentMade",
+        "earlierDueTimeApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assessmentMade"
+          },
+          {
+            "var": "earlierDueTimeApplies"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (3)"
+    },
+    {
+      "id": "tax_self_original_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a self-assessment entity the original due date is the first day of the sixth month after the income year ends.",
+      "boolean_inputs": [
+        "selfAssessmentEntity",
+        "originalAssessment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "selfAssessmentEntity"
+          },
+          {
+            "var": "originalAssessment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (4)"
+    },
+    {
+      "id": "tax_other_original_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For another entity the ordinary original due date is 21 days after the return day, subject to subsection (6).",
+      "boolean_inputs": [
+        "selfAssessmentEntity",
+        "originalAssessment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "selfAssessmentEntity"
+            }
+          },
+          {
+            "var": "originalAssessment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (5)"
+    },
+    {
+      "id": "tax_late_notice_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the return was timely and the original assessment notice follows the return day, tax is due 21 days after notice.",
+      "boolean_inputs": [
+        "returnTimely",
+        "originalAssessment",
+        "noticeAfterReturnDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "returnTimely"
+          },
+          {
+            "var": "originalAssessment"
+          },
+          {
+            "var": "noticeAfterReturnDay"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (6)"
+    },
+    {
+      "id": "tax_amended_extra_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Extra tax from an amended assessment is due 21 days after notice.",
+      "boolean_inputs": [
+        "amendedAssessment",
+        "extraIncomeTax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendedAssessment"
+          },
+          {
+            "var": "extraIncomeTax"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "5-5",
+      "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+      "extractor_version": 5,
+      "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (7)"
     }
   ]
 }

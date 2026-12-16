@@ -1,0 +1,45 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "4-1",
+  "provision_key": "v3:e8d2ab321676f9051e5ef117ef0dd528c3220a43acd9c6a2a80b5f4bbfc41e77",
+  "provision_sha256": "4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4-1": {
+      "start": 0,
+      "end": 265,
+      "sha256": "4a7caa179adde83fd2668a4e9e7987d780431cc2a081fe0e7287148f369f5d97"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_entity_income_tax",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "individual",
+        "company",
+        "otherTaxableEntity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "company"
+          },
+          {
+            "var": "otherTaxableEntity"
+          }
+        ]
+      },
+      "review_note": "Individuals, companies and certain other entities are subject to income tax; the amount may be nil.",
+      "passage_ids": [
+        "4-1"
+      ]
+    }
+  ]
+}

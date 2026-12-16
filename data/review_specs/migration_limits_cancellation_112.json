@@ -1,0 +1,58 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "112",
+  "provision_key": "v3:be3e5de0ffb1964693c2304768529ff21a267158401afa39de4916b2ad81610e",
+  "provision_sha256": "9888f96e27d848a8a5e2ccb04208031ac1eb7ad5999d240a3d9a420fe5919e38",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "112": {
+      "start": 0,
+      "end": 541,
+      "sha256": "9888f96e27d848a8a5e2ccb04208031ac1eb7ad5999d240a3d9a420fe5919e38"
+    },
+    "112(1)": {
+      "start": 101,
+      "end": 320,
+      "sha256": "d7fdebb3788505e7d003c409cbba9f4b81d533c865ba798cd49d942f141c4c8c"
+    },
+    "112(2)": {
+      "start": 320,
+      "end": 541,
+      "sha256": "8fca88286272554a96252eaecdc94b4aa20bd420935d606858fb4465f7b22569"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_other_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "priorNoticeForDifferentInstance"
+      ],
+      "formula": {
+        "var": "priorNoticeForDifferentInstance"
+      },
+      "review_note": "A notice for one possible instance does not prevent another notice for another instance.",
+      "passage_ids": [
+        "112(1)"
+      ]
+    },
+    {
+      "id": "migration_other_cancel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "notCancelledForDifferentInstance"
+      ],
+      "formula": {
+        "var": "notCancelledForDifferentInstance"
+      },
+      "review_note": "Non-cancellation for one instance does not prevent cancellation steps for another.",
+      "passage_ids": [
+        "112(2)"
+      ]
+    }
+  ]
+}

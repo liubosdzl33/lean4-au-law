@@ -1,0 +1,41 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "5-10",
+  "provision_key": "v3:d75825d44039b6333d46cf766e6c9fade66976737f37f60f6dfb4d5ab48dd6a9",
+  "provision_sha256": "7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5-10": {
+      "start": 0,
+      "end": 505,
+      "sha256": "7236555766c95f141c400730d881d1597ec27e269a1dd065680f725ea967b4f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_shortfall_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "liableShortfallCharge",
+        "noticeGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liableShortfallCharge"
+          },
+          {
+            "var": "noticeGiven"
+          }
+        ]
+      },
+      "review_note": "A shortfall interest charge is due 21 days after notice of the charge.",
+      "passage_ids": [
+        "5-10"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "848a99e22684e15fe3ad587d488348be8fb3a58c68e388712db76b1c54eeb6e4",
+  "scenarios_sha256": "755cbd64e1fe637d4d2208f8cc3725c2ab5be4f5b0dba36c3f7e93942cd92546",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -4938,6 +4938,624 @@
           "source_key": "migration-act-1958",
           "provision": "106",
           "sha256": "2cbbd1149dafeadf3b22937bef666bccf13c3cd28a2f4abd9645ed9710436f82"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-limit-no-statement",
+      "interpretation": "The board limit requires the accompanying compliant statement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_limit_permission",
+          "source_key": "corporations-act-2001",
+          "provision": "201P",
+          "sha256": "633a1687d878ff0026d9ebe7ca20afea412722678ebb9da42474b13430d375b0"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-statement-knowledge",
+      "interpretation": "Other information must be both reasonably required and known.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_required_information",
+          "source_key": "corporations-act-2001",
+          "provision": "201Q",
+          "sha256": "15c260c60f0fff05ba44f3b673c17ee9dc8e7c1febb95875890d1f3ffbf85c6c"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-poll-record",
+      "interpretation": "The proxy record duty requires a qualifying poll.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_poll_proxy",
+          "source_key": "corporations-act-2001",
+          "provision": "201R",
+          "sha256": "1ae451ff4d94a25e936d6d39b5a9f08229e943f44f1af38312cd8002c6f52879"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-limit-confirmation",
+      "interpretation": "Timely confirmation prevents cessation under section 201P(4).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_limit_cease",
+          "source_key": "corporations-act-2001",
+          "provision": "201P",
+          "sha256": "718ea83ca088ce2e29f7a60bd1ea842e889c4720c47b3c54bda1e7ee1d1fe072"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-limit-appointment-shortage",
+      "interpretation": "The section 201U(3) note excludes a shortage of consenting candidates as the reason.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_appointments_invalid",
+          "source_key": "corporations-act-2001",
+          "provision": "201U",
+          "sha256": "1e1d6e437ed6e92adad5a281f817792bfb1e59702bd8c3590594ffee0968011f"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-court-application",
+      "interpretation": "A substantial-compliance declaration requires an interested person’s application.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_declaration_application",
+          "source_key": "corporations-act-2001",
+          "provision": "201T",
+          "sha256": "833451b34434c7605d96a2ecf84d05b5a785a6a3ea75b85b5535512dd1541b8c"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-carrier-ordered-consent",
+      "interpretation": "A departure with the carer or qualifying consent excludes the ordered-carrier circumstances.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_carrier_ordered_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65ZA",
+          "sha256": "847f9a806bbc191d8ed613043c6718edb5a5f1c5e64058474cef9cd4f5a0b124"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-carrier-pending-excuse",
+      "interpretation": "Reasonable excuse disapplies the pending-carrier provision.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 1,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_carrier_pending_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65ZB",
+          "sha256": "38d0ef7701148d14700f3bd347bb69fe541e18f18b308be93e2707b1af235870"
+        },
+        {
+          "id": "family_carrier_pending_excuse",
+          "source_key": "family-law-act-1975",
+          "provision": "65ZB",
+          "sha256": "39018aa1d44cbb50d2078796c3cbff2132c700e589be65571472df79a73cf8d6"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-step-parent-order",
+      "interpretation": "A step-parent duty requires the section 66M order.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_step_parent_duty",
+          "source_key": "family-law-act-1975",
+          "provision": "66D",
+          "sha256": "b4bbc3d8bb25197dee41938bff6a52b881ea079bc320e4f7c49a2ac8ead138a5"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-maintenance-exception",
+      "interpretation": "Proceedings under the specified regulations are excluded.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_maintenance_bar",
+          "source_key": "family-law-act-1975",
+          "provision": "66E",
+          "sha256": "58a1fda5b98607303423e7c12e670cd3d1b4d795c5e1ba0b7b578e8dbd1ea159"
+        },
+        {
+          "id": "family_maintenance_bar_exception",
+          "source_key": "family-law-act-1975",
+          "provision": "66E",
+          "sha256": "47a68925e057ae9b5b7a4db409850760d3d19bbcc31b775d253b6097a9616493"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-maintenance-welfare",
+      "interpretation": "The ordinary applicant list does not apply to a child under the specified welfare care.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_maintenance_applicant",
+          "source_key": "family-law-act-1975",
+          "provision": "66F",
+          "sha256": "7f1da5052f199a50c6ec662af5228c03392b5e5eed8c5a663085988e0628c6bc"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-notice-period-types",
+      "interpretation": "The 14-day provision applies to visa holders outside the temporary-visa category.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_notice_other_period",
+          "source_key": "migration-act-1958",
+          "provision": "107",
+          "sha256": "3f7e1f7d4b678e5415f8947a7b8a365ac9d56431a5c9fe804b064986db11cfc7"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-mandatory-requires-permission",
+      "interpretation": "Mandatory cancellation requires permission to cancel under subsection 109(1).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_must",
+          "source_key": "migration-act-1958",
+          "provision": "109",
+          "sha256": "d8eb8971dfb19709f31c13ea7c8f5102756636149888f47ef87b3cd8f89afd7d"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-disclosure-protects",
+      "interpretation": "Full disclosure excludes cancellation for that matter.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_may",
+          "source_key": "migration-act-1958",
+          "provision": "109",
+          "sha256": "c9dd072a684af0be2a3160f5843bc1f27263b72b84ba222e135d173f87ad9cca"
+        },
+        {
+          "id": "migration_disclosure_no_cancel",
+          "source_key": "migration-act-1958",
+          "provision": "113",
+          "sha256": "a8fb580d2180c1f9d125a049a71308a9dcc9416430c69d25bed0b0b5ea40a783"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-notice-validity",
+      "interpretation": "A notice duty can coexist with failure to give notice and the validity saving.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "cancelledUnderOne": true,
+          "failureToNotifyDecision": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_notice",
+          "source_key": "migration-act-1958",
+          "provision": "109",
+          "sha256": "62dc08d6e16417bc93c6a87e3169097d032e3e6aad24cd80a3129fc78b404369"
+        },
+        {
+          "id": "migration_cancel_validity",
+          "source_key": "migration-act-1958",
+          "provision": "109",
+          "sha256": "bd4fb0bff1d27abec854d9bbaa30d616ad111723ec9777e0ff4aacbdfb636a4d"
+        }
+      ]
+    },
+    {
+      "id": "limits-cancellation-setaside-detention",
+      "interpretation": "The visa is treated as never cancelled while the specified intervening detention remains lawful.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "detentionBetweenPurportedCancellationAndSettingAside": true,
+          "specifiedCourtOrArtSetsAside109": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_interim_detention_lawful",
+          "source_key": "migration-act-1958",
+          "provision": "114",
+          "sha256": "671ba7956b80425b00941cf779f488eec2614fdfae3af81e28cfb85f5033f03a"
+        },
+        {
+          "id": "migration_setaside_never_cancelled",
+          "source_key": "migration-act-1958",
+          "provision": "114",
+          "sha256": "f7d8ab8b03c25e9db78034fc5ed79f127c2ffbb24ea462a48965b47fad3061d6"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-omission-capacity",
+      "interpretation": "An omission needs both a legal basis and capacity to perform.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_omission_capacity",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.2",
+          "sha256": "f6d4ea72e306dfc130969bb07f7feca6a690951ca61756508db90a12a44592ee"
+        },
+        {
+          "id": "code_omission_physical",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.3",
+          "sha256": "9f9dfb4077d6d07d7db79ad35427c0f59d8dcf598ffae9595b9531e227786dcd"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-recklessness-awareness",
+      "interpretation": "Circumstance recklessness requires awareness of substantial risk.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_reckless_circumstance",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.4",
+          "sha256": "ef90c71fc961ded37ae5824833584a96d1e61098ff723e1f5b98a86f34e36ade"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-recklessness-unjustifiable",
+      "interpretation": "Result recklessness also requires unjustifiability in known circumstances.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_reckless_result",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.4",
+          "sha256": "0f7633eab578af3834961bd66a51fad2a86af21599cd1c3a50fd07ddd2bd6c63"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-knowledge-proof",
+      "interpretation": "Proved knowledge may satisfy a recklessness fault element under section 5.4(4).",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "exists": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_knowledge",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.3",
+          "sha256": "ab4c1b8c997d5e590b5dedebfc3e07de5bc45c7b97fb34e18433818b4d774251"
+        },
+        {
+          "id": "code_reckless_proof",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.4",
+          "sha256": "2699e71fa896e666a9126e4e55a9cc18fc26639a95de31782efa4c1eb4e5d5c0"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-default-conduct-result",
+      "interpretation": "Assume a physical element is either conduct alone or a circumstance.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_default_conduct_fault",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.6",
+          "sha256": "63be00cbe934087680c09f52bfd8c2004ecc2bc5caec2c52bf1284024594440a"
+        },
+        {
+          "id": "code_default_result_fault",
+          "source_key": "criminal-code-act-1995",
+          "provision": "5.6",
+          "sha256": "c397a5463ab7edcff78cf568ecb0361cb360a070898f85c7485f319bade719ac"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-intoxication-evidence",
+      "interpretation": "Self-induced intoxication is excluded from the voluntariness assessment. The predicates are distinct findings.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 256,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "accident": false,
+          "duress": false,
+          "force": false,
+          "fraud": false,
+          "intoxication": true,
+          "involuntary": false,
+          "reasonableMistake": false,
+          "selfInducedIntoxicationEvidence": true,
+          "suddenOrExtraordinaryEmergency": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_exclude_self_intoxication",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.2",
+          "sha256": "9612970f9470b966423101733cbd19f3943bfd7621c9ddb30b14fb51f093a174"
+        },
+        {
+          "id": "code_self_induced_intoxication",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.2",
+          "sha256": "e60556f5e6812af134a38578e780244a4b77a28ad853d1e635170a38cf39eebd"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-tax-original-bases",
+      "interpretation": "The ordinary original-assessment bases distinguish self-assessment entities.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_other_original_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "59fd880b0f856289a25fdab5189b479c2bab8d5922708819d54b8e5633d3eea8"
+        },
+        {
+          "id": "tax_self_original_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "4192aa73ad876b3253325ca70ff6a7a34d794ca7e78fa98c62321c508118b538"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-tax-assessment-required",
+      "interpretation": "A prior due time can only be attributed once an assessment is made.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_due_before_assessment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "387bd931cd2ccdbf7c5120d88a2205e734d36aa2fa882f69e8e037a2bb639d79"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-tax-late-notice",
+      "interpretation": "The ordinary non-self-assessment rule can overlap the timely-return late-notice exception, which supplies the applicable basis.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "noticeAfterReturnDay": true,
+          "originalAssessment": true,
+          "returnTimely": true,
+          "selfAssessmentEntity": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_late_notice_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "fd27a533473c5f3e771b4bc77b0e21aaabeef2a93b6de049cc1f3f2a4fd45930"
+        },
+        {
+          "id": "tax_other_original_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "59fd880b0f856289a25fdab5189b479c2bab8d5922708819d54b8e5633d3eea8"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-tax-amended-original",
+      "interpretation": "An amended assessment is distinguished from an original assessment.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amended_extra_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "4e99dd8105c05da88b117ed4444d90f80f1fd19c60a7c56ba9a645786adb9e14"
+        },
+        {
+          "id": "tax_self_original_due",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-5",
+          "sha256": "4192aa73ad876b3253325ca70ff6a7a34d794ca7e78fa98c62321c508118b538"
+        }
+      ]
+    },
+    {
+      "id": "fault-tax-tax-interest-unpaid",
+      "interpretation": "The general interest rule requires an unpaid amount after its due time.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_general_interest",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "5-15",
+          "sha256": "103a23d3678e30f85791952c1bde940f6ce2c62bd5c7ae83dcbec8e3315ecc3d"
         }
       ]
     }

@@ -1,0 +1,33 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201S",
+  "provision_key": "v3:607637cb8b15d200df1e3cc223305893666d359a3d75e70e29edc831e6ddc1ef",
+  "provision_sha256": "e0c1b6c35b5d3f9b39776a6092a451ba35d04403e21814699c1e9b24a6f56649",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201S": {
+      "start": 0,
+      "end": 168,
+      "sha256": "e0c1b6c35b5d3f9b39776a6092a451ba35d04403e21814699c1e9b24a6f56649"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_lodge_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "boardLimitResolutionPassed"
+      ],
+      "formula": {
+        "var": "boardLimitResolutionPassed"
+      },
+      "review_note": "The company must lodge the resolution text within 14 days after passage.",
+      "passage_ids": [
+        "201S"
+      ]
+    }
+  ]
+}

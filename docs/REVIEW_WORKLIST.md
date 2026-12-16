@@ -59,3 +59,11 @@ The batch runner shares the local model workload lock with the campaign
 worker. If another worker holds it, the runner exits before starting a
 model call. Use `--wait-for-model` to wait for the lock. Existing checked
 drafts can be reused without acquiring it.
+
+The [third worklist](../reports/next_review_batch.json) broadens the next
+review to competition, criminal, employment, tax and social security
+sources. Its [first job page](../data/draft_jobs/next_review_v3.json)
+records one oversized span for manual selection. The
+[previous worklist](../reports/worklists/next_review_9537308.json) is
+retained for the earlier job page. Neither page has been run as a Boolean
+draft batch.

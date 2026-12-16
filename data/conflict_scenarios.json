@@ -8104,6 +8104,985 @@
       },
       "expect": "overlap",
       "interpretation": "Other information available to officials does not remove the bogus-document prohibition."
+    },
+    {
+      "id": "limits-cancellation-limit-no-statement",
+      "variables": [
+        "compliantStatementAccompanies",
+        "noticeStatesIntentionAndResolution",
+        "resolutionPassed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_limit_permission",
+          "inputs": {
+            "resolutionPassed": {
+              "var": "resolutionPassed"
+            },
+            "noticeStatesIntentionAndResolution": {
+              "var": "noticeStatesIntentionAndResolution"
+            },
+            "compliantStatementAccompanies": {
+              "var": "compliantStatementAccompanies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "compliantStatementAccompanies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The board limit requires the accompanying compliant statement."
+    },
+    {
+      "id": "limits-cancellation-statement-knowledge",
+      "variables": [
+        "knownToCompanyOrDirector",
+        "reasonablyRequiredByMembers"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_required_information",
+          "inputs": {
+            "reasonablyRequiredByMembers": {
+              "var": "reasonablyRequiredByMembers"
+            },
+            "knownToCompanyOrDirector": {
+              "var": "knownToCompanyOrDirector"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "knownToCompanyOrDirector"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Other information must be both reasonably required and known."
+    },
+    {
+      "id": "limits-cancellation-poll-record",
+      "variables": [
+        "memberVotesByProxyOrRepresentative",
+        "pollSectionApplies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_poll_proxy",
+          "inputs": {
+            "pollSectionApplies": {
+              "var": "pollSectionApplies"
+            },
+            "memberVotesByProxyOrRepresentative": {
+              "var": "memberVotesByProxyOrRepresentative"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "pollSectionApplies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The proxy record duty requires a qualifying poll."
+    },
+    {
+      "id": "limits-cancellation-limit-confirmation",
+      "variables": [
+        "appointedByOtherDirectors",
+        "confirmedAtNextAgm",
+        "nextAgmEnded",
+        "resolutionInEffectAtAppointment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_limit_cease",
+          "inputs": {
+            "appointedByOtherDirectors": {
+              "var": "appointedByOtherDirectors"
+            },
+            "resolutionInEffectAtAppointment": {
+              "var": "resolutionInEffectAtAppointment"
+            },
+            "nextAgmEnded": {
+              "var": "nextAgmEnded"
+            },
+            "confirmedAtNextAgm": {
+              "var": "confirmedAtNextAgm"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "confirmedAtNextAgm"
+      },
+      "expect": "disjoint",
+      "interpretation": "Timely confirmation prevents cessation under section 201P(4)."
+    },
+    {
+      "id": "limits-cancellation-limit-appointment-shortage",
+      "variables": [
+        "directorsAppointedAtMeeting",
+        "opportunityRestrictedBecauseOfLimit",
+        "shortageWasReason",
+        "wouldExceedLimit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_appointments_invalid",
+          "inputs": {
+            "directorsAppointedAtMeeting": {
+              "var": "directorsAppointedAtMeeting"
+            },
+            "opportunityRestrictedBecauseOfLimit": {
+              "var": "opportunityRestrictedBecauseOfLimit"
+            },
+            "wouldExceedLimit": {
+              "var": "wouldExceedLimit"
+            },
+            "shortageWasReason": {
+              "var": "shortageWasReason"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "shortageWasReason"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 201U(3) note excludes a shortage of consenting candidates as the reason."
+    },
+    {
+      "id": "limits-cancellation-court-application",
+      "variables": [
+        "interestedPersonApplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_declaration_application",
+          "inputs": {
+            "interestedPersonApplied": {
+              "var": "interestedPersonApplied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "interestedPersonApplied"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
+    },
+    {
+      "id": "limits-cancellation-carrier-ordered-consent",
+      "variables": [
+        "captainOwnerOrCharterer",
+        "coveredOrderInForce",
+        "declarationWithinSevenDays",
+        "destinationOutside",
+        "permitsDeparture",
+        "qualifyingCourtOrder",
+        "servedCompliantDeclaration",
+        "withCarerOrConsent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_carrier_ordered_elements",
+          "inputs": {
+            "coveredOrderInForce": {
+              "var": "coveredOrderInForce"
+            },
+            "captainOwnerOrCharterer": {
+              "var": "captainOwnerOrCharterer"
+            },
+            "servedCompliantDeclaration": {
+              "var": "servedCompliantDeclaration"
+            },
+            "declarationWithinSevenDays": {
+              "var": "declarationWithinSevenDays"
+            },
+            "permitsDeparture": {
+              "var": "permitsDeparture"
+            },
+            "destinationOutside": {
+              "var": "destinationOutside"
+            },
+            "withCarerOrConsent": {
+              "var": "withCarerOrConsent"
+            },
+            "qualifyingCourtOrder": {
+              "var": "qualifyingCourtOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "withCarerOrConsent"
+      },
+      "expect": "disjoint",
+      "interpretation": "A departure with the carer or qualifying consent excludes the ordered-carrier circumstances."
+    },
+    {
+      "id": "limits-cancellation-carrier-pending-excuse",
+      "variables": [
+        "captainOwnerOrCharterer",
+        "coveredProceedingsPending",
+        "declarationWithinSevenDays",
+        "destinationOutside",
+        "permitsDeparture",
+        "qualifyingCourtOrder",
+        "reasonableExcuse",
+        "servedCompliantDeclaration",
+        "withCarerOrConsent"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_carrier_pending_elements",
+              "inputs": {
+                "coveredProceedingsPending": {
+                  "var": "coveredProceedingsPending"
+                },
+                "captainOwnerOrCharterer": {
+                  "var": "captainOwnerOrCharterer"
+                },
+                "servedCompliantDeclaration": {
+                  "var": "servedCompliantDeclaration"
+                },
+                "declarationWithinSevenDays": {
+                  "var": "declarationWithinSevenDays"
+                },
+                "permitsDeparture": {
+                  "var": "permitsDeparture"
+                },
+                "destinationOutside": {
+                  "var": "destinationOutside"
+                },
+                "withCarerOrConsent": {
+                  "var": "withCarerOrConsent"
+                },
+                "qualifyingCourtOrder": {
+                  "var": "qualifyingCourtOrder"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "family_carrier_pending_excuse",
+                "inputs": {
+                  "reasonableExcuse": {
+                    "var": "reasonableExcuse"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "family_carrier_pending_excuse",
+          "inputs": {
+            "reasonableExcuse": {
+              "var": "reasonableExcuse"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable excuse disapplies the pending-carrier provision."
+    },
+    {
+      "id": "limits-cancellation-step-parent-order",
+      "variables": [
+        "properOrderUnder66M",
+        "stepParent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_step_parent_duty",
+          "inputs": {
+            "stepParent": {
+              "var": "stepParent"
+            },
+            "properOrderUnder66M": {
+              "var": "properOrderUnder66M"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "properOrderUnder66M"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A step-parent duty requires the section 66M order."
+    },
+    {
+      "id": "limits-cancellation-maintenance-exception",
+      "variables": [
+        "coveredCourt",
+        "makeReviveOrVary",
+        "proceedingsUnder110or111ARegulations",
+        "properAdministrativeAssessmentPossible"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_maintenance_bar",
+              "inputs": {
+                "coveredCourt": {
+                  "var": "coveredCourt"
+                },
+                "makeReviveOrVary": {
+                  "var": "makeReviveOrVary"
+                },
+                "properAdministrativeAssessmentPossible": {
+                  "var": "properAdministrativeAssessmentPossible"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "family_maintenance_bar_exception",
+                "inputs": {
+                  "proceedingsUnder110or111ARegulations": {
+                    "var": "proceedingsUnder110or111ARegulations"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "family_maintenance_bar_exception",
+          "inputs": {
+            "proceedingsUnder110or111ARegulations": {
+              "var": "proceedingsUnder110or111ARegulations"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Proceedings under the specified regulations are excluded."
+    },
+    {
+      "id": "limits-cancellation-maintenance-welfare",
+      "variables": [
+        "child",
+        "childWelfareCare",
+        "concernedWithCareWelfareDevelopment",
+        "grandparent",
+        "parent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_maintenance_applicant",
+          "inputs": {
+            "childWelfareCare": {
+              "var": "childWelfareCare"
+            },
+            "parent": {
+              "var": "parent"
+            },
+            "child": {
+              "var": "child"
+            },
+            "grandparent": {
+              "var": "grandparent"
+            },
+            "concernedWithCareWelfareDevelopment": {
+              "var": "concernedWithCareWelfareDevelopment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "childWelfareCare"
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary applicant list does not apply to a child under the specified welfare care."
+    },
+    {
+      "id": "limits-cancellation-notice-period-types",
+      "variables": [
+        "fourteenDays",
+        "temporaryVisa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_notice_other_period",
+          "inputs": {
+            "temporaryVisa": {
+              "var": "temporaryVisa"
+            },
+            "fourteenDays": {
+              "var": "fourteenDays"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "temporaryVisa"
+      },
+      "expect": "disjoint",
+      "interpretation": "The 14-day provision applies to visa holders outside the temporary-visa category."
+    },
+    {
+      "id": "limits-cancellation-mandatory-requires-permission",
+      "variables": [
+        "mandatoryCircumstancesExist",
+        "mayCancel"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_must",
+          "inputs": {
+            "mayCancel": {
+              "var": "mayCancel"
+            },
+            "mandatoryCircumstancesExist": {
+              "var": "mandatoryCircumstancesExist"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "mayCancel"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Mandatory cancellation requires permission to cancel under subsection 109(1)."
+    },
+    {
+      "id": "limits-cancellation-disclosure-protects",
+      "variables": [
+        "compliedWith101To105",
+        "consideredRequiredResponse",
+        "decidedNoncomplianceUnder108",
+        "holderImmigrationCleared",
+        "matterFullyDisclosed",
+        "regardPrescribedCircumstances"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_cancel_may",
+              "inputs": {
+                "decidedNoncomplianceUnder108": {
+                  "var": "decidedNoncomplianceUnder108"
+                },
+                "consideredRequiredResponse": {
+                  "var": "consideredRequiredResponse"
+                },
+                "regardPrescribedCircumstances": {
+                  "var": "regardPrescribedCircumstances"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_disclosure_no_cancel",
+                "inputs": {
+                  "holderImmigrationCleared": {
+                    "var": "holderImmigrationCleared"
+                  },
+                  "compliedWith101To105": {
+                    "var": "compliedWith101To105"
+                  },
+                  "matterFullyDisclosed": {
+                    "var": "matterFullyDisclosed"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_disclosure_no_cancel",
+          "inputs": {
+            "holderImmigrationCleared": {
+              "var": "holderImmigrationCleared"
+            },
+            "compliedWith101To105": {
+              "var": "compliedWith101To105"
+            },
+            "matterFullyDisclosed": {
+              "var": "matterFullyDisclosed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Full disclosure excludes cancellation for that matter."
+    },
+    {
+      "id": "limits-cancellation-notice-validity",
+      "variables": [
+        "cancelledUnderOne",
+        "failureToNotifyDecision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_validity",
+          "inputs": {
+            "failureToNotifyDecision": {
+              "var": "failureToNotifyDecision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_cancel_notice",
+          "inputs": {
+            "cancelledUnderOne": {
+              "var": "cancelledUnderOne"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A notice duty can coexist with failure to give notice and the validity saving."
+    },
+    {
+      "id": "limits-cancellation-setaside-detention",
+      "variables": [
+        "detentionBetweenPurportedCancellationAndSettingAside",
+        "specifiedCourtOrArtSetsAside109"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_setaside_never_cancelled",
+          "inputs": {
+            "specifiedCourtOrArtSetsAside109": {
+              "var": "specifiedCourtOrArtSetsAside109"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_interim_detention_lawful",
+          "inputs": {
+            "detentionBetweenPurportedCancellationAndSettingAside": {
+              "var": "detentionBetweenPurportedCancellationAndSettingAside"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The visa is treated as never cancelled while the specified intervening detention remains lawful."
+    },
+    {
+      "id": "fault-tax-omission-capacity",
+      "variables": [
+        "capableOfPerforming",
+        "expressOmissionElement",
+        "impliedOmissionDutyUnderLaw"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "code_omission_physical",
+              "inputs": {
+                "expressOmissionElement": {
+                  "var": "expressOmissionElement"
+                },
+                "impliedOmissionDutyUnderLaw": {
+                  "var": "impliedOmissionDutyUnderLaw"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "code_omission_capacity",
+              "inputs": {
+                "capableOfPerforming": {
+                  "var": "capableOfPerforming"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "capableOfPerforming"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An omission needs both a legal basis and capacity to perform."
+    },
+    {
+      "id": "fault-tax-recklessness-awareness",
+      "variables": [
+        "awareSubstantialCircumstanceRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_reckless_circumstance",
+          "inputs": {
+            "awareSubstantialCircumstanceRisk": {
+              "var": "awareSubstantialCircumstanceRisk"
+            },
+            "unjustifiableKnownCircumstances": {
+              "var": "unjustifiableKnownCircumstances"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "awareSubstantialCircumstanceRisk"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Circumstance recklessness requires awareness of substantial risk."
+    },
+    {
+      "id": "fault-tax-recklessness-unjustifiable",
+      "variables": [
+        "awareSubstantialResultRisk",
+        "unjustifiableKnownCircumstances"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_reckless_result",
+          "inputs": {
+            "awareSubstantialResultRisk": {
+              "var": "awareSubstantialResultRisk"
+            },
+            "unjustifiableKnownCircumstances": {
+              "var": "unjustifiableKnownCircumstances"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unjustifiableKnownCircumstances"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Result recklessness also requires unjustifiability in known circumstances."
+    },
+    {
+      "id": "fault-tax-knowledge-proof",
+      "variables": [
+        "exists"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_knowledge",
+          "inputs": {
+            "awareExists": {
+              "var": "exists"
+            },
+            "awareWillExistOrdinaryCourse": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "code_reckless_proof",
+          "inputs": {
+            "intentionProved": false,
+            "knowledgeProved": {
+              "var": "exists"
+            },
+            "recklessnessProved": false
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Proved knowledge may satisfy a recklessness fault element under section 5.4(4)."
+    },
+    {
+      "id": "fault-tax-default-conduct-result",
+      "variables": [
+        "conductOnly",
+        "noSpecifiedFault"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_default_conduct_fault",
+          "inputs": {
+            "noSpecifiedFault": {
+              "var": "noSpecifiedFault"
+            },
+            "conductOnly": {
+              "var": "conductOnly"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "code_default_result_fault",
+          "inputs": {
+            "noSpecifiedFault": {
+              "var": "noSpecifiedFault"
+            },
+            "circumstance": {
+              "not": {
+                "var": "conductOnly"
+              }
+            },
+            "result": false
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Assume a physical element is either conduct alone or a circumstance."
+    },
+    {
+      "id": "fault-tax-intoxication-evidence",
+      "variables": [
+        "accident",
+        "duress",
+        "force",
+        "fraud",
+        "intoxication",
+        "involuntary",
+        "reasonableMistake",
+        "selfInducedIntoxicationEvidence",
+        "suddenOrExtraordinaryEmergency"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_exclude_self_intoxication",
+          "inputs": {
+            "selfInducedIntoxicationEvidence": {
+              "var": "selfInducedIntoxicationEvidence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "code_self_induced_intoxication",
+          "inputs": {
+            "intoxication": {
+              "var": "intoxication"
+            },
+            "involuntary": {
+              "var": "involuntary"
+            },
+            "fraud": {
+              "var": "fraud"
+            },
+            "suddenOrExtraordinaryEmergency": {
+              "var": "suddenOrExtraordinaryEmergency"
+            },
+            "accident": {
+              "var": "accident"
+            },
+            "reasonableMistake": {
+              "var": "reasonableMistake"
+            },
+            "duress": {
+              "var": "duress"
+            },
+            "force": {
+              "var": "force"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Self-induced intoxication is excluded from the voluntariness assessment. The predicates are distinct findings."
+    },
+    {
+      "id": "fault-tax-tax-original-bases",
+      "variables": [
+        "originalAssessment",
+        "selfAssessmentEntity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_self_original_due",
+          "inputs": {
+            "selfAssessmentEntity": {
+              "var": "selfAssessmentEntity"
+            },
+            "originalAssessment": {
+              "var": "originalAssessment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_other_original_due",
+          "inputs": {
+            "selfAssessmentEntity": {
+              "var": "selfAssessmentEntity"
+            },
+            "originalAssessment": {
+              "var": "originalAssessment"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary original-assessment bases distinguish self-assessment entities."
+    },
+    {
+      "id": "fault-tax-tax-assessment-required",
+      "variables": [
+        "assessmentMade",
+        "earlierDueTimeApplies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_due_before_assessment",
+          "inputs": {
+            "assessmentMade": {
+              "var": "assessmentMade"
+            },
+            "earlierDueTimeApplies": {
+              "var": "earlierDueTimeApplies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "assessmentMade"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A prior due time can only be attributed once an assessment is made."
+    },
+    {
+      "id": "fault-tax-tax-late-notice",
+      "variables": [
+        "noticeAfterReturnDay",
+        "originalAssessment",
+        "returnTimely",
+        "selfAssessmentEntity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_late_notice_due",
+          "inputs": {
+            "returnTimely": {
+              "var": "returnTimely"
+            },
+            "originalAssessment": {
+              "var": "originalAssessment"
+            },
+            "noticeAfterReturnDay": {
+              "var": "noticeAfterReturnDay"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_other_original_due",
+          "inputs": {
+            "selfAssessmentEntity": {
+              "var": "selfAssessmentEntity"
+            },
+            "originalAssessment": {
+              "var": "originalAssessment"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The ordinary non-self-assessment rule can overlap the timely-return late-notice exception, which supplies the applicable basis."
+    },
+    {
+      "id": "fault-tax-tax-amended-original",
+      "variables": [
+        "extraIncomeTax",
+        "originalAssessment",
+        "selfAssessmentEntity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_amended_extra_due",
+          "inputs": {
+            "amendedAssessment": {
+              "not": {
+                "var": "originalAssessment"
+              }
+            },
+            "extraIncomeTax": {
+              "var": "extraIncomeTax"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_self_original_due",
+          "inputs": {
+            "selfAssessmentEntity": {
+              "var": "selfAssessmentEntity"
+            },
+            "originalAssessment": {
+              "var": "originalAssessment"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An amended assessment is distinguished from an original assessment."
+    },
+    {
+      "id": "fault-tax-tax-interest-unpaid",
+      "variables": [
+        "liableIncomeTaxOrShortfall",
+        "unpaidAfterDueTime"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_general_interest",
+          "inputs": {
+            "liableIncomeTaxOrShortfall": {
+              "var": "liableIncomeTaxOrShortfall"
+            },
+            "unpaidAfterDueTime": {
+              "var": "unpaidAfterDueTime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unpaidAfterDueTime"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The general interest rule requires an unpaid amount after its due time."
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201T",
+  "provision_key": "v3:64095fb172f44c9ac7d8718d6768bc74acfa16c0e3a2bd6cb88dd202aad1d4ac",
+  "provision_sha256": "f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201T": {
+      "start": 0,
+      "end": 289,
+      "sha256": "f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3"
+    },
+    "201T(1)": {
+      "start": 52,
+      "end": 211,
+      "sha256": "1b4acb869ce011ea9186b584c68963fd0c381791d38e140235e357f2fb8850ea"
+    },
+    "201T(2)": {
+      "start": 211,
+      "end": 289,
+      "sha256": "a7a4afe56bd89a4736998aa82e77f3f26cf4e0700d9411ccd923b0ce40823b54"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_substantial_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "courtFindsSubstantialCompliance",
+        "requirementUnderQROrS"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtFindsSubstantialCompliance"
+          },
+          {
+            "var": "requirementUnderQROrS"
+          }
+        ]
+      },
+      "review_note": "The Court may declare a section 201Q, 201R or 201S requirement satisfied on substantial compliance.",
+      "passage_ids": [
+        "201T(1)"
+      ]
+    },
+    {
+      "id": "corp_board_declaration_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "interestedPersonApplied"
+      ],
+      "formula": {
+        "var": "interestedPersonApplied"
+      },
+      "review_note": "A declaration may be made only on an interested person’s application.",
+      "passage_ids": [
+        "201T(2)"
+      ]
+    }
+  ]
+}

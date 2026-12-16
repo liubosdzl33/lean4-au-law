@@ -1,0 +1,72 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201Q",
+  "provision_key": "v3:049ba85b8f765f09fd283fc887686ce306a0dde86c685a5bff5129d11bc7e4dd",
+  "provision_sha256": "55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201Q": {
+      "start": 0,
+      "end": 706,
+      "sha256": "55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "written",
+        "clearConciseEffective",
+        "reasonsSetOut",
+        "allRequiredKnownInformationSetOut"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "clearConciseEffective"
+          },
+          {
+            "var": "reasonsSetOut"
+          },
+          {
+            "var": "allRequiredKnownInformationSetOut"
+          }
+        ]
+      },
+      "review_note": "The accompanying statement must include reasons and all reasonably required information known to the company or directors.",
+      "passage_ids": [
+        "201Q"
+      ]
+    },
+    {
+      "id": "corp_board_required_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reasonablyRequiredByMembers",
+        "knownToCompanyOrDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyRequiredByMembers"
+          },
+          {
+            "var": "knownToCompanyOrDirector"
+          }
+        ]
+      },
+      "review_note": "Both reasonable member need and company or director knowledge are required for other information.",
+      "passage_ids": [
+        "201Q"
+      ]
+    }
+  ]
+}

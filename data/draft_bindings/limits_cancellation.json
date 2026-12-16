@@ -1,0 +1,15 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review/draft-3e1ae2d22f1e90c71043.json",
+      "reviewed_rule": "family_parent_primary",
+      "variables": ["parent", "divisionApplies"],
+      "candidate_bindings": {"parents_of_child": {"var": "parent"}},
+      "reviewed_bindings": {
+        "parentOfChild": {"var": "parent"},
+        "subjectToDivision": {"var": "divisionApplies"}
+      },
+      "assumptions": "The draft omits the Division's scope. The comparison treats that finding independently of parenthood."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201U",
+  "provision_key": "v3:6799b8bbda64d6aed9578763544e3b1a3b943ae27d3ab80fb0d6ac2ef2363d7e",
+  "provision_sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201U": {
+      "start": 0,
+      "end": 2949,
+      "sha256": "cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0"
+    },
+    "201U(2)": {
+      "start": 223,
+      "end": 734,
+      "sha256": "5f4057cc5afb3f3a2a95afab5f07530e1a870db1e74f1163ef3bc32c3cfef774"
+    },
+    "201U(3)": {
+      "start": 734,
+      "end": 1586,
+      "sha256": "b015b3c31695c81dd730869b0618c037e275e69a590e9f1444a2de4a5117aa87"
+    },
+    "201U(4)": {
+      "start": 1586,
+      "end": 2085,
+      "sha256": "a52ac96d8660e58c0ae42fd2cca49da2985c52951e5574b955f8b7592dffceb3"
+    },
+    "201U(5)": {
+      "start": 2085,
+      "end": 2637,
+      "sha256": "1689aaa91f92afd2f9029416a8442d08f0394351f4f298273c46953dda33d31f"
+    },
+    "201U(6)": {
+      "start": 2637,
+      "end": 2879,
+      "sha256": "496b299b9b6c0acfc75bcc4f0edc3e0ee723fb464dbeed0b12582148e3dceaf9"
+    },
+    "201U(7)": {
+      "start": 2879,
+      "end": 2949,
+      "sha256": "8f31de59ab3eab59269a082369fabe2d4acc8a67af21dcd58d51785b6d5150e6"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_limit_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "limitSetInContravention201P"
+      ],
+      "formula": {
+        "var": "limitSetInContravention201P"
+      },
+      "review_note": "A limit set in contravention and acts relying on it have no effect for the stated purposes, except this section.",
+      "passage_ids": [
+        "201U(2)"
+      ]
+    },
+    {
+      "id": "corp_board_appointments_invalid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "directorsAppointedAtMeeting",
+        "opportunityRestrictedBecauseOfLimit",
+        "wouldExceedLimit",
+        "shortageWasReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorsAppointedAtMeeting"
+          },
+          {
+            "var": "opportunityRestrictedBecauseOfLimit"
+          },
+          {
+            "var": "wouldExceedLimit"
+          },
+          {
+            "not": {
+              "var": "shortageWasReason"
+            }
+          }
+        ]
+      },
+      "review_note": "Appointments by resolution at the meeting are invalid in the specified circumstances.",
+      "passage_ids": [
+        "201U(3)"
+      ]
+    },
+    {
+      "id": "corp_board_effect_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "assumptionUnder128or129",
+        "actUnder201M"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "assumptionUnder128or129"
+          },
+          {
+            "var": "actUnder201M"
+          }
+        ]
+      },
+      "review_note": "The consequences remain subject to sections 128, 129 and 201M.",
+      "passage_ids": [
+        "201U(4)"
+      ]
+    },
+    {
+      "id": "corp_board_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "lossBecauseOfContravention",
+        "company",
+        "writtenCandidate",
+        "meetingDeniedOpportunityBecauseOfLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lossBecauseOfContravention"
+          },
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "and": [
+                  {
+                    "var": "writtenCandidate"
+                  },
+                  {
+                    "var": "meetingDeniedOpportunityBecauseOfLimit"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The company or qualifying candidate suffering loss may be a suffering party.",
+      "passage_ids": [
+        "201U(5)"
+      ]
+    },
+    {
+      "id": "corp_board_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sufferingParty"
+      ],
+      "formula": {
+        "var": "sufferingParty"
+      },
+      "review_note": "A suffering party may institute court proceedings for the contravention.",
+      "passage_ids": [
+        "201U(6)"
+      ]
+    },
+    {
+      "id": "corp_board_no_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "contravention201P"
+      ],
+      "formula": {
+        "var": "contravention201P"
+      },
+      "review_note": "The contravention does not itself give rise to an offence.",
+      "passage_ids": [
+        "201U(7)"
+      ]
+    }
+  ]
+}

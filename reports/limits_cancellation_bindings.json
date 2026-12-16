@@ -1,0 +1,38 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review/draft-3e1ae2d22f1e90c71043.json",
+      "candidate_sha256": "ef8e903d44e36f8659b2f5655cf2cb205d00444476ee9735acb0e44156f8c933",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+      "reviewed_rule": "family_parent_primary",
+      "reviewed_formula_sha256": "1b323b34fe486cf2fd0e4474104c90e472f2f4518bf993b7cb9168907dbe72f5",
+      "assumptions": "The draft omits the Division's scope. The comparison treats that finding independently of parenthood.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "parent": true,
+            "divisionApplies": false
+          },
+          "candidate_inputs": {
+            "parents_of_child": true
+          },
+          "reviewed_inputs": {
+            "parentOfChild": true,
+            "subjectToDivision": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "fd7040dfdf233d77d5fe5e5c7337c20ad8f4cf72be3761e66ce00411e05c8bf6"
+}

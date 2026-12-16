@@ -1,0 +1,41 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "4.3",
+  "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+  "provision_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4.3": {
+      "start": 0,
+      "end": 346,
+      "sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_omission_physical",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "expressOmissionElement",
+        "impliedOmissionDutyUnderLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "expressOmissionElement"
+          },
+          {
+            "var": "impliedOmissionDutyUnderLaw"
+          }
+        ]
+      },
+      "review_note": "An omission can be a physical element where the offence law expressly provides for it or impliedly covers breach of a legal duty.",
+      "passage_ids": [
+        "4.3"
+      ]
+    }
+  ]
+}

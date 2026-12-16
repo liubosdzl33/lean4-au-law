@@ -1,0 +1,203 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "107",
+  "provision_key": "v3:c242500969a34426981c2f199c8e9de1bc2e0b139b6e3127a526db8d85eba5fd",
+  "provision_sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "107": {
+      "start": 0,
+      "end": 2869,
+      "sha256": "a37cb9acf18a56b6ea90fe7afba1f0519ed1501bc6be841034b2816091f808b1"
+    },
+    "107(1)": {
+      "start": 37,
+      "end": 1934,
+      "sha256": "fa9b72e1bf3c5e7d471a0d9e4bdd115c326b836f6c2f92e36b2d0abaa4c24358"
+    },
+    "107(1A)": {
+      "start": 1934,
+      "end": 2176,
+      "sha256": "89f4188bd5c7266cfee6acc1d36cbb18ec2b1b174de0c8c19c91a07130c791db"
+    },
+    "107(1C)": {
+      "start": 2688,
+      "end": 2762,
+      "sha256": "215cc43687e33c1c08393aef239477279824efc2650b2137dde5051d0c7df689"
+    },
+    "107(2)": {
+      "start": 2762,
+      "end": 2869,
+      "sha256": "d556a548f1d53b22fbe216536218ccb46fdc0c823269624889f521a202a05f35"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_notice_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "visaHolderImmigrationCleared",
+        "ministerConsidersNoncompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaHolderImmigrationCleared"
+          },
+          {
+            "var": "ministerConsidersNoncompliance"
+          }
+        ]
+      },
+      "review_note": "The Minister may give written notice of the specified possible noncompliance.",
+      "passage_ids": [
+        "107(1)"
+      ]
+    },
+    {
+      "id": "migration_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "particulars",
+        "responseOpportunityAndTiming",
+        "cancellationConsiderationTiming",
+        "effectsSetOut",
+        "continuingDutiesStated",
+        "addressRequirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particulars"
+          },
+          {
+            "var": "responseOpportunityAndTiming"
+          },
+          {
+            "var": "cancellationConsiderationTiming"
+          },
+          {
+            "var": "effectsSetOut"
+          },
+          {
+            "var": "continuingDutiesStated"
+          },
+          {
+            "var": "addressRequirements"
+          }
+        ]
+      },
+      "review_note": "The notice must include the prescribed particulars, response, timing, effects, duties and address information.",
+      "passage_ids": [
+        "107(1)"
+      ]
+    },
+    {
+      "id": "migration_notice_temp_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "prescribedPeriodExists",
+        "prescribedPeriodUsed",
+        "reasonablePeriodUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "temporaryVisa"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "prescribedPeriodExists"
+                  },
+                  {
+                    "var": "prescribedPeriodUsed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "prescribedPeriodExists"
+                    }
+                  },
+                  {
+                    "var": "reasonablePeriodUsed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a temporary visa, use the prescribed period or otherwise a reasonable period.",
+      "passage_ids": [
+        "107(1A)"
+      ]
+    },
+    {
+      "id": "migration_notice_other_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "temporaryVisa",
+        "fourteenDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "temporaryVisa"
+            }
+          },
+          {
+            "var": "fourteenDays"
+          }
+        ]
+      },
+      "review_note": "For other visa holders the response period is 14 days.",
+      "passage_ids": [
+        "107(1A)"
+      ]
+    },
+    {
+      "id": "migration_notice_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1C",
+      "boolean_inputs": [
+        "noticeUnderOne"
+      ],
+      "formula": {
+        "var": "noticeUnderOne"
+      },
+      "review_note": "The notice must be given in the prescribed way.",
+      "passage_ids": [
+        "107(1C)"
+      ]
+    },
+    {
+      "id": "migration_response_accuracy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "holderResponds"
+      ],
+      "formula": {
+        "var": "holderResponds"
+      },
+      "review_note": "A response must contain no incorrect statement.",
+      "passage_ids": [
+        "107(2)"
+      ]
+    }
+  ]
+}

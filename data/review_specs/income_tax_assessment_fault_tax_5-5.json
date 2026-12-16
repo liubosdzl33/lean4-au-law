@@ -1,0 +1,184 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "5-5",
+  "provision_key": "v3:442f1c3224df3f7ceda952fe3e1a2dc281c3e92ebaa505e5e89f0654902b085b",
+  "provision_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "5-5": {
+      "start": 0,
+      "end": 2403,
+      "sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d"
+    },
+    "5-5(2)": {
+      "start": 301,
+      "end": 419,
+      "sha256": "107eb313b2a2e76101d8d4077a82bc96fffb5669df9c49b6fa49e38a9fb139af"
+    },
+    "5-5(3)": {
+      "start": 419,
+      "end": 919,
+      "sha256": "88665cc0cdca368b79a2704f9183b854c67cae9c2f96ba1103b1c017d49f3c74"
+    },
+    "5-5(4)": {
+      "start": 919,
+      "end": 1224,
+      "sha256": "785f687eb2cb9c8b101c239f9948f41b61b5998ec9813e29d20aab5e7032dbf1"
+    },
+    "5-5(5)": {
+      "start": 1224,
+      "end": 1556,
+      "sha256": "809a5001ddb960707787685626f7f458e4c6e8ea7f72bceed103f2ae2ad3edf7"
+    },
+    "5-5(6)": {
+      "start": 1556,
+      "end": 1842,
+      "sha256": "7bc9fe83729a02578f73d0c70b7dc7cd929451256c673dfce4c730520c73a9e2"
+    },
+    "5-5(7)": {
+      "start": 1842,
+      "end": 2403,
+      "sha256": "215d12732d00d57be13be6cc43e6c589d8dc57cf78f9821722657fb9de8ff05f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_due_assessment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "assessmentMade"
+      ],
+      "formula": {
+        "var": "assessmentMade"
+      },
+      "review_note": "Income tax is due and payable only if the Commissioner makes an assessment.",
+      "passage_ids": [
+        "5-5(2)"
+      ]
+    },
+    {
+      "id": "tax_due_before_assessment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "assessmentMade",
+        "earlierDueTimeApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assessmentMade"
+          },
+          {
+            "var": "earlierDueTimeApplies"
+          }
+        ]
+      },
+      "review_note": "An assessment can cause the tax to be taken as due before assessment.",
+      "passage_ids": [
+        "5-5(3)"
+      ]
+    },
+    {
+      "id": "tax_self_original_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "selfAssessmentEntity",
+        "originalAssessment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "selfAssessmentEntity"
+          },
+          {
+            "var": "originalAssessment"
+          }
+        ]
+      },
+      "review_note": "For a self-assessment entity the original due date is the first day of the sixth month after the income year ends.",
+      "passage_ids": [
+        "5-5(4)"
+      ]
+    },
+    {
+      "id": "tax_other_original_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "selfAssessmentEntity",
+        "originalAssessment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "selfAssessmentEntity"
+            }
+          },
+          {
+            "var": "originalAssessment"
+          }
+        ]
+      },
+      "review_note": "For another entity the ordinary original due date is 21 days after the return day, subject to subsection (6).",
+      "passage_ids": [
+        "5-5(5)"
+      ]
+    },
+    {
+      "id": "tax_late_notice_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "returnTimely",
+        "originalAssessment",
+        "noticeAfterReturnDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "returnTimely"
+          },
+          {
+            "var": "originalAssessment"
+          },
+          {
+            "var": "noticeAfterReturnDay"
+          }
+        ]
+      },
+      "review_note": "Where the return was timely and the original assessment notice follows the return day, tax is due 21 days after notice.",
+      "passage_ids": [
+        "5-5(6)"
+      ]
+    },
+    {
+      "id": "tax_amended_extra_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "amendedAssessment",
+        "extraIncomeTax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amendedAssessment"
+          },
+          {
+            "var": "extraIncomeTax"
+          }
+        ]
+      },
+      "review_note": "Extra tax from an amended assessment is due 21 days after notice.",
+      "passage_ids": [
+        "5-5(7)"
+      ]
+    }
+  ]
+}

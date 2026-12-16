@@ -1,0 +1,48 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "108",
+  "provision_key": "v3:074e74de3338e16b23fbea6783c0f4249c24b3a7a2cacb4f95a676f0285b1164",
+  "provision_sha256": "c6514bfb2419aa2c6d848fe913a9c4679bf8e33df9f1b02be1f6b883988b0dad",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 253,
+      "sha256": "c6514bfb2419aa2c6d848fe913a9c4679bf8e33df9f1b02be1f6b883988b0dad"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_consider_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "responseInRequiredWay"
+      ],
+      "formula": {
+        "var": "responseInRequiredWay"
+      },
+      "review_note": "The Minister must consider a response given in the required way.",
+      "passage_ids": [
+        "108"
+      ]
+    },
+    {
+      "id": "migration_decide_noncompliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noticeDescribesNoncompliance"
+      ],
+      "formula": {
+        "var": "noticeDescribesNoncompliance"
+      },
+      "review_note": "The Minister is to decide whether there was noncompliance in the way described in the notice.",
+      "passage_ids": [
+        "108"
+      ]
+    }
+  ]
+}

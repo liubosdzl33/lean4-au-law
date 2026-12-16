@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [fault and tax increment](FAULT_AND_TAX.md) adds 26 rules across 10 headings. The [board limits, maintenance and cancellation increment](LIMITS_CANCELLATION.md) adds 65 rules across 23 headings. The ledger has 2,839 rules and the pinned-source audit matches 760 headings, with 20,841 unmatched.
+
 The [17 December version inventory audit](../reports/federal_version_inventory_2026-12-17.json) validates 51,724 current in-force Commonwealth version records. These are metadata records, with no corresponding claim of formalized law text.
 
 The [directors and application accuracy increment](DIRECTORS_COMPLIANCE.md) adds 57 rules across 23 headings. The ledger has 2,748 rules and the pinned-source audit matches 727 headings, with 20,874 unmatched.

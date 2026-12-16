@@ -1,0 +1,179 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201P",
+  "provision_key": "v3:f1c189fe41366c75e2b5e9c6fb4cf3225f7a83199988f7c2f036ac3287a66a27",
+  "provision_sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201P": {
+      "start": 0,
+      "end": 1755,
+      "sha256": "9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646"
+    },
+    "201P(1)": {
+      "start": 99,
+      "end": 874,
+      "sha256": "95458e56a75e853b468f172b9064a6b80d84c13288dd1186466e2f5be0cd25d0"
+    },
+    "201P(2)": {
+      "start": 874,
+      "end": 1043,
+      "sha256": "15729562d510b397f7118de03d07280f0892c8ef3f9c1ffe7a58738955a07e3d"
+    },
+    "201P(3)": {
+      "start": 1043,
+      "end": 1225,
+      "sha256": "6576176c084bccc4d0345852a573c7767f28585bbce94e2a816d24f0158856fd"
+    },
+    "201P(4)": {
+      "start": 1225,
+      "end": 1550,
+      "sha256": "58962a70f5ee76861ab0279e53c03d51dc29bead5ff946bf78f6402869bcce79"
+    },
+    "201P(5)": {
+      "start": 1550,
+      "end": 1755,
+      "sha256": "55b303208dea42454543d258457478001d3997a51779ca7887d2f05c42a6dd0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_limit_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resolutionPassed",
+        "noticeStatesIntentionAndResolution",
+        "compliantStatementAccompanies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "var": "noticeStatesIntentionAndResolution"
+          },
+          {
+            "var": "compliantStatementAccompanies"
+          }
+        ]
+      },
+      "review_note": "The directors must not set the limit unless the resolution and notice conditions are met.",
+      "passage_ids": [
+        "201P(1)"
+      ]
+    },
+    {
+      "id": "corp_board_limit_effect_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "firstAgmAboutToStartAfterMeeting"
+      ],
+      "formula": {
+        "var": "firstAgmAboutToStartAfterMeeting"
+      },
+      "review_note": "A resolution has effect until immediately before the first subsequent AGM starts.",
+      "passage_ids": [
+        "201P(2)"
+      ]
+    },
+    {
+      "id": "corp_board_limit_between_meetings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "resolutionInEffect",
+        "appointmentByOtherDirectorsBetweenMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resolutionInEffect"
+          },
+          {
+            "var": "appointmentByOtherDirectorsBetweenMeetings"
+          }
+        ]
+      },
+      "review_note": "A board limit resolution does not prevent the specified appointment between general meetings.",
+      "passage_ids": [
+        "201P(3)"
+      ]
+    },
+    {
+      "id": "corp_board_limit_confirm",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointedByOtherDirectors",
+        "resolutionInEffectAtAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByOtherDirectors"
+          },
+          {
+            "var": "resolutionInEffectAtAppointment"
+          }
+        ]
+      },
+      "review_note": "The next AGM must confirm an appointment made while the resolution has effect.",
+      "passage_ids": [
+        "201P(4)"
+      ]
+    },
+    {
+      "id": "corp_board_limit_cease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointedByOtherDirectors",
+        "resolutionInEffectAtAppointment",
+        "nextAgmEnded",
+        "confirmedAtNextAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedByOtherDirectors"
+          },
+          {
+            "var": "resolutionInEffectAtAppointment"
+          },
+          {
+            "var": "nextAgmEnded"
+          },
+          {
+            "not": {
+              "var": "confirmedAtNextAgm"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent confirmation the director ceases at the end of the next AGM.",
+      "passage_ids": [
+        "201P(4)"
+      ]
+    },
+    {
+      "id": "corp_board_limit_constitution_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "subsectionOneTwoOrFour"
+      ],
+      "formula": {
+        "var": "subsectionOneTwoOrFour"
+      },
+      "review_note": "Subsections (1), (2) and (4) operate despite the constitution.",
+      "passage_ids": [
+        "201P(5)"
+      ]
+    }
+  ]
+}

@@ -4587,6 +4587,411 @@ theorem corp_act_binding_reserved_depends_on_questionBindingOrLiability :
 theorem corp_act_binding_reserved_rejecting_assignment :
     corp_act_binding_reserved false = false := rfl
 
+/- Reviewed on 2026-12-17. The subdivision applies to a public company whose constitution allows directors to set a lower board limit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201N Application of Subdivision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0861fae86c8cf4f625271c90554f5033810980513132af61edd9f136ed9f67af. -/
+def corp_board_limit_scope (publicCompany constitutionAllowsDirectorLimit limitBelowConstitutionMaximum : Bool) : Bool :=
+  (publicCompany && constitutionAllowsDirectorLimit && limitBelowConstitutionMaximum)
+theorem corp_board_limit_scope_satisfying_assignment :
+    corp_board_limit_scope true true true = true := rfl
+theorem corp_board_limit_scope_depends_on_publicCompany :
+    (corp_board_limit_scope false true true = false) ∧
+      corp_board_limit_scope true true true = true := by constructor <;> rfl
+theorem corp_board_limit_scope_depends_on_constitutionAllowsDirectorLimit :
+    (corp_board_limit_scope true false true = false) ∧
+      corp_board_limit_scope true true true = true := by constructor <;> rfl
+theorem corp_board_limit_scope_depends_on_limitBelowConstitutionMaximum :
+    (corp_board_limit_scope true true false = false) ∧
+      corp_board_limit_scope true true true = true := by constructor <;> rfl
+theorem corp_board_limit_scope_rejecting_assignment :
+    corp_board_limit_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A lower number determined by directors, including a further lowering, is a board limit in the specified case.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201N Application of Subdivision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0861fae86c8cf4f625271c90554f5033810980513132af61edd9f136ed9f67af. -/
+def corp_board_limit_number (constitutionHasSpecifiedMaximum directorDeterminedNumberBelowSpecified : Bool) : Bool :=
+  (constitutionHasSpecifiedMaximum && directorDeterminedNumberBelowSpecified)
+theorem corp_board_limit_number_satisfying_assignment :
+    corp_board_limit_number true true = true := rfl
+theorem corp_board_limit_number_depends_on_constitutionHasSpecifiedMaximum :
+    (corp_board_limit_number false true = false) ∧
+      corp_board_limit_number true true = true := by constructor <;> rfl
+theorem corp_board_limit_number_depends_on_directorDeterminedNumberBelowSpecified :
+    (corp_board_limit_number true false = false) ∧
+      corp_board_limit_number true true = true := by constructor <;> rfl
+theorem corp_board_limit_number_rejecting_assignment :
+    corp_board_limit_number false false = false := rfl
+
+/- Reviewed on 2026-12-17. The directors must not set the limit unless the resolution and notice conditions are met.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_permission (resolutionPassed noticeStatesIntentionAndResolution compliantStatementAccompanies : Bool) : Bool :=
+  (resolutionPassed && noticeStatesIntentionAndResolution && compliantStatementAccompanies)
+theorem corp_board_limit_permission_satisfying_assignment :
+    corp_board_limit_permission true true true = true := rfl
+theorem corp_board_limit_permission_depends_on_resolutionPassed :
+    (corp_board_limit_permission false true true = false) ∧
+      corp_board_limit_permission true true true = true := by constructor <;> rfl
+theorem corp_board_limit_permission_depends_on_noticeStatesIntentionAndResolution :
+    (corp_board_limit_permission true false true = false) ∧
+      corp_board_limit_permission true true true = true := by constructor <;> rfl
+theorem corp_board_limit_permission_depends_on_compliantStatementAccompanies :
+    (corp_board_limit_permission true true false = false) ∧
+      corp_board_limit_permission true true true = true := by constructor <;> rfl
+theorem corp_board_limit_permission_rejecting_assignment :
+    corp_board_limit_permission false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A resolution has effect until immediately before the first subsequent AGM starts.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_effect_end (firstAgmAboutToStartAfterMeeting : Bool) : Bool :=
+  firstAgmAboutToStartAfterMeeting
+theorem corp_board_limit_effect_end_satisfying_assignment :
+    corp_board_limit_effect_end true = true := rfl
+theorem corp_board_limit_effect_end_depends_on_firstAgmAboutToStartAfterMeeting :
+    (corp_board_limit_effect_end false = false) ∧
+      corp_board_limit_effect_end true = true := by constructor <;> rfl
+theorem corp_board_limit_effect_end_rejecting_assignment :
+    corp_board_limit_effect_end false = false := rfl
+
+/- Reviewed on 2026-12-17. A board limit resolution does not prevent the specified appointment between general meetings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_between_meetings (resolutionInEffect appointmentByOtherDirectorsBetweenMeetings : Bool) : Bool :=
+  (resolutionInEffect && appointmentByOtherDirectorsBetweenMeetings)
+theorem corp_board_limit_between_meetings_satisfying_assignment :
+    corp_board_limit_between_meetings true true = true := rfl
+theorem corp_board_limit_between_meetings_depends_on_resolutionInEffect :
+    (corp_board_limit_between_meetings false true = false) ∧
+      corp_board_limit_between_meetings true true = true := by constructor <;> rfl
+theorem corp_board_limit_between_meetings_depends_on_appointmentByOtherDirectorsBetweenMeetings :
+    (corp_board_limit_between_meetings true false = false) ∧
+      corp_board_limit_between_meetings true true = true := by constructor <;> rfl
+theorem corp_board_limit_between_meetings_rejecting_assignment :
+    corp_board_limit_between_meetings false false = false := rfl
+
+/- Reviewed on 2026-12-17. The next AGM must confirm an appointment made while the resolution has effect.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_confirm (appointedByOtherDirectors resolutionInEffectAtAppointment : Bool) : Bool :=
+  (appointedByOtherDirectors && resolutionInEffectAtAppointment)
+theorem corp_board_limit_confirm_satisfying_assignment :
+    corp_board_limit_confirm true true = true := rfl
+theorem corp_board_limit_confirm_depends_on_appointedByOtherDirectors :
+    (corp_board_limit_confirm false true = false) ∧
+      corp_board_limit_confirm true true = true := by constructor <;> rfl
+theorem corp_board_limit_confirm_depends_on_resolutionInEffectAtAppointment :
+    (corp_board_limit_confirm true false = false) ∧
+      corp_board_limit_confirm true true = true := by constructor <;> rfl
+theorem corp_board_limit_confirm_rejecting_assignment :
+    corp_board_limit_confirm false false = false := rfl
+
+/- Reviewed on 2026-12-17. Absent confirmation the director ceases at the end of the next AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_cease (appointedByOtherDirectors resolutionInEffectAtAppointment nextAgmEnded confirmedAtNextAgm : Bool) : Bool :=
+  (appointedByOtherDirectors && resolutionInEffectAtAppointment && nextAgmEnded && (!confirmedAtNextAgm))
+theorem corp_board_limit_cease_satisfying_assignment :
+    corp_board_limit_cease true true true false = true := rfl
+theorem corp_board_limit_cease_depends_on_appointedByOtherDirectors :
+    (corp_board_limit_cease false true true false = false) ∧
+      corp_board_limit_cease true true true false = true := by constructor <;> rfl
+theorem corp_board_limit_cease_depends_on_resolutionInEffectAtAppointment :
+    (corp_board_limit_cease true false true false = false) ∧
+      corp_board_limit_cease true true true false = true := by constructor <;> rfl
+theorem corp_board_limit_cease_depends_on_nextAgmEnded :
+    (corp_board_limit_cease true true false false = false) ∧
+      corp_board_limit_cease true true true false = true := by constructor <;> rfl
+theorem corp_board_limit_cease_depends_on_confirmedAtNextAgm :
+    (corp_board_limit_cease true true true false = true) ∧
+      corp_board_limit_cease true true true true = false := by constructor <;> rfl
+theorem corp_board_limit_cease_rejecting_assignment :
+    corp_board_limit_cease false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1), (2) and (4) operate despite the constitution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201P Directors must not set board limit unless proposed limit has been approved by general meeting / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f0484dae97faa5b72d182762c1b6521c63b29c48f4a2d9410dcfa181f8e4646. -/
+def corp_board_limit_constitution_override (subsectionOneTwoOrFour : Bool) : Bool :=
+  subsectionOneTwoOrFour
+theorem corp_board_limit_constitution_override_satisfying_assignment :
+    corp_board_limit_constitution_override true = true := rfl
+theorem corp_board_limit_constitution_override_depends_on_subsectionOneTwoOrFour :
+    (corp_board_limit_constitution_override false = false) ∧
+      corp_board_limit_constitution_override true = true := by constructor <;> rfl
+theorem corp_board_limit_constitution_override_rejecting_assignment :
+    corp_board_limit_constitution_override false = false := rfl
+
+/- Reviewed on 2026-12-17. The accompanying statement must include reasons and all reasonably required information known to the company or directors.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201Q Requirements for explanatory statement to members.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26. -/
+def corp_board_statement (written clearConciseEffective reasonsSetOut allRequiredKnownInformationSetOut : Bool) : Bool :=
+  (written && clearConciseEffective && reasonsSetOut && allRequiredKnownInformationSetOut)
+theorem corp_board_statement_satisfying_assignment :
+    corp_board_statement true true true true = true := rfl
+theorem corp_board_statement_depends_on_written :
+    (corp_board_statement false true true true = false) ∧
+      corp_board_statement true true true true = true := by constructor <;> rfl
+theorem corp_board_statement_depends_on_clearConciseEffective :
+    (corp_board_statement true false true true = false) ∧
+      corp_board_statement true true true true = true := by constructor <;> rfl
+theorem corp_board_statement_depends_on_reasonsSetOut :
+    (corp_board_statement true true false true = false) ∧
+      corp_board_statement true true true true = true := by constructor <;> rfl
+theorem corp_board_statement_depends_on_allRequiredKnownInformationSetOut :
+    (corp_board_statement true true true false = false) ∧
+      corp_board_statement true true true true = true := by constructor <;> rfl
+theorem corp_board_statement_rejecting_assignment :
+    corp_board_statement false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Both reasonable member need and company or director knowledge are required for other information.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201Q Requirements for explanatory statement to members.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 55f146361a06b81abe43af72f41253e4fc9824cca833ec33c2442cb5bdba7e26. -/
+def corp_board_required_information (reasonablyRequiredByMembers knownToCompanyOrDirector : Bool) : Bool :=
+  (reasonablyRequiredByMembers && knownToCompanyOrDirector)
+theorem corp_board_required_information_satisfying_assignment :
+    corp_board_required_information true true = true := rfl
+theorem corp_board_required_information_depends_on_reasonablyRequiredByMembers :
+    (corp_board_required_information false true = false) ∧
+      corp_board_required_information true true = true := by constructor <;> rfl
+theorem corp_board_required_information_depends_on_knownToCompanyOrDirector :
+    (corp_board_required_information true false = false) ∧
+      corp_board_required_information true true = true := by constructor <;> rfl
+theorem corp_board_required_information_rejecting_assignment :
+    corp_board_required_information false false = false := rfl
+
+/- Reviewed on 2026-12-17. A duly demanded or otherwise required poll triggers the record section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542. -/
+def corp_board_poll_applies (pollDulyDemanded pollRequiredUnder250JA : Bool) : Bool :=
+  (pollDulyDemanded || pollRequiredUnder250JA)
+theorem corp_board_poll_applies_satisfying_assignment :
+    corp_board_poll_applies false true = true := rfl
+theorem corp_board_poll_applies_depends_on_pollDulyDemanded :
+    (corp_board_poll_applies false false = false) ∧
+      corp_board_poll_applies true false = true := by constructor <;> rfl
+theorem corp_board_poll_applies_depends_on_pollRequiredUnder250JA :
+    (corp_board_poll_applies false false = false) ∧
+      corp_board_poll_applies false true = true := by constructor <;> rfl
+theorem corp_board_poll_applies_rejecting_assignment :
+    corp_board_poll_applies false false = false := rfl
+
+/- Reviewed on 2026-12-17. Record the member’s name and votes for and against in writing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542. -/
+def corp_board_poll_personal (pollSectionApplies memberVotesInPerson : Bool) : Bool :=
+  (pollSectionApplies && memberVotesInPerson)
+theorem corp_board_poll_personal_satisfying_assignment :
+    corp_board_poll_personal true true = true := rfl
+theorem corp_board_poll_personal_depends_on_pollSectionApplies :
+    (corp_board_poll_personal false true = false) ∧
+      corp_board_poll_personal true true = true := by constructor <;> rfl
+theorem corp_board_poll_personal_depends_on_memberVotesInPerson :
+    (corp_board_poll_personal true false = false) ∧
+      corp_board_poll_personal true true = true := by constructor <;> rfl
+theorem corp_board_poll_personal_rejecting_assignment :
+    corp_board_poll_personal false false = false := rfl
+
+/- Reviewed on 2026-12-17. Record the member, proxy or representative and the votes cast for and against in writing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201R Records of voting on board limit resolution if poll required / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e29440b99030b05e81599bef92be329dd9d0c802c6369709187afcd8a8381542. -/
+def corp_board_poll_proxy (pollSectionApplies memberVotesByProxyOrRepresentative : Bool) : Bool :=
+  (pollSectionApplies && memberVotesByProxyOrRepresentative)
+theorem corp_board_poll_proxy_satisfying_assignment :
+    corp_board_poll_proxy true true = true := rfl
+theorem corp_board_poll_proxy_depends_on_pollSectionApplies :
+    (corp_board_poll_proxy false true = false) ∧
+      corp_board_poll_proxy true true = true := by constructor <;> rfl
+theorem corp_board_poll_proxy_depends_on_memberVotesByProxyOrRepresentative :
+    (corp_board_poll_proxy true false = false) ∧
+      corp_board_poll_proxy true true = true := by constructor <;> rfl
+theorem corp_board_poll_proxy_rejecting_assignment :
+    corp_board_poll_proxy false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must lodge the resolution text within 14 days after passage.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201S Notice of resolution to be lodged.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e0c1b6c35b5d3f9b39776a6092a451ba35d04403e21814699c1e9b24a6f56649. -/
+def corp_board_lodge_notice (boardLimitResolutionPassed : Bool) : Bool :=
+  boardLimitResolutionPassed
+theorem corp_board_lodge_notice_satisfying_assignment :
+    corp_board_lodge_notice true = true := rfl
+theorem corp_board_lodge_notice_depends_on_boardLimitResolutionPassed :
+    (corp_board_lodge_notice false = false) ∧
+      corp_board_lodge_notice true = true := by constructor <;> rfl
+theorem corp_board_lodge_notice_rejecting_assignment :
+    corp_board_lodge_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. The Court may declare a section 201Q, 201R or 201S requirement satisfied on substantial compliance.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201T Declaration by court of substantial compliance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3. -/
+def corp_board_substantial_compliance (courtFindsSubstantialCompliance requirementUnderQROrS : Bool) : Bool :=
+  (courtFindsSubstantialCompliance && requirementUnderQROrS)
+theorem corp_board_substantial_compliance_satisfying_assignment :
+    corp_board_substantial_compliance true true = true := rfl
+theorem corp_board_substantial_compliance_depends_on_courtFindsSubstantialCompliance :
+    (corp_board_substantial_compliance false true = false) ∧
+      corp_board_substantial_compliance true true = true := by constructor <;> rfl
+theorem corp_board_substantial_compliance_depends_on_requirementUnderQROrS :
+    (corp_board_substantial_compliance true false = false) ∧
+      corp_board_substantial_compliance true true = true := by constructor <;> rfl
+theorem corp_board_substantial_compliance_rejecting_assignment :
+    corp_board_substantial_compliance false false = false := rfl
+
+/- Reviewed on 2026-12-17. A declaration may be made only on an interested person’s application.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201T Declaration by court of substantial compliance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f6a54cae8578e26ba495e06315c88593542187e17d2dc6f4ffea8c0f0714dce3. -/
+def corp_board_declaration_application (interestedPersonApplied : Bool) : Bool :=
+  interestedPersonApplied
+theorem corp_board_declaration_application_satisfying_assignment :
+    corp_board_declaration_application true = true := rfl
+theorem corp_board_declaration_application_depends_on_interestedPersonApplied :
+    (corp_board_declaration_application false = false) ∧
+      corp_board_declaration_application true = true := by constructor <;> rfl
+theorem corp_board_declaration_application_rejecting_assignment :
+    corp_board_declaration_application false = false := rfl
+
+/- Reviewed on 2026-12-17. A limit set in contravention and acts relying on it have no effect for the stated purposes, except this section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_limit_ineffective (limitSetInContravention201P : Bool) : Bool :=
+  limitSetInContravention201P
+theorem corp_board_limit_ineffective_satisfying_assignment :
+    corp_board_limit_ineffective true = true := rfl
+theorem corp_board_limit_ineffective_depends_on_limitSetInContravention201P :
+    (corp_board_limit_ineffective false = false) ∧
+      corp_board_limit_ineffective true = true := by constructor <;> rfl
+theorem corp_board_limit_ineffective_rejecting_assignment :
+    corp_board_limit_ineffective false = false := rfl
+
+/- Reviewed on 2026-12-17. Appointments by resolution at the meeting are invalid in the specified circumstances.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_appointments_invalid (directorsAppointedAtMeeting opportunityRestrictedBecauseOfLimit wouldExceedLimit shortageWasReason : Bool) : Bool :=
+  (directorsAppointedAtMeeting && opportunityRestrictedBecauseOfLimit && wouldExceedLimit && (!shortageWasReason))
+theorem corp_board_appointments_invalid_satisfying_assignment :
+    corp_board_appointments_invalid true true true false = true := rfl
+theorem corp_board_appointments_invalid_depends_on_directorsAppointedAtMeeting :
+    (corp_board_appointments_invalid false true true false = false) ∧
+      corp_board_appointments_invalid true true true false = true := by constructor <;> rfl
+theorem corp_board_appointments_invalid_depends_on_opportunityRestrictedBecauseOfLimit :
+    (corp_board_appointments_invalid true false true false = false) ∧
+      corp_board_appointments_invalid true true true false = true := by constructor <;> rfl
+theorem corp_board_appointments_invalid_depends_on_wouldExceedLimit :
+    (corp_board_appointments_invalid true true false false = false) ∧
+      corp_board_appointments_invalid true true true false = true := by constructor <;> rfl
+theorem corp_board_appointments_invalid_depends_on_shortageWasReason :
+    (corp_board_appointments_invalid true true true false = true) ∧
+      corp_board_appointments_invalid true true true true = false := by constructor <;> rfl
+theorem corp_board_appointments_invalid_rejecting_assignment :
+    corp_board_appointments_invalid false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The consequences remain subject to sections 128, 129 and 201M.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_effect_exceptions (assumptionUnder128or129 actUnder201M : Bool) : Bool :=
+  (assumptionUnder128or129 || actUnder201M)
+theorem corp_board_effect_exceptions_satisfying_assignment :
+    corp_board_effect_exceptions false true = true := rfl
+theorem corp_board_effect_exceptions_depends_on_assumptionUnder128or129 :
+    (corp_board_effect_exceptions false false = false) ∧
+      corp_board_effect_exceptions true false = true := by constructor <;> rfl
+theorem corp_board_effect_exceptions_depends_on_actUnder201M :
+    (corp_board_effect_exceptions false false = false) ∧
+      corp_board_effect_exceptions false true = true := by constructor <;> rfl
+theorem corp_board_effect_exceptions_rejecting_assignment :
+    corp_board_effect_exceptions false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company or qualifying candidate suffering loss may be a suffering party.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_compensation (lossBecauseOfContravention company writtenCandidate meetingDeniedOpportunityBecauseOfLimit : Bool) : Bool :=
+  (lossBecauseOfContravention && (company || (writtenCandidate && meetingDeniedOpportunityBecauseOfLimit)))
+theorem corp_board_compensation_satisfying_assignment :
+    corp_board_compensation true false true true = true := rfl
+theorem corp_board_compensation_depends_on_lossBecauseOfContravention :
+    (corp_board_compensation false false true true = false) ∧
+      corp_board_compensation true false true true = true := by constructor <;> rfl
+theorem corp_board_compensation_depends_on_company :
+    (corp_board_compensation true false false false = false) ∧
+      corp_board_compensation true true false false = true := by constructor <;> rfl
+theorem corp_board_compensation_depends_on_writtenCandidate :
+    (corp_board_compensation true false false true = false) ∧
+      corp_board_compensation true false true true = true := by constructor <;> rfl
+theorem corp_board_compensation_depends_on_meetingDeniedOpportunityBecauseOfLimit :
+    (corp_board_compensation true false true false = false) ∧
+      corp_board_compensation true false true true = true := by constructor <;> rfl
+theorem corp_board_compensation_rejecting_assignment :
+    corp_board_compensation false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A suffering party may institute court proceedings for the contravention.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_proceeding (sufferingParty : Bool) : Bool :=
+  sufferingParty
+theorem corp_board_proceeding_satisfying_assignment :
+    corp_board_proceeding true = true := rfl
+theorem corp_board_proceeding_depends_on_sufferingParty :
+    (corp_board_proceeding false = false) ∧
+      corp_board_proceeding true = true := by constructor <;> rfl
+theorem corp_board_proceeding_rejecting_assignment :
+    corp_board_proceeding false = false := rfl
+
+/- Reviewed on 2026-12-17. The contravention does not itself give rise to an offence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision B — Limits on numbers of directors of public companies / section 201U Consequences of setting board limit in breach of section 201P / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cb05c3cac6116c9cb947f6481c345ab148cafdeddded0b757973fd69209ca9a0. -/
+def corp_board_no_offence (contravention201P : Bool) : Bool :=
+  contravention201P
+theorem corp_board_no_offence_satisfying_assignment :
+    corp_board_no_offence true = true := rfl
+theorem corp_board_no_offence_depends_on_contravention201P :
+    (corp_board_no_offence false = false) ∧
+      corp_board_no_offence true = true := by constructor <;> rfl
+theorem corp_board_no_offence_rejecting_assignment :
+    corp_board_no_offence false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -7430,5 +7835,269 @@ theorem corp_act_binding_reserved_input_assignments_are_distinct : (booleanAssig
 theorem corp_act_binding_reserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_act_binding_reserved_truth_table_true_count : booleanTrueCount corp_act_binding_reserved_truth_table = 1 := by decide
 theorem corp_act_binding_reserved_truth_table_false_count : booleanFalseCount corp_act_binding_reserved_truth_table = 1 := by decide
+
+def corp_board_limit_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, constitutionAllowsDirectorLimit, limitBelowConstitutionMaximum] =>
+        corp_board_limit_scope publicCompany constitutionAllowsDirectorLimit limitBelowConstitutionMaximum
+    | _ => false)
+theorem corp_board_limit_scope_truth_table_row_count : corp_board_limit_scope_truth_table.length = 8 := by simp [corp_board_limit_scope_truth_table, booleanAssignments_length]
+theorem corp_board_limit_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_board_limit_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_board_limit_scope_truth_table_true_count : booleanTrueCount corp_board_limit_scope_truth_table = 1 := by decide
+theorem corp_board_limit_scope_truth_table_false_count : booleanFalseCount corp_board_limit_scope_truth_table = 7 := by decide
+
+def corp_board_limit_number_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [constitutionHasSpecifiedMaximum, directorDeterminedNumberBelowSpecified] =>
+        corp_board_limit_number constitutionHasSpecifiedMaximum directorDeterminedNumberBelowSpecified
+    | _ => false)
+theorem corp_board_limit_number_truth_table_row_count : corp_board_limit_number_truth_table.length = 4 := by simp [corp_board_limit_number_truth_table, booleanAssignments_length]
+theorem corp_board_limit_number_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_limit_number_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_limit_number_truth_table_true_count : booleanTrueCount corp_board_limit_number_truth_table = 1 := by decide
+theorem corp_board_limit_number_truth_table_false_count : booleanFalseCount corp_board_limit_number_truth_table = 3 := by decide
+
+def corp_board_limit_permission_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [resolutionPassed, noticeStatesIntentionAndResolution, compliantStatementAccompanies] =>
+        corp_board_limit_permission resolutionPassed noticeStatesIntentionAndResolution compliantStatementAccompanies
+    | _ => false)
+theorem corp_board_limit_permission_truth_table_row_count : corp_board_limit_permission_truth_table.length = 8 := by simp [corp_board_limit_permission_truth_table, booleanAssignments_length]
+theorem corp_board_limit_permission_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_board_limit_permission_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_board_limit_permission_truth_table_true_count : booleanTrueCount corp_board_limit_permission_truth_table = 1 := by decide
+theorem corp_board_limit_permission_truth_table_false_count : booleanFalseCount corp_board_limit_permission_truth_table = 7 := by decide
+
+def corp_board_limit_effect_end_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [firstAgmAboutToStartAfterMeeting] =>
+        corp_board_limit_effect_end firstAgmAboutToStartAfterMeeting
+    | _ => false)
+theorem corp_board_limit_effect_end_truth_table_row_count : corp_board_limit_effect_end_truth_table.length = 2 := by simp [corp_board_limit_effect_end_truth_table, booleanAssignments_length]
+theorem corp_board_limit_effect_end_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_limit_effect_end_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_limit_effect_end_truth_table_true_count : booleanTrueCount corp_board_limit_effect_end_truth_table = 1 := by decide
+theorem corp_board_limit_effect_end_truth_table_false_count : booleanFalseCount corp_board_limit_effect_end_truth_table = 1 := by decide
+
+def corp_board_limit_between_meetings_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [resolutionInEffect, appointmentByOtherDirectorsBetweenMeetings] =>
+        corp_board_limit_between_meetings resolutionInEffect appointmentByOtherDirectorsBetweenMeetings
+    | _ => false)
+theorem corp_board_limit_between_meetings_truth_table_row_count : corp_board_limit_between_meetings_truth_table.length = 4 := by simp [corp_board_limit_between_meetings_truth_table, booleanAssignments_length]
+theorem corp_board_limit_between_meetings_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_limit_between_meetings_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_limit_between_meetings_truth_table_true_count : booleanTrueCount corp_board_limit_between_meetings_truth_table = 1 := by decide
+theorem corp_board_limit_between_meetings_truth_table_false_count : booleanFalseCount corp_board_limit_between_meetings_truth_table = 3 := by decide
+
+def corp_board_limit_confirm_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointedByOtherDirectors, resolutionInEffectAtAppointment] =>
+        corp_board_limit_confirm appointedByOtherDirectors resolutionInEffectAtAppointment
+    | _ => false)
+theorem corp_board_limit_confirm_truth_table_row_count : corp_board_limit_confirm_truth_table.length = 4 := by simp [corp_board_limit_confirm_truth_table, booleanAssignments_length]
+theorem corp_board_limit_confirm_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_limit_confirm_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_limit_confirm_truth_table_true_count : booleanTrueCount corp_board_limit_confirm_truth_table = 1 := by decide
+theorem corp_board_limit_confirm_truth_table_false_count : booleanFalseCount corp_board_limit_confirm_truth_table = 3 := by decide
+
+def corp_board_limit_cease_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [appointedByOtherDirectors, resolutionInEffectAtAppointment, nextAgmEnded, confirmedAtNextAgm] =>
+        corp_board_limit_cease appointedByOtherDirectors resolutionInEffectAtAppointment nextAgmEnded confirmedAtNextAgm
+    | _ => false)
+theorem corp_board_limit_cease_truth_table_row_count : corp_board_limit_cease_truth_table.length = 16 := by simp [corp_board_limit_cease_truth_table, booleanAssignments_length]
+theorem corp_board_limit_cease_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_board_limit_cease_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_board_limit_cease_truth_table_true_count : booleanTrueCount corp_board_limit_cease_truth_table = 1 := by decide
+theorem corp_board_limit_cease_truth_table_false_count : booleanFalseCount corp_board_limit_cease_truth_table = 15 := by decide
+
+def corp_board_limit_constitution_override_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subsectionOneTwoOrFour] =>
+        corp_board_limit_constitution_override subsectionOneTwoOrFour
+    | _ => false)
+theorem corp_board_limit_constitution_override_truth_table_row_count : corp_board_limit_constitution_override_truth_table.length = 2 := by simp [corp_board_limit_constitution_override_truth_table, booleanAssignments_length]
+theorem corp_board_limit_constitution_override_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_limit_constitution_override_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_limit_constitution_override_truth_table_true_count : booleanTrueCount corp_board_limit_constitution_override_truth_table = 1 := by decide
+theorem corp_board_limit_constitution_override_truth_table_false_count : booleanFalseCount corp_board_limit_constitution_override_truth_table = 1 := by decide
+
+def corp_board_statement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, clearConciseEffective, reasonsSetOut, allRequiredKnownInformationSetOut] =>
+        corp_board_statement written clearConciseEffective reasonsSetOut allRequiredKnownInformationSetOut
+    | _ => false)
+theorem corp_board_statement_truth_table_row_count : corp_board_statement_truth_table.length = 16 := by simp [corp_board_statement_truth_table, booleanAssignments_length]
+theorem corp_board_statement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_board_statement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_board_statement_truth_table_true_count : booleanTrueCount corp_board_statement_truth_table = 1 := by decide
+theorem corp_board_statement_truth_table_false_count : booleanFalseCount corp_board_statement_truth_table = 15 := by decide
+
+def corp_board_required_information_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonablyRequiredByMembers, knownToCompanyOrDirector] =>
+        corp_board_required_information reasonablyRequiredByMembers knownToCompanyOrDirector
+    | _ => false)
+theorem corp_board_required_information_truth_table_row_count : corp_board_required_information_truth_table.length = 4 := by simp [corp_board_required_information_truth_table, booleanAssignments_length]
+theorem corp_board_required_information_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_required_information_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_required_information_truth_table_true_count : booleanTrueCount corp_board_required_information_truth_table = 1 := by decide
+theorem corp_board_required_information_truth_table_false_count : booleanFalseCount corp_board_required_information_truth_table = 3 := by decide
+
+def corp_board_poll_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pollDulyDemanded, pollRequiredUnder250JA] =>
+        corp_board_poll_applies pollDulyDemanded pollRequiredUnder250JA
+    | _ => false)
+theorem corp_board_poll_applies_truth_table_row_count : corp_board_poll_applies_truth_table.length = 4 := by simp [corp_board_poll_applies_truth_table, booleanAssignments_length]
+theorem corp_board_poll_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_poll_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_poll_applies_truth_table_true_count : booleanTrueCount corp_board_poll_applies_truth_table = 3 := by decide
+theorem corp_board_poll_applies_truth_table_false_count : booleanFalseCount corp_board_poll_applies_truth_table = 1 := by decide
+
+def corp_board_poll_personal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pollSectionApplies, memberVotesInPerson] =>
+        corp_board_poll_personal pollSectionApplies memberVotesInPerson
+    | _ => false)
+theorem corp_board_poll_personal_truth_table_row_count : corp_board_poll_personal_truth_table.length = 4 := by simp [corp_board_poll_personal_truth_table, booleanAssignments_length]
+theorem corp_board_poll_personal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_poll_personal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_poll_personal_truth_table_true_count : booleanTrueCount corp_board_poll_personal_truth_table = 1 := by decide
+theorem corp_board_poll_personal_truth_table_false_count : booleanFalseCount corp_board_poll_personal_truth_table = 3 := by decide
+
+def corp_board_poll_proxy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pollSectionApplies, memberVotesByProxyOrRepresentative] =>
+        corp_board_poll_proxy pollSectionApplies memberVotesByProxyOrRepresentative
+    | _ => false)
+theorem corp_board_poll_proxy_truth_table_row_count : corp_board_poll_proxy_truth_table.length = 4 := by simp [corp_board_poll_proxy_truth_table, booleanAssignments_length]
+theorem corp_board_poll_proxy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_poll_proxy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_poll_proxy_truth_table_true_count : booleanTrueCount corp_board_poll_proxy_truth_table = 1 := by decide
+theorem corp_board_poll_proxy_truth_table_false_count : booleanFalseCount corp_board_poll_proxy_truth_table = 3 := by decide
+
+def corp_board_lodge_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [boardLimitResolutionPassed] =>
+        corp_board_lodge_notice boardLimitResolutionPassed
+    | _ => false)
+theorem corp_board_lodge_notice_truth_table_row_count : corp_board_lodge_notice_truth_table.length = 2 := by simp [corp_board_lodge_notice_truth_table, booleanAssignments_length]
+theorem corp_board_lodge_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_lodge_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_lodge_notice_truth_table_true_count : booleanTrueCount corp_board_lodge_notice_truth_table = 1 := by decide
+theorem corp_board_lodge_notice_truth_table_false_count : booleanFalseCount corp_board_lodge_notice_truth_table = 1 := by decide
+
+def corp_board_substantial_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtFindsSubstantialCompliance, requirementUnderQROrS] =>
+        corp_board_substantial_compliance courtFindsSubstantialCompliance requirementUnderQROrS
+    | _ => false)
+theorem corp_board_substantial_compliance_truth_table_row_count : corp_board_substantial_compliance_truth_table.length = 4 := by simp [corp_board_substantial_compliance_truth_table, booleanAssignments_length]
+theorem corp_board_substantial_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_substantial_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_substantial_compliance_truth_table_true_count : booleanTrueCount corp_board_substantial_compliance_truth_table = 1 := by decide
+theorem corp_board_substantial_compliance_truth_table_false_count : booleanFalseCount corp_board_substantial_compliance_truth_table = 3 := by decide
+
+def corp_board_declaration_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [interestedPersonApplied] =>
+        corp_board_declaration_application interestedPersonApplied
+    | _ => false)
+theorem corp_board_declaration_application_truth_table_row_count : corp_board_declaration_application_truth_table.length = 2 := by simp [corp_board_declaration_application_truth_table, booleanAssignments_length]
+theorem corp_board_declaration_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_declaration_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_declaration_application_truth_table_true_count : booleanTrueCount corp_board_declaration_application_truth_table = 1 := by decide
+theorem corp_board_declaration_application_truth_table_false_count : booleanFalseCount corp_board_declaration_application_truth_table = 1 := by decide
+
+def corp_board_limit_ineffective_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [limitSetInContravention201P] =>
+        corp_board_limit_ineffective limitSetInContravention201P
+    | _ => false)
+theorem corp_board_limit_ineffective_truth_table_row_count : corp_board_limit_ineffective_truth_table.length = 2 := by simp [corp_board_limit_ineffective_truth_table, booleanAssignments_length]
+theorem corp_board_limit_ineffective_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_limit_ineffective_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_limit_ineffective_truth_table_true_count : booleanTrueCount corp_board_limit_ineffective_truth_table = 1 := by decide
+theorem corp_board_limit_ineffective_truth_table_false_count : booleanFalseCount corp_board_limit_ineffective_truth_table = 1 := by decide
+
+def corp_board_appointments_invalid_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [directorsAppointedAtMeeting, opportunityRestrictedBecauseOfLimit, wouldExceedLimit, shortageWasReason] =>
+        corp_board_appointments_invalid directorsAppointedAtMeeting opportunityRestrictedBecauseOfLimit wouldExceedLimit shortageWasReason
+    | _ => false)
+theorem corp_board_appointments_invalid_truth_table_row_count : corp_board_appointments_invalid_truth_table.length = 16 := by simp [corp_board_appointments_invalid_truth_table, booleanAssignments_length]
+theorem corp_board_appointments_invalid_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_board_appointments_invalid_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_board_appointments_invalid_truth_table_true_count : booleanTrueCount corp_board_appointments_invalid_truth_table = 1 := by decide
+theorem corp_board_appointments_invalid_truth_table_false_count : booleanFalseCount corp_board_appointments_invalid_truth_table = 15 := by decide
+
+def corp_board_effect_exceptions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [assumptionUnder128or129, actUnder201M] =>
+        corp_board_effect_exceptions assumptionUnder128or129 actUnder201M
+    | _ => false)
+theorem corp_board_effect_exceptions_truth_table_row_count : corp_board_effect_exceptions_truth_table.length = 4 := by simp [corp_board_effect_exceptions_truth_table, booleanAssignments_length]
+theorem corp_board_effect_exceptions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_board_effect_exceptions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_board_effect_exceptions_truth_table_true_count : booleanTrueCount corp_board_effect_exceptions_truth_table = 3 := by decide
+theorem corp_board_effect_exceptions_truth_table_false_count : booleanFalseCount corp_board_effect_exceptions_truth_table = 1 := by decide
+
+def corp_board_compensation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lossBecauseOfContravention, company, writtenCandidate, meetingDeniedOpportunityBecauseOfLimit] =>
+        corp_board_compensation lossBecauseOfContravention company writtenCandidate meetingDeniedOpportunityBecauseOfLimit
+    | _ => false)
+theorem corp_board_compensation_truth_table_row_count : corp_board_compensation_truth_table.length = 16 := by simp [corp_board_compensation_truth_table, booleanAssignments_length]
+theorem corp_board_compensation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_board_compensation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_board_compensation_truth_table_true_count : booleanTrueCount corp_board_compensation_truth_table = 5 := by decide
+theorem corp_board_compensation_truth_table_false_count : booleanFalseCount corp_board_compensation_truth_table = 11 := by decide
+
+def corp_board_proceeding_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sufferingParty] =>
+        corp_board_proceeding sufferingParty
+    | _ => false)
+theorem corp_board_proceeding_truth_table_row_count : corp_board_proceeding_truth_table.length = 2 := by simp [corp_board_proceeding_truth_table, booleanAssignments_length]
+theorem corp_board_proceeding_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_proceeding_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_proceeding_truth_table_true_count : booleanTrueCount corp_board_proceeding_truth_table = 1 := by decide
+theorem corp_board_proceeding_truth_table_false_count : booleanFalseCount corp_board_proceeding_truth_table = 1 := by decide
+
+def corp_board_no_offence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravention201P] =>
+        corp_board_no_offence contravention201P
+    | _ => false)
+theorem corp_board_no_offence_truth_table_row_count : corp_board_no_offence_truth_table.length = 2 := by simp [corp_board_no_offence_truth_table, booleanAssignments_length]
+theorem corp_board_no_offence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_board_no_offence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_board_no_offence_truth_table_true_count : booleanTrueCount corp_board_no_offence_truth_table = 1 := by decide
+theorem corp_board_no_offence_truth_table_false_count : booleanFalseCount corp_board_no_offence_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

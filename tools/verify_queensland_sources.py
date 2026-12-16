@@ -95,6 +95,16 @@ PROFILES = {
             "150": "Rental bond account", "151": "Unclaimed amounts in rental bond account",
             "153": "Guaranteed payment of rental bonds", "154": "Increase in rental bond",
             "155": "Rental bond resulting from rent decrease", "156": "Payment of key deposits",
+            "157": "Receipts for key deposits", "158": "Refunding key deposit",
+            "159": "Payment of holding deposits", "160": "Receipts for holding deposits",
+            "161": "Rights and obligations about holding deposits", "162": "Orders of tribunal",
+            "163": "Outgoings other than service charges", "164": "Meaning of service charge",
+            "165": "General service charges for premises other than",
+            "166": "Water service charges for premises other than moveable",
+            "166A": "Water service charges for premises other than moveable",
+            "167": "Service charges for moveable dwelling premises",
+            "168": "Service charges absorbed in rent for moveable dwelling",
+            "169": "Orders of tribunal", "170": "Charge for utility service",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -114,7 +124,10 @@ PROFILES = {
                   ("137","138"),("138","139"),("139","140"),("140","141"),("141","142"),
                   ("142","143"),("143","144"),("144","145"),("145","146"),("146","147"),
                   ("147","148"),("148","150"),("150","151"),("151","153"),("153","154"),
-                  ("154","155"),("155","156")],
+                  ("154","155"),("155","156"),("156","157"),("157","158"),("158","159"),
+                  ("159","160"),("160","161"),("161","162"),("162","163"),("163","164"),
+                  ("164","165"),("165","166"),("166","166A"),("166A","167"),
+                  ("167","168"),("168","169"),("169","170")],
     },
 }
 
@@ -162,6 +175,10 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
         wrapped_endings = {"131": "or", "132": "or", "136A": "for", "136AA": "or", "136B": "ends"}
         if number in wrapped_endings:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped_endings[number])]
+        if number in {"165", "166", "166A", "167"}:
+            ending = {"165": "other than", "166": "moveable", "166A": "moveable",
+                      "167": "premises"}[number]
+            matches = [m for m in matches if m.group().rstrip().endswith(ending)]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

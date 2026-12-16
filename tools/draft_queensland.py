@@ -99,6 +99,18 @@ ACCOUNT_JOBS = {
     "154": "When must a tenant or resident increase the rental bond?",
     "155": "When is a dispute about the deemed bond within time?",
 }
+DEPOSIT_JOBS = {
+    "158": "When is a key deposit required to be refunded in full?",
+    "159": "When is accepting a second holding deposit prohibited?",
+    "161": "When is a holding deposit forfeited?",
+    "163": "When does the lessor's ordinary outgoings duty not apply?",
+    "165": "When may an unmetered general service charge be required?",
+    "166": "When may the tenant be required to pay water consumption charges?",
+    "166A": "When must a partial billing period water charge have a recorded meter reading?",
+    "167": "When may a moveable dwelling tenant be required to pay a service charge?",
+    "168": "When is reduced rent payable for a lost service?",
+    "169": "When may a tribunal decide a disputed service charge?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -121,6 +133,7 @@ def main() -> None:
     batch.add_argument("--bonds", action="store_true", help="use the rental-bond batch")
     batch.add_argument("--refunds", action="store_true", help="use the bond-refund batch")
     batch.add_argument("--accounts", action="store_true", help="use the bond-account and enforcement batch")
+    batch.add_argument("--deposits", action="store_true", help="use the deposits and outgoings batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -133,9 +146,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

@@ -52,6 +52,14 @@ contributor withdrawals, enforcement, account restrictions and bond increases.
 It uses supplied findings, dates and amounts in cents. It does not establish
 that every condition in these sections has been formalised.
 
+The [deposit and outgoings model](../LeanAuLaw/Queensland/DepositsAndOutgoings.lean)
+adds selected rules from sections 156–169. It covers holding-deposit
+forfeiture and allocation, service-charge caps, water billing and reduced rent.
+The water request screen gives section 166A priority for qualifying partial
+billing periods. Meter events, reasonable estimates, prescribed amounts and
+legal findings are supplied by the caller. The section 161 cross-references
+to sections 24 and 25 require further modelling.
+
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
 
@@ -70,6 +78,7 @@ python3 -m tools.compare_queensland_rooming --check --verify-lean
 python3 -m tools.compare_queensland_bonds --check --verify-lean
 python3 -m tools.compare_queensland_refunds --check --verify-lean
 python3 -m tools.compare_queensland_accounts --check --verify-lean
+python3 -m tools.compare_queensland_deposits --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -93,6 +102,7 @@ restricted domains and omitted conditions.
 Use `--source tenancies --bonds` for the rental-bond batch.
 Use `--source tenancies --refunds` for the bond-payment batch.
 Use `--source tenancies --accounts` for the account and enforcement batch.
+Use `--source tenancies --deposits` for the deposits and outgoings batch.
 
 ## Local usage
 

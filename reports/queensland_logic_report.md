@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 104 pinned sections across two Acts. These are separate from the
+rules in 119 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -109,3 +109,21 @@ between draft and reference encodings and do not establish legislative conflicts
 
 Twenty-four attempts used 17,899 prompt tokens, 5,766 generated tokens and
 67.73 seconds of model-call time, excluding waiting and compilation.
+
+## Deposits and outgoings
+
+The [deposit and outgoings model](../LeanAuLaw/Queensland/DepositsAndOutgoings.lean)
+covers selected rules in sections 156–169. Its water request screen handles
+the section 166A partial-period exception before the ordinary document and
+amount limits. The section 166 fixed-charge prohibition remains in scope.
+
+The [comparisons](qld_deposit_comparisons.json) record ten unreviewed drafts.
+Section 166 differed on seven of sixteen restricted assignments and section
+166A on three of eight. The other eight agreed on their tested domains.
+These are draft disagreements, not established conflicts in the legislation.
+The section 166 test uses a small requested amount below the applicable cap.
+The section 166A test distinguishes a duty to take a reading from whether it
+has already been taken.
+
+Eighteen attempts used 15,075 prompt tokens, 3,983 generated tokens and
+47.48 seconds of model-call time, excluding waiting and compilation.

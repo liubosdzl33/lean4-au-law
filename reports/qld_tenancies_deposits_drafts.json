@@ -1,0 +1,876 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "158": "When is a key deposit required to be refunded in full?",
+      "159": "When is accepting a second holding deposit prohibited?",
+      "161": "When is a holding deposit forfeited?",
+      "163": "When does the lessor's ordinary outgoings duty not apply?",
+      "165": "When may an unmetered general service charge be required?",
+      "166": "When may the tenant be required to pay water consumption charges?",
+      "166A": "When must a partial billing period water charge have a recorded meter reading?",
+      "167": "When may a moveable dwelling tenant be required to pay a service charge?",
+      "168": "When is reduced rent payable for a lost service?",
+      "169": "When may a tribunal decide a disputed service charge?"
+    }
+  },
+  "drafts": {
+    "158": {
+      "binding": {
+        "section": "158",
+        "text_sha256": "ceffc8bca6ddc1acf4cf2099de4693810e66f15ab358cc98ed55688d466aab65"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1581.9,
+            "prompt_sha256": "d748aad7e455fe456bd8d0c89a02e4583273f2fc809518e5d3f141bc472429a0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 124,
+            "load_duration_ns": 133516668
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refund_key_deposit_full",
+        "meaning": "true means the key deposit must be refunded in full",
+        "inputs": [
+          "key_returned"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "key_returned",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "whether the prospective tenant enters into a residential tenancy agreement is not modeled",
+          "maximum penalty is not modeled",
+          "definition of key deposit is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "key_returned"
+      },
+      "evidence": {
+        "start": 103,
+        "end": 181,
+        "sha256": "e0a737a498d062aa73b17d8c0f992ce7205d21ee57c2f1c76f7d4f44ecf410f6",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refund_key_deposit_full (arg_key_returned : Bool) : Bool :=\n  arg_key_returned\ntheorem candidate_refund_key_deposit_full_has_true_case : candidate_refund_key_deposit_full true = true := by decide\ntheorem candidate_refund_key_deposit_full_has_false_case : candidate_refund_key_deposit_full false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "159": {
+      "binding": {
+        "section": "159",
+        "text_sha256": "ed8858f580fdbcb286d05f4633b0976a1a2b45277544df5794bd541bffc21d76"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1965.74,
+            "prompt_sha256": "4478f7582f85af0396dbcd554452696a5051f346b3e08120dc33a48d438ea20e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 518,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 130797918
+          }
+        }
+      ],
+      "candidate": {
+        "name": "accept_second_holding_deposit_prohibited",
+        "meaning": "true means accepting a holding deposit from another prospective tenant during the option period relating to the payment of a holding deposit by a prospective tenant for the same premises",
+        "inputs": [
+          "option_period_active",
+          "another_prospective_tenant_deposit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "option_period_active",
+              "value": true
+            },
+            {
+              "input": "another_prospective_tenant_deposit",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "exact timing of deposit receipt not modeled",
+          "definition of 'option period' not fully resolved in this gate",
+          "penalty consequences not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "option_period_active"
+          },
+          {
+            "var": "another_prospective_tenant_deposit"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 522,
+        "end": 592,
+        "sha256": "5488f14cb132c1bad6c92d65e59db5e53a0780530ee4ec9b7f4be230bd4929d8",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_accept_second_holding_deposit_prohibited (arg_option_period_active arg_another_prospective_tenant_deposit : Bool) : Bool :=\n  (arg_option_period_active && arg_another_prospective_tenant_deposit)\ntheorem candidate_accept_second_holding_deposit_prohibited_has_true_case : candidate_accept_second_holding_deposit_prohibited true true = true := by decide\ntheorem candidate_accept_second_holding_deposit_prohibited_has_false_case : candidate_accept_second_holding_deposit_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "161": {
+      "binding": {
+        "section": "161",
+        "text_sha256": "1586a1cbfc40e81569d02fc64264c421785972267ebe0b3a80c4015595ae40b6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3530.94,
+            "prompt_sha256": "9b7785d922a9c26e7a80cecc0525a16f073aefb0c883bea159a226462d092ec9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 851,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 308,
+            "load_duration_ns": 129995829
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2530.13,
+            "prompt_sha256": "15bec6cdb4ce60a410ee39b88369cad525d46253a4f4910f7a4cc5415b66e3d7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 868,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 132817952
+          }
+        }
+      ],
+      "candidate": {
+        "name": "holding_deposit_forfeited",
+        "meaning": "true means the holding deposit is forfeited to the prospective lessor",
+        "inputs": [
+          "option_exercised",
+          "notice_given",
+          "steps_taken"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "option_exercised",
+              "value": false
+            },
+            {
+              "input": "notice_given",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "option_exercised",
+              "value": true
+            },
+            {
+              "input": "steps_taken",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "does not model the duration of the option period",
+          "does not model the definition of 'necessary and reasonable steps'",
+          "does not model the refund timeline in subsection (1)(b)",
+          "does not model the debt recovery process in subsection (3)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "option_exercised"
+                }
+              },
+              {
+                "not": {
+                  "var": "notice_given"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "option_exercised"
+              },
+              {
+                "not": {
+                  "var": "steps_taken"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 559,
+        "end": 637,
+        "sha256": "2c7e11a03f9cfcb55d0497a2146a55ebabf50620b72d1b385dd926d669f6ae55",
+        "truth_table_rows": 8,
+        "true_rows": 4
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_holding_deposit_forfeited (arg_option_exercised arg_notice_given arg_steps_taken : Bool) : Bool :=\n  (((!arg_option_exercised) && (!arg_notice_given)) || (arg_option_exercised && (!arg_steps_taken)))\ntheorem candidate_holding_deposit_forfeited_has_true_case : candidate_holding_deposit_forfeited false false false = true := by decide\ntheorem candidate_holding_deposit_forfeited_has_false_case : candidate_holding_deposit_forfeited false true false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "163": {
+      "binding": {
+        "section": "163",
+        "text_sha256": "b164cf33a7262e9fe7dc17a6d8d47a2c60e55009f43d30e3d28517330b984621"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2445.75,
+            "prompt_sha256": "f64fd727146a6cd9ad6236ac493622facf7173aa26c46f22d26100d79b7ea11e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 474,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 129453075
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2209.47,
+            "prompt_sha256": "1b3bd75ccd9c5e1f6b4948b1f871a66ac4678811b4b8fd9bbfa68fd117b1f48a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 493,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 128748168
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2473.81,
+            "prompt_sha256": "1b3bd75ccd9c5e1f6b4948b1f871a66ac4678811b4b8fd9bbfa68fd117b1f48a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 493,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 130180485
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2386.82,
+            "prompt_sha256": "d8f797c80c1a8e1789c4a8400c84e7de8ff49c83fc9221934767c16292f1ae11",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 544,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 126794861
+          }
+        }
+      ],
+      "candidate": {
+        "name": "lessor_ordinary_outgoings_duty_does_not_apply",
+        "meaning": "true means the lessor's ordinary outgoings duty does not apply",
+        "inputs": [
+          "lessor_is_state",
+          "rent_not_payable",
+          "tenant_entity_receiving_state_assistance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_is_state",
+              "value": true
+            },
+            {
+              "input": "rent_not_payable",
+              "value": true
+            },
+            {
+              "input": "tenant_entity_receiving_state_assistance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the exact nature of the outgoings",
+          "does not model the definition of 'entity receiving financial or other assistance from the State'",
+          "does not model the definition of 'rent not payable'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_is_state"
+          },
+          {
+            "var": "rent_not_payable"
+          },
+          {
+            "var": "tenant_entity_receiving_state_assistance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 210,
+        "end": 259,
+        "sha256": "f8d51d35c53653e6e6a87d8b7d74120b5855520feef056042e0972aa346fdb48",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_lessor_ordinary_outgoings_duty_does_not_apply (arg_lessor_is_state arg_rent_not_payable arg_tenant_entity_receiving_state_assistance : Bool) : Bool :=\n  (arg_lessor_is_state && arg_rent_not_payable && arg_tenant_entity_receiving_state_assistance)\ntheorem candidate_lessor_ordinary_outgoings_duty_does_not_apply_has_true_case : candidate_lessor_ordinary_outgoings_duty_does_not_apply true true true = true := by decide\ntheorem candidate_lessor_ordinary_outgoings_duty_does_not_apply_has_false_case : candidate_lessor_ordinary_outgoings_duty_does_not_apply false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "165": {
+      "binding": {
+        "section": "165",
+        "text_sha256": "46b26f7d828ff0d94b3e051315ef46304b87039eae3929480a933101cabeafab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3406.29,
+            "prompt_sha256": "38559aea22ff4d831e3c68e9a7e6ea5733659262d77dbac8bbc81056b0fe2309",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1054,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 285,
+            "load_duration_ns": 133217160
+          }
+        }
+      ],
+      "candidate": {
+        "name": "unmetered_general_service_charge_required",
+        "meaning": "true means the tenant may be required to pay an amount for the outgoings for a general service charge",
+        "inputs": [
+          "premises_not_moveable_dwelling",
+          "tenant_enjoys_or_shares_benefit",
+          "premises_not_individually_metered",
+          "agreement_states_service_facility",
+          "agreement_states_apportionment",
+          "agreement_states_recovery_method"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_not_moveable_dwelling",
+              "value": true
+            },
+            {
+              "input": "tenant_enjoys_or_shares_benefit",
+              "value": true
+            },
+            {
+              "input": "premises_not_individually_metered",
+              "value": true
+            },
+            {
+              "input": "agreement_states_service_facility",
+              "value": true
+            },
+            {
+              "input": "agreement_states_apportionment",
+              "value": true
+            },
+            {
+              "input": "agreement_states_recovery_method",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "amount_not_exceeding_limitations_not_modeled",
+          "document_provision_requirements_not_modeled",
+          "exception_for_document_not_received_not_modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_not_moveable_dwelling"
+          },
+          {
+            "var": "tenant_enjoys_or_shares_benefit"
+          },
+          {
+            "var": "premises_not_individually_metered"
+          },
+          {
+            "var": "agreement_states_service_facility"
+          },
+          {
+            "var": "agreement_states_apportionment"
+          },
+          {
+            "var": "agreement_states_recovery_method"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1011,
+        "end": 1062,
+        "sha256": "65537a71d73e3935ea88913c0d79dc5fcc01dd7bda1a5a162dcd2fe49455310d",
+        "truth_table_rows": 64,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_unmetered_general_service_charge_required (arg_premises_not_moveable_dwelling arg_tenant_enjoys_or_shares_benefit arg_premises_not_individually_metered arg_agreement_states_service_facility arg_agreement_states_apportionment arg_agreement_states_recovery_method : Bool) : Bool :=\n  (arg_premises_not_moveable_dwelling && arg_tenant_enjoys_or_shares_benefit && arg_premises_not_individually_metered && arg_agreement_states_service_facility && arg_agreement_states_apportionment && arg_agreement_states_recovery_method)\ntheorem candidate_unmetered_general_service_charge_required_has_true_case : candidate_unmetered_general_service_charge_required true true true true true true = true := by decide\ntheorem candidate_unmetered_general_service_charge_required_has_false_case : candidate_unmetered_general_service_charge_required false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "166": {
+      "binding": {
+        "section": "166",
+        "text_sha256": "fe23690ae3818bf2d226ce1c4114969fb5f89f247a2149f5074a4a26ce724709"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6811.68,
+            "prompt_sha256": "eaaa6499dbe12f3ab69e9e7e047549e9ff68c90c169d432f771259a59ff01640",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1166,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 521,
+            "load_duration_ns": 131030146
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2628.66,
+            "prompt_sha256": "17f8e83a68e3f80ec099d046d28175a741411b5e06c85418e5bd2b40285972f8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1183,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 144972618
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2283.14,
+            "prompt_sha256": "17f8e83a68e3f80ec099d046d28175a741411b5e06c85418e5bd2b40285972f8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1183,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 135243856
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1801.53,
+            "prompt_sha256": "d36b777e33d4c516fb4048fb13ce1caef2ac840062c4d6b78c7bcbb89af545a2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1236,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 142,
+            "load_duration_ns": 125131382
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tenant_pay_water_charges",
+        "meaning": "true means the tenant is required to pay water consumption charges",
+        "inputs": [
+          "benefit_water_service",
+          "individually_metered",
+          "agreement_payable",
+          "water_efficient"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "benefit_water_service",
+              "value": true
+            },
+            {
+              "input": "individually_metered",
+              "value": true
+            },
+            {
+              "input": "agreement_payable",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "water_efficient",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "reasonable_quantity",
+          "water_service_charge_fixed"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "benefit_water_service"
+              },
+              {
+                "var": "individually_metered"
+              },
+              {
+                "var": "agreement_payable"
+              }
+            ]
+          },
+          {
+            "var": "water_efficient"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 834,
+        "end": 906,
+        "sha256": "c5b58b819db9753fdad95ec8643d2004035785949771eb308deebec83ee30309",
+        "truth_table_rows": 16,
+        "true_rows": 9
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tenant_pay_water_charges (arg_benefit_water_service arg_individually_metered arg_agreement_payable arg_water_efficient : Bool) : Bool :=\n  ((arg_benefit_water_service && arg_individually_metered && arg_agreement_payable) || arg_water_efficient)\ntheorem candidate_may_tenant_pay_water_charges_has_true_case : candidate_may_tenant_pay_water_charges false false false true = true := by decide\ntheorem candidate_may_tenant_pay_water_charges_has_false_case : candidate_may_tenant_pay_water_charges false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "166A": {
+      "binding": {
+        "section": "166A",
+        "text_sha256": "7021b20d2f46f42e4a8e71e549bc7d336e0f389f0d5ead40fd75627ce8732161"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2409.23,
+            "prompt_sha256": "327ae34fec495049177146b75daa8a31c142ded518d4d3c403c7cf50e35ba6de",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1197,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 131415563
+          }
+        }
+      ],
+      "candidate": {
+        "name": "meter_reading_required",
+        "meaning": "true means a meter reading is required for the partial billing period",
+        "inputs": [
+          "agreement_takes_effect",
+          "meter_reading_taken",
+          "partial_billing_period_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_takes_effect",
+              "value": true
+            },
+            {
+              "input": "meter_reading_taken",
+              "value": true
+            },
+            {
+              "input": "partial_billing_period_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L31",
+        "limitations": [
+          "does not model the definition of 'reasonable estimate'",
+          "does not model the definition of 'water consumption charges document'",
+          "does not model the exact timing of meter reading relative to the partial billing period"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_takes_effect"
+          },
+          {
+            "var": "meter_reading_taken"
+          },
+          {
+            "var": "partial_billing_period_specified"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1985,
+        "end": 2055,
+        "sha256": "156fa41ee4dea0f86b76f08c7d2f264d7f0bc3bff298f4d3e71fd2c852911752",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_meter_reading_required (arg_agreement_takes_effect arg_meter_reading_taken arg_partial_billing_period_specified : Bool) : Bool :=\n  (arg_agreement_takes_effect && arg_meter_reading_taken && arg_partial_billing_period_specified)\ntheorem candidate_meter_reading_required_has_true_case : candidate_meter_reading_required true true true = true := by decide\ntheorem candidate_meter_reading_required_has_false_case : candidate_meter_reading_required false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "167": {
+      "binding": {
+        "section": "167",
+        "text_sha256": "3a81aece55f1c2e06f6453a5e948cef091848c4d6dac52c714f5a7b4d5a26635"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2474.84,
+            "prompt_sha256": "3f0552d37a7f5b838372b4b1b9bce4477f59e8ec5599e550672cb12ba8e171dc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 811,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 130942229
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_be_required_to_pay_service_charge",
+        "meaning": "true means the tenant is required to pay an amount for the lessor’s outgoings for a service charge for the premises because the tenant is enjoying or sharing the benefit of the relevant service or facility.",
+        "inputs": [
+          "individually_metered",
+          "enjoying_or_sharing_benefit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "individually_metered",
+              "value": true
+            },
+            {
+              "input": "enjoying_or_sharing_benefit",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the amount payable must not exceed the limits in subsection (3)",
+          "the lessor must provide a document under subsection (4)",
+          "the tenant is not required to pay if the document is not received"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "individually_metered"
+          },
+          {
+            "var": "enjoying_or_sharing_benefit"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 159,
+        "end": 234,
+        "sha256": "3daa078981b1ce8875d5546085e495929ba235145689ddab1d707581ab53ee23",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_be_required_to_pay_service_charge (arg_individually_metered arg_enjoying_or_sharing_benefit : Bool) : Bool :=\n  (arg_individually_metered && arg_enjoying_or_sharing_benefit)\ntheorem candidate_may_be_required_to_pay_service_charge_has_true_case : candidate_may_be_required_to_pay_service_charge true true = true := by decide\ntheorem candidate_may_be_required_to_pay_service_charge_has_false_case : candidate_may_be_required_to_pay_service_charge false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "168": {
+      "binding": {
+        "section": "168",
+        "text_sha256": "c123b5706ab3239c15ea4e19cf4a2f3262051146cb5164ae86a61db28c21e2bc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2150.05,
+            "prompt_sha256": "e002bfae6bf5164f18c0bd60441eae174b4222191b73c90796ab0dba1e7393a3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 707,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 183,
+            "load_duration_ns": 137061271
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reduced_rent_payable",
+        "meaning": "true means the tenant is entitled to reduced rent under the agreement from the day the service or facility ceases to be available",
+        "inputs": [
+          "service_unavailable",
+          "rent_attributable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "service_unavailable",
+              "value": true
+            },
+            {
+              "input": "rent_attributable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the agreement must be amended as per the terms of the section",
+          "the tenant must have been enjoying or sharing the benefit of the service or facility",
+          "the lessor must have taken action that caused the service or facility to become unavailable"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "service_unavailable"
+          },
+          {
+            "var": "rent_attributable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 697,
+        "end": 772,
+        "sha256": "d82003c32b3e448eb2dc4f1c85d9215ce4452c403dc69660cbace22110cf43b7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reduced_rent_payable (arg_service_unavailable arg_rent_attributable : Bool) : Bool :=\n  (arg_service_unavailable && arg_rent_attributable)\ntheorem candidate_reduced_rent_payable_has_true_case : candidate_reduced_rent_payable true true = true := by decide\ntheorem candidate_reduced_rent_payable_has_false_case : candidate_reduced_rent_payable false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "169": {
+      "binding": {
+        "section": "169",
+        "text_sha256": "ebc5905550b3e94a5aa204c27b5dbc27f64007dc9a9ff409e4854c42f0fcbb29"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2402.88,
+            "prompt_sha256": "175444707bf68bae4394bf6071da5df1a0969a72660b46f9f2063b9953dc1eef",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 929,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 130548507
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1991.54,
+            "prompt_sha256": "7baea24cb04f71be9e58606e5b7f3ad4d3470719895218b458dc3ecde94e26d9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 946,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 126962887
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tribunal_decide_disputed_service_charge",
+        "meaning": "true means the tribunal may decide the disputed service charge when the lessor and tenant do not agree about the amount of the lessor’s outgoings for a service charge payable by the tenant",
+        "inputs": [
+          "lessor_tenant_disagree_outgoings_service_charge"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_tenant_disagree_outgoings_service_charge",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the application process",
+          "does not model the tribunal's consideration of water usage and charges",
+          "does not model the specific conditions for water service charges",
+          "does not model the reduced rent application process"
+        ]
+      },
+      "formula": {
+        "var": "lessor_tenant_disagree_outgoings_service_charge"
+      },
+      "evidence": {
+        "start": 30,
+        "end": 102,
+        "sha256": "4b3ac6feaed858fd96c168049a8f83fe8c21e3f0d5d98f27c697a3deee4160ac",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tribunal_decide_disputed_service_charge (arg_lessor_tenant_disagree_outgoings_service_charge : Bool) : Bool :=\n  arg_lessor_tenant_disagree_outgoings_service_charge\ntheorem candidate_may_tribunal_decide_disputed_service_charge_has_true_case : candidate_may_tribunal_decide_disputed_service_charge true = true := by decide\ntheorem candidate_may_tribunal_decide_disputed_service_charge_has_false_case : candidate_may_tribunal_decide_disputed_service_charge false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

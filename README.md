@@ -131,7 +131,7 @@ The pinned-source audit currently matches **856 of 21,601 extracted
 heading candidates**, with **3,148** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
-conditions. National coverage is incomplete. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) are tracked separately. See the
+conditions. National coverage is incomplete. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the
 [coverage audit](reports/formalization_gap.json) and
 [logic report](reports/logic_conflict_report.md) for limits.
 

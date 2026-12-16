@@ -1,0 +1,653 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "87": "When does a demand for advance rent exceed the limit in subsection 87(1)?",
+      "88": "When does subsection 88(2) require a receipt for a cheque payment?",
+      "91": "When is a fixed-term increase permitted under subsection 91(7)?",
+      "92": "When may a tenant apply within the deadline in subsection 92(3)?",
+      "93": "When does subsection 93(1) restrict an increase within 12 months?",
+      "93A": "When must evidence be given under subsection 93A(2)?"
+    }
+  },
+  "drafts": {
+    "87": {
+      "binding": {
+        "section": "87",
+        "text_sha256": "b080afbac014b9998d84e60140378b10fe9119292e897d8f900548ae80001461"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3327.7,
+            "prompt_sha256": "e3a2a1f6f904c00e574b78e7a5d157e167e74e7c3be7407d93a1c93a7259af37",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 301,
+            "load_duration_ns": 133021874
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4280.52,
+            "prompt_sha256": "c4fa79e6ae44c133da08120a38e6c3f0bbcd423e2f4c6418de38fa003b96fa50",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 296,
+            "load_duration_ns": 129672040
+          }
+        }
+      ],
+      "candidate": {
+        "name": "demand_exceeds_limit",
+        "meaning": "true means the demand for advance rent is more than the limit set in subsection 87(1)",
+        "inputs": [
+          "agreement_type_periodic",
+          "agreement_type_moveable",
+          "agreement_type_other",
+          "rent_amount_2_weeks",
+          "rent_amount_1_month"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_type_periodic",
+              "value": true
+            },
+            {
+              "input": "rent_amount_2_weeks",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "agreement_type_moveable",
+              "value": true
+            },
+            {
+              "input": "rent_amount_2_weeks",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "agreement_type_other",
+              "value": true
+            },
+            {
+              "input": "rent_amount_1_month",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "does not model the exact rent amount or calculation method",
+          "does not model the penalty units or their application",
+          "does not model the definition of 'periodic agreement' or 'moveable dwelling premises'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreement_type_periodic"
+              },
+              {
+                "not": {
+                  "var": "rent_amount_2_weeks"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "agreement_type_moveable"
+              },
+              {
+                "not": {
+                  "var": "rent_amount_2_weeks"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "agreement_type_other"
+              },
+              {
+                "not": {
+                  "var": "rent_amount_1_month"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 286,
+        "end": 342,
+        "sha256": "87c16891cb20c7c331a5ca8a2219affbe3e9c60519f605388ebb8ce1ab7bde3d",
+        "truth_table_rows": 32,
+        "true_rows": 17
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_demand_exceeds_limit (arg_agreement_type_periodic arg_agreement_type_moveable arg_agreement_type_other arg_rent_amount_2_weeks arg_rent_amount_1_month : Bool) : Bool :=\n  ((arg_agreement_type_periodic && (!arg_rent_amount_2_weeks)) || (arg_agreement_type_moveable && (!arg_rent_amount_2_weeks)) || (arg_agreement_type_other && (!arg_rent_amount_1_month)))\ntheorem candidate_demand_exceeds_limit_has_true_case : candidate_demand_exceeds_limit false false true false false = true := by decide\ntheorem candidate_demand_exceeds_limit_has_false_case : candidate_demand_exceeds_limit false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "88": {
+      "binding": {
+        "section": "88",
+        "text_sha256": "d29fd383cdc21d5f656b15a0504978569051ddf2d5b50b047cb4002b35ace28b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2352.91,
+            "prompt_sha256": "3a349282bc2e7099dea787016f1f40e5cfdb746bb3b5f78479b8a45580ba6a27",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 982,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 127807301
+          }
+        }
+      ],
+      "candidate": {
+        "name": "receipt_required_for_cheque_payment",
+        "meaning": "true means a receipt is required for a cheque payment under subsection 88(2) when the person making the payment asks for a receipt",
+        "inputs": [
+          "payment_method_cheque",
+          "receipt_requested"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "payment_method_cheque",
+              "value": true
+            },
+            {
+              "input": "receipt_requested",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "does not model the timing of receipt provision",
+          "does not model the requirement for a signed receipt under subsection 88(3)",
+          "does not model the requirement for a rent payment record under subsection 88(5)",
+          "does not model the conditions under which subsection 88(6) does not apply"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "payment_method_cheque"
+          },
+          {
+            "var": "receipt_requested"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 390,
+        "end": 462,
+        "sha256": "2b3cb049eb3de0cf9164eb9940f3bfa707c3d761702fd72b01a191b213725208",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_receipt_required_for_cheque_payment (arg_payment_method_cheque arg_receipt_requested : Bool) : Bool :=\n  (arg_payment_method_cheque && arg_receipt_requested)\ntheorem candidate_receipt_required_for_cheque_payment_has_true_case : candidate_receipt_required_for_cheque_payment true true = true := by decide\ntheorem candidate_receipt_required_for_cheque_payment_has_false_case : candidate_receipt_required_for_cheque_payment false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91": {
+      "binding": {
+        "section": "91",
+        "text_sha256": "735028ddc9e341786458d865dd5034260098229e5407dbd43866e2509f385158"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2558.45,
+            "prompt_sha256": "39253b7268fd6dc2eac12b96b457a4d4ffaa9dfe0d6211f5bc63b7908e81ee2b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1291,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 127118326
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2266.1,
+            "prompt_sha256": "23203ec1481fe1b5b3228cd143852f7019f08ce62280231168b737336bd9893c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1310,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 133895551
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fixed_term_increase_permitted",
+        "meaning": "true means the rent under a fixed term agreement may be increased before the term ends",
+        "inputs": [
+          "agreement_provides_rent_increase",
+          "agreement_states_increase_amount_or_method",
+          "increase_made_under_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_provides_rent_increase",
+              "value": true
+            },
+            {
+              "input": "agreement_states_increase_amount_or_method",
+              "value": true
+            },
+            {
+              "input": "increase_made_under_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L43",
+        "limitations": [
+          "does_not_model_compliance_with_section_93",
+          "does_not_model_exceptions_in_section_91_9",
+          "does_not_model_rent_increase_related_to_housing_standards_or_pets"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_provides_rent_increase"
+          },
+          {
+            "var": "agreement_states_increase_amount_or_method"
+          },
+          {
+            "var": "increase_made_under_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2561,
+        "end": 2629,
+        "sha256": "088dd126a66ba024302c00cd4b698651e51607e1a9de613f4625a49428d824df",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fixed_term_increase_permitted (arg_agreement_provides_rent_increase arg_agreement_states_increase_amount_or_method arg_increase_made_under_agreement : Bool) : Bool :=\n  (arg_agreement_provides_rent_increase && arg_agreement_states_increase_amount_or_method && arg_increase_made_under_agreement)\ntheorem candidate_fixed_term_increase_permitted_has_true_case : candidate_fixed_term_increase_permitted true true true = true := by decide\ntheorem candidate_fixed_term_increase_permitted_has_false_case : candidate_fixed_term_increase_permitted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "92": {
+      "binding": {
+        "section": "92",
+        "text_sha256": "1941c95cbb4d7f21e52a105a2586f7c6a288e0a27b48d9b0375c565658a0c73c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2132.27,
+            "prompt_sha256": "8414603a183382535ad02d803d029f0fe996a9549ede0d6a3197c65c81e923d4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1035,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 130896103
+          },
+          "error": "input does not affect the predicate: fixed_term_agreement"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2030.06,
+            "prompt_sha256": "cbbdd4a50cdb8a77c365a71806ba61347dd8977f368dd5b9fd7524b4e817f349",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1056,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 131189515
+          }
+        }
+      ],
+      "candidate": {
+        "name": "application_within_deadline",
+        "meaning": "true means the tenant may apply to the tribunal within the deadline",
+        "inputs": [
+          "notice_received",
+          "fixed_term_agreement",
+          "term_ends"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_received",
+              "value": true
+            },
+            {
+              "input": "fixed_term_agreement",
+              "value": true
+            },
+            {
+              "input": "term_ends",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the exact timing of notice receipt is not modeled",
+          "the definition of 'fixed term agreement' is not fully modeled",
+          "the relationship between 'term_ends' and the deadline is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_received"
+          },
+          {
+            "var": "fixed_term_agreement"
+          },
+          {
+            "var": "term_ends"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 448,
+        "end": 525,
+        "sha256": "cc4d016ef4bb9af746a7bb9379a328b493a2089e65a796ac4f31e462a66aed67",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_application_within_deadline (arg_notice_received arg_fixed_term_agreement arg_term_ends : Bool) : Bool :=\n  (arg_notice_received && arg_fixed_term_agreement && arg_term_ends)\ntheorem candidate_application_within_deadline_has_true_case : candidate_application_within_deadline true true true = true := by decide\ntheorem candidate_application_within_deadline_has_false_case : candidate_application_within_deadline false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93": {
+      "binding": {
+        "section": "93",
+        "text_sha256": "4f3c492cc0594622bccb41b45dfd680a76b217f2b4c1db035bc785196ae38bd9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5040.39,
+            "prompt_sha256": "e552a6ab370b82341d8bf4f0624e5e284aae752895efe6cc503b61fbe5f6e23c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1175,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 402,
+            "load_duration_ns": 136205563
+          }
+        }
+      ],
+      "candidate": {
+        "name": "increase_restricted",
+        "meaning": "true means the rent increase is restricted by subsection 93(1) within 12 months of the last rent increase",
+        "inputs": [
+          "last_increase_date",
+          "new_agreement_date",
+          "rent_increase_happened",
+          "rent_was_less",
+          "same_lessor",
+          "exempt_lessor",
+          "tribunal_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "last_increase_date",
+              "value": true
+            },
+            {
+              "input": "new_agreement_date",
+              "value": true
+            },
+            {
+              "input": "rent_increase_happened",
+              "value": true
+            },
+            {
+              "input": "rent_was_less",
+              "value": true
+            },
+            {
+              "input": "same_lessor",
+              "value": false
+            },
+            {
+              "input": "exempt_lessor",
+              "value": false
+            },
+            {
+              "input": "tribunal_order",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "last_increase_date",
+              "value": true
+            },
+            {
+              "input": "new_agreement_date",
+              "value": true
+            },
+            {
+              "input": "rent_increase_happened",
+              "value": true
+            },
+            {
+              "input": "rent_was_less",
+              "value": true
+            },
+            {
+              "input": "same_lessor",
+              "value": false
+            },
+            {
+              "input": "exempt_lessor",
+              "value": false
+            },
+            {
+              "input": "tribunal_order",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the exact date of the last increase is not modeled",
+          "the exact date of the new agreement is not modeled",
+          "the exact rent values are not modeled",
+          "the exact identity of the lessor is not modeled",
+          "the exact status of exemption is not modeled",
+          "the exact tribunal order is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "last_increase_date"
+              },
+              {
+                "var": "new_agreement_date"
+              },
+              {
+                "var": "rent_increase_happened"
+              },
+              {
+                "var": "rent_was_less"
+              },
+              {
+                "not": {
+                  "var": "same_lessor"
+                }
+              },
+              {
+                "not": {
+                  "var": "exempt_lessor"
+                }
+              },
+              {
+                "not": {
+                  "var": "tribunal_order"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "last_increase_date"
+              },
+              {
+                "var": "new_agreement_date"
+              },
+              {
+                "var": "rent_increase_happened"
+              },
+              {
+                "var": "rent_was_less"
+              },
+              {
+                "not": {
+                  "var": "same_lessor"
+                }
+              },
+              {
+                "not": {
+                  "var": "exempt_lessor"
+                }
+              },
+              {
+                "not": {
+                  "var": "tribunal_order"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 207,
+        "end": 273,
+        "sha256": "4716445a46a7f6d5405a7f00d22642938b1b562254ea44c1d51f71f1c9a2e3e5",
+        "truth_table_rows": 128,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_increase_restricted (arg_last_increase_date arg_new_agreement_date arg_rent_increase_happened arg_rent_was_less arg_same_lessor arg_exempt_lessor arg_tribunal_order : Bool) : Bool :=\n  ((arg_last_increase_date && arg_new_agreement_date && arg_rent_increase_happened && arg_rent_was_less && (!arg_same_lessor) && (!arg_exempt_lessor) && (!arg_tribunal_order)) || (arg_last_increase_date && arg_new_agreement_date && arg_rent_increase_happened && arg_rent_was_less && (!arg_same_lessor) && (!arg_exempt_lessor) && (!arg_tribunal_order)))\ntheorem candidate_increase_restricted_has_true_case : candidate_increase_restricted true true true true false false false = true := by decide\ntheorem candidate_increase_restricted_has_false_case : candidate_increase_restricted false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93A": {
+      "binding": {
+        "section": "93A",
+        "text_sha256": "b14441b22a33bb3a5b48849529af1b263159e7e1c07b80bbb245e10ae1a65e34"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1836.04,
+            "prompt_sha256": "b777efbbb6964a60390a5a3244e064371b245cda3e3da93157f206795da3a29d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 130740727
+          }
+        }
+      ],
+      "candidate": {
+        "name": "evidence_given",
+        "meaning": "true means the lessor or lessor’s agent has provided the tenant with the requested evidence within 14 days after receiving the request",
+        "inputs": [
+          "request_received",
+          "evidence_provided",
+          "within_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            },
+            {
+              "input": "evidence_provided",
+              "value": true
+            },
+            {
+              "input": "within_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "personal_information_removed",
+          "exempt_lessor"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_received"
+          },
+          {
+            "var": "evidence_provided"
+          },
+          {
+            "var": "within_14_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 599,
+        "end": 675,
+        "sha256": "db16721ae7a1788159cb724fb578b4c57e7b4680a0eefa808e358648eb1be9a7",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_evidence_given (arg_request_received arg_evidence_provided arg_within_14_days : Bool) : Bool :=\n  (arg_request_received && arg_evidence_provided && arg_within_14_days)\ntheorem candidate_evidence_given_has_true_case : candidate_evidence_given true true true = true := by decide\ntheorem candidate_evidence_given_has_false_case : candidate_evidence_given false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

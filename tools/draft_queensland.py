@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Draft unapproved Queensland Boolean candidates from pinned source sections."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
+from tools.plan_source_segments import check_lean  # noqa: E402
+from tools.propose_boolean_rule import lean_candidate, request_candidate, validate_candidate  # noqa: E402
+from tools.run_campaign_queue import atomic_write  # noqa: E402
+from tools.verify_queensland_sources import evidence, read_source, section_texts  # noqa: E402
+
+JOBS = {
+    "interpretation": {
+        "9": "When is a provision valid to the extent of legislative power under subsection 9(2)?",
+        "11": "When does an Act have the default status of a public Act?",
+        "12": "When does the private Act protect pre-existing rights of another person?",
+        "13": "When are express words required to bind the Crown?",
+        "14A": "When is a purpose-achieving interpretation preferred under subsection 14A(1)?",
+        "14B": "When may extrinsic material be considered to avoid an unreasonable result?",
+        "14C": "When does a change of drafting practice alone not distinguish ideas?",
+        "14D": "When does the provision prevail over its example?",
+        "20": "When may a proceeding relating to a saved right continue?",
+        "21": "When do repealed provisions continue in force?",
+    },
+    "tenancies": {
+        "87": "When does a demand for advance rent exceed the limit in subsection 87(1)?",
+        "88": "When does subsection 88(2) require a receipt for a cheque payment?",
+        "91": "When is a fixed-term increase permitted under subsection 91(7)?",
+        "92": "When may a tenant apply within the deadline in subsection 92(3)?",
+        "93": "When does subsection 93(1) restrict an increase within 12 months?",
+        "93A": "When must evidence be given under subsection 93A(2)?",
+    },
+}
+KEYS = {"interpretation": "qld-acts-interpretation-act-1954",
+        "tenancies": "qld-residential-tenancies-rooming-accommodation-act-2008"}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", choices=KEYS, required=True)
+    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
+    args = parser.parse_args()
+    if args.check and args.retry_failed:
+        parser.error("--check cannot be combined with --retry-failed")
+    key = KEYS[args.source]
+    source, payload = read_source(key)
+    pins = json.loads((ROOT / f"data/{key}_boundaries.json").read_text())
+    if evidence(source, payload) != pins:
+        raise ValueError("section fingerprints differ")
+    sections, jobs = section_texts(key, payload), JOBS[args.source]
+    output = args.output or ROOT / f"reports/qld_{args.source}_drafts.json"
+    config = {"source_key": key, "version_id": source["version_id"],
+              "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
+    report = json.loads(output.read_text()) if output.exists() else {"config": config, "drafts": {}}
+    if report["config"] != config:
+        raise ValueError("draft configuration differs")
+    for section, task in jobs.items():
+        excerpt = sections[section]
+        binding = {"section": section, "text_sha256": sha256(excerpt.encode()).hexdigest()}
+        existing = report["drafts"].get(section)
+        if existing:
+            if existing["binding"] != binding:
+                raise ValueError(f"source binding differs: {section}")
+            if existing["status"] == "unreviewed":
+                candidate = existing["candidate"]
+                formula, proof = validate_candidate(candidate, excerpt)
+                lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
+                if (formula != existing["formula"] or proof != existing["evidence"]
+                        or lean != existing["lean"] or existing["lean_check"]["exit_code"] != 0):
+                    raise ValueError(f"candidate differs: {section}")
+                if args.check and check_lean(lean)["exit_code"]:
+                    raise ValueError(f"Lean failed: {section}")
+            if existing["status"] != "failed" or not args.retry_failed:
+                continue
+        if args.check:
+            raise ValueError(f"missing draft: {section}")
+        attempts = list(existing["attempts"]) if existing else []
+        draft = {"binding": binding, "status": "failed", "attempts": attempts}
+        lock = acquire_model_workload_lock()
+        try:
+            feedback = ("The evidence must be exactly one supplied line ID such as L1. "
+                        "Use only the ID in the evidence field.") if existing else ""
+            for _ in range(3):
+                try:
+                    candidate, usage = request_candidate(args.model, source,
+                        {"label": section, "locator": f"{source['title']}, s {section}"},
+                        "", excerpt, task, feedback, refine=bool(existing))
+                except Exception as exc:
+                    attempts.append({"error": f"{type(exc).__name__}: {exc}"})
+                    break
+                try:
+                    formula, proof = validate_candidate(candidate, excerpt)
+                    lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
+                    check = check_lean(lean)
+                    if check["exit_code"]:
+                        raise ValueError(check["output"])
+                except (ValueError, TypeError, KeyError) as exc:
+                    feedback = str(exc)
+                    attempts.append({"usage": usage, "error": feedback})
+                    continue
+                attempts.append({"usage": usage})
+                draft.update(status="unreviewed", candidate=candidate, formula=formula,
+                             evidence=proof, lean=lean, lean_check=check)
+                break
+        finally:
+            lock.close()
+        report["drafts"][section] = draft
+        atomic_write(output, report)
+        print(section, draft["status"], flush=True)
+    print(f"PASS: {len(report['drafts'])} source-bound draft records")
+
+
+if __name__ == "__main__":
+    main()

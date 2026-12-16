@@ -5,6 +5,11 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Queensland
+
+The [Queensland logic report](queensland_logic_report.md) records separate
+Lean checks and twelve draft comparisons for two Acts.
+
 ## Victoria
 
 The [Victorian logic report](victoria_logic_report.md) records separate

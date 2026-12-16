@@ -1,0 +1,35 @@
+{
+  "jurisdiction": "Queensland",
+  "publisher": "Office of the Queensland Parliamentary Counsel",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "© State of Queensland. Queensland legislation, Office of the Queensland Parliamentary Counsel.",
+  "sources": [
+    {
+      "key": "qld-acts-interpretation-act-1954",
+      "title": "Acts Interpretation Act 1954",
+      "version_id": "2024-02-01",
+      "version_date": "2024-02-01",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003",
+      "sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+      "source_bytes": 854322,
+      "page_count": 99,
+      "local_cache_path": "~/.cache/lean-au-law/sources/queensland/acts-interpretation-act-1954/act-1954-003.pdf"
+    },
+    {
+      "key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+      "title": "Residential Tenancies and Rooming Accommodation Act 2008",
+      "version_id": "2026-08-17",
+      "version_date": "2026-08-17",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073",
+      "sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+      "source_bytes": 3674281,
+      "page_count": 495,
+      "local_cache_path": "~/.cache/lean-au-law/sources/queensland/residential-tenancies-rooming-accommodation-act-2008/act-2008-073.pdf"
+    }
+  ]
+}

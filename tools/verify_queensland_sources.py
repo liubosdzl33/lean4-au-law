@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Verify pinned Queensland PDFs and selected section fingerprints."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "data/manifest_queensland.json"
+PROFILES = {
+    "qld-acts-interpretation-act-1954": {
+        "headings": {
+            "9": "Interpretation of Act in relation to Parliament", "9A": "Declaration of validity",
+            "10": "Section has effect as substantive enactment", "11": "Acts to be public Acts",
+            "12": "Private Acts not to affect rights of others", "13": "Future Acts when binding on the Crown",
+            "13A": "Acts not to affect native title", "14": "Material that is, and is not, part of an Act",
+            "14A": "Interpretation best achieving Act", "14B": "Use of extrinsic material in interpretation",
+            "14C": "Changes of drafting practice not to affect meaning", "14CA": "Other changes that do not affect general law",
+            "14D": "Examples", "14E": "References to Acts generally",
+            "20": "Saving of operation of repealed Act", "20A": "Repeal does not end saving",
+            "21": "Continuance of repealed provisions", "22": "Act and amending Acts to be read as one",
+            "22A": "Insertion of provisions by amending Act",
+        },
+        "pairs": [("9","9A"),("10","11"),("11","12"),("12","13"),("13","13A"),
+                  ("14","14A"),("14A","14B"),("14B","14C"),("14C","14CA"),
+                  ("14D","14E"),("20","20A"),("21","22"),("22","22A")],
+    },
+    "qld-residential-tenancies-rooming-accommodation-act-2008": {
+        "headings": {
+            "87": "Rent in advance", "88": "Receipts and other records",
+            "89": "Keeping of records", "90": "False, misleading or incomplete rent records",
+            "91": "Rent increases", "92": "Tenant’s application to tribunal about rent increase",
+            "93": "Minimum period before rent can be increased", "93A": "Evidence of last rent increase",
+            "93B": "Tribunal order about rent increase",
+        },
+        "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B")],
+    },
+}
+
+
+def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
+    source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
+    url = urlsplit(source["url"])
+    if url.scheme != "https" or url.hostname != "www.legislation.qld.gov.au":
+        raise ValueError("source must be hosted by Queensland Legislation")
+    path = Path(source["local_cache_path"]).expanduser()
+    if download and not path.exists():
+        with urlopen(Request(source["url"], headers={"Accept": "application/pdf"}), timeout=90) as response:
+            if urlsplit(response.url).hostname != url.hostname:
+                raise ValueError("unexpected source redirect")
+            payload = response.read()
+    else:
+        payload = path.read_bytes()
+    if (not payload.startswith(b"%PDF-") or len(payload) != source["source_bytes"]
+            or sha256(payload).hexdigest() != source["sha256"]):
+        raise ValueError(f"source pin mismatch: {key}")
+    if download and not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".tmp")
+        temporary.write_bytes(payload)
+        temporary.replace(path)
+    return source, payload
+
+
+def section_texts(key: str, payload: bytes) -> dict[str, str]:
+    text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=payload,
+                          capture_output=True, check=True).stdout.decode()
+    profile = PROFILES[key]
+    starts = {}
+    for number, title in profile["headings"].items():
+        pattern = rf"^[ \t]*{number}[ \t]+{re.escape(title)}[^\n]*"
+        matches = [m for m in re.finditer(pattern, text, re.M) if ". . ." not in m.group()
+                   and not re.search(r"\s{2,}\d+\s*$", m.group())]
+        if len(matches) != 1:
+            raise ValueError(f"expected one heading for {number}, found {len(matches)}")
+        starts[number] = matches[0].start()
+    sections = {}
+    for first, following in profile["pairs"]:
+        if starts[first] >= starts[following]:
+            raise ValueError(f"out-of-order headings: {first}, {following}")
+        sections[first] = text[starts[first]:starts[following]].strip()
+    return sections
+
+
+def evidence(source: dict, payload: bytes) -> dict:
+    sections = section_texts(source["key"], payload)
+    return {"source_key": source["key"], "version_id": source["version_id"],
+            "source_sha256": source["sha256"], "extractor": "pdftotext-layout-whitespace-v1",
+            "section_sha256": {n: sha256(" ".join(t.split()).encode()).hexdigest()
+                               for n, t in sections.items()}}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--download", action="store_true", help="fetch missing pinned PDFs")
+    parser.add_argument("--write-pins", action="store_true", help="write fingerprints for review")
+    parser.add_argument("--source", choices=PROFILES, action="append")
+    args = parser.parse_args()
+    for key in args.source or PROFILES:
+        source, payload = read_source(key, args.download)
+        actual = evidence(source, payload)
+        pins = ROOT / f"data/{key}_boundaries.json"
+        if args.write_pins:
+            pins.write_text(json.dumps(actual, indent=2) + "\n")
+        elif json.loads(pins.read_text()) != actual:
+            raise ValueError(f"section fingerprints differ: {key}")
+        print(f"PASS: {key}, {len(actual['section_sha256'])} sections")
+
+
+if __name__ == "__main__":
+    main()

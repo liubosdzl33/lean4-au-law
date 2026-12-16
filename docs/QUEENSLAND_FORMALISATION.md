@@ -1,0 +1,62 @@
+# Queensland legislation
+
+The [Queensland manifest](../data/manifest_queensland.json) pins two official
+reprints from Queensland Legislation.
+
+- [Acts Interpretation Act 1954](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003), current as at 1 February 2024
+- [Residential Tenancies and Rooming Accommodation Act 2008](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073), current as at 17 August 2026
+
+Source attribution © State of Queensland, Office of the Queensland
+Parliamentary Counsel. The reprints identify
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as their licence.
+The Lean definitions and documentation are adaptations. The original PDFs
+remain in the local cache outside Git.
+
+## Models
+
+The [interpretation model](../LeanAuLaw/Queensland/ActsInterpretationAct1954.lean)
+covers selected rules in sections 9–14D and 20–22. It distinguishes
+legislative power, public and private Acts, Crown binding, interpretive material
+and repeal. Only the specific sections listed in the
+[section pins](../data/qld-acts-interpretation-act-1954_boundaries.json)
+are included.
+
+The [tenancies model](../LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean)
+covers selected residential tenancy rules in sections 87, 88, 91–93A.
+It separates advance rent, receipt timing, increase conditions, tribunal
+deadlines and evidence requests. Rooming accommodation, other provisions,
+prescribed exemptions and calendar calculations require further modeling.
+The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
+identify the exact sections.
+
+## Reproduce
+
+With Python, Poppler's `pdftotext` and Lean 4 installed, run
+
+```sh
+python3 tools/verify_queensland_sources.py --download
+lake build
+python3 tools/draft_queensland.py --source interpretation --check
+python3 tools/draft_queensland.py --source tenancies --check
+python3 -m tools.compare_queensland_drafts --check --verify-lean
+```
+
+The verifier checks PDF bytes and section fingerprints. Fingerprints use
+whitespace-normalised `pdftotext -layout` output. Different Poppler versions
+may require inspection of extraction differences. The draft check does not
+call a model.
+
+To generate missing drafts with the local Qwen3 model, run
+`python3 tools/draft_queensland.py --source interpretation` or use
+`--source tenancies`. The runner shares the model workload lock and reuses
+existing records. Add `--retry-failed` to retry failed jobs while preserving
+their earlier attempts. Use a separate `--output` for a fresh run. Drafts remain
+unapproved.
+
+## Local usage
+
+The [comparison report](../reports/qld_draft_comparisons.json) records
+15 interpretation attempts with 10,271 prompt tokens, 2,775 generated tokens
+and 32.55 seconds of model-call time. Nine tenancies attempts used 8,213
+prompt tokens, 2,129 generated tokens and 25.82 seconds. Waiting, parsing and
+compilation are excluded. One interpretation job required a retry after validation failed.

@@ -1,0 +1,261 @@
+{
+  "method": "Finite comparison under supplied findings. Reference outputs checked with --verify-lean.",
+  "limits": "Agreement does not establish legal completeness. Drafts remain unapproved.",
+  "usage": {
+    "interpretation": {
+      "recorded_attempts": 15,
+      "prompt_tokens": 10271,
+      "generated_tokens": 2775,
+      "model_elapsed_ms": 32545.45,
+      "missing_usage_attempts": 0
+    },
+    "tenancies": {
+      "recorded_attempts": 9,
+      "prompt_tokens": 8213,
+      "generated_tokens": 2129,
+      "model_elapsed_ms": 25824.44,
+      "missing_usage_attempts": 0
+    }
+  },
+  "draft_sha256": {
+    "interpretation": "5857917865035262da13a8a1808ede301b698f99d5b2292858368b5e7f959eea",
+    "tenancies": "aa04911f5fc25e540c57a0dca459d91cfc2af45f4508eb46ab0934d6dedace3a"
+  },
+  "lean_sha256": {
+    "ActsInterpretationAct1954": "6531a37139272eded9fca5621ba58f57b8dbeb9b84582e715bd353e9de154e0a",
+    "ResidentialTenanciesAndRoomingAccommodationAct2008": "c67fda868e4e4b7e7102ab9ddebe7efa4f078b9768a704651941cdab2e67f93a"
+  },
+  "comparisons": [
+    {
+      "source": "interpretation",
+      "section": "11",
+      "assumptions": "Compare the public-Act default after the statutory date.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "interpretation",
+      "section": "14A",
+      "assumptions": "Compare preference over another interpretation, including a tie.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "best": true,
+            "alternativeBest": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "14B",
+      "assumptions": "Compare the unreasonable-result route. Extrinsic material must also be capable of assisting.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "capable": false,
+            "unreasonable": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "14C",
+      "assumptions": "The listed drafting practices are examples, not exhaustive.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "same": true,
+            "later": true,
+            "clarified": false,
+            "neutral": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "14D",
+      "assumptions": "Assume the example and provision have been read in context.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "interpretation",
+      "section": "20",
+      "assumptions": "Assume the saving rule applies to the repeal or amendment. The proceeding must relate to a saved matter.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "repeal": true,
+            "proceeding": true,
+            "related": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "21",
+      "assumptions": "Compare continuation of repealed provisions with the draft's commencement test.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "substituted": false,
+            "commenced": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "87",
+      "assumptions": "Assume a periodic agreement. Interpret rent_amount_2_weeks as equality to two weeks.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "equalTwo": false,
+            "overTwo": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "88",
+      "assumptions": "Assume a non-cash payment and a request made at payment.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "tenancies",
+      "section": "91",
+      "assumptions": "Assume a fixed-term increase during the term. Other section 91 requirements remain separate.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "tenancies",
+      "section": "92",
+      "assumptions": "Assume the notice concerns an increase. Term ended means the fixed-term deadline has passed.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "fixed": false,
+            "termEnded": false,
+            "excessive": true,
+            "within": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": false,
+            "termEnded": true,
+            "excessive": true,
+            "within": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": true,
+            "termEnded": false,
+            "excessive": true,
+            "within": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": true,
+            "termEnded": true,
+            "excessive": false,
+            "within": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": true,
+            "termEnded": true,
+            "excessive": false,
+            "within": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": true,
+            "termEnded": true,
+            "excessive": true,
+            "within": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "fixed": true,
+            "termEnded": true,
+            "excessive": true,
+            "within": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "93A",
+      "assumptions": "Assume an applicable written request. Compare provision within the time limit.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

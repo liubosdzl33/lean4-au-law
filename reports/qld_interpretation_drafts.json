@@ -1,0 +1,777 @@
+{
+  "config": {
+    "source_key": "qld-acts-interpretation-act-1954",
+    "version_id": "2024-02-01",
+    "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+    "model": "qwen3:8b",
+    "jobs": {
+      "9": "When is a provision valid to the extent of legislative power under subsection 9(2)?",
+      "11": "When does an Act have the default status of a public Act?",
+      "12": "When does the private Act protect pre-existing rights of another person?",
+      "13": "When are express words required to bind the Crown?",
+      "14A": "When is a purpose-achieving interpretation preferred under subsection 14A(1)?",
+      "14B": "When may extrinsic material be considered to avoid an unreasonable result?",
+      "14C": "When does a change of drafting practice alone not distinguish ideas?",
+      "14D": "When does the provision prevail over its example?",
+      "20": "When may a proceeding relating to a saved right continue?",
+      "21": "When do repealed provisions continue in force?"
+    }
+  },
+  "drafts": {
+    "9": {
+      "binding": {
+        "section": "9",
+        "text_sha256": "1958a6b840c0ccd455166ca7832e0c135767552be00a0dd09a35d2f418788ae8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1672.69,
+            "prompt_sha256": "e3cf1737f28408636e05338db97faf8692d6652a2082573eb9a63e482d5a424b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 778,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 136667858
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provision_valid_to_legislative_power",
+        "meaning": "true means the provision does not exceed Parliament’s legislative power",
+        "inputs": [
+          "provision_does_not_exceed_power"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provision_does_not_exceed_power",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24",
+        "limitations": [
+          "the remainder of the Act is not affected",
+          "the application to other persons, matters or circumstances is not affected"
+        ]
+      },
+      "formula": {
+        "var": "provision_does_not_exceed_power"
+      },
+      "evidence": {
+        "start": 1520,
+        "end": 1598,
+        "sha256": "57270b23e506c136c98f0e0848007966b9b62a51e34303a9583cb784187ba59c",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provision_valid_to_legislative_power (arg_provision_does_not_exceed_power : Bool) : Bool :=\n  arg_provision_does_not_exceed_power\ntheorem candidate_provision_valid_to_legislative_power_has_true_case : candidate_provision_valid_to_legislative_power true = true := by decide\ntheorem candidate_provision_valid_to_legislative_power_has_false_case : candidate_provision_valid_to_legislative_power false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11": {
+      "binding": {
+        "section": "11",
+        "text_sha256": "36aa21a0bcc7c0ff263baa42d46c2b39c8086e23d48810e43bc2ce863dd48ed2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2028.57,
+            "prompt_sha256": "9e698025e2936313c247df8b5ab40ab64b5da340a1ea5014722f76143e0e8618",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 132871368
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_public_act",
+        "meaning": "true means the Act is not expressly provided to be otherwise",
+        "inputs": [
+          "date_passed_after_26_july_1852",
+          "not_expressly_provided_to_be_non_public"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_passed_after_26_july_1852",
+              "value": true
+            },
+            {
+              "input": "not_expressly_provided_to_be_non_public",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the exact content of the express provision",
+          "does not model the definition of 'public Act'",
+          "does not model the legal effect of being a non-public Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "date_passed_after_26_july_1852"
+          },
+          {
+            "var": "not_expressly_provided_to_be_non_public"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 32,
+        "end": 109,
+        "sha256": "f3af2152935cea3be5eb9216b6b023216195544ed07adee12e5f112f96a718f3",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_public_act (arg_date_passed_after_26_july_1852 arg_not_expressly_provided_to_be_non_public : Bool) : Bool :=\n  (arg_date_passed_after_26_july_1852 && arg_not_expressly_provided_to_be_non_public)\ntheorem candidate_is_public_act_has_true_case : candidate_is_public_act true true = true := by decide\ntheorem candidate_is_public_act_has_false_case : candidate_is_public_act false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12": {
+      "binding": {
+        "section": "12",
+        "text_sha256": "0127a488e937709c66a81695c54446f088c56d4eca542796a626abe560261645"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2243.57,
+            "prompt_sha256": "37484cfe58b2a42820e88489030f29aca6ee87012503411dbd098163f4e3de36",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 485,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 129036499
+          }
+        }
+      ],
+      "candidate": {
+        "name": "private_act_protection_of_pre_existing_rights",
+        "meaning": "true means the private Act does not affect pre-existing rights in a way prejudicial to the Crown or another person",
+        "inputs": [
+          "private_act",
+          "pre_existing_rights",
+          "prejudicial_to_crown_or_person"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "private_act",
+              "value": true
+            },
+            {
+              "input": "pre_existing_rights",
+              "value": true
+            },
+            {
+              "input": "prejudicial_to_crown_or_person",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the Act otherwise expressly provides",
+          "rights conferred, or liabilities imposed, on a person at whose instance, or for whose special benefit, the Act is passed",
+          "another person claiming by, through or under such a person"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "private_act"
+          },
+          {
+            "var": "pre_existing_rights"
+          },
+          {
+            "not": {
+              "var": "prejudicial_to_crown_or_person"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 92,
+        "end": 168,
+        "sha256": "89f58ece65bda51438ee35bc3e3d3a2276513a70d377319d3038d79e2c004f66",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_private_act_protection_of_pre_existing_rights (arg_private_act arg_pre_existing_rights arg_prejudicial_to_crown_or_person : Bool) : Bool :=\n  (arg_private_act && arg_pre_existing_rights && (!arg_prejudicial_to_crown_or_person))\ntheorem candidate_private_act_protection_of_pre_existing_rights_has_true_case : candidate_private_act_protection_of_pre_existing_rights true true false = true := by decide\ntheorem candidate_private_act_protection_of_pre_existing_rights_has_false_case : candidate_private_act_protection_of_pre_existing_rights false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13": {
+      "binding": {
+        "section": "13",
+        "text_sha256": "3e7b95b2f556541c2612133e90818db9e8c952262f929e3acb153e5213708fed"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1519.51,
+            "prompt_sha256": "d1aaa6101a3cfbf89b74f14dc70a57a358779c0fe9492e0e11c14d846bfff6f0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 300,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 140,
+            "load_duration_ns": 130241366
+          }
+        }
+      ],
+      "candidate": {
+        "name": "express_words_required",
+        "meaning": "true means the Act contains explicit language requiring the Crown to be bound",
+        "inputs": [
+          "express_words_included"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "express_words_included",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the absence of express words does not automatically mean the Crown is not bound",
+          "the interpretation of 'express words' may depend on context and legal reasoning",
+          "the Crown's prerogative rights are not fully captured by this Boolean condition"
+        ]
+      },
+      "formula": {
+        "var": "express_words_included"
+      },
+      "evidence": {
+        "start": 196,
+        "end": 272,
+        "sha256": "5ed3e96984c7997f90477b63793c76970d6e25c68ccb63354e455c6baef95b87",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_express_words_required (arg_express_words_included : Bool) : Bool :=\n  arg_express_words_included\ntheorem candidate_express_words_required_has_true_case : candidate_express_words_required true = true := by decide\ntheorem candidate_express_words_required_has_false_case : candidate_express_words_required false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14A": {
+      "binding": {
+        "section": "14A",
+        "text_sha256": "2e219186ba60c03304b726e0846c6c597006d9bd6af9b46199e8545bd0e0aeac"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1947.0,
+            "prompt_sha256": "7ac6a0c22440eea6d64a2839aa202b2f6d00f35a2d49c4eb4bbfaa6db0164a11",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 533,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 130741577
+          }
+        }
+      ],
+      "candidate": {
+        "name": "purpose_achieving_interpretation_preferred",
+        "meaning": "true means the interpretation that best achieves the Act’s purpose is preferred to any other interpretation",
+        "inputs": [
+          "interpretation_best_achieving_purpose"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "interpretation_best_achieving_purpose",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "does_not_create_criminal_liability",
+          "applies_even_if_purpose_not_expressly_stated",
+          "applies_to_acts_passed_after_30_june_1991",
+          "overrides_possible_rules_of_interpretation"
+        ]
+      },
+      "formula": {
+        "var": "interpretation_best_achieving_purpose"
+      },
+      "evidence": {
+        "start": 120,
+        "end": 197,
+        "sha256": "9b432b2392631523505e02f873e37a5a13b8f68809d9f3ce68b5cbb00c0e2fee",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_purpose_achieving_interpretation_preferred (arg_interpretation_best_achieving_purpose : Bool) : Bool :=\n  arg_interpretation_best_achieving_purpose\ntheorem candidate_purpose_achieving_interpretation_preferred_has_true_case : candidate_purpose_achieving_interpretation_preferred true = true := by decide\ntheorem candidate_purpose_achieving_interpretation_preferred_has_false_case : candidate_purpose_achieving_interpretation_preferred false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14B": {
+      "binding": {
+        "section": "14B",
+        "text_sha256": "d92b2d8ecbb02492e1b2f2d1b4a4f7e72243a369f973c5600f20c8bc111605d3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2258.02,
+            "prompt_sha256": "cfec352240015aa1521e7f4da31ebd42715376ac93dafa575ec50fc15cc1a05f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1143,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 136831063
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2037.16,
+            "prompt_sha256": "5ea3ae2401457bf7d3dfbcf859c3d12fe8b82f805830e6ef4b425d54c20a9031",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1162,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 139731796
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2221.9,
+            "prompt_sha256": "5ea3ae2401457bf7d3dfbcf859c3d12fe8b82f805830e6ef4b425d54c20a9031",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1162,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 135124627
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1960.39,
+            "prompt_sha256": "40e9144988782fb2761a102a61696b51e4c98e221feff86130d2fafa120228e2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1200,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 128102337
+          }
+        }
+      ],
+      "candidate": {
+        "name": "extrinsic_material_to_avoid_unreasonable_result",
+        "meaning": "true means the ordinary meaning of the provision leads to a result that is manifestly absurd or is unreasonable",
+        "inputs": [
+          "ordinary_meaning_leads_to_unreasonable_result"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "ordinary_meaning_leads_to_unreasonable_result",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "the desirability of a provision being interpreted as having its ordinary meaning",
+          "the undesirability of prolonging proceedings without compensating advantage",
+          "other relevant matters"
+        ]
+      },
+      "formula": {
+        "var": "ordinary_meaning_leads_to_unreasonable_result"
+      },
+      "evidence": {
+        "start": 388,
+        "end": 468,
+        "sha256": "22adff97d38717bdbd2a55c21cb84b4ded5e2a244d9e1624a85072d2475e50ef",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_extrinsic_material_to_avoid_unreasonable_result (arg_ordinary_meaning_leads_to_unreasonable_result : Bool) : Bool :=\n  arg_ordinary_meaning_leads_to_unreasonable_result\ntheorem candidate_extrinsic_material_to_avoid_unreasonable_result_has_true_case : candidate_extrinsic_material_to_avoid_unreasonable_result true = true := by decide\ntheorem candidate_extrinsic_material_to_avoid_unreasonable_result_has_false_case : candidate_extrinsic_material_to_avoid_unreasonable_result false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14C": {
+      "binding": {
+        "section": "14C",
+        "text_sha256": "f64ba822beaff0ad58f338a55b228f01062973c3c7398df2c518768aa872ed5b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2818.34,
+            "prompt_sha256": "9477980642b2404c5960e4f5e36d4743e4342c4ecb2cf48c37840d62833bec8c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 396,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 133937544
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3826.44,
+            "prompt_sha256": "8a92980a441bfe8a52a4068fe918ad35d14f46f7714916693495788542c05cd4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 413,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 278,
+            "load_duration_ns": 131172787
+          }
+        }
+      ],
+      "candidate": {
+        "name": "different_words_not_distinguish_ideas",
+        "meaning": "true means the ideas are not taken to be different merely because different words are used",
+        "inputs": [
+          "idea_expressed_particular_words",
+          "idea_expressed_different_words_for_drafting",
+          "different_words_for_clarification",
+          "different_words_for_gender_neutral"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "idea_expressed_particular_words",
+              "value": true
+            },
+            {
+              "input": "idea_expressed_different_words_for_drafting",
+              "value": true
+            },
+            {
+              "input": "different_words_for_clarification",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "idea_expressed_particular_words",
+              "value": true
+            },
+            {
+              "input": "idea_expressed_different_words_for_drafting",
+              "value": true
+            },
+            {
+              "input": "different_words_for_gender_neutral",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11",
+        "limitations": [
+          "does not model the requirement that the later provision must appear to express the same idea",
+          "does not model the inclusion of examples in the legislative drafting practice",
+          "does not model the requirement that the change must be for the purpose of implementing a different drafting practice"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "idea_expressed_particular_words"
+              },
+              {
+                "var": "idea_expressed_different_words_for_drafting"
+              },
+              {
+                "var": "different_words_for_clarification"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "idea_expressed_particular_words"
+              },
+              {
+                "var": "idea_expressed_different_words_for_drafting"
+              },
+              {
+                "var": "different_words_for_gender_neutral"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 587,
+        "end": 660,
+        "sha256": "8e261a2e5b76467472f26ac91808fe1f2ca581403a795d3f46cfd1716de3dbd2",
+        "truth_table_rows": 16,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_different_words_not_distinguish_ideas (arg_idea_expressed_particular_words arg_idea_expressed_different_words_for_drafting arg_different_words_for_clarification arg_different_words_for_gender_neutral : Bool) : Bool :=\n  ((arg_idea_expressed_particular_words && arg_idea_expressed_different_words_for_drafting && arg_different_words_for_clarification) || (arg_idea_expressed_particular_words && arg_idea_expressed_different_words_for_drafting && arg_different_words_for_gender_neutral))\ntheorem candidate_different_words_not_distinguish_ideas_has_true_case : candidate_different_words_not_distinguish_ideas true true false true = true := by decide\ntheorem candidate_different_words_not_distinguish_ideas_has_false_case : candidate_different_words_not_distinguish_ideas false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14D": {
+      "binding": {
+        "section": "14D",
+        "text_sha256": "ff0ba90cf6f3c8c5f5c16774025742c5fde4e9e077d9f2eae7acd742407d1691"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2158.42,
+            "prompt_sha256": "34c13b79456d5c12c519771cb595b69d7ca77558d42a44473af4039ad314556b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 466,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 133435914
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provision_prevails_over_example",
+        "meaning": "true means the provision prevails over its example when the example and the provision are inconsistent, and the provision is read in the context of the example and other provisions of the Act",
+        "inputs": [
+          "example_and_provision_inconsistent",
+          "provision_read_in_context"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "example_and_provision_inconsistent",
+              "value": true
+            },
+            {
+              "input": "provision_read_in_context",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the specific content of the Act's provision and example not modeled",
+          "the context of other provisions not modeled",
+          "the nature of inconsistency not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "example_and_provision_inconsistent"
+          },
+          {
+            "var": "provision_read_in_context"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 511,
+        "end": 569,
+        "sha256": "29b76629ca5b1ee2d79c9ca305b4c9640675962d575ca787b933a96ee5c4be48",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provision_prevails_over_example (arg_example_and_provision_inconsistent arg_provision_read_in_context : Bool) : Bool :=\n  (arg_example_and_provision_inconsistent && arg_provision_read_in_context)\ntheorem candidate_provision_prevails_over_example_has_true_case : candidate_provision_prevails_over_example true true = true := by decide\ntheorem candidate_provision_prevails_over_example_has_false_case : candidate_provision_prevails_over_example false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "20": {
+      "binding": {
+        "section": "20",
+        "text_sha256": "425f24c1dd7d32771223040a3983ee5d95d53b9b1be19c280568ef43183e5e26"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2202.93,
+            "prompt_sha256": "07e1635b5ebb554bb3fe3934a752d51692990a19105b5f292524c668de28526f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 790,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 129144969
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2031.23,
+            "prompt_sha256": "b7ffd38ab140ee861c5803b584d31733a40bce030f49f1abec7c0fd5aaead552",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 807,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 138470541
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proceeding_continue",
+        "meaning": "true means the proceeding may be started, continued or completed as if the repeal or amendment had not happened",
+        "inputs": [
+          "repeal_or_amendment",
+          "investigation_proceeding_remedy"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repeal_or_amendment",
+              "value": true
+            },
+            {
+              "input": "investigation_proceeding_remedy",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "repeal_or_amendment",
+              "value": true
+            },
+            {
+              "input": "investigation_proceeding_remedy",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23",
+        "limitations": [
+          "the conditions in subsection (2)(e) must be met",
+          "the proceeding must be in relation to a right, privilege, liability or penalty mentioned in (2)(c) or (d)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "repeal_or_amendment"
+              },
+              {
+                "var": "investigation_proceeding_remedy"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "repeal_or_amendment"
+              },
+              {
+                "var": "investigation_proceeding_remedy"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1253,
+        "end": 1328,
+        "sha256": "1df750096eaa1e002318b5faa02715e662bc9c3a8c6ef56aa4256edb2f2c0a74",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proceeding_continue (arg_repeal_or_amendment arg_investigation_proceeding_remedy : Bool) : Bool :=\n  ((arg_repeal_or_amendment && arg_investigation_proceeding_remedy) || (arg_repeal_or_amendment && arg_investigation_proceeding_remedy))\ntheorem candidate_proceeding_continue_has_true_case : candidate_proceeding_continue true true = true := by decide\ntheorem candidate_proceeding_continue_has_false_case : candidate_proceeding_continue false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "21": {
+      "binding": {
+        "section": "21",
+        "text_sha256": "bb4ff2df23a095d9d26392fa1a09e2b4195af439212eed2f8374c2e159189dbd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1619.28,
+            "prompt_sha256": "18bc9f53246781d996013910a190b345f4b358e33708ed0c743c70ab62e9f39c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 296,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 134,
+            "load_duration_ns": 137385513
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repealed_provisions_continue",
+        "meaning": "true means the repealed provisions remain in force until the new provisions commence",
+        "inputs": [
+          "new_provisions_commence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "new_provisions_commence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the conditions under which an Act repeals provisions",
+          "does not model the substitution of provisions",
+          "does not model the commencement of new provisions"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "new_provisions_commence"
+        }
+      },
+      "evidence": {
+        "start": 270,
+        "end": 309,
+        "sha256": "2effd292968c799ab172dafdbf736b27562f0299fb97afd53c3574caf03ed211",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repealed_provisions_continue (arg_new_provisions_commence : Bool) : Bool :=\n  (!arg_new_provisions_commence)\ntheorem candidate_repealed_provisions_continue_has_true_case : candidate_repealed_provisions_continue false = true := by decide\ntheorem candidate_repealed_provisions_continue_has_false_case : candidate_repealed_provisions_continue true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

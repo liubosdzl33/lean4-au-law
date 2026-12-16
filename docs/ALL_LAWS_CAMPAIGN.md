@@ -4,7 +4,19 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Latest benchmark increment — 16 December 2026
+## Latest source verification and benchmark increment — 16 December 2026
+
+The ledger contains 1,214 records across 325 title-section pairs. The
+generator checks 1,132 Boolean tables over 104,004 assignments, including
+71,236 rows in 1,131 Lean tables and 32,768 Python-enumerated rows.
+Migration Act 3A, Fair Work Act 3 and NDIS Act 4 add seven Boolean records.
+Eleven older NDIS 73P records were rebound to the full source after an
+excerpt-hash mismatch was found. The full source generator verification passed.
+The 44-job build passed, with 12,922 public theorems audited. The passage
+check verified 195 links across 205 passages and six sources.
+See [the benchmark follow-up](BENCHMARK_ROUND2.md).
+
+## Earlier benchmark increment — 16 December 2026
 
 Selected Migration Regulations 1.04, Corporations Act 5A and Corporations
 Regulations 1.0.02AA add 17 records across three title-section pairs.

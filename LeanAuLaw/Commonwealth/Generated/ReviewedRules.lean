@@ -24153,11 +24153,11 @@ theorem ndis_act_s73n_subsection_7_suspension_effect_rejecting_assignment :
 def ndis_act_s73n_subsection_2_maximum_period_days : Nat := 30
 theorem ndis_act_s73n_subsection_2_maximum_period_days_equals_30 : ndis_act_s73n_subsection_2_maximum_period_days = 30 := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs.
+/- Reviewed on 2026-12-16. Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_1_ground_based_revocation_gate (commissioner_revokes_under_subsection_1 person_is_registered_ndis_provider revocation_is_made_in_writing commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention registration_application_contained_false_or_misleading_material_particular person_is_insolvent_under_administration commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters a_circumstance_prescribed_by_ndis_rules_exists : Bool) : Bool :=
   ((!commissioner_revokes_under_subsection_1) || (person_is_registered_ndis_provider && revocation_is_made_in_writing && (commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention || registration_application_contained_false_or_misleading_material_particular || person_is_insolvent_under_administration || commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters || commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters || a_circumstance_prescribed_by_ndis_rules_exists)))
 theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_satisfying_assignment :
@@ -24192,11 +24192,11 @@ theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_a_cir
 theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_rejecting_assignment :
     ndis_act_s73p_subsection_1_ground_based_revocation_gate true false false false false false false false false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant.
+/- Reviewed on 2026-12-16. Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_2_mandatory_considerations (commissioner_decides_whether_to_revoke_under_subsection_1 regard_given_to_nature_significance_and_persistence_of_contravention regard_given_to_action_that_can_address_contravention regard_given_to_public_trust_risk_to_the_scheme regard_given_to_health_safety_and_wellbeing_of_receiving_participants all_other_matter_commissioner_considers_relevant_is_taken_into_account : Bool) : Bool :=
   ((!commissioner_decides_whether_to_revoke_under_subsection_1) || (regard_given_to_nature_significance_and_persistence_of_contravention && regard_given_to_action_that_can_address_contravention && regard_given_to_public_trust_risk_to_the_scheme && regard_given_to_health_safety_and_wellbeing_of_receiving_participants && all_other_matter_commissioner_considers_relevant_is_taken_into_account))
 theorem ndis_act_s73p_subsection_2_mandatory_considerations_satisfying_assignment :
@@ -24222,11 +24222,11 @@ theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_all_other
 theorem ndis_act_s73p_subsection_2_mandatory_considerations_rejecting_assignment :
     ndis_act_s73p_subsection_2_mandatory_considerations true false false false false false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request.
+/- Reviewed on 2026-12-16. Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_3_provider_request_route (commissioner_revokes_under_subsection_3 person_is_registered_ndis_provider person_requests_revocation_in_writing commissioner_makes_revocation_in_writing : Bool) : Bool :=
   ((!commissioner_revokes_under_subsection_3) || (person_is_registered_ndis_provider && person_requests_revocation_in_writing && commissioner_makes_revocation_in_writing))
 theorem ndis_act_s73p_subsection_3_provider_request_route_satisfying_assignment :
@@ -24246,11 +24246,11 @@ theorem ndis_act_s73p_subsection_3_provider_request_route_depends_on_commissione
 theorem ndis_act_s73p_subsection_3_provider_request_route_rejecting_assignment :
     ndis_act_s73p_subsection_3_provider_request_route true false false false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route.
+/- Reviewed on 2026-12-16. Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_4_prior_notice_and_submission_period (commissioner_decides_whether_to_revoke_under_subsection_1 prior_notice_states_revocation_is_being_considered person_is_notified_before_the_subsection_1_decision prior_notice_is_in_writing prior_notice_includes_reasons_for_considering_revocation prior_notice_invites_written_submissions submission_period_is_specified_and_at_least_28_days prior_notice_explains_no_submission_early_effect_timing : Bool) : Bool :=
   ((!commissioner_decides_whether_to_revoke_under_subsection_1) || (prior_notice_states_revocation_is_being_considered && person_is_notified_before_the_subsection_1_decision && prior_notice_is_in_writing && prior_notice_includes_reasons_for_considering_revocation && prior_notice_invites_written_submissions && submission_period_is_specified_and_at_least_28_days && prior_notice_explains_no_submission_early_effect_timing))
 theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_satisfying_assignment :
@@ -24282,11 +24282,11 @@ theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on
 theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_rejecting_assignment :
     ndis_act_s73p_subsection_4_prior_notice_and_submission_period true false false false false false false false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing.
+/- Reviewed on 2026-12-16. Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_4c_no_submission_earliest_effect (commissioner_revokes_under_subsection_1 no_submissions_are_made_within_the_notice_period revocation_takes_effect revocation_effect_is_at_least_7_days_after_submission_period_ends : Bool) : Bool :=
   ((!commissioner_revokes_under_subsection_1) || ((!no_submissions_are_made_within_the_notice_period) || ((!revocation_takes_effect) || revocation_effect_is_at_least_7_days_after_submission_period_ends)))
 theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_satisfying_assignment :
@@ -24306,11 +24306,11 @@ theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_depends_on_rev
 theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_rejecting_assignment :
     ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period.
+/- Reviewed on 2026-12-16. Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_5_consider_timely_submissions (commissioner_decides_whether_to_revoke_under_subsection_1 submissions_are_given_within_the_notice_period all_timely_submissions_are_considered : Bool) : Bool :=
   ((!commissioner_decides_whether_to_revoke_under_subsection_1) || ((!submissions_are_given_within_the_notice_period) || all_timely_submissions_are_considered))
 theorem ndis_act_s73p_subsection_5_consider_timely_submissions_satisfying_assignment :
@@ -24327,11 +24327,11 @@ theorem ndis_act_s73p_subsection_5_consider_timely_submissions_depends_on_all_ti
 theorem ndis_act_s73p_subsection_5_consider_timely_submissions_rejecting_assignment :
     ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section.
+/- Reviewed on 2026-12-16. Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_6_written_decision_notice (commissioner_makes_a_decision_under_section_73p person_is_notified_of_the_decision_in_writing : Bool) : Bool :=
   ((!commissioner_makes_a_decision_under_section_73p) || person_is_notified_of_the_decision_in_writing)
 theorem ndis_act_s73p_subsection_6_written_decision_notice_satisfying_assignment :
@@ -24345,11 +24345,11 @@ theorem ndis_act_s73p_subsection_6_written_decision_notice_depends_on_person_is_
 theorem ndis_act_s73p_subsection_6_written_decision_notice_rejecting_assignment :
     ndis_act_s73p_subsection_6_written_decision_notice true false = false := rfl
 
-/- Reviewed on 2026-12-16. Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route.
+/- Reviewed on 2026-12-16. Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 def ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke (subsection_1_revocation_process_is_subject_to_final_notice_deadline final_decision_notice_is_given_within_28_days_after_submissions_period commissioner_is_taken_to_have_decided_not_to_revoke : Bool) : Bool :=
   ((!subsection_1_revocation_process_is_subject_to_final_notice_deadline) || final_decision_notice_is_given_within_28_days_after_submissions_period || commissioner_is_taken_to_have_decided_not_to_revoke)
 theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_satisfying_assignment :
@@ -24366,29 +24366,29 @@ theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_depends_on_c
 theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_rejecting_assignment :
     ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false := rfl
 
-/- Reviewed on 2026-12-16. Records the minimum 28-day period for written submissions in s 73P(4)(b).
+/- Reviewed on 2026-12-16. Records the minimum 28-day period for written submissions in s 73P(4)(b). The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 /-- The source amount is expressed in days. -/
 def ndis_act_s73p_subsection_4b_minimum_submission_period_days : Nat := 28
 theorem ndis_act_s73p_subsection_4b_minimum_submission_period_days_equals_28 : ndis_act_s73p_subsection_4b_minimum_submission_period_days = 28 := rfl
 
-/- Reviewed on 2026-12-16. Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made.
+/- Reviewed on 2026-12-16. Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 /-- The source amount is expressed in days. -/
 def ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days : Nat := 7
 theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days_equals_7 : ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days = 7 := rfl
 
-/- Reviewed on 2026-12-16. Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7).
+/- Reviewed on 2026-12-16. Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7). The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest.
    Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
    Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
    Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
-   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+   Extracted provision SHA-256: 6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd. -/
 /-- The source amount is expressed in days. -/
 def ndis_act_s73p_subsection_7_decision_notice_deadline_days : Nat := 28
 theorem ndis_act_s73p_subsection_7_decision_notice_deadline_days_equals_28 : ndis_act_s73p_subsection_7_decision_notice_deadline_days = 28 := rfl
@@ -27347,6 +27347,144 @@ theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_rejecting_assignment :
 /-- The source amount is expressed in days. -/
 def corporations_reg_1_0_02aa_maximum_notice_days : Nat := 7
 theorem corporations_reg_1_0_02aa_maximum_notice_days_equals_7 : corporations_reg_1_0_02aa_maximum_notice_days = 7 := rfl
+
+/- Reviewed on 2026-12-16. Default intention under (1) requires an invalid and a valid application and no contrary intention. Subsection (2) can displace a particular valid application.
+   Source: Migration Act 1958, C2026C00522, Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a. -/
+def migration_3a_default_reading_down (contrary_intention invalid_application at_least_one_valid_application : Bool) : Bool :=
+  ((!contrary_intention) && invalid_application && at_least_one_valid_application)
+theorem migration_3a_default_reading_down_satisfying_assignment :
+    migration_3a_default_reading_down false true true = true := rfl
+theorem migration_3a_default_reading_down_depends_on_contrary_intention :
+    (migration_3a_default_reading_down false true true = true) ∧
+      migration_3a_default_reading_down true true true = false := by constructor <;> rfl
+theorem migration_3a_default_reading_down_depends_on_invalid_application :
+    (migration_3a_default_reading_down false false true = false) ∧
+      migration_3a_default_reading_down false true true = true := by constructor <;> rfl
+theorem migration_3a_default_reading_down_depends_on_at_least_one_valid_application :
+    (migration_3a_default_reading_down false true false = false) ∧
+      migration_3a_default_reading_down false true true = true := by constructor <;> rfl
+theorem migration_3a_default_reading_down_rejecting_assignment :
+    migration_3a_default_reading_down false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The intention must be clear apart from this section, taking account of context and purpose. The condition may concern every invalid application or a particular one.
+   Source: Migration Act 1958, C2026C00522, Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a. -/
+def migration_3a_conditional_intention_exception (clear_from_context_and_purpose intended_only_if_invalid_application_within_power : Bool) : Bool :=
+  (clear_from_context_and_purpose && intended_only_if_invalid_application_within_power)
+theorem migration_3a_conditional_intention_exception_satisfying_assignment :
+    migration_3a_conditional_intention_exception true true = true := rfl
+theorem migration_3a_conditional_intention_exception_depends_on_clear_from_context_and_purpose :
+    (migration_3a_conditional_intention_exception false true = false) ∧
+      migration_3a_conditional_intention_exception true true = true := by constructor <;> rfl
+theorem migration_3a_conditional_intention_exception_depends_on_intended_only_if_invalid_application_within_power :
+    (migration_3a_conditional_intention_exception true false = false) ∧
+      migration_3a_conditional_intention_exception true true = true := by constructor <;> rfl
+theorem migration_3a_conditional_intention_exception_rejecting_assignment :
+    migration_3a_conditional_intention_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Compares actual operation for the valid application with hypothetical operation if every invalid application were within power.
+   Source: Migration Act 1958, C2026C00522, Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a. -/
+def migration_3a_substantial_difference_exception (operation_differs_substantially_from_all_invalid_applications_within_power particular_application_is_valid : Bool) : Bool :=
+  (operation_differs_substantially_from_all_invalid_applications_within_power && particular_application_is_valid)
+theorem migration_3a_substantial_difference_exception_satisfying_assignment :
+    migration_3a_substantial_difference_exception true true = true := rfl
+theorem migration_3a_substantial_difference_exception_depends_on_operation_differs_substantially_from_all_invalid_applications_within_power :
+    (migration_3a_substantial_difference_exception false true = false) ∧
+      migration_3a_substantial_difference_exception true true = true := by constructor <;> rfl
+theorem migration_3a_substantial_difference_exception_depends_on_particular_application_is_valid :
+    (migration_3a_substantial_difference_exception true false = false) ∧
+      migration_3a_substantial_difference_exception true true = true := by constructor <;> rfl
+theorem migration_3a_substantial_difference_exception_rejecting_assignment :
+    migration_3a_substantial_difference_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) excludes the particular valid application if either exception applies. Constitutional and interpretive findings are inputs.
+   Source: Migration Act 1958, C2026C00522, Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a. -/
+def migration_3a_valid_application_excluded (particular_application_is_valid conditional_intention_exception substantial_difference_exception : Bool) : Bool :=
+  (particular_application_is_valid && (conditional_intention_exception || substantial_difference_exception))
+theorem migration_3a_valid_application_excluded_satisfying_assignment :
+    migration_3a_valid_application_excluded true false true = true := rfl
+theorem migration_3a_valid_application_excluded_depends_on_particular_application_is_valid :
+    (migration_3a_valid_application_excluded false false true = false) ∧
+      migration_3a_valid_application_excluded true false true = true := by constructor <;> rfl
+theorem migration_3a_valid_application_excluded_depends_on_conditional_intention_exception :
+    (migration_3a_valid_application_excluded true false false = false) ∧
+      migration_3a_valid_application_excluded true true false = true := by constructor <;> rfl
+theorem migration_3a_valid_application_excluded_depends_on_substantial_difference_exception :
+    (migration_3a_valid_application_excluded true false false = false) ∧
+      migration_3a_valid_application_excluded true false true = true := by constructor <;> rfl
+theorem migration_3a_valid_application_excluded_rejecting_assignment :
+    migration_3a_valid_application_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The stated parliamentary intention covers the listed actors and any other person or body performing functions or exercising powers under the Act.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 1 — Introduction / Part 2 — Objects and principles / section 4 General principles guiding actions under this Act / subsection (17).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92. -/
+def ndis_4_17_intended_actor_scope (actor_is_named_or_other_person_or_body function_or_power_under_act : Bool) : Bool :=
+  (actor_is_named_or_other_person_or_body && function_or_power_under_act)
+theorem ndis_4_17_intended_actor_scope_satisfying_assignment :
+    ndis_4_17_intended_actor_scope true true = true := rfl
+theorem ndis_4_17_intended_actor_scope_depends_on_actor_is_named_or_other_person_or_body :
+    (ndis_4_17_intended_actor_scope false true = false) ∧
+      ndis_4_17_intended_actor_scope true true = true := by constructor <;> rfl
+theorem ndis_4_17_intended_actor_scope_depends_on_function_or_power_under_act :
+    (ndis_4_17_intended_actor_scope true false = false) ∧
+      ndis_4_17_intended_actor_scope true true = true := by constructor <;> rfl
+theorem ndis_4_17_intended_actor_scope_rejecting_assignment :
+    ndis_4_17_intended_actor_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the stated intended manner for in-scope functions and powers. Having regard to the need for financial sustainability is a consideration, not an automatic veto or an independently established enforceability rule.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 1 — Introduction / Part 2 — Objects and principles / section 4 General principles guiding actions under this Act / subsection (17).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92. -/
+def ndis_4_17_intended_manner (within_intended_actor_scope in_accordance_with_principles regard_to_financial_sustainability : Bool) : Bool :=
+  (within_intended_actor_scope && in_accordance_with_principles && regard_to_financial_sustainability)
+theorem ndis_4_17_intended_manner_satisfying_assignment :
+    ndis_4_17_intended_manner true true true = true := rfl
+theorem ndis_4_17_intended_manner_depends_on_within_intended_actor_scope :
+    (ndis_4_17_intended_manner false true true = false) ∧
+      ndis_4_17_intended_manner true true true = true := by constructor <;> rfl
+theorem ndis_4_17_intended_manner_depends_on_in_accordance_with_principles :
+    (ndis_4_17_intended_manner true false true = false) ∧
+      ndis_4_17_intended_manner true true true = true := by constructor <;> rfl
+theorem ndis_4_17_intended_manner_depends_on_regard_to_financial_sustainability :
+    (ndis_4_17_intended_manner true true false = false) ∧
+      ndis_4_17_intended_manner true true true = true := by constructor <;> rfl
+theorem ndis_4_17_intended_manner_rejecting_assignment :
+    ndis_4_17_intended_manner false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Represents the stated overarching object, with its specified means in paragraphs (a) to (g), including inserted paragraphs. This is not a test of entitlement or liability.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 2 — Object of this Act / section 3 Object of this Act.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220. -/
+def fair_work_3_overarching_object (balanced_framework_for_cooperative_productive_relations promotes_national_economic_prosperity promotes_social_inclusion_for_all_australians : Bool) : Bool :=
+  (balanced_framework_for_cooperative_productive_relations && promotes_national_economic_prosperity && promotes_social_inclusion_for_all_australians)
+theorem fair_work_3_overarching_object_satisfying_assignment :
+    fair_work_3_overarching_object true true true = true := rfl
+theorem fair_work_3_overarching_object_depends_on_balanced_framework_for_cooperative_productive_relations :
+    (fair_work_3_overarching_object false true true = false) ∧
+      fair_work_3_overarching_object true true true = true := by constructor <;> rfl
+theorem fair_work_3_overarching_object_depends_on_promotes_national_economic_prosperity :
+    (fair_work_3_overarching_object true false true = false) ∧
+      fair_work_3_overarching_object true true true = true := by constructor <;> rfl
+theorem fair_work_3_overarching_object_depends_on_promotes_social_inclusion_for_all_australians :
+    (fair_work_3_overarching_object true true false = false) ∧
+      fair_work_3_overarching_object true true true = true := by constructor <;> rfl
+theorem fair_work_3_overarching_object_rejecting_assignment :
+    fair_work_3_overarching_object false false false = false := rfl
 
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
@@ -40843,6 +40981,90 @@ theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_input_assignments_are_di
 theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table_true_count : booleanTrueCount corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table = 1 := by decide
 theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table_false_count : booleanFalseCount corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table = 15 := by decide
+
+def migration_3a_default_reading_down_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contrary_intention, invalid_application, at_least_one_valid_application] =>
+        migration_3a_default_reading_down contrary_intention invalid_application at_least_one_valid_application
+    | _ => false)
+theorem migration_3a_default_reading_down_truth_table_row_count : migration_3a_default_reading_down_truth_table.length = 8 := by simp [migration_3a_default_reading_down_truth_table, booleanAssignments_length]
+theorem migration_3a_default_reading_down_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_3a_default_reading_down_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_3a_default_reading_down_truth_table_true_count : booleanTrueCount migration_3a_default_reading_down_truth_table = 1 := by decide
+theorem migration_3a_default_reading_down_truth_table_false_count : booleanFalseCount migration_3a_default_reading_down_truth_table = 7 := by decide
+
+def migration_3a_conditional_intention_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [clear_from_context_and_purpose, intended_only_if_invalid_application_within_power] =>
+        migration_3a_conditional_intention_exception clear_from_context_and_purpose intended_only_if_invalid_application_within_power
+    | _ => false)
+theorem migration_3a_conditional_intention_exception_truth_table_row_count : migration_3a_conditional_intention_exception_truth_table.length = 4 := by simp [migration_3a_conditional_intention_exception_truth_table, booleanAssignments_length]
+theorem migration_3a_conditional_intention_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_3a_conditional_intention_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_3a_conditional_intention_exception_truth_table_true_count : booleanTrueCount migration_3a_conditional_intention_exception_truth_table = 1 := by decide
+theorem migration_3a_conditional_intention_exception_truth_table_false_count : booleanFalseCount migration_3a_conditional_intention_exception_truth_table = 3 := by decide
+
+def migration_3a_substantial_difference_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [operation_differs_substantially_from_all_invalid_applications_within_power, particular_application_is_valid] =>
+        migration_3a_substantial_difference_exception operation_differs_substantially_from_all_invalid_applications_within_power particular_application_is_valid
+    | _ => false)
+theorem migration_3a_substantial_difference_exception_truth_table_row_count : migration_3a_substantial_difference_exception_truth_table.length = 4 := by simp [migration_3a_substantial_difference_exception_truth_table, booleanAssignments_length]
+theorem migration_3a_substantial_difference_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_3a_substantial_difference_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_3a_substantial_difference_exception_truth_table_true_count : booleanTrueCount migration_3a_substantial_difference_exception_truth_table = 1 := by decide
+theorem migration_3a_substantial_difference_exception_truth_table_false_count : booleanFalseCount migration_3a_substantial_difference_exception_truth_table = 3 := by decide
+
+def migration_3a_valid_application_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [particular_application_is_valid, conditional_intention_exception, substantial_difference_exception] =>
+        migration_3a_valid_application_excluded particular_application_is_valid conditional_intention_exception substantial_difference_exception
+    | _ => false)
+theorem migration_3a_valid_application_excluded_truth_table_row_count : migration_3a_valid_application_excluded_truth_table.length = 8 := by simp [migration_3a_valid_application_excluded_truth_table, booleanAssignments_length]
+theorem migration_3a_valid_application_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_3a_valid_application_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_3a_valid_application_excluded_truth_table_true_count : booleanTrueCount migration_3a_valid_application_excluded_truth_table = 3 := by decide
+theorem migration_3a_valid_application_excluded_truth_table_false_count : booleanFalseCount migration_3a_valid_application_excluded_truth_table = 5 := by decide
+
+def ndis_4_17_intended_actor_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actor_is_named_or_other_person_or_body, function_or_power_under_act] =>
+        ndis_4_17_intended_actor_scope actor_is_named_or_other_person_or_body function_or_power_under_act
+    | _ => false)
+theorem ndis_4_17_intended_actor_scope_truth_table_row_count : ndis_4_17_intended_actor_scope_truth_table.length = 4 := by simp [ndis_4_17_intended_actor_scope_truth_table, booleanAssignments_length]
+theorem ndis_4_17_intended_actor_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_4_17_intended_actor_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_4_17_intended_actor_scope_truth_table_true_count : booleanTrueCount ndis_4_17_intended_actor_scope_truth_table = 1 := by decide
+theorem ndis_4_17_intended_actor_scope_truth_table_false_count : booleanFalseCount ndis_4_17_intended_actor_scope_truth_table = 3 := by decide
+
+def ndis_4_17_intended_manner_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [within_intended_actor_scope, in_accordance_with_principles, regard_to_financial_sustainability] =>
+        ndis_4_17_intended_manner within_intended_actor_scope in_accordance_with_principles regard_to_financial_sustainability
+    | _ => false)
+theorem ndis_4_17_intended_manner_truth_table_row_count : ndis_4_17_intended_manner_truth_table.length = 8 := by simp [ndis_4_17_intended_manner_truth_table, booleanAssignments_length]
+theorem ndis_4_17_intended_manner_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_4_17_intended_manner_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_4_17_intended_manner_truth_table_true_count : booleanTrueCount ndis_4_17_intended_manner_truth_table = 1 := by decide
+theorem ndis_4_17_intended_manner_truth_table_false_count : booleanFalseCount ndis_4_17_intended_manner_truth_table = 7 := by decide
+
+def fair_work_3_overarching_object_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [balanced_framework_for_cooperative_productive_relations, promotes_national_economic_prosperity, promotes_social_inclusion_for_all_australians] =>
+        fair_work_3_overarching_object balanced_framework_for_cooperative_productive_relations promotes_national_economic_prosperity promotes_social_inclusion_for_all_australians
+    | _ => false)
+theorem fair_work_3_overarching_object_truth_table_row_count : fair_work_3_overarching_object_truth_table.length = 8 := by simp [fair_work_3_overarching_object_truth_table, booleanAssignments_length]
+theorem fair_work_3_overarching_object_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_3_overarching_object_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_3_overarching_object_truth_table_true_count : booleanTrueCount fair_work_3_overarching_object_truth_table = 1 := by decide
+theorem fair_work_3_overarching_object_truth_table_false_count : booleanFalseCount fair_work_3_overarching_object_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

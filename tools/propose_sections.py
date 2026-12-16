@@ -352,11 +352,19 @@ def extract_provisions(source: dict, payload: bytes, extractor_version: int = PR
         provision["excerpt"] = provision["text"][:DEFAULT_CHAR_LIMIT]
         provision["truncated"] = len(provision["text"]) > DEFAULT_CHAR_LIMIT
         provision["excerpt_sha256"] = sha256(provision["excerpt"].encode("utf-8")).hexdigest()
-    if extractor_version in (3, 4):
+    if extractor_version in (3, 4, 5):
         keys = [item["provision_key"] for item in provisions]
         if len(keys) != len(set(keys)):
             raise ValueError(f"extractor v{extractor_version} generated duplicate provision keys")
     return provisions
+
+
+def provision_identity(provision: dict, extractor_version: int) -> str:
+    """Return the same stable identity used by saved proposal rows."""
+    value = provision["provision_key"] if extractor_version in (3, 4, 5) else provision["label"]
+    if not isinstance(value, str) or not value:
+        raise ValueError("extracted provision has no identity")
+    return value.casefold()
 
 
 def report_row(provision: dict[str, Any], source: dict, char_limit: int) -> dict[str, Any]:
@@ -486,13 +494,13 @@ def main() -> int:
             if any(len(hashes) != 1 for hashes in hashes_by_identity.values()):
                 raise ValueError("cannot resume: repeated provision attempts have different excerpt hashes")
             known_identities = {
-                str(item.get("provision_key") if args.extractor_version in (3, 4) else item["label"]).casefold()
+                provision_identity(item, args.extractor_version)
                 for item in provisions
             }
             if not set(hashes_by_identity) <= known_identities:
                 raise ValueError("cannot resume: saved report contains identities absent from this source extraction")
             current_excerpt_hashes = {
-                str(item.get("provision_key") if args.extractor_version in (3, 4) else item["label"]).casefold():
+                provision_identity(item, args.extractor_version):
                 sha256(item["text"][:args.char_limit].encode("utf-8")).hexdigest()
                 for item in provisions
             }
@@ -515,7 +523,7 @@ def main() -> int:
             }
             candidates = [
                 item for item in provisions
-                if str(item.get("provision_key") if args.extractor_version in (3, 4) else item["label"]).casefold()
+                if provision_identity(item, args.extractor_version)
                 not in completed_labels
             ]
         selected = candidates[:args.max_provisions]
@@ -636,7 +644,7 @@ def main() -> int:
         run = propose(args.model, source, sample, keep_alive=args.keep_alive)
         base["attempt_number"] = 1 + sum(
             str(row.get("provision_key") or row.get("provision", "")).casefold()
-            == str(provision.get("provision_key") if args.extractor_version in (3, 4) else provision["label"]).casefold()
+            == provision_identity(provision, args.extractor_version)
             for row in report["proposal_runs"]
         )
         base["elapsed_ms"] = run["elapsed_ms"]

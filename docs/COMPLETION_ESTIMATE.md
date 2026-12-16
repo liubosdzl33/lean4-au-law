@@ -1,12 +1,23 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,207
-Commonwealth rule records across 322 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,214
+Commonwealth rule records across 325 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Latest benchmark follow-up
+
+Migration Act 3A, Fair Work Act 3 and NDIS Act 4 add seven Boolean
+records and two clause catalogues. Qwen3 8B took 2.059, 1.678 and 1.820
+seconds for the selected complete provisions. The full-source generator
+check passed after eleven older NDIS 73P records were rebound to complete
+source hashes. The build passed with 12,922 public theorems audited.
+The passage check verified 195 links across 205 passages. See
+[the follow-up](BENCHMARK_ROUND2.md). These timings do
+not measure legal review or establish a national completion date.
 
 ## Three additional benchmark samples
 

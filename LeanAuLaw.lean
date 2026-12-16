@@ -10,6 +10,8 @@ import LeanAuLaw.Commonwealth.BenchmarkSamples
 import LeanAuLaw.Commonwealth.CorporationsDuties
 import LeanAuLaw.Commonwealth.FairWork
 import LeanAuLaw.Commonwealth.Migration
+import LeanAuLaw.Commonwealth.ReadingDown
+import LeanAuLaw.Commonwealth.ClauseCatalogues
 import LeanAuLaw.Commonwealth.SocialSecurity
 import LeanAuLaw.Commonwealth.Evidence
 import LeanAuLaw.Commonwealth.CriminalCode

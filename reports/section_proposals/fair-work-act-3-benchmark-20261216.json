@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-16T06:44:21.181881+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "version_date": "2026-07-07",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1696,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": true
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 12000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "3",
+      "title": "Object of this Act",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+      "excerpt_chars": 2297,
+      "source_section_chars": 2297,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:e974e34ee25105ba3a23b0306b4a4a5691b063d25947ba6111a63f62309ca179",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 2 — Object of this Act / section 3 Object of this Act",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_passage": {
+        "citation": "Fair Work Act 2009, section 3, C2026C00355",
+        "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+        "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+        "provision_key": "v3:e974e34ee25105ba3a23b0306b4a4a5691b063d25947ba6111a63f62309ca179",
+        "text_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "3 Object of this Act\nThe object of this Act is to provide a balanced framework for cooperative and productive workplace relations that promotes national economic prosperity and social inclusion for all Australians by:\n(a) providing workplace relations laws that are fair to working Australians, promote job security and gender equality, are flexible for businesses, promote productivity and economic growth for Australia’s future economic prosperity and take into account Australia’s international labour obligations; and\n(b) ensuring a guaranteed safety net of fair, relevant and enforceable minimum terms and conditions through the National Employment Standards, modern awards and national minimum wage orders; and\n(c) ensuring that the guaranteed safety net of fair, relevant and enforceable minimum wages and conditions can no longer be undermined by the making of statutory individual employment agreements of any kind given that such agreements can never be part of a fair workplace relations system; and\n(ca) ensuring a safety net of fair and relevant minimum terms and conditions for regulated workers through enforceable minimum standards orders and related measures; and\n(caa) ensuring a safety net of fair and relevant minimum terms and conditions for persons in a road transport contractual chain through enforceable road transport contractual chain orders and through road transport contractual chain guidelines; and\n(cb) providing appropriate remedies in relation to unfair terms of services contracts; and\n(d) assisting employees to balance their work and family responsibilities by providing for flexible working arrangements; and\n(e) enabling fairness and representation at work and the prevention of discrimination by recognising the right to freedom of association and the right to be represented, protecting against unfair treatment and discrimination, providing accessible and effective procedures to resolve grievances and disputes and providing effective compliance mechanisms; and\n(f) achieving productivity and fairness through an emphasis on enterprise ‑ level collective bargaining underpinned by simple good faith bargaining obligations and clear rules governing industrial action; and\n(g) acknowledging the special circumstances of small and medium ‑ sized businesses."
+      },
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1678.45,
+      "load_duration_ns": 136855194,
+      "total_duration_ns": 1677849433,
+      "prompt_tokens": 687,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 11591000,
+      "generated_tokens": 158,
+      "eval_duration_ns": 1433466000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Fair Work Act 2009, section 3\"],\n  \"conditions\": [\"Promotes national economic prosperity and social inclusion\", \"Ensures fair workplace relations laws\"],\n  \"consequence\": [\"Establishes a balanced framework for workplace relations\", \"Guarantees minimum terms and conditions\"],\n  \"exceptions_or_limits\": [\"Does not specify enforcement mechanisms\", \"Does not detail sanctions for non-compliance\"],\n  \"unresolved_terms\": [\"'Fair workplace relations laws' not defined\", \"Scope of 'international labour obligations' not specified\"],\n  \"lean_model_sketch\": \"The Act aims to create a balanced framework for workplace relations, ensuring fair terms and conditions, while promoting productivity and social inclusion through structured bargaining and protections against discrimination.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1678.45,
+          "prompt_tokens": 687,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 11591000,
+          "generated_tokens": 158,
+          "eval_duration_ns": 1433466000,
+          "load_duration_ns": 136855194,
+          "total_duration_ns": 1677849433,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Fair Work Act 2009, section 3\"],\n  \"conditions\": [\"Promotes national economic prosperity and social inclusion\", \"Ensures fair workplace relations laws\"],\n  \"consequence\": [\"Establishes a balanced framework for workplace relations\", \"Guarantees minimum terms and conditions\"],\n  \"exceptions_or_limits\": [\"Does not specify enforcement mechanisms\", \"Does not detail sanctions for non-compliance\"],\n  \"unresolved_terms\": [\"'Fair workplace relations laws' not defined\", \"Scope of 'international labour obligations' not specified\"],\n  \"lean_model_sketch\": \"The Act aims to create a balanced framework for workplace relations, ensuring fair terms and conditions, while promoting productivity and social inclusion through structured bargaining and protections against discrimination.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1696,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 687,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 158,
+    "prompt_eval_duration_ns_total": 11591000,
+    "eval_duration_ns_total": 1433466000,
+    "model_elapsed_ms_total": 1678.45,
+    "wall_elapsed_ms": 1678.54,
+    "wall_elapsed_ms_total": 1678.54
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "Source passages use normalized extractor text and carry attribution."
+  ]
+}

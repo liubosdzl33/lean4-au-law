@@ -87,10 +87,24 @@ def main() -> int:
                         (sample["version_id"], sample["source_sha256"]))
         matches = [r["id"] for r in ledger if same_pin and r["source_key"] == key
                    and r["excerpt_sha256"] == sample["excerpt_sha256"]]
+        # The historical Fair Work sample includes the next division heading.
+        # Preserve its original hash and separately record an exact match after
+        # removing only that verified, explicitly identified boundary line.
+        boundary_match = None
+        boundary_ids = []
+        if args.verify_sources and key == "fair-work-act-2009" and sample["provision"] == "3":
+            body, separator, suffix = extracted["excerpt"].rpartition("\n")
+            if separator and suffix == "Division 3 — Guide to this Act":
+                body_hash = sha256(body.encode("utf-8")).hexdigest()
+                boundary_ids = [r["id"] for r in ledger if same_pin and r["source_key"] == key
+                                and r["provision"] == "3" and r["excerpt_sha256"] == body_hash]
+                if boundary_ids:
+                    boundary_match = {"removed_next_heading": suffix, "provision_sha256": body_hash,
+                                      "reviewed_rule_ids": boundary_ids}
         section = re.sub(r"\([^)]*\)$", "", sample["provision"])
         related = [r["id"] for r in ledger if same_pin and r["source_key"] == key
-                   and r["provision"] == section and r["id"] not in matches]
-        missing_defs = sorted(set(matches) - generated_ids)
+                   and r["provision"] == section and r["id"] not in matches + boundary_ids]
+        missing_defs = sorted(set(matches + boundary_ids) - generated_ids)
         models = []
         for model in matrix["models"]:
             attempts = [r for r in matrix["model_runs"] if r["model"] == model and r["source_key"] == key]
@@ -132,6 +146,7 @@ def main() -> int:
                         "provision": sample["provision"], "excerpt_chars": sample["excerpt_chars"],
                         "excerpt_truncated": sample["excerpt_truncated"], "campaign_pin_matches": same_pin,
                         "reviewed_rules_with_same_excerpt_hash": matches,
+                        "boundary_normalized_match": boundary_match,
                         "related_rules_in_same_section": related,
                         "missing_generated_definitions": missing_defs, "pilot_theorems": pilot_checks,
                         "local_models": models, "luna": {"run": None, "usage_before": None, "usage_after": None}})

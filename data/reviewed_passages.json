@@ -841,6 +841,163 @@
               "sha256": "1bcb0c095cb0cda7a96327624f85a4c329cf7c67cd5025bcd97d8252633d2210"
             }
           }
+        },
+        "4": {
+          "provision_key": "v3:bd3dc17ac697df911e56fad47581e4901b529f5ccedab384988aa28c47bc6157",
+          "text_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+          "passages": {
+            "4(1)": {
+              "start": 52,
+              "end": 226,
+              "sha256": "a5d3a9d3fece2ff8c581c9f426d4de1158f2f80b4f53faa91478bbd7f0e5b398"
+            },
+            "4(2)": {
+              "start": 227,
+              "end": 335,
+              "sha256": "c22a5abe43d0f1fe2326d1c0a81078a1dd19a252c6a18e71d59d99bc89adda5f"
+            },
+            "4(3)": {
+              "start": 336,
+              "end": 507,
+              "sha256": "bd03823911e7d3459969d48e8ab41389dd68b6636ca04424397a85075c261ab8"
+            },
+            "4(4)": {
+              "start": 508,
+              "end": 703,
+              "sha256": "739fc89fad5a96b03a4799ec7d2863821bae4b06200de666daef3e15977b1444"
+            },
+            "4(5)": {
+              "start": 704,
+              "end": 835,
+              "sha256": "c9e5c59d0191fd12d961c861994e8aa090c5cea5198524194150756e8d737132"
+            },
+            "4(6)": {
+              "start": 836,
+              "end": 1015,
+              "sha256": "1f0888fad3490c3f20ac1c06241a7c1770096a093017d72c31305a5ae558c053"
+            },
+            "4(7)": {
+              "start": 1016,
+              "end": 1126,
+              "sha256": "06f041537c32af9e9d356c3d8297f7196c3f19d970af74c83ad75acfc92f4e12"
+            },
+            "4(8)": {
+              "start": 1127,
+              "end": 1389,
+              "sha256": "a009a04c85ec15b7d2f1b8d91a0b8329baf7cca9b44c08898905beac8d4046b8"
+            },
+            "4(9)": {
+              "start": 1390,
+              "end": 1651,
+              "sha256": "5c429e47aa2f014ca8b5a991be646c045d4ee9becc6441baa5baed79082ff37e"
+            },
+            "4(9A)": {
+              "start": 1652,
+              "end": 1785,
+              "sha256": "a20ec7ff61af5c2e19865033114525c733169cca57cf3ddf912ee618603f3200"
+            },
+            "4(10)": {
+              "start": 1786,
+              "end": 1862,
+              "sha256": "aa8998b3aa8c8d9b9d98829a4af4af3fc65fe0128ef972eca7a7aa7ec323fabb"
+            },
+            "4(11)": {
+              "start": 1863,
+              "end": 2315,
+              "sha256": "dcbdaa00cc031c58d496f9da5b99c72e279b11b0f1fb1ecbd5778de350e8c14d"
+            },
+            "4(12)": {
+              "start": 2316,
+              "end": 2455,
+              "sha256": "de25a128135d94e34d23237e5929969930bb36499b14893784c6a0c389058499"
+            },
+            "4(12A)": {
+              "start": 2456,
+              "end": 2574,
+              "sha256": "67b3e1a5eea86652d5e038e9a6c95b6fa05fcd619f7d683ee4bd7951bf0fc830"
+            },
+            "4(13)": {
+              "start": 2575,
+              "end": 3054,
+              "sha256": "af5517b8f8b242bc560f822230ae1b8e86d4c2868ebfc6d4e080156804260e02"
+            },
+            "4(14)": {
+              "start": 3055,
+              "end": 3292,
+              "sha256": "8243aff70e6f44340123d5ba81021b3c159861705d545070acd2d9ec80acf9d0"
+            },
+            "4(15)": {
+              "start": 3293,
+              "end": 3591,
+              "sha256": "462c3014761a488da6384099d61323e061c20e67cf139d007364dff7b5125750"
+            },
+            "4(16)": {
+              "start": 3592,
+              "end": 3720,
+              "sha256": "d30efcb7cea2798976596a6739fa1b356b5edfd31b7adfafa7f60711c5c38270"
+            },
+            "4(17)": {
+              "start": 3721,
+              "end": 4079,
+              "sha256": "eb39fe568967c316645ad5b7046ba34dc45e3e6f9c0a5310acbfea281b886479"
+            }
+          }
+        },
+        "73P": {
+          "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+          "text_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
+          "passages": {
+            "73P(1)": {
+              "start": 31,
+              "end": 1197,
+              "sha256": "36713bfaefa79a314ab1d9d1b13f32854adfef40f1a56a18d24e705bb7a4110d"
+            },
+            "73P(2)": {
+              "start": 1198,
+              "end": 1922,
+              "sha256": "8ee9c8d2e8900ded4cff8ee43adfed8cdbe703135b9f930c0d9edada8ca1f7b6"
+            },
+            "73P(3)": {
+              "start": 1923,
+              "end": 2107,
+              "sha256": "ec5fa1ba8e415321ef4ef5130c8754a84f807ee32206a8136c39f10f5be76263"
+            },
+            "73P(4)": {
+              "start": 2108,
+              "end": 2740,
+              "sha256": "6d542af5aad517d972e0cd961f5acebb75ebb0e9c807de62ad9994c37f46efd4"
+            },
+            "73P(5)": {
+              "start": 2741,
+              "end": 2908,
+              "sha256": "89546844921d4989262d3baa9150dcc1704bb74e16858e206b7ab8348788fa39"
+            },
+            "73P(6)": {
+              "start": 2909,
+              "end": 2982,
+              "sha256": "8c5bbcfd6416bc310be54ba00e228ca2a363c31d6612aa00ed57259301c98675"
+            },
+            "73P(7)": {
+              "start": 2983,
+              "end": 3220,
+              "sha256": "e8d38629baee0f9e775f9c0eebdcde638ce527d2a020eebb5243b200383e5b9d"
+            },
+            "73P(4)(a)": {
+              "start": 2306,
+              "end": 2380,
+              "sha256": "d2af35d97f14211d38a6469c222e8a02c3635d6e84b842a7305e3a5290219125"
+            },
+            "73P(4)(b)": {
+              "start": 2381,
+              "end": 2540,
+              "sha256": "afe5ef461d306ea50739dc22fd73695c27c16820022148eea91675f0265c2f9b"
+            },
+            "73P(4)(c)": {
+              "start": 2541,
+              "end": 2740,
+              "sha256": "6a01acb2b14ae743ce497871652df1eb2c41cff2c817cfa3da5b58092f98691e"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -1379,6 +1536,45 @@
           "92(3)",
           "86(1)",
           "87(1)"
+        ],
+        "ndis_4_17_intended_actor_scope": [
+          "4(17)"
+        ],
+        "ndis_4_17_intended_manner": [
+          "4(17)"
+        ],
+        "ndis_act_s73p_subsection_1_ground_based_revocation_gate": [
+          "73P(1)"
+        ],
+        "ndis_act_s73p_subsection_2_mandatory_considerations": [
+          "73P(2)"
+        ],
+        "ndis_act_s73p_subsection_3_provider_request_route": [
+          "73P(3)"
+        ],
+        "ndis_act_s73p_subsection_4_prior_notice_and_submission_period": [
+          "73P(4)"
+        ],
+        "ndis_act_s73p_subsection_4c_no_submission_earliest_effect": [
+          "73P(4)(c)"
+        ],
+        "ndis_act_s73p_subsection_5_consider_timely_submissions": [
+          "73P(5)"
+        ],
+        "ndis_act_s73p_subsection_6_written_decision_notice": [
+          "73P(6)"
+        ],
+        "ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke": [
+          "73P(7)"
+        ],
+        "ndis_act_s73p_subsection_4b_minimum_submission_period_days": [
+          "73P(4)(b)"
+        ],
+        "ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days": [
+          "73P(4)(c)"
+        ],
+        "ndis_act_s73p_subsection_7_decision_notice_deadline_days": [
+          "73P(7)"
         ]
       }
     },
@@ -1599,6 +1795,147 @@
         ],
         "corporations_reg_1_0_02aa_maximum_notice_days": [
           "1.0.02AA(2)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "extractor_version": 5,
+      "provisions": {
+        "3A": {
+          "provision_key": "v3:46172abb424d9ed5d7b4701a9d32146cfb11ff5529bcb239c17bf568f7b3e93c",
+          "text_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+          "passages": {
+            "3A(1)": {
+              "start": 55,
+              "end": 371,
+              "sha256": "ad24ba369d59935480d8cbce609cc8560685b8323ce9c5f51ce72c7c8b569eb5"
+            },
+            "3A(2)": {
+              "start": 372,
+              "end": 1100,
+              "sha256": "9fa104e28909a4a1c36c238ebddb59617e113bc2046d6b7c7d7fbb454810e714"
+            },
+            "3A(3)": {
+              "start": 1101,
+              "end": 1230,
+              "sha256": "399ccb8cc0db25e4eea2f526f1afcea438d64035a617940abdab05189ad386aa"
+            },
+            "3A(4)": {
+              "start": 1231,
+              "end": 1353,
+              "sha256": "246c0f9beb2fd03a1c27f9ba8e7911237d6d66c4e1aa6f8295d4754efd428616"
+            },
+            "3A(5)": {
+              "start": 1354,
+              "end": 1950,
+              "sha256": "bb6362a878ccd63f2a2b435c58d7619fde5a9859d2002c78673190b5f18be219"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "migration_3a_default_reading_down": [
+          "3A(1)",
+          "3A(3)"
+        ],
+        "migration_3a_conditional_intention_exception": [
+          "3A(2)"
+        ],
+        "migration_3a_substantial_difference_exception": [
+          "3A(2)"
+        ],
+        "migration_3a_valid_application_excluded": [
+          "3A(2)",
+          "3A(3)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "extractor_version": 5,
+      "provisions": {
+        "3": {
+          "provision_key": "v3:e974e34ee25105ba3a23b0306b4a4a5691b063d25947ba6111a63f62309ca179",
+          "text_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+          "passages": {
+            "3": {
+              "start": 0,
+              "end": 2297,
+              "sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220"
+            },
+            "3(a)": {
+              "start": 218,
+              "end": 521,
+              "sha256": "30477e3a599dc6069b3cd7c657134fa21d2443b8772cd5ae4953e700a16ae331"
+            },
+            "3(b)": {
+              "start": 522,
+              "end": 716,
+              "sha256": "f5a7752564abe035735889e15ab3df8ee5ee14418f4ddcb20b5d973499c43168"
+            },
+            "3(c)": {
+              "start": 717,
+              "end": 1010,
+              "sha256": "1b73f57a803335f911192e189a3a7b0939b48397d5dceda5d9a0c75c95d3e587"
+            },
+            "3(ca)": {
+              "start": 1011,
+              "end": 1180,
+              "sha256": "c96c9747f9ef68745072a61fb4a255cf81a3187c140fbcb0edc039a2e416883c"
+            },
+            "3(caa)": {
+              "start": 1181,
+              "end": 1429,
+              "sha256": "8241f34aa82146b6e91e347d2b061de0814012e0b8fd86c4508921103a2049f9"
+            },
+            "3(cb)": {
+              "start": 1430,
+              "end": 1520,
+              "sha256": "ce2805d44e3f95690e721498873b3bc451d6af0ca2a65f0d6ad94f1e34727f72"
+            },
+            "3(d)": {
+              "start": 1521,
+              "end": 1646,
+              "sha256": "535391be9614f5617155c5e455fd662295c0a5357678804d6917dc5e5fd283ac"
+            },
+            "3(e)": {
+              "start": 1647,
+              "end": 2004,
+              "sha256": "7aba05e0497ee92302b74d4f0e2e7bc6213b66c897b845f53dd84d6e97bbd18d"
+            },
+            "3(f)": {
+              "start": 2005,
+              "end": 2213,
+              "sha256": "62d1719c9628ac2ae69036ba08f59a7823036f6a9a421dfd4d8feac56d25c660"
+            },
+            "3(g)": {
+              "start": 2214,
+              "end": 2297,
+              "sha256": "af38632a3abbe9ac02bebc581250dcb75e6281345a9826aaec401747fc27d11b"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "fair_work_3_overarching_object": [
+          "3",
+          "3(a)",
+          "3(b)",
+          "3(c)",
+          "3(ca)",
+          "3(caa)",
+          "3(cb)",
+          "3(d)",
+          "3(e)",
+          "3(f)",
+          "3(g)"
         ]
       }
     }

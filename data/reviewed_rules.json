@@ -51747,7 +51747,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_revokes_under_subsection_1",
@@ -51801,7 +51801,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs."
+      "review_note": "Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_2_mandatory_considerations",
@@ -51811,7 +51811,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_decides_whether_to_revoke_under_subsection_1",
@@ -51849,7 +51849,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant."
+      "review_note": "Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_3_provider_request_route",
@@ -51859,7 +51859,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_revokes_under_subsection_3",
@@ -51889,7 +51889,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request."
+      "review_note": "Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_4_prior_notice_and_submission_period",
@@ -51899,7 +51899,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_decides_whether_to_revoke_under_subsection_1",
@@ -51945,7 +51945,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route."
+      "review_note": "Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_4c_no_submission_earliest_effect",
@@ -51955,7 +51955,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_revokes_under_subsection_1",
@@ -51993,7 +51993,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing."
+      "review_note": "Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_5_consider_timely_submissions",
@@ -52003,7 +52003,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_decides_whether_to_revoke_under_subsection_1",
@@ -52031,7 +52031,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period."
+      "review_note": "Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_6_written_decision_notice",
@@ -52041,7 +52041,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "commissioner_makes_a_decision_under_section_73p",
@@ -52059,7 +52059,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section."
+      "review_note": "Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke",
@@ -52069,7 +52069,7 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "boolean_inputs": [
         "subsection_1_revocation_process_is_subject_to_final_notice_deadline",
@@ -52091,7 +52091,7 @@
           }
         ]
       },
-      "review_note": "Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route."
+      "review_note": "Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_4b_minimum_submission_period_days",
@@ -52101,11 +52101,11 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "value": 28,
       "unit": "days",
-      "review_note": "Records the minimum 28-day period for written submissions in s 73P(4)(b)."
+      "review_note": "Records the minimum 28-day period for written submissions in s 73P(4)(b). The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days",
@@ -52115,11 +52115,11 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "value": 7,
       "unit": "days",
-      "review_note": "Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made."
+      "review_note": "Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made. The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s73p_subsection_7_decision_notice_deadline_days",
@@ -52129,11 +52129,11 @@
       "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
       "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
       "extractor_version": 5,
-      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "excerpt_sha256": "6459078dd4790f6239d3c2d7997c24c26f34fc2bc75be3352f0ae61d5ecaacbd",
       "reviewed_on": "2026-12-16",
       "value": 28,
       "unit": "days",
-      "review_note": "Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7)."
+      "review_note": "Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7). The complete provision was rechecked after replacing the earlier 3,000-character excerpt digest."
     },
     {
       "id": "ndis_act_s74_subsection_1_child_actor_authority",
@@ -56883,6 +56883,210 @@
       "value": 7,
       "unit": "days",
       "review_note": "The prior notice period under subregulation (2) is no more than seven days."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-act-1958",
+      "provision": "3A",
+      "locator": "Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (1)",
+      "provision_key": "v3:46172abb424d9ed5d7b4701a9d32146cfb11ff5529bcb239c17bf568f7b3e93c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_3a_default_reading_down",
+      "boolean_inputs": [
+        "contrary_intention",
+        "invalid_application",
+        "at_least_one_valid_application"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "contrary_intention"
+            }
+          },
+          {
+            "var": "invalid_application"
+          },
+          {
+            "var": "at_least_one_valid_application"
+          }
+        ]
+      },
+      "review_note": "Default intention under (1) requires an invalid and a valid application and no contrary intention. Subsection (2) can displace a particular valid application."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-act-1958",
+      "provision": "3A",
+      "locator": "Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2)",
+      "provision_key": "v3:46172abb424d9ed5d7b4701a9d32146cfb11ff5529bcb239c17bf568f7b3e93c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_3a_conditional_intention_exception",
+      "boolean_inputs": [
+        "clear_from_context_and_purpose",
+        "intended_only_if_invalid_application_within_power"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clear_from_context_and_purpose"
+          },
+          {
+            "var": "intended_only_if_invalid_application_within_power"
+          }
+        ]
+      },
+      "review_note": "The intention must be clear apart from this section, taking account of context and purpose. The condition may concern every invalid application or a particular one."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-act-1958",
+      "provision": "3A",
+      "locator": "Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2)",
+      "provision_key": "v3:46172abb424d9ed5d7b4701a9d32146cfb11ff5529bcb239c17bf568f7b3e93c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_3a_substantial_difference_exception",
+      "boolean_inputs": [
+        "operation_differs_substantially_from_all_invalid_applications_within_power",
+        "particular_application_is_valid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operation_differs_substantially_from_all_invalid_applications_within_power"
+          },
+          {
+            "var": "particular_application_is_valid"
+          }
+        ]
+      },
+      "review_note": "Compares actual operation for the valid application with hypothetical operation if every invalid application were within power."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-act-1958",
+      "provision": "3A",
+      "locator": "Part 1 — Preliminary / section 3A Act not to apply so as to exceed Commonwealth power / subsection (2)",
+      "provision_key": "v3:46172abb424d9ed5d7b4701a9d32146cfb11ff5529bcb239c17bf568f7b3e93c",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_3a_valid_application_excluded",
+      "boolean_inputs": [
+        "particular_application_is_valid",
+        "conditional_intention_exception",
+        "substantial_difference_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particular_application_is_valid"
+          },
+          {
+            "or": [
+              {
+                "var": "conditional_intention_exception"
+              },
+              {
+                "var": "substantial_difference_exception"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes the particular valid application if either exception applies. Constitutional and interpretive findings are inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "4",
+      "locator": "Chapter 1 — Introduction / Part 2 — Objects and principles / section 4 General principles guiding actions under this Act / subsection (17)",
+      "provision_key": "v3:bd3dc17ac697df911e56fad47581e4901b529f5ccedab384988aa28c47bc6157",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_4_17_intended_actor_scope",
+      "boolean_inputs": [
+        "actor_is_named_or_other_person_or_body",
+        "function_or_power_under_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actor_is_named_or_other_person_or_body"
+          },
+          {
+            "var": "function_or_power_under_act"
+          }
+        ]
+      },
+      "review_note": "The stated parliamentary intention covers the listed actors and any other person or body performing functions or exercising powers under the Act."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "4",
+      "locator": "Chapter 1 — Introduction / Part 2 — Objects and principles / section 4 General principles guiding actions under this Act / subsection (17)",
+      "provision_key": "v3:bd3dc17ac697df911e56fad47581e4901b529f5ccedab384988aa28c47bc6157",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_4_17_intended_manner",
+      "boolean_inputs": [
+        "within_intended_actor_scope",
+        "in_accordance_with_principles",
+        "regard_to_financial_sustainability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "within_intended_actor_scope"
+          },
+          {
+            "var": "in_accordance_with_principles"
+          },
+          {
+            "var": "regard_to_financial_sustainability"
+          }
+        ]
+      },
+      "review_note": "Models the stated intended manner for in-scope functions and powers. Having regard to the need for financial sustainability is a consideration, not an automatic veto or an independently established enforceability rule."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "3",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 2 — Object of this Act / section 3 Object of this Act",
+      "provision_key": "v3:e974e34ee25105ba3a23b0306b4a4a5691b063d25947ba6111a63f62309ca179",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_3_overarching_object",
+      "boolean_inputs": [
+        "balanced_framework_for_cooperative_productive_relations",
+        "promotes_national_economic_prosperity",
+        "promotes_social_inclusion_for_all_australians"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "balanced_framework_for_cooperative_productive_relations"
+          },
+          {
+            "var": "promotes_national_economic_prosperity"
+          },
+          {
+            "var": "promotes_social_inclusion_for_all_australians"
+          }
+        ]
+      },
+      "review_note": "Represents the stated overarching object, with its specified means in paragraphs (a) to (g), including inserted paragraphs. This is not a test of entitlement or liability."
     }
   ]
 }

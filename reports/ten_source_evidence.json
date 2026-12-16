@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-16T06:38:34.915521+00:00",
+  "created_at_utc": "2026-12-16T06:53:09.607965+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "0820b228d82092e65b98274371faf4bf6de67b15f846e8e33b87b273eb26a485",
+  "ledger_sha256": "4ee8ca0344331ae5881631e499f95f5e086effbfd71495317ca93744dec46171",
   "sources": [
     {
       "key": "governor-general-act-1974",
@@ -15,7 +15,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 542.5,
+        "analysis_ms": 539.09,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -28,6 +28,7 @@
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
       "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [
         "governor_general_section_4aa_1_scope"
       ],
@@ -183,7 +184,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 86.12,
+        "analysis_ms": 84.61,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -196,6 +197,7 @@
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
       "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [
@@ -348,7 +350,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 27.24,
+        "analysis_ms": 26.79,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -361,6 +363,7 @@
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
       "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [
         "ndis_supports_rules_section_5_1_exclusions"
       ],
@@ -512,7 +515,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 253.66,
+        "analysis_ms": 239.69,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -524,7 +527,11 @@
       "excerpt_chars": 4079,
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
-      "reviewed_rules_with_same_excerpt_hash": [],
+      "reviewed_rules_with_same_excerpt_hash": [
+        "ndis_4_17_intended_actor_scope",
+        "ndis_4_17_intended_manner"
+      ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -674,7 +681,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 709.3,
+        "analysis_ms": 718.13,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -686,7 +693,13 @@
       "excerpt_chars": 1950,
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
-      "reviewed_rules_with_same_excerpt_hash": [],
+      "reviewed_rules_with_same_excerpt_hash": [
+        "migration_3a_default_reading_down",
+        "migration_3a_conditional_intention_exception",
+        "migration_3a_substantial_difference_exception",
+        "migration_3a_valid_application_excluded"
+      ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -836,7 +849,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1686.94,
+        "analysis_ms": 1659.86,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -858,6 +871,7 @@
         "migration_reg_1_04_subreg_2_nature_of_adoption",
         "migration_reg_1_04_adoptee_age_limit_years"
       ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -1007,7 +1021,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2474.25,
+        "analysis_ms": 2543.35,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1027,6 +1041,7 @@
         "corporations_act_s5a_subsection_4_regulated_binding_limit",
         "corporations_act_s5a_subsection_5_penalty_and_prosecution_limit"
       ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -1176,7 +1191,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 964.77,
+        "analysis_ms": 997.77,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1193,6 +1208,7 @@
         "corporations_reg_1_0_02aa_subreg_2_prior_notice",
         "corporations_reg_1_0_02aa_maximum_notice_days"
       ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -1342,7 +1358,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 802.81,
+        "analysis_ms": 813.54,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1355,6 +1371,13 @@
       "excerpt_truncated": false,
       "campaign_pin_matches": true,
       "reviewed_rules_with_same_excerpt_hash": [],
+      "boundary_normalized_match": {
+        "removed_next_heading": "Division 3 — Guide to this Act",
+        "provision_sha256": "0cce369031e7d73457bd792eca74273a6afa9881add1903e0805ed63a6bdc220",
+        "reviewed_rule_ids": [
+          "fair_work_3_overarching_object"
+        ]
+      },
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -1504,7 +1527,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4102.28,
+        "analysis_ms": 4043.45,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1519,6 +1542,7 @@
       "reviewed_rules_with_same_excerpt_hash": [
         "income_tax_assessment_act_1997_section_6_5_scope"
       ],
+      "boundary_normalized_match": null,
       "related_rules_in_same_section": [],
       "missing_generated_definitions": [],
       "pilot_theorems": [],
@@ -1664,8 +1688,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.391,
-      "output": "Build completed successfully (40 jobs).\n"
+      "elapsed_seconds": 0.394,
+      "output": "Build completed successfully (44 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1673,8 +1697,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 2.641,
-      "output": "Audited 12841 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1129 theorem(s)\n  Quot.sound: 2263 theorem(s)\n  propext: 5671 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 2.612,
+      "output": "Audited 12922 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1136 theorem(s)\n  Quot.sound: 2277 theorem(s)\n  propext: 5712 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

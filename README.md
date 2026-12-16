@@ -40,6 +40,8 @@ increment in [`docs/SECTION_15AA.md`](docs/SECTION_15AA.md). The ten-document
 benchmark plan and outcomes are tracked in [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 Three additional source-reviewed benchmark samples are documented in
 [`docs/BENCHMARK_SAMPLES.md`](docs/BENCHMARK_SAMPLES.md).
+The next three samples, clause catalogues and source verification repair are
+documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The generator that emits pinned Lean snapshots, and the local proposal and
 reviewed-rule workflow, are described in
 [`docs/GENERATED_MODELS.md`](docs/GENERATED_MODELS.md).

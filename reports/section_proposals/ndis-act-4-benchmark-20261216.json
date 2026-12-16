@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-16T06:41:38.294979+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": true
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 12000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "4",
+      "title": "General principles guiding actions under this Act",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "excerpt_chars": 4079,
+      "source_section_chars": 4079,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:bd3dc17ac697df911e56fad47581e4901b529f5ccedab384988aa28c47bc6157",
+      "locator": "Chapter 1 — Introduction / Part 2 — Objects and principles / section 4 General principles guiding actions under this Act",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 4, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:bd3dc17ac697df911e56fad47581e4901b529f5ccedab384988aa28c47bc6157",
+        "text_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "4 General principles guiding actions under this Act\n(1) People with disability have the same right as other members of Australian society to realise their potential for physical, social, emotional and intellectual development.\n(2) People with disability should be supported to participate in and contribute to social and economic life.\n(3) People with disability and their families and carers should have certainty that people with disability will receive the care and support they need over their lifetime.\n(4) People with disability should be supported to exercise choice, including in relation to taking reasonable risks, in the pursuit of their goals and the planning and delivery of their supports.\n(5) People with disability should be supported to receive reasonable and necessary supports, including early intervention supports.\n(6) People with disability have the same right as other members of Australian society to respect for their worth and dignity and to live free from abuse, neglect and exploitation.\n(7) People with disability have the same right as other members of Australian society to pursue any grievance.\n(8) People with disability have the same right as other members of Australian society to be able to determine their own best interests, including the right to exercise choice and control, and to engage as equal partners in decisions that will affect their lives.\n(9) People with disability should be supported in all their dealings and communications with the Agency and the Commission so that their capacity to exercise choice and control is maximised in a way that is appropriate to their circumstances and cultural needs.\n(9A) People with disability are central to the National Disability Insurance Scheme and should be included in a co ‑ design capacity.\n(10) People with disability should have their privacy and dignity respected.\n(11) Reasonable and necessary supports for people with disability should:\n(a) support people with disability to pursue their goals and maximise their independence; and\n(b) support people with disability to live independently and to be included in the community as fully participating citizens; and\n(c) develop and support the capacity of people with disability to undertake activities that enable them to participate in the community and in employment.\n(12) The role of families, carers and other significant persons in the lives of people with disability is to be acknowledged and respected.\n(12A) The relationship between people with disability and their families and carers is to be recognised and respected.\n(13) The role of advocacy in representing the interests of people with disability is to be acknowledged and respected, recognising that advocacy supports people with disability by:\n(a) promoting their independence and social and economic participation; and\n(b) promoting choice and control in the pursuit of their goals and the planning and delivery of their supports; and\n(c) maximising independent lifestyles of people with disability and their full inclusion in the community.\n(14) People with disability should be supported to receive supports outside the National Disability Insurance Scheme, and be assisted to coordinate these supports with the supports provided under the National Disability Insurance Scheme.\n(15) In exercising their right to choice and control, people with disability require access to a diverse and sustainable market for disability supports in which innovation, quality, continuous improvement, contemporary best practice and effectiveness in the provision of those supports is promoted.\n(16) Positive personal and social development of people with disability, including children and young people, is to be promoted.\n(17) It is the intention of the Parliament that the Ministerial Council, the Minister, the Board, the CEO, the Commissioner and any other person or body is to perform functions and exercise powers under this Act in accordance with these principles, having regard to the need to ensure the financial sustainability of the National Disability Insurance Scheme."
+      },
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1820.16,
+      "load_duration_ns": 126127897,
+      "total_duration_ns": 1819536408,
+      "prompt_tokens": 1055,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 222542000,
+      "generated_tokens": 152,
+      "eval_duration_ns": 1421846000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 4\"],\n  \"conditions\": [\"Rights of people with disability are equal to other Australians\", \"Supports must be reasonable and necessary\"],\n  \"consequence\": [\"Guidance for actions under the Act\", \"Promotion of independence and inclusion\"],\n  \"exceptions_or_limits\": [\"No specific exceptions mentioned\", \"No limits on rights explicitly stated\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined\", \"'Financial sustainability' not elaborated\"],\n  \"lean_model_sketch\": \"The Act establishes principles ensuring equality, support, and choice for people with disability, guiding all actions under the scheme without specifying enforcement mechanisms or exceptions.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1820.16,
+          "prompt_tokens": 1055,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 222542000,
+          "generated_tokens": 152,
+          "eval_duration_ns": 1421846000,
+          "load_duration_ns": 126127897,
+          "total_duration_ns": 1819536408,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 4\"],\n  \"conditions\": [\"Rights of people with disability are equal to other Australians\", \"Supports must be reasonable and necessary\"],\n  \"consequence\": [\"Guidance for actions under the Act\", \"Promotion of independence and inclusion\"],\n  \"exceptions_or_limits\": [\"No specific exceptions mentioned\", \"No limits on rights explicitly stated\"],\n  \"unresolved_terms\": [\"'Reasonable and necessary supports' not defined\", \"'Financial sustainability' not elaborated\"],\n  \"lean_model_sketch\": \"The Act establishes principles ensuring equality, support, and choice for people with disability, guiding all actions under the scheme without specifying enforcement mechanisms or exceptions.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1055,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 152,
+    "prompt_eval_duration_ns_total": 222542000,
+    "eval_duration_ns_total": 1421846000,
+    "model_elapsed_ms_total": 1820.16,
+    "wall_elapsed_ms": 1820.26,
+    "wall_elapsed_ms_total": 1820.26
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "Source passages use normalized extractor text and carry attribution."
+  ]
+}

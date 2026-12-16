@@ -1,23 +1,35 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the three additional Commonwealth benchmark samples
+**Prepared:** 16 December 2026, after the reading-down and statutory principles review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,207 source-reviewed
-Commonwealth rule records across 322 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,214 source-reviewed
+Commonwealth rule records across 325 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,125 Boolean truth tables. Lean's kernel checks 1,124
-exhaustive tables over 71,192 rows. The 15-input Migration Act section 46
+The generator checks 1,132 Boolean truth tables. Lean's kernel checks 1,131
+exhaustive tables over 71,236 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 103,960 assignments. Each table has at least one
+Together the tables cover 104,004 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Migration Act 3A now tests the default reading-down intention and both
+exceptions. Its composed checks distinguish a conditional intention from a
+substantial difference in operation. Constitutional validity and contrary
+intention remain supplied judgments. NDIS Act 4(17) records the scope and
+intended manner of exercising functions and powers, including regard to
+financial sustainability. Fair Work Act 3 records the overarching object.
+The accompanying catalogues distinguish source clauses without deciding
+whether an individual action meets the principles. No contradiction was found
+in these encoded combinations. Full-source verification also corrected eleven
+NDIS 73P records previously bound to a 3,000-character excerpt.
+See [the follow-up](../docs/BENCHMARK_ROUND2.md).
+
 The new Migration Regulations 1.04 models check the age boundary and the
 separate adoption routes, including both Minister-satisfaction conditions for
 other arrangements. Corporations Act 5A checks the different Crown binding

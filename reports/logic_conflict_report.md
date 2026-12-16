@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot after NDIS Act section 45A
+**Prepared:** 16 December 2026; current snapshot after NDIS Act sections 46A and 46B
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 841 source-reviewed
-Commonwealth rule records across 253 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 852 source-reviewed
+Commonwealth rule records across 256 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 802 predicates, Lean's kernel checks 801 exhaustive truth tables over
-61,604 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 813 predicates, Lean's kernel checks 812 exhaustive truth tables over
+61,728 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 94,372 assignments. Each predicate has at least one
+Together the tables cover 94,496 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -65,9 +65,9 @@ default. Section 44 adds four formulas over 104 assignments for the distinct
 participant, registered-provider, and plan-nominee applicability conditions.
 Its Qwen3 8B proposal used 1,135 prompt and 141 generated tokens in 1.761
 seconds, but collapsed the separate grounds into a broad prohibition; source
-review preserved the subsection-specific triggers. The NDIS Rules criteria,
-section 46 details, and downstream section 43 effects remain outside this
-slice. Section 45 adds eleven formulas over 896 assignments for payee and
+review preserved the subsection-specific triggers. The NDIS Rules criteria
+and downstream section 43 effects remain outside this slice. Section 45 adds
+eleven formulas over 896 assignments for payee and
 payment manner, the conditional bank-account rule, information-request
 deadlines and extensions, payment limits, and exceptions. Its Qwen3 8B draft
 treated 14 days as a fixed response period and omitted the privacy, extension,
@@ -80,9 +80,23 @@ used 834 prompt and 167 generated tokens in 1.909 seconds; source review added
 the claimant routes, shorter Rules deadlines, required information, and
 withdrawal terms omitted from the draft. A Lean witness checks both authorized
 claimant routes, ordinary and discretionary claim pathways, and the withdrawal
-effect. Local source and full-provision hashes regenerated all 841 records;
-the 38-job build passed and the axiom audit checked 9,323 public theorem
-declarations. This is an individual-rule sanity
+effect. Section 46 adds seven formulas over 72 assignments for subsection
+(1)'s spending constraint and the separate subsection (1A) and (1B)
+payment-deeming routes and consequences. Its complete 2,831-character source
+excerpt was not truncated. Qwen3 8B used 960 prompt and 154 generated tokens in
+1.794 seconds; source review added both deeming triggers, actor distinctions,
+payee-neutral payment conditions, and the separate non-NDIS-support and
+plan-noncompliance effects omitted by the draft. Lean witnesses check both
+routes, concurrent effects, and the amount-equals-payment consequence.
+Sections 46A and 46B add four formulas over 52 assignments: section 46A's
+inalienability bar with an explicit Chapter 7 Part 1 displacement input, and
+section 46B's account bar, discretionary exception conditions, and composed
+bar after the exception. The two Qwen3 8B proposals used 870 prompt and 305
+generated tokens in 3.212 seconds total; source review made the Chapter 7
+qualification explicit and distinguished permission from obligation. Local
+source and full-provision hashes regenerated all 852 records; the 38-job build
+passed and the axiom audit checked 9,439 public theorem declarations. This is
+an individual-rule sanity
 check plus selected compatibility witnesses. The section 42 witness shows
 that managing Agency funding can coexist with specifying the Agency as manager
 for the plan. The section 43 witnesses check that an Agency request and its
@@ -91,6 +105,9 @@ request triggers the whole-Agency default. A separate section 40A-to-section
 41 witness shows that suspension of the supports statement can coexist with the
 plan remaining in effect. These do not prove pairwise consistency across all
 encoded provisions or find conflicts in laws that remain unmodeled.
+No proven logic conflict emerged from the individual predicates and selected
+witness combinations examined; an exhaustive cross-provision conflict search
+remains open.
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel
@@ -1349,6 +1366,17 @@ theorems are Lean-checked.
 | Income Tax Assessment Act section 8-10 no-double-deduction selection | 8 | 3 | 5 |
 | Income Tax Assessment Act section 25-10 repair deduction scope | 32 | 3 | 29 |
 | NDIS Act section 34 criteria | 128 | 1 | 127 |
+| NDIS Act section 46(1) spending constraint | 8 | 5 | 3 |
+| NDIS Act section 46(1A) deeming trigger | 16 | 3 | 13 |
+| NDIS Act section 46(1A)(e) deemed non-NDIS spending | 8 | 1 | 7 |
+| NDIS Act section 46(1A)(f) deemed plan noncompliance | 8 | 1 | 7 |
+| NDIS Act section 46(1B) deeming trigger | 16 | 3 | 13 |
+| NDIS Act section 46(1B)(e) deemed non-NDIS spending | 8 | 1 | 7 |
+| NDIS Act section 46(1B)(f) deemed plan noncompliance | 8 | 1 | 7 |
+| NDIS Act section 46A(1) inalienability bar with Chapter 7 displacement input | 8 | 1 | 7 |
+| NDIS Act section 46B(1) garnishee-order bar | 4 | 1 | 3 |
+| NDIS Act section 46B(2) discretionary exception conditions | 32 | 1 | 31 |
+| NDIS Act section 46B(1) bar after subsection (2) exception | 8 | 1 | 7 |
 | NDIS Supports Rules section 5.1 exclusion predicate | 16 | 15 | 1 |
 | Corporations Act section 1041H scope | 32 | 1 | 31 |
 | Corporations Act section 530(a) liquidator authority | 8 | 1 | 7 |

@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-15T23:55:21.727921+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 5000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "46",
+      "title": "Acquittal of NDIS amounts",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "excerpt_chars": 2831,
+      "source_section_chars": 2831,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1794.32,
+      "load_duration_ns": 135438788,
+      "total_duration_ns": 1793682316,
+      "prompt_tokens": 960,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 188102000,
+      "generated_tokens": 154,
+      "eval_duration_ns": 1398765000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 46\"],\n  \"conditions\": [\"Money must be spent only on NDIS supports for the participant\", \"Money must be spent in accordance with the participant’s plan\"],\n  \"consequence\": [\"Plan may be varied under section 47A\"], \n  \"exceptions_or_limits\": [\"Compliance may be affected by subsections (1A) and (1B)\"],\n  \"unresolved_terms\": [\"'NDIS supports' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The section mandates that NDIS funds be used exclusively for approved supports and per the participant's plan, with potential plan adjustments if non-compliance occurs.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1794.32,
+          "prompt_tokens": 960,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 188102000,
+          "generated_tokens": 154,
+          "eval_duration_ns": 1398765000,
+          "load_duration_ns": 135438788,
+          "total_duration_ns": 1793682316,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 46\"],\n  \"conditions\": [\"Money must be spent only on NDIS supports for the participant\", \"Money must be spent in accordance with the participant’s plan\"],\n  \"consequence\": [\"Plan may be varied under section 47A\"], \n  \"exceptions_or_limits\": [\"Compliance may be affected by subsections (1A) and (1B)\"],\n  \"unresolved_terms\": [\"'NDIS supports' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"The section mandates that NDIS funds be used exclusively for approved supports and per the participant's plan, with potential plan adjustments if non-compliance occurs.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 960,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 154,
+    "prompt_eval_duration_ns_total": 188102000,
+    "eval_duration_ns_total": 1398765000,
+    "model_elapsed_ms_total": 1794.32,
+    "wall_elapsed_ms": 1794.4,
+    "wall_elapsed_ms_total": 1794.4
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

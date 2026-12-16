@@ -6,7 +6,7 @@ set_option maxRecDepth 10000
 # National Disability Insurance Scheme access and support criteria
 
 Source A: National Disability Insurance Scheme Act 2013, compilation
-C2026C00517, sections 24-34 and selected rules in section 36.
+C2026C00517, sections 24-34 and selected rules in sections 36-46B.
 
 Source B: National Disability Insurance Scheme (Supports for Participants)
 Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
@@ -834,6 +834,49 @@ theorem section_45a_claimant_form_deadline_and_withdrawal_routes_compose :
         true true = true ∧
       ndis_act_section_45a_subsection_7_withdrawal_removes_required_action
         true false = true := by
+  decide
+
+/-- Sections 46(1A)(d) and 46(1B)(d) deem an NDIS amount equal to the Scheme payment. -/
+def section46DeemedNdisAmount (deemingTrigger : Bool) (schemePayment : Nat) : Option Nat :=
+  if deemingTrigger then some schemePayment else none
+
+theorem section_46_deeming_routes_preserve_the_scheme_payment_amount (schemePayment : Nat) :
+    section46DeemedNdisAmount
+      (ndis_act_section_46_subsection_1a_deeming_trigger true false true true)
+      schemePayment = some schemePayment ∧
+    section46DeemedNdisAmount
+      (ndis_act_section_46_subsection_1b_deeming_trigger true true false true)
+      schemePayment = some schemePayment := by
+  constructor <;> rfl
+
+theorem section_46_spending_and_deeming_routes_compose :
+    ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits
+      true true true = true ∧
+    ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits
+      true false true = false ∧
+    ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits
+      true true false = false ∧
+    ndis_act_section_46_subsection_1a_deeming_trigger true false true true = true ∧
+    ndis_act_section_46_subsection_1a_deeming_trigger true true false true = true ∧
+    ndis_act_section_46_subsection_1a_deeming_trigger true true true true = false ∧
+    ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false true = true ∧
+    ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false true = true ∧
+    ndis_act_section_46_subsection_1b_deeming_trigger true false true true = true ∧
+    ndis_act_section_46_subsection_1b_deeming_trigger true true false true = true ∧
+    ndis_act_section_46_subsection_1b_deeming_trigger true true true true = false ∧
+    ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false true = true ∧
+    ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false true = true := by
+  decide
+
+theorem section_46a_46b_protection_and_exception_examples :
+    ndis_act_section_46a_subsection_1_inalienability_bar true true false = true ∧
+    ndis_act_section_46a_subsection_1_inalienability_bar true true true = false ∧
+    ndis_act_section_46a_subsection_1_inalienability_bar false true false = false ∧
+    ndis_act_section_46b_subsection_1_garnishee_order_bar true true = true ∧
+    ndis_act_section_46b_subsection_2_exception_may_authorize_order
+      true true true true true = true ∧
+    ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true true = false ∧
+    ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true := by
   decide
 
 theorem section_33_approval_timing_and_provider_requirements :

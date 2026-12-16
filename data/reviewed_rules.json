@@ -44521,6 +44521,382 @@
           }
         ]
       }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits",
+      "review_note": "Models subsection 46(1) as a compliance constraint, not an affirmative entitlement: when a participant or a person receiving an NDIS amount on the participant’s behalf spends that amount, the support must be an NDIS support for the participant and the spending must accord with the participant’s plan, subject to paragraph (a). The covered-spend input carries the recipient and amount context.",
+      "boolean_inputs": [
+        "covered_recipient_spends_received_ndis_amount",
+        "support_is_ndis_support_for_participant",
+        "spending_is_in_accordance_with_participant_plan"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "covered_recipient_spends_received_ndis_amount"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "support_is_ndis_support_for_participant"
+              },
+              {
+                "var": "spending_is_in_accordance_with_participant_plan"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1a_deeming_trigger",
+      "review_note": "Models the subsection 46(1A) trigger: the participant acquires a support for themself or a support is provided to the participant; either it is not an NDIS support for them or the participant’s plan is not complied with in connection with the acquisition or provision; and a payment is made under the Scheme in relation to that support. The statutory alternative as to whether payment is made to the participant or another person is left unrestricted by the payment input.",
+      "boolean_inputs": [
+        "participant_acquires_support_for_self_or_support_is_provided_to_participant",
+        "support_is_ndis_support_for_participant",
+        "participant_plan_is_complied_with_in_connection_with_support",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_acquires_support_for_self_or_support_is_provided_to_participant"
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "support_is_ndis_support_for_participant"
+                }
+              },
+              {
+                "not": {
+                  "var": "participant_plan_is_complied_with_in_connection_with_support"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1a_deemed_non_ndis_spending",
+      "review_note": "Models paragraph 46(1A)(e): when the participant acquisition/provision route and related Scheme payment exist and the support is not an NDIS support for the participant, the participant is taken for subsection (1) to have spent the money other than on NDIS supports. This implication does not depend on whether paragraph (b)(ii) also applies.",
+      "boolean_inputs": [
+        "participant_acquires_support_for_self_or_support_is_provided_to_participant",
+        "support_is_ndis_support_for_participant",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_acquires_support_for_self_or_support_is_provided_to_participant"
+          },
+          {
+            "not": {
+              "var": "support_is_ndis_support_for_participant"
+            }
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1a_deemed_plan_noncompliance",
+      "review_note": "Models paragraph 46(1A)(f): when the participant acquisition/provision route and related Scheme payment exist and the plan was not complied with in connection with the support, the participant is taken for subsection (1) not to have spent the money in accordance with the plan. This can apply together with paragraph (e).",
+      "boolean_inputs": [
+        "participant_acquires_support_for_self_or_support_is_provided_to_participant",
+        "participant_plan_is_complied_with_in_connection_with_support",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_acquires_support_for_self_or_support_is_provided_to_participant"
+          },
+          {
+            "not": {
+              "var": "participant_plan_is_complied_with_in_connection_with_support"
+            }
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1b_deeming_trigger",
+      "review_note": "Models the subsection 46(1B) trigger for a first person other than the participant who acquires a support for the participant or provides a support to them; either it is not an NDIS support for the participant or the plan is not complied with in connection with that support; and a Scheme payment is made in relation to it. The statute’s alternative payment recipients (the first person or any other person) are unrestricted by the payment input.",
+      "boolean_inputs": [
+        "other_person_acquires_or_provides_support_for_participant",
+        "support_is_ndis_support_for_participant",
+        "participant_plan_is_complied_with_in_connection_with_support",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_person_acquires_or_provides_support_for_participant"
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "support_is_ndis_support_for_participant"
+                }
+              },
+              {
+                "not": {
+                  "var": "participant_plan_is_complied_with_in_connection_with_support"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1b_deemed_non_ndis_spending",
+      "review_note": "Models paragraph 46(1B)(e): where a non-participant first person acquires/provides the support and a related Scheme payment is made, a support that is not an NDIS support for the participant is deemed to have been spent by that first person other than on NDIS supports. Payment may be made to the first person or any other person.",
+      "boolean_inputs": [
+        "other_person_acquires_or_provides_support_for_participant",
+        "support_is_ndis_support_for_participant",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_person_acquires_or_provides_support_for_participant"
+          },
+          {
+            "not": {
+              "var": "support_is_ndis_support_for_participant"
+            }
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "46",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts",
+      "provision_key": "v3:a108495cddc5e960a6083594abbd4c7d92358805d8fc7f97e932c91a42eeb8ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46_subsection_1b_deemed_plan_noncompliance",
+      "review_note": "Models paragraph 46(1B)(f): where a non-participant first person acquires/provides the support and a related Scheme payment is made, failure to comply with the participant’s plan in connection with the support is deemed to be that first person not spending the money in accordance with the plan. This can apply together with paragraph (e).",
+      "boolean_inputs": [
+        "other_person_acquires_or_provides_support_for_participant",
+        "participant_plan_is_complied_with_in_connection_with_support",
+        "scheme_payment_is_made_in_relation_to_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_person_acquires_or_provides_support_for_participant"
+          },
+          {
+            "not": {
+              "var": "participant_plan_is_complied_with_in_connection_with_support"
+            }
+          },
+          {
+            "var": "scheme_payment_is_made_in_relation_to_support"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "extractor_version": 5,
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46a_subsection_1_inalienability_bar",
+      "provision": "46A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46A Protection of NDIS amounts",
+      "provision_key": "v3:e5370acc7dfba50bdfa3321010366b80eb49e16e7f0f120d2be90a62057e839c",
+      "excerpt_sha256": "0e73e619afe0a4912c81704e9afe0a6af0cc7b632e4284eee24da8f466a34c1c",
+      "review_note": "Models subsection 46A(1) as a bar when an NDIS amount would be alienated by sale, assignment, charge, execution, bankruptcy or otherwise. Subsection (2), which makes the section subject to Part 1 of Chapter 7, is an explicit displacement input; a false bar result does not itself authorize the transaction.",
+      "boolean_inputs": [
+        "is_ndis_amount",
+        "action_would_alienate_the_ndis_amount",
+        "part_1_of_chapter_7_displaces_the_bar_for_this_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "is_ndis_amount"
+          },
+          {
+            "var": "action_would_alienate_the_ndis_amount"
+          },
+          {
+            "not": {
+              "var": "part_1_of_chapter_7_displaces_the_bar_for_this_action"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "extractor_version": 5,
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46b_subsection_1_garnishee_order_bar",
+      "provision": "46B",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders",
+      "provision_key": "v3:c8890580d95a0363ea9f05cce78087d1c44a76b05f070ece9ca749efb73f587f",
+      "excerpt_sha256": "cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6",
+      "review_note": "Models subsection 46B(1): the general prohibition applies to a garnishee order for the relevant financial-institution account when one or more NDIS amounts for the participant have been credited to it and the account is kept solely to manage funding under that participant’s plan. The account and order are held in scope by the two inputs.",
+      "boolean_inputs": [
+        "ndis_amount_for_participant_is_credited_to_account",
+        "account_is_kept_solely_for_managing_participant_plan_funding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ndis_amount_for_participant_is_credited_to_account"
+          },
+          {
+            "var": "account_is_kept_solely_for_managing_participant_plan_funding"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "extractor_version": 5,
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46b_subsection_2_exception_may_authorize_order",
+      "provision": "46B",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders",
+      "provision_key": "v3:c8890580d95a0363ea9f05cce78087d1c44a76b05f070ece9ca749efb73f587f",
+      "excerpt_sha256": "cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6",
+      "review_note": "Models subsection 46B(2)’s discretionary exception conditions: the order is in favour of a person; the debt arose because that person provided goods or services in relation to the participant; and those goods or services are supports other than general supports funded under the participant’s plan. A true result means the court may make the order; it does not require the court to do so.",
+      "boolean_inputs": [
+        "order_is_in_favour_of_a_person",
+        "debt_arose_because_that_person_provided_goods_or_services",
+        "goods_or_services_are_in_relation_to_the_participant",
+        "goods_or_services_are_supports_other_than_general_supports",
+        "supports_are_funded_under_the_participant_plan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_is_in_favour_of_a_person"
+          },
+          {
+            "var": "debt_arose_because_that_person_provided_goods_or_services"
+          },
+          {
+            "var": "goods_or_services_are_in_relation_to_the_participant"
+          },
+          {
+            "var": "goods_or_services_are_supports_other_than_general_supports"
+          },
+          {
+            "var": "supports_are_funded_under_the_participant_plan"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "extractor_version": 5,
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_section_46b_subsection_1_garnishee_bar_after_exception",
+      "provision": "46B",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders",
+      "provision_key": "v3:c8890580d95a0363ea9f05cce78087d1c44a76b05f070ece9ca749efb73f587f",
+      "excerpt_sha256": "cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6",
+      "review_note": "Composes subsection 46B(1)’s account trigger with subsection (2)’s exception. The mandatory bar remains only when the protected-account conditions hold and the discretionary exception conditions do not. The exception removes this section’s prohibition but does not compel the court to make an order.",
+      "boolean_inputs": [
+        "ndis_amount_for_participant_is_credited_to_account",
+        "account_is_kept_solely_for_managing_participant_plan_funding",
+        "subsection_2_exception_conditions_are_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ndis_amount_for_participant_is_credited_to_account"
+          },
+          {
+            "var": "account_is_kept_solely_for_managing_participant_plan_funding"
+          },
+          {
+            "not": {
+              "var": "subsection_2_exception_conditions_are_satisfied"
+            }
+          }
+        ]
+      }
     }
   ]
 }

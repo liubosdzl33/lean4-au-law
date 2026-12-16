@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 10:07 AEDT
+## Live status: 16 December 2026, runtime and validation check at 11:15 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -19,7 +19,7 @@ prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
 
-The latest local check at 10:45 AEDT on 16 December 2026 found the proposal
+A local snapshot at 10:45 AEDT on 16 December 2026 found the proposal
 service active with zero restarts. Qwen3 8B remained resident on the RTX 3080
 at 100% GPU placement; utilization was 5% with 7,506 MiB of 10,240 MiB in use.
 The ledger has 841 reviewed records across 253 title-section pairs. NDIS Act
@@ -69,6 +69,40 @@ Commonwealth logic inventory covers 802 predicates and 94,372 assignments:
 one 15-input Migration Act section 46 table is enumerated in Python. Every
 predicate has both satisfying and rejecting assignments. These checks do not
 establish nationwide legal consistency or a real-world conflict-free corpus.
+
+At 11:04 AEDT, the full section 46 proposal and source review added seven
+formulas over 72 assignments for subsection (1)'s spending constraint and the
+two statutory deeming routes in subsections (1A) and (1B). Qwen3 8B processed
+the complete, hash-verified 2,831-character section in 1.794 seconds using 960
+prompt and 154 generated tokens; Ollama reported 0.135 seconds of model-load
+time and did not report cached-token counts. Source review restored the
+participant and non-participant routes, the alternative support/plan failures,
+the payee-neutral payment condition, and the separate deemed-spending effects
+omitted by the draft. A Lean witness checks both routes and the amount-equals-
+payment result. The current ledger has 848 reviewed records across 254
+title-section pairs. Its 809 predicates cover 94,444 assignments: 808 Lean
+truth tables cover 61,676 rows, with the 15-input Migration Act section 46
+table's 32,768 rows enumerated in Python. The 38-job build passed, and the
+axiom audit checked 9,397 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. A fresh runtime check found the
+worker active with zero restarts, Qwen3 resident at 100% GPU placement, and
+RTX 3080 utilization at 0% with 7,506 MiB of 10,240 MiB in use.
+
+At 11:15 AEDT, sections 46A and 46B added four formulas over 52 assignments.
+Qwen3 8B processed the complete 231-character and 771-character excerpts in
+sequence: section 46A used 381 prompt and 135 generated tokens in 1.459
+seconds, and section 46B used 489 prompt and 170 generated tokens in 1.753
+seconds. Ollama reported load durations of 0.133 and 0.127 seconds; cached
+token counts were unavailable. Source review made the Chapter 7 Part 1
+qualification explicit and kept section 46B's exception discretionary. The
+current ledger has 852 reviewed records across 256 title-section pairs and
+813 predicates over 94,496 assignments. Lean checks 812 tables over 61,728
+rows; one 15-input Migration Act section 46 table's 32,768 assignments remain
+Python-enumerated. The 38-job build passed, and the axiom audit checked 9,439
+public theorem declarations without `sorry`, `native_decide`, or unapproved
+project axioms. The worker remains active with zero restarts, Qwen3 resident at
+100% GPU placement, and RTX 3080 utilization at 0% with 7,504 MiB of 10,240
+MiB in use.
 
 The section 72.41-72.42 Qwen3 8B batch used 1,349 prompt and 488 generated
 tokens in 5.022 seconds across two complete, untruncated provisions. Cached

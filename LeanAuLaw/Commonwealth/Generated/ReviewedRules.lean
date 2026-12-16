@@ -19680,6 +19680,246 @@ theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_dep
 theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_rejecting_assignment :
     ndis_act_section_45a_subsection_7_withdrawal_removes_required_action true true = false := rfl
 
+/- Reviewed on 2026-12-16. Models subsection 46(1) as a compliance constraint, not an affirmative entitlement: when a participant or a person receiving an NDIS amount on the participant’s behalf spends that amount, the support must be an NDIS support for the participant and the spending must accord with the participant’s plan, subject to paragraph (a). The covered-spend input carries the recipient and amount context.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits (covered_recipient_spends_received_ndis_amount support_is_ndis_support_for_participant spending_is_in_accordance_with_participant_plan : Bool) : Bool :=
+  ((!covered_recipient_spends_received_ndis_amount) || (support_is_ndis_support_for_participant && spending_is_in_accordance_with_participant_plan))
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_satisfying_assignment :
+    ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits false false false = true := rfl
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_depends_on_covered_recipient_spends_received_ndis_amount :
+    (ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits false false false = true) ∧
+      ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true false false = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_depends_on_support_is_ndis_support_for_participant :
+    (ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true false true = false) ∧
+      ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_depends_on_spending_is_in_accordance_with_participant_plan :
+    (ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true true false = false) ∧
+      ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_rejecting_assignment :
+    ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection 46(1A) trigger: the participant acquires a support for themself or a support is provided to the participant; either it is not an NDIS support for them or the participant’s plan is not complied with in connection with the acquisition or provision; and a payment is made under the Scheme in relation to that support. The statutory alternative as to whether payment is made to the participant or another person is left unrestricted by the payment input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1a_deeming_trigger (participant_acquires_support_for_self_or_support_is_provided_to_participant support_is_ndis_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (participant_acquires_support_for_self_or_support_is_provided_to_participant && scheme_payment_is_made_in_relation_to_support && ((!support_is_ndis_support_for_participant) || (!participant_plan_is_complied_with_in_connection_with_support)))
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_satisfying_assignment :
+    ndis_act_section_46_subsection_1a_deeming_trigger true false false true = true := rfl
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_depends_on_participant_acquires_support_for_self_or_support_is_provided_to_participant :
+    (ndis_act_section_46_subsection_1a_deeming_trigger false false false true = false) ∧
+      ndis_act_section_46_subsection_1a_deeming_trigger true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_depends_on_support_is_ndis_support_for_participant :
+    (ndis_act_section_46_subsection_1a_deeming_trigger true false true true = true) ∧
+      ndis_act_section_46_subsection_1a_deeming_trigger true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_depends_on_participant_plan_is_complied_with_in_connection_with_support :
+    (ndis_act_section_46_subsection_1a_deeming_trigger true true false true = true) ∧
+      ndis_act_section_46_subsection_1a_deeming_trigger true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1a_deeming_trigger true false false false = false) ∧
+      ndis_act_section_46_subsection_1a_deeming_trigger true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_rejecting_assignment :
+    ndis_act_section_46_subsection_1a_deeming_trigger false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models paragraph 46(1A)(e): when the participant acquisition/provision route and related Scheme payment exist and the support is not an NDIS support for the participant, the participant is taken for subsection (1) to have spent the money other than on NDIS supports. This implication does not depend on whether paragraph (b)(ii) also applies.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1a_deemed_non_ndis_spending (participant_acquires_support_for_self_or_support_is_provided_to_participant support_is_ndis_support_for_participant scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (participant_acquires_support_for_self_or_support_is_provided_to_participant && (!support_is_ndis_support_for_participant) && scheme_payment_is_made_in_relation_to_support)
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_satisfying_assignment :
+    ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false true = true := rfl
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_depends_on_participant_acquires_support_for_self_or_support_is_provided_to_participant :
+    (ndis_act_section_46_subsection_1a_deemed_non_ndis_spending false false true = false) ∧
+      ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_depends_on_support_is_ndis_support_for_participant :
+    (ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false true = true) ∧
+      ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false false = false) ∧
+      ndis_act_section_46_subsection_1a_deemed_non_ndis_spending true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_rejecting_assignment :
+    ndis_act_section_46_subsection_1a_deemed_non_ndis_spending false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models paragraph 46(1A)(f): when the participant acquisition/provision route and related Scheme payment exist and the plan was not complied with in connection with the support, the participant is taken for subsection (1) not to have spent the money in accordance with the plan. This can apply together with paragraph (e).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1a_deemed_plan_noncompliance (participant_acquires_support_for_self_or_support_is_provided_to_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (participant_acquires_support_for_self_or_support_is_provided_to_participant && (!participant_plan_is_complied_with_in_connection_with_support) && scheme_payment_is_made_in_relation_to_support)
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_satisfying_assignment :
+    ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false true = true := rfl
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_depends_on_participant_acquires_support_for_self_or_support_is_provided_to_participant :
+    (ndis_act_section_46_subsection_1a_deemed_plan_noncompliance false false true = false) ∧
+      ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_depends_on_participant_plan_is_complied_with_in_connection_with_support :
+    (ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false true = true) ∧
+      ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false false = false) ∧
+      ndis_act_section_46_subsection_1a_deemed_plan_noncompliance true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_rejecting_assignment :
+    ndis_act_section_46_subsection_1a_deemed_plan_noncompliance false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection 46(1B) trigger for a first person other than the participant who acquires a support for the participant or provides a support to them; either it is not an NDIS support for the participant or the plan is not complied with in connection with that support; and a Scheme payment is made in relation to it. The statute’s alternative payment recipients (the first person or any other person) are unrestricted by the payment input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1b_deeming_trigger (other_person_acquires_or_provides_support_for_participant support_is_ndis_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (other_person_acquires_or_provides_support_for_participant && scheme_payment_is_made_in_relation_to_support && ((!support_is_ndis_support_for_participant) || (!participant_plan_is_complied_with_in_connection_with_support)))
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_satisfying_assignment :
+    ndis_act_section_46_subsection_1b_deeming_trigger true false false true = true := rfl
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_depends_on_other_person_acquires_or_provides_support_for_participant :
+    (ndis_act_section_46_subsection_1b_deeming_trigger false false false true = false) ∧
+      ndis_act_section_46_subsection_1b_deeming_trigger true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_depends_on_support_is_ndis_support_for_participant :
+    (ndis_act_section_46_subsection_1b_deeming_trigger true false true true = true) ∧
+      ndis_act_section_46_subsection_1b_deeming_trigger true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_depends_on_participant_plan_is_complied_with_in_connection_with_support :
+    (ndis_act_section_46_subsection_1b_deeming_trigger true true false true = true) ∧
+      ndis_act_section_46_subsection_1b_deeming_trigger true true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1b_deeming_trigger true false false false = false) ∧
+      ndis_act_section_46_subsection_1b_deeming_trigger true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_rejecting_assignment :
+    ndis_act_section_46_subsection_1b_deeming_trigger false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models paragraph 46(1B)(e): where a non-participant first person acquires/provides the support and a related Scheme payment is made, a support that is not an NDIS support for the participant is deemed to have been spent by that first person other than on NDIS supports. Payment may be made to the first person or any other person.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1b_deemed_non_ndis_spending (other_person_acquires_or_provides_support_for_participant support_is_ndis_support_for_participant scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (other_person_acquires_or_provides_support_for_participant && (!support_is_ndis_support_for_participant) && scheme_payment_is_made_in_relation_to_support)
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_satisfying_assignment :
+    ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false true = true := rfl
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_depends_on_other_person_acquires_or_provides_support_for_participant :
+    (ndis_act_section_46_subsection_1b_deemed_non_ndis_spending false false true = false) ∧
+      ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_depends_on_support_is_ndis_support_for_participant :
+    (ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false true = true) ∧
+      ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false false = false) ∧
+      ndis_act_section_46_subsection_1b_deemed_non_ndis_spending true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_rejecting_assignment :
+    ndis_act_section_46_subsection_1b_deemed_non_ndis_spending false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models paragraph 46(1B)(f): where a non-participant first person acquires/provides the support and a related Scheme payment is made, failure to comply with the participant’s plan in connection with the support is deemed to be that first person not spending the money in accordance with the plan. This can apply together with paragraph (e).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46 Acquittal of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d51dc97d58f4fdefcb36d054a341f154cb9aed6252242b134b507b9801f7c29. -/
+def ndis_act_section_46_subsection_1b_deemed_plan_noncompliance (other_person_acquires_or_provides_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support : Bool) : Bool :=
+  (other_person_acquires_or_provides_support_for_participant && (!participant_plan_is_complied_with_in_connection_with_support) && scheme_payment_is_made_in_relation_to_support)
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_satisfying_assignment :
+    ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false true = true := rfl
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_depends_on_other_person_acquires_or_provides_support_for_participant :
+    (ndis_act_section_46_subsection_1b_deemed_plan_noncompliance false false true = false) ∧
+      ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_depends_on_participant_plan_is_complied_with_in_connection_with_support :
+    (ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false true = true) ∧
+      ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_depends_on_scheme_payment_is_made_in_relation_to_support :
+    (ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false false = false) ∧
+      ndis_act_section_46_subsection_1b_deemed_plan_noncompliance true false true = true := by constructor <;> rfl
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_rejecting_assignment :
+    ndis_act_section_46_subsection_1b_deemed_plan_noncompliance false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 46A(1) as a bar when an NDIS amount would be alienated by sale, assignment, charge, execution, bankruptcy or otherwise. Subsection (2), which makes the section subject to Part 1 of Chapter 7, is an explicit displacement input; a false bar result does not itself authorize the transaction.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46A Protection of NDIS amounts.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 0e73e619afe0a4912c81704e9afe0a6af0cc7b632e4284eee24da8f466a34c1c. -/
+def ndis_act_section_46a_subsection_1_inalienability_bar (is_ndis_amount action_would_alienate_the_ndis_amount part_1_of_chapter_7_displaces_the_bar_for_this_action : Bool) : Bool :=
+  (is_ndis_amount && action_would_alienate_the_ndis_amount && (!part_1_of_chapter_7_displaces_the_bar_for_this_action))
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_satisfying_assignment :
+    ndis_act_section_46a_subsection_1_inalienability_bar true true false = true := rfl
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_depends_on_is_ndis_amount :
+    (ndis_act_section_46a_subsection_1_inalienability_bar false true false = false) ∧
+      ndis_act_section_46a_subsection_1_inalienability_bar true true false = true := by constructor <;> rfl
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_depends_on_action_would_alienate_the_ndis_amount :
+    (ndis_act_section_46a_subsection_1_inalienability_bar true false false = false) ∧
+      ndis_act_section_46a_subsection_1_inalienability_bar true true false = true := by constructor <;> rfl
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_depends_on_part_1_of_chapter_7_displaces_the_bar_for_this_action :
+    (ndis_act_section_46a_subsection_1_inalienability_bar true true false = true) ∧
+      ndis_act_section_46a_subsection_1_inalienability_bar true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_rejecting_assignment :
+    ndis_act_section_46a_subsection_1_inalienability_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 46B(1): the general prohibition applies to a garnishee order for the relevant financial-institution account when one or more NDIS amounts for the participant have been credited to it and the account is kept solely to manage funding under that participant’s plan. The account and order are held in scope by the two inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6. -/
+def ndis_act_section_46b_subsection_1_garnishee_order_bar (ndis_amount_for_participant_is_credited_to_account account_is_kept_solely_for_managing_participant_plan_funding : Bool) : Bool :=
+  (ndis_amount_for_participant_is_credited_to_account && account_is_kept_solely_for_managing_participant_plan_funding)
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_satisfying_assignment :
+    ndis_act_section_46b_subsection_1_garnishee_order_bar true true = true := rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_depends_on_ndis_amount_for_participant_is_credited_to_account :
+    (ndis_act_section_46b_subsection_1_garnishee_order_bar false true = false) ∧
+      ndis_act_section_46b_subsection_1_garnishee_order_bar true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_depends_on_account_is_kept_solely_for_managing_participant_plan_funding :
+    (ndis_act_section_46b_subsection_1_garnishee_order_bar true false = false) ∧
+      ndis_act_section_46b_subsection_1_garnishee_order_bar true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_rejecting_assignment :
+    ndis_act_section_46b_subsection_1_garnishee_order_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 46B(2)’s discretionary exception conditions: the order is in favour of a person; the debt arose because that person provided goods or services in relation to the participant; and those goods or services are supports other than general supports funded under the participant’s plan. A true result means the court may make the order; it does not require the court to do so.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6. -/
+def ndis_act_section_46b_subsection_2_exception_may_authorize_order (order_is_in_favour_of_a_person debt_arose_because_that_person_provided_goods_or_services goods_or_services_are_in_relation_to_the_participant goods_or_services_are_supports_other_than_general_supports supports_are_funded_under_the_participant_plan : Bool) : Bool :=
+  (order_is_in_favour_of_a_person && debt_arose_because_that_person_provided_goods_or_services && goods_or_services_are_in_relation_to_the_participant && goods_or_services_are_supports_other_than_general_supports && supports_are_funded_under_the_participant_plan)
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_satisfying_assignment :
+    ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_depends_on_order_is_in_favour_of_a_person :
+    (ndis_act_section_46b_subsection_2_exception_may_authorize_order false true true true true = false) ∧
+      ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_depends_on_debt_arose_because_that_person_provided_goods_or_services :
+    (ndis_act_section_46b_subsection_2_exception_may_authorize_order true false true true true = false) ∧
+      ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_depends_on_goods_or_services_are_in_relation_to_the_participant :
+    (ndis_act_section_46b_subsection_2_exception_may_authorize_order true true false true true = false) ∧
+      ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_depends_on_goods_or_services_are_supports_other_than_general_supports :
+    (ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true false true = false) ∧
+      ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_depends_on_supports_are_funded_under_the_participant_plan :
+    (ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true false = false) ∧
+      ndis_act_section_46b_subsection_2_exception_may_authorize_order true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_rejecting_assignment :
+    ndis_act_section_46b_subsection_2_exception_may_authorize_order false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Composes subsection 46B(1)’s account trigger with subsection (2)’s exception. The mandatory bar remains only when the protected-account conditions hold and the discretionary exception conditions do not. The exception removes this section’s prohibition but does not compel the court to make an order.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 3 — Managing the funding for supports under participants’ plans / section 46B Garnishee orders.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cb387eb6245ec30cc2484dfc7615b04d396fdf0a6daca794360ad2d6cfc684c6. -/
+def ndis_act_section_46b_subsection_1_garnishee_bar_after_exception (ndis_amount_for_participant_is_credited_to_account account_is_kept_solely_for_managing_participant_plan_funding subsection_2_exception_conditions_are_satisfied : Bool) : Bool :=
+  (ndis_amount_for_participant_is_credited_to_account && account_is_kept_solely_for_managing_participant_plan_funding && (!subsection_2_exception_conditions_are_satisfied))
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_satisfying_assignment :
+    ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true := rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_depends_on_ndis_amount_for_participant_is_credited_to_account :
+    (ndis_act_section_46b_subsection_1_garnishee_bar_after_exception false true false = false) ∧
+      ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_depends_on_account_is_kept_solely_for_managing_participant_plan_funding :
+    (ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true false false = false) ∧
+      ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_depends_on_subsection_2_exception_conditions_are_satisfied :
+    (ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true) ∧
+      ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true true = false := by constructor <;> rfl
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_rejecting_assignment :
+    ndis_act_section_46b_subsection_1_garnishee_bar_after_exception false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -29299,6 +29539,138 @@ theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_inp
 theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table_true_count : booleanTrueCount ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table = 3 := by decide
 theorem ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table_false_count : booleanFalseCount ndis_act_section_45a_subsection_7_withdrawal_removes_required_action_truth_table = 1 := by decide
+
+def ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [covered_recipient_spends_received_ndis_amount, support_is_ndis_support_for_participant, spending_is_in_accordance_with_participant_plan] =>
+        ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits covered_recipient_spends_received_ndis_amount support_is_ndis_support_for_participant spending_is_in_accordance_with_participant_plan
+    | _ => false)
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table_row_count : ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table.length = 8 := by simp [ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table = 5 := by decide
+theorem ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1_amount_spending_obeys_support_and_plan_limits_truth_table = 3 := by decide
+
+def ndis_act_section_46_subsection_1a_deeming_trigger_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [participant_acquires_support_for_self_or_support_is_provided_to_participant, support_is_ndis_support_for_participant, participant_plan_is_complied_with_in_connection_with_support, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1a_deeming_trigger participant_acquires_support_for_self_or_support_is_provided_to_participant support_is_ndis_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_truth_table_row_count : ndis_act_section_46_subsection_1a_deeming_trigger_truth_table.length = 16 := by simp [ndis_act_section_46_subsection_1a_deeming_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1a_deeming_trigger_truth_table = 3 := by decide
+theorem ndis_act_section_46_subsection_1a_deeming_trigger_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1a_deeming_trigger_truth_table = 13 := by decide
+
+def ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [participant_acquires_support_for_self_or_support_is_provided_to_participant, support_is_ndis_support_for_participant, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1a_deemed_non_ndis_spending participant_acquires_support_for_self_or_support_is_provided_to_participant support_is_ndis_support_for_participant scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table_row_count : ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table.length = 8 := by simp [ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table = 1 := by decide
+theorem ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1a_deemed_non_ndis_spending_truth_table = 7 := by decide
+
+def ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [participant_acquires_support_for_self_or_support_is_provided_to_participant, participant_plan_is_complied_with_in_connection_with_support, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1a_deemed_plan_noncompliance participant_acquires_support_for_self_or_support_is_provided_to_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table_row_count : ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table.length = 8 := by simp [ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table = 1 := by decide
+theorem ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1a_deemed_plan_noncompliance_truth_table = 7 := by decide
+
+def ndis_act_section_46_subsection_1b_deeming_trigger_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [other_person_acquires_or_provides_support_for_participant, support_is_ndis_support_for_participant, participant_plan_is_complied_with_in_connection_with_support, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1b_deeming_trigger other_person_acquires_or_provides_support_for_participant support_is_ndis_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_truth_table_row_count : ndis_act_section_46_subsection_1b_deeming_trigger_truth_table.length = 16 := by simp [ndis_act_section_46_subsection_1b_deeming_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1b_deeming_trigger_truth_table = 3 := by decide
+theorem ndis_act_section_46_subsection_1b_deeming_trigger_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1b_deeming_trigger_truth_table = 13 := by decide
+
+def ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [other_person_acquires_or_provides_support_for_participant, support_is_ndis_support_for_participant, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1b_deemed_non_ndis_spending other_person_acquires_or_provides_support_for_participant support_is_ndis_support_for_participant scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table_row_count : ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table.length = 8 := by simp [ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table = 1 := by decide
+theorem ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1b_deemed_non_ndis_spending_truth_table = 7 := by decide
+
+def ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [other_person_acquires_or_provides_support_for_participant, participant_plan_is_complied_with_in_connection_with_support, scheme_payment_is_made_in_relation_to_support] =>
+        ndis_act_section_46_subsection_1b_deemed_plan_noncompliance other_person_acquires_or_provides_support_for_participant participant_plan_is_complied_with_in_connection_with_support scheme_payment_is_made_in_relation_to_support
+    | _ => false)
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table_row_count : ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table.length = 8 := by simp [ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table_true_count : booleanTrueCount ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table = 1 := by decide
+theorem ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table_false_count : booleanFalseCount ndis_act_section_46_subsection_1b_deemed_plan_noncompliance_truth_table = 7 := by decide
+
+def ndis_act_section_46a_subsection_1_inalienability_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [is_ndis_amount, action_would_alienate_the_ndis_amount, part_1_of_chapter_7_displaces_the_bar_for_this_action] =>
+        ndis_act_section_46a_subsection_1_inalienability_bar is_ndis_amount action_would_alienate_the_ndis_amount part_1_of_chapter_7_displaces_the_bar_for_this_action
+    | _ => false)
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_truth_table_row_count : ndis_act_section_46a_subsection_1_inalienability_bar_truth_table.length = 8 := by simp [ndis_act_section_46a_subsection_1_inalienability_bar_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_truth_table_true_count : booleanTrueCount ndis_act_section_46a_subsection_1_inalienability_bar_truth_table = 1 := by decide
+theorem ndis_act_section_46a_subsection_1_inalienability_bar_truth_table_false_count : booleanFalseCount ndis_act_section_46a_subsection_1_inalienability_bar_truth_table = 7 := by decide
+
+def ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ndis_amount_for_participant_is_credited_to_account, account_is_kept_solely_for_managing_participant_plan_funding] =>
+        ndis_act_section_46b_subsection_1_garnishee_order_bar ndis_amount_for_participant_is_credited_to_account account_is_kept_solely_for_managing_participant_plan_funding
+    | _ => false)
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table_row_count : ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table.length = 4 := by simp [ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table_true_count : booleanTrueCount ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table = 1 := by decide
+theorem ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table_false_count : booleanFalseCount ndis_act_section_46b_subsection_1_garnishee_order_bar_truth_table = 3 := by decide
+
+def ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [order_is_in_favour_of_a_person, debt_arose_because_that_person_provided_goods_or_services, goods_or_services_are_in_relation_to_the_participant, goods_or_services_are_supports_other_than_general_supports, supports_are_funded_under_the_participant_plan] =>
+        ndis_act_section_46b_subsection_2_exception_may_authorize_order order_is_in_favour_of_a_person debt_arose_because_that_person_provided_goods_or_services goods_or_services_are_in_relation_to_the_participant goods_or_services_are_supports_other_than_general_supports supports_are_funded_under_the_participant_plan
+    | _ => false)
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table_row_count : ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table.length = 32 := by simp [ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table_true_count : booleanTrueCount ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table = 1 := by decide
+theorem ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table_false_count : booleanFalseCount ndis_act_section_46b_subsection_2_exception_may_authorize_order_truth_table = 31 := by decide
+
+def ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ndis_amount_for_participant_is_credited_to_account, account_is_kept_solely_for_managing_participant_plan_funding, subsection_2_exception_conditions_are_satisfied] =>
+        ndis_act_section_46b_subsection_1_garnishee_bar_after_exception ndis_amount_for_participant_is_credited_to_account account_is_kept_solely_for_managing_participant_plan_funding subsection_2_exception_conditions_are_satisfied
+    | _ => false)
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table_row_count : ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table.length = 8 := by simp [ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table, booleanAssignments_length]
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table_true_count : booleanTrueCount ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table = 1 := by decide
+theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table_false_count : booleanFalseCount ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

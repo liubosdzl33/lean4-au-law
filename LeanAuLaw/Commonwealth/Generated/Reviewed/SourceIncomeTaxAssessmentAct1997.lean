@@ -4141,6 +4141,414 @@ theorem tax_res_i2_pre_cgt_depends_on_acquiredBefore19850920 :
 theorem tax_res_i2_pre_cgt_rejecting_assignment :
     tax_res_i2_pre_cgt false = false := rfl
 
+/- Reviewed on 2026-12-17. A 152-E choice and timely replacement acquisition or expenditure require an active asset at period end.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_entry (chose152E acquiredReplacement fourthExpenditure byPeriodEnd activeAtEnd : Bool) : Bool :=
+  (chose152E && (acquiredReplacement || fourthExpenditure) && byPeriodEnd && activeAtEnd)
+theorem tax_roll_j2_entry_satisfying_assignment :
+    tax_roll_j2_entry true false true true true = true := rfl
+theorem tax_roll_j2_entry_depends_on_chose152E :
+    (tax_roll_j2_entry false false true true true = false) ∧
+      tax_roll_j2_entry true false true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_entry_depends_on_acquiredReplacement :
+    (tax_roll_j2_entry true false false true true = false) ∧
+      tax_roll_j2_entry true true false true true = true := by constructor <;> rfl
+theorem tax_roll_j2_entry_depends_on_fourthExpenditure :
+    (tax_roll_j2_entry true false false true true = false) ∧
+      tax_roll_j2_entry true false true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_entry_depends_on_byPeriodEnd :
+    (tax_roll_j2_entry true false true false true = false) ∧
+      tax_roll_j2_entry true false true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_entry_depends_on_activeAtEnd :
+    (tax_roll_j2_entry true false true true false = false) ∧
+      tax_roll_j2_entry true false true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_entry_rejecting_assignment :
+    tax_roll_j2_entry false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A share or trust interest also requires the stakeholder or 90% participation route.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_stakeholder (shareOrTrust stakeholderSelfOrConnected participationAtLeast90 : Bool) : Bool :=
+  ((!shareOrTrust) || stakeholderSelfOrConnected || participationAtLeast90)
+theorem tax_roll_j2_stakeholder_satisfying_assignment :
+    tax_roll_j2_stakeholder false false false = true := rfl
+theorem tax_roll_j2_stakeholder_depends_on_shareOrTrust :
+    (tax_roll_j2_stakeholder false false false = true) ∧
+      tax_roll_j2_stakeholder true false false = false := by constructor <;> rfl
+theorem tax_roll_j2_stakeholder_depends_on_stakeholderSelfOrConnected :
+    (tax_roll_j2_stakeholder true false false = false) ∧
+      tax_roll_j2_stakeholder true true false = true := by constructor <;> rfl
+theorem tax_roll_j2_stakeholder_depends_on_participationAtLeast90 :
+    (tax_roll_j2_stakeholder true false false = false) ∧
+      tax_roll_j2_stakeholder true false true = true := by constructor <;> rfl
+theorem tax_roll_j2_stakeholder_rejecting_assignment :
+    tax_roll_j2_stakeholder true false false = false := rfl
+
+/- Reviewed on 2026-12-17. A change includes stopping active status, becoming trading stock or sole exempt or NANE use.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_change (stopsActive becomesTradingStock solelyExemptOrNane : Bool) : Bool :=
+  (stopsActive || becomesTradingStock || solelyExemptOrNane)
+theorem tax_roll_j2_change_satisfying_assignment :
+    tax_roll_j2_change false false true = true := rfl
+theorem tax_roll_j2_change_depends_on_stopsActive :
+    (tax_roll_j2_change false false false = false) ∧
+      tax_roll_j2_change true false false = true := by constructor <;> rfl
+theorem tax_roll_j2_change_depends_on_becomesTradingStock :
+    (tax_roll_j2_change false false false = false) ∧
+      tax_roll_j2_change false true false = true := by constructor <;> rfl
+theorem tax_roll_j2_change_depends_on_solelyExemptOrNane :
+    (tax_roll_j2_change false false false = false) ∧
+      tax_roll_j2_change false false true = true := by constructor <;> rfl
+theorem tax_roll_j2_change_rejecting_assignment :
+    tax_roll_j2_change false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For shares and trust interests, G3, I1 or loss of the stakeholder condition is also a change.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_share_change (shareOrTrust eventG3 eventI1 stakeholderStops : Bool) : Bool :=
+  (shareOrTrust && (eventG3 || eventI1 || stakeholderStops))
+theorem tax_roll_j2_share_change_satisfying_assignment :
+    tax_roll_j2_share_change true false false true = true := rfl
+theorem tax_roll_j2_share_change_depends_on_shareOrTrust :
+    (tax_roll_j2_share_change false false false true = false) ∧
+      tax_roll_j2_share_change true false false true = true := by constructor <;> rfl
+theorem tax_roll_j2_share_change_depends_on_eventG3 :
+    (tax_roll_j2_share_change true false false false = false) ∧
+      tax_roll_j2_share_change true true false false = true := by constructor <;> rfl
+theorem tax_roll_j2_share_change_depends_on_eventI1 :
+    (tax_roll_j2_share_change true false false false = false) ∧
+      tax_roll_j2_share_change true false true false = true := by constructor <;> rfl
+theorem tax_roll_j2_share_change_depends_on_stakeholderStops :
+    (tax_roll_j2_share_change true false false false = false) ∧
+      tax_roll_j2_share_change true false false true = true := by constructor <;> rfl
+theorem tax_roll_j2_share_change_rejecting_assignment :
+    tax_roll_j2_share_change false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The active-status route is excluded for a share or trust interest stopped solely by value changes in the specified assets.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_active_bar (shareOrTrust stopsActive onlyMarketValueChange assetsHeldAtAcquisitionOrExpenditure : Bool) : Bool :=
+  (shareOrTrust && stopsActive && onlyMarketValueChange && assetsHeldAtAcquisitionOrExpenditure)
+theorem tax_roll_j2_active_bar_satisfying_assignment :
+    tax_roll_j2_active_bar true true true true = true := rfl
+theorem tax_roll_j2_active_bar_depends_on_shareOrTrust :
+    (tax_roll_j2_active_bar false true true true = false) ∧
+      tax_roll_j2_active_bar true true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_active_bar_depends_on_stopsActive :
+    (tax_roll_j2_active_bar true false true true = false) ∧
+      tax_roll_j2_active_bar true true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_active_bar_depends_on_onlyMarketValueChange :
+    (tax_roll_j2_active_bar true true false true = false) ∧
+      tax_roll_j2_active_bar true true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_active_bar_depends_on_assetsHeldAtAcquisitionOrExpenditure :
+    (tax_roll_j2_active_bar true true true false = false) ∧
+      tax_roll_j2_active_bar true true true true = true := by constructor <;> rfl
+theorem tax_roll_j2_active_bar_rejecting_assignment :
+    tax_roll_j2_active_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The qualifying change must occur after the replacement asset period.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215. -/
+def tax_roll_j2_later (changeAfterPeriod qualifyingChange : Bool) : Bool :=
+  (changeAfterPeriod && qualifyingChange)
+theorem tax_roll_j2_later_satisfying_assignment :
+    tax_roll_j2_later true true = true := rfl
+theorem tax_roll_j2_later_depends_on_changeAfterPeriod :
+    (tax_roll_j2_later false true = false) ∧
+      tax_roll_j2_later true true = true := by constructor <;> rfl
+theorem tax_roll_j2_later_depends_on_qualifyingChange :
+    (tax_roll_j2_later true false = false) ∧
+      tax_roll_j2_later true true = true := by constructor <;> rfl
+theorem tax_roll_j2_later_rejecting_assignment :
+    tax_roll_j2_later false false = false := rfl
+
+/- Reviewed on 2026-12-17. The earnout deadline route applies to a disposal with a relevant look-through earnout right.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-190 Replacement asset period / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657. -/
+def tax_roll_period_earnout (disposed lookThroughEarnout : Bool) : Bool :=
+  (disposed && lookThroughEarnout)
+theorem tax_roll_period_earnout_satisfying_assignment :
+    tax_roll_period_earnout true true = true := rfl
+theorem tax_roll_period_earnout_depends_on_disposed :
+    (tax_roll_period_earnout false true = false) ∧
+      tax_roll_period_earnout true true = true := by constructor <;> rfl
+theorem tax_roll_period_earnout_depends_on_lookThroughEarnout :
+    (tax_roll_period_earnout true false = false) ∧
+      tax_roll_period_earnout true true = true := by constructor <;> rfl
+theorem tax_roll_period_earnout_rejecting_assignment :
+    tax_roll_period_earnout false false = false := rfl
+
+/- Reviewed on 2026-12-17. Specified increases in proceeds after the period modify the replacement deadline.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-190 Replacement asset period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657. -/
+def tax_roll_period_modified (proceedsIncreased11645Or11660 afterPeriod : Bool) : Bool :=
+  (proceedsIncreased11645Or11660 && afterPeriod)
+theorem tax_roll_period_modified_satisfying_assignment :
+    tax_roll_period_modified true true = true := rfl
+theorem tax_roll_period_modified_depends_on_proceedsIncreased11645Or11660 :
+    (tax_roll_period_modified false true = false) ∧
+      tax_roll_period_modified true true = true := by constructor <;> rfl
+theorem tax_roll_period_modified_depends_on_afterPeriod :
+    (tax_roll_period_modified true false = false) ∧
+      tax_roll_period_modified true true = true := by constructor <;> rfl
+theorem tax_roll_period_modified_rejecting_assignment :
+    tax_roll_period_modified false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company route requires a 124-N trust disposal and ownership of the asset at the failure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4. -/
+def tax_roll_j4_company (rollover124N trustDisposesAsset toCompany failureToCease companyOwnsAtFailure : Bool) : Bool :=
+  (rollover124N && trustDisposesAsset && toCompany && failureToCease && companyOwnsAtFailure)
+theorem tax_roll_j4_company_satisfying_assignment :
+    tax_roll_j4_company true true true true true = true := rfl
+theorem tax_roll_j4_company_depends_on_rollover124N :
+    (tax_roll_j4_company false true true true true = false) ∧
+      tax_roll_j4_company true true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_company_depends_on_trustDisposesAsset :
+    (tax_roll_j4_company true false true true true = false) ∧
+      tax_roll_j4_company true true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_company_depends_on_toCompany :
+    (tax_roll_j4_company true true false true true = false) ∧
+      tax_roll_j4_company true true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_company_depends_on_failureToCease :
+    (tax_roll_j4_company true true true false true = false) ∧
+      tax_roll_j4_company true true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_company_depends_on_companyOwnsAtFailure :
+    (tax_roll_j4_company true true true true false = false) ∧
+      tax_roll_j4_company true true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_company_rejecting_assignment :
+    tax_roll_j4_company false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The shareholder route requires a 124-N exchange and ownership of the share at the failure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4. -/
+def tax_roll_j4_shareholder (rollover124N shareForTrustInterest failureToCease ownsShareAtFailure : Bool) : Bool :=
+  (rollover124N && shareForTrustInterest && failureToCease && ownsShareAtFailure)
+theorem tax_roll_j4_shareholder_satisfying_assignment :
+    tax_roll_j4_shareholder true true true true = true := rfl
+theorem tax_roll_j4_shareholder_depends_on_rollover124N :
+    (tax_roll_j4_shareholder false true true true = false) ∧
+      tax_roll_j4_shareholder true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_shareholder_depends_on_shareForTrustInterest :
+    (tax_roll_j4_shareholder true false true true = false) ∧
+      tax_roll_j4_shareholder true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_shareholder_depends_on_failureToCease :
+    (tax_roll_j4_shareholder true true false true = false) ∧
+      tax_roll_j4_shareholder true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_shareholder_depends_on_ownsShareAtFailure :
+    (tax_roll_j4_shareholder true true true false = false) ∧
+      tax_roll_j4_shareholder true true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_shareholder_rejecting_assignment :
+    tax_roll_j4_shareholder false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure means missing six months unless outside-control circumstances make that impossible and cessation occurs as soon as practicable afterwards.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4. -/
+def tax_roll_j4_failure (notCeasedWithin6 outsideControlImpossible notPracticableSoonAfter : Bool) : Bool :=
+  (notCeasedWithin6 && ((!outsideControlImpossible) || notPracticableSoonAfter))
+theorem tax_roll_j4_failure_satisfying_assignment :
+    tax_roll_j4_failure true false false = true := rfl
+theorem tax_roll_j4_failure_depends_on_notCeasedWithin6 :
+    (tax_roll_j4_failure false false false = false) ∧
+      tax_roll_j4_failure true false false = true := by constructor <;> rfl
+theorem tax_roll_j4_failure_depends_on_outsideControlImpossible :
+    (tax_roll_j4_failure true false false = true) ∧
+      tax_roll_j4_failure true true false = false := by constructor <;> rfl
+theorem tax_roll_j4_failure_depends_on_notPracticableSoonAfter :
+    (tax_roll_j4_failure true true false = false) ∧
+      tax_roll_j4_failure true true true = true := by constructor <;> rfl
+theorem tax_roll_j4_failure_rejecting_assignment :
+    tax_roll_j4_failure false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude an asset acquired under a restructure before Royal Assent to the 2002 amendment Act.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4. -/
+def tax_roll_j4_bar (restructureBeforeAssent : Bool) : Bool :=
+  restructureBeforeAssent
+theorem tax_roll_j4_bar_satisfying_assignment :
+    tax_roll_j4_bar true = true := rfl
+theorem tax_roll_j4_bar_depends_on_restructureBeforeAssent :
+    (tax_roll_j4_bar false = false) ∧
+      tax_roll_j4_bar true = true := by constructor <;> rfl
+theorem tax_roll_j4_bar_rejecting_assignment :
+    tax_roll_j4_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. J5 applies when the choice was made and neither replacement acquisition nor fourth element expenditure occurred by the deadline.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44. -/
+def tax_roll_j5_no_asset (chose152E acquiredReplacement fourthExpenditure : Bool) : Bool :=
+  (chose152E && (!(acquiredReplacement || fourthExpenditure)))
+theorem tax_roll_j5_no_asset_satisfying_assignment :
+    tax_roll_j5_no_asset true false false = true := rfl
+theorem tax_roll_j5_no_asset_depends_on_chose152E :
+    (tax_roll_j5_no_asset false false false = false) ∧
+      tax_roll_j5_no_asset true false false = true := by constructor <;> rfl
+theorem tax_roll_j5_no_asset_depends_on_acquiredReplacement :
+    (tax_roll_j5_no_asset true false false = true) ∧
+      tax_roll_j5_no_asset true true false = false := by constructor <;> rfl
+theorem tax_roll_j5_no_asset_depends_on_fourthExpenditure :
+    (tax_roll_j5_no_asset true false false = true) ∧
+      tax_roll_j5_no_asset true false true = false := by constructor <;> rfl
+theorem tax_roll_j5_no_asset_rejecting_assignment :
+    tax_roll_j5_no_asset false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The replacement must be active and, for shares or trust interests, satisfy one of the stakeholder routes.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44. -/
+def tax_roll_j5_conditions (active shareOrTrust stakeholderSelfOrConnected participationAtLeast90 : Bool) : Bool :=
+  (active && ((!shareOrTrust) || stakeholderSelfOrConnected || participationAtLeast90))
+theorem tax_roll_j5_conditions_satisfying_assignment :
+    tax_roll_j5_conditions true false false false = true := rfl
+theorem tax_roll_j5_conditions_depends_on_active :
+    (tax_roll_j5_conditions false false false false = false) ∧
+      tax_roll_j5_conditions true false false false = true := by constructor <;> rfl
+theorem tax_roll_j5_conditions_depends_on_shareOrTrust :
+    (tax_roll_j5_conditions true false false false = true) ∧
+      tax_roll_j5_conditions true true false false = false := by constructor <;> rfl
+theorem tax_roll_j5_conditions_depends_on_stakeholderSelfOrConnected :
+    (tax_roll_j5_conditions true true false false = false) ∧
+      tax_roll_j5_conditions true true true false = true := by constructor <;> rfl
+theorem tax_roll_j5_conditions_depends_on_participationAtLeast90 :
+    (tax_roll_j5_conditions true true false false = false) ∧
+      tax_roll_j5_conditions true true false true = true := by constructor <;> rfl
+theorem tax_roll_j5_conditions_rejecting_assignment :
+    tax_roll_j5_conditions false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A replacement that fails the subsection 2 conditions also triggers J5.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44. -/
+def tax_roll_j5_invalid (chose152E replacement existsConditionsMet : Bool) : Bool :=
+  (chose152E && replacement && (!existsConditionsMet))
+theorem tax_roll_j5_invalid_satisfying_assignment :
+    tax_roll_j5_invalid true true false = true := rfl
+theorem tax_roll_j5_invalid_depends_on_chose152E :
+    (tax_roll_j5_invalid false true false = false) ∧
+      tax_roll_j5_invalid true true false = true := by constructor <;> rfl
+theorem tax_roll_j5_invalid_depends_on_replacement :
+    (tax_roll_j5_invalid true false false = false) ∧
+      tax_roll_j5_invalid true true false = true := by constructor <;> rfl
+theorem tax_roll_j5_invalid_depends_on_existsConditionsMet :
+    (tax_roll_j5_invalid true true false = true) ∧
+      tax_roll_j5_invalid true true true = false := by constructor <;> rfl
+theorem tax_roll_j5_invalid_rejecting_assignment :
+    tax_roll_j5_invalid false false false = false := rfl
+
+/- Reviewed on 2026-12-17. J6 requires a choice and timely qualifying active replacement assets, including the share or trust stakeholder condition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98. -/
+def tax_roll_j6_qualifies (chose152E acquiredReplacement fourthExpenditure active shareOrTrust stakeholderSelfOrConnected participationAtLeast90 : Bool) : Bool :=
+  (chose152E && (acquiredReplacement || fourthExpenditure) && active && ((!shareOrTrust) || stakeholderSelfOrConnected || participationAtLeast90))
+theorem tax_roll_j6_qualifies_satisfying_assignment :
+    tax_roll_j6_qualifies true false true true false false false = true := rfl
+theorem tax_roll_j6_qualifies_depends_on_chose152E :
+    (tax_roll_j6_qualifies false false true true false false false = false) ∧
+      tax_roll_j6_qualifies true false true true false false false = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_acquiredReplacement :
+    (tax_roll_j6_qualifies true false false true false false false = false) ∧
+      tax_roll_j6_qualifies true true false true false false false = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_fourthExpenditure :
+    (tax_roll_j6_qualifies true false false true false false false = false) ∧
+      tax_roll_j6_qualifies true false true true false false false = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_active :
+    (tax_roll_j6_qualifies true false true false false false false = false) ∧
+      tax_roll_j6_qualifies true false true true false false false = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_shareOrTrust :
+    (tax_roll_j6_qualifies true false true true false false false = true) ∧
+      tax_roll_j6_qualifies true false true true true false false = false := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_stakeholderSelfOrConnected :
+    (tax_roll_j6_qualifies true false true true true false false = false) ∧
+      tax_roll_j6_qualifies true false true true true true false = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_depends_on_participationAtLeast90 :
+    (tax_roll_j6_qualifies true false true true true false false = false) ∧
+      tax_roll_j6_qualifies true false true true true false true = true := by constructor <;> rfl
+theorem tax_roll_j6_qualifies_rejecting_assignment :
+    tax_roll_j6_qualifies false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The eligible total must be less than the disregarded gain.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98. -/
+def tax_roll_j6_shortfall (amountLessThanDisregarded : Bool) : Bool :=
+  amountLessThanDisregarded
+theorem tax_roll_j6_shortfall_satisfying_assignment :
+    tax_roll_j6_shortfall true = true := rfl
+theorem tax_roll_j6_shortfall_depends_on_amountLessThanDisregarded :
+    (tax_roll_j6_shortfall false = false) ∧
+      tax_roll_j6_shortfall true = true := by constructor <;> rfl
+theorem tax_roll_j6_shortfall_rejecting_assignment :
+    tax_roll_j6_shortfall false = false := rfl
+
+/- Reviewed on 2026-12-17. J6 requires the qualifying replacement route and a strict shortfall against the disregarded gain.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98. -/
+def tax_roll_j6_event (chose152E acquiredReplacement fourthExpenditure active shareOrTrust stakeholderSelfOrConnected participationAtLeast90 amountLessThanDisregarded : Bool) : Bool :=
+  (chose152E && (acquiredReplacement || fourthExpenditure) && active && ((!shareOrTrust) || stakeholderSelfOrConnected || participationAtLeast90) && amountLessThanDisregarded)
+theorem tax_roll_j6_event_satisfying_assignment :
+    tax_roll_j6_event true false true true false false false true = true := rfl
+theorem tax_roll_j6_event_depends_on_chose152E :
+    (tax_roll_j6_event false false true true false false false true = false) ∧
+      tax_roll_j6_event true false true true false false false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_acquiredReplacement :
+    (tax_roll_j6_event true false false true false false false true = false) ∧
+      tax_roll_j6_event true true false true false false false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_fourthExpenditure :
+    (tax_roll_j6_event true false false true false false false true = false) ∧
+      tax_roll_j6_event true false true true false false false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_active :
+    (tax_roll_j6_event true false true false false false false true = false) ∧
+      tax_roll_j6_event true false true true false false false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_shareOrTrust :
+    (tax_roll_j6_event true false true true false false false true = true) ∧
+      tax_roll_j6_event true false true true true false false true = false := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_stakeholderSelfOrConnected :
+    (tax_roll_j6_event true false true true true false false true = false) ∧
+      tax_roll_j6_event true false true true true true false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_participationAtLeast90 :
+    (tax_roll_j6_event true false true true true false false true = false) ∧
+      tax_roll_j6_event true false true true true false true true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_depends_on_amountLessThanDisregarded :
+    (tax_roll_j6_event true false true true false false false false = false) ∧
+      tax_roll_j6_event true false true true false false false true = true := by constructor <;> rfl
+theorem tax_roll_j6_event_rejecting_assignment :
+    tax_roll_j6_event false false false false false false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -6544,5 +6952,221 @@ theorem tax_res_i2_pre_cgt_input_assignments_are_distinct : (booleanAssignments 
 theorem tax_res_i2_pre_cgt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_res_i2_pre_cgt_truth_table_true_count : booleanTrueCount tax_res_i2_pre_cgt_truth_table = 1 := by decide
 theorem tax_res_i2_pre_cgt_truth_table_false_count : booleanFalseCount tax_res_i2_pre_cgt_truth_table = 1 := by decide
+
+def tax_roll_j2_entry_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [chose152E, acquiredReplacement, fourthExpenditure, byPeriodEnd, activeAtEnd] =>
+        tax_roll_j2_entry chose152E acquiredReplacement fourthExpenditure byPeriodEnd activeAtEnd
+    | _ => false)
+theorem tax_roll_j2_entry_truth_table_row_count : tax_roll_j2_entry_truth_table.length = 32 := by simp [tax_roll_j2_entry_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_entry_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_roll_j2_entry_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_roll_j2_entry_truth_table_true_count : booleanTrueCount tax_roll_j2_entry_truth_table = 3 := by decide
+theorem tax_roll_j2_entry_truth_table_false_count : booleanFalseCount tax_roll_j2_entry_truth_table = 29 := by decide
+
+def tax_roll_j2_stakeholder_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [shareOrTrust, stakeholderSelfOrConnected, participationAtLeast90] =>
+        tax_roll_j2_stakeholder shareOrTrust stakeholderSelfOrConnected participationAtLeast90
+    | _ => false)
+theorem tax_roll_j2_stakeholder_truth_table_row_count : tax_roll_j2_stakeholder_truth_table.length = 8 := by simp [tax_roll_j2_stakeholder_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_stakeholder_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_roll_j2_stakeholder_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_roll_j2_stakeholder_truth_table_true_count : booleanTrueCount tax_roll_j2_stakeholder_truth_table = 7 := by decide
+theorem tax_roll_j2_stakeholder_truth_table_false_count : booleanFalseCount tax_roll_j2_stakeholder_truth_table = 1 := by decide
+
+def tax_roll_j2_change_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stopsActive, becomesTradingStock, solelyExemptOrNane] =>
+        tax_roll_j2_change stopsActive becomesTradingStock solelyExemptOrNane
+    | _ => false)
+theorem tax_roll_j2_change_truth_table_row_count : tax_roll_j2_change_truth_table.length = 8 := by simp [tax_roll_j2_change_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_change_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_roll_j2_change_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_roll_j2_change_truth_table_true_count : booleanTrueCount tax_roll_j2_change_truth_table = 7 := by decide
+theorem tax_roll_j2_change_truth_table_false_count : booleanFalseCount tax_roll_j2_change_truth_table = 1 := by decide
+
+def tax_roll_j2_share_change_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [shareOrTrust, eventG3, eventI1, stakeholderStops] =>
+        tax_roll_j2_share_change shareOrTrust eventG3 eventI1 stakeholderStops
+    | _ => false)
+theorem tax_roll_j2_share_change_truth_table_row_count : tax_roll_j2_share_change_truth_table.length = 16 := by simp [tax_roll_j2_share_change_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_share_change_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_roll_j2_share_change_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_roll_j2_share_change_truth_table_true_count : booleanTrueCount tax_roll_j2_share_change_truth_table = 7 := by decide
+theorem tax_roll_j2_share_change_truth_table_false_count : booleanFalseCount tax_roll_j2_share_change_truth_table = 9 := by decide
+
+def tax_roll_j2_active_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [shareOrTrust, stopsActive, onlyMarketValueChange, assetsHeldAtAcquisitionOrExpenditure] =>
+        tax_roll_j2_active_bar shareOrTrust stopsActive onlyMarketValueChange assetsHeldAtAcquisitionOrExpenditure
+    | _ => false)
+theorem tax_roll_j2_active_bar_truth_table_row_count : tax_roll_j2_active_bar_truth_table.length = 16 := by simp [tax_roll_j2_active_bar_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_active_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_roll_j2_active_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_roll_j2_active_bar_truth_table_true_count : booleanTrueCount tax_roll_j2_active_bar_truth_table = 1 := by decide
+theorem tax_roll_j2_active_bar_truth_table_false_count : booleanFalseCount tax_roll_j2_active_bar_truth_table = 15 := by decide
+
+def tax_roll_j2_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [changeAfterPeriod, qualifyingChange] =>
+        tax_roll_j2_later changeAfterPeriod qualifyingChange
+    | _ => false)
+theorem tax_roll_j2_later_truth_table_row_count : tax_roll_j2_later_truth_table.length = 4 := by simp [tax_roll_j2_later_truth_table, booleanAssignments_length]
+theorem tax_roll_j2_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_roll_j2_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_roll_j2_later_truth_table_true_count : booleanTrueCount tax_roll_j2_later_truth_table = 1 := by decide
+theorem tax_roll_j2_later_truth_table_false_count : booleanFalseCount tax_roll_j2_later_truth_table = 3 := by decide
+
+def tax_roll_period_earnout_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disposed, lookThroughEarnout] =>
+        tax_roll_period_earnout disposed lookThroughEarnout
+    | _ => false)
+theorem tax_roll_period_earnout_truth_table_row_count : tax_roll_period_earnout_truth_table.length = 4 := by simp [tax_roll_period_earnout_truth_table, booleanAssignments_length]
+theorem tax_roll_period_earnout_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_roll_period_earnout_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_roll_period_earnout_truth_table_true_count : booleanTrueCount tax_roll_period_earnout_truth_table = 1 := by decide
+theorem tax_roll_period_earnout_truth_table_false_count : booleanFalseCount tax_roll_period_earnout_truth_table = 3 := by decide
+
+def tax_roll_period_modified_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedsIncreased11645Or11660, afterPeriod] =>
+        tax_roll_period_modified proceedsIncreased11645Or11660 afterPeriod
+    | _ => false)
+theorem tax_roll_period_modified_truth_table_row_count : tax_roll_period_modified_truth_table.length = 4 := by simp [tax_roll_period_modified_truth_table, booleanAssignments_length]
+theorem tax_roll_period_modified_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_roll_period_modified_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_roll_period_modified_truth_table_true_count : booleanTrueCount tax_roll_period_modified_truth_table = 1 := by decide
+theorem tax_roll_period_modified_truth_table_false_count : booleanFalseCount tax_roll_period_modified_truth_table = 3 := by decide
+
+def tax_roll_j4_company_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [rollover124N, trustDisposesAsset, toCompany, failureToCease, companyOwnsAtFailure] =>
+        tax_roll_j4_company rollover124N trustDisposesAsset toCompany failureToCease companyOwnsAtFailure
+    | _ => false)
+theorem tax_roll_j4_company_truth_table_row_count : tax_roll_j4_company_truth_table.length = 32 := by simp [tax_roll_j4_company_truth_table, booleanAssignments_length]
+theorem tax_roll_j4_company_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_roll_j4_company_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_roll_j4_company_truth_table_true_count : booleanTrueCount tax_roll_j4_company_truth_table = 1 := by decide
+theorem tax_roll_j4_company_truth_table_false_count : booleanFalseCount tax_roll_j4_company_truth_table = 31 := by decide
+
+def tax_roll_j4_shareholder_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [rollover124N, shareForTrustInterest, failureToCease, ownsShareAtFailure] =>
+        tax_roll_j4_shareholder rollover124N shareForTrustInterest failureToCease ownsShareAtFailure
+    | _ => false)
+theorem tax_roll_j4_shareholder_truth_table_row_count : tax_roll_j4_shareholder_truth_table.length = 16 := by simp [tax_roll_j4_shareholder_truth_table, booleanAssignments_length]
+theorem tax_roll_j4_shareholder_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_roll_j4_shareholder_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_roll_j4_shareholder_truth_table_true_count : booleanTrueCount tax_roll_j4_shareholder_truth_table = 1 := by decide
+theorem tax_roll_j4_shareholder_truth_table_false_count : booleanFalseCount tax_roll_j4_shareholder_truth_table = 15 := by decide
+
+def tax_roll_j4_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notCeasedWithin6, outsideControlImpossible, notPracticableSoonAfter] =>
+        tax_roll_j4_failure notCeasedWithin6 outsideControlImpossible notPracticableSoonAfter
+    | _ => false)
+theorem tax_roll_j4_failure_truth_table_row_count : tax_roll_j4_failure_truth_table.length = 8 := by simp [tax_roll_j4_failure_truth_table, booleanAssignments_length]
+theorem tax_roll_j4_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_roll_j4_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_roll_j4_failure_truth_table_true_count : booleanTrueCount tax_roll_j4_failure_truth_table = 3 := by decide
+theorem tax_roll_j4_failure_truth_table_false_count : booleanFalseCount tax_roll_j4_failure_truth_table = 5 := by decide
+
+def tax_roll_j4_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [restructureBeforeAssent] =>
+        tax_roll_j4_bar restructureBeforeAssent
+    | _ => false)
+theorem tax_roll_j4_bar_truth_table_row_count : tax_roll_j4_bar_truth_table.length = 2 := by simp [tax_roll_j4_bar_truth_table, booleanAssignments_length]
+theorem tax_roll_j4_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_roll_j4_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_roll_j4_bar_truth_table_true_count : booleanTrueCount tax_roll_j4_bar_truth_table = 1 := by decide
+theorem tax_roll_j4_bar_truth_table_false_count : booleanFalseCount tax_roll_j4_bar_truth_table = 1 := by decide
+
+def tax_roll_j5_no_asset_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chose152E, acquiredReplacement, fourthExpenditure] =>
+        tax_roll_j5_no_asset chose152E acquiredReplacement fourthExpenditure
+    | _ => false)
+theorem tax_roll_j5_no_asset_truth_table_row_count : tax_roll_j5_no_asset_truth_table.length = 8 := by simp [tax_roll_j5_no_asset_truth_table, booleanAssignments_length]
+theorem tax_roll_j5_no_asset_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_roll_j5_no_asset_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_roll_j5_no_asset_truth_table_true_count : booleanTrueCount tax_roll_j5_no_asset_truth_table = 1 := by decide
+theorem tax_roll_j5_no_asset_truth_table_false_count : booleanFalseCount tax_roll_j5_no_asset_truth_table = 7 := by decide
+
+def tax_roll_j5_conditions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [active, shareOrTrust, stakeholderSelfOrConnected, participationAtLeast90] =>
+        tax_roll_j5_conditions active shareOrTrust stakeholderSelfOrConnected participationAtLeast90
+    | _ => false)
+theorem tax_roll_j5_conditions_truth_table_row_count : tax_roll_j5_conditions_truth_table.length = 16 := by simp [tax_roll_j5_conditions_truth_table, booleanAssignments_length]
+theorem tax_roll_j5_conditions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_roll_j5_conditions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_roll_j5_conditions_truth_table_true_count : booleanTrueCount tax_roll_j5_conditions_truth_table = 7 := by decide
+theorem tax_roll_j5_conditions_truth_table_false_count : booleanFalseCount tax_roll_j5_conditions_truth_table = 9 := by decide
+
+def tax_roll_j5_invalid_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chose152E, replacement, existsConditionsMet] =>
+        tax_roll_j5_invalid chose152E replacement existsConditionsMet
+    | _ => false)
+theorem tax_roll_j5_invalid_truth_table_row_count : tax_roll_j5_invalid_truth_table.length = 8 := by simp [tax_roll_j5_invalid_truth_table, booleanAssignments_length]
+theorem tax_roll_j5_invalid_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_roll_j5_invalid_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_roll_j5_invalid_truth_table_true_count : booleanTrueCount tax_roll_j5_invalid_truth_table = 1 := by decide
+theorem tax_roll_j5_invalid_truth_table_false_count : booleanFalseCount tax_roll_j5_invalid_truth_table = 7 := by decide
+
+def tax_roll_j6_qualifies_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [chose152E, acquiredReplacement, fourthExpenditure, active, shareOrTrust, stakeholderSelfOrConnected, participationAtLeast90] =>
+        tax_roll_j6_qualifies chose152E acquiredReplacement fourthExpenditure active shareOrTrust stakeholderSelfOrConnected participationAtLeast90
+    | _ => false)
+theorem tax_roll_j6_qualifies_truth_table_row_count : tax_roll_j6_qualifies_truth_table.length = 128 := by simp [tax_roll_j6_qualifies_truth_table, booleanAssignments_length]
+theorem tax_roll_j6_qualifies_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_roll_j6_qualifies_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_roll_j6_qualifies_truth_table_true_count : booleanTrueCount tax_roll_j6_qualifies_truth_table = 21 := by decide
+theorem tax_roll_j6_qualifies_truth_table_false_count : booleanFalseCount tax_roll_j6_qualifies_truth_table = 107 := by decide
+
+def tax_roll_j6_shortfall_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [amountLessThanDisregarded] =>
+        tax_roll_j6_shortfall amountLessThanDisregarded
+    | _ => false)
+theorem tax_roll_j6_shortfall_truth_table_row_count : tax_roll_j6_shortfall_truth_table.length = 2 := by simp [tax_roll_j6_shortfall_truth_table, booleanAssignments_length]
+theorem tax_roll_j6_shortfall_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_roll_j6_shortfall_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_roll_j6_shortfall_truth_table_true_count : booleanTrueCount tax_roll_j6_shortfall_truth_table = 1 := by decide
+theorem tax_roll_j6_shortfall_truth_table_false_count : booleanFalseCount tax_roll_j6_shortfall_truth_table = 1 := by decide
+
+def tax_roll_j6_event_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [chose152E, acquiredReplacement, fourthExpenditure, active, shareOrTrust, stakeholderSelfOrConnected, participationAtLeast90, amountLessThanDisregarded] =>
+        tax_roll_j6_event chose152E acquiredReplacement fourthExpenditure active shareOrTrust stakeholderSelfOrConnected participationAtLeast90 amountLessThanDisregarded
+    | _ => false)
+theorem tax_roll_j6_event_truth_table_row_count : tax_roll_j6_event_truth_table.length = 256 := by simp [tax_roll_j6_event_truth_table, booleanAssignments_length]
+theorem tax_roll_j6_event_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_roll_j6_event_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_roll_j6_event_truth_table_true_count : booleanTrueCount tax_roll_j6_event_truth_table = 21 := by decide
+theorem tax_roll_j6_event_truth_table_false_count : booleanFalseCount tax_roll_j6_event_truth_table = 235 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

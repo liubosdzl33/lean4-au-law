@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [rollover increment](ROLLOVER_CGT.md) adds 18 rules across sections 104-185, 104-190, 104-195, 104-197 and 104-198. The ledger has 2,324 rules and the pinned-source audit matches 597 headings, with 21,004 unmatched.
+
 The [residency increment](RESIDENCY_CGT.md) adds 12 rules across sections 104-160, 104-165 and 104-170. The ledger has 2,306 rules and the pinned-source audit matches 592 headings, with 21,009 unmatched.
 
 The [share and receipt increment](SHARE_AND_RECEIPT_CGT.md) adds 17 rules across sections 104-135, 104-145, 104-150 and 104-155. The ledger has 2,294 rules and the pinned-source audit matches 589 headings, with 21,012 unmatched.

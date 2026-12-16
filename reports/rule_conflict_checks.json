@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b897890da26fb01a649a299dfee50c2aa37fc4d21fde23fd14ab442e8c89c7e6",
+  "scenarios_sha256": "f0ec5f0a40d049682776fbf2015c8c8405feb387a42a260afb6e11014518c330",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1527,6 +1527,183 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-170",
           "sha256": "1d522c62a83e0977b4724d21333d254cd1534238307c19b6ce2fcbd1330b03c8"
+        }
+      ]
+    },
+    {
+      "id": "j2-active-raw-bar",
+      "interpretation": "A change of active status may fall within the share-value exception.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 56,
+      "barred": 4,
+      "overlap": 4,
+      "witnesses": [
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": false,
+          "solelyExemptOrNane": false
+        },
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": false,
+          "solelyExemptOrNane": true
+        },
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": true,
+          "solelyExemptOrNane": false
+        },
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": true,
+          "solelyExemptOrNane": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_roll_j2_active_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-185",
+          "sha256": "4567b5ab7e2d85352b323827ca44b0e8fc87a76ae865117d3ffd451b2e3a7722"
+        },
+        {
+          "id": "tax_roll_j2_change",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-185",
+          "sha256": "ed98f7e117caacb00b8e23616238f077715e274a7f4d252e7524800673733686"
+        }
+      ]
+    },
+    {
+      "id": "j2-active-other-change",
+      "interpretation": "The exception only bars the active-status route. A separate trading-stock or exempt-use change can still trigger J2.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 55,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": false,
+          "solelyExemptOrNane": true
+        },
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": true,
+          "solelyExemptOrNane": false
+        },
+        {
+          "shareOrTrust": true,
+          "stopsActive": true,
+          "onlyMarketValueChange": true,
+          "assetsHeldAtAcquisitionOrExpenditure": true,
+          "becomesTradingStock": true,
+          "solelyExemptOrNane": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_roll_j2_active_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-185",
+          "sha256": "4567b5ab7e2d85352b323827ca44b0e8fc87a76ae865117d3ffd451b2e3a7722"
+        },
+        {
+          "id": "tax_roll_j2_change",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-185",
+          "sha256": "ed98f7e117caacb00b8e23616238f077715e274a7f4d252e7524800673733686"
+        }
+      ]
+    },
+    {
+      "id": "j5-no-asset-j6-qualifies",
+      "interpretation": "No timely replacement or expenditure is incompatible with the J6 qualifying route.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 32,
+      "barred": 21,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_roll_j5_no_asset",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-197",
+          "sha256": "3cf17910fb6cd43ccfb989f227a133fb373bd4178a4191900bbbb139bdcf2e55"
+        },
+        {
+          "id": "tax_roll_j6_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-198",
+          "sha256": "37503ae283524f2e0337a274e35619728f03ed6a654cd282461a87aa4d6658f2"
+        }
+      ]
+    },
+    {
+      "id": "j4-practicable-extension",
+      "interpretation": "Where outside control makes six months impossible and cessation occurs as soon as practicable, failure is not established.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_roll_j4_failure",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-195",
+          "sha256": "94b7db8810a84bb9d90ef829f92ab1179a3f02edda65769bc7d861e3760a809f"
+        }
+      ]
+    },
+    {
+      "id": "j6-shortfall-bar",
+      "interpretation": "J6 requires a strict shortfall in the eligible amount.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 21,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_roll_j6_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-198",
+          "sha256": "37503ae283524f2e0337a274e35619728f03ed6a654cd282461a87aa4d6658f2"
+        },
+        {
+          "id": "tax_roll_j6_shortfall",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-198",
+          "sha256": "e9e5920ad53a082399028e1113490244de0fb374720e9c30d4ed4a23863d6881"
         }
       ]
     }

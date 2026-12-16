@@ -58,3 +58,5 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/shares_receipts_drafts.json,reports/candidates/shares_receipts --batch reports/shares_receipts_retry.json,reports/candidates/shares_receipts --batch reports/shares_receipts_finance.json,reports/candidates/shares_receipts --output reports/shares_receipts_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/residency.json --output reports/residency_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/residency_drafts.json,reports/candidates/residency --batch reports/residency_retry.json,reports/candidates/residency --output reports/residency_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/rollover.json --output reports/rollover_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/rollover_drafts.json,reports/candidates/rollover --batch reports/rollover_retry.json,reports/candidates/rollover --output reports/rollover_usage.json --include-reused --check

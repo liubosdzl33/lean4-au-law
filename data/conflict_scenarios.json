@@ -2640,6 +2640,285 @@
       },
       "expect": "disjoint",
       "interpretation": "A pre-CGT disregard prevents the I2 first-element reset."
+    },
+    {
+      "id": "j2-active-raw-bar",
+      "variables": [
+        "shareOrTrust",
+        "stopsActive",
+        "onlyMarketValueChange",
+        "assetsHeldAtAcquisitionOrExpenditure",
+        "becomesTradingStock",
+        "solelyExemptOrNane"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_roll_j2_change",
+          "inputs": {
+            "stopsActive": {
+              "var": "stopsActive"
+            },
+            "becomesTradingStock": {
+              "var": "becomesTradingStock"
+            },
+            "solelyExemptOrNane": {
+              "var": "solelyExemptOrNane"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_roll_j2_active_bar",
+          "inputs": {
+            "shareOrTrust": {
+              "var": "shareOrTrust"
+            },
+            "stopsActive": {
+              "var": "stopsActive"
+            },
+            "onlyMarketValueChange": {
+              "var": "onlyMarketValueChange"
+            },
+            "assetsHeldAtAcquisitionOrExpenditure": {
+              "var": "assetsHeldAtAcquisitionOrExpenditure"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A change of active status may fall within the share-value exception."
+    },
+    {
+      "id": "j2-active-other-change",
+      "variables": [
+        "shareOrTrust",
+        "stopsActive",
+        "onlyMarketValueChange",
+        "assetsHeldAtAcquisitionOrExpenditure",
+        "becomesTradingStock",
+        "solelyExemptOrNane"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_roll_j2_change",
+          "inputs": {
+            "stopsActive": {
+              "and": [
+                {
+                  "var": "stopsActive"
+                },
+                {
+                  "not": {
+                    "rule": {
+                      "id": "tax_roll_j2_active_bar",
+                      "inputs": {
+                        "shareOrTrust": {
+                          "var": "shareOrTrust"
+                        },
+                        "stopsActive": {
+                          "var": "stopsActive"
+                        },
+                        "onlyMarketValueChange": {
+                          "var": "onlyMarketValueChange"
+                        },
+                        "assetsHeldAtAcquisitionOrExpenditure": {
+                          "var": "assetsHeldAtAcquisitionOrExpenditure"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "becomesTradingStock": {
+              "var": "becomesTradingStock"
+            },
+            "solelyExemptOrNane": {
+              "var": "solelyExemptOrNane"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_roll_j2_active_bar",
+          "inputs": {
+            "shareOrTrust": {
+              "var": "shareOrTrust"
+            },
+            "stopsActive": {
+              "var": "stopsActive"
+            },
+            "onlyMarketValueChange": {
+              "var": "onlyMarketValueChange"
+            },
+            "assetsHeldAtAcquisitionOrExpenditure": {
+              "var": "assetsHeldAtAcquisitionOrExpenditure"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The exception only bars the active-status route. A separate trading-stock or exempt-use change can still trigger J2."
+    },
+    {
+      "id": "j5-no-asset-j6-qualifies",
+      "variables": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90",
+        "amountLessThanDisregarded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_roll_j5_no_asset",
+          "inputs": {
+            "chose152E": {
+              "var": "chose152E"
+            },
+            "acquiredReplacement": {
+              "var": "acquiredReplacement"
+            },
+            "fourthExpenditure": {
+              "var": "fourthExpenditure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_roll_j6_event",
+          "inputs": {
+            "chose152E": {
+              "var": "chose152E"
+            },
+            "acquiredReplacement": {
+              "var": "acquiredReplacement"
+            },
+            "fourthExpenditure": {
+              "var": "fourthExpenditure"
+            },
+            "active": {
+              "var": "active"
+            },
+            "shareOrTrust": {
+              "var": "shareOrTrust"
+            },
+            "stakeholderSelfOrConnected": {
+              "var": "stakeholderSelfOrConnected"
+            },
+            "participationAtLeast90": {
+              "var": "participationAtLeast90"
+            },
+            "amountLessThanDisregarded": {
+              "var": "amountLessThanDisregarded"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "No timely replacement or expenditure is incompatible with the J6 qualifying route."
+    },
+    {
+      "id": "j4-practicable-extension",
+      "variables": [
+        "notCeasedWithin6",
+        "outsideControlImpossible",
+        "notPracticableSoonAfter"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_roll_j4_failure",
+          "inputs": {
+            "notCeasedWithin6": {
+              "var": "notCeasedWithin6"
+            },
+            "outsideControlImpossible": {
+              "var": "outsideControlImpossible"
+            },
+            "notPracticableSoonAfter": {
+              "var": "notPracticableSoonAfter"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "outsideControlImpossible"
+          },
+          {
+            "not": {
+              "var": "notPracticableSoonAfter"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Where outside control makes six months impossible and cessation occurs as soon as practicable, failure is not established."
+    },
+    {
+      "id": "j6-shortfall-bar",
+      "variables": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90",
+        "amountLessThanDisregarded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_roll_j6_event",
+          "inputs": {
+            "chose152E": {
+              "var": "chose152E"
+            },
+            "acquiredReplacement": {
+              "var": "acquiredReplacement"
+            },
+            "fourthExpenditure": {
+              "var": "fourthExpenditure"
+            },
+            "active": {
+              "var": "active"
+            },
+            "shareOrTrust": {
+              "var": "shareOrTrust"
+            },
+            "stakeholderSelfOrConnected": {
+              "var": "stakeholderSelfOrConnected"
+            },
+            "participationAtLeast90": {
+              "var": "participationAtLeast90"
+            },
+            "amountLessThanDisregarded": {
+              "var": "amountLessThanDisregarded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_roll_j6_shortfall",
+            "inputs": {
+              "amountLessThanDisregarded": {
+                "var": "amountLessThanDisregarded"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "J6 requires a strict shortfall in the eligible amount."
     }
   ]
 }

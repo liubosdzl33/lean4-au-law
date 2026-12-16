@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-16T14:31:42.726763+00:00",
+  "jobs_sha256": "04e2fe1302ac4825c202878c103c244dbe484e3c596369a2c81be95a27471a6d",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "j2-stakeholder",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/rollover/j2-stakeholder.failure.json",
+      "failure_report_sha256": "bd34883ebbee5b317bd20c52cc384e8cfd8b214bfb6c82ed8f6b2644cc213b1b"
+    }
+  ]
+}

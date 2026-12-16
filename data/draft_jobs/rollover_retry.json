@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "j2-stakeholder",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "focus": "1(c)",
+      "task": "Model the share or trust stakeholder condition in subsection 104-185(1)(c). Use short identifiers."
+    }
+  ]
+}

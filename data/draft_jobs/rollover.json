@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "j2-entry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "focus": "1",
+      "task": "Model the J2 entry conditions for a chosen 152-E rollover and timely active replacement. Use short lowercase identifiers."
+    },
+    {
+      "name": "j2-bar",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "focus": "8",
+      "task": "When does the market-value exception to J2 apply? Use short lowercase identifiers."
+    },
+    {
+      "name": "period",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+      "focus": "1A",
+      "task": "When does the earnout extension of the ordinary replacement period apply? Use short lowercase identifiers."
+    },
+    {
+      "name": "j4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "focus": "1",
+      "task": "When does J4 happen for the company route? Use short lowercase identifiers."
+    },
+    {
+      "name": "j5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+      "focus": "1",
+      "task": "When does J5 happen if no replacement asset or fourth element expenditure occurs? Use short lowercase identifiers."
+    },
+    {
+      "name": "j6",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+      "focus": "1",
+      "task": "When does J6 happen? Include the active asset, stakeholder and shortfall conditions. Use short lowercase identifiers."
+    }
+  ]
+}

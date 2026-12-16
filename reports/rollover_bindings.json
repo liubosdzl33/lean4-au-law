@@ -1,0 +1,1069 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/rollover/j2-bar.json",
+      "candidate_sha256": "8da8b6a656b217e00480af321e682cc86930fb43f717f0ed366531c7bc086ccf",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "reviewed_rule": "tax_roll_j2_active_bar",
+      "reviewed_formula_sha256": "d2e5c2bbb4a1b0107acefad765bd6d2c6fed849b08b67132a3ca29f7a7fc16d8",
+      "assumptions": "The draft requires both acquisition and expenditure and does not explicitly say only market-value changes. The mapping treats its market-change input as the only cause.",
+      "assignments": 64,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "share": true,
+            "stops": true,
+            "only": true,
+            "held": true,
+            "acquired": false,
+            "expense": true
+          },
+          "candidate_inputs": {
+            "share_or_interest_ceased_active_asset": true,
+            "changes_in_market_values": true,
+            "assets_owned_by_company_or_trust": true,
+            "acquired_share_or_interest": false,
+            "fourth_element_expenditure": true
+          },
+          "reviewed_inputs": {
+            "shareOrTrust": true,
+            "stopsActive": true,
+            "onlyMarketValueChange": true,
+            "assetsHeldAtAcquisitionOrExpenditure": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "share": true,
+            "stops": true,
+            "only": true,
+            "held": true,
+            "acquired": true,
+            "expense": false
+          },
+          "candidate_inputs": {
+            "share_or_interest_ceased_active_asset": true,
+            "changes_in_market_values": true,
+            "assets_owned_by_company_or_trust": true,
+            "acquired_share_or_interest": true,
+            "fourth_element_expenditure": false
+          },
+          "reviewed_inputs": {
+            "shareOrTrust": true,
+            "stopsActive": true,
+            "onlyMarketValueChange": true,
+            "assetsHeldAtAcquisitionOrExpenditure": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/rollover/period.json",
+      "candidate_sha256": "d06aa1af119dbab9e877a9e88584d8afe471e2e109d8d1c39555eb9cba7bf378",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+      "reviewed_rule": "tax_roll_period_earnout",
+      "reviewed_formula_sha256": "188f5da01a3e250519c54d4b92a6bf5fa4bbca0b8729c7ed4a277a1110ef8064",
+      "assumptions": "Within a 152-E rollover, the draft also accepts a chosen rollover and event alone. Its benefit input is interpreted as a qualifying look-through earnout.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "choice": false,
+            "event": false,
+            "disposed": true,
+            "earnout": true
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": false,
+            "cg_event_happened": false,
+            "asset_disposed": true,
+            "financial_benefit_due": true
+          },
+          "reviewed_inputs": {
+            "disposed": false,
+            "lookThroughEarnout": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "event": true,
+            "disposed": true,
+            "earnout": true
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": false,
+            "cg_event_happened": true,
+            "asset_disposed": true,
+            "financial_benefit_due": true
+          },
+          "reviewed_inputs": {
+            "disposed": false,
+            "lookThroughEarnout": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": true,
+            "event": false,
+            "disposed": true,
+            "earnout": true
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": true,
+            "cg_event_happened": false,
+            "asset_disposed": true,
+            "financial_benefit_due": true
+          },
+          "reviewed_inputs": {
+            "disposed": false,
+            "lookThroughEarnout": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": true,
+            "event": true,
+            "disposed": false,
+            "earnout": false
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": true,
+            "cg_event_happened": true,
+            "asset_disposed": false,
+            "financial_benefit_due": false
+          },
+          "reviewed_inputs": {
+            "disposed": false,
+            "lookThroughEarnout": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": true,
+            "event": true,
+            "disposed": false,
+            "earnout": true
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": true,
+            "cg_event_happened": true,
+            "asset_disposed": false,
+            "financial_benefit_due": true
+          },
+          "reviewed_inputs": {
+            "disposed": false,
+            "lookThroughEarnout": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": true,
+            "event": true,
+            "disposed": true,
+            "earnout": false
+          },
+          "candidate_inputs": {
+            "roll_over_chosen": true,
+            "cg_event_happened": true,
+            "asset_disposed": true,
+            "financial_benefit_due": false
+          },
+          "reviewed_inputs": {
+            "disposed": true,
+            "lookThroughEarnout": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/rollover/j4.json",
+      "candidate_sha256": "cda53233dfa4a00f308582f7bcfa3a7708520a1733b3eb572066628eab028c70",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "reviewed_rule": "tax_roll_j4_company",
+      "reviewed_formula_sha256": "0aaf87eab43da51a41de0985410c5bc720c7d2188942a07a52824a2b39458b3b",
+      "assumptions": "Company disposal is assumed. The draft adds a six-month or outside-control gate to its failure input; the latter is bound to statutory failure.",
+      "assignments": 128,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "roll": true,
+            "disposal": true,
+            "company": true,
+            "not6": true,
+            "outside": false,
+            "soon": false,
+            "owns": true
+          },
+          "candidate_inputs": {
+            "roll_over_sub124n_company": true,
+            "trust_fails_cease_exist": true,
+            "within_6_months": false,
+            "circumstances_outside_control": false,
+            "company_owns_asset": true
+          },
+          "reviewed_inputs": {
+            "rollover124N": true,
+            "trustDisposesAsset": true,
+            "toCompany": true,
+            "failureToCease": true,
+            "companyOwnsAtFailure": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "disposal": true,
+            "company": true,
+            "not6": true,
+            "outside": false,
+            "soon": true,
+            "owns": true
+          },
+          "candidate_inputs": {
+            "roll_over_sub124n_company": true,
+            "trust_fails_cease_exist": true,
+            "within_6_months": false,
+            "circumstances_outside_control": false,
+            "company_owns_asset": true
+          },
+          "reviewed_inputs": {
+            "rollover124N": true,
+            "trustDisposesAsset": true,
+            "toCompany": true,
+            "failureToCease": true,
+            "companyOwnsAtFailure": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/rollover/j5.json",
+      "candidate_sha256": "8d21c011b73cd66bc4f04a1b7f1943182ab007e9f52256993c659dac0cbe503d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+      "reviewed_rule": "tax_roll_j5_no_asset",
+      "reviewed_formula_sha256": "da69b6c45d59308dc6f9179eeb8c5074f8d0afe1e90d65419eb1e35f0adc90f1",
+      "assumptions": "Acquisition and expenditure are measured by the period end. The draft omits the rollover choice.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/rollover/j6.json",
+      "candidate_sha256": "1f8597f283440f5d2afce692888402cc809f5474d968bb7db34ae2b5f0516d23",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+      "reviewed_rule": "tax_roll_j6_event",
+      "reviewed_formula_sha256": "ab366e255ca56d56e0942eb365902031dc1743941b639d1bca725ee506d2ba65",
+      "assumptions": "The draft omits the strict shortfall and choice, and combines alternative conditions differently. Stakeholder and timing inputs are supplied at the period end.",
+      "assignments": 2048,
+      "differences": 833,
+      "counterexamples": [
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": true,
+            "participation": false,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": true,
+            "participation": false,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": true,
+            "participation": true,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": false,
+            "selfStakeholder": true,
+            "participation": true,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": true,
+            "participation": false,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": true,
+            "participation": false,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": true,
+            "participation": true,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": false,
+            "stakeholder": true,
+            "selfStakeholder": true,
+            "participation": true,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": false,
+            "cg_t_concession_stakeholder": true,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": true,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": true,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": true,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": true,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": false,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": true,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": false,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": false,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": true,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": false
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": true,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "choice": false,
+            "acquired": false,
+            "expense": false,
+            "active": true,
+            "share": false,
+            "connected": true,
+            "stakeholder": false,
+            "selfStakeholder": false,
+            "participation": true,
+            "end": true,
+            "short": true
+          },
+          "candidate_inputs": {
+            "replacement_asset_acquired": false,
+            "fourth_element_expenditure_incurred": false,
+            "replacement_asset_active": true,
+            "replacement_asset_share_interest": false,
+            "connected_entity_stakeholder": true,
+            "cg_t_concession_stakeholder": false,
+            "small_business_participation_90_or_more": true,
+            "replacement_asset_period_end": true
+          },
+          "reviewed_inputs": {
+            "chose152E": false,
+            "acquiredReplacement": false,
+            "fourthExpenditure": false,
+            "active": true,
+            "shareOrTrust": false,
+            "stakeholderSelfOrConnected": false,
+            "participationAtLeast90": true,
+            "amountLessThanDisregarded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "37ffe79f2f95d2ae998e912c96c8155b03481d2bd12477294ea5c3e49155f88f"
+}

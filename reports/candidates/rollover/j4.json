@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:30:21.527436+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-195",
+  "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4",
+  "extractor_version": 5,
+  "provision_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+  "focus": "1",
+  "focus_span": {
+    "start": 100,
+    "end": 2693,
+    "sha256": "8cf46750ed449ff46f6d32699c5a7682ddef6694d0f8489ed0fd8c0c210a5dcd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does J4 happen for the company route? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 3145.24,
+    "prompt_sha256": "95b15dbbfd38b940384e1f91f0c2371f37af4a959e72131c698562261f77b3f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1036,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 285,
+    "load_duration_ns": 130459218
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3145.24,
+        "prompt_sha256": "95b15dbbfd38b940384e1f91f0c2371f37af4a959e72131c698562261f77b3f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1036,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 285,
+        "load_duration_ns": 130459218
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_j4_company_route",
+    "meaning": "true means CGT event J4 happens for the company route",
+    "inputs": [
+      "roll_over_sub124n_company",
+      "trust_fails_cease_exist",
+      "within_6_months",
+      "circumstances_outside_control",
+      "company_owns_asset"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "roll_over_sub124n_company",
+          "value": true
+        },
+        {
+          "input": "trust_fails_cease_exist",
+          "value": true
+        },
+        {
+          "input": "within_6_months",
+          "value": true
+        },
+        {
+          "input": "company_owns_asset",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "roll_over_sub124n_company",
+          "value": true
+        },
+        {
+          "input": "trust_fails_cease_exist",
+          "value": true
+        },
+        {
+          "input": "circumstances_outside_control",
+          "value": true
+        },
+        {
+          "input": "company_owns_asset",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "trust_restructuring_period",
+      "definition_of_circumstances_outside_control",
+      "definition_of_reduced_cost_base",
+      "definition_of_market_value"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "roll_over_sub124n_company"
+          },
+          {
+            "var": "trust_fails_cease_exist"
+          },
+          {
+            "var": "within_6_months"
+          },
+          {
+            "var": "company_owns_asset"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "roll_over_sub124n_company"
+          },
+          {
+            "var": "trust_fails_cease_exist"
+          },
+          {
+            "var": "circumstances_outside_control"
+          },
+          {
+            "var": "company_owns_asset"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 100,
+    "end": 128,
+    "sha256": "f7f986cada1d6c79fa779799cc4a7bb6fc3c79dcc66ad4ae7fff1c5808abbcb4"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

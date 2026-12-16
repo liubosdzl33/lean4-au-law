@@ -1,0 +1,79 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-190",
+  "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+  "provision_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-190": {
+      "start": 0,
+      "end": 1385,
+      "sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657"
+    },
+    "104-190(1A)": {
+      "start": 35,
+      "end": 674,
+      "sha256": "485b95809d6c81e2a41ab67727da97635b00649eb9d3690a0898d61ad7dedc36"
+    },
+    "104-190(1)": {
+      "start": 674,
+      "end": 1277,
+      "sha256": "858721ed39ae397295c4eea0ee987e3f2628c848a8610941c58405d91213961a"
+    },
+    "104-190(2)": {
+      "start": 1277,
+      "end": 1385,
+      "sha256": "87bab2c4abcd3c07f013891776dcfef6aeec7de7e0d0adb604591a1583c63561"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_roll_period_earnout",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "disposed",
+        "lookThroughEarnout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposed"
+          },
+          {
+            "var": "lookThroughEarnout"
+          }
+        ]
+      },
+      "review_note": "The earnout deadline route applies to a disposal with a relevant look-through earnout right.",
+      "passage_ids": [
+        "104-190(1A)"
+      ]
+    },
+    {
+      "id": "tax_roll_period_modified",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proceedsIncreased11645Or11660",
+        "afterPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedsIncreased11645Or11660"
+          },
+          {
+            "var": "afterPeriod"
+          }
+        ]
+      },
+      "review_note": "Specified increases in proceeds after the period modify the replacement deadline.",
+      "passage_ids": [
+        "104-190(1)"
+      ]
+    }
+  ]
+}

@@ -87402,6 +87402,628 @@
       "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (5)"
+    },
+    {
+      "id": "tax_roll_j2_entry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A 152-E choice and timely replacement acquisition or expenditure require an active asset at period end.",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "byPeriodEnd",
+        "activeAtEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredReplacement"
+              },
+              {
+                "var": "fourthExpenditure"
+              }
+            ]
+          },
+          {
+            "var": "byPeriodEnd"
+          },
+          {
+            "var": "activeAtEnd"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j2_stakeholder",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A share or trust interest also requires the stakeholder or 90% participation route.",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "shareOrTrust"
+            }
+          },
+          {
+            "var": "stakeholderSelfOrConnected"
+          },
+          {
+            "var": "participationAtLeast90"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j2_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A change includes stopping active status, becoming trading stock or sole exempt or NANE use.",
+      "boolean_inputs": [
+        "stopsActive",
+        "becomesTradingStock",
+        "solelyExemptOrNane"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stopsActive"
+          },
+          {
+            "var": "becomesTradingStock"
+          },
+          {
+            "var": "solelyExemptOrNane"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (2)"
+    },
+    {
+      "id": "tax_roll_j2_share_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For shares and trust interests, G3, I1 or loss of the stakeholder condition is also a change.",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "eventG3",
+        "eventI1",
+        "stakeholderStops"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrTrust"
+          },
+          {
+            "or": [
+              {
+                "var": "eventG3"
+              },
+              {
+                "var": "eventI1"
+              },
+              {
+                "var": "stakeholderStops"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (3)"
+    },
+    {
+      "id": "tax_roll_j2_active_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The active-status route is excluded for a share or trust interest stopped solely by value changes in the specified assets.",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "stopsActive",
+        "onlyMarketValueChange",
+        "assetsHeldAtAcquisitionOrExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrTrust"
+          },
+          {
+            "var": "stopsActive"
+          },
+          {
+            "var": "onlyMarketValueChange"
+          },
+          {
+            "var": "assetsHeldAtAcquisitionOrExpenditure"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (8)"
+    },
+    {
+      "id": "tax_roll_j2_later",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The qualifying change must occur after the replacement asset period.",
+      "boolean_inputs": [
+        "changeAfterPeriod",
+        "qualifyingChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "changeAfterPeriod"
+          },
+          {
+            "var": "qualifyingChange"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-185",
+      "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_period_earnout",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The earnout deadline route applies to a disposal with a relevant look-through earnout right.",
+      "boolean_inputs": [
+        "disposed",
+        "lookThroughEarnout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposed"
+          },
+          {
+            "var": "lookThroughEarnout"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-190",
+      "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-190 Replacement asset period / subsection (1A)"
+    },
+    {
+      "id": "tax_roll_period_modified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified increases in proceeds after the period modify the replacement deadline.",
+      "boolean_inputs": [
+        "proceedsIncreased11645Or11660",
+        "afterPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedsIncreased11645Or11660"
+          },
+          {
+            "var": "afterPeriod"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-190",
+      "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-190 Replacement asset period / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j4_company",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company route requires a 124-N trust disposal and ownership of the asset at the failure.",
+      "boolean_inputs": [
+        "rollover124N",
+        "trustDisposesAsset",
+        "toCompany",
+        "failureToCease",
+        "companyOwnsAtFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rollover124N"
+          },
+          {
+            "var": "trustDisposesAsset"
+          },
+          {
+            "var": "toCompany"
+          },
+          {
+            "var": "failureToCease"
+          },
+          {
+            "var": "companyOwnsAtFailure"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-195",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "extractor_version": 5,
+      "excerpt_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j4_shareholder",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The shareholder route requires a 124-N exchange and ownership of the share at the failure.",
+      "boolean_inputs": [
+        "rollover124N",
+        "shareForTrustInterest",
+        "failureToCease",
+        "ownsShareAtFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rollover124N"
+          },
+          {
+            "var": "shareForTrustInterest"
+          },
+          {
+            "var": "failureToCease"
+          },
+          {
+            "var": "ownsShareAtFailure"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-195",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "extractor_version": 5,
+      "excerpt_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (2)"
+    },
+    {
+      "id": "tax_roll_j4_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure means missing six months unless outside-control circumstances make that impossible and cessation occurs as soon as practicable afterwards.",
+      "boolean_inputs": [
+        "notCeasedWithin6",
+        "outsideControlImpossible",
+        "notPracticableSoonAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notCeasedWithin6"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "outsideControlImpossible"
+                }
+              },
+              {
+                "var": "notPracticableSoonAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-195",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "extractor_version": 5,
+      "excerpt_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j4_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude an asset acquired under a restructure before Royal Assent to the 2002 amendment Act.",
+      "boolean_inputs": [
+        "restructureBeforeAssent"
+      ],
+      "formula": {
+        "var": "restructureBeforeAssent"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-195",
+      "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+      "extractor_version": 5,
+      "excerpt_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-195 Trust failing to cease to exist after roll ‑ over under Subdivision 124 ‑ N: CGT event J4 / subsection (8)"
+    },
+    {
+      "id": "tax_roll_j5_no_asset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J5 applies when the choice was made and neither replacement acquisition nor fourth element expenditure occurred by the deadline.",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "acquiredReplacement"
+                },
+                {
+                  "var": "fourthExpenditure"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-197",
+      "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j5_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The replacement must be active and, for shares or trust interests, satisfy one of the stakeholder routes.",
+      "boolean_inputs": [
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "active"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "shareOrTrust"
+                }
+              },
+              {
+                "var": "stakeholderSelfOrConnected"
+              },
+              {
+                "var": "participationAtLeast90"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-197",
+      "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (2)"
+    },
+    {
+      "id": "tax_roll_j5_invalid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A replacement that fails the subsection 2 conditions also triggers J5.",
+      "boolean_inputs": [
+        "chose152E",
+        "replacement",
+        "existsConditionsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "var": "replacement"
+          },
+          {
+            "not": {
+              "var": "existsConditionsMet"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-197",
+      "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j6_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J6 requires a choice and timely qualifying active replacement assets, including the share or trust stakeholder condition.",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredReplacement"
+              },
+              {
+                "var": "fourthExpenditure"
+              }
+            ]
+          },
+          {
+            "var": "active"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "shareOrTrust"
+                }
+              },
+              {
+                "var": "stakeholderSelfOrConnected"
+              },
+              {
+                "var": "participationAtLeast90"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-198",
+      "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j6_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The eligible total must be less than the disregarded gain.",
+      "boolean_inputs": [
+        "amountLessThanDisregarded"
+      ],
+      "formula": {
+        "var": "amountLessThanDisregarded"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-198",
+      "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1)"
+    },
+    {
+      "id": "tax_roll_j6_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J6 requires the qualifying replacement route and a strict shortfall against the disregarded gain.",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90",
+        "amountLessThanDisregarded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredReplacement"
+              },
+              {
+                "var": "fourthExpenditure"
+              }
+            ]
+          },
+          {
+            "var": "active"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "shareOrTrust"
+                }
+              },
+              {
+                "var": "stakeholderSelfOrConnected"
+              },
+              {
+                "var": "participationAtLeast90"
+              }
+            ]
+          },
+          {
+            "var": "amountLessThanDisregarded"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-198",
+      "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1)"
     }
   ]
 }

@@ -1,0 +1,172 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-195",
+  "provision_key": "v3:9cab89248f16262b17b3fdba154f0eccf0207461682444b81f75a8aec7a5b78f",
+  "provision_sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-195": {
+      "start": 0,
+      "end": 2693,
+      "sha256": "35144dc54f4a35daa9bc6d4d71bb41405449e918b972f75feebf1df50d1521e4"
+    },
+    "104-195(1)": {
+      "start": 100,
+      "end": 785,
+      "sha256": "aa3f5b554fb7df069ffdb6cbcc5f6700e17881be2c5a2a8ff0e85e2498400c64"
+    },
+    "104-195(2)": {
+      "start": 785,
+      "end": 1361,
+      "sha256": "24550775c86b3176ce6ebe9a223162ecb1961dd253a769e215ae08dc93b30bcd"
+    },
+    "104-195(3)": {
+      "start": 1361,
+      "end": 1434,
+      "sha256": "29d70e4b1835f16d029d21d5243b8c7e556b0b96773240c06f8176ea48747715"
+    },
+    "104-195(4)": {
+      "start": 1434,
+      "end": 1708,
+      "sha256": "afe7086a9fc43c224f3a5721e1a183ddf7cc4d22f4d628a74671f9abe34dc8e7"
+    },
+    "104-195(5)": {
+      "start": 1708,
+      "end": 1946,
+      "sha256": "1166eb7e3daabf64a703df2371e17b20048ef773f33408fce65078201df12c88"
+    },
+    "104-195(6)": {
+      "start": 1946,
+      "end": 2239,
+      "sha256": "2fb3548eeb966f76c212f04ab278643f314946c61445d897e642ff0f27d03a27"
+    },
+    "104-195(7)": {
+      "start": 2239,
+      "end": 2500,
+      "sha256": "5437d3c57d66f740b8f42e99154d8f84ad75fd9831b6f4b824629e29e419ce6a"
+    },
+    "104-195(8)": {
+      "start": 2500,
+      "end": 2693,
+      "sha256": "d39b179b542fbec34b32caf71baa7e9294c5e56d8b9fddef6374eae09699d025"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_roll_j4_company",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rollover124N",
+        "trustDisposesAsset",
+        "toCompany",
+        "failureToCease",
+        "companyOwnsAtFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rollover124N"
+          },
+          {
+            "var": "trustDisposesAsset"
+          },
+          {
+            "var": "toCompany"
+          },
+          {
+            "var": "failureToCease"
+          },
+          {
+            "var": "companyOwnsAtFailure"
+          }
+        ]
+      },
+      "review_note": "The company route requires a 124-N trust disposal and ownership of the asset at the failure.",
+      "passage_ids": [
+        "104-195(1)"
+      ]
+    },
+    {
+      "id": "tax_roll_j4_shareholder",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "rollover124N",
+        "shareForTrustInterest",
+        "failureToCease",
+        "ownsShareAtFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rollover124N"
+          },
+          {
+            "var": "shareForTrustInterest"
+          },
+          {
+            "var": "failureToCease"
+          },
+          {
+            "var": "ownsShareAtFailure"
+          }
+        ]
+      },
+      "review_note": "The shareholder route requires a 124-N exchange and ownership of the share at the failure.",
+      "passage_ids": [
+        "104-195(2)"
+      ]
+    },
+    {
+      "id": "tax_roll_j4_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notCeasedWithin6",
+        "outsideControlImpossible",
+        "notPracticableSoonAfter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notCeasedWithin6"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "outsideControlImpossible"
+                }
+              },
+              {
+                "var": "notPracticableSoonAfter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Failure means missing six months unless outside-control circumstances make that impossible and cessation occurs as soon as practicable afterwards.",
+      "passage_ids": [
+        "104-195(1)"
+      ]
+    },
+    {
+      "id": "tax_roll_j4_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "restructureBeforeAssent"
+      ],
+      "formula": {
+        "var": "restructureBeforeAssent"
+      },
+      "review_note": "Exclude an asset acquired under a restructure before Royal Assent to the 2002 amendment Act.",
+      "passage_ids": [
+        "104-195(8)"
+      ]
+    }
+  ]
+}

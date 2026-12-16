@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:30:43.512554+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-197",
+  "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-197 Failure to acquire replacement asset and to incur fourth element expenditure after a roll ‑ over under Subdivision 152 ‑ E: CGT event J5",
+  "extractor_version": 5,
+  "provision_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+  "focus": "1",
+  "focus_span": {
+    "start": 147,
+    "end": 790,
+    "sha256": "7f19a3d3a7290d0476788819f2f83284bfe26cac523a67033a0ff8393805c14f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does J5 happen if no replacement asset or fourth element expenditure occurs? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1799.78,
+    "prompt_sha256": "2575c92b4910be54e0c7016ecb06802fa44330867e7ef8ecad22680cada8159a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 527,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 135551362
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1799.78,
+        "prompt_sha256": "2575c92b4910be54e0c7016ecb06802fa44330867e7ef8ecad22680cada8159a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 527,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 135551362
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_j5_occurs",
+    "meaning": "true means J5 happens when no replacement asset or fourth element expenditure occurs",
+    "inputs": [
+      "replacement_asset_acquired",
+      "fourth_element_expenditure_incurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "replacement_asset_acquired",
+          "value": false
+        },
+        {
+          "input": "fourth_element_expenditure_incurred",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "replacement_asset_acquired",
+          "value": false
+        },
+        {
+          "input": "fourth_element_expenditure_incurred",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "conditions in subsection (2) not modeled",
+      "replacement asset period not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "replacement_asset_acquired"
+            }
+          },
+          {
+            "not": {
+              "var": "fourth_element_expenditure_incurred"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "replacement_asset_acquired"
+            }
+          },
+          {
+            "not": {
+              "var": "fourth_element_expenditure_incurred"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 147,
+    "end": 369,
+    "sha256": "1f154a1324408573c14780bd728c9fd608ffa374a6fb98d329f62d8eed059d6c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

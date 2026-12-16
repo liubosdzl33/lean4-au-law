@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the residency CGT review
+**Prepared:** 17 December 2026, after the rollover CGT review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Rollover events
+
+The [rollover model](../docs/ROLLOVER_CGT.md) distinguishes the J2
+active-status exception from other changes, the J4 outside-control timing
+route, and the J5 and J6 replacement conditions. Five additional scenarios
+pass. A separate trading-stock change can still trigger J2 when the
+active-status route is excluded. The [draft comparisons](rollover_bindings.json)
+record differences under the supplied bindings.
 
 ## Residency ending
 
@@ -57,7 +66,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate forty-one
+The [automated interaction checks](rule_conflict_checks.json) enumerate forty-six
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

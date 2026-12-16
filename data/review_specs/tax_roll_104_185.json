@@ -1,0 +1,247 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-185",
+  "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+  "provision_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-185": {
+      "start": 0,
+      "end": 4424,
+      "sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215"
+    },
+    "104-185(1)": {
+      "start": 128,
+      "end": 1650,
+      "sha256": "9fa59002ed3c2d2974aba3eb43deabc36c16f7edb16a25a944bc683ce02f5319"
+    },
+    "104-185(2)": {
+      "start": 1650,
+      "end": 1975,
+      "sha256": "05a66b120f47e83a305ea78b068652cd3c45dd3c9a0693136ca9f0948c60c57f"
+    },
+    "104-185(3)": {
+      "start": 1975,
+      "end": 2217,
+      "sha256": "ef8131c190704ecce600cfd34871a4a5d4095f19ea0f31e63453eeb1d3358f53"
+    },
+    "104-185(4)": {
+      "start": 2217,
+      "end": 2271,
+      "sha256": "167ca76f1ba23ff479ee4ccd81bf8a6b6b7005eca2938c7e09c364eb837ab65f"
+    },
+    "104-185(5)": {
+      "start": 2271,
+      "end": 3385,
+      "sha256": "6b1a575fc6c50862722e67e22bfff4ac49c4d6c615dc8ec9b275783e92b638de"
+    },
+    "104-185(6)": {
+      "start": 3385,
+      "end": 3598,
+      "sha256": "b40cb70f0c4e5b8a2575f5959cadee5c6ac16d686be6108f3bfd6ff3b1b72d55"
+    },
+    "104-185(7)": {
+      "start": 3598,
+      "end": 3864,
+      "sha256": "0b5c2ccf4bfa746ee5c16b578217086dac6358bf936433cc9dd69260040c0d6d"
+    },
+    "104-185(8)": {
+      "start": 3864,
+      "end": 4219,
+      "sha256": "e6e6339a9b5a64721e957f9afa33b6388ac3ef4941912417c9a5fb962483ce8c"
+    },
+    "104-185(9)": {
+      "start": 4219,
+      "end": 4424,
+      "sha256": "51a599e0679999579c07b8726e526e95f6a48806172afb83ad43435984cac189"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_roll_j2_entry",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure",
+        "byPeriodEnd",
+        "activeAtEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredReplacement"
+              },
+              {
+                "var": "fourthExpenditure"
+              }
+            ]
+          },
+          {
+            "var": "byPeriodEnd"
+          },
+          {
+            "var": "activeAtEnd"
+          }
+        ]
+      },
+      "review_note": "A 152-E choice and timely replacement acquisition or expenditure require an active asset at period end.",
+      "passage_ids": [
+        "104-185(1)"
+      ]
+    },
+    {
+      "id": "tax_roll_j2_stakeholder",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "shareOrTrust"
+            }
+          },
+          {
+            "var": "stakeholderSelfOrConnected"
+          },
+          {
+            "var": "participationAtLeast90"
+          }
+        ]
+      },
+      "review_note": "A share or trust interest also requires the stakeholder or 90% participation route.",
+      "passage_ids": [
+        "104-185(1)"
+      ]
+    },
+    {
+      "id": "tax_roll_j2_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stopsActive",
+        "becomesTradingStock",
+        "solelyExemptOrNane"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stopsActive"
+          },
+          {
+            "var": "becomesTradingStock"
+          },
+          {
+            "var": "solelyExemptOrNane"
+          }
+        ]
+      },
+      "review_note": "A change includes stopping active status, becoming trading stock or sole exempt or NANE use.",
+      "passage_ids": [
+        "104-185(2)"
+      ]
+    },
+    {
+      "id": "tax_roll_j2_share_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "eventG3",
+        "eventI1",
+        "stakeholderStops"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrTrust"
+          },
+          {
+            "or": [
+              {
+                "var": "eventG3"
+              },
+              {
+                "var": "eventI1"
+              },
+              {
+                "var": "stakeholderStops"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For shares and trust interests, G3, I1 or loss of the stakeholder condition is also a change.",
+      "passage_ids": [
+        "104-185(3)"
+      ]
+    },
+    {
+      "id": "tax_roll_j2_active_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "shareOrTrust",
+        "stopsActive",
+        "onlyMarketValueChange",
+        "assetsHeldAtAcquisitionOrExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrTrust"
+          },
+          {
+            "var": "stopsActive"
+          },
+          {
+            "var": "onlyMarketValueChange"
+          },
+          {
+            "var": "assetsHeldAtAcquisitionOrExpenditure"
+          }
+        ]
+      },
+      "review_note": "The active-status route is excluded for a share or trust interest stopped solely by value changes in the specified assets.",
+      "passage_ids": [
+        "104-185(8)"
+      ]
+    },
+    {
+      "id": "tax_roll_j2_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "changeAfterPeriod",
+        "qualifyingChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "changeAfterPeriod"
+          },
+          {
+            "var": "qualifyingChange"
+          }
+        ]
+      },
+      "review_note": "The qualifying change must occur after the replacement asset period.",
+      "passage_ids": [
+        "104-185(1)"
+      ]
+    }
+  ]
+}

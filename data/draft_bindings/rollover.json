@@ -1,0 +1,335 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/rollover/j2-bar.json",
+      "reviewed_rule": "tax_roll_j2_active_bar",
+      "variables": [
+        "share",
+        "stops",
+        "only",
+        "held",
+        "acquired",
+        "expense"
+      ],
+      "candidate_bindings": {
+        "share_or_interest_ceased_active_asset": {
+          "and": [
+            {
+              "var": "share"
+            },
+            {
+              "var": "stops"
+            }
+          ]
+        },
+        "changes_in_market_values": {
+          "var": "only"
+        },
+        "assets_owned_by_company_or_trust": {
+          "var": "held"
+        },
+        "acquired_share_or_interest": {
+          "var": "acquired"
+        },
+        "fourth_element_expenditure": {
+          "var": "expense"
+        }
+      },
+      "reviewed_bindings": {
+        "shareOrTrust": {
+          "var": "share"
+        },
+        "stopsActive": {
+          "var": "stops"
+        },
+        "onlyMarketValueChange": {
+          "var": "only"
+        },
+        "assetsHeldAtAcquisitionOrExpenditure": {
+          "and": [
+            {
+              "var": "held"
+            },
+            {
+              "or": [
+                {
+                  "var": "acquired"
+                },
+                {
+                  "var": "expense"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft requires both acquisition and expenditure and does not explicitly say only market-value changes. The mapping treats its market-change input as the only cause."
+    },
+    {
+      "candidate": "reports/candidates/rollover/period.json",
+      "reviewed_rule": "tax_roll_period_earnout",
+      "variables": [
+        "choice",
+        "event",
+        "disposed",
+        "earnout"
+      ],
+      "candidate_bindings": {
+        "roll_over_chosen": {
+          "var": "choice"
+        },
+        "cg_event_happened": {
+          "var": "event"
+        },
+        "asset_disposed": {
+          "var": "disposed"
+        },
+        "financial_benefit_due": {
+          "var": "earnout"
+        }
+      },
+      "reviewed_bindings": {
+        "disposed": {
+          "and": [
+            {
+              "var": "choice"
+            },
+            {
+              "var": "event"
+            },
+            {
+              "var": "disposed"
+            }
+          ]
+        },
+        "lookThroughEarnout": {
+          "var": "earnout"
+        }
+      },
+      "assumptions": "Within a 152-E rollover, the draft also accepts a chosen rollover and event alone. Its benefit input is interpreted as a qualifying look-through earnout."
+    },
+    {
+      "candidate": "reports/candidates/rollover/j4.json",
+      "reviewed_rule": "tax_roll_j4_company",
+      "variables": [
+        "roll",
+        "disposal",
+        "company",
+        "not6",
+        "outside",
+        "soon",
+        "owns"
+      ],
+      "candidate_bindings": {
+        "roll_over_sub124n_company": {
+          "and": [
+            {
+              "var": "roll"
+            },
+            {
+              "var": "disposal"
+            },
+            {
+              "var": "company"
+            }
+          ]
+        },
+        "trust_fails_cease_exist": {
+          "and": [
+            {
+              "var": "not6"
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "var": "outside"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "soon"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "within_6_months": {
+          "not": {
+            "var": "not6"
+          }
+        },
+        "circumstances_outside_control": {
+          "var": "outside"
+        },
+        "company_owns_asset": {
+          "var": "owns"
+        }
+      },
+      "reviewed_bindings": {
+        "rollover124N": {
+          "var": "roll"
+        },
+        "trustDisposesAsset": {
+          "var": "disposal"
+        },
+        "toCompany": {
+          "var": "company"
+        },
+        "failureToCease": {
+          "and": [
+            {
+              "var": "not6"
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "var": "outside"
+                  }
+                },
+                {
+                  "not": {
+                    "var": "soon"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "companyOwnsAtFailure": {
+          "var": "owns"
+        }
+      },
+      "assumptions": "Company disposal is assumed. The draft adds a six-month or outside-control gate to its failure input; the latter is bound to statutory failure."
+    },
+    {
+      "candidate": "reports/candidates/rollover/j5.json",
+      "reviewed_rule": "tax_roll_j5_no_asset",
+      "variables": [
+        "choice",
+        "acquired",
+        "expense"
+      ],
+      "candidate_bindings": {
+        "replacement_asset_acquired": {
+          "var": "acquired"
+        },
+        "fourth_element_expenditure_incurred": {
+          "var": "expense"
+        }
+      },
+      "reviewed_bindings": {
+        "chose152E": {
+          "var": "choice"
+        },
+        "acquiredReplacement": {
+          "var": "acquired"
+        },
+        "fourthExpenditure": {
+          "var": "expense"
+        }
+      },
+      "assumptions": "Acquisition and expenditure are measured by the period end. The draft omits the rollover choice."
+    },
+    {
+      "candidate": "reports/candidates/rollover/j6.json",
+      "reviewed_rule": "tax_roll_j6_event",
+      "variables": [
+        "choice",
+        "acquired",
+        "expense",
+        "active",
+        "share",
+        "connected",
+        "stakeholder",
+        "selfStakeholder",
+        "participation",
+        "end",
+        "short"
+      ],
+      "candidate_bindings": {
+        "replacement_asset_acquired": {
+          "var": "acquired"
+        },
+        "fourth_element_expenditure_incurred": {
+          "var": "expense"
+        },
+        "replacement_asset_active": {
+          "var": "active"
+        },
+        "replacement_asset_share_interest": {
+          "var": "share"
+        },
+        "connected_entity_stakeholder": {
+          "var": "connected"
+        },
+        "cg_t_concession_stakeholder": {
+          "var": "stakeholder"
+        },
+        "small_business_participation_90_or_more": {
+          "var": "participation"
+        },
+        "replacement_asset_period_end": {
+          "var": "end"
+        }
+      },
+      "reviewed_bindings": {
+        "chose152E": {
+          "var": "choice"
+        },
+        "acquiredReplacement": {
+          "and": [
+            {
+              "var": "acquired"
+            },
+            {
+              "var": "end"
+            }
+          ]
+        },
+        "fourthExpenditure": {
+          "and": [
+            {
+              "var": "expense"
+            },
+            {
+              "var": "end"
+            }
+          ]
+        },
+        "active": {
+          "var": "active"
+        },
+        "shareOrTrust": {
+          "var": "share"
+        },
+        "stakeholderSelfOrConnected": {
+          "or": [
+            {
+              "var": "selfStakeholder"
+            },
+            {
+              "and": [
+                {
+                  "var": "connected"
+                },
+                {
+                  "var": "stakeholder"
+                }
+              ]
+            }
+          ]
+        },
+        "participationAtLeast90": {
+          "var": "participation"
+        },
+        "amountLessThanDisregarded": {
+          "var": "short"
+        }
+      },
+      "assumptions": "The draft omits the strict shortfall and choice, and combines alternative conditions differently. Stakeholder and timing inputs are supplied at the period end."
+    }
+  ]
+}

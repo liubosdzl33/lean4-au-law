@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:30:07.240040+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-190",
+  "provision_key": "v3:7ca850d317a211e2a65004c2c0f1f249a999d17a6416f4fc6ac114893e77c1b2",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-190 Replacement asset period",
+  "extractor_version": 5,
+  "provision_sha256": "4ae611e77c707bf82b0c0fcf06de966294503650be6f94e8e2cc353ede841657",
+  "focus": "1A",
+  "focus_span": {
+    "start": 35,
+    "end": 674,
+    "sha256": "485b95809d6c81e2a41ab67727da97635b00649eb9d3690a0898d61ad7dedc36"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the earnout extension of the ordinary replacement period apply? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1789.27,
+    "prompt_sha256": "c8222cd3406c0716b1ccc37f8d438a223fb63cafe6bb5b25d3cd02ca6457657c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 497,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 130890535
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1789.27,
+        "prompt_sha256": "c8222cd3406c0716b1ccc37f8d438a223fb63cafe6bb5b25d3cd02ca6457657c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 497,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 130890535
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "earnout_extension_applies",
+    "meaning": "the earnout extension of the ordinary replacement period applies",
+    "inputs": [
+      "roll_over_chosen",
+      "cg_event_happened",
+      "asset_disposed",
+      "financial_benefit_due"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "roll_over_chosen",
+          "value": true
+        },
+        {
+          "input": "cg_event_happened",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "asset_disposed",
+          "value": true
+        },
+        {
+          "input": "financial_benefit_due",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the timing of the financial benefit",
+      "the nature of the CGT event",
+      "the specific terms of the earnout right"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "roll_over_chosen"
+          },
+          {
+            "var": "cg_event_happened"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "asset_disposed"
+          },
+          {
+            "var": "financial_benefit_due"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 412,
+    "end": 673,
+    "sha256": "d053d21dcbeb96af6aba627306ca3036d186c9a9453892bdc99d76a4cc22eb01"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

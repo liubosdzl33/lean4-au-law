@@ -1,0 +1,142 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-197",
+  "provision_key": "v3:9d8044d46a13245715a0ed9ee114b74a72eb0fea8f1b704228115f632a876c00",
+  "provision_sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-197": {
+      "start": 0,
+      "end": 2006,
+      "sha256": "cb0b57d3472ae9ea1b39f79d02caab191146513a3a94f9780ea34087fef56d44"
+    },
+    "104-197(1)": {
+      "start": 147,
+      "end": 790,
+      "sha256": "7f19a3d3a7290d0476788819f2f83284bfe26cac523a67033a0ff8393805c14f"
+    },
+    "104-197(2)": {
+      "start": 790,
+      "end": 1716,
+      "sha256": "299ace73b7e822521258fba315ad4c0302739d86c0c409d8c6240b0bcabb1351"
+    },
+    "104-197(3)": {
+      "start": 1716,
+      "end": 1791,
+      "sha256": "3b42326a22ee0920a241f7340e94d3c5c59967007f701cfa03f18d6025a8401e"
+    },
+    "104-197(4)": {
+      "start": 1791,
+      "end": 1909,
+      "sha256": "f7a941e6a17bfcc8e31c5fe7277875ef204ee20d2e2c7fc0b9fc42880b154b2b"
+    },
+    "104-197(5)": {
+      "start": 1909,
+      "end": 2006,
+      "sha256": "dfbbf1f99ae9dc76b261d5fb993df2daaee92e5dd9cecfc7f4b4e2a174d6e4b4"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_roll_j5_no_asset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chose152E",
+        "acquiredReplacement",
+        "fourthExpenditure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "acquiredReplacement"
+                },
+                {
+                  "var": "fourthExpenditure"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "J5 applies when the choice was made and neither replacement acquisition nor fourth element expenditure occurred by the deadline.",
+      "passage_ids": [
+        "104-197(1)"
+      ]
+    },
+    {
+      "id": "tax_roll_j5_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "active",
+        "shareOrTrust",
+        "stakeholderSelfOrConnected",
+        "participationAtLeast90"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "active"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "shareOrTrust"
+                }
+              },
+              {
+                "var": "stakeholderSelfOrConnected"
+              },
+              {
+                "var": "participationAtLeast90"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The replacement must be active and, for shares or trust interests, satisfy one of the stakeholder routes.",
+      "passage_ids": [
+        "104-197(2)"
+      ]
+    },
+    {
+      "id": "tax_roll_j5_invalid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chose152E",
+        "replacement",
+        "existsConditionsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chose152E"
+          },
+          {
+            "var": "replacement"
+          },
+          {
+            "not": {
+              "var": "existsConditionsMet"
+            }
+          }
+        ]
+      },
+      "review_note": "A replacement that fails the subsection 2 conditions also triggers J5.",
+      "passage_ids": [
+        "104-197(1)"
+      ]
+    }
+  ]
+}

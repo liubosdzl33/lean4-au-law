@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T14:31:00.626737+00:00",
+  "jobs_sha256": "039638170a5d5ed43be56dac55a1256845a3daeee2ae09b6cb21c469395269e6",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "j2-entry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/rollover/j2-entry.failure.json",
+      "failure_report_sha256": "99a2d81b1b76d2d99d2f154b97694b4e2cff7cfe76c1e365ae6f3089cb750329"
+    },
+    {
+      "name": "j2-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8da8b6a656b217e00480af321e682cc86930fb43f717f0ed366531c7bc086ccf"
+    },
+    {
+      "name": "period",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d06aa1af119dbab9e877a9e88584d8afe471e2e109d8d1c39555eb9cba7bf378"
+    },
+    {
+      "name": "j4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cda53233dfa4a00f308582f7bcfa3a7708520a1733b3eb572066628eab028c70"
+    },
+    {
+      "name": "j5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8d21c011b73cd66bc4f04a1b7f1943182ab007e9f52256993c659dac0cbe503d"
+    },
+    {
+      "name": "j6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1f8597f283440f5d2afce692888402cc809f5474d968bb7db34ae2b5f0516d23"
+    }
+  ]
+}

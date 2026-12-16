@@ -1,0 +1,189 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:31:00.608336+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-198",
+  "provision_key": "v3:c31bd75da9458fa5e0da799c28065486b9a655d94d1c574a5e474dc610b939cb",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6",
+  "extractor_version": 5,
+  "provision_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
+  "focus": "1",
+  "focus_span": {
+    "start": 164,
+    "end": 1639,
+    "sha256": "a704144b1a45228345b37e0393cde55d02917fb18016c0984b747892e4013a26"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does J6 happen? Include the active asset, stakeholder and shortfall conditions. Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 3076.13,
+    "prompt_sha256": "3db5aee3d7d50e57b5cebbf23382dc26529ad0869d435dd51aad0187780c1855",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1071,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 286,
+    "load_duration_ns": 127705872
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5392.67,
+        "prompt_sha256": "ce521b01b592952ce2321ab05d7990d83870bb8a147d175c4e1704525821d107",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 760,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 436,
+        "load_duration_ns": 140176147
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3753.24,
+        "prompt_sha256": "5c5fe4a72ca1cc513abf6f8de1fe13c55dbf463c09bb407242f649ea9753c858",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1165,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 135034136
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3076.13,
+        "prompt_sha256": "3db5aee3d7d50e57b5cebbf23382dc26529ad0869d435dd51aad0187780c1855",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1071,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 286,
+        "load_duration_ns": 127705872
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_j6",
+    "meaning": "true means J6 happens",
+    "inputs": [
+      "replacement_asset_acquired",
+      "fourth_element_expenditure_incurred",
+      "replacement_asset_active",
+      "replacement_asset_share_interest",
+      "connected_entity_stakeholder",
+      "cg_t_concession_stakeholder",
+      "small_business_participation_90_or_more",
+      "replacement_asset_period_end"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "replacement_asset_acquired",
+          "value": true
+        },
+        {
+          "input": "fourth_element_expenditure_incurred",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "replacement_asset_active",
+          "value": true
+        },
+        {
+          "input": "replacement_asset_share_interest",
+          "value": true
+        },
+        {
+          "input": "connected_entity_stakeholder",
+          "value": true
+        },
+        {
+          "input": "cg_t_concession_stakeholder",
+          "value": true
+        },
+        {
+          "input": "small_business_participation_90_or_more",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "replacement_asset_period_end",
+          "value": true
+        },
+        {
+          "input": "replacement_asset_active",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the total of the first element of the cost base, incidental costs, and fourth element expenditure is less than the disregarded capital gain",
+      "the basic conditions in Subdivision 152-A are not required for CGT event J6"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "replacement_asset_acquired"
+          },
+          {
+            "var": "fourth_element_expenditure_incurred"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "replacement_asset_active"
+          },
+          {
+            "var": "replacement_asset_share_interest"
+          },
+          {
+            "var": "connected_entity_stakeholder"
+          },
+          {
+            "var": "cg_t_concession_stakeholder"
+          },
+          {
+            "var": "small_business_participation_90_or_more"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "replacement_asset_period_end"
+          },
+          {
+            "var": "replacement_asset_active"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 164,
+    "end": 340,
+    "sha256": "b6050328e58e313e7e921315315e5e4e580cc15fedc0b7b4a2908206977d5560"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 115,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

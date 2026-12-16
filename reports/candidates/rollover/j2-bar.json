@@ -1,0 +1,258 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:29:51.347453+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-185",
+  "provision_key": "v3:9f43e444396b8f17a13645401ebabd6a37c0c0c1fe3e711c93ff2d61623028e4",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-185 Change in relation to replacement asset or improved asset after a roll ‑ over under Subdivision 152 ‑ E: CGT event J2",
+  "extractor_version": 5,
+  "provision_sha256": "654994c6f45fbf7200901c1f9308f7b57425f61e44dceab202ceb011bc335215",
+  "focus": "8",
+  "focus_span": {
+    "start": 3864,
+    "end": 4219,
+    "sha256": "e6e6339a9b5a64721e957f9afa33b6388ac3ef4941912417c9a5fb962483ce8c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the market-value exception to J2 apply? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 5427.59,
+    "prompt_sha256": "90cb4571740cc3c206da718edcb2d927dd160a42a05e6d6399b8cff41b609ee4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 897,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 448,
+    "load_duration_ns": 129951783
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5654.81,
+        "prompt_sha256": "eaabee21c144dca779c3c992897db445d3739035446fe6823f18599789e6720e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 425,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 450,
+        "load_duration_ns": 130525772
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5427.59,
+        "prompt_sha256": "90cb4571740cc3c206da718edcb2d927dd160a42a05e6d6399b8cff41b609ee4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 897,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 448,
+        "load_duration_ns": 129951783
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "market_value_exception_j2",
+    "meaning": "true means the market-value exception to J2 applies",
+    "inputs": [
+      "share_or_interest_ceased_active_asset",
+      "changes_in_market_values",
+      "assets_owned_by_company_or_trust",
+      "acquired_share_or_interest",
+      "fourth_element_expenditure"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "share_or_interest_ceased_active_asset",
+          "value": true
+        },
+        {
+          "input": "changes_in_market_values",
+          "value": true
+        },
+        {
+          "input": "assets_owned_by_company_or_trust",
+          "value": true
+        },
+        {
+          "input": "acquired_share_or_interest",
+          "value": true
+        },
+        {
+          "input": "fourth_element_expenditure",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "share_or_interest_ceased_active_asset",
+          "value": true
+        },
+        {
+          "input": "changes_in_market_values",
+          "value": true
+        },
+        {
+          "input": "assets_owned_by_company_or_trust",
+          "value": true
+        },
+        {
+          "input": "acquired_share_or_interest",
+          "value": true
+        },
+        {
+          "input": "fourth_element_expenditure",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "share_or_interest_ceased_active_asset",
+          "value": true
+        },
+        {
+          "input": "changes_in_market_values",
+          "value": true
+        },
+        {
+          "input": "assets_owned_by_company_or_trust",
+          "value": true
+        },
+        {
+          "input": "acquired_share_or_interest",
+          "value": true
+        },
+        {
+          "input": "fourth_element_expenditure",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "share_or_interest_ceased_active_asset",
+          "value": true
+        },
+        {
+          "input": "changes_in_market_values",
+          "value": true
+        },
+        {
+          "input": "assets_owned_by_company_or_trust",
+          "value": true
+        },
+        {
+          "input": "acquired_share_or_interest",
+          "value": true
+        },
+        {
+          "input": "fourth_element_expenditure",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify the exact conditions under which the market values changed",
+      "does not clarify whether the change in market values must be direct or indirect",
+      "does not define 'active asset' in the context of this exception"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "share_or_interest_ceased_active_asset"
+          },
+          {
+            "var": "changes_in_market_values"
+          },
+          {
+            "var": "assets_owned_by_company_or_trust"
+          },
+          {
+            "var": "acquired_share_or_interest"
+          },
+          {
+            "var": "fourth_element_expenditure"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "share_or_interest_ceased_active_asset"
+          },
+          {
+            "var": "changes_in_market_values"
+          },
+          {
+            "var": "assets_owned_by_company_or_trust"
+          },
+          {
+            "var": "acquired_share_or_interest"
+          },
+          {
+            "var": "fourth_element_expenditure"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "share_or_interest_ceased_active_asset"
+          },
+          {
+            "var": "changes_in_market_values"
+          },
+          {
+            "var": "assets_owned_by_company_or_trust"
+          },
+          {
+            "var": "acquired_share_or_interest"
+          },
+          {
+            "var": "fourth_element_expenditure"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "share_or_interest_ceased_active_asset"
+          },
+          {
+            "var": "changes_in_market_values"
+          },
+          {
+            "var": "assets_owned_by_company_or_trust"
+          },
+          {
+            "var": "acquired_share_or_interest"
+          },
+          {
+            "var": "fourth_element_expenditure"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3864,
+    "end": 4218,
+    "sha256": "c53d98a08847a3239e3a3354d119ec29d71c82858df9b014b332552e197f29e1"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

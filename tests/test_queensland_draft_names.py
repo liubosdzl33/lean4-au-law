@@ -1,6 +1,8 @@
 import unittest
 
 from tools.draft_queensland import normalize_candidate_name
+from tools.generate_reviewed_rules import evaluate_boolean_formula
+from tools.propose_boolean_rule import validate_candidate
 
 
 class QueenslandDraftNameTests(unittest.TestCase):
@@ -20,6 +22,21 @@ class QueenslandDraftNameTests(unittest.TestCase):
     def test_rejects_invalid_section_identifier(self):
         with self.assertRaises(ValueError):
             normalize_candidate_name({"name": "Invalid Name"}, "../118")
+
+    def test_long_input_repair_preserves_literals_and_original(self):
+        name = "lessor_response_does_not_comply_with_subsection_3"
+        original = {"name": "approval_gate", "meaning": "True when the response is noncompliant",
+                    "inputs": [name], "any_of": [[{"input": name, "value": True}]],
+                    "evidence": "L1", "limitations": []}
+        repaired, audit = normalize_candidate_name(original, "184D")
+        renamed = audit["input_renames"][name]
+        self.assertLessEqual(len(renamed), 48)
+        self.assertEqual(original["inputs"], [name])
+        self.assertEqual(repaired["any_of"][0][0]["input"], renamed)
+        formula, _ = validate_candidate(repaired, "A source line supporting the condition.")
+        for value in (False, True):
+            self.assertEqual(evaluate_boolean_formula(formula, {renamed: value}), value)
+        self.assertEqual(normalize_candidate_name(repaired, "184D"), (repaired, {}))
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ review of all Australian legislation.
 ## Queensland
 
 The [Queensland logic report](queensland_logic_report.md) records separate
-Lean checks and draft comparisons for two Acts, including the deposits,
-outgoings, premiums and guarantees rules. Draft disagreements identify
+Lean checks and draft comparisons for two Acts, including deposits,
+outgoings, premiums, guarantees, occupation and pet approvals. Draft disagreements identify
 candidate errors on supplied findings and do not establish conflicts between Acts.
 
 ## Victoria

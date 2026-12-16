@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 130 pinned sections across two Acts. These are separate from the
+rules in 141 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -145,3 +145,22 @@ although a single listed payment can make the relevant term void.
 Twenty-eight attempts used 18,782 prompt tokens, 7,206 generated tokens and
 83.38 seconds of model-call time, excluding waiting and compilation.
 Agreement on these domains does not establish complete interpretation of the Act.
+
+## Occupation and pets
+
+The [occupation and pets model](../LeanAuLaw/Queensland/OccupationAndPets.lean)
+covers selected rules in sections 181–184G. It includes occupation duties,
+the pet definition, working-dog exceptions, response deadlines, permitted
+refusal grounds and void conditions. The default-approval screen distinguishes
+an unexpired response period from an expired one. Legal findings are supplied
+by the caller.
+
+The [comparisons](qld_occupation_comparisons.json) record eleven unreviewed
+drafts. Sections 182, 183, 184, 184A, 184B and 184G differed on restricted
+assignments. The other five agreed on their tested domains. These results
+identify draft discrepancies and do not establish conflicts between Acts.
+
+Thirty-six attempts used 22,982 prompt tokens, 7,119 generated tokens and
+81.13 seconds of model-call time, excluding waiting and compilation. The
+section 184D candidate was recovered from a saved attempt by shortening one
+identifier. Its original identifier and mapping are retained in the record.

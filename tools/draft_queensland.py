@@ -6,6 +6,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,16 +125,45 @@ PREMIUM_JOBS = {
     "179": "When is a rooming no-breach benefit immediately due?",
     "180": "When does an undertaking qualify as a tenancy guarantee?",
 }
+OCCUPATION_JOBS = {
+    "181": "When does the lessor's legal-impediment duty apply?",
+    "182": "When must the lessor ensure vacant possession of a part of the premises?",
+    "183": "When is interference with quiet enjoyment prohibited?",
+    "184": "When is a tenant's use of premises prohibited?",
+    "184A": "When is an animal a pet for this part?",
+    "184B": "When may a working dog be kept without lessor approval?",
+    "184C": "When is animal damage excluded from fair wear and tear?",
+    "184D": "When is the lessor taken to approve a valid pet request?",
+    "184E": "When may a lessor refuse a pet request on the ground of unagreed conditions?",
+    "184F": "When is a pet approval condition void because it requires security?",
+    "184G": "When does a pet authorisation continue after a new agreement?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
+    metadata = {}
     if (isinstance(candidate, dict) and isinstance(candidate.get("name"), str)
             and not NAME.fullmatch(candidate["name"])):
         if not section.isalnum() or not NAME.fullmatch(f"qld_section_{section.lower()}"):
             raise ValueError("invalid section identifier")
-        return ({**candidate, "name": f"qld_section_{section.lower()}"},
-                {"original_name": candidate["name"], "name_normalized": True})
-    return candidate, {}
+        metadata.update(original_name=candidate["name"], name_normalized=True)
+        candidate = {**candidate, "name": f"qld_section_{section.lower()}"}
+    # Shorten otherwise valid identifiers without changing their literals.
+    # Preserve the mapping so the original model output remains auditable.
+    if isinstance(candidate, dict) and isinstance(candidate.get("inputs"), list):
+        inputs = candidate["inputs"]
+        if all(isinstance(x, str) for x in inputs) and len(set(inputs)) == len(inputs):
+            renames = {x: x[:39] + "_" + sha256(x.encode()).hexdigest()[:8]
+                       for x in inputs if len(x) > 48 and re.fullmatch(r"[a-z][a-z0-9_]*", x)}
+            if renames and len(set(renames.get(x, x) for x in inputs)) == len(inputs):
+                clauses = candidate.get("any_of")
+                if isinstance(clauses, list) and all(isinstance(c, list) for c in clauses):
+                    candidate = {**candidate, "inputs": [renames.get(x, x) for x in inputs],
+                        "any_of": [[{**literal, "input": renames.get(literal.get("input"), literal.get("input"))}
+                                    if isinstance(literal, dict) and isinstance(literal.get("input"), str)
+                                    else literal for literal in clause] for clause in clauses]}
+                    metadata["input_renames"] = renames
+    return candidate, metadata
 
 
 def main() -> None:
@@ -148,6 +178,7 @@ def main() -> None:
     batch.add_argument("--accounts", action="store_true", help="use the bond-account and enforcement batch")
     batch.add_argument("--deposits", action="store_true", help="use the deposits and outgoings batch")
     batch.add_argument("--premiums", action="store_true", help="use the premiums and guarantees batch")
+    batch.add_argument("--occupation", action="store_true", help="use the occupation and pets batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -160,9 +191,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
@@ -182,6 +213,11 @@ def main() -> None:
                 raise ValueError(f"source binding differs: {section}")
             if existing["status"] == "unreviewed":
                 candidate = existing["candidate"]
+                if "recovered_from_attempt" in existing:
+                    attempt = existing["attempts"][existing["recovered_from_attempt"]]
+                    repaired, normalization = normalize_candidate_name(attempt["candidate"], section)
+                    if repaired != candidate or any(attempt.get(k) != v for k, v in normalization.items()):
+                        raise ValueError(f"recovered candidate differs: {section}")
                 formula, proof = validate_candidate(candidate, excerpt)
                 lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
                 if (formula != existing["formula"] or proof != existing["evidence"]
@@ -193,11 +229,34 @@ def main() -> None:
                 continue
         if args.check:
             raise ValueError(f"missing draft: {section}")
+        # Recheck a saved candidate when identifier normalization alone can
+        # repair it. Do not count this local recheck as a model attempt.
+        if existing and existing["attempts"] and existing["attempts"][-1].get("candidate"):
+            raw = existing["attempts"][-1]["candidate"]
+            repaired, normalization = normalize_candidate_name(raw, section)
+            if normalization:
+                try:
+                    formula, proof = validate_candidate(repaired, excerpt)
+                    lean = lean_candidate(repaired["name"], repaired["inputs"], formula)
+                    check = check_lean(lean)
+                    if check["exit_code"]:
+                        raise ValueError(check["output"])
+                except (ValueError, TypeError, KeyError):
+                    pass
+                else:
+                    existing.update(status="unreviewed", candidate=repaired, formula=formula,
+                                    evidence=proof, lean=lean, lean_check=check,
+                                    recovered_from_attempt=len(existing["attempts"]) - 1)
+                    existing["attempts"][-1].update(normalization)
+                    atomic_write(output, report)
+                    print(section, "unreviewed (identifier repair)", flush=True)
+                    continue
         attempts = list(existing["attempts"]) if existing else []
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
         lock = acquire_model_workload_lock()
         try:
             last_error = existing["attempts"][-1].get("error", "validation failed") if existing else ""
+            previous = existing["attempts"][-1].get("candidate") if existing else None
             feedback = (f"Previous validation failed: {last_error}. Use short distinct lowercase "
                         "snake_case inputs that each affect the result. Select exactly one supplied "
                         "line ID for evidence.") if existing else ""
@@ -205,7 +264,7 @@ def main() -> None:
                 try:
                     candidate, usage = request_candidate(args.model, source,
                         {"label": section, "locator": f"{source['title']}, s {section}"},
-                        "", excerpt, task, feedback, refine=bool(existing))
+                        "", excerpt, task, feedback, previous_candidate=previous, refine=bool(feedback))
                 except Exception as exc:
                     attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                     break
@@ -218,7 +277,8 @@ def main() -> None:
                         raise ValueError(check["output"])
                 except (ValueError, TypeError, KeyError) as exc:
                     feedback = str(exc)
-                    attempts.append({"usage": usage, **normalization, "error": feedback})
+                    previous = candidate
+                    attempts.append({"usage": usage, **normalization, "candidate": candidate, "error": feedback})
                     continue
                 attempts.append({"usage": usage, **normalization})
                 draft.update(status="unreviewed", candidate=candidate, formula=formula,

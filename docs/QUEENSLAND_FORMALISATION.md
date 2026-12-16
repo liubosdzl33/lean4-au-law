@@ -66,6 +66,13 @@ charges, purchase exceptions, prohibited incentives, void payment terms,
 immediate benefits and guarantee shortfalls. Compliance with the referenced
 pet and reletting provisions is supplied as a finding.
 
+The [occupation and pets model](../LeanAuLaw/Queensland/OccupationAndPets.lean)
+adds selected rules from sections 181–184G. It covers occupation duties,
+animal-related responsibilities, approval deadlines, permitted refusal grounds
+and void approval conditions. The response-period expiry, legal classifications
+and reasonableness findings are supplied by the caller. Other applicable laws
+continue to govern whether an animal may be kept.
+
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
 
@@ -86,6 +93,7 @@ python3 -m tools.compare_queensland_refunds --check --verify-lean
 python3 -m tools.compare_queensland_accounts --check --verify-lean
 python3 -m tools.compare_queensland_deposits --check --verify-lean
 python3 -m tools.compare_queensland_premiums --check --verify-lean
+python3 -m tools.compare_queensland_occupation --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -111,6 +119,7 @@ Use `--source tenancies --refunds` for the bond-payment batch.
 Use `--source tenancies --accounts` for the account and enforcement batch.
 Use `--source tenancies --deposits` for the deposits and outgoings batch.
 Use `--source tenancies --premiums` for the premiums and guarantees batch.
+Use `--source tenancies --occupation` for the occupation and pets batch.
 
 ## Local usage
 

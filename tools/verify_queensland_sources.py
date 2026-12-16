@@ -113,6 +113,14 @@ PROFILES = {
             "178": "Certain terms about penalties and other payments void",
             "179": "Terms about rent reductions etc.", "180": "Tenancy guarantees",
             "181": "Legal impediments to occupation as residence",
+            "182": "Vacant possession", "183": "Quiet enjoyment", "184": "Tenant’s use of premises",
+            "184A": "Definitions for part", "184B": "Keeping pets and other animals at premises",
+            "184C": "Tenant responsible for pets and other animals",
+            "184D": "Request for approval to keep pet at premises",
+            "184E": "Grounds for refusing pets being kept at premises",
+            "184F": "Conditions for approval to keep pet at premises",
+            "184G": "Continuation of authorisation to keep pet or working dog",
+            "185": "Lessor’s obligations generally",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -137,7 +145,9 @@ PROFILES = {
                   ("164","165"),("165","166"),("166","166A"),("166A","167"),
                   ("167","168"),("168","169"),("169","170"),("170","171"),("171","172"),
                   ("172","173"),("173","174"),("174","175"),("175","176"),("176","177"),
-                  ("177","178"),("178","179"),("179","180"),("180","181")],
+                  ("177","178"),("178","179"),("179","180"),("180","181"),("181","182"),
+                  ("182","183"),("183","184"),("184","184A"),("184A","184B"),("184B","184C"),
+                  ("184C","184D"),("184D","184E"),("184E","184F"),("184F","184G"),("184G","185")],
     },
 }
 
@@ -189,6 +199,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
             ending = {"165": "other than", "166": "moveable", "166A": "moveable",
                       "167": "premises"}[number]
             matches = [m for m in matches if m.group().rstrip().endswith(ending)]
+        if number == "184G":
+            matches = [m for m in matches if m.group().rstrip().endswith("working dog")]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

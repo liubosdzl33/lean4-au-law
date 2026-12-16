@@ -1,0 +1,280 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "4a3ffc7a428a67540bb75e068205880653e05283e294f6ef76123baa05697a1e",
+  "lean_sha256": "84862080e83774c2328dc1ddc483145a4fb36e457782f0254bf855b73d51d1a0",
+  "usage": {
+    "attempts": 36,
+    "missing_usage": 0,
+    "prompt_tokens": 22982,
+    "generated_tokens": 7119,
+    "model_elapsed_ms": 81131.58
+  },
+  "comparisons": [
+    {
+      "section": "181",
+      "status": "unreviewed",
+      "assumptions": "Knowledge or reasonable knowledge is assessed at entry into the agreement.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "182",
+      "status": "unreviewed",
+      "assumptions": "The entitlement day has arrived and the tenant has exclusive occupation of the part. Notice is not a statutory condition.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "183",
+      "status": "unreviewed",
+      "assumptions": "The actor is the lessor or agent and the interference is with reasonable peace, comfort or privacy.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "interference_with_peace": false,
+            "interference_with_comfort": false,
+            "interference_with_privacy": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "interference_with_peace": false,
+            "interference_with_comfort": true,
+            "interference_with_privacy": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "interference_with_peace": false,
+            "interference_with_comfort": true,
+            "interference_with_privacy": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "interference_with_peace": true,
+            "interference_with_comfort": false,
+            "interference_with_privacy": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "interference_with_peace": true,
+            "interference_with_comfort": false,
+            "interference_with_privacy": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "interference_with_peace": true,
+            "interference_with_comfort": true,
+            "interference_with_privacy": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "184",
+      "status": "unreviewed",
+      "assumptions": "Interference concerns the neighbour's reasonable peace, comfort or privacy.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "illegal_purpose": false,
+            "nuisance_caused": false,
+            "interference_with_neighbour": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "illegal_purpose": false,
+            "nuisance_caused": true,
+            "interference_with_neighbour": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "illegal_purpose": false,
+            "nuisance_caused": true,
+            "interference_with_neighbour": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "illegal_purpose": true,
+            "nuisance_caused": false,
+            "interference_with_neighbour": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "illegal_purpose": true,
+            "nuisance_caused": false,
+            "interference_with_neighbour": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "illegal_purpose": true,
+            "nuisance_caused": true,
+            "interference_with_neighbour": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "184A",
+      "status": "unreviewed",
+      "assumptions": "The prescribed exclusion is an animal prescribed not to be a pet.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_domesticated_animal": false,
+            "is_dependent_on_person_for_food_or_shelter": false,
+            "is_not_working_dog": true,
+            "is_not_prescribed_by_regulation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": false,
+            "is_not_prescribed_by_regulation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": false,
+            "is_not_prescribed_by_regulation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_domesticated_animal": true,
+            "is_dependent_on_person_for_food_or_shelter": true,
+            "is_not_working_dog": true,
+            "is_not_prescribed_by_regulation": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "184B",
+      "status": "unreviewed",
+      "assumptions": "No approval has been obtained and all other applicable laws are satisfied. The second draft input is a claimed legal conclusion.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_keeps_working_dog": true,
+            "no_lessor_approval_required": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "184C",
+      "status": "unreviewed",
+      "assumptions": "Compare the exclusion from otherwise fair wear and tear.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "184D",
+      "status": "unreviewed",
+      "assumptions": "A valid request has been received and the response period expired. A written conditional response was given.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "184E",
+      "status": "unreviewed",
+      "assumptions": "The proposed conditions are reasonable and permissible under section 184F.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "184F",
+      "status": "unreviewed",
+      "assumptions": "Only the security ground of invalidity is being tested.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "184G",
+      "status": "unreviewed",
+      "assumptions": "A new agreement exists, the original working dog is alive and the premises are unchanged. Retirement does not end authorisation.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "new_agreement_exists": true,
+            "tenant_continues_occupying": false,
+            "dog_retired_from_service": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ]
+}

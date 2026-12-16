@@ -94,6 +94,351 @@ theorem social_security_act_1991_s96_work_continuation_depends_on_inReviewedStar
 theorem social_security_act_1991_s96_work_continuation_rejecting_assignment :
     social_security_act_1991_s96_work_continuation false false false = false := rfl
 
+/- Reviewed on 2026-12-16. The general route requires pension age and a qualifying residence or specified prior-payment route. The historical route has its own dates and payment list.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+def ssa_age_general_qualification (pensionAge tenYears exemption priorBenefit reachedBefore1997 historicalBenefit : Bool) : Bool :=
+  (pensionAge && (tenYears || exemption || priorBenefit || (reachedBefore1997 && historicalBenefit)))
+theorem ssa_age_general_qualification_satisfying_assignment :
+    ssa_age_general_qualification true false false false true true = true := rfl
+theorem ssa_age_general_qualification_depends_on_pensionAge :
+    (ssa_age_general_qualification false false false false true true = false) ∧
+      ssa_age_general_qualification true false false false true true = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_depends_on_tenYears :
+    (ssa_age_general_qualification true false false false false false = false) ∧
+      ssa_age_general_qualification true true false false false false = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_depends_on_exemption :
+    (ssa_age_general_qualification true false false false false false = false) ∧
+      ssa_age_general_qualification true false true false false false = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_depends_on_priorBenefit :
+    (ssa_age_general_qualification true false false false false false = false) ∧
+      ssa_age_general_qualification true false false true false false = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_depends_on_reachedBefore1997 :
+    (ssa_age_general_qualification true false false false false true = false) ∧
+      ssa_age_general_qualification true false false false true true = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_depends_on_historicalBenefit :
+    (ssa_age_general_qualification true false false false true false = false) ∧
+      ssa_age_general_qualification true false false false true true = true := by constructor <;> rfl
+theorem ssa_age_general_qualification_rejecting_assignment :
+    ssa_age_general_qualification false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The bereaved-woman route requires pension age, the death and residence findings, and continuous residence immediately before the claim.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+def ssa_age_bereaved_qualification (woman pensionAge partnerDied bothResidents continuous104Weeks : Bool) : Bool :=
+  (woman && pensionAge && partnerDied && bothResidents && continuous104Weeks)
+theorem ssa_age_bereaved_qualification_satisfying_assignment :
+    ssa_age_bereaved_qualification true true true true true = true := rfl
+theorem ssa_age_bereaved_qualification_depends_on_woman :
+    (ssa_age_bereaved_qualification false true true true true = false) ∧
+      ssa_age_bereaved_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_bereaved_qualification_depends_on_pensionAge :
+    (ssa_age_bereaved_qualification true false true true true = false) ∧
+      ssa_age_bereaved_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_bereaved_qualification_depends_on_partnerDied :
+    (ssa_age_bereaved_qualification true true false true true = false) ∧
+      ssa_age_bereaved_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_bereaved_qualification_depends_on_bothResidents :
+    (ssa_age_bereaved_qualification true true true false true = false) ∧
+      ssa_age_bereaved_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_bereaved_qualification_depends_on_continuous104Weeks :
+    (ssa_age_bereaved_qualification true true true true false = false) ∧
+      ssa_age_bereaved_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_bereaved_qualification_rejecting_assignment :
+    ssa_age_bereaved_qualification false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The continuous residence period immediately before the claim must be at least 104 weeks.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+/-- The source amount is expressed in weeks. -/
+def ssa_age_bereaved_weeks : Nat := 104
+theorem ssa_age_bereaved_weeks_equals_104 : ssa_age_bereaved_weeks = 104 := rfl
+
+/- Reviewed on 2026-12-16. The wife-pension route includes domestic or scheduled agreement receipt immediately before 20 March 2020 and no carer allowance then.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+def ssa_age_wife_pension_qualification (woman wifePensionBefore2020 noCarerBefore2020 pensionAge notOtherwiseQualified : Bool) : Bool :=
+  (woman && wifePensionBefore2020 && noCarerBefore2020 && pensionAge && notOtherwiseQualified)
+theorem ssa_age_wife_pension_qualification_satisfying_assignment :
+    ssa_age_wife_pension_qualification true true true true true = true := rfl
+theorem ssa_age_wife_pension_qualification_depends_on_woman :
+    (ssa_age_wife_pension_qualification false true true true true = false) ∧
+      ssa_age_wife_pension_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_wife_pension_qualification_depends_on_wifePensionBefore2020 :
+    (ssa_age_wife_pension_qualification true false true true true = false) ∧
+      ssa_age_wife_pension_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_wife_pension_qualification_depends_on_noCarerBefore2020 :
+    (ssa_age_wife_pension_qualification true true false true true = false) ∧
+      ssa_age_wife_pension_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_wife_pension_qualification_depends_on_pensionAge :
+    (ssa_age_wife_pension_qualification true true true false true = false) ∧
+      ssa_age_wife_pension_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_wife_pension_qualification_depends_on_notOtherwiseQualified :
+    (ssa_age_wife_pension_qualification true true true true false = false) ∧
+      ssa_age_wife_pension_qualification true true true true true = true := by constructor <;> rfl
+theorem ssa_age_wife_pension_qualification_rejecting_assignment :
+    ssa_age_wife_pension_qualification false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The widow-allowance route refers to receipt immediately before 1 January 2022 and no other qualification.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1C).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+def ssa_age_widow_qualification (woman widowBefore2022 notOtherwiseQualified : Bool) : Bool :=
+  (woman && widowBefore2022 && notOtherwiseQualified)
+theorem ssa_age_widow_qualification_satisfying_assignment :
+    ssa_age_widow_qualification true true true = true := rfl
+theorem ssa_age_widow_qualification_depends_on_woman :
+    (ssa_age_widow_qualification false true true = false) ∧
+      ssa_age_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_widow_qualification_depends_on_widowBefore2022 :
+    (ssa_age_widow_qualification true false true = false) ∧
+      ssa_age_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_widow_qualification_depends_on_notOtherwiseQualified :
+    (ssa_age_widow_qualification true true false = false) ∧
+      ssa_age_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_widow_qualification_rejecting_assignment :
+    ssa_age_widow_qualification false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The special-needs widow B pension route refers to receipt immediately before 20 March 2020 and no other qualification.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b. -/
+def ssa_age_special_widow_qualification (woman specialWidowBefore2020 notOtherwiseQualified : Bool) : Bool :=
+  (woman && specialWidowBefore2020 && notOtherwiseQualified)
+theorem ssa_age_special_widow_qualification_satisfying_assignment :
+    ssa_age_special_widow_qualification true true true = true := rfl
+theorem ssa_age_special_widow_qualification_depends_on_woman :
+    (ssa_age_special_widow_qualification false true true = false) ∧
+      ssa_age_special_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_special_widow_qualification_depends_on_specialWidowBefore2020 :
+    (ssa_age_special_widow_qualification true false true = false) ∧
+      ssa_age_special_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_special_widow_qualification_depends_on_notOtherwiseQualified :
+    (ssa_age_special_widow_qualification true true false = false) ∧
+      ssa_age_special_widow_qualification true true true = true := by constructor <;> rfl
+theorem ssa_age_special_widow_qualification_rejecting_assignment :
+    ssa_age_special_widow_qualification false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A nil rate bars payment except where it would be nil merely because of an election under 915A(1) or 1061VA(1) in force.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 44 Age pension not payable if pension rate nil / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b. -/
+def ssa_age_nil_rate_bar (nilRate solelyElection qualifyingElectionInForce : Bool) : Bool :=
+  (nilRate && (!(solelyElection && qualifyingElectionInForce)))
+theorem ssa_age_nil_rate_bar_satisfying_assignment :
+    ssa_age_nil_rate_bar true false false = true := rfl
+theorem ssa_age_nil_rate_bar_depends_on_nilRate :
+    (ssa_age_nil_rate_bar false false false = false) ∧
+      ssa_age_nil_rate_bar true false false = true := by constructor <;> rfl
+theorem ssa_age_nil_rate_bar_depends_on_solelyElection :
+    (ssa_age_nil_rate_bar true false true = true) ∧
+      ssa_age_nil_rate_bar true true true = false := by constructor <;> rfl
+theorem ssa_age_nil_rate_bar_depends_on_qualifyingElectionInForce :
+    (ssa_age_nil_rate_bar true true false = true) ∧
+      ssa_age_nil_rate_bar true true true = false := by constructor <;> rfl
+theorem ssa_age_nil_rate_bar_rejecting_assignment :
+    ssa_age_nil_rate_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Existing receipt of a service pension or veteran payment bars age pension payability.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_veteran_already_receiving (receivingServiceOrVeteran : Bool) : Bool :=
+  receivingServiceOrVeteran
+theorem ssa_age_veteran_already_receiving_satisfying_assignment :
+    ssa_age_veteran_already_receiving true = true := rfl
+theorem ssa_age_veteran_already_receiving_depends_on_receivingServiceOrVeteran :
+    (ssa_age_veteran_already_receiving false = false) ∧
+      ssa_age_veteran_already_receiving true = true := by constructor <;> rfl
+theorem ssa_age_veteran_already_receiving_rejecting_assignment :
+    ssa_age_veteran_already_receiving false = false := rfl
+
+/- Reviewed on 2026-12-16. For an age pension recipient, another social security pension, service pension or veteran payment becoming payable bars the age pension.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_other_becomes_payable (receivingAge otherPensionBecomesPayable : Bool) : Bool :=
+  (receivingAge && otherPensionBecomesPayable)
+theorem ssa_age_other_becomes_payable_satisfying_assignment :
+    ssa_age_other_becomes_payable true true = true := rfl
+theorem ssa_age_other_becomes_payable_depends_on_receivingAge :
+    (ssa_age_other_becomes_payable false true = false) ∧
+      ssa_age_other_becomes_payable true true = true := by constructor <;> rfl
+theorem ssa_age_other_becomes_payable_depends_on_otherPensionBecomesPayable :
+    (ssa_age_other_becomes_payable true false = false) ∧
+      ssa_age_other_becomes_payable true true = true := by constructor <;> rfl
+theorem ssa_age_other_becomes_payable_rejecting_assignment :
+    ssa_age_other_becomes_payable false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified armed-services widow or widower, VEA rate and supplement findings trigger subsection 3, subject to subsections 4–6.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_vea_widow_bar (armedWidow veaRate30 supplementReceivedOrEligible : Bool) : Bool :=
+  (armedWidow && veaRate30 && supplementReceivedOrEligible)
+theorem ssa_age_vea_widow_bar_satisfying_assignment :
+    ssa_age_vea_widow_bar true true true = true := rfl
+theorem ssa_age_vea_widow_bar_depends_on_armedWidow :
+    (ssa_age_vea_widow_bar false true true = false) ∧
+      ssa_age_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_widow_bar_depends_on_veaRate30 :
+    (ssa_age_vea_widow_bar true false true = false) ∧
+      ssa_age_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_widow_bar_depends_on_supplementReceivedOrEligible :
+    (ssa_age_vea_widow_bar true true false = false) ∧
+      ssa_age_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_widow_bar_rejecting_assignment :
+    ssa_age_vea_widow_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The exception requires receipt on 20 March 1995, continuous receipt since, current receipt and an election or deemed election under 45E.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_vea_existing_exception (receivingOnDate continuousSince receivingNow electedOrDeemed : Bool) : Bool :=
+  (receivingOnDate && continuousSince && receivingNow && electedOrDeemed)
+theorem ssa_age_vea_existing_exception_satisfying_assignment :
+    ssa_age_vea_existing_exception true true true true = true := rfl
+theorem ssa_age_vea_existing_exception_depends_on_receivingOnDate :
+    (ssa_age_vea_existing_exception false true true true = false) ∧
+      ssa_age_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_existing_exception_depends_on_continuousSince :
+    (ssa_age_vea_existing_exception true false true true = false) ∧
+      ssa_age_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_existing_exception_depends_on_receivingNow :
+    (ssa_age_vea_existing_exception true true false true = false) ∧
+      ssa_age_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_existing_exception_depends_on_electedOrDeemed :
+    (ssa_age_vea_existing_exception true true true false = false) ∧
+      ssa_age_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_existing_exception_rejecting_assignment :
+    ssa_age_vea_existing_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The pre-20 March 1995 claim and 45F election route requires grant on or after that day and continued current receipt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_vea_claim_exception (claimedBefore electedOrDeemed grantedAfter continuousSince receivingNow : Bool) : Bool :=
+  (claimedBefore && electedOrDeemed && grantedAfter && continuousSince && receivingNow)
+theorem ssa_age_vea_claim_exception_satisfying_assignment :
+    ssa_age_vea_claim_exception true true true true true = true := rfl
+theorem ssa_age_vea_claim_exception_depends_on_claimedBefore :
+    (ssa_age_vea_claim_exception false true true true true = false) ∧
+      ssa_age_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_claim_exception_depends_on_electedOrDeemed :
+    (ssa_age_vea_claim_exception true false true true true = false) ∧
+      ssa_age_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_claim_exception_depends_on_grantedAfter :
+    (ssa_age_vea_claim_exception true true false true true = false) ∧
+      ssa_age_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_claim_exception_depends_on_continuousSince :
+    (ssa_age_vea_claim_exception true true true false true = false) ∧
+      ssa_age_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_claim_exception_depends_on_receivingNow :
+    (ssa_age_vea_claim_exception true true true true false = false) ∧
+      ssa_age_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_claim_exception_rejecting_assignment :
+    ssa_age_vea_claim_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The review route requires claim, rejection and review application before 20 March 1995, a 45G election, later setting aside and grant, and continued receipt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_vea_review_exception (claimedBefore rejectedBefore reviewAppliedBefore electedOrDeemed setAsideAndGrantedAfter continuousSince receivingNow : Bool) : Bool :=
+  (claimedBefore && rejectedBefore && reviewAppliedBefore && electedOrDeemed && setAsideAndGrantedAfter && continuousSince && receivingNow)
+theorem ssa_age_vea_review_exception_satisfying_assignment :
+    ssa_age_vea_review_exception true true true true true true true = true := rfl
+theorem ssa_age_vea_review_exception_depends_on_claimedBefore :
+    (ssa_age_vea_review_exception false true true true true true true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_rejectedBefore :
+    (ssa_age_vea_review_exception true false true true true true true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_reviewAppliedBefore :
+    (ssa_age_vea_review_exception true true false true true true true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_electedOrDeemed :
+    (ssa_age_vea_review_exception true true true false true true true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_setAsideAndGrantedAfter :
+    (ssa_age_vea_review_exception true true true true false true true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_continuousSince :
+    (ssa_age_vea_review_exception true true true true true false true = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_depends_on_receivingNow :
+    (ssa_age_vea_review_exception true true true true true true false = false) ∧
+      ssa_age_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_age_vea_review_exception_rejecting_assignment :
+    ssa_age_vea_review_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The separate MRCA weekly or lump-sum route bars payment with the specified supplement finding.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd. -/
+def ssa_age_mrca_widow_bar (armedWidow mrcaPayment supplementReceivedOrEligible : Bool) : Bool :=
+  (armedWidow && mrcaPayment && supplementReceivedOrEligible)
+theorem ssa_age_mrca_widow_bar_satisfying_assignment :
+    ssa_age_mrca_widow_bar true true true = true := rfl
+theorem ssa_age_mrca_widow_bar_depends_on_armedWidow :
+    (ssa_age_mrca_widow_bar false true true = false) ∧
+      ssa_age_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_mrca_widow_bar_depends_on_mrcaPayment :
+    (ssa_age_mrca_widow_bar true false true = false) ∧
+      ssa_age_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_mrca_widow_bar_depends_on_supplementReceivedOrEligible :
+    (ssa_age_mrca_widow_bar true true false = false) ∧
+      ssa_age_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_age_mrca_widow_bar_rejecting_assignment :
+    ssa_age_mrca_widow_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Calculator A applies if the person is not permanently blind.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c. -/
+def ssa_age_rate_calculator_a (permanentlyBlind : Bool) : Bool :=
+  (!permanentlyBlind)
+theorem ssa_age_rate_calculator_a_satisfying_assignment :
+    ssa_age_rate_calculator_a false = true := rfl
+theorem ssa_age_rate_calculator_a_depends_on_permanentlyBlind :
+    (ssa_age_rate_calculator_a false = true) ∧
+      ssa_age_rate_calculator_a true = false := by constructor <;> rfl
+theorem ssa_age_rate_calculator_a_rejecting_assignment :
+    ssa_age_rate_calculator_a true = false := rfl
+
+/- Reviewed on 2026-12-16. Calculator B applies if the person is permanently blind.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c. -/
+def ssa_age_rate_calculator_b (permanentlyBlind : Bool) : Bool :=
+  permanentlyBlind
+theorem ssa_age_rate_calculator_b_satisfying_assignment :
+    ssa_age_rate_calculator_b true = true := rfl
+theorem ssa_age_rate_calculator_b_depends_on_permanentlyBlind :
+    (ssa_age_rate_calculator_b false = false) ∧
+      ssa_age_rate_calculator_b true = true := by constructor <;> rfl
+theorem ssa_age_rate_calculator_b_rejecting_assignment :
+    ssa_age_rate_calculator_b false = false := rfl
+
 def social_security_act_1991_s98_dsp_payability_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -141,5 +486,185 @@ theorem social_security_act_1991_s96_work_continuation_input_assignments_are_dis
 theorem social_security_act_1991_s96_work_continuation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem social_security_act_1991_s96_work_continuation_truth_table_true_count : booleanTrueCount social_security_act_1991_s96_work_continuation_truth_table = 1 := by decide
 theorem social_security_act_1991_s96_work_continuation_truth_table_false_count : booleanFalseCount social_security_act_1991_s96_work_continuation_truth_table = 7 := by decide
+
+def ssa_age_general_qualification_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [pensionAge, tenYears, exemption, priorBenefit, reachedBefore1997, historicalBenefit] =>
+        ssa_age_general_qualification pensionAge tenYears exemption priorBenefit reachedBefore1997 historicalBenefit
+    | _ => false)
+theorem ssa_age_general_qualification_truth_table_row_count : ssa_age_general_qualification_truth_table.length = 64 := by simp [ssa_age_general_qualification_truth_table, booleanAssignments_length]
+theorem ssa_age_general_qualification_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_age_general_qualification_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_age_general_qualification_truth_table_true_count : booleanTrueCount ssa_age_general_qualification_truth_table = 29 := by decide
+theorem ssa_age_general_qualification_truth_table_false_count : booleanFalseCount ssa_age_general_qualification_truth_table = 35 := by decide
+
+def ssa_age_bereaved_qualification_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [woman, pensionAge, partnerDied, bothResidents, continuous104Weeks] =>
+        ssa_age_bereaved_qualification woman pensionAge partnerDied bothResidents continuous104Weeks
+    | _ => false)
+theorem ssa_age_bereaved_qualification_truth_table_row_count : ssa_age_bereaved_qualification_truth_table.length = 32 := by simp [ssa_age_bereaved_qualification_truth_table, booleanAssignments_length]
+theorem ssa_age_bereaved_qualification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_age_bereaved_qualification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_age_bereaved_qualification_truth_table_true_count : booleanTrueCount ssa_age_bereaved_qualification_truth_table = 1 := by decide
+theorem ssa_age_bereaved_qualification_truth_table_false_count : booleanFalseCount ssa_age_bereaved_qualification_truth_table = 31 := by decide
+
+def ssa_age_wife_pension_qualification_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [woman, wifePensionBefore2020, noCarerBefore2020, pensionAge, notOtherwiseQualified] =>
+        ssa_age_wife_pension_qualification woman wifePensionBefore2020 noCarerBefore2020 pensionAge notOtherwiseQualified
+    | _ => false)
+theorem ssa_age_wife_pension_qualification_truth_table_row_count : ssa_age_wife_pension_qualification_truth_table.length = 32 := by simp [ssa_age_wife_pension_qualification_truth_table, booleanAssignments_length]
+theorem ssa_age_wife_pension_qualification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_age_wife_pension_qualification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_age_wife_pension_qualification_truth_table_true_count : booleanTrueCount ssa_age_wife_pension_qualification_truth_table = 1 := by decide
+theorem ssa_age_wife_pension_qualification_truth_table_false_count : booleanFalseCount ssa_age_wife_pension_qualification_truth_table = 31 := by decide
+
+def ssa_age_widow_qualification_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [woman, widowBefore2022, notOtherwiseQualified] =>
+        ssa_age_widow_qualification woman widowBefore2022 notOtherwiseQualified
+    | _ => false)
+theorem ssa_age_widow_qualification_truth_table_row_count : ssa_age_widow_qualification_truth_table.length = 8 := by simp [ssa_age_widow_qualification_truth_table, booleanAssignments_length]
+theorem ssa_age_widow_qualification_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_age_widow_qualification_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_age_widow_qualification_truth_table_true_count : booleanTrueCount ssa_age_widow_qualification_truth_table = 1 := by decide
+theorem ssa_age_widow_qualification_truth_table_false_count : booleanFalseCount ssa_age_widow_qualification_truth_table = 7 := by decide
+
+def ssa_age_special_widow_qualification_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [woman, specialWidowBefore2020, notOtherwiseQualified] =>
+        ssa_age_special_widow_qualification woman specialWidowBefore2020 notOtherwiseQualified
+    | _ => false)
+theorem ssa_age_special_widow_qualification_truth_table_row_count : ssa_age_special_widow_qualification_truth_table.length = 8 := by simp [ssa_age_special_widow_qualification_truth_table, booleanAssignments_length]
+theorem ssa_age_special_widow_qualification_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_age_special_widow_qualification_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_age_special_widow_qualification_truth_table_true_count : booleanTrueCount ssa_age_special_widow_qualification_truth_table = 1 := by decide
+theorem ssa_age_special_widow_qualification_truth_table_false_count : booleanFalseCount ssa_age_special_widow_qualification_truth_table = 7 := by decide
+
+def ssa_age_nil_rate_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nilRate, solelyElection, qualifyingElectionInForce] =>
+        ssa_age_nil_rate_bar nilRate solelyElection qualifyingElectionInForce
+    | _ => false)
+theorem ssa_age_nil_rate_bar_truth_table_row_count : ssa_age_nil_rate_bar_truth_table.length = 8 := by simp [ssa_age_nil_rate_bar_truth_table, booleanAssignments_length]
+theorem ssa_age_nil_rate_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_age_nil_rate_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_age_nil_rate_bar_truth_table_true_count : booleanTrueCount ssa_age_nil_rate_bar_truth_table = 3 := by decide
+theorem ssa_age_nil_rate_bar_truth_table_false_count : booleanFalseCount ssa_age_nil_rate_bar_truth_table = 5 := by decide
+
+def ssa_age_veteran_already_receiving_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [receivingServiceOrVeteran] =>
+        ssa_age_veteran_already_receiving receivingServiceOrVeteran
+    | _ => false)
+theorem ssa_age_veteran_already_receiving_truth_table_row_count : ssa_age_veteran_already_receiving_truth_table.length = 2 := by simp [ssa_age_veteran_already_receiving_truth_table, booleanAssignments_length]
+theorem ssa_age_veteran_already_receiving_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_age_veteran_already_receiving_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_age_veteran_already_receiving_truth_table_true_count : booleanTrueCount ssa_age_veteran_already_receiving_truth_table = 1 := by decide
+theorem ssa_age_veteran_already_receiving_truth_table_false_count : booleanFalseCount ssa_age_veteran_already_receiving_truth_table = 1 := by decide
+
+def ssa_age_other_becomes_payable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivingAge, otherPensionBecomesPayable] =>
+        ssa_age_other_becomes_payable receivingAge otherPensionBecomesPayable
+    | _ => false)
+theorem ssa_age_other_becomes_payable_truth_table_row_count : ssa_age_other_becomes_payable_truth_table.length = 4 := by simp [ssa_age_other_becomes_payable_truth_table, booleanAssignments_length]
+theorem ssa_age_other_becomes_payable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_age_other_becomes_payable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_age_other_becomes_payable_truth_table_true_count : booleanTrueCount ssa_age_other_becomes_payable_truth_table = 1 := by decide
+theorem ssa_age_other_becomes_payable_truth_table_false_count : booleanFalseCount ssa_age_other_becomes_payable_truth_table = 3 := by decide
+
+def ssa_age_vea_widow_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [armedWidow, veaRate30, supplementReceivedOrEligible] =>
+        ssa_age_vea_widow_bar armedWidow veaRate30 supplementReceivedOrEligible
+    | _ => false)
+theorem ssa_age_vea_widow_bar_truth_table_row_count : ssa_age_vea_widow_bar_truth_table.length = 8 := by simp [ssa_age_vea_widow_bar_truth_table, booleanAssignments_length]
+theorem ssa_age_vea_widow_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_age_vea_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_age_vea_widow_bar_truth_table_true_count : booleanTrueCount ssa_age_vea_widow_bar_truth_table = 1 := by decide
+theorem ssa_age_vea_widow_bar_truth_table_false_count : booleanFalseCount ssa_age_vea_widow_bar_truth_table = 7 := by decide
+
+def ssa_age_vea_existing_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [receivingOnDate, continuousSince, receivingNow, electedOrDeemed] =>
+        ssa_age_vea_existing_exception receivingOnDate continuousSince receivingNow electedOrDeemed
+    | _ => false)
+theorem ssa_age_vea_existing_exception_truth_table_row_count : ssa_age_vea_existing_exception_truth_table.length = 16 := by simp [ssa_age_vea_existing_exception_truth_table, booleanAssignments_length]
+theorem ssa_age_vea_existing_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_age_vea_existing_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_age_vea_existing_exception_truth_table_true_count : booleanTrueCount ssa_age_vea_existing_exception_truth_table = 1 := by decide
+theorem ssa_age_vea_existing_exception_truth_table_false_count : booleanFalseCount ssa_age_vea_existing_exception_truth_table = 15 := by decide
+
+def ssa_age_vea_claim_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [claimedBefore, electedOrDeemed, grantedAfter, continuousSince, receivingNow] =>
+        ssa_age_vea_claim_exception claimedBefore electedOrDeemed grantedAfter continuousSince receivingNow
+    | _ => false)
+theorem ssa_age_vea_claim_exception_truth_table_row_count : ssa_age_vea_claim_exception_truth_table.length = 32 := by simp [ssa_age_vea_claim_exception_truth_table, booleanAssignments_length]
+theorem ssa_age_vea_claim_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_age_vea_claim_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_age_vea_claim_exception_truth_table_true_count : booleanTrueCount ssa_age_vea_claim_exception_truth_table = 1 := by decide
+theorem ssa_age_vea_claim_exception_truth_table_false_count : booleanFalseCount ssa_age_vea_claim_exception_truth_table = 31 := by decide
+
+def ssa_age_vea_review_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [claimedBefore, rejectedBefore, reviewAppliedBefore, electedOrDeemed, setAsideAndGrantedAfter, continuousSince, receivingNow] =>
+        ssa_age_vea_review_exception claimedBefore rejectedBefore reviewAppliedBefore electedOrDeemed setAsideAndGrantedAfter continuousSince receivingNow
+    | _ => false)
+theorem ssa_age_vea_review_exception_truth_table_row_count : ssa_age_vea_review_exception_truth_table.length = 128 := by simp [ssa_age_vea_review_exception_truth_table, booleanAssignments_length]
+theorem ssa_age_vea_review_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_age_vea_review_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_age_vea_review_exception_truth_table_true_count : booleanTrueCount ssa_age_vea_review_exception_truth_table = 1 := by decide
+theorem ssa_age_vea_review_exception_truth_table_false_count : booleanFalseCount ssa_age_vea_review_exception_truth_table = 127 := by decide
+
+def ssa_age_mrca_widow_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [armedWidow, mrcaPayment, supplementReceivedOrEligible] =>
+        ssa_age_mrca_widow_bar armedWidow mrcaPayment supplementReceivedOrEligible
+    | _ => false)
+theorem ssa_age_mrca_widow_bar_truth_table_row_count : ssa_age_mrca_widow_bar_truth_table.length = 8 := by simp [ssa_age_mrca_widow_bar_truth_table, booleanAssignments_length]
+theorem ssa_age_mrca_widow_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_age_mrca_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_age_mrca_widow_bar_truth_table_true_count : booleanTrueCount ssa_age_mrca_widow_bar_truth_table = 1 := by decide
+theorem ssa_age_mrca_widow_bar_truth_table_false_count : booleanFalseCount ssa_age_mrca_widow_bar_truth_table = 7 := by decide
+
+def ssa_age_rate_calculator_a_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permanentlyBlind] =>
+        ssa_age_rate_calculator_a permanentlyBlind
+    | _ => false)
+theorem ssa_age_rate_calculator_a_truth_table_row_count : ssa_age_rate_calculator_a_truth_table.length = 2 := by simp [ssa_age_rate_calculator_a_truth_table, booleanAssignments_length]
+theorem ssa_age_rate_calculator_a_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_age_rate_calculator_a_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_age_rate_calculator_a_truth_table_true_count : booleanTrueCount ssa_age_rate_calculator_a_truth_table = 1 := by decide
+theorem ssa_age_rate_calculator_a_truth_table_false_count : booleanFalseCount ssa_age_rate_calculator_a_truth_table = 1 := by decide
+
+def ssa_age_rate_calculator_b_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [permanentlyBlind] =>
+        ssa_age_rate_calculator_b permanentlyBlind
+    | _ => false)
+theorem ssa_age_rate_calculator_b_truth_table_row_count : ssa_age_rate_calculator_b_truth_table.length = 2 := by simp [ssa_age_rate_calculator_b_truth_table, booleanAssignments_length]
+theorem ssa_age_rate_calculator_b_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_age_rate_calculator_b_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_age_rate_calculator_b_truth_table_true_count : booleanTrueCount ssa_age_rate_calculator_b_truth_table = 1 := by decide
+theorem ssa_age_rate_calculator_b_truth_table_false_count : booleanFalseCount ssa_age_rate_calculator_b_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

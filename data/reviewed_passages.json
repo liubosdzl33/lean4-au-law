@@ -10602,6 +10602,184 @@
           "36(3)"
         ]
       }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "extractor_version": 5,
+      "provisions": {
+        "43": {
+          "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+          "text_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+          "passages": {
+            "43": {
+              "start": 0,
+              "end": 2177,
+              "sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b"
+            },
+            "43(1)": {
+              "start": 33,
+              "end": 740,
+              "sha256": "c8588ff3c0b88e78cc9cad29c6df6fff671c388c8ce287b67d89b7e01573a47b"
+            },
+            "43(1A)": {
+              "start": 741,
+              "end": 1114,
+              "sha256": "a988beee51550d2a49a79f9c4655d402ae9e4ee1e1abef9454b7119db72647ab"
+            },
+            "43(1B)": {
+              "start": 1115,
+              "end": 1643,
+              "sha256": "a6bae0b39745d695e58d12fae4a20c224f070b428bde924d2972e8af79de11e3"
+            },
+            "43(1C)": {
+              "start": 1644,
+              "end": 1836,
+              "sha256": "2bc699c0fd432441b523bcd3ab0c228b59ed95e564bcb141e51f0f50a1fdd553"
+            },
+            "43(3)": {
+              "start": 1837,
+              "end": 1954,
+              "sha256": "ff0bbc7df53389493261effd9190cc91d36868f1dafa8c20ed28dc565f2b3718"
+            },
+            "43(4)": {
+              "start": 1955,
+              "end": 2177,
+              "sha256": "a54990eaafbfe7c5f3d5cbe8efd4bf8ab4cd07c018335f3de15851247d774b52"
+            }
+          }
+        },
+        "44": {
+          "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+          "text_sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b",
+          "passages": {
+            "44": {
+              "start": 0,
+              "end": 411,
+              "sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b"
+            },
+            "44(1)": {
+              "start": 47,
+              "end": 166,
+              "sha256": "a61282d6e0d4636f942adb24a106c5a8e519ea26a8f493fcdd2b04e9ccea2ec7"
+            },
+            "44(2)": {
+              "start": 167,
+              "end": 411,
+              "sha256": "7c74aa646f0c0271a5bce592d266eaffc45e2c852a3e99a8722cb4e63eb9a10a"
+            }
+          }
+        },
+        "47": {
+          "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+          "text_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+          "passages": {
+            "47": {
+              "start": 0,
+              "end": 3216,
+              "sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd"
+            },
+            "47(1)": {
+              "start": 34,
+              "end": 154,
+              "sha256": "5eee3dcf0d51c4aad0fd5e482b612fa2ba4be4847694173dd8a7a8db16ba46f7"
+            },
+            "47(2)": {
+              "start": 155,
+              "end": 524,
+              "sha256": "1151b0ca5c96579dd9eaf21a9ff0692a6924fb0e3c318ce4a3ff69436f0f33b1"
+            },
+            "47(3)": {
+              "start": 525,
+              "end": 996,
+              "sha256": "71efe3c74aa7ed0b4061af8d3939c547043dafd4b3011defa3e6a2486f536c76"
+            },
+            "47(4)": {
+              "start": 997,
+              "end": 1368,
+              "sha256": "85a5d2f1375828516dc6059adfc14c819e1ae9deb6e649339b523578432f7c54"
+            },
+            "47(5)": {
+              "start": 1369,
+              "end": 1863,
+              "sha256": "108f52c183d6294ac1d47a607a4e10d1168a26fcb49ba7546540b3f95b3bb127"
+            },
+            "47(6)": {
+              "start": 1864,
+              "end": 2581,
+              "sha256": "d8098242a753bb06881f7399e465eaa42c24acb904212a6fc7f114a6ccab7d40"
+            },
+            "47(7)": {
+              "start": 2582,
+              "end": 3216,
+              "sha256": "8fe06c21b5356a9d0e3125635f73a561693ee8b570f965e857c9b0795b46df17"
+            }
+          }
+        },
+        "55": {
+          "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+          "text_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
+          "passages": {
+            "55": {
+              "start": 0,
+              "end": 324,
+              "sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "ssa_age_general_qualification": [
+          "43(1)"
+        ],
+        "ssa_age_bereaved_qualification": [
+          "43(1A)"
+        ],
+        "ssa_age_bereaved_weeks": [
+          "43(1A)"
+        ],
+        "ssa_age_wife_pension_qualification": [
+          "43(1B)"
+        ],
+        "ssa_age_widow_qualification": [
+          "43(1C)"
+        ],
+        "ssa_age_special_widow_qualification": [
+          "43(4)"
+        ],
+        "ssa_age_nil_rate_bar": [
+          "44(1)"
+        ],
+        "ssa_age_veteran_already_receiving": [
+          "47(1)"
+        ],
+        "ssa_age_other_becomes_payable": [
+          "47(2)"
+        ],
+        "ssa_age_vea_widow_bar": [
+          "47(3)"
+        ],
+        "ssa_age_vea_existing_exception": [
+          "47(4)"
+        ],
+        "ssa_age_vea_claim_exception": [
+          "47(5)"
+        ],
+        "ssa_age_vea_review_exception": [
+          "47(6)"
+        ],
+        "ssa_age_mrca_widow_bar": [
+          "47(7)"
+        ],
+        "ssa_age_rate_calculator_a": [
+          "55"
+        ],
+        "ssa_age_rate_calculator_b": [
+          "55"
+        ]
+      }
     }
   ]
 }

@@ -29,3 +29,4 @@ jobs:
         run: |
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/pay_service.json --output reports/pay_service_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/termination_redundancy.json --output reports/termination_redundancy_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/age_pension.json --output reports/age_pension_bindings.json --check

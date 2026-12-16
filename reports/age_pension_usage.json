@@ -1,0 +1,166 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/age_pension_drafts.json",
+      "sha256": "58c4760e0f58979b1594fb489253be390d43a138680e5a5d68b6a19288131803",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "age-pension-ssa-43-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5573.41,
+                "prompt_sha256": "9bfde8d89d2e81b9cbfa775443796a6d8c3474f0fca2ccffb8ba4bebd802f8ed",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 484,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 399,
+                "load_duration_ns": 133440320
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "age-pension-ssa-43-1a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2073.65,
+                "prompt_sha256": "912a9f3966aab88d33c26286842b8e11e571d4405d6b0dce90335dcbf3864679",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 394,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 177,
+                "load_duration_ns": 128018631
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "age-pension-ssa-44-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1083.64,
+                "prompt_sha256": "f5ce1cc45df0777c52dda2913302d6ba74e74d3c62730c23a101c033dcb6ca8b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 326,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 76,
+                "load_duration_ns": 129292969
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "age-pension-ssa-47-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2876.0,
+                "prompt_sha256": "704d248953c40bd34f386a0749da43d705c71bd9f925978bc48a427c4407d9ab",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 419,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 276,
+                "load_duration_ns": 138122780
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3959.35,
+                "prompt_sha256": "0841c8c6abc14c25923ded51435e8805295cc658a587bd5c35c3ac1328461bc3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 679,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 239,
+                "load_duration_ns": 131505038
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2974.4,
+                "prompt_sha256": "0841c8c6abc14c25923ded51435e8805295cc658a587bd5c35c3ac1328461bc3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 679,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 239,
+                "load_duration_ns": 130843286
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "age-pension-ssa-47-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3506.8,
+                "prompt_sha256": "8442de8376e85a9d48811ada113a494a614d3c7d20b6e6666873c90539e9592b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 511,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 318,
+                "load_duration_ns": 135048564
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "age-pension-ssa-55",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1591.22,
+                "prompt_sha256": "d606d3233254dcbafcc32ac154d5d24d92ff4ade3fa39f02813f924abdd14a5a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 383,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 123,
+                "load_duration_ns": 128514516
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 8,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3875,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1847,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 23638.47,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -81516,6 +81516,502 @@
       "excerpt_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (4)"
+    },
+    {
+      "id": "ssa_age_general_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general route requires pension age and a qualifying residence or specified prior-payment route. The historical route has its own dates and payment list.",
+      "boolean_inputs": [
+        "pensionAge",
+        "tenYears",
+        "exemption",
+        "priorBenefit",
+        "reachedBefore1997",
+        "historicalBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pensionAge"
+          },
+          {
+            "or": [
+              {
+                "var": "tenYears"
+              },
+              {
+                "var": "exemption"
+              },
+              {
+                "var": "priorBenefit"
+              },
+              {
+                "and": [
+                  {
+                    "var": "reachedBefore1997"
+                  },
+                  {
+                    "var": "historicalBenefit"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1)"
+    },
+    {
+      "id": "ssa_age_bereaved_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bereaved-woman route requires pension age, the death and residence findings, and continuous residence immediately before the claim.",
+      "boolean_inputs": [
+        "woman",
+        "pensionAge",
+        "partnerDied",
+        "bothResidents",
+        "continuous104Weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "woman"
+          },
+          {
+            "var": "pensionAge"
+          },
+          {
+            "var": "partnerDied"
+          },
+          {
+            "var": "bothResidents"
+          },
+          {
+            "var": "continuous104Weeks"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1A)"
+    },
+    {
+      "id": "ssa_age_bereaved_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The continuous residence period immediately before the claim must be at least 104 weeks.",
+      "unit": "weeks",
+      "value": 104,
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1A)"
+    },
+    {
+      "id": "ssa_age_wife_pension_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The wife-pension route includes domestic or scheduled agreement receipt immediately before 20 March 2020 and no carer allowance then.",
+      "boolean_inputs": [
+        "woman",
+        "wifePensionBefore2020",
+        "noCarerBefore2020",
+        "pensionAge",
+        "notOtherwiseQualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "woman"
+          },
+          {
+            "var": "wifePensionBefore2020"
+          },
+          {
+            "var": "noCarerBefore2020"
+          },
+          {
+            "var": "pensionAge"
+          },
+          {
+            "var": "notOtherwiseQualified"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1B)"
+    },
+    {
+      "id": "ssa_age_widow_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The widow-allowance route refers to receipt immediately before 1 January 2022 and no other qualification.",
+      "boolean_inputs": [
+        "woman",
+        "widowBefore2022",
+        "notOtherwiseQualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "woman"
+          },
+          {
+            "var": "widowBefore2022"
+          },
+          {
+            "var": "notOtherwiseQualified"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1C)"
+    },
+    {
+      "id": "ssa_age_special_widow_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special-needs widow B pension route refers to receipt immediately before 20 March 2020 and no other qualification.",
+      "boolean_inputs": [
+        "woman",
+        "specialWidowBefore2020",
+        "notOtherwiseQualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "woman"
+          },
+          {
+            "var": "specialWidowBefore2020"
+          },
+          {
+            "var": "notOtherwiseQualified"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "43",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "extractor_version": 5,
+      "excerpt_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (4)"
+    },
+    {
+      "id": "ssa_age_nil_rate_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A nil rate bars payment except where it would be nil merely because of an election under 915A(1) or 1061VA(1) in force.",
+      "boolean_inputs": [
+        "nilRate",
+        "solelyElection",
+        "qualifyingElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nilRate"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "solelyElection"
+                },
+                {
+                  "var": "qualifyingElectionInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "44",
+      "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 44 Age pension not payable if pension rate nil / subsection (1)"
+    },
+    {
+      "id": "ssa_age_veteran_already_receiving",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Existing receipt of a service pension or veteran payment bars age pension payability.",
+      "boolean_inputs": [
+        "receivingServiceOrVeteran"
+      ],
+      "formula": {
+        "var": "receivingServiceOrVeteran"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (1)"
+    },
+    {
+      "id": "ssa_age_other_becomes_payable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an age pension recipient, another social security pension, service pension or veteran payment becoming payable bars the age pension.",
+      "boolean_inputs": [
+        "receivingAge",
+        "otherPensionBecomesPayable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingAge"
+          },
+          {
+            "var": "otherPensionBecomesPayable"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (2)"
+    },
+    {
+      "id": "ssa_age_vea_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified armed-services widow or widower, VEA rate and supplement findings trigger subsection 3, subject to subsections 4–6.",
+      "boolean_inputs": [
+        "armedWidow",
+        "veaRate30",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "veaRate30"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (3)"
+    },
+    {
+      "id": "ssa_age_vea_existing_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires receipt on 20 March 1995, continuous receipt since, current receipt and an election or deemed election under 45E.",
+      "boolean_inputs": [
+        "receivingOnDate",
+        "continuousSince",
+        "receivingNow",
+        "electedOrDeemed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingOnDate"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          },
+          {
+            "var": "electedOrDeemed"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (4)"
+    },
+    {
+      "id": "ssa_age_vea_claim_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The pre-20 March 1995 claim and 45F election route requires grant on or after that day and continued current receipt.",
+      "boolean_inputs": [
+        "claimedBefore",
+        "electedOrDeemed",
+        "grantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "grantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (5)"
+    },
+    {
+      "id": "ssa_age_vea_review_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The review route requires claim, rejection and review application before 20 March 1995, a 45G election, later setting aside and grant, and continued receipt.",
+      "boolean_inputs": [
+        "claimedBefore",
+        "rejectedBefore",
+        "reviewAppliedBefore",
+        "electedOrDeemed",
+        "setAsideAndGrantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "rejectedBefore"
+          },
+          {
+            "var": "reviewAppliedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "setAsideAndGrantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (6)"
+    },
+    {
+      "id": "ssa_age_mrca_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The separate MRCA weekly or lump-sum route bars payment with the specified supplement finding.",
+      "boolean_inputs": [
+        "armedWidow",
+        "mrcaPayment",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "mrcaPayment"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "47",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion / subsection (7)"
+    },
+    {
+      "id": "ssa_age_rate_calculator_a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Calculator A applies if the person is not permanently blind.",
+      "boolean_inputs": [
+        "permanentlyBlind"
+      ],
+      "formula": {
+        "not": {
+          "var": "permanentlyBlind"
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "55",
+      "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate"
+    },
+    {
+      "id": "ssa_age_rate_calculator_b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Calculator B applies if the person is permanently blind.",
+      "boolean_inputs": [
+        "permanentlyBlind"
+      ],
+      "formula": {
+        "var": "permanentlyBlind"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "55",
+      "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate"
     }
   ]
 }

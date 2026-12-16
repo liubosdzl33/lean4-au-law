@@ -1,0 +1,50 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "55",
+  "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+  "provision_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "55": {
+      "start": 0,
+      "end": 324,
+      "sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_age_rate_calculator_a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permanentlyBlind"
+      ],
+      "formula": {
+        "not": {
+          "var": "permanentlyBlind"
+        }
+      },
+      "review_note": "Calculator A applies if the person is not permanently blind.",
+      "passage_ids": [
+        "55"
+      ]
+    },
+    {
+      "id": "ssa_age_rate_calculator_b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permanentlyBlind"
+      ],
+      "formula": {
+        "var": "permanentlyBlind"
+      },
+      "review_note": "Calculator B applies if the person is permanently blind.",
+      "passage_ids": [
+        "55"
+      ]
+    }
+  ]
+}

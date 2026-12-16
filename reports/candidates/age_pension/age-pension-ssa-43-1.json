@@ -1,0 +1,180 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:04:26.203149+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "43",
+  "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension",
+  "extractor_version": 5,
+  "provision_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+  "focus": "1",
+  "focus_span": {
+    "start": 33,
+    "end": 741,
+    "sha256": "fa63f8d12eae04910eda8bd873e86df8feb318f9779296b74edce0b2fa710958"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the general age pension qualification route apply?",
+  "usage": {
+    "elapsed_ms": 5573.41,
+    "prompt_sha256": "9bfde8d89d2e81b9cbfa775443796a6d8c3474f0fca2ccffb8ba4bebd802f8ed",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 484,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 399,
+    "load_duration_ns": 133440320
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5573.41,
+        "prompt_sha256": "9bfde8d89d2e81b9cbfa775443796a6d8c3474f0fca2ccffb8ba4bebd802f8ed",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 484,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 399,
+        "load_duration_ns": 133440320
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualification_route_applies",
+    "meaning": "true means the general age pension qualification route applies",
+    "inputs": [
+      "reached_pension_age",
+      "qualifying_residence",
+      "receiving_widow_b_pension",
+      "receiving_widow_allowance",
+      "receiving_mature_age_allowance",
+      "receiving_partner_allowance",
+      "reached_pension_age_before_1997",
+      "receiving_widow_allowance_before_1997"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reached_pension_age",
+          "value": true
+        },
+        {
+          "input": "qualifying_residence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reached_pension_age",
+          "value": true
+        },
+        {
+          "input": "receiving_widow_b_pension",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reached_pension_age",
+          "value": true
+        },
+        {
+          "input": "receiving_widow_allowance",
+          "value": true
+        },
+        {
+          "input": "receiving_mature_age_allowance",
+          "value": true
+        },
+        {
+          "input": "receiving_partner_allowance",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reached_pension_age_before_1997",
+          "value": true
+        },
+        {
+          "input": "receiving_widow_allowance_before_1997",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact date of reaching pension age",
+      "does not model the exact date of reaching pension age before 1997",
+      "does not model the exact date of receiving allowances or pensions",
+      "does not model the exact calculation of qualifying residence"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reached_pension_age"
+          },
+          {
+            "var": "qualifying_residence"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reached_pension_age"
+          },
+          {
+            "var": "receiving_widow_b_pension"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reached_pension_age"
+          },
+          {
+            "var": "receiving_widow_allowance"
+          },
+          {
+            "var": "receiving_mature_age_allowance"
+          },
+          {
+            "var": "receiving_partner_allowance"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reached_pension_age_before_1997"
+          },
+          {
+            "var": "receiving_widow_allowance_before_1997"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 33,
+    "end": 149,
+    "sha256": "aa1e9a03c6c4746a34e92c58f0acdbeab217ef27916b14834bfe2ee401577928"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 139,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

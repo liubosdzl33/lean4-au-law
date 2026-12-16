@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:04:59.478370+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "47",
+  "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 47 Multiple entitlement exclusion",
+  "extractor_version": 5,
+  "provision_sha256": "3d2e0e66ca8e0c90aa8d0bc4506761a44b9fb4837c478635117f18ee499699bd",
+  "focus": "6",
+  "focus_span": {
+    "start": 1864,
+    "end": 2582,
+    "sha256": "dc336d446d9e9677165e72bca30c74edb010b299ac007aeb3a267f2972fe0605"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the review exception in subsection (6) apply?",
+  "usage": {
+    "elapsed_ms": 3506.8,
+    "prompt_sha256": "8442de8376e85a9d48811ada113a494a614d3c7d20b6e6666873c90539e9592b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 511,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 318,
+    "load_duration_ns": 135048564
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3506.8,
+        "prompt_sha256": "8442de8376e85a9d48811ada113a494a614d3c7d20b6e6666873c90539e9592b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 511,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 318,
+        "load_duration_ns": 135048564
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "review_exception_applies",
+    "meaning": "true means the review exception in subsection (6) applies",
+    "inputs": [
+      "claim_made_before_1995",
+      "claim_rejected",
+      "review_applied_under_chapter_6",
+      "election_under_veterans_act",
+      "decision_set_aside_after_1995",
+      "pension_granted_after_review",
+      "pension_continued_and_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "claim_made_before_1995",
+          "value": true
+        },
+        {
+          "input": "claim_rejected",
+          "value": true
+        },
+        {
+          "input": "review_applied_under_chapter_6",
+          "value": true
+        },
+        {
+          "input": "election_under_veterans_act",
+          "value": true
+        },
+        {
+          "input": "decision_set_aside_after_1995",
+          "value": true
+        },
+        {
+          "input": "pension_granted_after_review",
+          "value": true
+        },
+        {
+          "input": "pension_continued_and_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact date of claim rejection or review application",
+      "does not model the exact legal interpretation of 'elected' or 'taken to have elected'",
+      "does not model the exact legal interpretation of 'set aside' or 'granted after review'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "claim_made_before_1995"
+      },
+      {
+        "var": "claim_rejected"
+      },
+      {
+        "var": "review_applied_under_chapter_6"
+      },
+      {
+        "var": "election_under_veterans_act"
+      },
+      {
+        "var": "decision_set_aside_after_1995"
+      },
+      {
+        "var": "pension_granted_after_review"
+      },
+      {
+        "var": "pension_continued_and_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1864,
+    "end": 1901,
+    "sha256": "712efe7475bb62d9f8d48d387b818e75117a61c22340c2a0dba519c684c02542"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

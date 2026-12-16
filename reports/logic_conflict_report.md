@@ -1,9 +1,25 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work pay and termination review
+**Prepared:** 16 December 2026, after the age-pension review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Age pension
+
+The [age-pension model](../docs/AGE_PENSION.md) separates qualification from
+nil-rate and multiple-entitlement payment bars. Historical VEA exceptions
+apply only to section 47(3). The independent MRCA bar remains effective.
+
+Lean checks that the section 44 and 98 nil-rate screens share a structure.
+Section 103(2) includes social security benefits in its list, while 47(2)
+lists pensions and veteran payments. The model checks this distinction.
+
+The [local comparisons](age_pension_bindings.json) differ on 165/1,024,
+0/16, 1/8, 3/576 and 0/2 synthetic assignments. One other draft failed
+validation. The comparison domains and date assumptions are recorded in the
+report. These results identify differences in proposals and do not establish
+a contradiction in the legislation.
 
 ## Fair Work pay, service and termination
 
@@ -75,10 +91,9 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,037 source-bound records across 517 title-section
-pairs. The generator checks 1,899 Boolean tables over 115,534 assignments.
-Lean checks 1,898 tables over 82,766 rows. The build and axiom audit passed
-for 20,488 public theorem declarations. The 32,768-row Migration Act
+The ledger contains 2,121 source-bound records across 534 title-section
+pairs. The current build and axiom audit are recorded in the
+[ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.
 
 The ACL interpretation model connects future representations to section 18

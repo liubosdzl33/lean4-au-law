@@ -3,6 +3,9 @@
 The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
 The Web3Jenks copy is retained for a possible later migration.
 
+Age-pension qualification and payability are documented in
+[`docs/AGE_PENSION.md`](docs/AGE_PENSION.md).
+
 Fair Work pay, service and termination models are documented in
 [`docs/FAIR_WORK_PAY_AND_TERMINATION.md`](docs/FAIR_WORK_PAY_AND_TERMINATION.md).
 GitHub checks run on pushes and pull requests through

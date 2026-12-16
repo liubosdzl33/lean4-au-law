@@ -1,0 +1,297 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-43-1.json",
+      "reviewed_rule": "ssa_age_general_qualification",
+      "variables": [
+        "age",
+        "tenYears",
+        "exemption",
+        "priorWidowB",
+        "priorWidowAllowance",
+        "priorMature",
+        "priorPartner",
+        "beforeCutoff",
+        "historicalWidowAllowance",
+        "historicalOther"
+      ],
+      "candidate_bindings": {
+        "reached_pension_age": {
+          "var": "age"
+        },
+        "qualifying_residence": {
+          "or": [
+            {
+              "var": "tenYears"
+            },
+            {
+              "var": "exemption"
+            }
+          ]
+        },
+        "receiving_widow_b_pension": {
+          "var": "priorWidowB"
+        },
+        "receiving_widow_allowance": {
+          "var": "priorWidowAllowance"
+        },
+        "receiving_mature_age_allowance": {
+          "var": "priorMature"
+        },
+        "receiving_partner_allowance": {
+          "var": "priorPartner"
+        },
+        "reached_pension_age_before_1997": {
+          "var": "beforeCutoff"
+        },
+        "receiving_widow_allowance_before_1997": {
+          "var": "historicalWidowAllowance"
+        }
+      },
+      "reviewed_bindings": {
+        "pensionAge": {
+          "var": "age"
+        },
+        "tenYears": {
+          "var": "tenYears"
+        },
+        "exemption": {
+          "var": "exemption"
+        },
+        "priorBenefit": {
+          "or": [
+            {
+              "var": "priorWidowB"
+            },
+            {
+              "var": "priorWidowAllowance"
+            },
+            {
+              "var": "priorMature"
+            },
+            {
+              "var": "priorPartner"
+            }
+          ]
+        },
+        "reachedBefore1997": {
+          "var": "beforeCutoff"
+        },
+        "historicalBenefit": {
+          "or": [
+            {
+              "var": "historicalWidowAllowance"
+            },
+            {
+              "var": "historicalOther"
+            }
+          ]
+        }
+      },
+      "assumptions": "Prior payments are assessed immediately before reaching pension age. Historical dates mean 20 March 1997. Historical other is widow B pension or partner allowance. International agreement effects are outside this comparison."
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-43-1a.json",
+      "reviewed_rule": "ssa_age_bereaved_qualification",
+      "variables": [
+        "age",
+        "died",
+        "bothResidents",
+        "continuous104"
+      ],
+      "candidate_bindings": {
+        "pension_age_reached": {
+          "var": "age"
+        },
+        "partner_died": {
+          "var": "died"
+        },
+        "both_residents_at_death": {
+          "var": "bothResidents"
+        },
+        "continuous_residence_104_weeks": {
+          "var": "continuous104"
+        }
+      },
+      "reviewed_bindings": {
+        "woman": true,
+        "pensionAge": {
+          "var": "age"
+        },
+        "partnerDied": {
+          "var": "died"
+        },
+        "bothResidents": {
+          "var": "bothResidents"
+        },
+        "continuous104Weeks": {
+          "var": "continuous104"
+        }
+      },
+      "assumptions": "The person is a woman and the continuous residence period immediately precedes the claim."
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-44-1.json",
+      "reviewed_rule": "ssa_age_nil_rate_bar",
+      "variables": [
+        "nil",
+        "solelyElection",
+        "electionInForce"
+      ],
+      "candidate_bindings": {
+        "age_pension_rate_nil": {
+          "var": "nil"
+        }
+      },
+      "reviewed_bindings": {
+        "nilRate": {
+          "var": "nil"
+        },
+        "solelyElection": {
+          "var": "solelyElection"
+        },
+        "qualifyingElectionInForce": {
+          "var": "electionInForce"
+        }
+      },
+      "assumptions": "The candidate states only nil rate. The reviewed bar also applies the subsection (2) exception for a qualifying election."
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-47-6.json",
+      "reviewed_rule": "ssa_age_vea_review_exception",
+      "variables": [
+        "claimedBefore",
+        "rejected",
+        "rejectedBefore",
+        "reviewApplied",
+        "reviewBefore",
+        "elected",
+        "setAsideAfter",
+        "grantedAfter",
+        "continuous",
+        "receiving"
+      ],
+      "candidate_bindings": {
+        "claim_made_before_1995": {
+          "var": "claimedBefore"
+        },
+        "claim_rejected": {
+          "var": "rejected"
+        },
+        "review_applied_under_chapter_6": {
+          "var": "reviewApplied"
+        },
+        "election_under_veterans_act": {
+          "var": "elected"
+        },
+        "decision_set_aside_after_1995": {
+          "var": "setAsideAfter"
+        },
+        "pension_granted_after_review": {
+          "var": "grantedAfter"
+        },
+        "pension_continued_and_received": {
+          "and": [
+            {
+              "var": "continuous"
+            },
+            {
+              "var": "receiving"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "claimedBefore": {
+          "var": "claimedBefore"
+        },
+        "rejectedBefore": {
+          "and": [
+            {
+              "var": "rejected"
+            },
+            {
+              "var": "rejectedBefore"
+            }
+          ]
+        },
+        "reviewAppliedBefore": {
+          "and": [
+            {
+              "var": "reviewApplied"
+            },
+            {
+              "var": "reviewBefore"
+            }
+          ]
+        },
+        "electedOrDeemed": {
+          "var": "elected"
+        },
+        "setAsideAndGrantedAfter": {
+          "and": [
+            {
+              "var": "setAsideAfter"
+            },
+            {
+              "var": "grantedAfter"
+            }
+          ]
+        },
+        "continuousSince": {
+          "var": "continuous"
+        },
+        "receivingNow": {
+          "var": "receiving"
+        }
+      },
+      "assumptions": "Dates refer to 20 March 1995. The election is under section 45G or deemed. The candidate does not separately date the rejection or review application.",
+      "domain": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "rejectedBefore"
+                }
+              },
+              {
+                "var": "rejected"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reviewBefore"
+                }
+              },
+              {
+                "var": "reviewApplied"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-55.json",
+      "reviewed_rule": "ssa_age_rate_calculator_b",
+      "variables": [
+        "blind"
+      ],
+      "candidate_bindings": {
+        "is_permanently_blind": {
+          "var": "blind"
+        }
+      },
+      "reviewed_bindings": {
+        "permanentlyBlind": {
+          "var": "blind"
+        }
+      },
+      "assumptions": "Compare calculator selection only, not the rate calculation or qualification."
+    }
+  ]
+}

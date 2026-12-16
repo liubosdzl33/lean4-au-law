@@ -1,0 +1,884 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-43-1.json",
+      "candidate_sha256": "e7c8eed8fb6a2f4f034d27f4bd6c4886e59342d3b02c481ef99f510eed54c284",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "reviewed_rule": "ssa_age_general_qualification",
+      "reviewed_formula_sha256": "e5fbb07fc2cefa7ba0e349c5a53805d614c4e12a7ecf78d6ca63c139eea6d514",
+      "assumptions": "Prior payments are assessed immediately before reaching pension age. Historical dates mean 20 March 1997. Historical other is widow B pension or partner allowance. International agreement effects are outside this comparison.",
+      "assignments": 1024,
+      "differences": 165,
+      "counterexamples": [
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": false,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": false,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": true,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": true,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": true,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": false,
+            "priorMature": true,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": true,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": true,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": true,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": false,
+            "priorWidowAllowance": true,
+            "priorMature": true,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": false,
+            "receiving_widow_allowance": true,
+            "receiving_mature_age_allowance": true,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": true,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": true,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": true,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": false,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": true,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": false,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": true,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": false
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": true,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "age": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorWidowB": true,
+            "priorWidowAllowance": false,
+            "priorMature": false,
+            "priorPartner": true,
+            "beforeCutoff": true,
+            "historicalWidowAllowance": true,
+            "historicalOther": true
+          },
+          "candidate_inputs": {
+            "reached_pension_age": false,
+            "qualifying_residence": false,
+            "receiving_widow_b_pension": true,
+            "receiving_widow_allowance": false,
+            "receiving_mature_age_allowance": false,
+            "receiving_partner_allowance": true,
+            "reached_pension_age_before_1997": true,
+            "receiving_widow_allowance_before_1997": true
+          },
+          "reviewed_inputs": {
+            "pensionAge": false,
+            "tenYears": false,
+            "exemption": false,
+            "priorBenefit": true,
+            "reachedBefore1997": true,
+            "historicalBenefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-43-1a.json",
+      "candidate_sha256": "782deb1e3e4c838d7628e3c26695897f9291dcba5dea694b09e9a0ef6b0edc8a",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "reviewed_rule": "ssa_age_bereaved_qualification",
+      "reviewed_formula_sha256": "f77e13e92ad0af9c95de9000b95cc4a0e2cf7ab938447f30f9928093ee88a5aa",
+      "assumptions": "The person is a woman and the continuous residence period immediately precedes the claim.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-44-1.json",
+      "candidate_sha256": "ad03157eea8002a05416c3180714b54631ba962f83534b7ffd4ac603c273c199",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+      "reviewed_rule": "ssa_age_nil_rate_bar",
+      "reviewed_formula_sha256": "879d87598a61e0dc753fbddcb96dedfbf33c183084d2579d8b6253ebe76fb34b",
+      "assumptions": "The candidate states only nil rate. The reviewed bar also applies the subsection (2) exception for a qualifying election.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nil": true,
+            "solelyElection": true,
+            "electionInForce": true
+          },
+          "candidate_inputs": {
+            "age_pension_rate_nil": true
+          },
+          "reviewed_inputs": {
+            "nilRate": true,
+            "solelyElection": true,
+            "qualifyingElectionInForce": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-47-6.json",
+      "candidate_sha256": "006b3a0ad16410168236b7db55731cf73397559f63816c3b5a10745341b37763",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "reviewed_rule": "ssa_age_vea_review_exception",
+      "reviewed_formula_sha256": "0ece3b2ee1b508ea3ed8ad198c975d4c23195846e5faef0b6d3b9dfd60cfe148",
+      "assumptions": "Dates refer to 20 March 1995. The election is under section 45G or deemed. The candidate does not separately date the rejection or review application.",
+      "assignments": 576,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "claimedBefore": true,
+            "rejected": true,
+            "rejectedBefore": false,
+            "reviewApplied": true,
+            "reviewBefore": false,
+            "elected": true,
+            "setAsideAfter": true,
+            "grantedAfter": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": false,
+            "reviewAppliedBefore": false,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "claimedBefore": true,
+            "rejected": true,
+            "rejectedBefore": false,
+            "reviewApplied": true,
+            "reviewBefore": true,
+            "elected": true,
+            "setAsideAfter": true,
+            "grantedAfter": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": false,
+            "reviewAppliedBefore": true,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "claimedBefore": true,
+            "rejected": true,
+            "rejectedBefore": true,
+            "reviewApplied": true,
+            "reviewBefore": false,
+            "elected": true,
+            "setAsideAfter": true,
+            "grantedAfter": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": true,
+            "reviewAppliedBefore": false,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/age_pension/age-pension-ssa-55.json",
+      "candidate_sha256": "d1dd619262364465d5671ed001db79af0bf8fc4a10d6cafee0faa4df575790d0",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+      "reviewed_rule": "ssa_age_rate_calculator_b",
+      "reviewed_formula_sha256": "1f49118e8c58b5afe85379460a905d53f2c343f59b1b06aaf937998356d702e6",
+      "assumptions": "Compare calculator selection only, not the rate calculation or qualification.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "57a687568992a15a7ecde2f59ea02bfc9d2240419c25a3f3c970ae950f8666c6"
+}

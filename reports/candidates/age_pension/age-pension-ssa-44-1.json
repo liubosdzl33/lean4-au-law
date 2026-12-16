@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:04:38.907962+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "44",
+  "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision B — Payability / section 44 Age pension not payable if pension rate nil",
+  "extractor_version": 5,
+  "provision_sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 167,
+    "sha256": "4e654b6e796151b16a30f408287aaa2eca8963a7e8f50fa4d6f57ef0aa0081d6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a nil rate prevent payment, subject to subsection (2)?",
+  "usage": {
+    "elapsed_ms": 1083.64,
+    "prompt_sha256": "f5ce1cc45df0777c52dda2913302d6ba74e74d3c62730c23a101c033dcb6ca8b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 326,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 76,
+    "load_duration_ns": 129292969
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1083.64,
+        "prompt_sha256": "f5ce1cc45df0777c52dda2913302d6ba74e74d3c62730c23a101c033dcb6ca8b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 326,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 76,
+        "load_duration_ns": 129292969
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "age_pension_rate_nil",
+    "meaning": "true means the age pension rate is nil",
+    "inputs": [
+      "age_pension_rate_nil"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "age_pension_rate_nil",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "payability depends on subsection (2)"
+    ]
+  },
+  "formula": {
+    "var": "age_pension_rate_nil"
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 166,
+    "sha256": "a61282d6e0d4636f942adb24a106c5a8e519ea26a8f493fcdd2b04e9ccea2ec7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

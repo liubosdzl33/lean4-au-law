@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:04:35.177416+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "43",
+  "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension",
+  "extractor_version": 5,
+  "provision_sha256": "b8d460037d86bc528114d770d0110b4b161cddba5f1d3a6a43e74bfcfd109d3b",
+  "focus": "1A",
+  "focus_span": {
+    "start": 741,
+    "end": 1115,
+    "sha256": "d32b2eb60983815484e390c36d5f6a2e7ad0ddcf5cbab43b0a703e6638e52d65"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the bereaved woman qualification route apply?",
+  "usage": {
+    "elapsed_ms": 2073.65,
+    "prompt_sha256": "912a9f3966aab88d33c26286842b8e11e571d4405d6b0dce90335dcbf3864679",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 128018631
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2073.65,
+        "prompt_sha256": "912a9f3966aab88d33c26286842b8e11e571d4405d6b0dce90335dcbf3864679",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 128018631
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bereaved_woman_qualification",
+    "meaning": "true means the bereaved woman meets all conditions for the qualification route",
+    "inputs": [
+      "pension_age_reached",
+      "partner_died",
+      "both_residents_at_death",
+      "continuous_residence_104_weeks"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "pension_age_reached",
+          "value": true
+        },
+        {
+          "input": "partner_died",
+          "value": true
+        },
+        {
+          "input": "both_residents_at_death",
+          "value": true
+        },
+        {
+          "input": "continuous_residence_104_weeks",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the source does not model the exact timing of the claim lodgment relative to the partner's death",
+      "does not model the definition of 'Australian resident'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "pension_age_reached"
+      },
+      {
+        "var": "partner_died"
+      },
+      {
+        "var": "both_residents_at_death"
+      },
+      {
+        "var": "continuous_residence_104_weeks"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 741,
+    "end": 789,
+    "sha256": "d40f2dbe3ef5e02dc0b1396f18ab16ed94c31a4b316c401daf3fc682eb0979ed"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

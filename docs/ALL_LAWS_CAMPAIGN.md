@@ -1,7 +1,12 @@
 # Australia-wide legislation campaign
 
+The [age-pension increment](AGE_PENSION.md) adds 16 rules across four
+Social Security Act sections. The ledger has 2,121 records across 534
+title-section pairs. The pinned-source heading audit matches 535 headings,
+with 21,066 unmatched. National coverage remains incomplete.
+
 The [Fair Work pay, service and termination increment](FAIR_WORK_PAY_AND_TERMINATION.md)
-adds 68 rules across 13 sections. The ledger has 2,105 records across 530
+adds 68 rules across 13 sections. The preceding snapshot had 2,105 records across 530
 title-section pairs. The pinned-source heading audit matches 531 headings,
 with 21,070 unmatched. National coverage remains incomplete.
 

@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "age-pension-ssa-43-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "focus": "1",
+      "task": "When does the general age pension qualification route apply?"
+    },
+    {
+      "name": "age-pension-ssa-43-1a",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:36c7283df1bdc0a575470b35a88f3fc7f61c802fbfe2b88323236183bbd81839",
+      "focus": "1A",
+      "task": "When does the bereaved woman qualification route apply?"
+    },
+    {
+      "name": "age-pension-ssa-44-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+      "focus": "1",
+      "task": "When does a nil rate prevent payment, subject to subsection (2)?"
+    },
+    {
+      "name": "age-pension-ssa-47-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "focus": "3",
+      "task": "When does the armed services widow exclusion in subsection (3) apply before exceptions?"
+    },
+    {
+      "name": "age-pension-ssa-47-6",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:f217300bcd959de7f6e274a3c87eb90405fcd3c8582c43c14205801f9ea45a86",
+      "focus": "6",
+      "task": "When does the review exception in subsection (6) apply?"
+    },
+    {
+      "name": "age-pension-ssa-55",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+      "focus": "",
+      "task": "When is Pension Rate Calculator B used?"
+    }
+  ]
+}

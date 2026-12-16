@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T12:05:07.170375+00:00",
+  "jobs_sha256": "5c3bc8e1488fb981d451b38fb2e73077dda7c1e8af37701ed181f798c592fc12",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "age-pension-ssa-43-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e7c8eed8fb6a2f4f034d27f4bd6c4886e59342d3b02c481ef99f510eed54c284"
+    },
+    {
+      "name": "age-pension-ssa-43-1a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "782deb1e3e4c838d7628e3c26695897f9291dcba5dea694b09e9a0ef6b0edc8a"
+    },
+    {
+      "name": "age-pension-ssa-44-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ad03157eea8002a05416c3180714b54631ba962f83534b7ffd4ac603c273c199"
+    },
+    {
+      "name": "age-pension-ssa-47-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/age_pension/age-pension-ssa-47-3.failure.json",
+      "failure_report_sha256": "71be02f95f46f515668189b5f07fab0f68e744144a24f196d02af3f376ce274e"
+    },
+    {
+      "name": "age-pension-ssa-47-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "006b3a0ad16410168236b7db55731cf73397559f63816c3b5a10745341b37763"
+    },
+    {
+      "name": "age-pension-ssa-55",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d1dd619262364465d5671ed001db79af0bf8fc4a10d6cafee0faa4df575790d0"
+    }
+  ]
+}

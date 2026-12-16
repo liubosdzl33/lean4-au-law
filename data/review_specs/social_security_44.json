@@ -1,0 +1,61 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "44",
+  "provision_key": "v3:c509e8d7fbe1c3db308cbc904c8ff54ddf39f095499aa19d5745afacf5668070",
+  "provision_sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "44": {
+      "start": 0,
+      "end": 411,
+      "sha256": "6dac43d5d49e7d0163791f8accb06be0d002b11f5bfc833e80e52f288eb06e9b"
+    },
+    "44(1)": {
+      "start": 47,
+      "end": 166,
+      "sha256": "a61282d6e0d4636f942adb24a106c5a8e519ea26a8f493fcdd2b04e9ccea2ec7"
+    },
+    "44(2)": {
+      "start": 167,
+      "end": 411,
+      "sha256": "7c74aa646f0c0271a5bce592d266eaffc45e2c852a3e99a8722cb4e63eb9a10a"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_age_nil_rate_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nilRate",
+        "solelyElection",
+        "qualifyingElectionInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nilRate"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "solelyElection"
+                },
+                {
+                  "var": "qualifyingElectionInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A nil rate bars payment except where it would be nil merely because of an election under 915A(1) or 1061VA(1) in force.",
+      "passage_ids": [
+        "44(1)"
+      ]
+    }
+  ]
+}

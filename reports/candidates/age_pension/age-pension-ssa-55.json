@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:05:07.156204+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "55",
+  "provision_key": "v3:d81b77f183fd2a113cfbfc4607335a7c76cfda282bfd02397b31e3bc9b6b63e0",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate",
+  "extractor_version": 5,
+  "provision_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 324,
+    "sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is Pension Rate Calculator B used?",
+  "usage": {
+    "elapsed_ms": 1591.22,
+    "prompt_sha256": "d606d3233254dcbafcc32ac154d5d24d92ff4ade3fa39f02813f924abdd14a5a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 383,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 123,
+    "load_duration_ns": 128514516
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1591.22,
+        "prompt_sha256": "d606d3233254dcbafcc32ac154d5d24d92ff4ade3fa39f02813f924abdd14a5a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 128514516
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pension_rate_calculator_b_used",
+    "meaning": "true means Pension Rate Calculator B is used for calculating the age pension rate",
+    "inputs": [
+      "is_permanently_blind"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_permanently_blind",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "whether the person is eligible for the age pension",
+      "whether the person is subject to any other pension calculation rules"
+    ]
+  },
+  "formula": {
+    "var": "is_permanently_blind"
+  },
+  "evidence_span": {
+    "start": 211,
+    "end": 324,
+    "sha256": "59e1fa9d8bf52fe680404c4881b3aee6d0f413d408fc155a1867b0be037d2992"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

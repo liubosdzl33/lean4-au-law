@@ -859,6 +859,300 @@ theorem taa_12_170_threshold_depends_on_payment_less_than_amount_under_applicabl
 theorem taa_12_170_threshold_rejecting_assignment :
     taa_12_170_threshold false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) requires a distribution of income by a resident closely held trust outside the prescribed class to an eligible beneficiary. Classifications are supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412. -/
+def taa_12_175_scope (trustee_distributes_to_beneficiary_during_income_year distribution_from_ordinary_or_statutory_income trust_is_resident_trust_estate_for_year trust_is_closely_held trust_prescribed_by_regulations beneficiary_is_australian_resident beneficiary_is_exempt_entity beneficiary_under_section_98_legal_disability : Bool) : Bool :=
+  (trustee_distributes_to_beneficiary_during_income_year && distribution_from_ordinary_or_statutory_income && trust_is_resident_trust_estate_for_year && trust_is_closely_held && (!trust_prescribed_by_regulations) && beneficiary_is_australian_resident && (!beneficiary_is_exempt_entity) && (!beneficiary_under_section_98_legal_disability))
+theorem taa_12_175_scope_satisfying_assignment :
+    taa_12_175_scope true true true true false true false false = true := rfl
+theorem taa_12_175_scope_depends_on_trustee_distributes_to_beneficiary_during_income_year :
+    (taa_12_175_scope false true true true false true false false = false) ∧
+      taa_12_175_scope true true true true false true false false = true := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_distribution_from_ordinary_or_statutory_income :
+    (taa_12_175_scope true false true true false true false false = false) ∧
+      taa_12_175_scope true true true true false true false false = true := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_trust_is_resident_trust_estate_for_year :
+    (taa_12_175_scope true true false true false true false false = false) ∧
+      taa_12_175_scope true true true true false true false false = true := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_trust_is_closely_held :
+    (taa_12_175_scope true true true false false true false false = false) ∧
+      taa_12_175_scope true true true true false true false false = true := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_trust_prescribed_by_regulations :
+    (taa_12_175_scope true true true true false true false false = true) ∧
+      taa_12_175_scope true true true true true true false false = false := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_beneficiary_is_australian_resident :
+    (taa_12_175_scope true true true true false false false false = false) ∧
+      taa_12_175_scope true true true true false true false false = true := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_beneficiary_is_exempt_entity :
+    (taa_12_175_scope true true true true false true false false = true) ∧
+      taa_12_175_scope true true true true false true true false = false := by constructor <;> rfl
+theorem taa_12_175_scope_depends_on_beneficiary_under_section_98_legal_disability :
+    (taa_12_175_scope true true true true false true false false = true) ∧
+      taa_12_175_scope true true true true false true false true = false := by constructor <;> rfl
+theorem taa_12_175_scope_rejecting_assignment :
+    taa_12_175_scope false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires withholding where the TFN was not quoted and the three tax or statement exclusions do not apply. Subsection (4), section 12-185 and priority are applied to the relevant portion.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412. -/
+def taa_12_175_withhold (section_12_175_scope_applies beneficiary_quoted_tfn_before_distribution trustee_liable_under_section_98 trustee_required_correct_tb_statement family_trust_distribution_tax_payable portion_is_earlier_year_entitled_share applicable_12_185_threshold_exception higher_priority_withholding_applies : Bool) : Bool :=
+  (section_12_175_scope_applies && (!beneficiary_quoted_tfn_before_distribution) && (!trustee_liable_under_section_98) && (!trustee_required_correct_tb_statement) && (!family_trust_distribution_tax_payable) && (!portion_is_earlier_year_entitled_share) && (!applicable_12_185_threshold_exception) && (!higher_priority_withholding_applies))
+theorem taa_12_175_withhold_satisfying_assignment :
+    taa_12_175_withhold true false false false false false false false = true := rfl
+theorem taa_12_175_withhold_depends_on_section_12_175_scope_applies :
+    (taa_12_175_withhold false false false false false false false false = false) ∧
+      taa_12_175_withhold true false false false false false false false = true := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_beneficiary_quoted_tfn_before_distribution :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true true false false false false false false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_trustee_liable_under_section_98 :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false true false false false false false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_trustee_required_correct_tb_statement :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false false true false false false false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_family_trust_distribution_tax_payable :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false false false true false false false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_portion_is_earlier_year_entitled_share :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false false false false true false false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_applicable_12_185_threshold_exception :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false false false false false true false = false := by constructor <;> rfl
+theorem taa_12_175_withhold_depends_on_higher_priority_withholding_applies :
+    (taa_12_175_withhold true false false false false false false false = true) ∧
+      taa_12_175_withhold true false false false false false false true = false := by constructor <;> rfl
+theorem taa_12_175_withhold_rejecting_assignment :
+    taa_12_175_withhold false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) deems a non-payment distribution paid at distribution time for this Part. Subsection (4) excludes the earlier-year entitlement portion.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412. -/
+def taa_12_175_deemed (section_12_175_scope_applies distribution_is_payment portion_is_earlier_year_entitled_share : Bool) : Bool :=
+  (section_12_175_scope_applies && (!distribution_is_payment) && (!portion_is_earlier_year_entitled_share))
+theorem taa_12_175_deemed_satisfying_assignment :
+    taa_12_175_deemed true false false = true := rfl
+theorem taa_12_175_deemed_depends_on_section_12_175_scope_applies :
+    (taa_12_175_deemed false false false = false) ∧
+      taa_12_175_deemed true false false = true := by constructor <;> rfl
+theorem taa_12_175_deemed_depends_on_distribution_is_payment :
+    (taa_12_175_deemed true false false = true) ∧
+      taa_12_175_deemed true true false = false := by constructor <;> rfl
+theorem taa_12_175_deemed_depends_on_portion_is_earlier_year_entitled_share :
+    (taa_12_175_deemed true false false = true) ∧
+      taa_12_175_deemed true false true = false := by constructor <;> rfl
+theorem taa_12_175_deemed_rejecting_assignment :
+    taa_12_175_deemed false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) excludes the relevant part of the earlier-year share from subsections (2) and (3).
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412. -/
+def taa_12_175_earlier (beneficiary_presently_entitled_under_division_6 entitlement_is_to_earlier_year_income distribution_is_of_that_share : Bool) : Bool :=
+  (beneficiary_presently_entitled_under_division_6 && entitlement_is_to_earlier_year_income && distribution_is_of_that_share)
+theorem taa_12_175_earlier_satisfying_assignment :
+    taa_12_175_earlier true true true = true := rfl
+theorem taa_12_175_earlier_depends_on_beneficiary_presently_entitled_under_division_6 :
+    (taa_12_175_earlier false true true = false) ∧
+      taa_12_175_earlier true true true = true := by constructor <;> rfl
+theorem taa_12_175_earlier_depends_on_entitlement_is_to_earlier_year_income :
+    (taa_12_175_earlier true false true = false) ∧
+      taa_12_175_earlier true true true = true := by constructor <;> rfl
+theorem taa_12_175_earlier_depends_on_distribution_is_of_that_share :
+    (taa_12_175_earlier true true false = false) ∧
+      taa_12_175_earlier true true true = true := by constructor <;> rfl
+theorem taa_12_175_earlier_rejecting_assignment :
+    taa_12_175_earlier false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) uses the end-of-year entitlement and the trust and beneficiary criteria in 12-175(1)(c) and (d). Reference time is adjusted under subsection (5).
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4. -/
+def taa_12_180_scope (beneficiary_presently_entitled_under_division_6_at_reference_time share_is_income_of_relevant_year trustee_meets_12_175_1_c beneficiary_meets_12_175_1_d : Bool) : Bool :=
+  (beneficiary_presently_entitled_under_division_6_at_reference_time && share_is_income_of_relevant_year && trustee_meets_12_175_1_c && beneficiary_meets_12_175_1_d)
+theorem taa_12_180_scope_satisfying_assignment :
+    taa_12_180_scope true true true true = true := rfl
+theorem taa_12_180_scope_depends_on_beneficiary_presently_entitled_under_division_6_at_reference_time :
+    (taa_12_180_scope false true true true = false) ∧
+      taa_12_180_scope true true true true = true := by constructor <;> rfl
+theorem taa_12_180_scope_depends_on_share_is_income_of_relevant_year :
+    (taa_12_180_scope true false true true = false) ∧
+      taa_12_180_scope true true true true = true := by constructor <;> rfl
+theorem taa_12_180_scope_depends_on_trustee_meets_12_175_1_c :
+    (taa_12_180_scope true true false true = false) ∧
+      taa_12_180_scope true true true true = true := by constructor <;> rfl
+theorem taa_12_180_scope_depends_on_beneficiary_meets_12_175_1_d :
+    (taa_12_180_scope true true true false = false) ∧
+      taa_12_180_scope true true true true = true := by constructor <;> rfl
+theorem taa_12_180_scope_rejecting_assignment :
+    taa_12_180_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires withholding from the net-income share subject to subsection (4), the threshold and priority. Tax and statement findings concern that share.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4. -/
+def taa_12_180_withhold (section_12_180_scope_applies beneficiary_quoted_tfn_before_reference_time trustee_liable_under_section_98 trustee_required_correct_tb_statement family_trust_distribution_tax_payable portion_distributed_during_year applicable_12_185_threshold_exception higher_priority_withholding_applies : Bool) : Bool :=
+  (section_12_180_scope_applies && (!beneficiary_quoted_tfn_before_reference_time) && (!trustee_liable_under_section_98) && (!trustee_required_correct_tb_statement) && (!family_trust_distribution_tax_payable) && (!portion_distributed_during_year) && (!applicable_12_185_threshold_exception) && (!higher_priority_withholding_applies))
+theorem taa_12_180_withhold_satisfying_assignment :
+    taa_12_180_withhold true false false false false false false false = true := rfl
+theorem taa_12_180_withhold_depends_on_section_12_180_scope_applies :
+    (taa_12_180_withhold false false false false false false false false = false) ∧
+      taa_12_180_withhold true false false false false false false false = true := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_beneficiary_quoted_tfn_before_reference_time :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true true false false false false false false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_trustee_liable_under_section_98 :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false true false false false false false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_trustee_required_correct_tb_statement :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false false true false false false false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_family_trust_distribution_tax_payable :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false false false true false false false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_portion_distributed_during_year :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false false false false true false false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_applicable_12_185_threshold_exception :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false false false false false true false = false := by constructor <;> rfl
+theorem taa_12_180_withhold_depends_on_higher_priority_withholding_applies :
+    (taa_12_180_withhold true false false false false false false false = true) ∧
+      taa_12_180_withhold true false false false false false false true = false := by constructor <;> rfl
+theorem taa_12_180_withhold_rejecting_assignment :
+    taa_12_180_withhold false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) treats the share as paid at the reference time for this Part except section 12-175. Subsection (4) excludes portions already distributed.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4. -/
+def taa_12_180_deemed (section_12_180_scope_applies portion_distributed_during_year : Bool) : Bool :=
+  (section_12_180_scope_applies && (!portion_distributed_during_year))
+theorem taa_12_180_deemed_satisfying_assignment :
+    taa_12_180_deemed true false = true := rfl
+theorem taa_12_180_deemed_depends_on_section_12_180_scope_applies :
+    (taa_12_180_deemed false false = false) ∧
+      taa_12_180_deemed true false = true := by constructor <;> rfl
+theorem taa_12_180_deemed_depends_on_portion_distributed_during_year :
+    (taa_12_180_deemed true false = true) ∧
+      taa_12_180_deemed true true = false := by constructor <;> rfl
+theorem taa_12_180_deemed_rejecting_assignment :
+    taa_12_180_deemed false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) excludes already distributed portions from subsections (2) and (3).
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4. -/
+def taa_12_180_already_distributed (portion_distributed_during_year : Bool) : Bool :=
+  portion_distributed_during_year
+theorem taa_12_180_already_distributed_satisfying_assignment :
+    taa_12_180_already_distributed true = true := rfl
+theorem taa_12_180_already_distributed_depends_on_portion_distributed_during_year :
+    (taa_12_180_already_distributed false = false) ∧
+      taa_12_180_already_distributed true = true := by constructor <;> rfl
+theorem taa_12_180_already_distributed_rejecting_assignment :
+    taa_12_180_already_distributed false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) substitutes the time just before the trust ends for the end-of-year reference.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4. -/
+def taa_12_180_early_end (trust_ends_during_income_year reference_time_is_just_before_trust_ends : Bool) : Bool :=
+  (trust_ends_during_income_year && reference_time_is_just_before_trust_ends)
+theorem taa_12_180_early_end_satisfying_assignment :
+    taa_12_180_early_end true true = true := rfl
+theorem taa_12_180_early_end_depends_on_trust_ends_during_income_year :
+    (taa_12_180_early_end false true = false) ∧
+      taa_12_180_early_end true true = true := by constructor <;> rfl
+theorem taa_12_180_early_end_depends_on_reference_time_is_just_before_trust_ends :
+    (taa_12_180_early_end true false = false) ∧
+      taa_12_180_early_end true true = true := by constructor <;> rfl
+theorem taa_12_180_early_end_rejecting_assignment :
+    taa_12_180_early_end false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) removes the 12-175 or 12-180 duty for payments strictly below the regulatory amount, including deemed payments under 12-180(3).
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-185 Exception for payments below thresholds set by regulations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: f0dc3b8644553bb8a0fca54602b6fe425478523dbe4129a94be126118cc4d8df. -/
+def taa_12_185_threshold (payment_less_than_amount_under_applicable_regulations : Bool) : Bool :=
+  payment_less_than_amount_under_applicable_regulations
+theorem taa_12_185_threshold_satisfying_assignment :
+    taa_12_185_threshold true = true := rfl
+theorem taa_12_185_threshold_depends_on_payment_less_than_amount_under_applicable_regulations :
+    (taa_12_185_threshold false = false) ∧
+      taa_12_185_threshold true = true := by constructor <;> rfl
+theorem taa_12_185_threshold_rejecting_assignment :
+    taa_12_185_threshold false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires only one amount to be withheld when multiple provisions cover the payment.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1. -/
+def taa_12_5_single (more_than_one_division_provision_covers_payment : Bool) : Bool :=
+  more_than_one_division_provision_covers_payment
+theorem taa_12_5_single_satisfying_assignment :
+    taa_12_5_single true = true := rfl
+theorem taa_12_5_single_depends_on_more_than_one_division_provision_covers_payment :
+    (taa_12_5_single false = false) ∧
+      taa_12_5_single true = true := by constructor <;> rfl
+theorem taa_12_5_single_rejecting_assignment :
+    taa_12_5_single false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 5 gives 12-140 or 12-145 priority over 12-175, 12-180 and the specified dividend or interest provisions. Other priority rules remain separate.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1. -/
+def taa_12_5_investment_priority (same_payment_is_investment_tfn_case section_12_140_or_145_covers_payment listed_lower_priority_provision_covers_payment : Bool) : Bool :=
+  (same_payment_is_investment_tfn_case && section_12_140_or_145_covers_payment && listed_lower_priority_provision_covers_payment)
+theorem taa_12_5_investment_priority_satisfying_assignment :
+    taa_12_5_investment_priority true true true = true := rfl
+theorem taa_12_5_investment_priority_depends_on_same_payment_is_investment_tfn_case :
+    (taa_12_5_investment_priority false true true = false) ∧
+      taa_12_5_investment_priority true true true = true := by constructor <;> rfl
+theorem taa_12_5_investment_priority_depends_on_section_12_140_or_145_covers_payment :
+    (taa_12_5_investment_priority true false true = false) ∧
+      taa_12_5_investment_priority true true true = true := by constructor <;> rfl
+theorem taa_12_5_investment_priority_depends_on_listed_lower_priority_provision_covers_payment :
+    (taa_12_5_investment_priority true true false = false) ∧
+      taa_12_5_investment_priority true true true = true := by constructor <;> rfl
+theorem taa_12_5_investment_priority_rejecting_assignment :
+    taa_12_5_investment_priority false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) gives a covering provision outside Subdivision 12-FB priority over a covering provision in 12-FB.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1. -/
+def taa_12_5_subdivision_fb_priority (non_fb_division_provision_covers_payment subdivision_fb_provision_covers_same_payment : Bool) : Bool :=
+  (non_fb_division_provision_covers_payment && subdivision_fb_provision_covers_same_payment)
+theorem taa_12_5_subdivision_fb_priority_satisfying_assignment :
+    taa_12_5_subdivision_fb_priority true true = true := rfl
+theorem taa_12_5_subdivision_fb_priority_depends_on_non_fb_division_provision_covers_payment :
+    (taa_12_5_subdivision_fb_priority false true = false) ∧
+      taa_12_5_subdivision_fb_priority true true = true := by constructor <;> rfl
+theorem taa_12_5_subdivision_fb_priority_depends_on_subdivision_fb_provision_covers_same_payment :
+    (taa_12_5_subdivision_fb_priority true false = false) ∧
+      taa_12_5_subdivision_fb_priority true true = true := by constructor <;> rfl
+theorem taa_12_5_subdivision_fb_priority_rejecting_assignment :
+    taa_12_5_subdivision_fb_priority false false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1290,5 +1584,161 @@ theorem taa_12_170_threshold_input_assignments_are_distinct : (booleanAssignment
 theorem taa_12_170_threshold_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem taa_12_170_threshold_truth_table_true_count : booleanTrueCount taa_12_170_threshold_truth_table = 1 := by decide
 theorem taa_12_170_threshold_truth_table_false_count : booleanFalseCount taa_12_170_threshold_truth_table = 1 := by decide
+
+def taa_12_175_scope_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [trustee_distributes_to_beneficiary_during_income_year, distribution_from_ordinary_or_statutory_income, trust_is_resident_trust_estate_for_year, trust_is_closely_held, trust_prescribed_by_regulations, beneficiary_is_australian_resident, beneficiary_is_exempt_entity, beneficiary_under_section_98_legal_disability] =>
+        taa_12_175_scope trustee_distributes_to_beneficiary_during_income_year distribution_from_ordinary_or_statutory_income trust_is_resident_trust_estate_for_year trust_is_closely_held trust_prescribed_by_regulations beneficiary_is_australian_resident beneficiary_is_exempt_entity beneficiary_under_section_98_legal_disability
+    | _ => false)
+theorem taa_12_175_scope_truth_table_row_count : taa_12_175_scope_truth_table.length = 256 := by simp [taa_12_175_scope_truth_table, booleanAssignments_length]
+theorem taa_12_175_scope_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem taa_12_175_scope_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem taa_12_175_scope_truth_table_true_count : booleanTrueCount taa_12_175_scope_truth_table = 1 := by decide
+theorem taa_12_175_scope_truth_table_false_count : booleanFalseCount taa_12_175_scope_truth_table = 255 := by decide
+
+def taa_12_175_withhold_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [section_12_175_scope_applies, beneficiary_quoted_tfn_before_distribution, trustee_liable_under_section_98, trustee_required_correct_tb_statement, family_trust_distribution_tax_payable, portion_is_earlier_year_entitled_share, applicable_12_185_threshold_exception, higher_priority_withholding_applies] =>
+        taa_12_175_withhold section_12_175_scope_applies beneficiary_quoted_tfn_before_distribution trustee_liable_under_section_98 trustee_required_correct_tb_statement family_trust_distribution_tax_payable portion_is_earlier_year_entitled_share applicable_12_185_threshold_exception higher_priority_withholding_applies
+    | _ => false)
+theorem taa_12_175_withhold_truth_table_row_count : taa_12_175_withhold_truth_table.length = 256 := by simp [taa_12_175_withhold_truth_table, booleanAssignments_length]
+theorem taa_12_175_withhold_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem taa_12_175_withhold_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem taa_12_175_withhold_truth_table_true_count : booleanTrueCount taa_12_175_withhold_truth_table = 1 := by decide
+theorem taa_12_175_withhold_truth_table_false_count : booleanFalseCount taa_12_175_withhold_truth_table = 255 := by decide
+
+def taa_12_175_deemed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section_12_175_scope_applies, distribution_is_payment, portion_is_earlier_year_entitled_share] =>
+        taa_12_175_deemed section_12_175_scope_applies distribution_is_payment portion_is_earlier_year_entitled_share
+    | _ => false)
+theorem taa_12_175_deemed_truth_table_row_count : taa_12_175_deemed_truth_table.length = 8 := by simp [taa_12_175_deemed_truth_table, booleanAssignments_length]
+theorem taa_12_175_deemed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_175_deemed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_175_deemed_truth_table_true_count : booleanTrueCount taa_12_175_deemed_truth_table = 1 := by decide
+theorem taa_12_175_deemed_truth_table_false_count : booleanFalseCount taa_12_175_deemed_truth_table = 7 := by decide
+
+def taa_12_175_earlier_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beneficiary_presently_entitled_under_division_6, entitlement_is_to_earlier_year_income, distribution_is_of_that_share] =>
+        taa_12_175_earlier beneficiary_presently_entitled_under_division_6 entitlement_is_to_earlier_year_income distribution_is_of_that_share
+    | _ => false)
+theorem taa_12_175_earlier_truth_table_row_count : taa_12_175_earlier_truth_table.length = 8 := by simp [taa_12_175_earlier_truth_table, booleanAssignments_length]
+theorem taa_12_175_earlier_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_175_earlier_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_175_earlier_truth_table_true_count : booleanTrueCount taa_12_175_earlier_truth_table = 1 := by decide
+theorem taa_12_175_earlier_truth_table_false_count : booleanFalseCount taa_12_175_earlier_truth_table = 7 := by decide
+
+def taa_12_180_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beneficiary_presently_entitled_under_division_6_at_reference_time, share_is_income_of_relevant_year, trustee_meets_12_175_1_c, beneficiary_meets_12_175_1_d] =>
+        taa_12_180_scope beneficiary_presently_entitled_under_division_6_at_reference_time share_is_income_of_relevant_year trustee_meets_12_175_1_c beneficiary_meets_12_175_1_d
+    | _ => false)
+theorem taa_12_180_scope_truth_table_row_count : taa_12_180_scope_truth_table.length = 16 := by simp [taa_12_180_scope_truth_table, booleanAssignments_length]
+theorem taa_12_180_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_180_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_180_scope_truth_table_true_count : booleanTrueCount taa_12_180_scope_truth_table = 1 := by decide
+theorem taa_12_180_scope_truth_table_false_count : booleanFalseCount taa_12_180_scope_truth_table = 15 := by decide
+
+def taa_12_180_withhold_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [section_12_180_scope_applies, beneficiary_quoted_tfn_before_reference_time, trustee_liable_under_section_98, trustee_required_correct_tb_statement, family_trust_distribution_tax_payable, portion_distributed_during_year, applicable_12_185_threshold_exception, higher_priority_withholding_applies] =>
+        taa_12_180_withhold section_12_180_scope_applies beneficiary_quoted_tfn_before_reference_time trustee_liable_under_section_98 trustee_required_correct_tb_statement family_trust_distribution_tax_payable portion_distributed_during_year applicable_12_185_threshold_exception higher_priority_withholding_applies
+    | _ => false)
+theorem taa_12_180_withhold_truth_table_row_count : taa_12_180_withhold_truth_table.length = 256 := by simp [taa_12_180_withhold_truth_table, booleanAssignments_length]
+theorem taa_12_180_withhold_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem taa_12_180_withhold_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem taa_12_180_withhold_truth_table_true_count : booleanTrueCount taa_12_180_withhold_truth_table = 1 := by decide
+theorem taa_12_180_withhold_truth_table_false_count : booleanFalseCount taa_12_180_withhold_truth_table = 255 := by decide
+
+def taa_12_180_deemed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_180_scope_applies, portion_distributed_during_year] =>
+        taa_12_180_deemed section_12_180_scope_applies portion_distributed_during_year
+    | _ => false)
+theorem taa_12_180_deemed_truth_table_row_count : taa_12_180_deemed_truth_table.length = 4 := by simp [taa_12_180_deemed_truth_table, booleanAssignments_length]
+theorem taa_12_180_deemed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_180_deemed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_180_deemed_truth_table_true_count : booleanTrueCount taa_12_180_deemed_truth_table = 1 := by decide
+theorem taa_12_180_deemed_truth_table_false_count : booleanFalseCount taa_12_180_deemed_truth_table = 3 := by decide
+
+def taa_12_180_already_distributed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [portion_distributed_during_year] =>
+        taa_12_180_already_distributed portion_distributed_during_year
+    | _ => false)
+theorem taa_12_180_already_distributed_truth_table_row_count : taa_12_180_already_distributed_truth_table.length = 2 := by simp [taa_12_180_already_distributed_truth_table, booleanAssignments_length]
+theorem taa_12_180_already_distributed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_180_already_distributed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_180_already_distributed_truth_table_true_count : booleanTrueCount taa_12_180_already_distributed_truth_table = 1 := by decide
+theorem taa_12_180_already_distributed_truth_table_false_count : booleanFalseCount taa_12_180_already_distributed_truth_table = 1 := by decide
+
+def taa_12_180_early_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trust_ends_during_income_year, reference_time_is_just_before_trust_ends] =>
+        taa_12_180_early_end trust_ends_during_income_year reference_time_is_just_before_trust_ends
+    | _ => false)
+theorem taa_12_180_early_end_truth_table_row_count : taa_12_180_early_end_truth_table.length = 4 := by simp [taa_12_180_early_end_truth_table, booleanAssignments_length]
+theorem taa_12_180_early_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_180_early_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_180_early_end_truth_table_true_count : booleanTrueCount taa_12_180_early_end_truth_table = 1 := by decide
+theorem taa_12_180_early_end_truth_table_false_count : booleanFalseCount taa_12_180_early_end_truth_table = 3 := by decide
+
+def taa_12_185_threshold_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [payment_less_than_amount_under_applicable_regulations] =>
+        taa_12_185_threshold payment_less_than_amount_under_applicable_regulations
+    | _ => false)
+theorem taa_12_185_threshold_truth_table_row_count : taa_12_185_threshold_truth_table.length = 2 := by simp [taa_12_185_threshold_truth_table, booleanAssignments_length]
+theorem taa_12_185_threshold_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_185_threshold_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_185_threshold_truth_table_true_count : booleanTrueCount taa_12_185_threshold_truth_table = 1 := by decide
+theorem taa_12_185_threshold_truth_table_false_count : booleanFalseCount taa_12_185_threshold_truth_table = 1 := by decide
+
+def taa_12_5_single_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [more_than_one_division_provision_covers_payment] =>
+        taa_12_5_single more_than_one_division_provision_covers_payment
+    | _ => false)
+theorem taa_12_5_single_truth_table_row_count : taa_12_5_single_truth_table.length = 2 := by simp [taa_12_5_single_truth_table, booleanAssignments_length]
+theorem taa_12_5_single_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_5_single_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_5_single_truth_table_true_count : booleanTrueCount taa_12_5_single_truth_table = 1 := by decide
+theorem taa_12_5_single_truth_table_false_count : booleanFalseCount taa_12_5_single_truth_table = 1 := by decide
+
+def taa_12_5_investment_priority_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [same_payment_is_investment_tfn_case, section_12_140_or_145_covers_payment, listed_lower_priority_provision_covers_payment] =>
+        taa_12_5_investment_priority same_payment_is_investment_tfn_case section_12_140_or_145_covers_payment listed_lower_priority_provision_covers_payment
+    | _ => false)
+theorem taa_12_5_investment_priority_truth_table_row_count : taa_12_5_investment_priority_truth_table.length = 8 := by simp [taa_12_5_investment_priority_truth_table, booleanAssignments_length]
+theorem taa_12_5_investment_priority_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_5_investment_priority_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_5_investment_priority_truth_table_true_count : booleanTrueCount taa_12_5_investment_priority_truth_table = 1 := by decide
+theorem taa_12_5_investment_priority_truth_table_false_count : booleanFalseCount taa_12_5_investment_priority_truth_table = 7 := by decide
+
+def taa_12_5_subdivision_fb_priority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [non_fb_division_provision_covers_payment, subdivision_fb_provision_covers_same_payment] =>
+        taa_12_5_subdivision_fb_priority non_fb_division_provision_covers_payment subdivision_fb_provision_covers_same_payment
+    | _ => false)
+theorem taa_12_5_subdivision_fb_priority_truth_table_row_count : taa_12_5_subdivision_fb_priority_truth_table.length = 4 := by simp [taa_12_5_subdivision_fb_priority_truth_table, booleanAssignments_length]
+theorem taa_12_5_subdivision_fb_priority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_5_subdivision_fb_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_5_subdivision_fb_priority_truth_table_true_count : booleanTrueCount taa_12_5_subdivision_fb_priority_truth_table = 1 := by decide
+theorem taa_12_5_subdivision_fb_priority_truth_table_false_count : booleanFalseCount taa_12_5_subdivision_fb_priority_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

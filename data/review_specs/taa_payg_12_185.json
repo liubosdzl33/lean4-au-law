@@ -1,0 +1,33 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-185",
+  "provision_key": "v3:e7c272ad0e95a411596977a06474f785bb75d6be9ca366a79ef5136b3aab65e9",
+  "provision_sha256": "f0dc3b8644553bb8a0fca54602b6fe425478523dbe4129a94be126118cc4d8df",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-185(1)": {
+      "start": 68,
+      "end": 276,
+      "sha256": "254fe17ed7e84931498f6150280ba937b136c42d582c570444ae9027999cfc89"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_185_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "formula": {
+        "var": "payment_less_than_amount_under_applicable_regulations"
+      },
+      "review_note": "Subsection (1) removes the 12-175 or 12-180 duty for payments strictly below the regulatory amount, including deemed payments under 12-180(3).",
+      "passage_ids": [
+        "12-185(1)"
+      ]
+    }
+  ]
+}

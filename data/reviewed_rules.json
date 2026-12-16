@@ -112639,6 +112639,452 @@
       "excerpt_sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-170 Exception for payments below thresholds set by regulations / subsection (1)"
+    },
+    {
+      "id": "taa_12_175_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a distribution of income by a resident closely held trust outside the prescribed class to an eligible beneficiary. Classifications are supplied.",
+      "boolean_inputs": [
+        "trustee_distributes_to_beneficiary_during_income_year",
+        "distribution_from_ordinary_or_statutory_income",
+        "trust_is_resident_trust_estate_for_year",
+        "trust_is_closely_held",
+        "trust_prescribed_by_regulations",
+        "beneficiary_is_australian_resident",
+        "beneficiary_is_exempt_entity",
+        "beneficiary_under_section_98_legal_disability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trustee_distributes_to_beneficiary_during_income_year"
+          },
+          {
+            "var": "distribution_from_ordinary_or_statutory_income"
+          },
+          {
+            "var": "trust_is_resident_trust_estate_for_year"
+          },
+          {
+            "var": "trust_is_closely_held"
+          },
+          {
+            "not": {
+              "var": "trust_prescribed_by_regulations"
+            }
+          },
+          {
+            "var": "beneficiary_is_australian_resident"
+          },
+          {
+            "not": {
+              "var": "beneficiary_is_exempt_entity"
+            }
+          },
+          {
+            "not": {
+              "var": "beneficiary_under_section_98_legal_disability"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-175",
+      "provision_key": "v3:a97f0538c1fc70e63923cca23ec41170d1a823bb0b5c75cc23ded03bd1e94108",
+      "extractor_version": 5,
+      "excerpt_sha256": "67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (1)"
+    },
+    {
+      "id": "taa_12_175_withhold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires withholding where the TFN was not quoted and the three tax or statement exclusions do not apply. Subsection (4), section 12-185 and priority are applied to the relevant portion.",
+      "boolean_inputs": [
+        "section_12_175_scope_applies",
+        "beneficiary_quoted_tfn_before_distribution",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_is_earlier_year_entitled_share",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_175_scope_applies"
+          },
+          {
+            "not": {
+              "var": "beneficiary_quoted_tfn_before_distribution"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_liable_under_section_98"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_required_correct_tb_statement"
+            }
+          },
+          {
+            "not": {
+              "var": "family_trust_distribution_tax_payable"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_is_earlier_year_entitled_share"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_185_threshold_exception"
+            }
+          },
+          {
+            "not": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-175",
+      "provision_key": "v3:a97f0538c1fc70e63923cca23ec41170d1a823bb0b5c75cc23ded03bd1e94108",
+      "extractor_version": 5,
+      "excerpt_sha256": "67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (2)"
+    },
+    {
+      "id": "taa_12_175_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) deems a non-payment distribution paid at distribution time for this Part. Subsection (4) excludes the earlier-year entitlement portion.",
+      "boolean_inputs": [
+        "section_12_175_scope_applies",
+        "distribution_is_payment",
+        "portion_is_earlier_year_entitled_share"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_175_scope_applies"
+          },
+          {
+            "not": {
+              "var": "distribution_is_payment"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_is_earlier_year_entitled_share"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-175",
+      "provision_key": "v3:a97f0538c1fc70e63923cca23ec41170d1a823bb0b5c75cc23ded03bd1e94108",
+      "extractor_version": 5,
+      "excerpt_sha256": "67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (3)"
+    },
+    {
+      "id": "taa_12_175_earlier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes the relevant part of the earlier-year share from subsections (2) and (3).",
+      "boolean_inputs": [
+        "beneficiary_presently_entitled_under_division_6",
+        "entitlement_is_to_earlier_year_income",
+        "distribution_is_of_that_share"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiary_presently_entitled_under_division_6"
+          },
+          {
+            "var": "entitlement_is_to_earlier_year_income"
+          },
+          {
+            "var": "distribution_is_of_that_share"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-175",
+      "provision_key": "v3:a97f0538c1fc70e63923cca23ec41170d1a823bb0b5c75cc23ded03bd1e94108",
+      "extractor_version": 5,
+      "excerpt_sha256": "67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-175 Trustee distributes income of closely held trust / subsection (4)"
+    },
+    {
+      "id": "taa_12_180_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) uses the end-of-year entitlement and the trust and beneficiary criteria in 12-175(1)(c) and (d). Reference time is adjusted under subsection (5).",
+      "boolean_inputs": [
+        "beneficiary_presently_entitled_under_division_6_at_reference_time",
+        "share_is_income_of_relevant_year",
+        "trustee_meets_12_175_1_c",
+        "beneficiary_meets_12_175_1_d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiary_presently_entitled_under_division_6_at_reference_time"
+          },
+          {
+            "var": "share_is_income_of_relevant_year"
+          },
+          {
+            "var": "trustee_meets_12_175_1_c"
+          },
+          {
+            "var": "beneficiary_meets_12_175_1_d"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-180",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "extractor_version": 5,
+      "excerpt_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (1)"
+    },
+    {
+      "id": "taa_12_180_withhold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires withholding from the net-income share subject to subsection (4), the threshold and priority. Tax and statement findings concern that share.",
+      "boolean_inputs": [
+        "section_12_180_scope_applies",
+        "beneficiary_quoted_tfn_before_reference_time",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_distributed_during_year",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_180_scope_applies"
+          },
+          {
+            "not": {
+              "var": "beneficiary_quoted_tfn_before_reference_time"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_liable_under_section_98"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_required_correct_tb_statement"
+            }
+          },
+          {
+            "not": {
+              "var": "family_trust_distribution_tax_payable"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_distributed_during_year"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_185_threshold_exception"
+            }
+          },
+          {
+            "not": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-180",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "extractor_version": 5,
+      "excerpt_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (2)"
+    },
+    {
+      "id": "taa_12_180_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) treats the share as paid at the reference time for this Part except section 12-175. Subsection (4) excludes portions already distributed.",
+      "boolean_inputs": [
+        "section_12_180_scope_applies",
+        "portion_distributed_during_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_180_scope_applies"
+          },
+          {
+            "not": {
+              "var": "portion_distributed_during_year"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-180",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "extractor_version": 5,
+      "excerpt_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (3)"
+    },
+    {
+      "id": "taa_12_180_already_distributed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes already distributed portions from subsections (2) and (3).",
+      "boolean_inputs": [
+        "portion_distributed_during_year"
+      ],
+      "formula": {
+        "var": "portion_distributed_during_year"
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-180",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "extractor_version": 5,
+      "excerpt_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (4)"
+    },
+    {
+      "id": "taa_12_180_early_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) substitutes the time just before the trust ends for the end-of-year reference.",
+      "boolean_inputs": [
+        "trust_ends_during_income_year",
+        "reference_time_is_just_before_trust_ends"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trust_ends_during_income_year"
+          },
+          {
+            "var": "reference_time_is_just_before_trust_ends"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-180",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "extractor_version": 5,
+      "excerpt_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust / subsection (5)"
+    },
+    {
+      "id": "taa_12_185_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) removes the 12-175 or 12-180 duty for payments strictly below the regulatory amount, including deemed payments under 12-180(3).",
+      "boolean_inputs": [
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "formula": {
+        "var": "payment_less_than_amount_under_applicable_regulations"
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-185",
+      "provision_key": "v3:e7c272ad0e95a411596977a06474f785bb75d6be9ca366a79ef5136b3aab65e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0dc3b8644553bb8a0fca54602b6fe425478523dbe4129a94be126118cc4d8df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-185 Exception for payments below thresholds set by regulations / subsection (1)"
+    },
+    {
+      "id": "taa_12_5_single",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires only one amount to be withheld when multiple provisions cover the payment.",
+      "boolean_inputs": [
+        "more_than_one_division_provision_covers_payment"
+      ],
+      "formula": {
+        "var": "more_than_one_division_provision_covers_payment"
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-5",
+      "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (1)"
+    },
+    {
+      "id": "taa_12_5_investment_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 5 gives 12-140 or 12-145 priority over 12-175, 12-180 and the specified dividend or interest provisions. Other priority rules remain separate.",
+      "boolean_inputs": [
+        "same_payment_is_investment_tfn_case",
+        "section_12_140_or_145_covers_payment",
+        "listed_lower_priority_provision_covers_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_payment_is_investment_tfn_case"
+          },
+          {
+            "var": "section_12_140_or_145_covers_payment"
+          },
+          {
+            "var": "listed_lower_priority_provision_covers_payment"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-5",
+      "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (2)"
+    },
+    {
+      "id": "taa_12_5_subdivision_fb_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) gives a covering provision outside Subdivision 12-FB priority over a covering provision in 12-FB.",
+      "boolean_inputs": [
+        "non_fb_division_provision_covers_payment",
+        "subdivision_fb_provision_covers_same_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "non_fb_division_provision_covers_payment"
+          },
+          {
+            "var": "subdivision_fb_provision_covers_same_payment"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-5",
+      "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+      "extractor_version": 5,
+      "excerpt_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (3)"
     }
   ]
 }

@@ -1,0 +1,186 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_trust/799417163d2112a93e68be21.json",
+      "candidate_sha256": "6a292d6f3b6bb3c1eb5872a2cf33b80331d22b47140647d7c604348cf6fc6a3c",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+      "reviewed_rule": "taa_12_5_single",
+      "reviewed_formula_sha256": "4b3095c8f3c6b3cde4ab42d1894f17f3dad512ca40af0c98abce935e10254d11",
+      "assumptions": "Interpret the two draft inputs as two distinct Division provisions covering the same payment.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_trust/16fe219dde152d2c900e8e79.json",
+      "candidate_sha256": "624e826ca6d3d6448fc480303d4ce3e8573e4cb337a5872c999dbcdb4db2ecb2",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+      "reviewed_rule": "taa_12_180_scope",
+      "reviewed_formula_sha256": "7249c0e66cbc52e8a643b4ea6fd886597f3ac69c411e09e6cc928831039e5bda",
+      "assumptions": "Assume the draft entitlement means Division 6 present entitlement at the reference time. It omits year, trust and beneficiary conditions.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitled": true,
+            "year": false,
+            "trust": false,
+            "beneficiary": false
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": false,
+            "trustee_meets_12_175_1_c": false,
+            "beneficiary_meets_12_175_1_d": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": false,
+            "trust": false,
+            "beneficiary": true
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": false,
+            "trustee_meets_12_175_1_c": false,
+            "beneficiary_meets_12_175_1_d": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": false,
+            "trust": true,
+            "beneficiary": false
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": false,
+            "trustee_meets_12_175_1_c": true,
+            "beneficiary_meets_12_175_1_d": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": false,
+            "trust": true,
+            "beneficiary": true
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": false,
+            "trustee_meets_12_175_1_c": true,
+            "beneficiary_meets_12_175_1_d": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": true,
+            "trust": false,
+            "beneficiary": false
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": true,
+            "trustee_meets_12_175_1_c": false,
+            "beneficiary_meets_12_175_1_d": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": true,
+            "trust": false,
+            "beneficiary": true
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": true,
+            "trustee_meets_12_175_1_c": false,
+            "beneficiary_meets_12_175_1_d": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entitled": true,
+            "year": true,
+            "trust": true,
+            "beneficiary": false
+          },
+          "candidate_inputs": {
+            "beneficiary_entitled_to_income": true
+          },
+          "reviewed_inputs": {
+            "beneficiary_presently_entitled_under_division_6_at_reference_time": true,
+            "share_is_income_of_relevant_year": true,
+            "trustee_meets_12_175_1_c": true,
+            "beneficiary_meets_12_175_1_d": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_trust/25310e28f2a3968103e04107.json",
+      "candidate_sha256": "d2e9fc159a8f2ce35624318e832af1bddb5477f0e4be571b3dfce7351cd78f2a",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:e7c272ad0e95a411596977a06474f785bb75d6be9ca366a79ef5136b3aab65e9",
+      "reviewed_rule": "taa_12_185_threshold",
+      "reviewed_formula_sha256": "ce02f92ea345c5f360e4c099c7eb8a90e759e155e7c37dbc3bc9159ff3ca723b",
+      "assumptions": "Assume the draft threshold is the applicable regulatory amount and comparison is strict.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "efb02231fe633a3e285aab20d86dd7e1e41d019ab6cc5a82a8f2940d641f7b1a"
+}

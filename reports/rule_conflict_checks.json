@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d278937246bfa357a703b86967c0bcb873efcae450ad33bd1d9e9ee01802e477",
+  "scenarios_sha256": "4ac00ec9a225691bcd5e292fcb627a17dac5231ba55fb8cab3d47754c92dbdcc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8407,6 +8407,94 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-140",
           "sha256": "099a95b896be4e33807d9f3fcc53c76b3378842d21a0972ce4e7daa00a754e09"
+        }
+      ]
+    },
+    {
+      "id": "taa-trust-earlier-year-excluded",
+      "interpretation": "Section 12-175(4) excludes the earlier-year entitlement portion from the distribution duty.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_175_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-175",
+          "sha256": "e39ef8dc6a9ed23c5cc22073f2a50dfb0570a7692a5fd32b6db82689aecc8234"
+        }
+      ]
+    },
+    {
+      "id": "taa-trust-distributed-year-end-excluded",
+      "interpretation": "Section 12-180(4) excludes the portion distributed during the year.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_180_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-180",
+          "sha256": "c2e3c410451f39efe297e575780652b371079c1ca5607ea5d0c8e877b156ce9f"
+        }
+      ]
+    },
+    {
+      "id": "taa-investment-priority-trust-distribution",
+      "interpretation": "Where item 5 of the 12-5 table gives investment withholding priority, the 12-175 duty is not selected.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 7,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_175_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-175",
+          "sha256": "e39ef8dc6a9ed23c5cc22073f2a50dfb0570a7692a5fd32b6db82689aecc8234"
+        },
+        {
+          "id": "taa_12_5_investment_priority",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-5",
+          "sha256": "36f132917056259f0e6886b34fb8a0192be75f609e5d65257d5953e99bff348c"
+        }
+      ]
+    },
+    {
+      "id": "taa-trust-threshold-excludes-year-end",
+      "interpretation": "The 12-185 threshold exception removes the 12-180 duty for a payment below the regulatory amount.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_180_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-180",
+          "sha256": "c2e3c410451f39efe297e575780652b371079c1ca5607ea5d0c8e877b156ce9f"
+        },
+        {
+          "id": "taa_12_185_threshold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-185",
+          "sha256": "b02aac00cb5c9c71b2d4b69a0517d26aa37866c36dd8b8dedff9e60924a32c95"
         }
       ]
     }

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-5",
+  "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+  "provision_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+  "extractor_version": 5,
+  "segment": {
+    "id": "08fcc1be796dd243710a2e5321b42c27ab60500e890862915a3c2209f611e074",
+    "provision": "12-5",
+    "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding",
+    "provision_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+    "start": 0,
+    "end": 2446,
+    "sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "provision_priority",
+    "meaning": "true means the provision is more specific to the payment's circumstances",
+    "inputs": [
+      "provision_applies",
+      "circumstances_match"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provision_applies",
+          "value": true
+        },
+        {
+          "input": "circumstances_match",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "missing context on what constitutes 'circumstances_match'",
+      "missing context on how to determine 'provision_applies'",
+      "missing context on how to compare specificity between provisions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "provision_applies"
+      },
+      {
+        "var": "circumstances_match"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 186,
+    "end": 397,
+    "sha256": "22a9a5b973512ed8691c278bf3af2378cfbc727315e681c1655dffd9f346fa33"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2010.33,
+        "prompt_sha256": "b326d87af9c3825f29710747684e7f59f7d2e367119b47b5b26b1ae5db340415",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 1266,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 133291960
+      }
+    }
+  ]
+}

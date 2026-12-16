@@ -1,0 +1,70 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-180",
+  "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+  "provision_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+  "extractor_version": 5,
+  "segment": {
+    "id": "e2c560289604c040caa51c7bafd05514925b7aad0440c564065b9345229f8a43",
+    "provision": "12-180",
+    "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment of income of closely held trust where TFN not quoted / section 12-180 Beneficiary becomes presently entitled to income of closely held trust",
+    "provision_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+    "start": 0,
+    "end": 2168,
+    "sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "beneficiary_entitled_to_income",
+    "meaning": "The beneficiary is currently entitled to a share of the trust's income for the purposes of Division 6 of Part III of the Income Tax Assessment Act 1936.",
+    "inputs": [
+      "beneficiary_entitled_to_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "beneficiary_entitled_to_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "The condition does not specify what constitutes 'presently entitled' or the criteria for entitlement under Division 6 of Part III of the Income Tax Assessment Act 1936.",
+      "The condition does not define 'income of the trust' or 'share of the income' in this context."
+    ]
+  },
+  "formula": {
+    "var": "beneficiary_entitled_to_income"
+  },
+  "evidence_span": {
+    "start": 115,
+    "end": 348,
+    "sha256": "9f418002c2ccb1ea0a90dbce47118fb6bf5723bca10307a170bb561db33768d0"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2472.81,
+        "prompt_sha256": "f9defdee4c943ee78aef1db194a1f5b8947a430b3b11bb85558bd794f8fcdf7d",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 948,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 128398410
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-180",
+  "provision_key": "v3:cc9aa9cf9dadfa9f0b6584774771e620e8f46566a5a33983cea7b06ed59e7298",
+  "provision_sha256": "4eb20e42cbd0113ffdf4be500578308e21f22e9e9e255fe88afe90c155bc31e4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-180(3)": {
+      "start": 1462,
+      "end": 1661,
+      "sha256": "0d6a3248e0ce5fc1565c52e19ef55eaa397887b0283abd3e501cff4677fa1089"
+    },
+    "12-180(1)": {
+      "start": 86,
+      "end": 515,
+      "sha256": "671d4c5eb52c0c1cd538bb67a2fbc4b653e4e6902555525ac8b4fedbb2139028"
+    },
+    "12-180(5)": {
+      "start": 1985,
+      "end": 2168,
+      "sha256": "1aedae9781623d25a08593bd436bd8e6a80a883ca14b6b5a65cffd8b67da4080"
+    },
+    "12-180(2)": {
+      "start": 515,
+      "end": 1462,
+      "sha256": "2de8af1b8a2bf3f7db38f01e415dad39b12d454b75b558232318b881e8f3c363"
+    },
+    "12-180(4)": {
+      "start": 1661,
+      "end": 1985,
+      "sha256": "46939f0f1face7db90ef525597ed55a086da61c0dfeb3208542c7806d091ced3"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_180_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beneficiary_presently_entitled_under_division_6_at_reference_time",
+        "share_is_income_of_relevant_year",
+        "trustee_meets_12_175_1_c",
+        "beneficiary_meets_12_175_1_d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiary_presently_entitled_under_division_6_at_reference_time"
+          },
+          {
+            "var": "share_is_income_of_relevant_year"
+          },
+          {
+            "var": "trustee_meets_12_175_1_c"
+          },
+          {
+            "var": "beneficiary_meets_12_175_1_d"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) uses the end-of-year entitlement and the trust and beneficiary criteria in 12-175(1)(c) and (d). Reference time is adjusted under subsection (5).",
+      "passage_ids": [
+        "12-180(1)"
+      ]
+    },
+    {
+      "id": "taa_12_180_withhold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_180_scope_applies",
+        "beneficiary_quoted_tfn_before_reference_time",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_distributed_during_year",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_180_scope_applies"
+          },
+          {
+            "not": {
+              "var": "beneficiary_quoted_tfn_before_reference_time"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_liable_under_section_98"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_required_correct_tb_statement"
+            }
+          },
+          {
+            "not": {
+              "var": "family_trust_distribution_tax_payable"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_distributed_during_year"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_185_threshold_exception"
+            }
+          },
+          {
+            "not": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires withholding from the net-income share subject to subsection (4), the threshold and priority. Tax and statement findings concern that share.",
+      "passage_ids": [
+        "12-180(2)"
+      ]
+    },
+    {
+      "id": "taa_12_180_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_12_180_scope_applies",
+        "portion_distributed_during_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_180_scope_applies"
+          },
+          {
+            "not": {
+              "var": "portion_distributed_during_year"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3) treats the share as paid at the reference time for this Part except section 12-175. Subsection (4) excludes portions already distributed.",
+      "passage_ids": [
+        "12-180(3)"
+      ]
+    },
+    {
+      "id": "taa_12_180_already_distributed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "portion_distributed_during_year"
+      ],
+      "formula": {
+        "var": "portion_distributed_during_year"
+      },
+      "review_note": "Subsection (4) excludes already distributed portions from subsections (2) and (3).",
+      "passage_ids": [
+        "12-180(4)"
+      ]
+    },
+    {
+      "id": "taa_12_180_early_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "trust_ends_during_income_year",
+        "reference_time_is_just_before_trust_ends"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trust_ends_during_income_year"
+          },
+          {
+            "var": "reference_time_is_just_before_trust_ends"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) substitutes the time just before the trust ends for the end-of-year reference.",
+      "passage_ids": [
+        "12-180(5)"
+      ]
+    }
+  ]
+}

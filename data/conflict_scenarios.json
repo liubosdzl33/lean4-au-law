@@ -13763,6 +13763,244 @@
       },
       "expect": "disjoint",
       "interpretation": "Recovery under 12-140(3) requires payment to the Commissioner."
+    },
+    {
+      "id": "taa-trust-earlier-year-excluded",
+      "variables": [
+        "section_12_175_scope_applies",
+        "beneficiary_quoted_tfn_before_distribution",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_is_earlier_year_entitled_share",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_175_withhold",
+          "inputs": {
+            "section_12_175_scope_applies": {
+              "var": "section_12_175_scope_applies"
+            },
+            "beneficiary_quoted_tfn_before_distribution": {
+              "var": "beneficiary_quoted_tfn_before_distribution"
+            },
+            "trustee_liable_under_section_98": {
+              "var": "trustee_liable_under_section_98"
+            },
+            "trustee_required_correct_tb_statement": {
+              "var": "trustee_required_correct_tb_statement"
+            },
+            "family_trust_distribution_tax_payable": {
+              "var": "family_trust_distribution_tax_payable"
+            },
+            "portion_is_earlier_year_entitled_share": {
+              "var": "portion_is_earlier_year_entitled_share"
+            },
+            "applicable_12_185_threshold_exception": {
+              "var": "applicable_12_185_threshold_exception"
+            },
+            "higher_priority_withholding_applies": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "portion_is_earlier_year_entitled_share"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12-175(4) excludes the earlier-year entitlement portion from the distribution duty."
+    },
+    {
+      "id": "taa-trust-distributed-year-end-excluded",
+      "variables": [
+        "section_12_180_scope_applies",
+        "beneficiary_quoted_tfn_before_reference_time",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_distributed_during_year",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_180_withhold",
+          "inputs": {
+            "section_12_180_scope_applies": {
+              "var": "section_12_180_scope_applies"
+            },
+            "beneficiary_quoted_tfn_before_reference_time": {
+              "var": "beneficiary_quoted_tfn_before_reference_time"
+            },
+            "trustee_liable_under_section_98": {
+              "var": "trustee_liable_under_section_98"
+            },
+            "trustee_required_correct_tb_statement": {
+              "var": "trustee_required_correct_tb_statement"
+            },
+            "family_trust_distribution_tax_payable": {
+              "var": "family_trust_distribution_tax_payable"
+            },
+            "portion_distributed_during_year": {
+              "var": "portion_distributed_during_year"
+            },
+            "applicable_12_185_threshold_exception": {
+              "var": "applicable_12_185_threshold_exception"
+            },
+            "higher_priority_withholding_applies": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "portion_distributed_during_year"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12-180(4) excludes the portion distributed during the year."
+    },
+    {
+      "id": "taa-investment-priority-trust-distribution",
+      "variables": [
+        "section_12_175_scope_applies",
+        "beneficiary_quoted_tfn_before_distribution",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_is_earlier_year_entitled_share",
+        "applicable_12_185_threshold_exception",
+        "same_payment_is_investment_tfn_case",
+        "section_12_140_or_145_covers_payment",
+        "listed_lower_priority_provision_covers_payment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_175_withhold",
+          "inputs": {
+            "section_12_175_scope_applies": {
+              "var": "section_12_175_scope_applies"
+            },
+            "beneficiary_quoted_tfn_before_distribution": {
+              "var": "beneficiary_quoted_tfn_before_distribution"
+            },
+            "trustee_liable_under_section_98": {
+              "var": "trustee_liable_under_section_98"
+            },
+            "trustee_required_correct_tb_statement": {
+              "var": "trustee_required_correct_tb_statement"
+            },
+            "family_trust_distribution_tax_payable": {
+              "var": "family_trust_distribution_tax_payable"
+            },
+            "portion_is_earlier_year_entitled_share": {
+              "var": "portion_is_earlier_year_entitled_share"
+            },
+            "applicable_12_185_threshold_exception": {
+              "var": "applicable_12_185_threshold_exception"
+            },
+            "higher_priority_withholding_applies": {
+              "rule": {
+                "id": "taa_12_5_investment_priority",
+                "inputs": {
+                  "same_payment_is_investment_tfn_case": {
+                    "var": "same_payment_is_investment_tfn_case"
+                  },
+                  "section_12_140_or_145_covers_payment": {
+                    "var": "section_12_140_or_145_covers_payment"
+                  },
+                  "listed_lower_priority_provision_covers_payment": {
+                    "var": "listed_lower_priority_provision_covers_payment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_5_investment_priority",
+          "inputs": {
+            "same_payment_is_investment_tfn_case": {
+              "var": "same_payment_is_investment_tfn_case"
+            },
+            "section_12_140_or_145_covers_payment": {
+              "var": "section_12_140_or_145_covers_payment"
+            },
+            "listed_lower_priority_provision_covers_payment": {
+              "var": "listed_lower_priority_provision_covers_payment"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Where item 5 of the 12-5 table gives investment withholding priority, the 12-175 duty is not selected."
+    },
+    {
+      "id": "taa-trust-threshold-excludes-year-end",
+      "variables": [
+        "section_12_180_scope_applies",
+        "beneficiary_quoted_tfn_before_reference_time",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_distributed_during_year",
+        "higher_priority_withholding_applies",
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_180_withhold",
+          "inputs": {
+            "section_12_180_scope_applies": {
+              "var": "section_12_180_scope_applies"
+            },
+            "beneficiary_quoted_tfn_before_reference_time": {
+              "var": "beneficiary_quoted_tfn_before_reference_time"
+            },
+            "trustee_liable_under_section_98": {
+              "var": "trustee_liable_under_section_98"
+            },
+            "trustee_required_correct_tb_statement": {
+              "var": "trustee_required_correct_tb_statement"
+            },
+            "family_trust_distribution_tax_payable": {
+              "var": "family_trust_distribution_tax_payable"
+            },
+            "portion_distributed_during_year": {
+              "var": "portion_distributed_during_year"
+            },
+            "applicable_12_185_threshold_exception": {
+              "rule": {
+                "id": "taa_12_185_threshold",
+                "inputs": {
+                  "payment_less_than_amount_under_applicable_regulations": {
+                    "var": "payment_less_than_amount_under_applicable_regulations"
+                  }
+                }
+              }
+            },
+            "higher_priority_withholding_applies": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_185_threshold",
+          "inputs": {
+            "payment_less_than_amount_under_applicable_regulations": {
+              "var": "payment_less_than_amount_under_applicable_regulations"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The 12-185 threshold exception removes the 12-180 duty for a payment below the regulatory amount."
     }
   ]
 }

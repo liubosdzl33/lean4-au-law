@@ -1,0 +1,205 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-175",
+  "provision_key": "v3:a97f0538c1fc70e63923cca23ec41170d1a823bb0b5c75cc23ded03bd1e94108",
+  "provision_sha256": "67569fc492c97da472a186cf086ec65e5d98b26e52038db2232c9ec0c48f8412",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-175(1)": {
+      "start": 64,
+      "end": 868,
+      "sha256": "6ffc6521732bf0bccd04b8f11f35db128991ecfe303b578ecba3c0a06f7a8c33"
+    },
+    "12-175(4)": {
+      "start": 2010,
+      "end": 2448,
+      "sha256": "0bdfb63ee5b3b4f7346c333f269ac4cb3b696d3cb88012357444a0d49bd2a13b"
+    },
+    "12-175(3)": {
+      "start": 1814,
+      "end": 2010,
+      "sha256": "8a8afb88b86f21a022ddaa17c0af5542fbdd424573d3f0c7762f7436c825fd52"
+    },
+    "12-175(2)": {
+      "start": 868,
+      "end": 1814,
+      "sha256": "b572eb0cabcdec239cf11cc80216bd53699ac26528c49232277e193d2be3d6a7"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_175_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trustee_distributes_to_beneficiary_during_income_year",
+        "distribution_from_ordinary_or_statutory_income",
+        "trust_is_resident_trust_estate_for_year",
+        "trust_is_closely_held",
+        "trust_prescribed_by_regulations",
+        "beneficiary_is_australian_resident",
+        "beneficiary_is_exempt_entity",
+        "beneficiary_under_section_98_legal_disability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trustee_distributes_to_beneficiary_during_income_year"
+          },
+          {
+            "var": "distribution_from_ordinary_or_statutory_income"
+          },
+          {
+            "var": "trust_is_resident_trust_estate_for_year"
+          },
+          {
+            "var": "trust_is_closely_held"
+          },
+          {
+            "not": {
+              "var": "trust_prescribed_by_regulations"
+            }
+          },
+          {
+            "var": "beneficiary_is_australian_resident"
+          },
+          {
+            "not": {
+              "var": "beneficiary_is_exempt_entity"
+            }
+          },
+          {
+            "not": {
+              "var": "beneficiary_under_section_98_legal_disability"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a distribution of income by a resident closely held trust outside the prescribed class to an eligible beneficiary. Classifications are supplied.",
+      "passage_ids": [
+        "12-175(1)"
+      ]
+    },
+    {
+      "id": "taa_12_175_withhold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_175_scope_applies",
+        "beneficiary_quoted_tfn_before_distribution",
+        "trustee_liable_under_section_98",
+        "trustee_required_correct_tb_statement",
+        "family_trust_distribution_tax_payable",
+        "portion_is_earlier_year_entitled_share",
+        "applicable_12_185_threshold_exception",
+        "higher_priority_withholding_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_175_scope_applies"
+          },
+          {
+            "not": {
+              "var": "beneficiary_quoted_tfn_before_distribution"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_liable_under_section_98"
+            }
+          },
+          {
+            "not": {
+              "var": "trustee_required_correct_tb_statement"
+            }
+          },
+          {
+            "not": {
+              "var": "family_trust_distribution_tax_payable"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_is_earlier_year_entitled_share"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_185_threshold_exception"
+            }
+          },
+          {
+            "not": {
+              "var": "higher_priority_withholding_applies"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires withholding where the TFN was not quoted and the three tax or statement exclusions do not apply. Subsection (4), section 12-185 and priority are applied to the relevant portion.",
+      "passage_ids": [
+        "12-175(2)"
+      ]
+    },
+    {
+      "id": "taa_12_175_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_12_175_scope_applies",
+        "distribution_is_payment",
+        "portion_is_earlier_year_entitled_share"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_175_scope_applies"
+          },
+          {
+            "not": {
+              "var": "distribution_is_payment"
+            }
+          },
+          {
+            "not": {
+              "var": "portion_is_earlier_year_entitled_share"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3) deems a non-payment distribution paid at distribution time for this Part. Subsection (4) excludes the earlier-year entitlement portion.",
+      "passage_ids": [
+        "12-175(3)"
+      ]
+    },
+    {
+      "id": "taa_12_175_earlier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "beneficiary_presently_entitled_under_division_6",
+        "entitlement_is_to_earlier_year_income",
+        "distribution_is_of_that_share"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiary_presently_entitled_under_division_6"
+          },
+          {
+            "var": "entitlement_is_to_earlier_year_income"
+          },
+          {
+            "var": "distribution_is_of_that_share"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) excludes the relevant part of the earlier-year share from subsections (2) and (3).",
+      "passage_ids": [
+        "12-175(4)"
+      ]
+    }
+  ]
+}

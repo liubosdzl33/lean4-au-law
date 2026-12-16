@@ -1,0 +1,93 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-5",
+  "provision_key": "v3:11fdf9223537c0342bcea8c2205e4bfa8aaa704de5e1e23fff9a53ca6c372429",
+  "provision_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-5(1)": {
+      "start": 68,
+      "end": 186,
+      "sha256": "262d2e899a7dc8aa10093bef566319d2b23686e440c1eb9ca692ff174115135f"
+    },
+    "12-5(3)": {
+      "start": 2141,
+      "end": 2446,
+      "sha256": "25be7f6ebba990a4ba8f319b7ead2d3f35f235617b8d5c126946a76fea9be04f"
+    },
+    "12-5(2)": {
+      "start": 186,
+      "end": 2141,
+      "sha256": "97e15a76bb42317eebafd536f06b53f824a18b1eef8aa0af6414de14fd6ea27a"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_5_single",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "more_than_one_division_provision_covers_payment"
+      ],
+      "formula": {
+        "var": "more_than_one_division_provision_covers_payment"
+      },
+      "review_note": "Subsection (1) requires only one amount to be withheld when multiple provisions cover the payment.",
+      "passage_ids": [
+        "12-5(1)"
+      ]
+    },
+    {
+      "id": "taa_12_5_investment_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "same_payment_is_investment_tfn_case",
+        "section_12_140_or_145_covers_payment",
+        "listed_lower_priority_provision_covers_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_payment_is_investment_tfn_case"
+          },
+          {
+            "var": "section_12_140_or_145_covers_payment"
+          },
+          {
+            "var": "listed_lower_priority_provision_covers_payment"
+          }
+        ]
+      },
+      "review_note": "Table item 5 gives 12-140 or 12-145 priority over 12-175, 12-180 and the specified dividend or interest provisions. Other priority rules remain separate.",
+      "passage_ids": [
+        "12-5(2)"
+      ]
+    },
+    {
+      "id": "taa_12_5_subdivision_fb_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "non_fb_division_provision_covers_payment",
+        "subdivision_fb_provision_covers_same_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "non_fb_division_provision_covers_payment"
+          },
+          {
+            "var": "subdivision_fb_provision_covers_same_payment"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) gives a covering provision outside Subdivision 12-FB priority over a covering provision in 12-FB.",
+      "passage_ids": [
+        "12-5(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_trust/799417163d2112a93e68be21.json",
+      "reviewed_rule": "taa_12_5_single",
+      "variables": [
+        "first",
+        "second"
+      ],
+      "candidate_bindings": {
+        "provision_applies": {
+          "var": "first"
+        },
+        "circumstances_match": {
+          "var": "second"
+        }
+      },
+      "reviewed_bindings": {
+        "more_than_one_division_provision_covers_payment": {
+          "and": [
+            {
+              "var": "first"
+            },
+            {
+              "var": "second"
+            }
+          ]
+        }
+      },
+      "assumptions": "Interpret the two draft inputs as two distinct Division provisions covering the same payment."
+    },
+    {
+      "candidate": "reports/candidates/taa_trust/16fe219dde152d2c900e8e79.json",
+      "reviewed_rule": "taa_12_180_scope",
+      "variables": [
+        "entitled",
+        "year",
+        "trust",
+        "beneficiary"
+      ],
+      "candidate_bindings": {
+        "beneficiary_entitled_to_income": {
+          "var": "entitled"
+        }
+      },
+      "reviewed_bindings": {
+        "beneficiary_presently_entitled_under_division_6_at_reference_time": {
+          "var": "entitled"
+        },
+        "share_is_income_of_relevant_year": {
+          "var": "year"
+        },
+        "trustee_meets_12_175_1_c": {
+          "var": "trust"
+        },
+        "beneficiary_meets_12_175_1_d": {
+          "var": "beneficiary"
+        }
+      },
+      "assumptions": "Assume the draft entitlement means Division 6 present entitlement at the reference time. It omits year, trust and beneficiary conditions."
+    },
+    {
+      "candidate": "reports/candidates/taa_trust/25310e28f2a3968103e04107.json",
+      "reviewed_rule": "taa_12_185_threshold",
+      "variables": [
+        "below"
+      ],
+      "candidate_bindings": {
+        "payment_less_than_threshold": {
+          "var": "below"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_less_than_amount_under_applicable_regulations": {
+          "var": "below"
+        }
+      },
+      "assumptions": "Assume the draft threshold is the applicable regulatory amount and comparison is strict."
+    }
+  ]
+}

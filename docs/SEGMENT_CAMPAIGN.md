@@ -1,5 +1,7 @@
 # Continuous source-segment drafting
 
+See the [second GPU worker guide](SECOND_GPU_WORKER.md) for partitioning work across computers.
+
 The [campaign runner](../tools/run_segment_campaign.py) processes pinned
 Commonwealth manifests in order, using the [segment planner](SOURCE_SEGMENTS.md).
 It combines the reviewed manifest with the campaign inbox and prefers EPUB

@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from tools.plan_source_segments import TASK, VERSION, append_checkpoint, make_segments
 from tools.run_segment_campaign import (checkpoint_path, checkpoint_summary, discover, file_digest,
-                                        identity, receipt_current)
+                                        identity, receipt_current, select_jobs)
 
 
 class SegmentCampaignTests(unittest.TestCase):
@@ -23,6 +23,17 @@ class SegmentCampaignTests(unittest.TestCase):
             self.assertNotEqual(a, checkpoint_path(root, {**self.source, "sha256": "b" * 64}, "model:a", 100))
         with self.assertRaises(ValueError):
             identity({**self.source, "key": "../bad"})
+
+    def test_worker_partitions_are_disjoint_and_validate_keys(self):
+        jobs = [(Path("manifest"), self.source),
+                (Path("manifest"), {**self.source, "key": "other-law"})]
+        primary = select_jobs(jobs, set(), {"other-law"})
+        secondary = select_jobs(jobs, {"other-law"}, set())
+        self.assertEqual(primary + secondary, jobs)
+        with self.assertRaises(ValueError):
+            select_jobs(jobs, set(), {"missing"})
+        with self.assertRaises(ValueError):
+            select_jobs(jobs, {"other-law"}, {"other-law"})
 
     def test_discovery_prefers_epub_and_isolates_conflicts(self):
         with TemporaryDirectory() as directory, patch("tools.run_segment_campaign.validate_manifest",

@@ -79,6 +79,19 @@ def checkpoint_path(state: Path, source: dict, model: str, max_chars: int) -> Pa
     return state / config_hash / f"{key}.{version}.{digest}.jsonl"
 
 
+def select_jobs(jobs: list[tuple[Path, dict]], include: set[str],
+                exclude: set[str]) -> list[tuple[Path, dict]]:
+    """Partition whole sources between workers without changing checkpoint identities."""
+    known = {source["key"] for _, source in jobs}
+    if (include | exclude) - known:
+        raise ValueError("unknown source key: " + ", ".join(sorted((include | exclude) - known)))
+    if include & exclude:
+        raise ValueError("source keys cannot be both included and excluded: "
+                         + ", ".join(sorted(include & exclude)))
+    return [(path, source) for path, source in jobs
+            if (not include or source["key"] in include) and source["key"] not in exclude]
+
+
 def file_digest(path: Path) -> str:
     h = sha256()
     with path.open("rb") as handle:
@@ -222,6 +235,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, action="append", help="use explicit manifests instead of the default inbox")
     parser.add_argument("--source-key", action="append")
+    parser.add_argument("--exclude-source-key", action="append", default=[],
+                        help="leave this source to another worker; repeat for each source")
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get(
         "XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "lean-au-law/segment-campaign")
     parser.add_argument("--model", default="qwen3:8b")
@@ -240,11 +255,13 @@ def main() -> int:
     while True:
         manifests = args.manifest or [DEFAULT_MANIFEST, *sorted(DEFAULT_INBOX.glob("*.json"))]
         manifest_errors = []
-        jobs = discover(manifests, set(args.source_key) if args.source_key else None, manifest_errors)
+        jobs = discover(manifests, errors=manifest_errors)
+        try:
+            jobs = select_jobs(jobs, set(args.source_key or []), set(args.exclude_source_key))
+        except ValueError as exc:
+            parser.error(str(exc))
         for error in manifest_errors:
             print(f"Manifest rejected: {error}", file=sys.stderr, flush=True)
-        if args.source_key and set(args.source_key) - {s["key"] for _, s in jobs}:
-            parser.error("unknown source key")
         if args.status:
             rows = [activity(args.state_dir.resolve(), source, args.model, args.max_chars) for _, source in jobs]
             print(json.dumps({"sources": rows, "limits": "Draft counts do not establish legal coverage."}, indent=2))

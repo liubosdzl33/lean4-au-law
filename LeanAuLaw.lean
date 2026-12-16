@@ -9,6 +9,7 @@ import LeanAuLaw.Commonwealth.Corporations
 import LeanAuLaw.Commonwealth.BenchmarkSamples
 import LeanAuLaw.Commonwealth.CorporationsDuties
 import LeanAuLaw.Commonwealth.FairWork
+import LeanAuLaw.Commonwealth.MaximumWeeklyHours
 import LeanAuLaw.Commonwealth.Migration
 import LeanAuLaw.Commonwealth.ReadingDown
 import LeanAuLaw.Commonwealth.ClauseCatalogues

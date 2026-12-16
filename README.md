@@ -42,6 +42,8 @@ Three additional source-reviewed benchmark samples are documented in
 [`docs/BENCHMARK_SAMPLES.md`](docs/BENCHMARK_SAMPLES.md).
 The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
+The local Boolean drafting, batch checks and Fair Work section 62 model are
+documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
 The generator that emits pinned Lean snapshots, and the local proposal and
 reviewed-rule workflow, are described in
 [`docs/GENERATED_MODELS.md`](docs/GENERATED_MODELS.md).

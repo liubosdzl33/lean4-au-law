@@ -1,0 +1,8 @@
+{
+  "job": "fair-work-62-1",
+  "model": "qwen3:8b",
+  "generated": "generated_checked_draft",
+  "resumed": "reused_checked_draft",
+  "same_candidate_hash": true,
+  "limits": "Structural and Lean checks only."
+}

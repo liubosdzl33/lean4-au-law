@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-62-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "focus": "1",
+      "task": "Whether an employer request or requirement is prohibited by subsection 1, using externally assessed hours threshold and reasonableness."
+    },
+    {
+      "name": "fair-work-62-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "focus": "2",
+      "task": "Whether subsection 2 permits an employee to refuse additional hours, using externally assessed excess hours and unreasonableness."
+    },
+    {
+      "name": "fair-work-62-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "focus": "4",
+      "task": "Whether leave or absence is counted as hours worked for subsection 1, using the stated authorisation alternatives and whether it was taken in the week."
+    }
+  ]
+}

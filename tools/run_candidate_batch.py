@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Run and resume explicit local Boolean drafting jobs without approving them."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import fcntl
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.parse_commonwealth import validate_manifest  # noqa: E402
+from tools.propose_boolean_rule import (  # noqa: E402
+    focused_span, hash_text, lean_candidate, validate_candidate,
+)
+from tools.propose_sections import extract_provisions  # noqa: E402
+from tools.source_files import fetch_or_load_source  # noqa: E402
+
+
+def verify_record(record: dict, source: dict, provision: dict, job: dict, model: str) -> str:
+    """Recompute the source binding, formula and Lean from a saved draft."""
+    expected_source = {k: source[k] for k in ("key", "title", "version_id", "url", "sha256")}
+    text = provision["text"]
+    start, end = focused_span(text, job["focus"])
+    excerpt = text[start:end]
+    expected = {
+        "status": "unreviewed", "source": expected_source, "provision": provision["label"],
+        "provision_key": provision["provision_key"], "locator": provision["locator"],
+        "extractor_version": 5, "provision_sha256": hash_text(text), "focus": job["focus"],
+        "focus_span": {"start": start, "end": end, "sha256": hash_text(excerpt)},
+        "model": model, "requested_gate": job["task"],
+    }
+    for field, value in expected.items():
+        if record.get(field) != value:
+            raise ValueError(f"saved {field} does not match the current job and source")
+    formula, check = validate_candidate(record["candidate"], excerpt)
+    evidence = {"start": start + check["start"], "end": start + check["end"], "sha256": check["sha256"]}
+    if (record.get("formula") != formula or record.get("evidence_span") != evidence
+            or record.get("truth_table_rows") != check["truth_table_rows"]
+            or record.get("true_rows") != check["true_rows"]):
+        raise ValueError("saved candidate derived fields do not match")
+    return lean_candidate(record["candidate"]["name"], record["candidate"]["inputs"], formula)
+
+
+def write_checkpoint(path: Path, data: dict) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
+    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--max-new", type=int)
+    args = parser.parse_args()
+    if args.max_new is not None and args.max_new < 1:
+        parser.error("--max-new must be positive")
+    jobs = json.loads(args.jobs.read_text())["jobs"]
+    sources = {s["key"]: s for s in validate_manifest(json.loads(args.manifest.read_text()))}
+    if not isinstance(jobs, list) or not jobs:
+        parser.error("jobs must be a nonempty list")
+    names = set()
+    for job in jobs:
+        if (set(job) != {"name", "source_key", "provision_key", "focus", "task"}
+                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", job["name"])
+                or not re.fullmatch(r"v3:[0-9a-f]{64}", job["provision_key"])
+                or job["source_key"] not in sources or not isinstance(job["focus"], str)
+                or not re.fullmatch(r"(?:[0-9]+[A-Z]?)?", job["focus"]) or not isinstance(job["task"], str)
+                or not job["task"].strip()):
+            parser.error("invalid job fields")
+        if job["name"] in names:
+            parser.error("duplicate job name")
+        names.add(job["name"])
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = args.checkpoint.with_suffix(args.checkpoint.suffix + ".lock")
+    with lock_path.open("a") as lock, (args.output_dir / ".candidate-batch.lock").open("a") as output_lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(output_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error("another batch is using this checkpoint")
+        cache = {}
+        state = {"updated_at_utc": datetime.now(timezone.utc).isoformat(),
+                 "jobs_sha256": sha256(args.jobs.read_bytes()).hexdigest(),
+                 "model": args.model, "results": []}
+        attempted = 0
+        failures = 0
+        for job in jobs:
+            result = {"name": job["name"], "status": "pending"}
+            state["results"].append(result)
+            output = args.output_dir / (job["name"] + ".json")
+            lean_file = output.with_suffix(".lean")
+            try:
+                key = job["source_key"]
+                if key not in cache:
+                    source = sources[key]
+                    payload, _ = fetch_or_load_source(source, user_agent="lean-au-law-candidate/1")
+                    cache[key] = {p["provision_key"]: p for p in extract_provisions(source, payload, 5)}
+                provision = cache[key][job["provision_key"]]
+                source = sources[key]
+                if output.exists() or lean_file.exists():
+                    if not output.is_file() or not lean_file.is_file():
+                        raise ValueError("incomplete existing output; inspect before retrying")
+                    record = json.loads(output.read_text())
+                    expected_lean = verify_record(record, source, provision, job, args.model)
+                    if lean_file.read_text() != expected_lean:
+                        raise ValueError("saved Lean differs from regenerated candidate")
+                    check = subprocess.run(["lean", str(lean_file.resolve())], cwd=ROOT,
+                                           capture_output=True, text=True)
+                    if check.returncode:
+                        raise ValueError("saved Lean failed to compile: " + check.stderr[-500:])
+                    result["status"] = "reused_checked_draft"
+                elif args.max_new is not None and attempted >= args.max_new:
+                    result["status"] = "pending"
+                else:
+                    attempted += 1
+                    command = [sys.executable, str(ROOT / "tools/propose_boolean_rule.py"),
+                               "--manifest", str(args.manifest.resolve()), "--source-key", key,
+                               "--provision", job["provision_key"], "--focus", job["focus"],
+                               "--task", job["task"], "--model", args.model,
+                               "--output", str(output.resolve()), "--check-lean"]
+                    run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+                    if run.returncode:
+                        raise ValueError("draft generation failed: " + (run.stderr or run.stdout)[-700:])
+                    record = json.loads(output.read_text())
+                    if lean_file.read_text() != verify_record(record, source, provision, job, args.model):
+                        raise ValueError("new Lean differs from regenerated candidate")
+                    result["status"] = "generated_checked_draft"
+                if result["status"] != "pending":
+                    result["candidate_sha256"] = sha256(output.read_bytes()).hexdigest()
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                result["status"] = "failed"
+                result["error"] = str(exc)
+                failures += 1
+            state["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+            write_checkpoint(args.checkpoint, state)
+            print(job["name"], result["status"], flush=True)
+    return int(failures > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

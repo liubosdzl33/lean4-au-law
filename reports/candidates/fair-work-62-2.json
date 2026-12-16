@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:00:01.950599+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "62",
+  "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours",
+  "extractor_version": 5,
+  "provision_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+  "focus": "2",
+  "focus_span": {
+    "start": 454,
+    "end": 639,
+    "sha256": "aea04066b498afc6d44c94f6d3a0396b01582eb7afbe26f8c6e6ac28eb9d9a97"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether subsection 2 permits an employee to refuse additional hours, using externally assessed excess hours and unreasonableness.",
+  "usage": {
+    "elapsed_ms": 1798.43,
+    "prompt_tokens": 310,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 129831756
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1798.43,
+        "prompt_tokens": 310,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 129831756
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "employee_refuses_additional_hours",
+    "meaning": "true means the employee may refuse to work additional hours that are determined to be unreasonable",
+    "inputs": [
+      "excess_hours_assessed_externally",
+      "hours_deemed_unreasonable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "excess_hours_assessed_externally",
+          "value": true
+        },
+        {
+          "input": "hours_deemed_unreasonable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not explicitly defined in the subsection",
+      "the criteria for determining unreasonableness are not specified in the subsection",
+      "the role of external assessment is not detailed in the subsection"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "excess_hours_assessed_externally"
+      },
+      {
+        "var": "hours_deemed_unreasonable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 454,
+    "end": 586,
+    "sha256": "25fe98c8810f7adcad4c1608ba3a67ac733d3e2d521c18321e835877554db335"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T06:59:33.865478+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "62",
+  "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours",
+  "extractor_version": 5,
+  "provision_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+  "focus": "1",
+  "focus_span": {
+    "start": 53,
+    "end": 454,
+    "sha256": "2c7fc2ab3d265597068cf87bad0f9ad00044206c3a88cb9dfa565419eee21d1e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether an employer request or requirement is prohibited by subsection 1, using externally assessed hours threshold and reasonableness.",
+  "usage": {
+    "elapsed_ms": 1968.39,
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 128918740
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1968.39,
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 128918740
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "request_prohibited",
+    "meaning": "true means the employer's request or requirement to work additional hours is prohibited under subsection 1",
+    "inputs": [
+      "hours_exceeds_threshold",
+      "reasonableness_assessed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "hours_exceeds_threshold",
+          "value": true
+        },
+        {
+          "input": "reasonableness_assessed",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific criteria for reasonableness",
+      "does not model the distinction between full-time and part-time employees",
+      "does not model the calculation of 'lesser of' in L3 and L4"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "hours_exceeds_threshold"
+      },
+      {
+        "not": {
+          "var": "reasonableness_assessed"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 210,
+    "sha256": "5f9f27fe72fb3eb48773e5f16c1159c985f0bab9032b6d77b524c8b5eaea7c5f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -27486,6 +27486,111 @@ theorem fair_work_3_overarching_object_depends_on_promotes_social_inclusion_for_
 theorem fair_work_3_overarching_object_rejecting_assignment :
     fair_work_3_overarching_object false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Subsection (1) prohibits a request or requirement above the applicable threshold unless the additional hours are reasonable. Threshold and reasonableness are separately assessed.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+def fair_work_s62_prohibited_request (employer_requests_or_requires weekly_hours_exceed_applicable_threshold additional_hours_reasonable : Bool) : Bool :=
+  (employer_requests_or_requires && weekly_hours_exceed_applicable_threshold && (!additional_hours_reasonable))
+theorem fair_work_s62_prohibited_request_satisfying_assignment :
+    fair_work_s62_prohibited_request true true false = true := rfl
+theorem fair_work_s62_prohibited_request_depends_on_employer_requests_or_requires :
+    (fair_work_s62_prohibited_request false true false = false) ∧
+      fair_work_s62_prohibited_request true true false = true := by constructor <;> rfl
+theorem fair_work_s62_prohibited_request_depends_on_weekly_hours_exceed_applicable_threshold :
+    (fair_work_s62_prohibited_request true false false = false) ∧
+      fair_work_s62_prohibited_request true true false = true := by constructor <;> rfl
+theorem fair_work_s62_prohibited_request_depends_on_additional_hours_reasonable :
+    (fair_work_s62_prohibited_request true true false = true) ∧
+      fair_work_s62_prohibited_request true true true = false := by constructor <;> rfl
+theorem fair_work_s62_prohibited_request_rejecting_assignment :
+    fair_work_s62_prohibited_request false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) permits refusal of additional hours beyond the subsection (1) thresholds when unreasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+def fair_work_s62_refusal_permission (hours_beyond_subsection_1_threshold additional_hours_unreasonable : Bool) : Bool :=
+  (hours_beyond_subsection_1_threshold && additional_hours_unreasonable)
+theorem fair_work_s62_refusal_permission_satisfying_assignment :
+    fair_work_s62_refusal_permission true true = true := rfl
+theorem fair_work_s62_refusal_permission_depends_on_hours_beyond_subsection_1_threshold :
+    (fair_work_s62_refusal_permission false true = false) ∧
+      fair_work_s62_refusal_permission true true = true := by constructor <;> rfl
+theorem fair_work_s62_refusal_permission_depends_on_additional_hours_unreasonable :
+    (fair_work_s62_refusal_permission true false = false) ∧
+      fair_work_s62_refusal_permission true true = true := by constructor <;> rfl
+theorem fair_work_s62_refusal_permission_rejecting_assignment :
+    fair_work_s62_refusal_permission false false = false := rfl
+
+/- Reviewed on 2026-12-16. The listed matters and any other relevant matter must be taken into account in determining reasonableness or unreasonableness for (1) and (2). No weighting or outcome is prescribed here.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+def fair_work_s62_required_consideration (determining_reasonableness_for_subsection_1_or_2 listed_factor_or_other_relevant_matter : Bool) : Bool :=
+  (determining_reasonableness_for_subsection_1_or_2 && listed_factor_or_other_relevant_matter)
+theorem fair_work_s62_required_consideration_satisfying_assignment :
+    fair_work_s62_required_consideration true true = true := rfl
+theorem fair_work_s62_required_consideration_depends_on_determining_reasonableness_for_subsection_1_or_2 :
+    (fair_work_s62_required_consideration false true = false) ∧
+      fair_work_s62_required_consideration true true = true := by constructor <;> rfl
+theorem fair_work_s62_required_consideration_depends_on_listed_factor_or_other_relevant_matter :
+    (fair_work_s62_required_consideration true false = false) ∧
+      fair_work_s62_required_consideration true true = true := by constructor <;> rfl
+theorem fair_work_s62_required_consideration_rejecting_assignment :
+    fair_work_s62_required_consideration false false = false := rfl
+
+/- Reviewed on 2026-12-16. Authorisation may be by the employer, by or under an employment term or condition, or by or under a Commonwealth, State or Territory law or an instrument in force under such a law.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+def fair_work_s62_authorised_absence (authorised_by_employer authorised_by_employment_term authorised_by_law_or_instrument : Bool) : Bool :=
+  (authorised_by_employer || authorised_by_employment_term || authorised_by_law_or_instrument)
+theorem fair_work_s62_authorised_absence_satisfying_assignment :
+    fair_work_s62_authorised_absence false false true = true := rfl
+theorem fair_work_s62_authorised_absence_depends_on_authorised_by_employer :
+    (fair_work_s62_authorised_absence false false false = false) ∧
+      fair_work_s62_authorised_absence true false false = true := by constructor <;> rfl
+theorem fair_work_s62_authorised_absence_depends_on_authorised_by_employment_term :
+    (fair_work_s62_authorised_absence false false false = false) ∧
+      fair_work_s62_authorised_absence false true false = true := by constructor <;> rfl
+theorem fair_work_s62_authorised_absence_depends_on_authorised_by_law_or_instrument :
+    (fair_work_s62_authorised_absence false false false = false) ∧
+      fair_work_s62_authorised_absence false false true = true := by constructor <;> rfl
+theorem fair_work_s62_authorised_absence_rejecting_assignment :
+    fair_work_s62_authorised_absence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For subsection (1), authorised leave or absence taken in the week counts as hours worked whether paid or unpaid.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+def fair_work_s62_absence_counted (leave_or_absence_taken_in_week absence_authorised_under_subsection_4 : Bool) : Bool :=
+  (leave_or_absence_taken_in_week && absence_authorised_under_subsection_4)
+theorem fair_work_s62_absence_counted_satisfying_assignment :
+    fair_work_s62_absence_counted true true = true := rfl
+theorem fair_work_s62_absence_counted_depends_on_leave_or_absence_taken_in_week :
+    (fair_work_s62_absence_counted false true = false) ∧
+      fair_work_s62_absence_counted true true = true := by constructor <;> rfl
+theorem fair_work_s62_absence_counted_depends_on_absence_authorised_under_subsection_4 :
+    (fair_work_s62_absence_counted true false = false) ∧
+      fair_work_s62_absence_counted true true = true := by constructor <;> rfl
+theorem fair_work_s62_absence_counted_rejecting_assignment :
+    fair_work_s62_absence_counted false false = false := rfl
+
+/- Reviewed on 2026-12-16. The full-time weekly threshold is 38 hours. For other employees the threshold is the lesser of 38 hours and ordinary weekly hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509. -/
+/-- The source amount is expressed in hours. -/
+def fair_work_s62_full_time_hours : Nat := 38
+theorem fair_work_s62_full_time_hours_equals_38 : fair_work_s62_full_time_hours = 38 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -41065,6 +41170,66 @@ theorem fair_work_3_overarching_object_input_assignments_are_distinct : (boolean
 theorem fair_work_3_overarching_object_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fair_work_3_overarching_object_truth_table_true_count : booleanTrueCount fair_work_3_overarching_object_truth_table = 1 := by decide
 theorem fair_work_3_overarching_object_truth_table_false_count : booleanFalseCount fair_work_3_overarching_object_truth_table = 7 := by decide
+
+def fair_work_s62_prohibited_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer_requests_or_requires, weekly_hours_exceed_applicable_threshold, additional_hours_reasonable] =>
+        fair_work_s62_prohibited_request employer_requests_or_requires weekly_hours_exceed_applicable_threshold additional_hours_reasonable
+    | _ => false)
+theorem fair_work_s62_prohibited_request_truth_table_row_count : fair_work_s62_prohibited_request_truth_table.length = 8 := by simp [fair_work_s62_prohibited_request_truth_table, booleanAssignments_length]
+theorem fair_work_s62_prohibited_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s62_prohibited_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s62_prohibited_request_truth_table_true_count : booleanTrueCount fair_work_s62_prohibited_request_truth_table = 1 := by decide
+theorem fair_work_s62_prohibited_request_truth_table_false_count : booleanFalseCount fair_work_s62_prohibited_request_truth_table = 7 := by decide
+
+def fair_work_s62_refusal_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hours_beyond_subsection_1_threshold, additional_hours_unreasonable] =>
+        fair_work_s62_refusal_permission hours_beyond_subsection_1_threshold additional_hours_unreasonable
+    | _ => false)
+theorem fair_work_s62_refusal_permission_truth_table_row_count : fair_work_s62_refusal_permission_truth_table.length = 4 := by simp [fair_work_s62_refusal_permission_truth_table, booleanAssignments_length]
+theorem fair_work_s62_refusal_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s62_refusal_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s62_refusal_permission_truth_table_true_count : booleanTrueCount fair_work_s62_refusal_permission_truth_table = 1 := by decide
+theorem fair_work_s62_refusal_permission_truth_table_false_count : booleanFalseCount fair_work_s62_refusal_permission_truth_table = 3 := by decide
+
+def fair_work_s62_required_consideration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determining_reasonableness_for_subsection_1_or_2, listed_factor_or_other_relevant_matter] =>
+        fair_work_s62_required_consideration determining_reasonableness_for_subsection_1_or_2 listed_factor_or_other_relevant_matter
+    | _ => false)
+theorem fair_work_s62_required_consideration_truth_table_row_count : fair_work_s62_required_consideration_truth_table.length = 4 := by simp [fair_work_s62_required_consideration_truth_table, booleanAssignments_length]
+theorem fair_work_s62_required_consideration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s62_required_consideration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s62_required_consideration_truth_table_true_count : booleanTrueCount fair_work_s62_required_consideration_truth_table = 1 := by decide
+theorem fair_work_s62_required_consideration_truth_table_false_count : booleanFalseCount fair_work_s62_required_consideration_truth_table = 3 := by decide
+
+def fair_work_s62_authorised_absence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [authorised_by_employer, authorised_by_employment_term, authorised_by_law_or_instrument] =>
+        fair_work_s62_authorised_absence authorised_by_employer authorised_by_employment_term authorised_by_law_or_instrument
+    | _ => false)
+theorem fair_work_s62_authorised_absence_truth_table_row_count : fair_work_s62_authorised_absence_truth_table.length = 8 := by simp [fair_work_s62_authorised_absence_truth_table, booleanAssignments_length]
+theorem fair_work_s62_authorised_absence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s62_authorised_absence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s62_authorised_absence_truth_table_true_count : booleanTrueCount fair_work_s62_authorised_absence_truth_table = 7 := by decide
+theorem fair_work_s62_authorised_absence_truth_table_false_count : booleanFalseCount fair_work_s62_authorised_absence_truth_table = 1 := by decide
+
+def fair_work_s62_absence_counted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leave_or_absence_taken_in_week, absence_authorised_under_subsection_4] =>
+        fair_work_s62_absence_counted leave_or_absence_taken_in_week absence_authorised_under_subsection_4
+    | _ => false)
+theorem fair_work_s62_absence_counted_truth_table_row_count : fair_work_s62_absence_counted_truth_table.length = 4 := by simp [fair_work_s62_absence_counted_truth_table, booleanAssignments_length]
+theorem fair_work_s62_absence_counted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s62_absence_counted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s62_absence_counted_truth_table_true_count : booleanTrueCount fair_work_s62_absence_counted_truth_table = 1 := by decide
+theorem fair_work_s62_absence_counted_truth_table_false_count : booleanFalseCount fair_work_s62_absence_counted_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

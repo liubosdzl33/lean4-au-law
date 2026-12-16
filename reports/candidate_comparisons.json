@@ -1,0 +1,127 @@
+{
+  "method": "Source comparison of local drafts with manually reviewed rules. Cases use the stated input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair-work-62-1.json",
+      "candidate_sha256": "ac02d16aeddabe5fe3adc891b1110dc79c373ae0cf01fc06e620d54f5a063c3d",
+      "reviewed_rule": "fair_work_s62_prohibited_request",
+      "reviewed_formula_sha256": "00c2b4cf30ef7eaac7e7826a78710d21ab6ebceb85fe58de8700c17dce347035",
+      "findings": "The draft omits the employer request or requirement gate. Its reasonableness_assessed input is ambiguous.",
+      "assumptions": "For comparison only, reasonableness_assessed is read as additional_hours_reasonable.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "hours_exceeds_threshold": true,
+            "reasonableness_assessed": false
+          },
+          "reviewed_inputs": {
+            "employer_requests_or_requires": false,
+            "weekly_hours_exceed_applicable_threshold": true,
+            "additional_hours_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "hours_exceeds_threshold": true,
+            "reasonableness_assessed": false
+          },
+          "reviewed_inputs": {
+            "employer_requests_or_requires": true,
+            "weekly_hours_exceed_applicable_threshold": true,
+            "additional_hours_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/fair-work-62-2.json",
+      "candidate_sha256": "7c0745f286c4da89c6dbfb712b64e23178e9e94effbb877544c8bf2a3f9a4deb",
+      "reviewed_rule": "fair_work_s62_refusal_permission",
+      "reviewed_formula_sha256": "729474e82b660a0c6c4107282d48659d288c8d56a48f782fd0b712576d9d22b6",
+      "findings": "The conjunction matches subsection 2 under the stated input interpretation. It describes permission, not an actual refusal.",
+      "assumptions": "excess_hours_assessed_externally is interpreted as hours beyond the subsection 1 threshold, not merely an assessment having occurred.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "excess_hours_assessed_externally": true,
+            "hours_deemed_unreasonable": true
+          },
+          "reviewed_inputs": {
+            "hours_beyond_subsection_1_threshold": true,
+            "additional_hours_unreasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "excess_hours_assessed_externally": false,
+            "hours_deemed_unreasonable": true
+          },
+          "reviewed_inputs": {
+            "hours_beyond_subsection_1_threshold": false,
+            "additional_hours_unreasonable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/fair-work-62-4.json",
+      "candidate_sha256": "6fa37696182a413466c75019911e3f15a931157faf31ba14875b4b2ba58da718",
+      "reviewed_rule": "fair_work_s62_absence_counted",
+      "reviewed_formula_sha256": "f990aa054023e18833fba7ac1a74903cecf3a6b3caeaa77bc2cd9e1e26503c64",
+      "findings": "The draft uses OR across the week and authorisation conditions. Subsection 4 requires the absence to be taken in the week and authorised by at least one route.",
+      "assumptions": "The reviewed authorisation input is the OR of the employer, employment-term and law-or-instrument routes.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "authorised_by_employer": false,
+            "authorised_by_employment_term": false,
+            "authorised_by_law": false,
+            "taken_in_week": true
+          },
+          "reviewed_inputs": {
+            "leave_or_absence_taken_in_week": true,
+            "absence_authorised_under_subsection_4": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "authorised_by_employer": true,
+            "authorised_by_employment_term": false,
+            "authorised_by_law": false,
+            "taken_in_week": false
+          },
+          "reviewed_inputs": {
+            "leave_or_absence_taken_in_week": false,
+            "absence_authorised_under_subsection_4": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "authorised_by_employer": false,
+            "authorised_by_employment_term": true,
+            "authorised_by_law": false,
+            "taken_in_week": true
+          },
+          "reviewed_inputs": {
+            "leave_or_absence_taken_in_week": true,
+            "absence_authorised_under_subsection_4": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,14 +1,25 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,214
-Commonwealth rule records across 325 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,220
+Commonwealth rule records across 326 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
-## Latest benchmark follow-up
+## Fair Work section 62 and local drafting
+
+The source-reviewed increment adds six records for maximum weekly hours.
+The build passed with 12,980 public theorems audited. The passage check
+verified 201 links across 226 passages. Three local Boolean drafts were
+compiled and compared with the source.
+The leave draft used an incorrect disjunction. The batch tool retains drafts
+for review and supports bounded, resumable runs. These measurements and
+checks do not estimate national legal review time.
+See [the workflow](BOOLEAN_DRAFT_WORKFLOW.md).
+
+## Earlier benchmark follow-up
 
 Migration Act 3A, Fair Work Act 3 and NDIS Act 4 add seven Boolean
 records and two clause catalogues. Qwen3 8B took 2.059, 1.678 and 1.820

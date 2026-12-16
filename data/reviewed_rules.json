@@ -57087,6 +57087,160 @@
         ]
       },
       "review_note": "Represents the stated overarching object, with its specified means in paragraphs (a) to (g), including inserted paragraphs. This is not a test of entitlement or liability."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_prohibited_request",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (1)",
+      "boolean_inputs": [
+        "employer_requests_or_requires",
+        "weekly_hours_exceed_applicable_threshold",
+        "additional_hours_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_requests_or_requires"
+          },
+          {
+            "var": "weekly_hours_exceed_applicable_threshold"
+          },
+          {
+            "not": {
+              "var": "additional_hours_reasonable"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits a request or requirement above the applicable threshold unless the additional hours are reasonable. Threshold and reasonableness are separately assessed."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_refusal_permission",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (2)",
+      "boolean_inputs": [
+        "hours_beyond_subsection_1_threshold",
+        "additional_hours_unreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hours_beyond_subsection_1_threshold"
+          },
+          {
+            "var": "additional_hours_unreasonable"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) permits refusal of additional hours beyond the subsection (1) thresholds when unreasonable."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_required_consideration",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (3)",
+      "boolean_inputs": [
+        "determining_reasonableness_for_subsection_1_or_2",
+        "listed_factor_or_other_relevant_matter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determining_reasonableness_for_subsection_1_or_2"
+          },
+          {
+            "var": "listed_factor_or_other_relevant_matter"
+          }
+        ]
+      },
+      "review_note": "The listed matters and any other relevant matter must be taken into account in determining reasonableness or unreasonableness for (1) and (2). No weighting or outcome is prescribed here."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_authorised_absence",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (4)",
+      "boolean_inputs": [
+        "authorised_by_employer",
+        "authorised_by_employment_term",
+        "authorised_by_law_or_instrument"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "authorised_by_employer"
+          },
+          {
+            "var": "authorised_by_employment_term"
+          },
+          {
+            "var": "authorised_by_law_or_instrument"
+          }
+        ]
+      },
+      "review_note": "Authorisation may be by the employer, by or under an employment term or condition, or by or under a Commonwealth, State or Territory law or an instrument in force under such a law."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_absence_counted",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (4)",
+      "boolean_inputs": [
+        "leave_or_absence_taken_in_week",
+        "absence_authorised_under_subsection_4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leave_or_absence_taken_in_week"
+          },
+          {
+            "var": "absence_authorised_under_subsection_4"
+          }
+        ]
+      },
+      "review_note": "For subsection (1), authorised leave or absence taken in the week counts as hours worked whether paid or unpaid."
+    },
+    {
+      "kind": "reviewed_natural_constant",
+      "source_key": "fair-work-act-2009",
+      "provision": "62",
+      "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+      "reviewed_on": "2026-12-16",
+      "id": "fair_work_s62_full_time_hours",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours / subsection (1)",
+      "value": 38,
+      "unit": "hours",
+      "review_note": "The full-time weekly threshold is 38 hours. For other employees the threshold is the lesser of 38 hours and ordinary weekly hours."
     }
   ]
 }

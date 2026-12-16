@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:00:05.390942+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "62",
+  "provision_key": "v3:f2ad2d8adb256ce540285312ee798a21dbe8ef270a3908da6638278e32ade2cd",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 62 Maximum weekly hours",
+  "extractor_version": 5,
+  "provision_sha256": "05c1fe7f5ee85652e9af9649cfa428033ad42efb83e605891817a6b1ac7d7509",
+  "focus": "4",
+  "focus_span": {
+    "start": 1960,
+    "end": 2390,
+    "sha256": "17846ab01533fde01b5997fbb3f3de0f0f43024a0368dd098feeea664f4da25f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether leave or absence is counted as hours worked for subsection 1, using the stated authorisation alternatives and whether it was taken in the week.",
+  "usage": {
+    "elapsed_ms": 2329.52,
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 223,
+    "load_duration_ns": 128482259
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2329.52,
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 223,
+        "load_duration_ns": 128482259
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "hours_worked_includes_leave_or_absence",
+    "meaning": "true means the hours of leave or absence are counted as hours worked for subsection 1",
+    "inputs": [
+      "authorised_by_employer",
+      "authorised_by_employment_term",
+      "authorised_by_law",
+      "taken_in_week"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "authorised_by_employer",
+          "value": true
+        },
+        {
+          "input": "authorised_by_employment_term",
+          "value": true
+        },
+        {
+          "input": "authorised_by_law",
+          "value": true
+        },
+        {
+          "input": "taken_in_week",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the leave or absence (e.g., sick leave, annual leave)",
+      "does not model the distinction between paid and unpaid leave",
+      "does not model the specific terms of the employment or law authorising the leave"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "authorised_by_employer"
+      },
+      {
+        "var": "authorised_by_employment_term"
+      },
+      {
+        "var": "authorised_by_law"
+      },
+      {
+        "var": "taken_in_week"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1960,
+    "end": 2175,
+    "sha256": "a6be54dddeeb2621d47a086254e3de5af3978d08d21406fd289364462673940a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

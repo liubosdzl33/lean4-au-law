@@ -4,7 +4,19 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Latest source verification and benchmark increment — 16 December 2026
+## Latest drafting and Fair Work increment — 16 December 2026
+
+Section 62 adds six records. The ledger contains 1,220 records across 326
+title-section pairs. The generator checks 1,137 Boolean tables over 104,032
+assignments, including 71,264 rows in 1,136 Lean tables and 32,768 Python rows.
+The 46-job build passed with 12,980 public theorems audited. The passage
+check verified 201 links across 226 passages. A resumable local Boolean
+draft batch checks source bindings and Lean output
+without approving legal interpretations. The section 62 comparison found a
+draft that confused alternative authorisations with the required week
+condition. See [the workflow](BOOLEAN_DRAFT_WORKFLOW.md).
+
+## Earlier source verification and benchmark increment — 16 December 2026
 
 The ledger contains 1,214 records across 325 title-section pairs. The
 generator checks 1,132 Boolean tables over 104,004 assignments, including

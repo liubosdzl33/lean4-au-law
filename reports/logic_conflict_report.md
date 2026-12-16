@@ -1,23 +1,33 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the reading-down and statutory principles review
+**Prepared:** 16 December 2026, after the Fair Work section 62 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,214 source-reviewed
-Commonwealth rule records across 325 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,220 source-reviewed
+Commonwealth rule records across 326 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,132 Boolean truth tables. Lean's kernel checks 1,131
-exhaustive tables over 71,236 rows. The 15-input Migration Act section 46
+The generator checks 1,137 Boolean truth tables. Lean's kernel checks 1,136
+exhaustive tables over 71,264 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 104,004 assignments. Each table has at least one
+The build passed and 12,980 public theorem declarations were audited.
+Together the tables cover 104,032 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Fair Work Act section 62 checks the threshold, request prohibition,
+refusal permission and authorised absence. The composed Lean theorem shows
+that a prohibited request and a permitted refusal agree when the supplied
+reasonable and unreasonable classifications are complements. The local draft
+for subsection 4 incorrectly used OR for the week and authorisation conditions.
+The [comparison cases](candidate_comparisons.json) expose that discrepancy.
+No conflict was found in the tested encoded conditions. The model leaves
+coverage and reasonableness judgments open.
+
 Migration Act 3A now tests the default reading-down intention and both
 exceptions. Its composed checks distinguish a conditional intention from a
 substantial difference in operation. Constitutional validity and contrary

@@ -2948,6 +2948,207 @@ theorem migration_information_answer_depends_on_providedOnBehalf :
 theorem migration_information_answer_rejecting_assignment :
     migration_information_answer false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. For this Subdivision an incorrect answer remains incorrect even if the person did not know it was incorrect.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 100 Incorrect answers.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68. -/
+def migration_incorrect_without_knowledge (answerIncorrectInFact : Bool) : Bool :=
+  answerIncorrectInFact
+theorem migration_incorrect_without_knowledge_satisfying_assignment :
+    migration_incorrect_without_knowledge true = true := rfl
+theorem migration_incorrect_without_knowledge_depends_on_answerIncorrectInFact :
+    (migration_incorrect_without_knowledge false = false) ∧
+      migration_incorrect_without_knowledge true = true := by constructor <;> rfl
+theorem migration_incorrect_without_knowledge_rejecting_assignment :
+    migration_incorrect_without_knowledge false = false := rfl
+
+/- Reviewed on 2026-12-17. A visa application form must answer all questions without incorrect answers.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 101 Visa applications to be correct.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d. -/
+def migration_application_correct (allQuestionsAnswered noIncorrectAnswers : Bool) : Bool :=
+  (allQuestionsAnswered && noIncorrectAnswers)
+theorem migration_application_correct_satisfying_assignment :
+    migration_application_correct true true = true := rfl
+theorem migration_application_correct_depends_on_allQuestionsAnswered :
+    (migration_application_correct false true = false) ∧
+      migration_application_correct true true = true := by constructor <;> rfl
+theorem migration_application_correct_depends_on_noIncorrectAnswers :
+    (migration_application_correct true false = false) ∧
+      migration_application_correct true true = true := by constructor <;> rfl
+theorem migration_application_correct_rejecting_assignment :
+    migration_application_correct false false = false := rfl
+
+/- Reviewed on 2026-12-17. A passenger card must answer all questions without incorrect answers.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 102 Passenger cards to be correct.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978. -/
+def migration_passenger_correct (allQuestionsAnswered noIncorrectAnswers : Bool) : Bool :=
+  (allQuestionsAnswered && noIncorrectAnswers)
+theorem migration_passenger_correct_satisfying_assignment :
+    migration_passenger_correct true true = true := rfl
+theorem migration_passenger_correct_depends_on_allQuestionsAnswered :
+    (migration_passenger_correct false true = false) ∧
+      migration_passenger_correct true true = true := by constructor <;> rfl
+theorem migration_passenger_correct_depends_on_noIncorrectAnswers :
+    (migration_passenger_correct true false = false) ∧
+      migration_passenger_correct true true = true := by constructor <;> rfl
+theorem migration_passenger_correct_rejecting_assignment :
+    migration_passenger_correct false false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-citizen must not provide or cause provision of a bogus document to a covered recipient performing a function under the Act.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 103 Bogus documents not to be given etc..
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78. -/
+def migration_bogus_document_bar (bogusDocument coveredRecipientPerformingActFunction provided causedToBeProvided : Bool) : Bool :=
+  (bogusDocument && coveredRecipientPerformingActFunction && (provided || causedToBeProvided))
+theorem migration_bogus_document_bar_satisfying_assignment :
+    migration_bogus_document_bar true true false true = true := rfl
+theorem migration_bogus_document_bar_depends_on_bogusDocument :
+    (migration_bogus_document_bar false true false true = false) ∧
+      migration_bogus_document_bar true true false true = true := by constructor <;> rfl
+theorem migration_bogus_document_bar_depends_on_coveredRecipientPerformingActFunction :
+    (migration_bogus_document_bar true false false true = false) ∧
+      migration_bogus_document_bar true true false true = true := by constructor <;> rfl
+theorem migration_bogus_document_bar_depends_on_provided :
+    (migration_bogus_document_bar true true false false = false) ∧
+      migration_bogus_document_bar true true true false = true := by constructor <;> rfl
+theorem migration_bogus_document_bar_depends_on_causedToBeProvided :
+    (migration_bogus_document_bar true true false false = false) ∧
+      migration_bogus_document_bar true true false true = true := by constructor <;> rfl
+theorem migration_bogus_document_bar_rejecting_assignment :
+    migration_bogus_document_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A change making a form or section 104 answer incorrect requires written notification of the new circumstances and correct answer as soon as practicable.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a. -/
+def migration_change_notice (circumstancesChanged answerNowIncorrect answerOnFormOrUnder104 : Bool) : Bool :=
+  (circumstancesChanged && answerNowIncorrect && answerOnFormOrUnder104)
+theorem migration_change_notice_satisfying_assignment :
+    migration_change_notice true true true = true := rfl
+theorem migration_change_notice_depends_on_circumstancesChanged :
+    (migration_change_notice false true true = false) ∧
+      migration_change_notice true true true = true := by constructor <;> rfl
+theorem migration_change_notice_depends_on_answerNowIncorrect :
+    (migration_change_notice true false true = false) ∧
+      migration_change_notice true true true = true := by constructor <;> rfl
+theorem migration_change_notice_depends_on_answerOnFormOrUnder104 :
+    (migration_change_notice true true false = false) ∧
+      migration_change_notice true true true = true := by constructor <;> rfl
+theorem migration_change_notice_rejecting_assignment :
+    migration_change_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an applicant in Australia at grant, subsection (1) applies only to pre-grant changes.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a. -/
+def migration_change_in_australia (inAustraliaAtGrant changeBeforeGrant : Bool) : Bool :=
+  (inAustraliaAtGrant && changeBeforeGrant)
+theorem migration_change_in_australia_satisfying_assignment :
+    migration_change_in_australia true true = true := rfl
+theorem migration_change_in_australia_depends_on_inAustraliaAtGrant :
+    (migration_change_in_australia false true = false) ∧
+      migration_change_in_australia true true = true := by constructor <;> rfl
+theorem migration_change_in_australia_depends_on_changeBeforeGrant :
+    (migration_change_in_australia true false = false) ∧
+      migration_change_in_australia true true = true := by constructor <;> rfl
+theorem migration_change_in_australia_rejecting_assignment :
+    migration_change_in_australia false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an applicant outside Australia at grant, the window is after application and before immigration clearance.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a. -/
+def migration_change_outside (outsideAustraliaAtGrant changeAfterApplication beforeImmigrationClearance : Bool) : Bool :=
+  (outsideAustraliaAtGrant && changeAfterApplication && beforeImmigrationClearance)
+theorem migration_change_outside_satisfying_assignment :
+    migration_change_outside true true true = true := rfl
+theorem migration_change_outside_depends_on_outsideAustraliaAtGrant :
+    (migration_change_outside false true true = false) ∧
+      migration_change_outside true true true = true := by constructor <;> rfl
+theorem migration_change_outside_depends_on_changeAfterApplication :
+    (migration_change_outside true false true = false) ∧
+      migration_change_outside true true true = true := by constructor <;> rfl
+theorem migration_change_outside_depends_on_beforeImmigrationClearance :
+    (migration_change_outside true true false = false) ∧
+      migration_change_outside true true true = true := by constructor <;> rfl
+theorem migration_change_outside_rejecting_assignment :
+    migration_change_outside false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Grant of a visa does not displace subsection (1), subject to the timing limits.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a. -/
+def migration_change_after_grant (grantOfVisa : Bool) : Bool :=
+  grantOfVisa
+theorem migration_change_after_grant_satisfying_assignment :
+    migration_change_after_grant true = true := rfl
+theorem migration_change_after_grant_depends_on_grantOfVisa :
+    (migration_change_after_grant false = false) ∧
+      migration_change_after_grant true = true := by constructor <;> rfl
+theorem migration_change_after_grant_rejecting_assignment :
+    migration_change_after_grant false = false := rfl
+
+/- Reviewed on 2026-12-17. Awareness of an originally incorrect covered answer or information requires written notice of incorrectness and the correct answer as soon as practicable.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 105 Particulars of incorrect answers to be given / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a. -/
+def migration_incorrect_notice (becameAware incorrectWhenProvided coveredAnswerInformation : Bool) : Bool :=
+  (becameAware && incorrectWhenProvided && coveredAnswerInformation)
+theorem migration_incorrect_notice_satisfying_assignment :
+    migration_incorrect_notice true true true = true := rfl
+theorem migration_incorrect_notice_depends_on_becameAware :
+    (migration_incorrect_notice false true true = false) ∧
+      migration_incorrect_notice true true true = true := by constructor <;> rfl
+theorem migration_incorrect_notice_depends_on_incorrectWhenProvided :
+    (migration_incorrect_notice true false true = false) ∧
+      migration_incorrect_notice true true true = true := by constructor <;> rfl
+theorem migration_incorrect_notice_depends_on_coveredAnswerInformation :
+    (migration_incorrect_notice true true false = false) ∧
+      migration_incorrect_notice true true true = true := by constructor <;> rfl
+theorem migration_incorrect_notice_rejecting_assignment :
+    migration_incorrect_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Grant of a visa does not displace subsection (1).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 105 Particulars of incorrect answers to be given / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a. -/
+def migration_incorrect_after_grant (grantOfVisa : Bool) : Bool :=
+  grantOfVisa
+theorem migration_incorrect_after_grant_satisfying_assignment :
+    migration_incorrect_after_grant true = true := rfl
+theorem migration_incorrect_after_grant_depends_on_grantOfVisa :
+    (migration_incorrect_after_grant false = false) ∧
+      migration_incorrect_after_grant true = true := by constructor <;> rfl
+theorem migration_incorrect_after_grant_rejecting_assignment :
+    migration_incorrect_after_grant false = false := rfl
+
+/- Reviewed on 2026-12-17. Other information available to the Minister or an officer does not remove or affect compliance duties under sections 101–105.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 106 Obligations to give etc. information is not affected by other sources of information.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: b45256dd82a4018f4ad15c5a5b8432c7bc79571de3ebbf864b1ee10efa9b65b1. -/
+def migration_other_info_no_relief (ministerOrOfficerHadOrAccessedOtherInformation : Bool) : Bool :=
+  ministerOrOfficerHadOrAccessedOtherInformation
+theorem migration_other_info_no_relief_satisfying_assignment :
+    migration_other_info_no_relief true = true := rfl
+theorem migration_other_info_no_relief_depends_on_ministerOrOfficerHadOrAccessedOtherInformation :
+    (migration_other_info_no_relief false = false) ∧
+      migration_other_info_no_relief true = true := by constructor <;> rfl
+theorem migration_other_info_no_relief_rejecting_assignment :
+    migration_other_info_no_relief false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -4847,5 +5048,137 @@ theorem migration_information_answer_input_assignments_are_distinct : (booleanAs
 theorem migration_information_answer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem migration_information_answer_truth_table_true_count : booleanTrueCount migration_information_answer_truth_table = 7 := by decide
 theorem migration_information_answer_truth_table_false_count : booleanFalseCount migration_information_answer_truth_table = 25 := by decide
+
+def migration_incorrect_without_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [answerIncorrectInFact] =>
+        migration_incorrect_without_knowledge answerIncorrectInFact
+    | _ => false)
+theorem migration_incorrect_without_knowledge_truth_table_row_count : migration_incorrect_without_knowledge_truth_table.length = 2 := by simp [migration_incorrect_without_knowledge_truth_table, booleanAssignments_length]
+theorem migration_incorrect_without_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_incorrect_without_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_incorrect_without_knowledge_truth_table_true_count : booleanTrueCount migration_incorrect_without_knowledge_truth_table = 1 := by decide
+theorem migration_incorrect_without_knowledge_truth_table_false_count : booleanFalseCount migration_incorrect_without_knowledge_truth_table = 1 := by decide
+
+def migration_application_correct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allQuestionsAnswered, noIncorrectAnswers] =>
+        migration_application_correct allQuestionsAnswered noIncorrectAnswers
+    | _ => false)
+theorem migration_application_correct_truth_table_row_count : migration_application_correct_truth_table.length = 4 := by simp [migration_application_correct_truth_table, booleanAssignments_length]
+theorem migration_application_correct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_application_correct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_application_correct_truth_table_true_count : booleanTrueCount migration_application_correct_truth_table = 1 := by decide
+theorem migration_application_correct_truth_table_false_count : booleanFalseCount migration_application_correct_truth_table = 3 := by decide
+
+def migration_passenger_correct_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allQuestionsAnswered, noIncorrectAnswers] =>
+        migration_passenger_correct allQuestionsAnswered noIncorrectAnswers
+    | _ => false)
+theorem migration_passenger_correct_truth_table_row_count : migration_passenger_correct_truth_table.length = 4 := by simp [migration_passenger_correct_truth_table, booleanAssignments_length]
+theorem migration_passenger_correct_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_passenger_correct_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_passenger_correct_truth_table_true_count : booleanTrueCount migration_passenger_correct_truth_table = 1 := by decide
+theorem migration_passenger_correct_truth_table_false_count : booleanFalseCount migration_passenger_correct_truth_table = 3 := by decide
+
+def migration_bogus_document_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [bogusDocument, coveredRecipientPerformingActFunction, provided, causedToBeProvided] =>
+        migration_bogus_document_bar bogusDocument coveredRecipientPerformingActFunction provided causedToBeProvided
+    | _ => false)
+theorem migration_bogus_document_bar_truth_table_row_count : migration_bogus_document_bar_truth_table.length = 16 := by simp [migration_bogus_document_bar_truth_table, booleanAssignments_length]
+theorem migration_bogus_document_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_bogus_document_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_bogus_document_bar_truth_table_true_count : booleanTrueCount migration_bogus_document_bar_truth_table = 3 := by decide
+theorem migration_bogus_document_bar_truth_table_false_count : booleanFalseCount migration_bogus_document_bar_truth_table = 13 := by decide
+
+def migration_change_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [circumstancesChanged, answerNowIncorrect, answerOnFormOrUnder104] =>
+        migration_change_notice circumstancesChanged answerNowIncorrect answerOnFormOrUnder104
+    | _ => false)
+theorem migration_change_notice_truth_table_row_count : migration_change_notice_truth_table.length = 8 := by simp [migration_change_notice_truth_table, booleanAssignments_length]
+theorem migration_change_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_change_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_change_notice_truth_table_true_count : booleanTrueCount migration_change_notice_truth_table = 1 := by decide
+theorem migration_change_notice_truth_table_false_count : booleanFalseCount migration_change_notice_truth_table = 7 := by decide
+
+def migration_change_in_australia_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inAustraliaAtGrant, changeBeforeGrant] =>
+        migration_change_in_australia inAustraliaAtGrant changeBeforeGrant
+    | _ => false)
+theorem migration_change_in_australia_truth_table_row_count : migration_change_in_australia_truth_table.length = 4 := by simp [migration_change_in_australia_truth_table, booleanAssignments_length]
+theorem migration_change_in_australia_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_change_in_australia_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_change_in_australia_truth_table_true_count : booleanTrueCount migration_change_in_australia_truth_table = 1 := by decide
+theorem migration_change_in_australia_truth_table_false_count : booleanFalseCount migration_change_in_australia_truth_table = 3 := by decide
+
+def migration_change_outside_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [outsideAustraliaAtGrant, changeAfterApplication, beforeImmigrationClearance] =>
+        migration_change_outside outsideAustraliaAtGrant changeAfterApplication beforeImmigrationClearance
+    | _ => false)
+theorem migration_change_outside_truth_table_row_count : migration_change_outside_truth_table.length = 8 := by simp [migration_change_outside_truth_table, booleanAssignments_length]
+theorem migration_change_outside_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_change_outside_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_change_outside_truth_table_true_count : booleanTrueCount migration_change_outside_truth_table = 1 := by decide
+theorem migration_change_outside_truth_table_false_count : booleanFalseCount migration_change_outside_truth_table = 7 := by decide
+
+def migration_change_after_grant_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantOfVisa] =>
+        migration_change_after_grant grantOfVisa
+    | _ => false)
+theorem migration_change_after_grant_truth_table_row_count : migration_change_after_grant_truth_table.length = 2 := by simp [migration_change_after_grant_truth_table, booleanAssignments_length]
+theorem migration_change_after_grant_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_change_after_grant_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_change_after_grant_truth_table_true_count : booleanTrueCount migration_change_after_grant_truth_table = 1 := by decide
+theorem migration_change_after_grant_truth_table_false_count : booleanFalseCount migration_change_after_grant_truth_table = 1 := by decide
+
+def migration_incorrect_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [becameAware, incorrectWhenProvided, coveredAnswerInformation] =>
+        migration_incorrect_notice becameAware incorrectWhenProvided coveredAnswerInformation
+    | _ => false)
+theorem migration_incorrect_notice_truth_table_row_count : migration_incorrect_notice_truth_table.length = 8 := by simp [migration_incorrect_notice_truth_table, booleanAssignments_length]
+theorem migration_incorrect_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_incorrect_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_incorrect_notice_truth_table_true_count : booleanTrueCount migration_incorrect_notice_truth_table = 1 := by decide
+theorem migration_incorrect_notice_truth_table_false_count : booleanFalseCount migration_incorrect_notice_truth_table = 7 := by decide
+
+def migration_incorrect_after_grant_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantOfVisa] =>
+        migration_incorrect_after_grant grantOfVisa
+    | _ => false)
+theorem migration_incorrect_after_grant_truth_table_row_count : migration_incorrect_after_grant_truth_table.length = 2 := by simp [migration_incorrect_after_grant_truth_table, booleanAssignments_length]
+theorem migration_incorrect_after_grant_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_incorrect_after_grant_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_incorrect_after_grant_truth_table_true_count : booleanTrueCount migration_incorrect_after_grant_truth_table = 1 := by decide
+theorem migration_incorrect_after_grant_truth_table_false_count : booleanFalseCount migration_incorrect_after_grant_truth_table = 1 := by decide
+
+def migration_other_info_no_relief_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ministerOrOfficerHadOrAccessedOtherInformation] =>
+        migration_other_info_no_relief ministerOrOfficerHadOrAccessedOtherInformation
+    | _ => false)
+theorem migration_other_info_no_relief_truth_table_row_count : migration_other_info_no_relief_truth_table.length = 2 := by simp [migration_other_info_no_relief_truth_table, booleanAssignments_length]
+theorem migration_other_info_no_relief_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_other_info_no_relief_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_other_info_no_relief_truth_table_true_count : booleanTrueCount migration_other_info_no_relief_truth_table = 1 := by decide
+theorem migration_other_info_no_relief_truth_table_false_count : booleanFalseCount migration_other_info_no_relief_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

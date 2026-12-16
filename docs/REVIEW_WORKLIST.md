@@ -43,10 +43,19 @@ oversized or ambiguous spans. Use `--offset` to page through the same pinned
 worklist. Each batch needs its own checkpoint and output directory. Failed
 jobs and generated drafts require review. No rule is promoted by this tool.
 
-The checked-in [next jobs](../data/draft_jobs/next_review.json) use a
+The earlier [jobs](../data/draft_jobs/next_review.json) use a
 preferred set of Corporations, Family Law and Migration Act headings.
-The [local usage report](../reports/next_review_usage.json) records 30
+The [archived worklist](../reports/worklists/next_review_bcb2eb6.json) retains their pin. The [local usage report](../reports/next_review_usage.json) records 30
 attempts and 19 checked drafts across the initial run and targeted retry.
 One retry failed validation. The retry for section 65YA narrowed the focus
 to subsection (2), leaving the original subsection (1) request unresolved.
 All drafts remain unreviewed.
+
+The [current worklist](../reports/next_review_batch.json) and
+[generated jobs](../data/draft_jobs/next_review_v2.json) cover the next
+preferred headings. The first page contains 20 of 56 available spans.
+
+The batch runner shares the local model workload lock with the campaign
+worker. If another worker holds it, the runner exits before starting a
+model call. Use `--wait-for-model` to wait for the lock. Existing checked
+drafts can be reused without acquiring it.

@@ -1,5 +1,9 @@
 # Australia-wide legislation campaign
 
+The [17 December version inventory audit](../reports/federal_version_inventory_2026-12-17.json) validates 51,724 current in-force Commonwealth version records. These are metadata records, with no corresponding claim of formalized law text.
+
+The [directors and application accuracy increment](DIRECTORS_COMPLIANCE.md) adds 57 rules across 23 headings. The ledger has 2,748 rules and the pinned-source audit matches 727 headings, with 20,874 unmatched.
+
 The [points and pool increment](POINTS_AND_POOL.md) adds 29 rules across 11 headings. The ledger has 2,691 rules and the pinned-source audit matches 704 headings, with 20,897 unmatched.
 
 The [approval and visa-limit increment](APPROVAL_AND_LIMITS.md) adds 43 rules across 16 headings. The ledger has 2,662 rules and the pinned-source audit matches 693 headings, with 20,908 unmatched.

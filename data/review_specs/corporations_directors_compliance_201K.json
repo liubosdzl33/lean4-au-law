@@ -1,0 +1,130 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201K",
+  "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+  "provision_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201K": {
+      "start": 0,
+      "end": 800,
+      "sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86"
+    },
+    "201K(1)": {
+      "start": 60,
+      "end": 209,
+      "sha256": "87a68ab512d4bf0bd469e6aa77c964a2dea754580e74b9be0c585f102056beb6"
+    },
+    "201K(2)": {
+      "start": 209,
+      "end": 338,
+      "sha256": "5fb952f1676af52156d6d91f49b7ec645716c8d5cc1f57f6053126838c782ee6"
+    },
+    "201K(3)": {
+      "start": 338,
+      "end": 490,
+      "sha256": "9df0526179d88748d3d2ba80f2ee14a6d6d471fe5b5e7ccb1e42b520fb78112e"
+    },
+    "201K(4)": {
+      "start": 490,
+      "end": 573,
+      "sha256": "44394bdd2af89909f289bbb038148e7b4472d1db6c186524c7e2d6024d091da2"
+    },
+    "201K(5)": {
+      "start": 573,
+      "end": 800,
+      "sha256": "b804eb1dc46939092db46bd0356ebad7c1e6049a4c21909e31d206812253ba35"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_alternate_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherDirectorsApprove",
+        "directorAppoints",
+        "periodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherDirectorsApprove"
+          },
+          {
+            "var": "directorAppoints"
+          },
+          {
+            "var": "periodSpecified"
+          }
+        ]
+      },
+      "review_note": "With the other directors’ approval a director may appoint an alternate for a specified period.",
+      "passage_ids": [
+        "201K(1)"
+      ]
+    },
+    {
+      "id": "corp_alternate_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appointingDirectorRequestsNotice"
+      ],
+      "formula": {
+        "var": "appointingDirectorRequestsNotice"
+      },
+      "review_note": "The company must give the alternate meeting notices when requested by the appointing director.",
+      "passage_ids": [
+        "201K(2)"
+      ]
+    },
+    {
+      "id": "corp_alternate_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "alternateExercisesDirectorPowers"
+      ],
+      "formula": {
+        "var": "alternateExercisesDirectorPowers"
+      },
+      "review_note": "The exercise is as effective as exercise by the appointing director.",
+      "passage_ids": [
+        "201K(3)"
+      ]
+    },
+    {
+      "id": "corp_alternate_terminate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "appointingDirectorTerminates"
+      ],
+      "formula": {
+        "var": "appointingDirectorTerminates"
+      },
+      "review_note": "The appointing director may terminate the appointment at any time.",
+      "passage_ids": [
+        "201K(4)"
+      ]
+    },
+    {
+      "id": "corp_alternate_write",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "appointmentOrTermination"
+      ],
+      "formula": {
+        "var": "appointmentOrTermination"
+      },
+      "review_note": "Appointment or termination must be in writing and a copy given to the company.",
+      "passage_ids": [
+        "201K(5)"
+      ]
+    }
+  ]
+}

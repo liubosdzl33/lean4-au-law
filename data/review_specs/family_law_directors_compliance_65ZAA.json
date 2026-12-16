@@ -1,0 +1,94 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65ZAA",
+  "provision_key": "v3:72b76f7c7f314281958d0bd5c41d18804939899da331f242718c098f91fe2922",
+  "provision_sha256": "a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65ZAA": {
+      "start": 0,
+      "end": 1766,
+      "sha256": "a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7"
+    },
+    "65ZAA(1)": {
+      "start": 125,
+      "end": 1290,
+      "sha256": "b014932fec092d5e35b04984f9519b61d3311b3520b4ede741cac088cf656f9a"
+    },
+    "65ZAA(2)": {
+      "start": 1290,
+      "end": 1766,
+      "sha256": "b27266f8e025b5370f1cd03c6b5a44f286c4c30a91ddd8a68a98b9e84288d4df"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_retain_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "initialDepartureByOrForPartyWithConsentOrOrder",
+        "retainsOutsideContraryToConsentOrOrder",
+        "party",
+        "retainingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "initialDepartureByOrForPartyWithConsentOrOrder"
+          },
+          {
+            "var": "retainsOutsideContraryToConsentOrOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "party"
+              },
+              {
+                "var": "retainingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified retention circumstances apply while covered proceedings are pending.",
+      "passage_ids": [
+        "65ZAA(1)"
+      ]
+    },
+    {
+      "id": "family_retain_pending_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "retainsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "review_note": "The family violence exception requires the specified belief and reasonable conduct as perceived.",
+      "passage_ids": [
+        "65ZAA(2)"
+      ]
+    }
+  ]
+}

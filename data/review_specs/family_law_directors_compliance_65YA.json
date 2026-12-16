@@ -1,0 +1,94 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65YA",
+  "provision_key": "v3:85cd642b1fe441b279b2307e044e8d3356d54e788f8dc814771a0658248dd5cb",
+  "provision_sha256": "8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65YA": {
+      "start": 0,
+      "end": 1751,
+      "sha256": "8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390"
+    },
+    "65YA(1)": {
+      "start": 97,
+      "end": 1283,
+      "sha256": "dd8c37df11da1e597a31442dcb508860af48ffdf5334c4bd688e563caccdecbd"
+    },
+    "65YA(2)": {
+      "start": 1283,
+      "end": 1751,
+      "sha256": "bb7b33aedd7f3078fcb99c8740e45b622205f3e8bf09d6c9cfb827a3e0817de9"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_retain_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "initialDepartureByOrForPartyWithConsentOrOrder",
+        "retainsOutsideContraryToConsentOrOrder",
+        "wasParty",
+        "retainingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "initialDepartureByOrForPartyWithConsentOrOrder"
+          },
+          {
+            "var": "retainsOutsideContraryToConsentOrOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "wasParty"
+              },
+              {
+                "var": "retainingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The retention provision requires a covered order, a qualifying initial departure, contrary retention and the specified party connection.",
+      "passage_ids": [
+        "65YA(1)"
+      ]
+    },
+    {
+      "id": "family_retain_ordered_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "retainsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "review_note": "The exception applies to retention for the stated belief where conduct is reasonable as perceived.",
+      "passage_ids": [
+        "65YA(2)"
+      ]
+    }
+  ]
+}

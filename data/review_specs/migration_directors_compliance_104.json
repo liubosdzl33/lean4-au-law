@@ -1,0 +1,130 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "104",
+  "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+  "provision_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104": {
+      "start": 0,
+      "end": 754,
+      "sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a"
+    },
+    "104(1)": {
+      "start": 44,
+      "end": 342,
+      "sha256": "aa0cb48fd5247e3ee5bab9ac45f0071601e50224faf0fb6d8b0364286b949139"
+    },
+    "104(2)": {
+      "start": 342,
+      "end": 495,
+      "sha256": "b1457605274efdb1c7195d7905362f32d69592e50a7b4b0be4b57aecdadc0164"
+    },
+    "104(3)": {
+      "start": 495,
+      "end": 697,
+      "sha256": "a10c63700a1ddf83171fa53af0ffcf3eff66a46712ba5e4583ba44793aaa644d"
+    },
+    "104(4)": {
+      "start": 697,
+      "end": 754,
+      "sha256": "0a308bfe9f66033ea6a10bdabd93ce335ce1684aaaaff4e12241af965c7590d3"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "circumstancesChanged",
+        "answerNowIncorrect",
+        "answerOnFormOrUnder104"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "circumstancesChanged"
+          },
+          {
+            "var": "answerNowIncorrect"
+          },
+          {
+            "var": "answerOnFormOrUnder104"
+          }
+        ]
+      },
+      "review_note": "A change making a form or section 104 answer incorrect requires written notification of the new circumstances and correct answer as soon as practicable.",
+      "passage_ids": [
+        "104(1)"
+      ]
+    },
+    {
+      "id": "migration_change_in_australia",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inAustraliaAtGrant",
+        "changeBeforeGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAustraliaAtGrant"
+          },
+          {
+            "var": "changeBeforeGrant"
+          }
+        ]
+      },
+      "review_note": "For an applicant in Australia at grant, subsection (1) applies only to pre-grant changes.",
+      "passage_ids": [
+        "104(2)"
+      ]
+    },
+    {
+      "id": "migration_change_outside",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "outsideAustraliaAtGrant",
+        "changeAfterApplication",
+        "beforeImmigrationClearance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideAustraliaAtGrant"
+          },
+          {
+            "var": "changeAfterApplication"
+          },
+          {
+            "var": "beforeImmigrationClearance"
+          }
+        ]
+      },
+      "review_note": "For an applicant outside Australia at grant, the window is after application and before immigration clearance.",
+      "passage_ids": [
+        "104(3)"
+      ]
+    },
+    {
+      "id": "migration_change_after_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "grantOfVisa"
+      ],
+      "formula": {
+        "var": "grantOfVisa"
+      },
+      "review_note": "Grant of a visa does not displace subsection (1), subject to the timing limits.",
+      "passage_ids": [
+        "104(4)"
+      ]
+    }
+  ]
+}

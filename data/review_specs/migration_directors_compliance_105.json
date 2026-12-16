@@ -1,0 +1,70 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "105",
+  "provision_key": "v3:df020f29a0e0a9f7721968bb81e7a4dc896d93aee1cbe5d2b3641d92672f6fea",
+  "provision_sha256": "8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "105": {
+      "start": 0,
+      "end": 566,
+      "sha256": "8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a"
+    },
+    "105(1)": {
+      "start": 49,
+      "end": 509,
+      "sha256": "5ed0233c5b0c4a8a48ac22e2ffa45c7014684a9b065dc7115a4b31864d8e2235"
+    },
+    "105(2)": {
+      "start": 509,
+      "end": 566,
+      "sha256": "5306b4318a6f6444382d41a5878c7401d67f23f5fb4fb54ccacfa19d9d4618ad"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_incorrect_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "becameAware",
+        "incorrectWhenProvided",
+        "coveredAnswerInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "becameAware"
+          },
+          {
+            "var": "incorrectWhenProvided"
+          },
+          {
+            "var": "coveredAnswerInformation"
+          }
+        ]
+      },
+      "review_note": "Awareness of an originally incorrect covered answer or information requires written notice of incorrectness and the correct answer as soon as practicable.",
+      "passage_ids": [
+        "105(1)"
+      ]
+    },
+    {
+      "id": "migration_incorrect_after_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "grantOfVisa"
+      ],
+      "formula": {
+        "var": "grantOfVisa"
+      },
+      "review_note": "Grant of a visa does not displace subsection (1).",
+      "passage_ids": [
+        "105(2)"
+      ]
+    }
+  ]
+}

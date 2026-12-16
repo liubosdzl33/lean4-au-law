@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201M",
+  "provision_key": "v3:fe0995939cc1163e67211c1d9c2ead57d6be57e7c016a8e83a4d46e61ae53738",
+  "provision_sha256": "244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201M": {
+      "start": 0,
+      "end": 868,
+      "sha256": "244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b"
+    },
+    "201M(1)": {
+      "start": 40,
+      "end": 280,
+      "sha256": "e10dc3365c9047861de38b0c15ec6f8a4c044d42b11ca3e2f7223263e5c3b4fb"
+    },
+    "201M(2)": {
+      "start": 280,
+      "end": 868,
+      "sha256": "c00353218046dfa9baeeb25bd1db2118425722c17d355a46e4663a915e466fd3"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_director_act_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actByDirector",
+        "invalidAppointmentForConstitutionOrActBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actByDirector"
+          },
+          {
+            "var": "invalidAppointmentForConstitutionOrActBreach"
+          }
+        ]
+      },
+      "review_note": "An act remains effective despite invalid appointment or continuance for the specified noncompliance.",
+      "passage_ids": [
+        "201M(1)"
+      ]
+    },
+    {
+      "id": "corp_act_binding_reserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "questionBindingOrLiability"
+      ],
+      "formula": {
+        "var": "questionBindingOrLiability"
+      },
+      "review_note": "Subsection (1) does not determine whether the act binds the company or makes it liable to another person.",
+      "passage_ids": [
+        "201M(2)"
+      ]
+    }
+  ]
+}

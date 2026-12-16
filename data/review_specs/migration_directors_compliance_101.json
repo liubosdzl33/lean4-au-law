@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "101",
+  "provision_key": "v3:32955b1a0479d49f70c71b463e77c52be9b791af6586cbd0f0c51b50ffc10baa",
+  "provision_sha256": "fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 214,
+      "sha256": "fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_application_correct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "allQuestionsAnswered",
+        "noIncorrectAnswers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allQuestionsAnswered"
+          },
+          {
+            "var": "noIncorrectAnswers"
+          }
+        ]
+      },
+      "review_note": "A visa application form must answer all questions without incorrect answers.",
+      "passage_ids": [
+        "101"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201A",
+  "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+  "provision_sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201A": {
+      "start": 0,
+      "end": 735,
+      "sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401"
+    },
+    "201A(1)": {
+      "start": 55,
+      "end": 163,
+      "sha256": "b951087c59e34ee353cb6e855aff2b2cbf4806c8b5244e8c019d7e43acccd050"
+    },
+    "201A(1A)": {
+      "start": 163,
+      "end": 590,
+      "sha256": "ae171a1feee5d811df0442c5a4644b6f34b07a9a4676f9ff76640c8699d2558f"
+    },
+    "201A(2)": {
+      "start": 590,
+      "end": 735,
+      "sha256": "5061fa8e7edcee428d15b50ce89fd24b9958028efa291d48b923444eed5c2151"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_prop_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proprietary",
+        "atLeastOneDirector",
+        "atLeastOneResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "atLeastOneDirector"
+          },
+          {
+            "var": "atLeastOneResident"
+          }
+        ]
+      },
+      "review_note": "A proprietary company ordinarily needs at least one director ordinarily resident in Australia, subject to the CSF rule.",
+      "passage_ids": [
+        "201A(1)"
+      ]
+    },
+    {
+      "id": "corp_csf_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "proprietary",
+        "hasCsfShareholders",
+        "atLeastTwoDirectors",
+        "twoDirectors",
+        "atLeastOneResident",
+        "moreThanTwoDirectors",
+        "residentMajority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "hasCsfShareholders"
+          },
+          {
+            "var": "atLeastTwoDirectors"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "twoDirectors"
+                  },
+                  {
+                    "var": "atLeastOneResident"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "moreThanTwoDirectors"
+                  },
+                  {
+                    "var": "residentMajority"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A proprietary company with CSF shareholders needs at least two directors and the specified Australian residency.",
+      "passage_ids": [
+        "201A(1A)"
+      ]
+    },
+    {
+      "id": "corp_public_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "publicCompany",
+        "atLeastThreeNonAlternate",
+        "atLeastTwoResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "atLeastThreeNonAlternate"
+          },
+          {
+            "var": "atLeastTwoResident"
+          }
+        ]
+      },
+      "review_note": "A public company requires at least three directors excluding alternates, and at least two ordinarily resident in Australia.",
+      "passage_ids": [
+        "201A(2)"
+      ]
+    }
+  ]
+}

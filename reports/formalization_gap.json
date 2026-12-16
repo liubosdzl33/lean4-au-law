@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-16T16:22:12.910792+00:00",
+  "created_at_utc": "2026-12-16T16:36:39.875047+00:00",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
-  "ledger_sha256": "54cff0477a87960f9513169254492190472c5bee6397816343abe96ae277c240",
+  "ledger_sha256": "4b4e47d37e7134bc73aba9687fdff7639d9e8bf38f5d3e7ac724f78daedf3f15",
   "extractor_version": 5,
   "source_count": 16,
   "summary": {
     "extracted_headings": 21601,
-    "headings_with_matching_rules": 704,
-    "headings_without_matching_rules": 20897,
-    "reviewed_rules": 2691,
-    "matched_rules": 2691,
+    "headings_with_matching_rules": 727,
+    "headings_without_matching_rules": 20874,
+    "reviewed_rules": 2748,
+    "matched_rules": 2748,
     "unmatched_rules": 0
   },
   "sources": [
@@ -40,10 +40,10 @@
       "version_id": "C2026C00545",
       "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "extracted_headings": 4355,
-      "headings_with_matching_rules": 54,
-      "headings_without_matching_rules": 4301,
-      "reviewed_rules": 207,
-      "matched_rules": 207,
+      "headings_with_matching_rules": 64,
+      "headings_without_matching_rules": 4291,
+      "reviewed_rules": 237,
+      "matched_rules": 237,
       "unmatched_rule_ids": []
     },
     {
@@ -95,10 +95,10 @@
       "version_id": "C2025C00341",
       "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
       "extracted_headings": 720,
-      "headings_with_matching_rules": 34,
-      "headings_without_matching_rules": 686,
-      "reviewed_rules": 89,
-      "matched_rules": 89,
+      "headings_with_matching_rules": 40,
+      "headings_without_matching_rules": 680,
+      "reviewed_rules": 105,
+      "matched_rules": 105,
       "unmatched_rule_ids": []
     },
     {
@@ -128,10 +128,10 @@
       "version_id": "C2026C00522",
       "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "extracted_headings": 959,
-      "headings_with_matching_rules": 46,
-      "headings_without_matching_rules": 913,
-      "reviewed_rules": 159,
-      "matched_rules": 159,
+      "headings_with_matching_rules": 53,
+      "headings_without_matching_rules": 906,
+      "reviewed_rules": 170,
+      "matched_rules": 170,
       "unmatched_rule_ids": []
     },
     {

@@ -1,0 +1,53 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "103",
+  "provision_key": "v3:c83ff1cdee01f84578f2710974a0d3acc13d017e27662694c834088b23a322f7",
+  "provision_sha256": "988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 300,
+      "sha256": "988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_bogus_document_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bogusDocument",
+        "coveredRecipientPerformingActFunction",
+        "provided",
+        "causedToBeProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bogusDocument"
+          },
+          {
+            "var": "coveredRecipientPerformingActFunction"
+          },
+          {
+            "or": [
+              {
+                "var": "provided"
+              },
+              {
+                "var": "causedToBeProvided"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A non-citizen must not provide or cause provision of a bogus document to a covered recipient performing a function under the Act.",
+      "passage_ids": [
+        "103"
+      ]
+    }
+  ]
+}

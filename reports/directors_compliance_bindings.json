@@ -1,0 +1,1090 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review/draft-c55ce662a01c87edc9fb.json",
+      "candidate_sha256": "1c79feb617fde8fda84f68b79495a90c0a520b88dac569944a70ca2c9086ffbb",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+      "reviewed_rule": "corp_prop_directors_min",
+      "reviewed_formula_sha256": "dd701cd640b30c87814917307a144d17fba97759ce1d4237fc905aab354a1515",
+      "assumptions": "Assume a proprietary company without CSF shareholders. Residence means ordinary residence.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-2b90631ffecd0401aa5a.json",
+      "candidate_sha256": "c72b45b7d0a24b948f5609b93a6cbf0ffd3ebeb4aa1a43c713208c42333e64dd",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:1ba657e8a6b23eb97b1e1ee682bd1ed2dc9bfe06a97baafb1cab50485f6b6331",
+      "reviewed_rule": "corp_director_age_individual",
+      "reviewed_formula_sha256": "3efc338f8afa5bb78ed9f6a9d4486c7daef4b53509bf7acec529d8bda7afedd9",
+      "assumptions": "Assume an individual; the candidate covers age only, with disqualification assessed separately.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-62ba97bd77f86cdf09ee.json",
+      "candidate_sha256": "9024d9f3c56e27a5317637869c6f4405d71ebb2eb8a43ed49649c620e87e8e63",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "reviewed_rule": "corp_single_owner_appoint",
+      "reviewed_formula_sha256": "315de6dc59787d4f90ebc75c27a8fc1d4cfe97f22811b681bfcf1d44b0868d29",
+      "assumptions": "Assume a proprietary company. The candidate omits the signed appointment record.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "signed": false,
+            "soleDirector": true,
+            "soleShareholder": true
+          },
+          "candidate_inputs": {
+            "director_only": true,
+            "shareholder_only": true
+          },
+          "reviewed_inputs": {
+            "proprietary": true,
+            "soleDirector": true,
+            "soleShareholder": true,
+            "signedRecord": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-889e48ba1b42e39744ce.json",
+      "candidate_sha256": "08a3751e4aa8ae232a58dc04be569af63a7d0a5b32d6934a22210e8b2b54c766",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d7188a274f2aac9fa6031c86f16ce24058ab6e47a62fe0968cc348b71d662d64",
+      "reviewed_rule": "corp_general_meeting_appoint",
+      "reviewed_formula_sha256": "6ed1d77715d7ba5efe0e5efe2d0dbc09f5ddf83a6140562520327845dccbcec2",
+      "assumptions": "Compare only the replaceable rule, assuming it applies.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-18b53113af800b7be8b8.json",
+      "candidate_sha256": "a8ec9c2647c46da69eab1837b81451f85d61267071cc5f7ea0c648bba3883d60",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:cd40cebedf699bd4c4fb1186d46ee0b38cef0b57568bc0319d1a02cdf70346a2",
+      "reviewed_rule": "family_remove_ordered_elements",
+      "reviewed_formula_sha256": "7ad0744d8cee54ffaf6809387609dbc86e430547705c05de798d38a084c036cd",
+      "assumptions": "Assume the order and consent or court order have the statutory scope. The draft treats consent and court order as positive offence inputs; the source excludes either.",
+      "assignments": 64,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acting": false,
+            "consent": false,
+            "court": false,
+            "order": true,
+            "party": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": false,
+            "court_order_compliant": false,
+            "person_party_to_proceedings": true,
+            "acting_on_be_half_of_party": false
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": false,
+            "qualifyingCourtOrder": false,
+            "currentOrFormerParty": true,
+            "actingForOrAtRequestOfParty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acting": false,
+            "consent": true,
+            "court": true,
+            "order": true,
+            "party": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": true,
+            "court_order_compliant": true,
+            "person_party_to_proceedings": true,
+            "acting_on_be_half_of_party": false
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": true,
+            "qualifyingCourtOrder": true,
+            "currentOrFormerParty": true,
+            "actingForOrAtRequestOfParty": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": false,
+            "court": false,
+            "order": true,
+            "party": false,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": false,
+            "court_order_compliant": false,
+            "person_party_to_proceedings": false,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": false,
+            "qualifyingCourtOrder": false,
+            "currentOrFormerParty": false,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": false,
+            "court": false,
+            "order": true,
+            "party": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": false,
+            "court_order_compliant": false,
+            "person_party_to_proceedings": true,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": false,
+            "qualifyingCourtOrder": false,
+            "currentOrFormerParty": true,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": false,
+            "court": true,
+            "order": true,
+            "party": false,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": false,
+            "court_order_compliant": true,
+            "person_party_to_proceedings": false,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": false,
+            "qualifyingCourtOrder": true,
+            "currentOrFormerParty": false,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": false,
+            "court": true,
+            "order": true,
+            "party": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": false,
+            "court_order_compliant": true,
+            "person_party_to_proceedings": true,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": false,
+            "qualifyingCourtOrder": true,
+            "currentOrFormerParty": true,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": true,
+            "court": true,
+            "order": true,
+            "party": false,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": true,
+            "court_order_compliant": true,
+            "person_party_to_proceedings": false,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": true,
+            "qualifyingCourtOrder": true,
+            "currentOrFormerParty": false,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "consent": true,
+            "court": true,
+            "order": true,
+            "party": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "parenting_order_in_force": true,
+            "child_taken_outside_australia": true,
+            "consent_obtained": true,
+            "court_order_compliant": true,
+            "person_party_to_proceedings": true,
+            "acting_on_be_half_of_party": true
+          },
+          "reviewed_inputs": {
+            "coveredOrderInForce": true,
+            "takesOrSendsOutside": true,
+            "authenticatedConsentEachBeneficiary": true,
+            "qualifyingCourtOrder": true,
+            "currentOrFormerParty": true,
+            "actingForOrAtRequestOfParty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-a9070ff7c58a4e11696e.json",
+      "candidate_sha256": "6c799ccb68e3a3a3461604a4c2647acc91c49191ca06835f2143f54842a002cb",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:c2704becbacbc5ac1deccc0b737541bc92340ac9ad2a3630f07d84ba44256ecc",
+      "reviewed_rule": "family_remove_pending_elements",
+      "reviewed_formula_sha256": "5e31bb7fc0fc5ca82c8dbec247378eb502946046118b85a6dff86f560ab618db",
+      "assumptions": "Assume the proceedings, party and permissions meet the statutory definitions. The separate violence exception is outside this subsection (1) comparison.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-efff0ecf84864062d4f4.json",
+      "candidate_sha256": "6debf61412f3d3f9a77cbf882e6b5bf914eaa558b00e405c708c9827169725da",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:72b76f7c7f314281958d0bd5c41d18804939899da331f242718c098f91fe2922",
+      "reviewed_rule": "family_retain_pending_elements",
+      "reviewed_formula_sha256": "b1359a1cecd694a1a46acf0dba6a5073e7cfd978a621efd5753e4b19aef4cc50",
+      "assumptions": "Assume the departure occurred on behalf of a party when initialAuthorised holds. The draft omits initial authority and the alternative acting route.",
+      "assignments": 64,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acting": false,
+            "contrary": true,
+            "initialAuthorised": false,
+            "party": true,
+            "pending": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "proceedings_pending": true,
+            "child_taken_outside_australia": true,
+            "party_to_proceedings": true,
+            "retains_child_without_consent_or_order": true
+          },
+          "reviewed_inputs": {
+            "coveredProceedingsPending": true,
+            "initialDepartureByOrForPartyWithConsentOrOrder": false,
+            "retainsOutsideContraryToConsentOrOrder": true,
+            "party": true,
+            "retainingForOrAtRequestOfParty": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "contrary": true,
+            "initialAuthorised": false,
+            "party": true,
+            "pending": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "proceedings_pending": true,
+            "child_taken_outside_australia": true,
+            "party_to_proceedings": true,
+            "retains_child_without_consent_or_order": true
+          },
+          "reviewed_inputs": {
+            "coveredProceedingsPending": true,
+            "initialDepartureByOrForPartyWithConsentOrOrder": false,
+            "retainsOutsideContraryToConsentOrOrder": true,
+            "party": true,
+            "retainingForOrAtRequestOfParty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "acting": true,
+            "contrary": true,
+            "initialAuthorised": true,
+            "party": false,
+            "pending": true,
+            "taken": true
+          },
+          "candidate_inputs": {
+            "proceedings_pending": true,
+            "child_taken_outside_australia": true,
+            "party_to_proceedings": false,
+            "retains_child_without_consent_or_order": true
+          },
+          "reviewed_inputs": {
+            "coveredProceedingsPending": true,
+            "initialDepartureByOrForPartyWithConsentOrOrder": true,
+            "retainsOutsideContraryToConsentOrOrder": true,
+            "party": false,
+            "retainingForOrAtRequestOfParty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-974d34e53e21c7aadba1.json",
+      "candidate_sha256": "31312a19340ba34cdb98becc34d50f21ba9475ccb1d72057704ebf928a7e0df7",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "reviewed_rule": "family_provider_qualifies",
+      "reviewed_formula_sha256": "e1de9919cb695e684ca903ad17f75e1b69f5dfe2864ed0c90854d27f6d05a7e7",
+      "assumptions": "Assume both recipient classifications already incorporate the subsection (2) and (3) funding conditions.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-fb3c2e18f5c8be56bb7c.json",
+      "candidate_sha256": "fcbbefd5cb593ade149469286122dbc948b233f1618eaf2d635ccd7777a53b74",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a2ecd33eb172cb82b66049f7eaa2a36403ebdd8115fb136363e25d6a407ab3d7",
+      "reviewed_rule": "migration_incorrect_without_knowledge",
+      "reviewed_formula_sha256": "10bf342301cc1f3f70a3d7422f0332b8f0e33ddca9e2d1f4d1122ee66680805b",
+      "assumptions": "Assume an answer was given. Knowledge and factual incorrectness are independent; section 100 concerns an incorrect answer.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "incorrect": false,
+            "knew": false
+          },
+          "candidate_inputs": {
+            "answer_given": true,
+            "knowledge_of_incorrectness": false
+          },
+          "reviewed_inputs": {
+            "answerIncorrectInFact": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incorrect": true,
+            "knew": true
+          },
+          "candidate_inputs": {
+            "answer_given": true,
+            "knowledge_of_incorrectness": true
+          },
+          "reviewed_inputs": {
+            "answerIncorrectInFact": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_retry/draft-39a14d6d539f3fb18f5a.json",
+      "candidate_sha256": "77cf6502fc589ae5938165ed61eb818f0d65f7790005a504d7f8e0b6d93d842b",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:32955b1a0479d49f70c71b463e77c52be9b791af6586cbd0f0c51b50ffc10baa",
+      "reviewed_rule": "migration_application_correct",
+      "reviewed_formula_sha256": "28ea8266e22c4b92d5138d7ebece4fdcc45a54723f3941475cec02cb7e6ef096",
+      "assumptions": "Assume the non-citizen is completing the visa application form.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-7ce808e0e5e6e2dbcd38.json",
+      "candidate_sha256": "9fb1e50196203865359a73bc4f43cca3580940e4d65d8ee1e15aeb64761593b6",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:ff967c3a7d5fa08ac501a4a13fe9a8a60d59e377a8305bde406add0425a45619",
+      "reviewed_rule": "migration_passenger_correct",
+      "reviewed_formula_sha256": "28ea8266e22c4b92d5138d7ebece4fdcc45a54723f3941475cec02cb7e6ef096",
+      "assumptions": "Assume the non-citizen is completing a passenger card.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-acf6876c9fd02ddb7093.json",
+      "candidate_sha256": "ce2168ebfe7a09088c8966c0a85ea9e7d8c834e3ef4daed052d565f3324217be",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:c83ff1cdee01f84578f2710974a0d3acc13d017e27662694c834088b23a322f7",
+      "reviewed_rule": "migration_bogus_document_bar",
+      "reviewed_formula_sha256": "00f2036acecdd9770f788ff6ba394f9d3728005fa1df9e9fb9527d96fc2af750",
+      "assumptions": "Assume direct provision by a non-citizen to a recipient performing an Act function. Causing provision is outside this comparison.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-845383515721c03526f1.json",
+      "candidate_sha256": "10497d95c4bf13da70a2b83f8f587a71c1dbf4f0fa24edecfd5d8e799745d5d8",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+      "reviewed_rule": "migration_change_notice",
+      "reviewed_formula_sha256": "8da8de0a8ded60d8234ec1eb87edc0071347ce90b8b45308e65c07a7884bc096",
+      "assumptions": "Assume a covered answer within the statutory time window. The draft also tests whether notice was given, which differs from the duty trigger.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "changed": true,
+            "incorrect": true,
+            "notified": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "circumstances_changed": true,
+            "answer_incorrect_new_circumstances": true
+          },
+          "reviewed_inputs": {
+            "circumstancesChanged": true,
+            "answerNowIncorrect": true,
+            "answerOnFormOrUnder104": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-18f9988fc455a8bfd1fa.json",
+      "candidate_sha256": "ef76e0346f8afe4abc6f4d929db084ca5adab72ef05308f1928c95d8ae5aa7c6",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:df020f29a0e0a9f7721968bb81e7a4dc896d93aee1cbe5d2b3641d92672f6fea",
+      "reviewed_rule": "migration_incorrect_notice",
+      "reviewed_formula_sha256": "8930323e7b9137dc7552f120e75fdc938f66aa24427f29d1100c889cc642aaa5",
+      "assumptions": "The reviewed trigger requires awareness of original incorrectness. The candidate combines notice and all answer categories, which are alternatives.",
+      "assignments": 128,
+      "differences": 32,
+      "counterexamples": [
+        {
+          "assignment": {
+            "aware": false,
+            "card": true,
+            "form": true,
+            "incorrect": false,
+            "information": true,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": false,
+            "incorrectWhenProvided": false,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "aware": false,
+            "card": true,
+            "form": true,
+            "incorrect": true,
+            "information": true,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": false,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": false,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": true,
+            "notified": false,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": true,
+            "notified": false,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": true,
+            "notified": true,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": false,
+            "incorrect": true,
+            "information": true,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": false,
+            "notified": false,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": false,
+            "notified": false,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": false,
+            "notified": true,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": false,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": true,
+            "notified": false,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": true,
+            "notified": false,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": true,
+            "notified": true,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": false,
+            "form": true,
+            "incorrect": true,
+            "information": true,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": true,
+            "answer_in_passenger_card": false,
+            "information_under_section_104": true,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": true,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": false,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": false,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": true,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": false,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": true,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": true,
+            "response": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": false,
+            "response_under_section_107": false
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aware": true,
+            "card": true,
+            "form": false,
+            "incorrect": true,
+            "information": false,
+            "notified": true,
+            "response": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "answer_in_application_form": false,
+            "answer_in_passenger_card": true,
+            "information_under_section_104": false,
+            "response_under_section_107": true
+          },
+          "reviewed_inputs": {
+            "becameAware": true,
+            "incorrectWhenProvided": true,
+            "coveredAnswerInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "222ea69cf9ec475dbb6ab380406efea4eda20f3963c4bd25335d0c441a0c8937"
+}

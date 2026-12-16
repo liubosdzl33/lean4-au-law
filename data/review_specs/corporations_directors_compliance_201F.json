@@ -1,0 +1,182 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201F",
+  "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+  "provision_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201F": {
+      "start": 0,
+      "end": 1342,
+      "sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154"
+    },
+    "201F(1)": {
+      "start": 113,
+      "end": 353,
+      "sha256": "531b9d751f6255ebd6a9c3122a15d4c835896937a3a4d7579aa830e76548ac8c"
+    },
+    "201F(2)": {
+      "start": 353,
+      "end": 724,
+      "sha256": "1083a94e649c9fd134d64102c24ee997ac2fb21c3fb484dabb1b1f9d8d97456c"
+    },
+    "201F(3)": {
+      "start": 724,
+      "end": 1091,
+      "sha256": "da0d74f0f469bd6bd3f0a527833f430f93111f02272ab4548f4e42fc77949049"
+    },
+    "201F(4)": {
+      "start": 1091,
+      "end": 1199,
+      "sha256": "de65177072a2bdf36557429928ef42cdb01b038cbe0e5fa32d811653dedc7ddf"
+    },
+    "201F(5)": {
+      "start": 1199,
+      "end": 1342,
+      "sha256": "ffba2468e5a9f9635024ff4ec13b4d8c183ff26fb2b6274f44db3ef72a2eb321"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_single_owner_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "signedRecord"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "var": "signedRecord"
+          }
+        ]
+      },
+      "review_note": "The sole director and shareholder may appoint another director by signing the appointment record.",
+      "passage_ids": [
+        "201F(1)"
+      ]
+    },
+    {
+      "id": "corp_estate_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "died",
+        "mentallyIncapableOfManaging",
+        "representativeOrTrusteeAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "died"
+              },
+              {
+                "var": "mentallyIncapableOfManaging"
+              }
+            ]
+          },
+          {
+            "var": "representativeOrTrusteeAppointed"
+          }
+        ]
+      },
+      "review_note": "The appointed representative or trustee may appoint a director following death or mental incapacity in the specified case.",
+      "passage_ids": [
+        "201F(2)"
+      ]
+    },
+    {
+      "id": "corp_bankruptcy_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "officeVacatedForBankruptcy",
+        "bankruptcyTrusteeAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "var": "officeVacatedForBankruptcy"
+          },
+          {
+            "var": "bankruptcyTrusteeAppointed"
+          }
+        ]
+      },
+      "review_note": "The bankruptcy trustee may appoint a director where the specified office is vacated.",
+      "passage_ids": [
+        "201F(3)"
+      ]
+    },
+    {
+      "id": "corp_self_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "powerUnderTwoOrThree"
+      ],
+      "formula": {
+        "var": "powerUnderTwoOrThree"
+      },
+      "review_note": "A person with the appointment power under subsection (2) or (3) may appoint themselves.",
+      "passage_ids": [
+        "201F(4)"
+      ]
+    },
+    {
+      "id": "corp_special_appointment_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "appointedUnderTwoThreeOrFour"
+      ],
+      "formula": {
+        "var": "appointedUnderTwoThreeOrFour"
+      },
+      "review_note": "A director appointed under these provisions holds office as if appointed in the usual way.",
+      "passage_ids": [
+        "201F(5)"
+      ]
+    }
+  ]
+}

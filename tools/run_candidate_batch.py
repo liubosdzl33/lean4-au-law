@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.lean_executable import resolve_lean_executable  # noqa: E402
+from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
 from tools.propose_boolean_rule import (  # noqa: E402
     source_focused_span, hash_text, lean_candidate, validate_candidate,
@@ -73,6 +74,8 @@ def main() -> int:
     parser.add_argument("--max-new", type=int)
     parser.add_argument("--skip-failed", action="store_true",
                         help="preserve source-bound failed attempts and advance to later jobs")
+    parser.add_argument("--wait-for-model", action="store_true",
+                        help="wait for another local model workload to release the shared lock")
     args = parser.parse_args()
     if args.max_new is not None and args.max_new < 1:
         parser.error("--max-new must be positive")
@@ -168,6 +171,12 @@ def main() -> int:
                 elif args.max_new is not None and attempted >= args.max_new:
                     result["status"] = "pending"
                 else:
+                    model_lock = acquire_model_workload_lock(blocking=False)
+                    if model_lock is None and args.wait_for_model:
+                        print("Waiting for the shared local model lock", flush=True)
+                        model_lock = acquire_model_workload_lock()
+                    if model_lock is None:
+                        parser.error("local model is busy; retry later or use --wait-for-model")
                     attempted += 1
                     command = [sys.executable, str(ROOT / "tools/propose_boolean_rule.py"),
                                "--manifest", str(args.manifest.resolve()), "--source-key", key,
@@ -176,7 +185,8 @@ def main() -> int:
                                "--output", str(output.resolve()), "--check-lean",
                                "--failure-report", str(failure_report.resolve())]
                     previous_failure = failure_report.stat().st_mtime_ns if failure_report.is_file() else None
-                    run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+                    with model_lock:
+                        run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
                     failure_report_written = (failure_report.is_file()
                                               and failure_report.stat().st_mtime_ns != previous_failure)
                     if run.returncode:

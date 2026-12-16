@@ -1,0 +1,88 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201D",
+  "provision_key": "v3:70f8deb7dd21d8a3a60a1f4d2e02ce90484e1bb3f13d716fae2647c4b3704843",
+  "provision_sha256": "1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201D": {
+      "start": 0,
+      "end": 376,
+      "sha256": "1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb"
+    },
+    "201D(1)": {
+      "start": 32,
+      "end": 189,
+      "sha256": "62f241f0528e5ec82d6999da686bbd0d6a25ca68e326bf3f5ab2e45da950ef95"
+    },
+    "201D(2)": {
+      "start": 189,
+      "end": 228,
+      "sha256": "489025677cc30dfb0987a792b1b80aaba78d9b0e06211bed8636679517221af3"
+    },
+    "201D(3)": {
+      "start": 228,
+      "end": 376,
+      "sha256": "21d8029e90396a25bda523984a1ab701ba0ca70dc0be600d55768fe7f6b71ded"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_signed_consent_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appointed",
+        "signedConsentBeforeAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed"
+          },
+          {
+            "not": {
+              "var": "signedConsentBeforeAppointment"
+            }
+          }
+        ]
+      },
+      "review_note": "A company contravenes subsection (1) if signed consent was not given before appointment.",
+      "passage_ids": [
+        "201D(1)"
+      ]
+    },
+    {
+      "id": "corp_consent_keep",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consentGiven"
+      ],
+      "formula": {
+        "var": "consentGiven"
+      },
+      "review_note": "The company must keep the consent.",
+      "passage_ids": [
+        "201D(2)"
+      ]
+    },
+    {
+      "id": "corp_consent_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceUnderOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceUnderOneOrTwo"
+      },
+      "review_note": "An offence based on subsection (1) or (2) is of strict liability.",
+      "passage_ids": [
+        "201D(3)"
+      ]
+    }
+  ]
+}

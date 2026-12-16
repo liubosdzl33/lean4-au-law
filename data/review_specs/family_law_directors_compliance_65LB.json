@@ -1,0 +1,174 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65LB",
+  "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+  "provision_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65LB": {
+      "start": 0,
+      "end": 1872,
+      "sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7"
+    },
+    "65LB(1)": {
+      "start": 70,
+      "end": 283,
+      "sha256": "fa397a95509c2423d3c8b16cdb19c9b35045c046898812834d1592a39d686781"
+    },
+    "65LB(2)": {
+      "start": 283,
+      "end": 592,
+      "sha256": "a397ef5c1b4592420ccada42a98b2ff95d5c7284004d96bdfbda6cb25540d7e4"
+    },
+    "65LB(3)": {
+      "start": 592,
+      "end": 1471,
+      "sha256": "4e9a3049586011b7b469f6dd1d1b8d142684625111ca12a92f0b93ab26a6899f"
+    },
+    "65LB(4)": {
+      "start": 1471,
+      "end": 1803,
+      "sha256": "a11c853602d5c0e168bf244d70a7b1767e9bc7f4e7979bfa34417729796680cc"
+    },
+    "65LB(5)": {
+      "start": 1803,
+      "end": 1872,
+      "sha256": "8040e8431dab55475d1e703857bf589ff4218153a969de200b6952475e3782a4"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_provider_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipientOrganisation",
+        "hasRecipientOrganisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recipientOrganisation"
+          },
+          {
+            "var": "hasRecipientOrganisation"
+          }
+        ]
+      },
+      "review_note": "An organisation meets the conditions if it is a recipient or has a qualifying recipient organisation.",
+      "passage_ids": [
+        "65LB(1)"
+      ]
+    },
+    {
+      "id": "family_provider_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fundedOrApproved",
+        "designatedProgram",
+        "servicesIncludeParentingPrograms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fundedOrApproved"
+          },
+          {
+            "var": "designatedProgram"
+          },
+          {
+            "var": "servicesIncludeParentingPrograms"
+          }
+        ]
+      },
+      "review_note": "A recipient receives or is approved for designated funding for services including post-separation parenting programs.",
+      "passage_ids": [
+        "65LB(2)"
+      ]
+    },
+    {
+      "id": "family_provider_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "fundedOrApproved",
+        "designatedProgram",
+        "servicesIncludeParentingPrograms",
+        "otherIsMember",
+        "actsForGroupIncludingOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fundedOrApproved"
+          },
+          {
+            "var": "designatedProgram"
+          },
+          {
+            "var": "servicesIncludeParentingPrograms"
+          },
+          {
+            "or": [
+              {
+                "var": "otherIsMember"
+              },
+              {
+                "var": "actsForGroupIncludingOther"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A funded organisation can qualify in relation to a member or represented group member.",
+      "passage_ids": [
+        "65LB(3)"
+      ]
+    },
+    {
+      "id": "family_provider_designation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "commonwealthAdministered",
+        "appropriatedFunding",
+        "parentingProgramsPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthAdministered"
+          },
+          {
+            "var": "appropriatedFunding"
+          },
+          {
+            "var": "parentingProgramsPurpose"
+          }
+        ]
+      },
+      "review_note": "The Minister may designate a qualifying program or part in writing.",
+      "passage_ids": [
+        "65LB(4)"
+      ]
+    },
+    {
+      "id": "family_provider_not_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "designationUnderSection"
+      ],
+      "formula": {
+        "var": "designationUnderSection"
+      },
+      "review_note": "An instrument under this section is not a legislative instrument.",
+      "passage_ids": [
+        "65LB(5)"
+      ]
+    }
+  ]
+}

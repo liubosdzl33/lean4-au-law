@@ -1,0 +1,104 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65Y",
+  "provision_key": "v3:cd40cebedf699bd4c4fb1186d46ee0b38cef0b57568bc0319d1a02cdf70346a2",
+  "provision_sha256": "2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65Y": {
+      "start": 0,
+      "end": 1633,
+      "sha256": "2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094"
+    },
+    "65Y(1)": {
+      "start": 104,
+      "end": 1141,
+      "sha256": "9012b7dd687a46e38d3fdae6408eeb9c0adc59ad4e1abe122db45f06680a874f"
+    },
+    "65Y(2)": {
+      "start": 1141,
+      "end": 1633,
+      "sha256": "9cf669a4c45714deeac708e0770d8785eb55e4cc30ffb258897918aa1d5d2be1"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_remove_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "takesOrSendsOutside",
+        "authenticatedConsentEachBeneficiary",
+        "qualifyingCourtOrder",
+        "currentOrFormerParty",
+        "actingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "authenticatedConsentEachBeneficiary"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "currentOrFormerParty"
+              },
+              {
+                "var": "actingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified circumstances of taking or sending a child abroad under an existing order engage subsection (1), subject to subsection (2).",
+      "passage_ids": [
+        "65Y(1)"
+      ]
+    },
+    {
+      "id": "family_remove_ordered_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "takesOrSendsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "review_note": "The exception requires the specified belief and reasonable conduct in the circumstances as perceived.",
+      "passage_ids": [
+        "65Y(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65LA",
+  "provision_key": "v3:6c04024c919473b57ec3a42aa17885d16e71407e13548c2d126dec78ac4f66f8",
+  "provision_sha256": "6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65LA": {
+      "start": 0,
+      "end": 869,
+      "sha256": "6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576"
+    },
+    "65LA(1)": {
+      "start": 73,
+      "end": 415,
+      "sha256": "0135216a0f96fe08bf5f3709cd3eebc84a39b62942f68b19fcca53794604178c"
+    },
+    "65LA(2)": {
+      "start": 415,
+      "end": 659,
+      "sha256": "8a7498f5adf8461c82d7661250881627516602f6623f0ee6287dbc7c015ffe0a"
+    },
+    "65LA(3)": {
+      "start": 659,
+      "end": 869,
+      "sha256": "202c5b4be7e4e7808ea177cb9c7f82f0e58b41a22520cdafbbed6be409288c0a"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_program_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "partyToProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "partyToProceedings"
+          }
+        ]
+      },
+      "review_note": "In parenting proceedings the court may direct a party to attend a post-separation parenting program.",
+      "passage_ids": [
+        "65LA(1)"
+      ]
+    },
+    {
+      "id": "family_program_paramount",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "decidingProgramOrder"
+      ],
+      "formula": {
+        "var": "decidingProgramOrder"
+      },
+      "review_note": "The child’s best interests are paramount in deciding whether to make the order.",
+      "passage_ids": [
+        "65LA(2)"
+      ]
+    },
+    {
+      "id": "family_program_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "enforcementProceedings",
+        "allegedContraventionProceedings"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "enforcementProceedings"
+          },
+          {
+            "var": "allegedContraventionProceedings"
+          }
+        ]
+      },
+      "review_note": "Parenting proceedings include enforcement and alleged contravention proceedings.",
+      "passage_ids": [
+        "65LA(3)"
+      ]
+    }
+  ]
+}

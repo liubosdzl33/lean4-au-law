@@ -1,0 +1,33 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201J",
+  "provision_key": "v3:30b65b138a643b0a108dcbec4dfdcc0154f8fc9cb130ea8690ec6755e3f30348",
+  "provision_sha256": "f59219edb0bdbb2e0b768d1059f1e89b5679acd3ed11d1e383f91415d3e21270",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201J": {
+      "start": 0,
+      "end": 277,
+      "sha256": "f59219edb0bdbb2e0b768d1059f1e89b5679acd3ed11d1e383f91415d3e21270"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_managing_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "directorsAppointOneOrMoreOfThemselves"
+      ],
+      "formula": {
+        "var": "directorsAppointOneOrMoreOfThemselves"
+      },
+      "review_note": "The directors may appoint one or more of themselves as managing director on terms and for a period they determine.",
+      "passage_ids": [
+        "201J"
+      ]
+    }
+  ]
+}

@@ -7499,6 +7499,611 @@
       },
       "expect": "overlap",
       "interpretation": "Equal marks are permitted and may be varied independently."
+    },
+    {
+      "id": "directors-compliance-csf-min-two",
+      "variables": [
+        "atLeastOneResident",
+        "atLeastTwoDirectors",
+        "hasCsfShareholders",
+        "moreThanTwoDirectors",
+        "proprietary",
+        "residentMajority",
+        "twoDirectors"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_csf_directors_min",
+          "inputs": {
+            "proprietary": {
+              "var": "proprietary"
+            },
+            "hasCsfShareholders": {
+              "var": "hasCsfShareholders"
+            },
+            "atLeastTwoDirectors": {
+              "var": "atLeastTwoDirectors"
+            },
+            "twoDirectors": {
+              "var": "twoDirectors"
+            },
+            "atLeastOneResident": {
+              "var": "atLeastOneResident"
+            },
+            "moreThanTwoDirectors": {
+              "var": "moreThanTwoDirectors"
+            },
+            "residentMajority": {
+              "var": "residentMajority"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "atLeastTwoDirectors"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The CSF rule requires at least two directors."
+    },
+    {
+      "id": "directors-compliance-disqualified-permission",
+      "variables": [
+        "asicPermission",
+        "courtLeave",
+        "disqualified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disqualified_appointment",
+          "inputs": {
+            "disqualified": {
+              "var": "disqualified"
+            },
+            "asicPermission": {
+              "var": "asicPermission"
+            },
+            "courtLeave": {
+              "var": "courtLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "asicPermission"
+      },
+      "expect": "disjoint",
+      "interpretation": "ASIC permission removes the section 201B(2) disqualification bar."
+    },
+    {
+      "id": "directors-compliance-disqualified-leave",
+      "variables": [
+        "asicPermission",
+        "courtLeave",
+        "disqualified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disqualified_appointment",
+          "inputs": {
+            "disqualified": {
+              "var": "disqualified"
+            },
+            "asicPermission": {
+              "var": "asicPermission"
+            },
+            "courtLeave": {
+              "var": "courtLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "courtLeave"
+      },
+      "expect": "disjoint",
+      "interpretation": "Court leave removes the section 201B(2) disqualification bar."
+    },
+    {
+      "id": "directors-compliance-joint-resolution-exception",
+      "variables": [
+        "appointsOrConfirmsMultiple",
+        "ballotOrPoll",
+        "constitutionAmendment",
+        "electsMultiple",
+        "generalMeeting",
+        "jointVoteAgreed",
+        "noRequiredVoteForAnother",
+        "noVotesAgainst",
+        "publicCompany"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_joint_resolution_void",
+              "inputs": {
+                "publicCompany": {
+                  "var": "publicCompany"
+                },
+                "generalMeeting": {
+                  "var": "generalMeeting"
+                },
+                "appointsOrConfirmsMultiple": {
+                  "var": "appointsOrConfirmsMultiple"
+                },
+                "jointVoteAgreed": {
+                  "var": "jointVoteAgreed"
+                },
+                "noVotesAgainst": {
+                  "var": "noVotesAgainst"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "corp_joint_resolution_exception",
+                "inputs": {
+                  "constitutionAmendment": {
+                    "var": "constitutionAmendment"
+                  },
+                  "ballotOrPoll": {
+                    "var": "ballotOrPoll"
+                  },
+                  "electsMultiple": {
+                    "var": "electsMultiple"
+                  },
+                  "noRequiredVoteForAnother": {
+                    "var": "noRequiredVoteForAnother"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_joint_resolution_exception",
+          "inputs": {
+            "constitutionAmendment": {
+              "var": "constitutionAmendment"
+            },
+            "ballotOrPoll": {
+              "var": "ballotOrPoll"
+            },
+            "electsMultiple": {
+              "var": "electsMultiple"
+            },
+            "noRequiredVoteForAnother": {
+              "var": "noRequiredVoteForAnother"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection (2) exception is applied to the joint-resolution voidness screen."
+    },
+    {
+      "id": "directors-compliance-proprietary-confirm-cease",
+      "variables": [
+        "appointedUnderThisSection",
+        "confirmedWithinTwoMonths",
+        "proprietary",
+        "twoMonthsEnded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_prop_cease",
+          "inputs": {
+            "proprietary": {
+              "var": "proprietary"
+            },
+            "appointedUnderThisSection": {
+              "var": "appointedUnderThisSection"
+            },
+            "twoMonthsEnded": {
+              "var": "twoMonthsEnded"
+            },
+            "confirmedWithinTwoMonths": {
+              "var": "confirmedWithinTwoMonths"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "confirmedWithinTwoMonths"
+      },
+      "expect": "disjoint",
+      "interpretation": "Timely confirmation prevents cessation under section 201H(2)."
+    },
+    {
+      "id": "directors-compliance-public-confirm-cease",
+      "variables": [
+        "appointedByOtherDirectors",
+        "confirmedAtNextAgm",
+        "nextAgmEnded",
+        "publicCompany"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_public_cease",
+          "inputs": {
+            "publicCompany": {
+              "var": "publicCompany"
+            },
+            "appointedByOtherDirectors": {
+              "var": "appointedByOtherDirectors"
+            },
+            "nextAgmEnded": {
+              "var": "nextAgmEnded"
+            },
+            "confirmedAtNextAgm": {
+              "var": "confirmedAtNextAgm"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "confirmedAtNextAgm"
+      },
+      "expect": "disjoint",
+      "interpretation": "Confirmation at the next AGM prevents cessation under section 201H(3)."
+    },
+    {
+      "id": "directors-compliance-provider-recipient",
+      "variables": [
+        "designatedProgram",
+        "fundedOrApproved",
+        "servicesIncludeParentingPrograms"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_provider_recipient",
+          "inputs": {
+            "fundedOrApproved": {
+              "var": "fundedOrApproved"
+            },
+            "designatedProgram": {
+              "var": "designatedProgram"
+            },
+            "servicesIncludeParentingPrograms": {
+              "var": "servicesIncludeParentingPrograms"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fundedOrApproved"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A direct recipient requires funding or approval."
+    },
+    {
+      "id": "directors-compliance-ordered-consent",
+      "variables": [
+        "actingForOrAtRequestOfParty",
+        "authenticatedConsentEachBeneficiary",
+        "coveredOrderInForce",
+        "currentOrFormerParty",
+        "qualifyingCourtOrder",
+        "takesOrSendsOutside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_remove_ordered_elements",
+          "inputs": {
+            "coveredOrderInForce": {
+              "var": "coveredOrderInForce"
+            },
+            "takesOrSendsOutside": {
+              "var": "takesOrSendsOutside"
+            },
+            "authenticatedConsentEachBeneficiary": {
+              "var": "authenticatedConsentEachBeneficiary"
+            },
+            "qualifyingCourtOrder": {
+              "var": "qualifyingCourtOrder"
+            },
+            "currentOrFormerParty": {
+              "var": "currentOrFormerParty"
+            },
+            "actingForOrAtRequestOfParty": {
+              "var": "actingForOrAtRequestOfParty"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "authenticatedConsentEachBeneficiary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Authenticated consent from each beneficiary excludes the ordered-removal circumstances."
+    },
+    {
+      "id": "directors-compliance-pending-court-order",
+      "variables": [
+        "actingForOrAtRequestOfParty",
+        "authenticatedConsentEachOtherParty",
+        "coveredProceedingsPending",
+        "party",
+        "qualifyingCourtOrderAfterProceedings",
+        "takesOrSendsOutside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_remove_pending_elements",
+          "inputs": {
+            "coveredProceedingsPending": {
+              "var": "coveredProceedingsPending"
+            },
+            "takesOrSendsOutside": {
+              "var": "takesOrSendsOutside"
+            },
+            "authenticatedConsentEachOtherParty": {
+              "var": "authenticatedConsentEachOtherParty"
+            },
+            "qualifyingCourtOrderAfterProceedings": {
+              "var": "qualifyingCourtOrderAfterProceedings"
+            },
+            "party": {
+              "var": "party"
+            },
+            "actingForOrAtRequestOfParty": {
+              "var": "actingForOrAtRequestOfParty"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "qualifyingCourtOrderAfterProceedings"
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying order excludes the pending-proceedings removal circumstances."
+    },
+    {
+      "id": "directors-compliance-ordered-exception",
+      "variables": [
+        "believesNecessaryToPreventFamilyViolence",
+        "coveredOrderInForce",
+        "initialDepartureByOrForPartyWithConsentOrOrder",
+        "reasonableAsPerceived",
+        "retainingForOrAtRequestOfParty",
+        "retainsOutside",
+        "retainsOutsideContraryToConsentOrOrder",
+        "wasParty"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_retain_ordered_elements",
+              "inputs": {
+                "coveredOrderInForce": {
+                  "var": "coveredOrderInForce"
+                },
+                "initialDepartureByOrForPartyWithConsentOrOrder": {
+                  "var": "initialDepartureByOrForPartyWithConsentOrOrder"
+                },
+                "retainsOutsideContraryToConsentOrOrder": {
+                  "var": "retainsOutsideContraryToConsentOrOrder"
+                },
+                "wasParty": {
+                  "var": "wasParty"
+                },
+                "retainingForOrAtRequestOfParty": {
+                  "var": "retainingForOrAtRequestOfParty"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "family_retain_ordered_exception",
+                "inputs": {
+                  "retainsOutside": {
+                    "var": "retainsOutside"
+                  },
+                  "believesNecessaryToPreventFamilyViolence": {
+                    "var": "believesNecessaryToPreventFamilyViolence"
+                  },
+                  "reasonableAsPerceived": {
+                    "var": "reasonableAsPerceived"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "family_retain_ordered_exception",
+          "inputs": {
+            "retainsOutside": {
+              "var": "retainsOutside"
+            },
+            "believesNecessaryToPreventFamilyViolence": {
+              "var": "believesNecessaryToPreventFamilyViolence"
+            },
+            "reasonableAsPerceived": {
+              "var": "reasonableAsPerceived"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified family violence exception removes the screened retention provision."
+    },
+    {
+      "id": "directors-compliance-pending-exception",
+      "variables": [
+        "actingForOrAtRequestOfParty",
+        "authenticatedConsentEachOtherParty",
+        "believesNecessaryToPreventFamilyViolence",
+        "coveredProceedingsPending",
+        "party",
+        "qualifyingCourtOrderAfterProceedings",
+        "reasonableAsPerceived",
+        "takesOrSendsOutside"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_remove_pending_elements",
+              "inputs": {
+                "coveredProceedingsPending": {
+                  "var": "coveredProceedingsPending"
+                },
+                "takesOrSendsOutside": {
+                  "var": "takesOrSendsOutside"
+                },
+                "authenticatedConsentEachOtherParty": {
+                  "var": "authenticatedConsentEachOtherParty"
+                },
+                "qualifyingCourtOrderAfterProceedings": {
+                  "var": "qualifyingCourtOrderAfterProceedings"
+                },
+                "party": {
+                  "var": "party"
+                },
+                "actingForOrAtRequestOfParty": {
+                  "var": "actingForOrAtRequestOfParty"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "family_remove_pending_exception",
+                "inputs": {
+                  "takesOrSendsOutside": {
+                    "var": "takesOrSendsOutside"
+                  },
+                  "believesNecessaryToPreventFamilyViolence": {
+                    "var": "believesNecessaryToPreventFamilyViolence"
+                  },
+                  "reasonableAsPerceived": {
+                    "var": "reasonableAsPerceived"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "family_remove_pending_exception",
+          "inputs": {
+            "takesOrSendsOutside": {
+              "var": "takesOrSendsOutside"
+            },
+            "believesNecessaryToPreventFamilyViolence": {
+              "var": "believesNecessaryToPreventFamilyViolence"
+            },
+            "reasonableAsPerceived": {
+              "var": "reasonableAsPerceived"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified family violence exception removes the screened taking provision."
+    },
+    {
+      "id": "directors-compliance-change-v-original-error",
+      "variables": [
+        "answerNowIncorrect",
+        "answerOnFormOrUnder104",
+        "becameAware",
+        "circumstancesChanged",
+        "coveredAnswerInformation",
+        "incorrectWhenProvided"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_change_notice",
+          "inputs": {
+            "circumstancesChanged": {
+              "var": "circumstancesChanged"
+            },
+            "answerNowIncorrect": {
+              "var": "answerNowIncorrect"
+            },
+            "answerOnFormOrUnder104": {
+              "var": "answerOnFormOrUnder104"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_incorrect_notice",
+          "inputs": {
+            "becameAware": {
+              "var": "becameAware"
+            },
+            "incorrectWhenProvided": {
+              "var": "incorrectWhenProvided"
+            },
+            "coveredAnswerInformation": {
+              "var": "coveredAnswerInformation"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Different answers can be originally incorrect or become incorrect after a change; the duties can coexist."
+    },
+    {
+      "id": "directors-compliance-other-info-bogus",
+      "variables": [
+        "bogusDocument",
+        "causedToBeProvided",
+        "coveredRecipientPerformingActFunction",
+        "ministerOrOfficerHadOrAccessedOtherInformation",
+        "provided"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_other_info_no_relief",
+          "inputs": {
+            "ministerOrOfficerHadOrAccessedOtherInformation": {
+              "var": "ministerOrOfficerHadOrAccessedOtherInformation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_bogus_document_bar",
+          "inputs": {
+            "bogusDocument": {
+              "var": "bogusDocument"
+            },
+            "coveredRecipientPerformingActFunction": {
+              "var": "coveredRecipientPerformingActFunction"
+            },
+            "provided": {
+              "var": "provided"
+            },
+            "causedToBeProvided": {
+              "var": "causedToBeProvided"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Other information available to officials does not remove the bogus-document prohibition."
     }
   ]
 }

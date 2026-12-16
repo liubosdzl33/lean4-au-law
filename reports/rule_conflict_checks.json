@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4ed7f995a3974e475f49decf3629263f25e040dcca75df17f6b6e89451adfdef",
+  "scenarios_sha256": "848a99e22684e15fe3ad587d488348be8fb3a58c68e388712db76b1c54eeb6e4",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -4630,6 +4630,314 @@
           "source_key": "migration-act-1958",
           "provision": "96",
           "sha256": "bd0a4271a9665564d92d25e346df2df4c082543fcc97a1d2edf03ce7fc83b84a"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-csf-min-two",
+      "interpretation": "The CSF rule requires at least two directors.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_csf_directors_min",
+          "source_key": "corporations-act-2001",
+          "provision": "201A",
+          "sha256": "82a77960e1011b797fdc30e8d868941f4c17de1608836a208ace06b1bc310bd1"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-disqualified-permission",
+      "interpretation": "ASIC permission removes the section 201B(2) disqualification bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disqualified_appointment",
+          "source_key": "corporations-act-2001",
+          "provision": "201B",
+          "sha256": "cb17fba63d14a6394367f3ad09055ff8066ab58662ba4add0f7bb7cbe1599b52"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-disqualified-leave",
+      "interpretation": "Court leave removes the section 201B(2) disqualification bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disqualified_appointment",
+          "source_key": "corporations-act-2001",
+          "provision": "201B",
+          "sha256": "cb17fba63d14a6394367f3ad09055ff8066ab58662ba4add0f7bb7cbe1599b52"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-joint-resolution-exception",
+      "interpretation": "The subsection (2) exception is applied to the joint-resolution voidness screen.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 21,
+      "barred": 288,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_joint_resolution_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "201E",
+          "sha256": "235863eb57abe54f6892202772b4de4445ff51408961aa5bf6bcbcd6e70bc76e"
+        },
+        {
+          "id": "corp_joint_resolution_void",
+          "source_key": "corporations-act-2001",
+          "provision": "201E",
+          "sha256": "a54c7311cbdfea9850fe6bc397caf830c12f5be1398a66d56bd9cff3709f5206"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-proprietary-confirm-cease",
+      "interpretation": "Timely confirmation prevents cessation under section 201H(2).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_prop_cease",
+          "source_key": "corporations-act-2001",
+          "provision": "201H",
+          "sha256": "e722c2ee735f1873f8e8f882dc8723ac883eadea9ce178df550f98362ca4b95f"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-public-confirm-cease",
+      "interpretation": "Confirmation at the next AGM prevents cessation under section 201H(3).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_public_cease",
+          "source_key": "corporations-act-2001",
+          "provision": "201H",
+          "sha256": "928eeb56989e6d2c38fe43357bad035418d8c83f66f580dfe8d8dc6b8fee0a16"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-provider-recipient",
+      "interpretation": "A direct recipient requires funding or approval.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_provider_recipient",
+          "source_key": "family-law-act-1975",
+          "provision": "65LB",
+          "sha256": "536af97ab3761a7893ef8ddd5a1ce35c61a8e9322596373ed9e69752730ef82c"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-ordered-consent",
+      "interpretation": "Authenticated consent from each beneficiary excludes the ordered-removal circumstances.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_remove_ordered_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65Y",
+          "sha256": "0bca1e14b587a7a4968083bd0f9cf51a5bdbd874436998aa97e3b4d3debf7e4e"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-pending-court-order",
+      "interpretation": "A qualifying order excludes the pending-proceedings removal circumstances.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_remove_pending_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65Z",
+          "sha256": "fc4bb235a11b7deb3b6020103b2cccfca703e445faba58a2a167ea003ff4736b"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-ordered-exception",
+      "interpretation": "The specified family violence exception removes the screened retention provision.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 21,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_retain_ordered_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65YA",
+          "sha256": "9b12c4dee875a27d4e56fb319650c6a9fdabef516e66f608681765fbbabd21dc"
+        },
+        {
+          "id": "family_retain_ordered_exception",
+          "source_key": "family-law-act-1975",
+          "provision": "65YA",
+          "sha256": "604f6f41077980cc82161a5e8dda9975fcdcd6cacd05b7bb48caf5fdaedd8cbc"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-pending-exception",
+      "interpretation": "The specified family violence exception removes the screened taking provision.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_remove_pending_elements",
+          "source_key": "family-law-act-1975",
+          "provision": "65Z",
+          "sha256": "fc4bb235a11b7deb3b6020103b2cccfca703e445faba58a2a167ea003ff4736b"
+        },
+        {
+          "id": "family_remove_pending_exception",
+          "source_key": "family-law-act-1975",
+          "provision": "65Z",
+          "sha256": "9c85c69809522409ae91f9b5ef76371c38001892197f8fbf82a7c43892c9d730"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-change-v-original-error",
+      "interpretation": "Different answers can be originally incorrect or become incorrect after a change; the duties can coexist.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "answerNowIncorrect": true,
+          "answerOnFormOrUnder104": true,
+          "becameAware": true,
+          "circumstancesChanged": true,
+          "coveredAnswerInformation": true,
+          "incorrectWhenProvided": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_change_notice",
+          "source_key": "migration-act-1958",
+          "provision": "104",
+          "sha256": "d9f6c1ed8359820a6ca063495d20ac95272664d9101ff765f21aa4b95e606e8f"
+        },
+        {
+          "id": "migration_incorrect_notice",
+          "source_key": "migration-act-1958",
+          "provision": "105",
+          "sha256": "af021b4a32c24040be478ae02ac840ae57f8bb5e9cb215cb1f8c1e269fc3bb87"
+        }
+      ]
+    },
+    {
+      "id": "directors-compliance-other-info-bogus",
+      "interpretation": "Other information available to officials does not remove the bogus-document prohibition.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 16,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "bogusDocument": true,
+          "causedToBeProvided": false,
+          "coveredRecipientPerformingActFunction": true,
+          "ministerOrOfficerHadOrAccessedOtherInformation": true,
+          "provided": true
+        },
+        {
+          "bogusDocument": true,
+          "causedToBeProvided": true,
+          "coveredRecipientPerformingActFunction": true,
+          "ministerOrOfficerHadOrAccessedOtherInformation": true,
+          "provided": false
+        },
+        {
+          "bogusDocument": true,
+          "causedToBeProvided": true,
+          "coveredRecipientPerformingActFunction": true,
+          "ministerOrOfficerHadOrAccessedOtherInformation": true,
+          "provided": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bogus_document_bar",
+          "source_key": "migration-act-1958",
+          "provision": "103",
+          "sha256": "28ece325cb54c6c86ec307b0b57eb27ff68ee33c4150a416c761dfa76abf593a"
+        },
+        {
+          "id": "migration_other_info_no_relief",
+          "source_key": "migration-act-1958",
+          "provision": "106",
+          "sha256": "2cbbd1149dafeadf3b22937bef666bccf13c3cd28a2f4abd9645ed9710436f82"
         }
       ]
     }

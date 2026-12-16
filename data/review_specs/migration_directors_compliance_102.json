@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "102",
+  "provision_key": "v3:ff967c3a7d5fa08ac501a4a13fe9a8a60d59e377a8305bde406add0425a45619",
+  "provision_sha256": "835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "102": {
+      "start": 0,
+      "end": 186,
+      "sha256": "835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_passenger_correct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "allQuestionsAnswered",
+        "noIncorrectAnswers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allQuestionsAnswered"
+          },
+          {
+            "var": "noIncorrectAnswers"
+          }
+        ]
+      },
+      "review_note": "A passenger card must answer all questions without incorrect answers.",
+      "passage_ids": [
+        "102"
+      ]
+    }
+  ]
+}

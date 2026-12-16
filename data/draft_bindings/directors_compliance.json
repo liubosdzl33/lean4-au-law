@@ -1,0 +1,494 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review/draft-c55ce662a01c87edc9fb.json",
+      "reviewed_rule": "corp_prop_directors_min",
+      "variables": [
+        "one",
+        "resident"
+      ],
+      "candidate_bindings": {
+        "proprietary_company": true,
+        "director_count_at_least_one": {
+          "var": "one"
+        },
+        "director_resides_in_australia": {
+          "var": "resident"
+        }
+      },
+      "reviewed_bindings": {
+        "proprietary": true,
+        "atLeastOneDirector": {
+          "var": "one"
+        },
+        "atLeastOneResident": {
+          "var": "resident"
+        }
+      },
+      "assumptions": "Assume a proprietary company without CSF shareholders. Residence means ordinary residence."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-2b90631ffecd0401aa5a.json",
+      "reviewed_rule": "corp_director_age_individual",
+      "variables": [
+        "age"
+      ],
+      "candidate_bindings": {
+        "age_at_least_18": {
+          "var": "age"
+        }
+      },
+      "reviewed_bindings": {
+        "individual": true,
+        "ageAtLeastEighteen": {
+          "var": "age"
+        }
+      },
+      "assumptions": "Assume an individual; the candidate covers age only, with disqualification assessed separately."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-62ba97bd77f86cdf09ee.json",
+      "reviewed_rule": "corp_single_owner_appoint",
+      "variables": [
+        "signed",
+        "soleDirector",
+        "soleShareholder"
+      ],
+      "candidate_bindings": {
+        "director_only": {
+          "var": "soleDirector"
+        },
+        "shareholder_only": {
+          "var": "soleShareholder"
+        }
+      },
+      "reviewed_bindings": {
+        "proprietary": true,
+        "soleDirector": {
+          "var": "soleDirector"
+        },
+        "soleShareholder": {
+          "var": "soleShareholder"
+        },
+        "signedRecord": {
+          "var": "signed"
+        }
+      },
+      "assumptions": "Assume a proprietary company. The candidate omits the signed appointment record."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-889e48ba1b42e39744ce.json",
+      "reviewed_rule": "corp_general_meeting_appoint",
+      "variables": [
+        "resolution"
+      ],
+      "candidate_bindings": {
+        "resolution_passed_in_general_meeting": {
+          "var": "resolution"
+        }
+      },
+      "reviewed_bindings": {
+        "resolutionPassedAtGeneralMeeting": {
+          "var": "resolution"
+        }
+      },
+      "assumptions": "Compare only the replaceable rule, assuming it applies."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-18b53113af800b7be8b8.json",
+      "reviewed_rule": "family_remove_ordered_elements",
+      "variables": [
+        "acting",
+        "consent",
+        "court",
+        "order",
+        "party",
+        "taken"
+      ],
+      "candidate_bindings": {
+        "parenting_order_in_force": {
+          "var": "order"
+        },
+        "child_taken_outside_australia": {
+          "var": "taken"
+        },
+        "consent_obtained": {
+          "var": "consent"
+        },
+        "court_order_compliant": {
+          "var": "court"
+        },
+        "person_party_to_proceedings": {
+          "var": "party"
+        },
+        "acting_on_be_half_of_party": {
+          "var": "acting"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredOrderInForce": {
+          "var": "order"
+        },
+        "takesOrSendsOutside": {
+          "var": "taken"
+        },
+        "authenticatedConsentEachBeneficiary": {
+          "var": "consent"
+        },
+        "qualifyingCourtOrder": {
+          "var": "court"
+        },
+        "currentOrFormerParty": {
+          "var": "party"
+        },
+        "actingForOrAtRequestOfParty": {
+          "var": "acting"
+        }
+      },
+      "assumptions": "Assume the order and consent or court order have the statutory scope. The draft treats consent and court order as positive offence inputs; the source excludes either."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-a9070ff7c58a4e11696e.json",
+      "reviewed_rule": "family_remove_pending_elements",
+      "variables": [
+        "acting",
+        "noConsent",
+        "noOrder",
+        "party",
+        "pending",
+        "taken"
+      ],
+      "candidate_bindings": {
+        "proceedings_pending": {
+          "var": "pending"
+        },
+        "takes_sends_child_outside_australia": {
+          "var": "taken"
+        },
+        "child_not_taken_with_consent": {
+          "var": "noConsent"
+        },
+        "child_not_taken_with_order": {
+          "var": "noOrder"
+        },
+        "person_party_to_proceedings": {
+          "var": "party"
+        },
+        "person_acting_on_behalf_of_party": {
+          "var": "acting"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredProceedingsPending": {
+          "var": "pending"
+        },
+        "takesOrSendsOutside": {
+          "var": "taken"
+        },
+        "authenticatedConsentEachOtherParty": {
+          "not": {
+            "var": "noConsent"
+          }
+        },
+        "qualifyingCourtOrderAfterProceedings": {
+          "not": {
+            "var": "noOrder"
+          }
+        },
+        "party": {
+          "var": "party"
+        },
+        "actingForOrAtRequestOfParty": {
+          "var": "acting"
+        }
+      },
+      "assumptions": "Assume the proceedings, party and permissions meet the statutory definitions. The separate violence exception is outside this subsection (1) comparison."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-efff0ecf84864062d4f4.json",
+      "reviewed_rule": "family_retain_pending_elements",
+      "variables": [
+        "acting",
+        "contrary",
+        "initialAuthorised",
+        "party",
+        "pending",
+        "taken"
+      ],
+      "candidate_bindings": {
+        "proceedings_pending": {
+          "var": "pending"
+        },
+        "child_taken_outside_australia": {
+          "var": "taken"
+        },
+        "party_to_proceedings": {
+          "var": "party"
+        },
+        "retains_child_without_consent_or_order": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "coveredProceedingsPending": {
+          "var": "pending"
+        },
+        "initialDepartureByOrForPartyWithConsentOrOrder": {
+          "and": [
+            {
+              "var": "taken"
+            },
+            {
+              "var": "initialAuthorised"
+            }
+          ]
+        },
+        "retainsOutsideContraryToConsentOrOrder": {
+          "var": "contrary"
+        },
+        "party": {
+          "var": "party"
+        },
+        "retainingForOrAtRequestOfParty": {
+          "var": "acting"
+        }
+      },
+      "assumptions": "Assume the departure occurred on behalf of a party when initialAuthorised holds. The draft omits initial authority and the alternative acting route."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-974d34e53e21c7aadba1.json",
+      "reviewed_rule": "family_provider_qualifies",
+      "variables": [
+        "recipient",
+        "related"
+      ],
+      "candidate_bindings": {
+        "recipient_organization": {
+          "var": "recipient"
+        },
+        "recipient_organization_relation": {
+          "var": "related"
+        }
+      },
+      "reviewed_bindings": {
+        "recipientOrganisation": {
+          "var": "recipient"
+        },
+        "hasRecipientOrganisation": {
+          "var": "related"
+        }
+      },
+      "assumptions": "Assume both recipient classifications already incorporate the subsection (2) and (3) funding conditions."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-fb3c2e18f5c8be56bb7c.json",
+      "reviewed_rule": "migration_incorrect_without_knowledge",
+      "variables": [
+        "incorrect",
+        "knew"
+      ],
+      "candidate_bindings": {
+        "answer_given": true,
+        "knowledge_of_incorrectness": {
+          "var": "knew"
+        }
+      },
+      "reviewed_bindings": {
+        "answerIncorrectInFact": {
+          "var": "incorrect"
+        }
+      },
+      "assumptions": "Assume an answer was given. Knowledge and factual incorrectness are independent; section 100 concerns an incorrect answer."
+    },
+    {
+      "candidate": "reports/candidates/next_review_retry/draft-39a14d6d539f3fb18f5a.json",
+      "reviewed_rule": "migration_application_correct",
+      "variables": [
+        "all",
+        "correct"
+      ],
+      "candidate_bindings": {
+        "questions_answered": {
+          "var": "all"
+        },
+        "no_incorrect_answers": {
+          "var": "correct"
+        }
+      },
+      "reviewed_bindings": {
+        "allQuestionsAnswered": {
+          "var": "all"
+        },
+        "noIncorrectAnswers": {
+          "var": "correct"
+        }
+      },
+      "assumptions": "Assume the non-citizen is completing the visa application form."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-7ce808e0e5e6e2dbcd38.json",
+      "reviewed_rule": "migration_passenger_correct",
+      "variables": [
+        "all",
+        "correct"
+      ],
+      "candidate_bindings": {
+        "questions_answered": {
+          "var": "all"
+        },
+        "incorrect_answers_given": {
+          "not": {
+            "var": "correct"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "allQuestionsAnswered": {
+          "var": "all"
+        },
+        "noIncorrectAnswers": {
+          "var": "correct"
+        }
+      },
+      "assumptions": "Assume the non-citizen is completing a passenger card."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-acf6876c9fd02ddb7093.json",
+      "reviewed_rule": "migration_bogus_document_bar",
+      "variables": [
+        "art",
+        "bogus",
+        "minister",
+        "officer",
+        "system"
+      ],
+      "candidate_bindings": {
+        "non_citizen": true,
+        "document_bogus": {
+          "var": "bogus"
+        },
+        "officer_recipient": {
+          "var": "officer"
+        },
+        "authorised_system_recipient": {
+          "var": "system"
+        },
+        "minister_recipient": {
+          "var": "minister"
+        },
+        "art_recipient": {
+          "var": "art"
+        }
+      },
+      "reviewed_bindings": {
+        "bogusDocument": {
+          "var": "bogus"
+        },
+        "coveredRecipientPerformingActFunction": {
+          "or": [
+            {
+              "var": "officer"
+            },
+            {
+              "var": "system"
+            },
+            {
+              "var": "minister"
+            },
+            {
+              "var": "art"
+            }
+          ]
+        },
+        "provided": true,
+        "causedToBeProvided": false
+      },
+      "assumptions": "Assume direct provision by a non-citizen to a recipient performing an Act function. Causing provision is outside this comparison."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-845383515721c03526f1.json",
+      "reviewed_rule": "migration_change_notice",
+      "variables": [
+        "changed",
+        "incorrect",
+        "notified"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notified"
+        },
+        "circumstances_changed": {
+          "var": "changed"
+        },
+        "answer_incorrect_new_circumstances": {
+          "var": "incorrect"
+        }
+      },
+      "reviewed_bindings": {
+        "circumstancesChanged": {
+          "var": "changed"
+        },
+        "answerNowIncorrect": {
+          "var": "incorrect"
+        },
+        "answerOnFormOrUnder104": true
+      },
+      "assumptions": "Assume a covered answer within the statutory time window. The draft also tests whether notice was given, which differs from the duty trigger."
+    },
+    {
+      "candidate": "reports/candidates/next_review/draft-18f9988fc455a8bfd1fa.json",
+      "reviewed_rule": "migration_incorrect_notice",
+      "variables": [
+        "aware",
+        "card",
+        "form",
+        "incorrect",
+        "information",
+        "notified",
+        "response"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notified"
+        },
+        "answer_in_application_form": {
+          "var": "form"
+        },
+        "answer_in_passenger_card": {
+          "var": "card"
+        },
+        "information_under_section_104": {
+          "var": "information"
+        },
+        "response_under_section_107": {
+          "var": "response"
+        }
+      },
+      "reviewed_bindings": {
+        "becameAware": {
+          "var": "aware"
+        },
+        "incorrectWhenProvided": {
+          "var": "incorrect"
+        },
+        "coveredAnswerInformation": {
+          "or": [
+            {
+              "var": "form"
+            },
+            {
+              "var": "card"
+            },
+            {
+              "var": "information"
+            },
+            {
+              "var": "response"
+            }
+          ]
+        }
+      },
+      "assumptions": "The reviewed trigger requires awareness of original incorrectness. The candidate combines notice and all answer categories, which are alternatives."
+    }
+  ]
+}

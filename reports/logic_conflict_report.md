@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the points and pool review
+**Prepared:** 17 December 2026, after the directors and application accuracy review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Directors, parenting travel and application accuracy
+
+The [new models](../docs/DIRECTORS_COMPLIANCE.md) add thirteen configured
+interaction scenarios. They cover director eligibility and confirmation,
+consent and court-order exceptions, and migration notification duties.
+The parenting screens omit other Criminal Code elements and defences.
+The [draft comparisons](directors_compliance_bindings.json) differ in six
+of fourteen cases under the supplied bindings. These are review leads.
 
 ## Points, pool and consultant orders
 

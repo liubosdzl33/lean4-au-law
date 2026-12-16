@@ -1,0 +1,104 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65Z",
+  "provision_key": "v3:c2704becbacbc5ac1deccc0b737541bc92340ac9ad2a3630f07d84ba44256ecc",
+  "provision_sha256": "776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65Z": {
+      "start": 0,
+      "end": 1623,
+      "sha256": "776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3"
+    },
+    "65Z(1)": {
+      "start": 131,
+      "end": 1129,
+      "sha256": "ea148899183e60e2c21120bb6be42eb8c98bf8aaf759c3f0d1532c0aef4b3a72"
+    },
+    "65Z(2)": {
+      "start": 1129,
+      "end": 1623,
+      "sha256": "2216df935bd7b30c6caaa4a717b38e863fbbd6de05a27aaed9ace7ce312aa1c6"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_remove_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "takesOrSendsOutside",
+        "authenticatedConsentEachOtherParty",
+        "qualifyingCourtOrderAfterProceedings",
+        "party",
+        "actingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "authenticatedConsentEachOtherParty"
+                },
+                {
+                  "var": "qualifyingCourtOrderAfterProceedings"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "party"
+              },
+              {
+                "var": "actingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified taking or sending circumstances apply while covered proceedings are pending, subject to subsection (2).",
+      "passage_ids": [
+        "65Z(1)"
+      ]
+    },
+    {
+      "id": "family_remove_pending_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "takesOrSendsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "review_note": "The family violence exception requires the specified belief and reasonable conduct as perceived.",
+      "passage_ids": [
+        "65Z(2)"
+      ]
+    }
+  ]
+}

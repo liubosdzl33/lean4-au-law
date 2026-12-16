@@ -1,5 +1,24 @@
 # Federal Register current-version inventory
 
+## 16–17 December comparison
+
+The [offline audit](../reports/federal_version_inventory_2026-12-17.json)
+validates both completed captures, including count stability, page offsets,
+identity boundaries and recorded overlaps. The 17 December capture contains
+51,724 version records and distinct title IDs. Of these, 269 lack a register
+ID and use the publisher start date as their fallback identity. Compared
+with 16 December, 38 identities were added, 42 removed and three retained
+identities changed metadata. A changed version identity can appear in both
+added and removed lists for the same title. The captures contain metadata
+only and do not establish law-text coverage or legal verification.
+
+```sh
+python3 tools/audit_federal_version_inventory.py \
+  --first data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-16.json \
+  --second data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json \
+  --output reports/federal_version_inventory_2026-12-17.json --check
+```
+
 The all-laws campaign needs a version ledger in addition to its existing title
 catalogue. `tools/inventory_federal_register_current_versions.py` captures the
 Federal Register's `Versions` OData collection for versions filtered as both

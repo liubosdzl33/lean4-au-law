@@ -98027,6 +98027,1630 @@
       "excerpt_sha256": "700f12fed9d3304f232480dc84bcafa787bf8ee04a08c31b08087c6d4f330996",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 99 Information is answer"
+    },
+    {
+      "id": "corp_prop_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proprietary company ordinarily needs at least one director ordinarily resident in Australia, subject to the CSF rule.",
+      "boolean_inputs": [
+        "proprietary",
+        "atLeastOneDirector",
+        "atLeastOneResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "atLeastOneDirector"
+          },
+          {
+            "var": "atLeastOneResident"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201A",
+      "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+      "extractor_version": 5,
+      "excerpt_sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (1)"
+    },
+    {
+      "id": "corp_csf_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proprietary company with CSF shareholders needs at least two directors and the specified Australian residency.",
+      "boolean_inputs": [
+        "proprietary",
+        "hasCsfShareholders",
+        "atLeastTwoDirectors",
+        "twoDirectors",
+        "atLeastOneResident",
+        "moreThanTwoDirectors",
+        "residentMajority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "hasCsfShareholders"
+          },
+          {
+            "var": "atLeastTwoDirectors"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "twoDirectors"
+                  },
+                  {
+                    "var": "atLeastOneResident"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "moreThanTwoDirectors"
+                  },
+                  {
+                    "var": "residentMajority"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201A",
+      "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+      "extractor_version": 5,
+      "excerpt_sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (1A)"
+    },
+    {
+      "id": "corp_public_directors_min",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company requires at least three directors excluding alternates, and at least two ordinarily resident in Australia.",
+      "boolean_inputs": [
+        "publicCompany",
+        "atLeastThreeNonAlternate",
+        "atLeastTwoResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "atLeastThreeNonAlternate"
+          },
+          {
+            "var": "atLeastTwoResident"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201A",
+      "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+      "extractor_version": 5,
+      "excerpt_sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (2)"
+    },
+    {
+      "id": "corp_director_age_individual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only an individual aged at least 18 may be appointed.",
+      "boolean_inputs": [
+        "individual",
+        "ageAtLeastEighteen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "ageAtLeastEighteen"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201B",
+      "provision_key": "v3:1ba657e8a6b23eb97b1e1ee682bd1ed2dc9bfe06a97baafb1cab50485f6b6331",
+      "extractor_version": 5,
+      "excerpt_sha256": "98fa0ffa40ae186bd2334d21b660f4d17885368a4a666d194deab5772ed6e810",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201B Who can be a director / subsection (1)"
+    },
+    {
+      "id": "corp_disqualified_appointment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A disqualified person may only be appointed with the specified ASIC permission or court leave.",
+      "boolean_inputs": [
+        "disqualified",
+        "asicPermission",
+        "courtLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disqualified"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "asicPermission"
+                },
+                {
+                  "var": "courtLeave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201B",
+      "provision_key": "v3:1ba657e8a6b23eb97b1e1ee682bd1ed2dc9bfe06a97baafb1cab50485f6b6331",
+      "extractor_version": 5,
+      "excerpt_sha256": "98fa0ffa40ae186bd2334d21b660f4d17885368a4a666d194deab5772ed6e810",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201B Who can be a director / subsection (2)"
+    },
+    {
+      "id": "corp_signed_consent_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company contravenes subsection (1) if signed consent was not given before appointment.",
+      "boolean_inputs": [
+        "appointed",
+        "signedConsentBeforeAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed"
+          },
+          {
+            "not": {
+              "var": "signedConsentBeforeAppointment"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201D",
+      "provision_key": "v3:70f8deb7dd21d8a3a60a1f4d2e02ce90484e1bb3f13d716fae2647c4b3704843",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (1)"
+    },
+    {
+      "id": "corp_consent_keep",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must keep the consent.",
+      "boolean_inputs": [
+        "consentGiven"
+      ],
+      "formula": {
+        "var": "consentGiven"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201D",
+      "provision_key": "v3:70f8deb7dd21d8a3a60a1f4d2e02ce90484e1bb3f13d716fae2647c4b3704843",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (2)"
+    },
+    {
+      "id": "corp_consent_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) or (2) is of strict liability.",
+      "boolean_inputs": [
+        "offenceUnderOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceUnderOneOrTwo"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201D",
+      "provision_key": "v3:70f8deb7dd21d8a3a60a1f4d2e02ce90484e1bb3f13d716fae2647c4b3704843",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (3)"
+    },
+    {
+      "id": "corp_joint_resolution_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A combined appointment resolution is void unless the meeting agrees to joint voting and no votes are cast against the resolution, subject to subsection (2).",
+      "boolean_inputs": [
+        "publicCompany",
+        "generalMeeting",
+        "appointsOrConfirmsMultiple",
+        "jointVoteAgreed",
+        "noVotesAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "generalMeeting"
+          },
+          {
+            "var": "appointsOrConfirmsMultiple"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "jointVoteAgreed"
+                },
+                {
+                  "var": "noVotesAgainst"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201E",
+      "provision_key": "v3:c5f9e595e58e458807376b6c6f1699dd5332a93c24e49b76bedc10aa8e08fd3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (1)"
+    },
+    {
+      "id": "corp_joint_resolution_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not affect constitution amendments or qualifying ballots and polls.",
+      "boolean_inputs": [
+        "constitutionAmendment",
+        "ballotOrPoll",
+        "electsMultiple",
+        "noRequiredVoteForAnother"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionAmendment"
+          },
+          {
+            "and": [
+              {
+                "var": "ballotOrPoll"
+              },
+              {
+                "var": "electsMultiple"
+              },
+              {
+                "var": "noRequiredVoteForAnother"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201E",
+      "provision_key": "v3:c5f9e595e58e458807376b6c6f1699dd5332a93c24e49b76bedc10aa8e08fd3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (2)"
+    },
+    {
+      "id": "corp_preference_not_required_vote",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A required expression of preferences alone is not a required vote for another candidate.",
+      "boolean_inputs": [
+        "preferenceRequiredOnly"
+      ],
+      "formula": {
+        "var": "preferenceRequiredOnly"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201E",
+      "provision_key": "v3:c5f9e595e58e458807376b6c6f1699dd5332a93c24e49b76bedc10aa8e08fd3e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (3)"
+    },
+    {
+      "id": "corp_single_owner_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The sole director and shareholder may appoint another director by signing the appointment record.",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "signedRecord"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "var": "signedRecord"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201F",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "extractor_version": 5,
+      "excerpt_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (1)"
+    },
+    {
+      "id": "corp_estate_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointed representative or trustee may appoint a director following death or mental incapacity in the specified case.",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "died",
+        "mentallyIncapableOfManaging",
+        "representativeOrTrusteeAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "died"
+              },
+              {
+                "var": "mentallyIncapableOfManaging"
+              }
+            ]
+          },
+          {
+            "var": "representativeOrTrusteeAppointed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201F",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "extractor_version": 5,
+      "excerpt_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (2)"
+    },
+    {
+      "id": "corp_bankruptcy_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bankruptcy trustee may appoint a director where the specified office is vacated.",
+      "boolean_inputs": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "officeVacatedForBankruptcy",
+        "bankruptcyTrusteeAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "soleDirector"
+          },
+          {
+            "var": "soleShareholder"
+          },
+          {
+            "var": "officeVacatedForBankruptcy"
+          },
+          {
+            "var": "bankruptcyTrusteeAppointed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201F",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "extractor_version": 5,
+      "excerpt_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (3)"
+    },
+    {
+      "id": "corp_self_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person with the appointment power under subsection (2) or (3) may appoint themselves.",
+      "boolean_inputs": [
+        "powerUnderTwoOrThree"
+      ],
+      "formula": {
+        "var": "powerUnderTwoOrThree"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201F",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "extractor_version": 5,
+      "excerpt_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (4)"
+    },
+    {
+      "id": "corp_special_appointment_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A director appointed under these provisions holds office as if appointed in the usual way.",
+      "boolean_inputs": [
+        "appointedUnderTwoThreeOrFour"
+      ],
+      "formula": {
+        "var": "appointedUnderTwoThreeOrFour"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201F",
+      "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+      "extractor_version": 5,
+      "excerpt_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (5)"
+    },
+    {
+      "id": "corp_general_meeting_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The replaceable rule permits a company to appoint a director by resolution at a general meeting.",
+      "boolean_inputs": [
+        "resolutionPassedAtGeneralMeeting"
+      ],
+      "formula": {
+        "var": "resolutionPassedAtGeneralMeeting"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201G",
+      "provision_key": "v3:d7188a274f2aac9fa6031c86f16ce24058ab6e47a62fe0968cc348b71d662d64",
+      "extractor_version": 5,
+      "excerpt_sha256": "b35e8631caeb635550e33ddf4c94df25c8fa0055bb22660d0cebaf9c65af68af",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201G Company may appoint a director (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_directors_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may appoint a director, including to make up a quorum.",
+      "boolean_inputs": [
+        "appointedByOtherDirectors"
+      ],
+      "formula": {
+        "var": "appointedByOtherDirectors"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201H",
+      "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_prop_confirm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proprietary company must confirm the appointment by resolution within two months.",
+      "boolean_inputs": [
+        "proprietary",
+        "appointedUnderThisSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "appointedUnderThisSection"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201H",
+      "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_prop_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Without timely confirmation the appointee ceases at the end of the two months.",
+      "boolean_inputs": [
+        "proprietary",
+        "appointedUnderThisSection",
+        "twoMonthsEnded",
+        "confirmedWithinTwoMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "appointedUnderThisSection"
+          },
+          {
+            "var": "twoMonthsEnded"
+          },
+          {
+            "not": {
+              "var": "confirmedWithinTwoMonths"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201H",
+      "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_public_confirm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company must confirm by resolution at its next AGM.",
+      "boolean_inputs": [
+        "publicCompany",
+        "appointedByOtherDirectors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "appointedByOtherDirectors"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201H",
+      "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_public_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent confirmation, the appointee ceases at the end of the next AGM.",
+      "boolean_inputs": [
+        "publicCompany",
+        "appointedByOtherDirectors",
+        "nextAgmEnded",
+        "confirmedAtNextAgm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "appointedByOtherDirectors"
+          },
+          {
+            "var": "nextAgmEnded"
+          },
+          {
+            "not": {
+              "var": "confirmedAtNextAgm"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201H",
+      "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+      "extractor_version": 5,
+      "excerpt_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_managing_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The directors may appoint one or more of themselves as managing director on terms and for a period they determine.",
+      "boolean_inputs": [
+        "directorsAppointOneOrMoreOfThemselves"
+      ],
+      "formula": {
+        "var": "directorsAppointOneOrMoreOfThemselves"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201J",
+      "provision_key": "v3:30b65b138a643b0a108dcbec4dfdcc0154f8fc9cb130ea8690ec6755e3f30348",
+      "extractor_version": 5,
+      "excerpt_sha256": "f59219edb0bdbb2e0b768d1059f1e89b5679acd3ed11d1e383f91415d3e21270",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201J Appointment of managing directors (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_alternate_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With the other directors’ approval a director may appoint an alternate for a specified period.",
+      "boolean_inputs": [
+        "otherDirectorsApprove",
+        "directorAppoints",
+        "periodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherDirectorsApprove"
+          },
+          {
+            "var": "directorAppoints"
+          },
+          {
+            "var": "periodSpecified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201K",
+      "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+      "extractor_version": 5,
+      "excerpt_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_alternate_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must give the alternate meeting notices when requested by the appointing director.",
+      "boolean_inputs": [
+        "appointingDirectorRequestsNotice"
+      ],
+      "formula": {
+        "var": "appointingDirectorRequestsNotice"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201K",
+      "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+      "extractor_version": 5,
+      "excerpt_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_alternate_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exercise is as effective as exercise by the appointing director.",
+      "boolean_inputs": [
+        "alternateExercisesDirectorPowers"
+      ],
+      "formula": {
+        "var": "alternateExercisesDirectorPowers"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201K",
+      "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+      "extractor_version": 5,
+      "excerpt_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_alternate_terminate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointing director may terminate the appointment at any time.",
+      "boolean_inputs": [
+        "appointingDirectorTerminates"
+      ],
+      "formula": {
+        "var": "appointingDirectorTerminates"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201K",
+      "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+      "extractor_version": 5,
+      "excerpt_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (4)"
+    },
+    {
+      "id": "corp_alternate_write",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appointment or termination must be in writing and a copy given to the company.",
+      "boolean_inputs": [
+        "appointmentOrTermination"
+      ],
+      "formula": {
+        "var": "appointmentOrTermination"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201K",
+      "provision_key": "v3:11f29265f2e77ca75c04ec3aed8188b63882298375f4b90ca5b45d88d349706e",
+      "extractor_version": 5,
+      "excerpt_sha256": "38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (5)"
+    },
+    {
+      "id": "corp_director_act_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act remains effective despite invalid appointment or continuance for the specified noncompliance.",
+      "boolean_inputs": [
+        "actByDirector",
+        "invalidAppointmentForConstitutionOrActBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actByDirector"
+          },
+          {
+            "var": "invalidAppointmentForConstitutionOrActBreach"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201M",
+      "provision_key": "v3:fe0995939cc1163e67211c1d9c2ead57d6be57e7c016a8e83a4d46e61ae53738",
+      "extractor_version": 5,
+      "excerpt_sha256": "244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201M Effectiveness of acts by directors / subsection (1)"
+    },
+    {
+      "id": "corp_act_binding_reserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not determine whether the act binds the company or makes it liable to another person.",
+      "boolean_inputs": [
+        "questionBindingOrLiability"
+      ],
+      "formula": {
+        "var": "questionBindingOrLiability"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "201M",
+      "provision_key": "v3:fe0995939cc1163e67211c1d9c2ead57d6be57e7c016a8e83a4d46e61ae53738",
+      "extractor_version": 5,
+      "excerpt_sha256": "244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201M Effectiveness of acts by directors / subsection (2)"
+    },
+    {
+      "id": "family_program_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In parenting proceedings the court may direct a party to attend a post-separation parenting program.",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "partyToProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "partyToProceedings"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LA",
+      "provision_key": "v3:6c04024c919473b57ec3a42aa17885d16e71407e13548c2d126dec78ac4f66f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (1)"
+    },
+    {
+      "id": "family_program_paramount",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child’s best interests are paramount in deciding whether to make the order.",
+      "boolean_inputs": [
+        "decidingProgramOrder"
+      ],
+      "formula": {
+        "var": "decidingProgramOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LA",
+      "provision_key": "v3:6c04024c919473b57ec3a42aa17885d16e71407e13548c2d126dec78ac4f66f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (2)"
+    },
+    {
+      "id": "family_program_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parenting proceedings include enforcement and alleged contravention proceedings.",
+      "boolean_inputs": [
+        "enforcementProceedings",
+        "allegedContraventionProceedings"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "enforcementProceedings"
+          },
+          {
+            "var": "allegedContraventionProceedings"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LA",
+      "provision_key": "v3:6c04024c919473b57ec3a42aa17885d16e71407e13548c2d126dec78ac4f66f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (3)"
+    },
+    {
+      "id": "family_provider_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An organisation meets the conditions if it is a recipient or has a qualifying recipient organisation.",
+      "boolean_inputs": [
+        "recipientOrganisation",
+        "hasRecipientOrganisation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recipientOrganisation"
+          },
+          {
+            "var": "hasRecipientOrganisation"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LB",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (1)"
+    },
+    {
+      "id": "family_provider_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recipient receives or is approved for designated funding for services including post-separation parenting programs.",
+      "boolean_inputs": [
+        "fundedOrApproved",
+        "designatedProgram",
+        "servicesIncludeParentingPrograms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fundedOrApproved"
+          },
+          {
+            "var": "designatedProgram"
+          },
+          {
+            "var": "servicesIncludeParentingPrograms"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LB",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (2)"
+    },
+    {
+      "id": "family_provider_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A funded organisation can qualify in relation to a member or represented group member.",
+      "boolean_inputs": [
+        "fundedOrApproved",
+        "designatedProgram",
+        "servicesIncludeParentingPrograms",
+        "otherIsMember",
+        "actsForGroupIncludingOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fundedOrApproved"
+          },
+          {
+            "var": "designatedProgram"
+          },
+          {
+            "var": "servicesIncludeParentingPrograms"
+          },
+          {
+            "or": [
+              {
+                "var": "otherIsMember"
+              },
+              {
+                "var": "actsForGroupIncludingOther"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LB",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (3)"
+    },
+    {
+      "id": "family_provider_designation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may designate a qualifying program or part in writing.",
+      "boolean_inputs": [
+        "commonwealthAdministered",
+        "appropriatedFunding",
+        "parentingProgramsPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthAdministered"
+          },
+          {
+            "var": "appropriatedFunding"
+          },
+          {
+            "var": "parentingProgramsPurpose"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LB",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (4)"
+    },
+    {
+      "id": "family_provider_not_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An instrument under this section is not a legislative instrument.",
+      "boolean_inputs": [
+        "designationUnderSection"
+      ],
+      "formula": {
+        "var": "designationUnderSection"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65LB",
+      "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+      "extractor_version": 5,
+      "excerpt_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (5)"
+    },
+    {
+      "id": "family_remove_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified circumstances of taking or sending a child abroad under an existing order engage subsection (1), subject to subsection (2).",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "takesOrSendsOutside",
+        "authenticatedConsentEachBeneficiary",
+        "qualifyingCourtOrder",
+        "currentOrFormerParty",
+        "actingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "authenticatedConsentEachBeneficiary"
+                },
+                {
+                  "var": "qualifyingCourtOrder"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "currentOrFormerParty"
+              },
+              {
+                "var": "actingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65Y",
+      "provision_key": "v3:cd40cebedf699bd4c4fb1186d46ee0b38cef0b57568bc0319d1a02cdf70346a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Y Obligations if certain parenting orders have been made: taking or sending a child outside Australia / subsection (1)"
+    },
+    {
+      "id": "family_remove_ordered_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires the specified belief and reasonable conduct in the circumstances as perceived.",
+      "boolean_inputs": [
+        "takesOrSendsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65Y",
+      "provision_key": "v3:cd40cebedf699bd4c4fb1186d46ee0b38cef0b57568bc0319d1a02cdf70346a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Y Obligations if certain parenting orders have been made: taking or sending a child outside Australia / subsection (2)"
+    },
+    {
+      "id": "family_retain_ordered_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The retention provision requires a covered order, a qualifying initial departure, contrary retention and the specified party connection.",
+      "boolean_inputs": [
+        "coveredOrderInForce",
+        "initialDepartureByOrForPartyWithConsentOrOrder",
+        "retainsOutsideContraryToConsentOrOrder",
+        "wasParty",
+        "retainingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredOrderInForce"
+          },
+          {
+            "var": "initialDepartureByOrForPartyWithConsentOrOrder"
+          },
+          {
+            "var": "retainsOutsideContraryToConsentOrOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "wasParty"
+              },
+              {
+                "var": "retainingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65YA",
+      "provision_key": "v3:85cd642b1fe441b279b2307e044e8d3356d54e788f8dc814771a0658248dd5cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65YA Obligations if certain parenting orders have been made: retaining a child outside Australia / subsection (1)"
+    },
+    {
+      "id": "family_retain_ordered_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception applies to retention for the stated belief where conduct is reasonable as perceived.",
+      "boolean_inputs": [
+        "retainsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65YA",
+      "provision_key": "v3:85cd642b1fe441b279b2307e044e8d3356d54e788f8dc814771a0658248dd5cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65YA Obligations if certain parenting orders have been made: retaining a child outside Australia / subsection (2)"
+    },
+    {
+      "id": "family_remove_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified taking or sending circumstances apply while covered proceedings are pending, subject to subsection (2).",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "takesOrSendsOutside",
+        "authenticatedConsentEachOtherParty",
+        "qualifyingCourtOrderAfterProceedings",
+        "party",
+        "actingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "authenticatedConsentEachOtherParty"
+                },
+                {
+                  "var": "qualifyingCourtOrderAfterProceedings"
+                }
+              ]
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "party"
+              },
+              {
+                "var": "actingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65Z",
+      "provision_key": "v3:c2704becbacbc5ac1deccc0b737541bc92340ac9ad2a3630f07d84ba44256ecc",
+      "extractor_version": 5,
+      "excerpt_sha256": "776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Z Obligations if proceedings for the making of certain parenting orders are pending: taking or sending a child outside Australia / subsection (1)"
+    },
+    {
+      "id": "family_remove_pending_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The family violence exception requires the specified belief and reasonable conduct as perceived.",
+      "boolean_inputs": [
+        "takesOrSendsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takesOrSendsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65Z",
+      "provision_key": "v3:c2704becbacbc5ac1deccc0b737541bc92340ac9ad2a3630f07d84ba44256ecc",
+      "extractor_version": 5,
+      "excerpt_sha256": "776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Z Obligations if proceedings for the making of certain parenting orders are pending: taking or sending a child outside Australia / subsection (2)"
+    },
+    {
+      "id": "family_retain_pending_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified retention circumstances apply while covered proceedings are pending.",
+      "boolean_inputs": [
+        "coveredProceedingsPending",
+        "initialDepartureByOrForPartyWithConsentOrOrder",
+        "retainsOutsideContraryToConsentOrOrder",
+        "party",
+        "retainingForOrAtRequestOfParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredProceedingsPending"
+          },
+          {
+            "var": "initialDepartureByOrForPartyWithConsentOrOrder"
+          },
+          {
+            "var": "retainsOutsideContraryToConsentOrOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "party"
+              },
+              {
+                "var": "retainingForOrAtRequestOfParty"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZAA",
+      "provision_key": "v3:72b76f7c7f314281958d0bd5c41d18804939899da331f242718c098f91fe2922",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZAA Obligations if proceedings for the making of certain parenting orders are pending: retaining a child outside Australia / subsection (1)"
+    },
+    {
+      "id": "family_retain_pending_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The family violence exception requires the specified belief and reasonable conduct as perceived.",
+      "boolean_inputs": [
+        "retainsOutside",
+        "believesNecessaryToPreventFamilyViolence",
+        "reasonableAsPerceived"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainsOutside"
+          },
+          {
+            "var": "believesNecessaryToPreventFamilyViolence"
+          },
+          {
+            "var": "reasonableAsPerceived"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65ZAA",
+      "provision_key": "v3:72b76f7c7f314281958d0bd5c41d18804939899da331f242718c098f91fe2922",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZAA Obligations if proceedings for the making of certain parenting orders are pending: retaining a child outside Australia / subsection (2)"
+    },
+    {
+      "id": "migration_incorrect_without_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For this Subdivision an incorrect answer remains incorrect even if the person did not know it was incorrect.",
+      "boolean_inputs": [
+        "answerIncorrectInFact"
+      ],
+      "formula": {
+        "var": "answerIncorrectInFact"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "100",
+      "provision_key": "v3:a2ecd33eb172cb82b66049f7eaa2a36403ebdd8115fb136363e25d6a407ab3d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 100 Incorrect answers"
+    },
+    {
+      "id": "migration_application_correct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa application form must answer all questions without incorrect answers.",
+      "boolean_inputs": [
+        "allQuestionsAnswered",
+        "noIncorrectAnswers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allQuestionsAnswered"
+          },
+          {
+            "var": "noIncorrectAnswers"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "101",
+      "provision_key": "v3:32955b1a0479d49f70c71b463e77c52be9b791af6586cbd0f0c51b50ffc10baa",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 101 Visa applications to be correct"
+    },
+    {
+      "id": "migration_passenger_correct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A passenger card must answer all questions without incorrect answers.",
+      "boolean_inputs": [
+        "allQuestionsAnswered",
+        "noIncorrectAnswers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allQuestionsAnswered"
+          },
+          {
+            "var": "noIncorrectAnswers"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "102",
+      "provision_key": "v3:ff967c3a7d5fa08ac501a4a13fe9a8a60d59e377a8305bde406add0425a45619",
+      "extractor_version": 5,
+      "excerpt_sha256": "835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 102 Passenger cards to be correct"
+    },
+    {
+      "id": "migration_bogus_document_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen must not provide or cause provision of a bogus document to a covered recipient performing a function under the Act.",
+      "boolean_inputs": [
+        "bogusDocument",
+        "coveredRecipientPerformingActFunction",
+        "provided",
+        "causedToBeProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bogusDocument"
+          },
+          {
+            "var": "coveredRecipientPerformingActFunction"
+          },
+          {
+            "or": [
+              {
+                "var": "provided"
+              },
+              {
+                "var": "causedToBeProvided"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "103",
+      "provision_key": "v3:c83ff1cdee01f84578f2710974a0d3acc13d017e27662694c834088b23a322f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 103 Bogus documents not to be given etc."
+    },
+    {
+      "id": "migration_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A change making a form or section 104 answer incorrect requires written notification of the new circumstances and correct answer as soon as practicable.",
+      "boolean_inputs": [
+        "circumstancesChanged",
+        "answerNowIncorrect",
+        "answerOnFormOrUnder104"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "circumstancesChanged"
+          },
+          {
+            "var": "answerNowIncorrect"
+          },
+          {
+            "var": "answerOnFormOrUnder104"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "104",
+      "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+      "extractor_version": 5,
+      "excerpt_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (1)"
+    },
+    {
+      "id": "migration_change_in_australia",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an applicant in Australia at grant, subsection (1) applies only to pre-grant changes.",
+      "boolean_inputs": [
+        "inAustraliaAtGrant",
+        "changeBeforeGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAustraliaAtGrant"
+          },
+          {
+            "var": "changeBeforeGrant"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "104",
+      "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+      "extractor_version": 5,
+      "excerpt_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (2)"
+    },
+    {
+      "id": "migration_change_outside",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an applicant outside Australia at grant, the window is after application and before immigration clearance.",
+      "boolean_inputs": [
+        "outsideAustraliaAtGrant",
+        "changeAfterApplication",
+        "beforeImmigrationClearance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideAustraliaAtGrant"
+          },
+          {
+            "var": "changeAfterApplication"
+          },
+          {
+            "var": "beforeImmigrationClearance"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "104",
+      "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+      "extractor_version": 5,
+      "excerpt_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (3)"
+    },
+    {
+      "id": "migration_change_after_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Grant of a visa does not displace subsection (1), subject to the timing limits.",
+      "boolean_inputs": [
+        "grantOfVisa"
+      ],
+      "formula": {
+        "var": "grantOfVisa"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "104",
+      "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+      "extractor_version": 5,
+      "excerpt_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified / subsection (4)"
+    },
+    {
+      "id": "migration_incorrect_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Awareness of an originally incorrect covered answer or information requires written notice of incorrectness and the correct answer as soon as practicable.",
+      "boolean_inputs": [
+        "becameAware",
+        "incorrectWhenProvided",
+        "coveredAnswerInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "becameAware"
+          },
+          {
+            "var": "incorrectWhenProvided"
+          },
+          {
+            "var": "coveredAnswerInformation"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "105",
+      "provision_key": "v3:df020f29a0e0a9f7721968bb81e7a4dc896d93aee1cbe5d2b3641d92672f6fea",
+      "extractor_version": 5,
+      "excerpt_sha256": "8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 105 Particulars of incorrect answers to be given / subsection (1)"
+    },
+    {
+      "id": "migration_incorrect_after_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Grant of a visa does not displace subsection (1).",
+      "boolean_inputs": [
+        "grantOfVisa"
+      ],
+      "formula": {
+        "var": "grantOfVisa"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "105",
+      "provision_key": "v3:df020f29a0e0a9f7721968bb81e7a4dc896d93aee1cbe5d2b3641d92672f6fea",
+      "extractor_version": 5,
+      "excerpt_sha256": "8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 105 Particulars of incorrect answers to be given / subsection (2)"
+    },
+    {
+      "id": "migration_other_info_no_relief",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other information available to the Minister or an officer does not remove or affect compliance duties under sections 101–105.",
+      "boolean_inputs": [
+        "ministerOrOfficerHadOrAccessedOtherInformation"
+      ],
+      "formula": {
+        "var": "ministerOrOfficerHadOrAccessedOtherInformation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "106",
+      "provision_key": "v3:c95795aca47438eaf64e297990e45efb4c5ffe67b754b732bd0cc0761f9066cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "b45256dd82a4018f4ad15c5a5b8432c7bc79571de3ebbf864b1ee10efa9b65b1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 106 Obligations to give etc. information is not affected by other sources of information"
     }
   ]
 }

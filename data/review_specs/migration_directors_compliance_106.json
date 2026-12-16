@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "106",
+  "provision_key": "v3:c95795aca47438eaf64e297990e45efb4c5ffe67b754b732bd0cc0761f9066cb",
+  "provision_sha256": "b45256dd82a4018f4ad15c5a5b8432c7bc79571de3ebbf864b1ee10efa9b65b1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "106": {
+      "start": 0,
+      "end": 421,
+      "sha256": "b45256dd82a4018f4ad15c5a5b8432c7bc79571de3ebbf864b1ee10efa9b65b1"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_other_info_no_relief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ministerOrOfficerHadOrAccessedOtherInformation"
+      ],
+      "formula": {
+        "var": "ministerOrOfficerHadOrAccessedOtherInformation"
+      },
+      "review_note": "Other information available to the Minister or an officer does not remove or affect compliance duties under sections 101–105.",
+      "passage_ids": [
+        "106"
+      ]
+    }
+  ]
+}

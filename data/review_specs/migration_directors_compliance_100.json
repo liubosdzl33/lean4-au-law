@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "100",
+  "provision_key": "v3:a2ecd33eb172cb82b66049f7eaa2a36403ebdd8115fb136363e25d6a407ab3d7",
+  "provision_sha256": "95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "100": {
+      "start": 0,
+      "end": 234,
+      "sha256": "95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_incorrect_without_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "answerIncorrectInFact"
+      ],
+      "formula": {
+        "var": "answerIncorrectInFact"
+      },
+      "review_note": "For this Subdivision an incorrect answer remains incorrect even if the person did not know it was incorrect.",
+      "passage_ids": [
+        "100"
+      ]
+    }
+  ]
+}

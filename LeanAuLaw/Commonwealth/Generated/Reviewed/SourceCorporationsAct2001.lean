@@ -4005,6 +4005,588 @@ theorem corp_receipt_whole_depends_on_giverContravenes200B :
 theorem corp_receipt_whole_rejecting_assignment :
     corp_receipt_whole false = false := rfl
 
+/- Reviewed on 2026-12-17. A proprietary company ordinarily needs at least one director ordinarily resident in Australia, subject to the CSF rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401. -/
+def corp_prop_directors_min (proprietary atLeastOneDirector atLeastOneResident : Bool) : Bool :=
+  (proprietary && atLeastOneDirector && atLeastOneResident)
+theorem corp_prop_directors_min_satisfying_assignment :
+    corp_prop_directors_min true true true = true := rfl
+theorem corp_prop_directors_min_depends_on_proprietary :
+    (corp_prop_directors_min false true true = false) ∧
+      corp_prop_directors_min true true true = true := by constructor <;> rfl
+theorem corp_prop_directors_min_depends_on_atLeastOneDirector :
+    (corp_prop_directors_min true false true = false) ∧
+      corp_prop_directors_min true true true = true := by constructor <;> rfl
+theorem corp_prop_directors_min_depends_on_atLeastOneResident :
+    (corp_prop_directors_min true true false = false) ∧
+      corp_prop_directors_min true true true = true := by constructor <;> rfl
+theorem corp_prop_directors_min_rejecting_assignment :
+    corp_prop_directors_min false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A proprietary company with CSF shareholders needs at least two directors and the specified Australian residency.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401. -/
+def corp_csf_directors_min (proprietary hasCsfShareholders atLeastTwoDirectors twoDirectors atLeastOneResident moreThanTwoDirectors residentMajority : Bool) : Bool :=
+  (proprietary && hasCsfShareholders && atLeastTwoDirectors && ((twoDirectors && atLeastOneResident) || (moreThanTwoDirectors && residentMajority)))
+theorem corp_csf_directors_min_satisfying_assignment :
+    corp_csf_directors_min true true true false false true true = true := rfl
+theorem corp_csf_directors_min_depends_on_proprietary :
+    (corp_csf_directors_min false true true false false true true = false) ∧
+      corp_csf_directors_min true true true false false true true = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_hasCsfShareholders :
+    (corp_csf_directors_min true false true false false true true = false) ∧
+      corp_csf_directors_min true true true false false true true = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_atLeastTwoDirectors :
+    (corp_csf_directors_min true true false false false true true = false) ∧
+      corp_csf_directors_min true true true false false true true = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_twoDirectors :
+    (corp_csf_directors_min true true true false true false false = false) ∧
+      corp_csf_directors_min true true true true true false false = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_atLeastOneResident :
+    (corp_csf_directors_min true true true true false false false = false) ∧
+      corp_csf_directors_min true true true true true false false = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_moreThanTwoDirectors :
+    (corp_csf_directors_min true true true false false false true = false) ∧
+      corp_csf_directors_min true true true false false true true = true := by constructor <;> rfl
+theorem corp_csf_directors_min_depends_on_residentMajority :
+    (corp_csf_directors_min true true true false false true false = false) ∧
+      corp_csf_directors_min true true true false false true true = true := by constructor <;> rfl
+theorem corp_csf_directors_min_rejecting_assignment :
+    corp_csf_directors_min false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A public company requires at least three directors excluding alternates, and at least two ordinarily resident in Australia.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401. -/
+def corp_public_directors_min (publicCompany atLeastThreeNonAlternate atLeastTwoResident : Bool) : Bool :=
+  (publicCompany && atLeastThreeNonAlternate && atLeastTwoResident)
+theorem corp_public_directors_min_satisfying_assignment :
+    corp_public_directors_min true true true = true := rfl
+theorem corp_public_directors_min_depends_on_publicCompany :
+    (corp_public_directors_min false true true = false) ∧
+      corp_public_directors_min true true true = true := by constructor <;> rfl
+theorem corp_public_directors_min_depends_on_atLeastThreeNonAlternate :
+    (corp_public_directors_min true false true = false) ∧
+      corp_public_directors_min true true true = true := by constructor <;> rfl
+theorem corp_public_directors_min_depends_on_atLeastTwoResident :
+    (corp_public_directors_min true true false = false) ∧
+      corp_public_directors_min true true true = true := by constructor <;> rfl
+theorem corp_public_directors_min_rejecting_assignment :
+    corp_public_directors_min false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Only an individual aged at least 18 may be appointed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201B Who can be a director / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 98fa0ffa40ae186bd2334d21b660f4d17885368a4a666d194deab5772ed6e810. -/
+def corp_director_age_individual (individual ageAtLeastEighteen : Bool) : Bool :=
+  (individual && ageAtLeastEighteen)
+theorem corp_director_age_individual_satisfying_assignment :
+    corp_director_age_individual true true = true := rfl
+theorem corp_director_age_individual_depends_on_individual :
+    (corp_director_age_individual false true = false) ∧
+      corp_director_age_individual true true = true := by constructor <;> rfl
+theorem corp_director_age_individual_depends_on_ageAtLeastEighteen :
+    (corp_director_age_individual true false = false) ∧
+      corp_director_age_individual true true = true := by constructor <;> rfl
+theorem corp_director_age_individual_rejecting_assignment :
+    corp_director_age_individual false false = false := rfl
+
+/- Reviewed on 2026-12-17. A disqualified person may only be appointed with the specified ASIC permission or court leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201B Who can be a director / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 98fa0ffa40ae186bd2334d21b660f4d17885368a4a666d194deab5772ed6e810. -/
+def corp_disqualified_appointment (disqualified asicPermission courtLeave : Bool) : Bool :=
+  (disqualified && (!(asicPermission || courtLeave)))
+theorem corp_disqualified_appointment_satisfying_assignment :
+    corp_disqualified_appointment true false false = true := rfl
+theorem corp_disqualified_appointment_depends_on_disqualified :
+    (corp_disqualified_appointment false false false = false) ∧
+      corp_disqualified_appointment true false false = true := by constructor <;> rfl
+theorem corp_disqualified_appointment_depends_on_asicPermission :
+    (corp_disqualified_appointment true false false = true) ∧
+      corp_disqualified_appointment true true false = false := by constructor <;> rfl
+theorem corp_disqualified_appointment_depends_on_courtLeave :
+    (corp_disqualified_appointment true false false = true) ∧
+      corp_disqualified_appointment true false true = false := by constructor <;> rfl
+theorem corp_disqualified_appointment_rejecting_assignment :
+    corp_disqualified_appointment false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A company contravenes subsection (1) if signed consent was not given before appointment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb. -/
+def corp_signed_consent_bar (appointed signedConsentBeforeAppointment : Bool) : Bool :=
+  (appointed && (!signedConsentBeforeAppointment))
+theorem corp_signed_consent_bar_satisfying_assignment :
+    corp_signed_consent_bar true false = true := rfl
+theorem corp_signed_consent_bar_depends_on_appointed :
+    (corp_signed_consent_bar false false = false) ∧
+      corp_signed_consent_bar true false = true := by constructor <;> rfl
+theorem corp_signed_consent_bar_depends_on_signedConsentBeforeAppointment :
+    (corp_signed_consent_bar true false = true) ∧
+      corp_signed_consent_bar true true = false := by constructor <;> rfl
+theorem corp_signed_consent_bar_rejecting_assignment :
+    corp_signed_consent_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must keep the consent.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb. -/
+def corp_consent_keep (consentGiven : Bool) : Bool :=
+  consentGiven
+theorem corp_consent_keep_satisfying_assignment :
+    corp_consent_keep true = true := rfl
+theorem corp_consent_keep_depends_on_consentGiven :
+    (corp_consent_keep false = false) ∧
+      corp_consent_keep true = true := by constructor <;> rfl
+theorem corp_consent_keep_rejecting_assignment :
+    corp_consent_keep false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) or (2) is of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201D Consent to act as director / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e090a973f468dc3c9f7a8d00fcfe4093d387d8d5aaffc28d9469ed1df54a0fb. -/
+def corp_consent_strict (offenceUnderOneOrTwo : Bool) : Bool :=
+  offenceUnderOneOrTwo
+theorem corp_consent_strict_satisfying_assignment :
+    corp_consent_strict true = true := rfl
+theorem corp_consent_strict_depends_on_offenceUnderOneOrTwo :
+    (corp_consent_strict false = false) ∧
+      corp_consent_strict true = true := by constructor <;> rfl
+theorem corp_consent_strict_rejecting_assignment :
+    corp_consent_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. A combined appointment resolution is void unless the meeting agrees to joint voting and no votes are cast against the resolution, subject to subsection (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46. -/
+def corp_joint_resolution_void (publicCompany generalMeeting appointsOrConfirmsMultiple jointVoteAgreed noVotesAgainst : Bool) : Bool :=
+  (publicCompany && generalMeeting && appointsOrConfirmsMultiple && (!(jointVoteAgreed && noVotesAgainst)))
+theorem corp_joint_resolution_void_satisfying_assignment :
+    corp_joint_resolution_void true true true false false = true := rfl
+theorem corp_joint_resolution_void_depends_on_publicCompany :
+    (corp_joint_resolution_void false true true false false = false) ∧
+      corp_joint_resolution_void true true true false false = true := by constructor <;> rfl
+theorem corp_joint_resolution_void_depends_on_generalMeeting :
+    (corp_joint_resolution_void true false true false false = false) ∧
+      corp_joint_resolution_void true true true false false = true := by constructor <;> rfl
+theorem corp_joint_resolution_void_depends_on_appointsOrConfirmsMultiple :
+    (corp_joint_resolution_void true true false false false = false) ∧
+      corp_joint_resolution_void true true true false false = true := by constructor <;> rfl
+theorem corp_joint_resolution_void_depends_on_jointVoteAgreed :
+    (corp_joint_resolution_void true true true false true = true) ∧
+      corp_joint_resolution_void true true true true true = false := by constructor <;> rfl
+theorem corp_joint_resolution_void_depends_on_noVotesAgainst :
+    (corp_joint_resolution_void true true true true false = true) ∧
+      corp_joint_resolution_void true true true true true = false := by constructor <;> rfl
+theorem corp_joint_resolution_void_rejecting_assignment :
+    corp_joint_resolution_void false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The section does not affect constitution amendments or qualifying ballots and polls.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46. -/
+def corp_joint_resolution_exception (constitutionAmendment ballotOrPoll electsMultiple noRequiredVoteForAnother : Bool) : Bool :=
+  (constitutionAmendment || (ballotOrPoll && electsMultiple && noRequiredVoteForAnother))
+theorem corp_joint_resolution_exception_satisfying_assignment :
+    corp_joint_resolution_exception false true true true = true := rfl
+theorem corp_joint_resolution_exception_depends_on_constitutionAmendment :
+    (corp_joint_resolution_exception false false false false = false) ∧
+      corp_joint_resolution_exception true false false false = true := by constructor <;> rfl
+theorem corp_joint_resolution_exception_depends_on_ballotOrPoll :
+    (corp_joint_resolution_exception false false true true = false) ∧
+      corp_joint_resolution_exception false true true true = true := by constructor <;> rfl
+theorem corp_joint_resolution_exception_depends_on_electsMultiple :
+    (corp_joint_resolution_exception false true false true = false) ∧
+      corp_joint_resolution_exception false true true true = true := by constructor <;> rfl
+theorem corp_joint_resolution_exception_depends_on_noRequiredVoteForAnother :
+    (corp_joint_resolution_exception false true true false = false) ∧
+      corp_joint_resolution_exception false true true true = true := by constructor <;> rfl
+theorem corp_joint_resolution_exception_rejecting_assignment :
+    corp_joint_resolution_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A required expression of preferences alone is not a required vote for another candidate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46. -/
+def corp_preference_not_required_vote (preferenceRequiredOnly : Bool) : Bool :=
+  preferenceRequiredOnly
+theorem corp_preference_not_required_vote_satisfying_assignment :
+    corp_preference_not_required_vote true = true := rfl
+theorem corp_preference_not_required_vote_depends_on_preferenceRequiredOnly :
+    (corp_preference_not_required_vote false = false) ∧
+      corp_preference_not_required_vote true = true := by constructor <;> rfl
+theorem corp_preference_not_required_vote_rejecting_assignment :
+    corp_preference_not_required_vote false = false := rfl
+
+/- Reviewed on 2026-12-17. The sole director and shareholder may appoint another director by signing the appointment record.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154. -/
+def corp_single_owner_appoint (proprietary soleDirector soleShareholder signedRecord : Bool) : Bool :=
+  (proprietary && soleDirector && soleShareholder && signedRecord)
+theorem corp_single_owner_appoint_satisfying_assignment :
+    corp_single_owner_appoint true true true true = true := rfl
+theorem corp_single_owner_appoint_depends_on_proprietary :
+    (corp_single_owner_appoint false true true true = false) ∧
+      corp_single_owner_appoint true true true true = true := by constructor <;> rfl
+theorem corp_single_owner_appoint_depends_on_soleDirector :
+    (corp_single_owner_appoint true false true true = false) ∧
+      corp_single_owner_appoint true true true true = true := by constructor <;> rfl
+theorem corp_single_owner_appoint_depends_on_soleShareholder :
+    (corp_single_owner_appoint true true false true = false) ∧
+      corp_single_owner_appoint true true true true = true := by constructor <;> rfl
+theorem corp_single_owner_appoint_depends_on_signedRecord :
+    (corp_single_owner_appoint true true true false = false) ∧
+      corp_single_owner_appoint true true true true = true := by constructor <;> rfl
+theorem corp_single_owner_appoint_rejecting_assignment :
+    corp_single_owner_appoint false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The appointed representative or trustee may appoint a director following death or mental incapacity in the specified case.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154. -/
+def corp_estate_appoint (proprietary soleDirector soleShareholder died mentallyIncapableOfManaging representativeOrTrusteeAppointed : Bool) : Bool :=
+  (proprietary && soleDirector && soleShareholder && (died || mentallyIncapableOfManaging) && representativeOrTrusteeAppointed)
+theorem corp_estate_appoint_satisfying_assignment :
+    corp_estate_appoint true true true false true true = true := rfl
+theorem corp_estate_appoint_depends_on_proprietary :
+    (corp_estate_appoint false true true false true true = false) ∧
+      corp_estate_appoint true true true false true true = true := by constructor <;> rfl
+theorem corp_estate_appoint_depends_on_soleDirector :
+    (corp_estate_appoint true false true false true true = false) ∧
+      corp_estate_appoint true true true false true true = true := by constructor <;> rfl
+theorem corp_estate_appoint_depends_on_soleShareholder :
+    (corp_estate_appoint true true false false true true = false) ∧
+      corp_estate_appoint true true true false true true = true := by constructor <;> rfl
+theorem corp_estate_appoint_depends_on_died :
+    (corp_estate_appoint true true true false false true = false) ∧
+      corp_estate_appoint true true true true false true = true := by constructor <;> rfl
+theorem corp_estate_appoint_depends_on_mentallyIncapableOfManaging :
+    (corp_estate_appoint true true true false false true = false) ∧
+      corp_estate_appoint true true true false true true = true := by constructor <;> rfl
+theorem corp_estate_appoint_depends_on_representativeOrTrusteeAppointed :
+    (corp_estate_appoint true true true false true false = false) ∧
+      corp_estate_appoint true true true false true true = true := by constructor <;> rfl
+theorem corp_estate_appoint_rejecting_assignment :
+    corp_estate_appoint false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The bankruptcy trustee may appoint a director where the specified office is vacated.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154. -/
+def corp_bankruptcy_appoint (proprietary soleDirector soleShareholder officeVacatedForBankruptcy bankruptcyTrusteeAppointed : Bool) : Bool :=
+  (proprietary && soleDirector && soleShareholder && officeVacatedForBankruptcy && bankruptcyTrusteeAppointed)
+theorem corp_bankruptcy_appoint_satisfying_assignment :
+    corp_bankruptcy_appoint true true true true true = true := rfl
+theorem corp_bankruptcy_appoint_depends_on_proprietary :
+    (corp_bankruptcy_appoint false true true true true = false) ∧
+      corp_bankruptcy_appoint true true true true true = true := by constructor <;> rfl
+theorem corp_bankruptcy_appoint_depends_on_soleDirector :
+    (corp_bankruptcy_appoint true false true true true = false) ∧
+      corp_bankruptcy_appoint true true true true true = true := by constructor <;> rfl
+theorem corp_bankruptcy_appoint_depends_on_soleShareholder :
+    (corp_bankruptcy_appoint true true false true true = false) ∧
+      corp_bankruptcy_appoint true true true true true = true := by constructor <;> rfl
+theorem corp_bankruptcy_appoint_depends_on_officeVacatedForBankruptcy :
+    (corp_bankruptcy_appoint true true true false true = false) ∧
+      corp_bankruptcy_appoint true true true true true = true := by constructor <;> rfl
+theorem corp_bankruptcy_appoint_depends_on_bankruptcyTrusteeAppointed :
+    (corp_bankruptcy_appoint true true true true false = false) ∧
+      corp_bankruptcy_appoint true true true true true = true := by constructor <;> rfl
+theorem corp_bankruptcy_appoint_rejecting_assignment :
+    corp_bankruptcy_appoint false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person with the appointment power under subsection (2) or (3) may appoint themselves.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154. -/
+def corp_self_appoint (powerUnderTwoOrThree : Bool) : Bool :=
+  powerUnderTwoOrThree
+theorem corp_self_appoint_satisfying_assignment :
+    corp_self_appoint true = true := rfl
+theorem corp_self_appoint_depends_on_powerUnderTwoOrThree :
+    (corp_self_appoint false = false) ∧
+      corp_self_appoint true = true := by constructor <;> rfl
+theorem corp_self_appoint_rejecting_assignment :
+    corp_self_appoint false = false := rfl
+
+/- Reviewed on 2026-12-17. A director appointed under these provisions holds office as if appointed in the usual way.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154. -/
+def corp_special_appointment_effect (appointedUnderTwoThreeOrFour : Bool) : Bool :=
+  appointedUnderTwoThreeOrFour
+theorem corp_special_appointment_effect_satisfying_assignment :
+    corp_special_appointment_effect true = true := rfl
+theorem corp_special_appointment_effect_depends_on_appointedUnderTwoThreeOrFour :
+    (corp_special_appointment_effect false = false) ∧
+      corp_special_appointment_effect true = true := by constructor <;> rfl
+theorem corp_special_appointment_effect_rejecting_assignment :
+    corp_special_appointment_effect false = false := rfl
+
+/- Reviewed on 2026-12-17. The replaceable rule permits a company to appoint a director by resolution at a general meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201G Company may appoint a director (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b35e8631caeb635550e33ddf4c94df25c8fa0055bb22660d0cebaf9c65af68af. -/
+def corp_general_meeting_appoint (resolutionPassedAtGeneralMeeting : Bool) : Bool :=
+  resolutionPassedAtGeneralMeeting
+theorem corp_general_meeting_appoint_satisfying_assignment :
+    corp_general_meeting_appoint true = true := rfl
+theorem corp_general_meeting_appoint_depends_on_resolutionPassedAtGeneralMeeting :
+    (corp_general_meeting_appoint false = false) ∧
+      corp_general_meeting_appoint true = true := by constructor <;> rfl
+theorem corp_general_meeting_appoint_rejecting_assignment :
+    corp_general_meeting_appoint false = false := rfl
+
+/- Reviewed on 2026-12-17. Directors may appoint a director, including to make up a quorum.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095. -/
+def corp_directors_appoint (appointedByOtherDirectors : Bool) : Bool :=
+  appointedByOtherDirectors
+theorem corp_directors_appoint_satisfying_assignment :
+    corp_directors_appoint true = true := rfl
+theorem corp_directors_appoint_depends_on_appointedByOtherDirectors :
+    (corp_directors_appoint false = false) ∧
+      corp_directors_appoint true = true := by constructor <;> rfl
+theorem corp_directors_appoint_rejecting_assignment :
+    corp_directors_appoint false = false := rfl
+
+/- Reviewed on 2026-12-17. A proprietary company must confirm the appointment by resolution within two months.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095. -/
+def corp_prop_confirm (proprietary appointedUnderThisSection : Bool) : Bool :=
+  (proprietary && appointedUnderThisSection)
+theorem corp_prop_confirm_satisfying_assignment :
+    corp_prop_confirm true true = true := rfl
+theorem corp_prop_confirm_depends_on_proprietary :
+    (corp_prop_confirm false true = false) ∧
+      corp_prop_confirm true true = true := by constructor <;> rfl
+theorem corp_prop_confirm_depends_on_appointedUnderThisSection :
+    (corp_prop_confirm true false = false) ∧
+      corp_prop_confirm true true = true := by constructor <;> rfl
+theorem corp_prop_confirm_rejecting_assignment :
+    corp_prop_confirm false false = false := rfl
+
+/- Reviewed on 2026-12-17. Without timely confirmation the appointee ceases at the end of the two months.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095. -/
+def corp_prop_cease (proprietary appointedUnderThisSection twoMonthsEnded confirmedWithinTwoMonths : Bool) : Bool :=
+  (proprietary && appointedUnderThisSection && twoMonthsEnded && (!confirmedWithinTwoMonths))
+theorem corp_prop_cease_satisfying_assignment :
+    corp_prop_cease true true true false = true := rfl
+theorem corp_prop_cease_depends_on_proprietary :
+    (corp_prop_cease false true true false = false) ∧
+      corp_prop_cease true true true false = true := by constructor <;> rfl
+theorem corp_prop_cease_depends_on_appointedUnderThisSection :
+    (corp_prop_cease true false true false = false) ∧
+      corp_prop_cease true true true false = true := by constructor <;> rfl
+theorem corp_prop_cease_depends_on_twoMonthsEnded :
+    (corp_prop_cease true true false false = false) ∧
+      corp_prop_cease true true true false = true := by constructor <;> rfl
+theorem corp_prop_cease_depends_on_confirmedWithinTwoMonths :
+    (corp_prop_cease true true true false = true) ∧
+      corp_prop_cease true true true true = false := by constructor <;> rfl
+theorem corp_prop_cease_rejecting_assignment :
+    corp_prop_cease false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A public company must confirm by resolution at its next AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095. -/
+def corp_public_confirm (publicCompany appointedByOtherDirectors : Bool) : Bool :=
+  (publicCompany && appointedByOtherDirectors)
+theorem corp_public_confirm_satisfying_assignment :
+    corp_public_confirm true true = true := rfl
+theorem corp_public_confirm_depends_on_publicCompany :
+    (corp_public_confirm false true = false) ∧
+      corp_public_confirm true true = true := by constructor <;> rfl
+theorem corp_public_confirm_depends_on_appointedByOtherDirectors :
+    (corp_public_confirm true false = false) ∧
+      corp_public_confirm true true = true := by constructor <;> rfl
+theorem corp_public_confirm_rejecting_assignment :
+    corp_public_confirm false false = false := rfl
+
+/- Reviewed on 2026-12-17. Absent confirmation, the appointee ceases at the end of the next AGM.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095. -/
+def corp_public_cease (publicCompany appointedByOtherDirectors nextAgmEnded confirmedAtNextAgm : Bool) : Bool :=
+  (publicCompany && appointedByOtherDirectors && nextAgmEnded && (!confirmedAtNextAgm))
+theorem corp_public_cease_satisfying_assignment :
+    corp_public_cease true true true false = true := rfl
+theorem corp_public_cease_depends_on_publicCompany :
+    (corp_public_cease false true true false = false) ∧
+      corp_public_cease true true true false = true := by constructor <;> rfl
+theorem corp_public_cease_depends_on_appointedByOtherDirectors :
+    (corp_public_cease true false true false = false) ∧
+      corp_public_cease true true true false = true := by constructor <;> rfl
+theorem corp_public_cease_depends_on_nextAgmEnded :
+    (corp_public_cease true true false false = false) ∧
+      corp_public_cease true true true false = true := by constructor <;> rfl
+theorem corp_public_cease_depends_on_confirmedAtNextAgm :
+    (corp_public_cease true true true false = true) ∧
+      corp_public_cease true true true true = false := by constructor <;> rfl
+theorem corp_public_cease_rejecting_assignment :
+    corp_public_cease false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The directors may appoint one or more of themselves as managing director on terms and for a period they determine.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201J Appointment of managing directors (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f59219edb0bdbb2e0b768d1059f1e89b5679acd3ed11d1e383f91415d3e21270. -/
+def corp_managing_appoint (directorsAppointOneOrMoreOfThemselves : Bool) : Bool :=
+  directorsAppointOneOrMoreOfThemselves
+theorem corp_managing_appoint_satisfying_assignment :
+    corp_managing_appoint true = true := rfl
+theorem corp_managing_appoint_depends_on_directorsAppointOneOrMoreOfThemselves :
+    (corp_managing_appoint false = false) ∧
+      corp_managing_appoint true = true := by constructor <;> rfl
+theorem corp_managing_appoint_rejecting_assignment :
+    corp_managing_appoint false = false := rfl
+
+/- Reviewed on 2026-12-17. With the other directors’ approval a director may appoint an alternate for a specified period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86. -/
+def corp_alternate_appoint (otherDirectorsApprove directorAppoints periodSpecified : Bool) : Bool :=
+  (otherDirectorsApprove && directorAppoints && periodSpecified)
+theorem corp_alternate_appoint_satisfying_assignment :
+    corp_alternate_appoint true true true = true := rfl
+theorem corp_alternate_appoint_depends_on_otherDirectorsApprove :
+    (corp_alternate_appoint false true true = false) ∧
+      corp_alternate_appoint true true true = true := by constructor <;> rfl
+theorem corp_alternate_appoint_depends_on_directorAppoints :
+    (corp_alternate_appoint true false true = false) ∧
+      corp_alternate_appoint true true true = true := by constructor <;> rfl
+theorem corp_alternate_appoint_depends_on_periodSpecified :
+    (corp_alternate_appoint true true false = false) ∧
+      corp_alternate_appoint true true true = true := by constructor <;> rfl
+theorem corp_alternate_appoint_rejecting_assignment :
+    corp_alternate_appoint false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must give the alternate meeting notices when requested by the appointing director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86. -/
+def corp_alternate_notice (appointingDirectorRequestsNotice : Bool) : Bool :=
+  appointingDirectorRequestsNotice
+theorem corp_alternate_notice_satisfying_assignment :
+    corp_alternate_notice true = true := rfl
+theorem corp_alternate_notice_depends_on_appointingDirectorRequestsNotice :
+    (corp_alternate_notice false = false) ∧
+      corp_alternate_notice true = true := by constructor <;> rfl
+theorem corp_alternate_notice_rejecting_assignment :
+    corp_alternate_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. The exercise is as effective as exercise by the appointing director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86. -/
+def corp_alternate_effect (alternateExercisesDirectorPowers : Bool) : Bool :=
+  alternateExercisesDirectorPowers
+theorem corp_alternate_effect_satisfying_assignment :
+    corp_alternate_effect true = true := rfl
+theorem corp_alternate_effect_depends_on_alternateExercisesDirectorPowers :
+    (corp_alternate_effect false = false) ∧
+      corp_alternate_effect true = true := by constructor <;> rfl
+theorem corp_alternate_effect_rejecting_assignment :
+    corp_alternate_effect false = false := rfl
+
+/- Reviewed on 2026-12-17. The appointing director may terminate the appointment at any time.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86. -/
+def corp_alternate_terminate (appointingDirectorTerminates : Bool) : Bool :=
+  appointingDirectorTerminates
+theorem corp_alternate_terminate_satisfying_assignment :
+    corp_alternate_terminate true = true := rfl
+theorem corp_alternate_terminate_depends_on_appointingDirectorTerminates :
+    (corp_alternate_terminate false = false) ∧
+      corp_alternate_terminate true = true := by constructor <;> rfl
+theorem corp_alternate_terminate_rejecting_assignment :
+    corp_alternate_terminate false = false := rfl
+
+/- Reviewed on 2026-12-17. Appointment or termination must be in writing and a copy given to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201K Alternate directors (replaceable rule—see section 135) / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 38f54968e6f277ad5ec6788f80acbd171ed7de0a0fd1113266b020bda202ea86. -/
+def corp_alternate_write (appointmentOrTermination : Bool) : Bool :=
+  appointmentOrTermination
+theorem corp_alternate_write_satisfying_assignment :
+    corp_alternate_write true = true := rfl
+theorem corp_alternate_write_depends_on_appointmentOrTermination :
+    (corp_alternate_write false = false) ∧
+      corp_alternate_write true = true := by constructor <;> rfl
+theorem corp_alternate_write_rejecting_assignment :
+    corp_alternate_write false = false := rfl
+
+/- Reviewed on 2026-12-17. An act remains effective despite invalid appointment or continuance for the specified noncompliance.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201M Effectiveness of acts by directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b. -/
+def corp_director_act_effect (actByDirector invalidAppointmentForConstitutionOrActBreach : Bool) : Bool :=
+  (actByDirector && invalidAppointmentForConstitutionOrActBreach)
+theorem corp_director_act_effect_satisfying_assignment :
+    corp_director_act_effect true true = true := rfl
+theorem corp_director_act_effect_depends_on_actByDirector :
+    (corp_director_act_effect false true = false) ∧
+      corp_director_act_effect true true = true := by constructor <;> rfl
+theorem corp_director_act_effect_depends_on_invalidAppointmentForConstitutionOrActBreach :
+    (corp_director_act_effect true false = false) ∧
+      corp_director_act_effect true true = true := by constructor <;> rfl
+theorem corp_director_act_effect_rejecting_assignment :
+    corp_director_act_effect false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not determine whether the act binds the company or makes it liable to another person.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201M Effectiveness of acts by directors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 244d691bdc3bf040300651ce9636a664071982dc6e55b3d234fe0022781aec6b. -/
+def corp_act_binding_reserved (questionBindingOrLiability : Bool) : Bool :=
+  questionBindingOrLiability
+theorem corp_act_binding_reserved_satisfying_assignment :
+    corp_act_binding_reserved true = true := rfl
+theorem corp_act_binding_reserved_depends_on_questionBindingOrLiability :
+    (corp_act_binding_reserved false = false) ∧
+      corp_act_binding_reserved true = true := by constructor <;> rfl
+theorem corp_act_binding_reserved_rejecting_assignment :
+    corp_act_binding_reserved false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -6488,5 +7070,365 @@ theorem corp_receipt_whole_input_assignments_are_distinct : (booleanAssignments 
 theorem corp_receipt_whole_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_receipt_whole_truth_table_true_count : booleanTrueCount corp_receipt_whole_truth_table = 1 := by decide
 theorem corp_receipt_whole_truth_table_false_count : booleanFalseCount corp_receipt_whole_truth_table = 1 := by decide
+
+def corp_prop_directors_min_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietary, atLeastOneDirector, atLeastOneResident] =>
+        corp_prop_directors_min proprietary atLeastOneDirector atLeastOneResident
+    | _ => false)
+theorem corp_prop_directors_min_truth_table_row_count : corp_prop_directors_min_truth_table.length = 8 := by simp [corp_prop_directors_min_truth_table, booleanAssignments_length]
+theorem corp_prop_directors_min_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_prop_directors_min_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_prop_directors_min_truth_table_true_count : booleanTrueCount corp_prop_directors_min_truth_table = 1 := by decide
+theorem corp_prop_directors_min_truth_table_false_count : booleanFalseCount corp_prop_directors_min_truth_table = 7 := by decide
+
+def corp_csf_directors_min_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [proprietary, hasCsfShareholders, atLeastTwoDirectors, twoDirectors, atLeastOneResident, moreThanTwoDirectors, residentMajority] =>
+        corp_csf_directors_min proprietary hasCsfShareholders atLeastTwoDirectors twoDirectors atLeastOneResident moreThanTwoDirectors residentMajority
+    | _ => false)
+theorem corp_csf_directors_min_truth_table_row_count : corp_csf_directors_min_truth_table.length = 128 := by simp [corp_csf_directors_min_truth_table, booleanAssignments_length]
+theorem corp_csf_directors_min_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_csf_directors_min_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_csf_directors_min_truth_table_true_count : booleanTrueCount corp_csf_directors_min_truth_table = 7 := by decide
+theorem corp_csf_directors_min_truth_table_false_count : booleanFalseCount corp_csf_directors_min_truth_table = 121 := by decide
+
+def corp_public_directors_min_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, atLeastThreeNonAlternate, atLeastTwoResident] =>
+        corp_public_directors_min publicCompany atLeastThreeNonAlternate atLeastTwoResident
+    | _ => false)
+theorem corp_public_directors_min_truth_table_row_count : corp_public_directors_min_truth_table.length = 8 := by simp [corp_public_directors_min_truth_table, booleanAssignments_length]
+theorem corp_public_directors_min_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_public_directors_min_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_public_directors_min_truth_table_true_count : booleanTrueCount corp_public_directors_min_truth_table = 1 := by decide
+theorem corp_public_directors_min_truth_table_false_count : booleanFalseCount corp_public_directors_min_truth_table = 7 := by decide
+
+def corp_director_age_individual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individual, ageAtLeastEighteen] =>
+        corp_director_age_individual individual ageAtLeastEighteen
+    | _ => false)
+theorem corp_director_age_individual_truth_table_row_count : corp_director_age_individual_truth_table.length = 4 := by simp [corp_director_age_individual_truth_table, booleanAssignments_length]
+theorem corp_director_age_individual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_director_age_individual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_director_age_individual_truth_table_true_count : booleanTrueCount corp_director_age_individual_truth_table = 1 := by decide
+theorem corp_director_age_individual_truth_table_false_count : booleanFalseCount corp_director_age_individual_truth_table = 3 := by decide
+
+def corp_disqualified_appointment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disqualified, asicPermission, courtLeave] =>
+        corp_disqualified_appointment disqualified asicPermission courtLeave
+    | _ => false)
+theorem corp_disqualified_appointment_truth_table_row_count : corp_disqualified_appointment_truth_table.length = 8 := by simp [corp_disqualified_appointment_truth_table, booleanAssignments_length]
+theorem corp_disqualified_appointment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disqualified_appointment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disqualified_appointment_truth_table_true_count : booleanTrueCount corp_disqualified_appointment_truth_table = 1 := by decide
+theorem corp_disqualified_appointment_truth_table_false_count : booleanFalseCount corp_disqualified_appointment_truth_table = 7 := by decide
+
+def corp_signed_consent_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointed, signedConsentBeforeAppointment] =>
+        corp_signed_consent_bar appointed signedConsentBeforeAppointment
+    | _ => false)
+theorem corp_signed_consent_bar_truth_table_row_count : corp_signed_consent_bar_truth_table.length = 4 := by simp [corp_signed_consent_bar_truth_table, booleanAssignments_length]
+theorem corp_signed_consent_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_signed_consent_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_signed_consent_bar_truth_table_true_count : booleanTrueCount corp_signed_consent_bar_truth_table = 1 := by decide
+theorem corp_signed_consent_bar_truth_table_false_count : booleanFalseCount corp_signed_consent_bar_truth_table = 3 := by decide
+
+def corp_consent_keep_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consentGiven] =>
+        corp_consent_keep consentGiven
+    | _ => false)
+theorem corp_consent_keep_truth_table_row_count : corp_consent_keep_truth_table.length = 2 := by simp [corp_consent_keep_truth_table, booleanAssignments_length]
+theorem corp_consent_keep_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_consent_keep_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_consent_keep_truth_table_true_count : booleanTrueCount corp_consent_keep_truth_table = 1 := by decide
+theorem corp_consent_keep_truth_table_false_count : booleanFalseCount corp_consent_keep_truth_table = 1 := by decide
+
+def corp_consent_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnderOneOrTwo] =>
+        corp_consent_strict offenceUnderOneOrTwo
+    | _ => false)
+theorem corp_consent_strict_truth_table_row_count : corp_consent_strict_truth_table.length = 2 := by simp [corp_consent_strict_truth_table, booleanAssignments_length]
+theorem corp_consent_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_consent_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_consent_strict_truth_table_true_count : booleanTrueCount corp_consent_strict_truth_table = 1 := by decide
+theorem corp_consent_strict_truth_table_false_count : booleanFalseCount corp_consent_strict_truth_table = 1 := by decide
+
+def corp_joint_resolution_void_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [publicCompany, generalMeeting, appointsOrConfirmsMultiple, jointVoteAgreed, noVotesAgainst] =>
+        corp_joint_resolution_void publicCompany generalMeeting appointsOrConfirmsMultiple jointVoteAgreed noVotesAgainst
+    | _ => false)
+theorem corp_joint_resolution_void_truth_table_row_count : corp_joint_resolution_void_truth_table.length = 32 := by simp [corp_joint_resolution_void_truth_table, booleanAssignments_length]
+theorem corp_joint_resolution_void_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_joint_resolution_void_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_joint_resolution_void_truth_table_true_count : booleanTrueCount corp_joint_resolution_void_truth_table = 3 := by decide
+theorem corp_joint_resolution_void_truth_table_false_count : booleanFalseCount corp_joint_resolution_void_truth_table = 29 := by decide
+
+def corp_joint_resolution_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [constitutionAmendment, ballotOrPoll, electsMultiple, noRequiredVoteForAnother] =>
+        corp_joint_resolution_exception constitutionAmendment ballotOrPoll electsMultiple noRequiredVoteForAnother
+    | _ => false)
+theorem corp_joint_resolution_exception_truth_table_row_count : corp_joint_resolution_exception_truth_table.length = 16 := by simp [corp_joint_resolution_exception_truth_table, booleanAssignments_length]
+theorem corp_joint_resolution_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_joint_resolution_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_joint_resolution_exception_truth_table_true_count : booleanTrueCount corp_joint_resolution_exception_truth_table = 9 := by decide
+theorem corp_joint_resolution_exception_truth_table_false_count : booleanFalseCount corp_joint_resolution_exception_truth_table = 7 := by decide
+
+def corp_preference_not_required_vote_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [preferenceRequiredOnly] =>
+        corp_preference_not_required_vote preferenceRequiredOnly
+    | _ => false)
+theorem corp_preference_not_required_vote_truth_table_row_count : corp_preference_not_required_vote_truth_table.length = 2 := by simp [corp_preference_not_required_vote_truth_table, booleanAssignments_length]
+theorem corp_preference_not_required_vote_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_preference_not_required_vote_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_preference_not_required_vote_truth_table_true_count : booleanTrueCount corp_preference_not_required_vote_truth_table = 1 := by decide
+theorem corp_preference_not_required_vote_truth_table_false_count : booleanFalseCount corp_preference_not_required_vote_truth_table = 1 := by decide
+
+def corp_single_owner_appoint_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proprietary, soleDirector, soleShareholder, signedRecord] =>
+        corp_single_owner_appoint proprietary soleDirector soleShareholder signedRecord
+    | _ => false)
+theorem corp_single_owner_appoint_truth_table_row_count : corp_single_owner_appoint_truth_table.length = 16 := by simp [corp_single_owner_appoint_truth_table, booleanAssignments_length]
+theorem corp_single_owner_appoint_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_single_owner_appoint_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_single_owner_appoint_truth_table_true_count : booleanTrueCount corp_single_owner_appoint_truth_table = 1 := by decide
+theorem corp_single_owner_appoint_truth_table_false_count : booleanFalseCount corp_single_owner_appoint_truth_table = 15 := by decide
+
+def corp_estate_appoint_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [proprietary, soleDirector, soleShareholder, died, mentallyIncapableOfManaging, representativeOrTrusteeAppointed] =>
+        corp_estate_appoint proprietary soleDirector soleShareholder died mentallyIncapableOfManaging representativeOrTrusteeAppointed
+    | _ => false)
+theorem corp_estate_appoint_truth_table_row_count : corp_estate_appoint_truth_table.length = 64 := by simp [corp_estate_appoint_truth_table, booleanAssignments_length]
+theorem corp_estate_appoint_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_estate_appoint_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_estate_appoint_truth_table_true_count : booleanTrueCount corp_estate_appoint_truth_table = 3 := by decide
+theorem corp_estate_appoint_truth_table_false_count : booleanFalseCount corp_estate_appoint_truth_table = 61 := by decide
+
+def corp_bankruptcy_appoint_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [proprietary, soleDirector, soleShareholder, officeVacatedForBankruptcy, bankruptcyTrusteeAppointed] =>
+        corp_bankruptcy_appoint proprietary soleDirector soleShareholder officeVacatedForBankruptcy bankruptcyTrusteeAppointed
+    | _ => false)
+theorem corp_bankruptcy_appoint_truth_table_row_count : corp_bankruptcy_appoint_truth_table.length = 32 := by simp [corp_bankruptcy_appoint_truth_table, booleanAssignments_length]
+theorem corp_bankruptcy_appoint_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_bankruptcy_appoint_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_bankruptcy_appoint_truth_table_true_count : booleanTrueCount corp_bankruptcy_appoint_truth_table = 1 := by decide
+theorem corp_bankruptcy_appoint_truth_table_false_count : booleanFalseCount corp_bankruptcy_appoint_truth_table = 31 := by decide
+
+def corp_self_appoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerUnderTwoOrThree] =>
+        corp_self_appoint powerUnderTwoOrThree
+    | _ => false)
+theorem corp_self_appoint_truth_table_row_count : corp_self_appoint_truth_table.length = 2 := by simp [corp_self_appoint_truth_table, booleanAssignments_length]
+theorem corp_self_appoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_self_appoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_self_appoint_truth_table_true_count : booleanTrueCount corp_self_appoint_truth_table = 1 := by decide
+theorem corp_self_appoint_truth_table_false_count : booleanFalseCount corp_self_appoint_truth_table = 1 := by decide
+
+def corp_special_appointment_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedUnderTwoThreeOrFour] =>
+        corp_special_appointment_effect appointedUnderTwoThreeOrFour
+    | _ => false)
+theorem corp_special_appointment_effect_truth_table_row_count : corp_special_appointment_effect_truth_table.length = 2 := by simp [corp_special_appointment_effect_truth_table, booleanAssignments_length]
+theorem corp_special_appointment_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_special_appointment_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_special_appointment_effect_truth_table_true_count : booleanTrueCount corp_special_appointment_effect_truth_table = 1 := by decide
+theorem corp_special_appointment_effect_truth_table_false_count : booleanFalseCount corp_special_appointment_effect_truth_table = 1 := by decide
+
+def corp_general_meeting_appoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [resolutionPassedAtGeneralMeeting] =>
+        corp_general_meeting_appoint resolutionPassedAtGeneralMeeting
+    | _ => false)
+theorem corp_general_meeting_appoint_truth_table_row_count : corp_general_meeting_appoint_truth_table.length = 2 := by simp [corp_general_meeting_appoint_truth_table, booleanAssignments_length]
+theorem corp_general_meeting_appoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_general_meeting_appoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_general_meeting_appoint_truth_table_true_count : booleanTrueCount corp_general_meeting_appoint_truth_table = 1 := by decide
+theorem corp_general_meeting_appoint_truth_table_false_count : booleanFalseCount corp_general_meeting_appoint_truth_table = 1 := by decide
+
+def corp_directors_appoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedByOtherDirectors] =>
+        corp_directors_appoint appointedByOtherDirectors
+    | _ => false)
+theorem corp_directors_appoint_truth_table_row_count : corp_directors_appoint_truth_table.length = 2 := by simp [corp_directors_appoint_truth_table, booleanAssignments_length]
+theorem corp_directors_appoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_directors_appoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_directors_appoint_truth_table_true_count : booleanTrueCount corp_directors_appoint_truth_table = 1 := by decide
+theorem corp_directors_appoint_truth_table_false_count : booleanFalseCount corp_directors_appoint_truth_table = 1 := by decide
+
+def corp_prop_confirm_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proprietary, appointedUnderThisSection] =>
+        corp_prop_confirm proprietary appointedUnderThisSection
+    | _ => false)
+theorem corp_prop_confirm_truth_table_row_count : corp_prop_confirm_truth_table.length = 4 := by simp [corp_prop_confirm_truth_table, booleanAssignments_length]
+theorem corp_prop_confirm_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_prop_confirm_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_prop_confirm_truth_table_true_count : booleanTrueCount corp_prop_confirm_truth_table = 1 := by decide
+theorem corp_prop_confirm_truth_table_false_count : booleanFalseCount corp_prop_confirm_truth_table = 3 := by decide
+
+def corp_prop_cease_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proprietary, appointedUnderThisSection, twoMonthsEnded, confirmedWithinTwoMonths] =>
+        corp_prop_cease proprietary appointedUnderThisSection twoMonthsEnded confirmedWithinTwoMonths
+    | _ => false)
+theorem corp_prop_cease_truth_table_row_count : corp_prop_cease_truth_table.length = 16 := by simp [corp_prop_cease_truth_table, booleanAssignments_length]
+theorem corp_prop_cease_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_prop_cease_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_prop_cease_truth_table_true_count : booleanTrueCount corp_prop_cease_truth_table = 1 := by decide
+theorem corp_prop_cease_truth_table_false_count : booleanFalseCount corp_prop_cease_truth_table = 15 := by decide
+
+def corp_public_confirm_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [publicCompany, appointedByOtherDirectors] =>
+        corp_public_confirm publicCompany appointedByOtherDirectors
+    | _ => false)
+theorem corp_public_confirm_truth_table_row_count : corp_public_confirm_truth_table.length = 4 := by simp [corp_public_confirm_truth_table, booleanAssignments_length]
+theorem corp_public_confirm_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_public_confirm_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_public_confirm_truth_table_true_count : booleanTrueCount corp_public_confirm_truth_table = 1 := by decide
+theorem corp_public_confirm_truth_table_false_count : booleanFalseCount corp_public_confirm_truth_table = 3 := by decide
+
+def corp_public_cease_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [publicCompany, appointedByOtherDirectors, nextAgmEnded, confirmedAtNextAgm] =>
+        corp_public_cease publicCompany appointedByOtherDirectors nextAgmEnded confirmedAtNextAgm
+    | _ => false)
+theorem corp_public_cease_truth_table_row_count : corp_public_cease_truth_table.length = 16 := by simp [corp_public_cease_truth_table, booleanAssignments_length]
+theorem corp_public_cease_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_public_cease_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_public_cease_truth_table_true_count : booleanTrueCount corp_public_cease_truth_table = 1 := by decide
+theorem corp_public_cease_truth_table_false_count : booleanFalseCount corp_public_cease_truth_table = 15 := by decide
+
+def corp_managing_appoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directorsAppointOneOrMoreOfThemselves] =>
+        corp_managing_appoint directorsAppointOneOrMoreOfThemselves
+    | _ => false)
+theorem corp_managing_appoint_truth_table_row_count : corp_managing_appoint_truth_table.length = 2 := by simp [corp_managing_appoint_truth_table, booleanAssignments_length]
+theorem corp_managing_appoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_managing_appoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_managing_appoint_truth_table_true_count : booleanTrueCount corp_managing_appoint_truth_table = 1 := by decide
+theorem corp_managing_appoint_truth_table_false_count : booleanFalseCount corp_managing_appoint_truth_table = 1 := by decide
+
+def corp_alternate_appoint_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherDirectorsApprove, directorAppoints, periodSpecified] =>
+        corp_alternate_appoint otherDirectorsApprove directorAppoints periodSpecified
+    | _ => false)
+theorem corp_alternate_appoint_truth_table_row_count : corp_alternate_appoint_truth_table.length = 8 := by simp [corp_alternate_appoint_truth_table, booleanAssignments_length]
+theorem corp_alternate_appoint_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_alternate_appoint_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_alternate_appoint_truth_table_true_count : booleanTrueCount corp_alternate_appoint_truth_table = 1 := by decide
+theorem corp_alternate_appoint_truth_table_false_count : booleanFalseCount corp_alternate_appoint_truth_table = 7 := by decide
+
+def corp_alternate_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointingDirectorRequestsNotice] =>
+        corp_alternate_notice appointingDirectorRequestsNotice
+    | _ => false)
+theorem corp_alternate_notice_truth_table_row_count : corp_alternate_notice_truth_table.length = 2 := by simp [corp_alternate_notice_truth_table, booleanAssignments_length]
+theorem corp_alternate_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_alternate_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_alternate_notice_truth_table_true_count : booleanTrueCount corp_alternate_notice_truth_table = 1 := by decide
+theorem corp_alternate_notice_truth_table_false_count : booleanFalseCount corp_alternate_notice_truth_table = 1 := by decide
+
+def corp_alternate_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [alternateExercisesDirectorPowers] =>
+        corp_alternate_effect alternateExercisesDirectorPowers
+    | _ => false)
+theorem corp_alternate_effect_truth_table_row_count : corp_alternate_effect_truth_table.length = 2 := by simp [corp_alternate_effect_truth_table, booleanAssignments_length]
+theorem corp_alternate_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_alternate_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_alternate_effect_truth_table_true_count : booleanTrueCount corp_alternate_effect_truth_table = 1 := by decide
+theorem corp_alternate_effect_truth_table_false_count : booleanFalseCount corp_alternate_effect_truth_table = 1 := by decide
+
+def corp_alternate_terminate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointingDirectorTerminates] =>
+        corp_alternate_terminate appointingDirectorTerminates
+    | _ => false)
+theorem corp_alternate_terminate_truth_table_row_count : corp_alternate_terminate_truth_table.length = 2 := by simp [corp_alternate_terminate_truth_table, booleanAssignments_length]
+theorem corp_alternate_terminate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_alternate_terminate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_alternate_terminate_truth_table_true_count : booleanTrueCount corp_alternate_terminate_truth_table = 1 := by decide
+theorem corp_alternate_terminate_truth_table_false_count : booleanFalseCount corp_alternate_terminate_truth_table = 1 := by decide
+
+def corp_alternate_write_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointmentOrTermination] =>
+        corp_alternate_write appointmentOrTermination
+    | _ => false)
+theorem corp_alternate_write_truth_table_row_count : corp_alternate_write_truth_table.length = 2 := by simp [corp_alternate_write_truth_table, booleanAssignments_length]
+theorem corp_alternate_write_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_alternate_write_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_alternate_write_truth_table_true_count : booleanTrueCount corp_alternate_write_truth_table = 1 := by decide
+theorem corp_alternate_write_truth_table_false_count : booleanFalseCount corp_alternate_write_truth_table = 1 := by decide
+
+def corp_director_act_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actByDirector, invalidAppointmentForConstitutionOrActBreach] =>
+        corp_director_act_effect actByDirector invalidAppointmentForConstitutionOrActBreach
+    | _ => false)
+theorem corp_director_act_effect_truth_table_row_count : corp_director_act_effect_truth_table.length = 4 := by simp [corp_director_act_effect_truth_table, booleanAssignments_length]
+theorem corp_director_act_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_director_act_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_director_act_effect_truth_table_true_count : booleanTrueCount corp_director_act_effect_truth_table = 1 := by decide
+theorem corp_director_act_effect_truth_table_false_count : booleanFalseCount corp_director_act_effect_truth_table = 3 := by decide
+
+def corp_act_binding_reserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [questionBindingOrLiability] =>
+        corp_act_binding_reserved questionBindingOrLiability
+    | _ => false)
+theorem corp_act_binding_reserved_truth_table_row_count : corp_act_binding_reserved_truth_table.length = 2 := by simp [corp_act_binding_reserved_truth_table, booleanAssignments_length]
+theorem corp_act_binding_reserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_act_binding_reserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_act_binding_reserved_truth_table_true_count : booleanTrueCount corp_act_binding_reserved_truth_table = 1 := by decide
+theorem corp_act_binding_reserved_truth_table_false_count : booleanFalseCount corp_act_binding_reserved_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,33 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201G",
+  "provision_key": "v3:d7188a274f2aac9fa6031c86f16ce24058ab6e47a62fe0968cc348b71d662d64",
+  "provision_sha256": "b35e8631caeb635550e33ddf4c94df25c8fa0055bb22660d0cebaf9c65af68af",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201G": {
+      "start": 0,
+      "end": 156,
+      "sha256": "b35e8631caeb635550e33ddf4c94df25c8fa0055bb22660d0cebaf9c65af68af"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_general_meeting_appoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "resolutionPassedAtGeneralMeeting"
+      ],
+      "formula": {
+        "var": "resolutionPassedAtGeneralMeeting"
+      },
+      "review_note": "The replaceable rule permits a company to appoint a director by resolution at a general meeting.",
+      "passage_ids": [
+        "201G"
+      ]
+    }
+  ]
+}

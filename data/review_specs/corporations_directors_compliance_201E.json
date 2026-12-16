@@ -1,0 +1,124 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "201E",
+  "provision_key": "v3:c5f9e595e58e458807376b6c6f1699dd5332a93c24e49b76bedc10aa8e08fd3e",
+  "provision_sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "201E": {
+      "start": 0,
+      "end": 868,
+      "sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46"
+    },
+    "201E(1)": {
+      "start": 67,
+      "end": 357,
+      "sha256": "bafa4981ccc7772e5fc54a458cea4d97ebb8f0afb644c344ef716e0d3da78617"
+    },
+    "201E(2)": {
+      "start": 357,
+      "end": 639,
+      "sha256": "49c1fa60f023822d8d30961fa868dfc52f7e12aa1563a581fb7bcbfcf39ab023"
+    },
+    "201E(3)": {
+      "start": 639,
+      "end": 868,
+      "sha256": "7f727a2729637eb1cba330803f40f8365040147bba3bb2e80fafae1674e9081f"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_joint_resolution_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicCompany",
+        "generalMeeting",
+        "appointsOrConfirmsMultiple",
+        "jointVoteAgreed",
+        "noVotesAgainst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "generalMeeting"
+          },
+          {
+            "var": "appointsOrConfirmsMultiple"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "jointVoteAgreed"
+                },
+                {
+                  "var": "noVotesAgainst"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A combined appointment resolution is void unless the meeting agrees to joint voting and no votes are cast against the resolution, subject to subsection (2).",
+      "passage_ids": [
+        "201E(1)"
+      ]
+    },
+    {
+      "id": "corp_joint_resolution_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "constitutionAmendment",
+        "ballotOrPoll",
+        "electsMultiple",
+        "noRequiredVoteForAnother"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "constitutionAmendment"
+          },
+          {
+            "and": [
+              {
+                "var": "ballotOrPoll"
+              },
+              {
+                "var": "electsMultiple"
+              },
+              {
+                "var": "noRequiredVoteForAnother"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The section does not affect constitution amendments or qualifying ballots and polls.",
+      "passage_ids": [
+        "201E(2)"
+      ]
+    },
+    {
+      "id": "corp_preference_not_required_vote",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "preferenceRequiredOnly"
+      ],
+      "formula": {
+        "var": "preferenceRequiredOnly"
+      },
+      "review_note": "A required expression of preferences alone is not a required vote for another candidate.",
+      "passage_ids": [
+        "201E(3)"
+      ]
+    }
+  ]
+}

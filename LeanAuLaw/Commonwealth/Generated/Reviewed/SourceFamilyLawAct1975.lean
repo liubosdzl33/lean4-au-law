@@ -1708,6 +1708,357 @@ theorem family_paramount_consideration_depends_on_decidingWhetherToMakeConsultan
 theorem family_paramount_consideration_rejecting_assignment :
     family_paramount_consideration false = false := rfl
 
+/- Reviewed on 2026-12-17. In parenting proceedings the court may direct a party to attend a post-separation parenting program.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576. -/
+def family_program_order (parentingProceedings partyToProceedings : Bool) : Bool :=
+  (parentingProceedings && partyToProceedings)
+theorem family_program_order_satisfying_assignment :
+    family_program_order true true = true := rfl
+theorem family_program_order_depends_on_parentingProceedings :
+    (family_program_order false true = false) ∧
+      family_program_order true true = true := by constructor <;> rfl
+theorem family_program_order_depends_on_partyToProceedings :
+    (family_program_order true false = false) ∧
+      family_program_order true true = true := by constructor <;> rfl
+theorem family_program_order_rejecting_assignment :
+    family_program_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. The child’s best interests are paramount in deciding whether to make the order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576. -/
+def family_program_paramount (decidingProgramOrder : Bool) : Bool :=
+  decidingProgramOrder
+theorem family_program_paramount_satisfying_assignment :
+    family_program_paramount true = true := rfl
+theorem family_program_paramount_depends_on_decidingProgramOrder :
+    (family_program_paramount false = false) ∧
+      family_program_paramount true = true := by constructor <;> rfl
+theorem family_program_paramount_rejecting_assignment :
+    family_program_paramount false = false := rfl
+
+/- Reviewed on 2026-12-17. Parenting proceedings include enforcement and alleged contravention proceedings.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LA Court may order attendance at a post ‑ separation parenting program / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 6c67e677e075d7f12461c773ad122707825f059fbe90a6a6bb156abcd5ddd576. -/
+def family_program_proceedings (enforcementProceedings allegedContraventionProceedings : Bool) : Bool :=
+  (enforcementProceedings || allegedContraventionProceedings)
+theorem family_program_proceedings_satisfying_assignment :
+    family_program_proceedings false true = true := rfl
+theorem family_program_proceedings_depends_on_enforcementProceedings :
+    (family_program_proceedings false false = false) ∧
+      family_program_proceedings true false = true := by constructor <;> rfl
+theorem family_program_proceedings_depends_on_allegedContraventionProceedings :
+    (family_program_proceedings false false = false) ∧
+      family_program_proceedings false true = true := by constructor <;> rfl
+theorem family_program_proceedings_rejecting_assignment :
+    family_program_proceedings false false = false := rfl
+
+/- Reviewed on 2026-12-17. An organisation meets the conditions if it is a recipient or has a qualifying recipient organisation.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7. -/
+def family_provider_qualifies (recipientOrganisation hasRecipientOrganisation : Bool) : Bool :=
+  (recipientOrganisation || hasRecipientOrganisation)
+theorem family_provider_qualifies_satisfying_assignment :
+    family_provider_qualifies false true = true := rfl
+theorem family_provider_qualifies_depends_on_recipientOrganisation :
+    (family_provider_qualifies false false = false) ∧
+      family_provider_qualifies true false = true := by constructor <;> rfl
+theorem family_provider_qualifies_depends_on_hasRecipientOrganisation :
+    (family_provider_qualifies false false = false) ∧
+      family_provider_qualifies false true = true := by constructor <;> rfl
+theorem family_provider_qualifies_rejecting_assignment :
+    family_provider_qualifies false false = false := rfl
+
+/- Reviewed on 2026-12-17. A recipient receives or is approved for designated funding for services including post-separation parenting programs.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7. -/
+def family_provider_recipient (fundedOrApproved designatedProgram servicesIncludeParentingPrograms : Bool) : Bool :=
+  (fundedOrApproved && designatedProgram && servicesIncludeParentingPrograms)
+theorem family_provider_recipient_satisfying_assignment :
+    family_provider_recipient true true true = true := rfl
+theorem family_provider_recipient_depends_on_fundedOrApproved :
+    (family_provider_recipient false true true = false) ∧
+      family_provider_recipient true true true = true := by constructor <;> rfl
+theorem family_provider_recipient_depends_on_designatedProgram :
+    (family_provider_recipient true false true = false) ∧
+      family_provider_recipient true true true = true := by constructor <;> rfl
+theorem family_provider_recipient_depends_on_servicesIncludeParentingPrograms :
+    (family_provider_recipient true true false = false) ∧
+      family_provider_recipient true true true = true := by constructor <;> rfl
+theorem family_provider_recipient_rejecting_assignment :
+    family_provider_recipient false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A funded organisation can qualify in relation to a member or represented group member.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7. -/
+def family_provider_related (fundedOrApproved designatedProgram servicesIncludeParentingPrograms otherIsMember actsForGroupIncludingOther : Bool) : Bool :=
+  (fundedOrApproved && designatedProgram && servicesIncludeParentingPrograms && (otherIsMember || actsForGroupIncludingOther))
+theorem family_provider_related_satisfying_assignment :
+    family_provider_related true true true false true = true := rfl
+theorem family_provider_related_depends_on_fundedOrApproved :
+    (family_provider_related false true true false true = false) ∧
+      family_provider_related true true true false true = true := by constructor <;> rfl
+theorem family_provider_related_depends_on_designatedProgram :
+    (family_provider_related true false true false true = false) ∧
+      family_provider_related true true true false true = true := by constructor <;> rfl
+theorem family_provider_related_depends_on_servicesIncludeParentingPrograms :
+    (family_provider_related true true false false true = false) ∧
+      family_provider_related true true true false true = true := by constructor <;> rfl
+theorem family_provider_related_depends_on_otherIsMember :
+    (family_provider_related true true true false false = false) ∧
+      family_provider_related true true true true false = true := by constructor <;> rfl
+theorem family_provider_related_depends_on_actsForGroupIncludingOther :
+    (family_provider_related true true true false false = false) ∧
+      family_provider_related true true true false true = true := by constructor <;> rfl
+theorem family_provider_related_rejecting_assignment :
+    family_provider_related false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may designate a qualifying program or part in writing.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7. -/
+def family_provider_designation (commonwealthAdministered appropriatedFunding parentingProgramsPurpose : Bool) : Bool :=
+  (commonwealthAdministered && appropriatedFunding && parentingProgramsPurpose)
+theorem family_provider_designation_satisfying_assignment :
+    family_provider_designation true true true = true := rfl
+theorem family_provider_designation_depends_on_commonwealthAdministered :
+    (family_provider_designation false true true = false) ∧
+      family_provider_designation true true true = true := by constructor <;> rfl
+theorem family_provider_designation_depends_on_appropriatedFunding :
+    (family_provider_designation true false true = false) ∧
+      family_provider_designation true true true = true := by constructor <;> rfl
+theorem family_provider_designation_depends_on_parentingProgramsPurpose :
+    (family_provider_designation true true false = false) ∧
+      family_provider_designation true true true = true := by constructor <;> rfl
+theorem family_provider_designation_rejecting_assignment :
+    family_provider_designation false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An instrument under this section is not a legislative instrument.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7. -/
+def family_provider_not_instrument (designationUnderSection : Bool) : Bool :=
+  designationUnderSection
+theorem family_provider_not_instrument_satisfying_assignment :
+    family_provider_not_instrument true = true := rfl
+theorem family_provider_not_instrument_depends_on_designationUnderSection :
+    (family_provider_not_instrument false = false) ∧
+      family_provider_not_instrument true = true := by constructor <;> rfl
+theorem family_provider_not_instrument_rejecting_assignment :
+    family_provider_not_instrument false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified circumstances of taking or sending a child abroad under an existing order engage subsection (1), subject to subsection (2).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Y Obligations if certain parenting orders have been made: taking or sending a child outside Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094. -/
+def family_remove_ordered_elements (coveredOrderInForce takesOrSendsOutside authenticatedConsentEachBeneficiary qualifyingCourtOrder currentOrFormerParty actingForOrAtRequestOfParty : Bool) : Bool :=
+  (coveredOrderInForce && takesOrSendsOutside && (!(authenticatedConsentEachBeneficiary || qualifyingCourtOrder)) && (currentOrFormerParty || actingForOrAtRequestOfParty))
+theorem family_remove_ordered_elements_satisfying_assignment :
+    family_remove_ordered_elements true true false false false true = true := rfl
+theorem family_remove_ordered_elements_depends_on_coveredOrderInForce :
+    (family_remove_ordered_elements false true false false false true = false) ∧
+      family_remove_ordered_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_ordered_elements_depends_on_takesOrSendsOutside :
+    (family_remove_ordered_elements true false false false false true = false) ∧
+      family_remove_ordered_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_ordered_elements_depends_on_authenticatedConsentEachBeneficiary :
+    (family_remove_ordered_elements true true false false false true = true) ∧
+      family_remove_ordered_elements true true true false false true = false := by constructor <;> rfl
+theorem family_remove_ordered_elements_depends_on_qualifyingCourtOrder :
+    (family_remove_ordered_elements true true false false false true = true) ∧
+      family_remove_ordered_elements true true false true false true = false := by constructor <;> rfl
+theorem family_remove_ordered_elements_depends_on_currentOrFormerParty :
+    (family_remove_ordered_elements true true false false false false = false) ∧
+      family_remove_ordered_elements true true false false true false = true := by constructor <;> rfl
+theorem family_remove_ordered_elements_depends_on_actingForOrAtRequestOfParty :
+    (family_remove_ordered_elements true true false false false false = false) ∧
+      family_remove_ordered_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_ordered_elements_rejecting_assignment :
+    family_remove_ordered_elements false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The exception requires the specified belief and reasonable conduct in the circumstances as perceived.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Y Obligations if certain parenting orders have been made: taking or sending a child outside Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094. -/
+def family_remove_ordered_exception (takesOrSendsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived : Bool) : Bool :=
+  (takesOrSendsOutside && believesNecessaryToPreventFamilyViolence && reasonableAsPerceived)
+theorem family_remove_ordered_exception_satisfying_assignment :
+    family_remove_ordered_exception true true true = true := rfl
+theorem family_remove_ordered_exception_depends_on_takesOrSendsOutside :
+    (family_remove_ordered_exception false true true = false) ∧
+      family_remove_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_remove_ordered_exception_depends_on_believesNecessaryToPreventFamilyViolence :
+    (family_remove_ordered_exception true false true = false) ∧
+      family_remove_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_remove_ordered_exception_depends_on_reasonableAsPerceived :
+    (family_remove_ordered_exception true true false = false) ∧
+      family_remove_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_remove_ordered_exception_rejecting_assignment :
+    family_remove_ordered_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The retention provision requires a covered order, a qualifying initial departure, contrary retention and the specified party connection.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65YA Obligations if certain parenting orders have been made: retaining a child outside Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390. -/
+def family_retain_ordered_elements (coveredOrderInForce initialDepartureByOrForPartyWithConsentOrOrder retainsOutsideContraryToConsentOrOrder wasParty retainingForOrAtRequestOfParty : Bool) : Bool :=
+  (coveredOrderInForce && initialDepartureByOrForPartyWithConsentOrOrder && retainsOutsideContraryToConsentOrOrder && (wasParty || retainingForOrAtRequestOfParty))
+theorem family_retain_ordered_elements_satisfying_assignment :
+    family_retain_ordered_elements true true true false true = true := rfl
+theorem family_retain_ordered_elements_depends_on_coveredOrderInForce :
+    (family_retain_ordered_elements false true true false true = false) ∧
+      family_retain_ordered_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_ordered_elements_depends_on_initialDepartureByOrForPartyWithConsentOrOrder :
+    (family_retain_ordered_elements true false true false true = false) ∧
+      family_retain_ordered_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_ordered_elements_depends_on_retainsOutsideContraryToConsentOrOrder :
+    (family_retain_ordered_elements true true false false true = false) ∧
+      family_retain_ordered_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_ordered_elements_depends_on_wasParty :
+    (family_retain_ordered_elements true true true false false = false) ∧
+      family_retain_ordered_elements true true true true false = true := by constructor <;> rfl
+theorem family_retain_ordered_elements_depends_on_retainingForOrAtRequestOfParty :
+    (family_retain_ordered_elements true true true false false = false) ∧
+      family_retain_ordered_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_ordered_elements_rejecting_assignment :
+    family_retain_ordered_elements false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The exception applies to retention for the stated belief where conduct is reasonable as perceived.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65YA Obligations if certain parenting orders have been made: retaining a child outside Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8e183bcf8db5cb602d7db650197c4515db075a076ba2f0402fdcebe900631390. -/
+def family_retain_ordered_exception (retainsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived : Bool) : Bool :=
+  (retainsOutside && believesNecessaryToPreventFamilyViolence && reasonableAsPerceived)
+theorem family_retain_ordered_exception_satisfying_assignment :
+    family_retain_ordered_exception true true true = true := rfl
+theorem family_retain_ordered_exception_depends_on_retainsOutside :
+    (family_retain_ordered_exception false true true = false) ∧
+      family_retain_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_retain_ordered_exception_depends_on_believesNecessaryToPreventFamilyViolence :
+    (family_retain_ordered_exception true false true = false) ∧
+      family_retain_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_retain_ordered_exception_depends_on_reasonableAsPerceived :
+    (family_retain_ordered_exception true true false = false) ∧
+      family_retain_ordered_exception true true true = true := by constructor <;> rfl
+theorem family_retain_ordered_exception_rejecting_assignment :
+    family_retain_ordered_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified taking or sending circumstances apply while covered proceedings are pending, subject to subsection (2).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Z Obligations if proceedings for the making of certain parenting orders are pending: taking or sending a child outside Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3. -/
+def family_remove_pending_elements (coveredProceedingsPending takesOrSendsOutside authenticatedConsentEachOtherParty qualifyingCourtOrderAfterProceedings party actingForOrAtRequestOfParty : Bool) : Bool :=
+  (coveredProceedingsPending && takesOrSendsOutside && (!(authenticatedConsentEachOtherParty || qualifyingCourtOrderAfterProceedings)) && (party || actingForOrAtRequestOfParty))
+theorem family_remove_pending_elements_satisfying_assignment :
+    family_remove_pending_elements true true false false false true = true := rfl
+theorem family_remove_pending_elements_depends_on_coveredProceedingsPending :
+    (family_remove_pending_elements false true false false false true = false) ∧
+      family_remove_pending_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_pending_elements_depends_on_takesOrSendsOutside :
+    (family_remove_pending_elements true false false false false true = false) ∧
+      family_remove_pending_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_pending_elements_depends_on_authenticatedConsentEachOtherParty :
+    (family_remove_pending_elements true true false false false true = true) ∧
+      family_remove_pending_elements true true true false false true = false := by constructor <;> rfl
+theorem family_remove_pending_elements_depends_on_qualifyingCourtOrderAfterProceedings :
+    (family_remove_pending_elements true true false false false true = true) ∧
+      family_remove_pending_elements true true false true false true = false := by constructor <;> rfl
+theorem family_remove_pending_elements_depends_on_party :
+    (family_remove_pending_elements true true false false false false = false) ∧
+      family_remove_pending_elements true true false false true false = true := by constructor <;> rfl
+theorem family_remove_pending_elements_depends_on_actingForOrAtRequestOfParty :
+    (family_remove_pending_elements true true false false false false = false) ∧
+      family_remove_pending_elements true true false false false true = true := by constructor <;> rfl
+theorem family_remove_pending_elements_rejecting_assignment :
+    family_remove_pending_elements false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The family violence exception requires the specified belief and reasonable conduct as perceived.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Z Obligations if proceedings for the making of certain parenting orders are pending: taking or sending a child outside Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 776eb1d8096586c5cb24d50e3baa4d321e66dd6526aa2c849c111de1c1327ee3. -/
+def family_remove_pending_exception (takesOrSendsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived : Bool) : Bool :=
+  (takesOrSendsOutside && believesNecessaryToPreventFamilyViolence && reasonableAsPerceived)
+theorem family_remove_pending_exception_satisfying_assignment :
+    family_remove_pending_exception true true true = true := rfl
+theorem family_remove_pending_exception_depends_on_takesOrSendsOutside :
+    (family_remove_pending_exception false true true = false) ∧
+      family_remove_pending_exception true true true = true := by constructor <;> rfl
+theorem family_remove_pending_exception_depends_on_believesNecessaryToPreventFamilyViolence :
+    (family_remove_pending_exception true false true = false) ∧
+      family_remove_pending_exception true true true = true := by constructor <;> rfl
+theorem family_remove_pending_exception_depends_on_reasonableAsPerceived :
+    (family_remove_pending_exception true true false = false) ∧
+      family_remove_pending_exception true true true = true := by constructor <;> rfl
+theorem family_remove_pending_exception_rejecting_assignment :
+    family_remove_pending_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified retention circumstances apply while covered proceedings are pending.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZAA Obligations if proceedings for the making of certain parenting orders are pending: retaining a child outside Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7. -/
+def family_retain_pending_elements (coveredProceedingsPending initialDepartureByOrForPartyWithConsentOrOrder retainsOutsideContraryToConsentOrOrder party retainingForOrAtRequestOfParty : Bool) : Bool :=
+  (coveredProceedingsPending && initialDepartureByOrForPartyWithConsentOrOrder && retainsOutsideContraryToConsentOrOrder && (party || retainingForOrAtRequestOfParty))
+theorem family_retain_pending_elements_satisfying_assignment :
+    family_retain_pending_elements true true true false true = true := rfl
+theorem family_retain_pending_elements_depends_on_coveredProceedingsPending :
+    (family_retain_pending_elements false true true false true = false) ∧
+      family_retain_pending_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_pending_elements_depends_on_initialDepartureByOrForPartyWithConsentOrOrder :
+    (family_retain_pending_elements true false true false true = false) ∧
+      family_retain_pending_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_pending_elements_depends_on_retainsOutsideContraryToConsentOrOrder :
+    (family_retain_pending_elements true true false false true = false) ∧
+      family_retain_pending_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_pending_elements_depends_on_party :
+    (family_retain_pending_elements true true true false false = false) ∧
+      family_retain_pending_elements true true true true false = true := by constructor <;> rfl
+theorem family_retain_pending_elements_depends_on_retainingForOrAtRequestOfParty :
+    (family_retain_pending_elements true true true false false = false) ∧
+      family_retain_pending_elements true true true false true = true := by constructor <;> rfl
+theorem family_retain_pending_elements_rejecting_assignment :
+    family_retain_pending_elements false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The family violence exception requires the specified belief and reasonable conduct as perceived.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZAA Obligations if proceedings for the making of certain parenting orders are pending: retaining a child outside Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7. -/
+def family_retain_pending_exception (retainsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived : Bool) : Bool :=
+  (retainsOutside && believesNecessaryToPreventFamilyViolence && reasonableAsPerceived)
+theorem family_retain_pending_exception_satisfying_assignment :
+    family_retain_pending_exception true true true = true := rfl
+theorem family_retain_pending_exception_depends_on_retainsOutside :
+    (family_retain_pending_exception false true true = false) ∧
+      family_retain_pending_exception true true true = true := by constructor <;> rfl
+theorem family_retain_pending_exception_depends_on_believesNecessaryToPreventFamilyViolence :
+    (family_retain_pending_exception true false true = false) ∧
+      family_retain_pending_exception true true true = true := by constructor <;> rfl
+theorem family_retain_pending_exception_depends_on_reasonableAsPerceived :
+    (family_retain_pending_exception true true false = false) ∧
+      family_retain_pending_exception true true true = true := by constructor <;> rfl
+theorem family_retain_pending_exception_rejecting_assignment :
+    family_retain_pending_exception false false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -2775,5 +3126,197 @@ theorem family_paramount_consideration_input_assignments_are_distinct : (boolean
 theorem family_paramount_consideration_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem family_paramount_consideration_truth_table_true_count : booleanTrueCount family_paramount_consideration_truth_table = 1 := by decide
 theorem family_paramount_consideration_truth_table_false_count : booleanFalseCount family_paramount_consideration_truth_table = 1 := by decide
+
+def family_program_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentingProceedings, partyToProceedings] =>
+        family_program_order parentingProceedings partyToProceedings
+    | _ => false)
+theorem family_program_order_truth_table_row_count : family_program_order_truth_table.length = 4 := by simp [family_program_order_truth_table, booleanAssignments_length]
+theorem family_program_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_program_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_program_order_truth_table_true_count : booleanTrueCount family_program_order_truth_table = 1 := by decide
+theorem family_program_order_truth_table_false_count : booleanFalseCount family_program_order_truth_table = 3 := by decide
+
+def family_program_paramount_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decidingProgramOrder] =>
+        family_program_paramount decidingProgramOrder
+    | _ => false)
+theorem family_program_paramount_truth_table_row_count : family_program_paramount_truth_table.length = 2 := by simp [family_program_paramount_truth_table, booleanAssignments_length]
+theorem family_program_paramount_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_program_paramount_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_program_paramount_truth_table_true_count : booleanTrueCount family_program_paramount_truth_table = 1 := by decide
+theorem family_program_paramount_truth_table_false_count : booleanFalseCount family_program_paramount_truth_table = 1 := by decide
+
+def family_program_proceedings_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enforcementProceedings, allegedContraventionProceedings] =>
+        family_program_proceedings enforcementProceedings allegedContraventionProceedings
+    | _ => false)
+theorem family_program_proceedings_truth_table_row_count : family_program_proceedings_truth_table.length = 4 := by simp [family_program_proceedings_truth_table, booleanAssignments_length]
+theorem family_program_proceedings_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_program_proceedings_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_program_proceedings_truth_table_true_count : booleanTrueCount family_program_proceedings_truth_table = 3 := by decide
+theorem family_program_proceedings_truth_table_false_count : booleanFalseCount family_program_proceedings_truth_table = 1 := by decide
+
+def family_provider_qualifies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recipientOrganisation, hasRecipientOrganisation] =>
+        family_provider_qualifies recipientOrganisation hasRecipientOrganisation
+    | _ => false)
+theorem family_provider_qualifies_truth_table_row_count : family_provider_qualifies_truth_table.length = 4 := by simp [family_provider_qualifies_truth_table, booleanAssignments_length]
+theorem family_provider_qualifies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_provider_qualifies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_provider_qualifies_truth_table_true_count : booleanTrueCount family_provider_qualifies_truth_table = 3 := by decide
+theorem family_provider_qualifies_truth_table_false_count : booleanFalseCount family_provider_qualifies_truth_table = 1 := by decide
+
+def family_provider_recipient_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fundedOrApproved, designatedProgram, servicesIncludeParentingPrograms] =>
+        family_provider_recipient fundedOrApproved designatedProgram servicesIncludeParentingPrograms
+    | _ => false)
+theorem family_provider_recipient_truth_table_row_count : family_provider_recipient_truth_table.length = 8 := by simp [family_provider_recipient_truth_table, booleanAssignments_length]
+theorem family_provider_recipient_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_provider_recipient_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_provider_recipient_truth_table_true_count : booleanTrueCount family_provider_recipient_truth_table = 1 := by decide
+theorem family_provider_recipient_truth_table_false_count : booleanFalseCount family_provider_recipient_truth_table = 7 := by decide
+
+def family_provider_related_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [fundedOrApproved, designatedProgram, servicesIncludeParentingPrograms, otherIsMember, actsForGroupIncludingOther] =>
+        family_provider_related fundedOrApproved designatedProgram servicesIncludeParentingPrograms otherIsMember actsForGroupIncludingOther
+    | _ => false)
+theorem family_provider_related_truth_table_row_count : family_provider_related_truth_table.length = 32 := by simp [family_provider_related_truth_table, booleanAssignments_length]
+theorem family_provider_related_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_provider_related_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_provider_related_truth_table_true_count : booleanTrueCount family_provider_related_truth_table = 3 := by decide
+theorem family_provider_related_truth_table_false_count : booleanFalseCount family_provider_related_truth_table = 29 := by decide
+
+def family_provider_designation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthAdministered, appropriatedFunding, parentingProgramsPurpose] =>
+        family_provider_designation commonwealthAdministered appropriatedFunding parentingProgramsPurpose
+    | _ => false)
+theorem family_provider_designation_truth_table_row_count : family_provider_designation_truth_table.length = 8 := by simp [family_provider_designation_truth_table, booleanAssignments_length]
+theorem family_provider_designation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_provider_designation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_provider_designation_truth_table_true_count : booleanTrueCount family_provider_designation_truth_table = 1 := by decide
+theorem family_provider_designation_truth_table_false_count : booleanFalseCount family_provider_designation_truth_table = 7 := by decide
+
+def family_provider_not_instrument_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [designationUnderSection] =>
+        family_provider_not_instrument designationUnderSection
+    | _ => false)
+theorem family_provider_not_instrument_truth_table_row_count : family_provider_not_instrument_truth_table.length = 2 := by simp [family_provider_not_instrument_truth_table, booleanAssignments_length]
+theorem family_provider_not_instrument_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_provider_not_instrument_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_provider_not_instrument_truth_table_true_count : booleanTrueCount family_provider_not_instrument_truth_table = 1 := by decide
+theorem family_provider_not_instrument_truth_table_false_count : booleanFalseCount family_provider_not_instrument_truth_table = 1 := by decide
+
+def family_remove_ordered_elements_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [coveredOrderInForce, takesOrSendsOutside, authenticatedConsentEachBeneficiary, qualifyingCourtOrder, currentOrFormerParty, actingForOrAtRequestOfParty] =>
+        family_remove_ordered_elements coveredOrderInForce takesOrSendsOutside authenticatedConsentEachBeneficiary qualifyingCourtOrder currentOrFormerParty actingForOrAtRequestOfParty
+    | _ => false)
+theorem family_remove_ordered_elements_truth_table_row_count : family_remove_ordered_elements_truth_table.length = 64 := by simp [family_remove_ordered_elements_truth_table, booleanAssignments_length]
+theorem family_remove_ordered_elements_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_remove_ordered_elements_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_remove_ordered_elements_truth_table_true_count : booleanTrueCount family_remove_ordered_elements_truth_table = 3 := by decide
+theorem family_remove_ordered_elements_truth_table_false_count : booleanFalseCount family_remove_ordered_elements_truth_table = 61 := by decide
+
+def family_remove_ordered_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [takesOrSendsOutside, believesNecessaryToPreventFamilyViolence, reasonableAsPerceived] =>
+        family_remove_ordered_exception takesOrSendsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived
+    | _ => false)
+theorem family_remove_ordered_exception_truth_table_row_count : family_remove_ordered_exception_truth_table.length = 8 := by simp [family_remove_ordered_exception_truth_table, booleanAssignments_length]
+theorem family_remove_ordered_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_remove_ordered_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_remove_ordered_exception_truth_table_true_count : booleanTrueCount family_remove_ordered_exception_truth_table = 1 := by decide
+theorem family_remove_ordered_exception_truth_table_false_count : booleanFalseCount family_remove_ordered_exception_truth_table = 7 := by decide
+
+def family_retain_ordered_elements_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [coveredOrderInForce, initialDepartureByOrForPartyWithConsentOrOrder, retainsOutsideContraryToConsentOrOrder, wasParty, retainingForOrAtRequestOfParty] =>
+        family_retain_ordered_elements coveredOrderInForce initialDepartureByOrForPartyWithConsentOrOrder retainsOutsideContraryToConsentOrOrder wasParty retainingForOrAtRequestOfParty
+    | _ => false)
+theorem family_retain_ordered_elements_truth_table_row_count : family_retain_ordered_elements_truth_table.length = 32 := by simp [family_retain_ordered_elements_truth_table, booleanAssignments_length]
+theorem family_retain_ordered_elements_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_retain_ordered_elements_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_retain_ordered_elements_truth_table_true_count : booleanTrueCount family_retain_ordered_elements_truth_table = 3 := by decide
+theorem family_retain_ordered_elements_truth_table_false_count : booleanFalseCount family_retain_ordered_elements_truth_table = 29 := by decide
+
+def family_retain_ordered_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [retainsOutside, believesNecessaryToPreventFamilyViolence, reasonableAsPerceived] =>
+        family_retain_ordered_exception retainsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived
+    | _ => false)
+theorem family_retain_ordered_exception_truth_table_row_count : family_retain_ordered_exception_truth_table.length = 8 := by simp [family_retain_ordered_exception_truth_table, booleanAssignments_length]
+theorem family_retain_ordered_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_retain_ordered_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_retain_ordered_exception_truth_table_true_count : booleanTrueCount family_retain_ordered_exception_truth_table = 1 := by decide
+theorem family_retain_ordered_exception_truth_table_false_count : booleanFalseCount family_retain_ordered_exception_truth_table = 7 := by decide
+
+def family_remove_pending_elements_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [coveredProceedingsPending, takesOrSendsOutside, authenticatedConsentEachOtherParty, qualifyingCourtOrderAfterProceedings, party, actingForOrAtRequestOfParty] =>
+        family_remove_pending_elements coveredProceedingsPending takesOrSendsOutside authenticatedConsentEachOtherParty qualifyingCourtOrderAfterProceedings party actingForOrAtRequestOfParty
+    | _ => false)
+theorem family_remove_pending_elements_truth_table_row_count : family_remove_pending_elements_truth_table.length = 64 := by simp [family_remove_pending_elements_truth_table, booleanAssignments_length]
+theorem family_remove_pending_elements_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_remove_pending_elements_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_remove_pending_elements_truth_table_true_count : booleanTrueCount family_remove_pending_elements_truth_table = 3 := by decide
+theorem family_remove_pending_elements_truth_table_false_count : booleanFalseCount family_remove_pending_elements_truth_table = 61 := by decide
+
+def family_remove_pending_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [takesOrSendsOutside, believesNecessaryToPreventFamilyViolence, reasonableAsPerceived] =>
+        family_remove_pending_exception takesOrSendsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived
+    | _ => false)
+theorem family_remove_pending_exception_truth_table_row_count : family_remove_pending_exception_truth_table.length = 8 := by simp [family_remove_pending_exception_truth_table, booleanAssignments_length]
+theorem family_remove_pending_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_remove_pending_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_remove_pending_exception_truth_table_true_count : booleanTrueCount family_remove_pending_exception_truth_table = 1 := by decide
+theorem family_remove_pending_exception_truth_table_false_count : booleanFalseCount family_remove_pending_exception_truth_table = 7 := by decide
+
+def family_retain_pending_elements_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [coveredProceedingsPending, initialDepartureByOrForPartyWithConsentOrOrder, retainsOutsideContraryToConsentOrOrder, party, retainingForOrAtRequestOfParty] =>
+        family_retain_pending_elements coveredProceedingsPending initialDepartureByOrForPartyWithConsentOrOrder retainsOutsideContraryToConsentOrOrder party retainingForOrAtRequestOfParty
+    | _ => false)
+theorem family_retain_pending_elements_truth_table_row_count : family_retain_pending_elements_truth_table.length = 32 := by simp [family_retain_pending_elements_truth_table, booleanAssignments_length]
+theorem family_retain_pending_elements_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_retain_pending_elements_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_retain_pending_elements_truth_table_true_count : booleanTrueCount family_retain_pending_elements_truth_table = 3 := by decide
+theorem family_retain_pending_elements_truth_table_false_count : booleanFalseCount family_retain_pending_elements_truth_table = 29 := by decide
+
+def family_retain_pending_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [retainsOutside, believesNecessaryToPreventFamilyViolence, reasonableAsPerceived] =>
+        family_retain_pending_exception retainsOutside believesNecessaryToPreventFamilyViolence reasonableAsPerceived
+    | _ => false)
+theorem family_retain_pending_exception_truth_table_row_count : family_retain_pending_exception_truth_table.length = 8 := by simp [family_retain_pending_exception_truth_table, booleanAssignments_length]
+theorem family_retain_pending_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_retain_pending_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_retain_pending_exception_truth_table_true_count : booleanTrueCount family_retain_pending_exception_truth_table = 1 := by decide
+theorem family_retain_pending_exception_truth_table_false_count : booleanFalseCount family_retain_pending_exception_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

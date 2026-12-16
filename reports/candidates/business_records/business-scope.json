@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:58:31.023092+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "69",
+  "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records",
+  "extractor_version": 5,
+  "provision_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+  "focus": "1",
+  "focus_span": {
+    "start": 31,
+    "end": 422,
+    "sha256": "44364540834f49b4ff05a6862ac0d96854ecdedb4901ddaa71f7d7d6c74dd700"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 69(1) apply to a business record document containing a representation?",
+  "usage": {
+    "elapsed_ms": 2119.84,
+    "prompt_sha256": "15a93968846d4450c0f809ed6bee31e470fa3fbfe91f3d8d9a22f91f94ed9d67",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 128170802
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2119.84,
+        "prompt_sha256": "15a93968846d4450c0f809ed6bee31e470fa3fbfe91f3d8d9a22f91f94ed9d67",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 128170802
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_69_1_applies",
+    "meaning": "true means the document is a business record containing a previous representation made in the course of or for the purposes of the business",
+    "inputs": [
+      "record_belongs_to_business",
+      "representation_made_in_course_of_business"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "record_belongs_to_business",
+          "value": true
+        },
+        {
+          "input": "representation_made_in_course_of_business",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'business' or 'representation'",
+      "does not model the requirement that the document must be a record",
+      "does not model the requirement that the representation must be made in the course of or for the purposes of the business"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "record_belongs_to_business"
+      },
+      {
+        "var": "representation_made_in_course_of_business"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 31,
+    "end": 75,
+    "sha256": "005b585229a754f9792af3160a4e77b77c4986a456d9b2a5f3b5ab0390800f5d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

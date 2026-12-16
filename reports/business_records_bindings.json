@@ -1,0 +1,1668 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/business_records/business-scope.json",
+      "candidate_sha256": "f3e8b9f556fadfd6115a48d831c8164a3bfb59d4b03f6c60c4c9258caf5c9795",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "reviewed_rule": "evidence_business_document_scope",
+      "reviewed_formula_sha256": "25a07f328461d69e6ab83265662ca17038805e59c11905428887e44e39924fc3",
+      "assumptions": "The candidate business-record flag is interpreted as present or former record status. The representation flag includes recording for business purposes.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-knowledge.json",
+      "candidate_sha256": "512e987bb801dd477695ed86c530a432148036825c4cb98ed1bd08afecdb387c",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "reviewed_rule": "evidence_business_knowledge",
+      "reviewed_formula_sha256": "31a7a4132b88940ac6a5f750d85b5d650b5ba6b57211104cb8652164c546c615",
+      "assumptions": "Assume an asserted fact. Actual and reasonably supposed personal knowledge are separate flags. The candidate might-have flag is interpreted as either kind of supplier knowledge.",
+      "assignments": 32,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "makerActual": false,
+            "makerReasonable": true,
+            "supplied": false,
+            "supplierActual": false,
+            "supplierReasonable": false
+          },
+          "candidate_inputs": {
+            "representation_contains_fact": true,
+            "person_had_personal_knowledge": false,
+            "information_supplied_directly_or_indirectly": false,
+            "person_might_have_had_personal_knowledge": false
+          },
+          "reviewed_inputs": {
+            "makerPersonalKnowledge": true,
+            "supplierPersonalKnowledge": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "makerActual": false,
+            "makerReasonable": true,
+            "supplied": false,
+            "supplierActual": false,
+            "supplierReasonable": true
+          },
+          "candidate_inputs": {
+            "representation_contains_fact": true,
+            "person_had_personal_knowledge": false,
+            "information_supplied_directly_or_indirectly": false,
+            "person_might_have_had_personal_knowledge": true
+          },
+          "reviewed_inputs": {
+            "makerPersonalKnowledge": true,
+            "supplierPersonalKnowledge": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "makerActual": false,
+            "makerReasonable": true,
+            "supplied": false,
+            "supplierActual": true,
+            "supplierReasonable": false
+          },
+          "candidate_inputs": {
+            "representation_contains_fact": true,
+            "person_had_personal_knowledge": false,
+            "information_supplied_directly_or_indirectly": false,
+            "person_might_have_had_personal_knowledge": true
+          },
+          "reviewed_inputs": {
+            "makerPersonalKnowledge": true,
+            "supplierPersonalKnowledge": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "makerActual": false,
+            "makerReasonable": true,
+            "supplied": false,
+            "supplierActual": true,
+            "supplierReasonable": true
+          },
+          "candidate_inputs": {
+            "representation_contains_fact": true,
+            "person_had_personal_knowledge": false,
+            "information_supplied_directly_or_indirectly": false,
+            "person_might_have_had_personal_knowledge": true
+          },
+          "reviewed_inputs": {
+            "makerPersonalKnowledge": true,
+            "supplierPersonalKnowledge": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "makerActual": false,
+            "makerReasonable": true,
+            "supplied": true,
+            "supplierActual": false,
+            "supplierReasonable": false
+          },
+          "candidate_inputs": {
+            "representation_contains_fact": true,
+            "person_had_personal_knowledge": false,
+            "information_supplied_directly_or_indirectly": true,
+            "person_might_have_had_personal_knowledge": false
+          },
+          "reviewed_inputs": {
+            "makerPersonalKnowledge": true,
+            "supplierPersonalKnowledge": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-exclusion.json",
+      "candidate_sha256": "51c42a0df428291bc4d55a216b6549182d93c4891ea4698e3aba4c5d6cb8df68",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "reviewed_rule": "evidence_business_excluded",
+      "reviewed_formula_sha256": "f76df1ba05da69f954704ce867fc5242eceeffc49062ff218b439be58a730305",
+      "assumptions": "Proceedings flags refer to Australian or overseas proceedings. The investigation flag covers a criminal proceeding to which it relates or leads. Other connections are included only on the reviewed side.",
+      "assignments": 32,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": true
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": true
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": true,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": true,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": false,
+            "investigationConnection": false,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": false,
+            "investigationConnection": false,
+            "relatesOrLeads": true
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": true
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": false,
+            "investigationConnection": true,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": true,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": true
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": true
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": false,
+            "obtained": true,
+            "otherConnection": true,
+            "investigationConnection": true,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": false,
+            "obtained_for_proceeding": true,
+            "made_in_connection_with_investigation": true,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": false,
+            "investigationConnection": false,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": false,
+            "investigationConnection": false,
+            "relatesOrLeads": true
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": true
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": false,
+            "investigationConnection": true,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": true,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": false,
+            "relatesOrLeads": true
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": false,
+            "investigation_leading_to_criminal_proceeding": true
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "prepared": true,
+            "obtained": false,
+            "otherConnection": true,
+            "investigationConnection": true,
+            "relatesOrLeads": false
+          },
+          "candidate_inputs": {
+            "purpose_conducting_proceeding": true,
+            "obtained_for_proceeding": false,
+            "made_in_connection_with_investigation": true,
+            "investigation_leading_to_criminal_proceeding": false
+          },
+          "reviewed_inputs": {
+            "proceedingsPurposeOrConnection": true,
+            "criminalInvestigationConnection": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-absence.json",
+      "candidate_sha256": "0c5675dd25003b28a2df2c65017b95ece271ee1717abfe08a183270c4cec5627",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "reviewed_rule": "evidence_business_absent_record",
+      "reviewed_formula_sha256": "0294648718a04cde2b7f8456ded4a8a32da83c46a6cdc06d15234c540c6724aa",
+      "assumptions": "A followed business system must be in place. The reviewed rule also requires a system of making and keeping all event records of the kind. No-record evidence means evidence tending to prove absence.",
+      "assignments": 24,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "inQuestion": true,
+            "systemInPlace": true,
+            "followed": false,
+            "recordsAll": false,
+            "noRecord": true
+          },
+          "candidate_inputs": {
+            "event_occurrence_in_question": true,
+            "business_record_system_in_place": true,
+            "evidence_of_no_record": true
+          },
+          "reviewed_inputs": {
+            "eventOccurrenceInQuestion": true,
+            "businessSystemFollowed": false,
+            "systemRecordsAndKeepsAllOfKind": false,
+            "evidenceOfNoRecord": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inQuestion": true,
+            "systemInPlace": true,
+            "followed": false,
+            "recordsAll": true,
+            "noRecord": true
+          },
+          "candidate_inputs": {
+            "event_occurrence_in_question": true,
+            "business_record_system_in_place": true,
+            "evidence_of_no_record": true
+          },
+          "reviewed_inputs": {
+            "eventOccurrenceInQuestion": true,
+            "businessSystemFollowed": false,
+            "systemRecordsAndKeepsAllOfKind": true,
+            "evidenceOfNoRecord": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inQuestion": true,
+            "systemInPlace": true,
+            "followed": true,
+            "recordsAll": false,
+            "noRecord": true
+          },
+          "candidate_inputs": {
+            "event_occurrence_in_question": true,
+            "business_record_system_in_place": true,
+            "evidence_of_no_record": true
+          },
+          "reviewed_inputs": {
+            "eventOccurrenceInQuestion": true,
+            "businessSystemFollowed": true,
+            "systemRecordsAndKeepsAllOfKind": false,
+            "evidenceOfNoRecord": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/business_records/labels.json",
+      "candidate_sha256": "b3a8f0470bc9fb9e1e4af16ccdd586ed3fb3fb46e7a6f269717578107061dafd",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:849037ad963fa25f9297b6b632162386ef15f5c461a650d3700c4fac31a88f68",
+      "reviewed_rule": "evidence_label_scope",
+      "reviewed_formula_sha256": "87d596527c73a4c81fc494a160c283d88da75b3a6daec871317bf14e6d79af6e",
+      "assumptions": "Compare subsection (1) only. Flags describe reasonable supposition about placement and listed purposes, including contents. Prosecution exclusions in subsection (2) are evaluated separately.",
+      "assignments": 512,
+      "differences": 125,
+      "counterexamples": [
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": false,
+            "weight": false,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": false,
+            "weight": true,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": false,
+            "weight": true,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": true,
+            "weight": false,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": true,
+            "weight": false,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": true,
+            "weight": true,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": false,
+            "origin": true,
+            "weight": true,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": false,
+            "weight": false,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": false,
+            "weight": false,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": false,
+            "weight": true,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": false,
+            "weight": true,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": true,
+            "weight": false,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": true,
+            "weight": false,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": true,
+            "weight": true,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": false,
+            "destination": true,
+            "origin": true,
+            "weight": true,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": false,
+            "purpose_describing_destination": true,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": true,
+            "destination": false,
+            "origin": false,
+            "weight": false,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": true,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": true,
+            "destination": false,
+            "origin": false,
+            "weight": false,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": true,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": true,
+            "destination": false,
+            "origin": false,
+            "weight": true,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": true,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": true,
+            "destination": false,
+            "origin": false,
+            "weight": true,
+            "contents": true
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": true,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": false,
+            "purpose_describing_weight": true
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "tag": true,
+            "business": true,
+            "identity": false,
+            "nature": false,
+            "ownership": true,
+            "destination": false,
+            "origin": true,
+            "weight": false,
+            "contents": false
+          },
+          "candidate_inputs": {
+            "tag_label_writing_attached": true,
+            "course_of_business": true,
+            "purpose_describing_identity": false,
+            "purpose_describing_nature": false,
+            "purpose_describing_ownership": true,
+            "purpose_describing_destination": false,
+            "purpose_describing_origin": true,
+            "purpose_describing_weight": false
+          },
+          "reviewed_inputs": {
+            "tagLabelOrWritingOnObject": true,
+            "reasonablySupposedBusinessPlacement": true,
+            "reasonablySupposedDescriptivePurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/business_records/electronic.json",
+      "candidate_sha256": "68fd2d157cd9f2e9bad641253442535f28d5c370265619a7a1652897ab065a7c",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:2a06ee402b1502856ef8dea839fcc260471fa2951d48f48963c6596ed1396ee4",
+      "reviewed_rule": "evidence_electronic_metadata",
+      "reviewed_formula_sha256": "a5189dbd3016f63789a864903366a54de74ecf4f3384278f670f296f8fdd13a8",
+      "assumptions": "Identity means sender, person on whose behalf sent, or addressee. Date and time mean sending date and time. The reviewed rule requires a document recording an electronic communication and applies only to the relevant aspect.",
+      "assignments": 64,
+      "differences": 31,
+      "counterexamples": [
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": false,
+            "date": false,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": false,
+            "representation_date": false,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": false,
+            "date": true,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": false,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": true,
+            "date": false,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": false,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": true,
+            "date": true,
+            "time": false,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": true,
+            "date": true,
+            "time": false,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": true,
+            "date": true,
+            "time": true,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": false,
+            "addressee": true,
+            "date": true,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": false,
+            "date": false,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": false,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": false,
+            "date": true,
+            "time": false,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": false,
+            "date": true,
+            "time": false,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": false,
+            "date": true,
+            "time": true,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": false,
+            "date": true,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": true,
+            "date": false,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": false,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": true,
+            "date": true,
+            "time": false,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": true,
+            "date": true,
+            "time": false,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": true,
+            "date": true,
+            "time": true,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": false,
+            "sender": true,
+            "addressee": true,
+            "date": true,
+            "time": true,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": true,
+            "representation_date": true,
+            "representation_time": true,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": false,
+            "senderIdentity": true,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "document": true,
+            "sender": false,
+            "addressee": false,
+            "date": false,
+            "time": false,
+            "destination": true
+          },
+          "candidate_inputs": {
+            "representation_identity": false,
+            "representation_date": false,
+            "representation_time": false,
+            "representation_destination": true
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": true,
+            "senderIdentity": false,
+            "sendingDateOrTime": false,
+            "destinationOrAddressee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "document": true,
+            "sender": false,
+            "addressee": false,
+            "date": false,
+            "time": true,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": false,
+            "representation_date": false,
+            "representation_time": true,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": true,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "document": true,
+            "sender": false,
+            "addressee": false,
+            "date": true,
+            "time": false,
+            "destination": false
+          },
+          "candidate_inputs": {
+            "representation_identity": false,
+            "representation_date": true,
+            "representation_time": false,
+            "representation_destination": false
+          },
+          "reviewed_inputs": {
+            "documentRecordsElectronicCommunication": true,
+            "senderIdentity": false,
+            "sendingDateOrTime": true,
+            "destinationOrAddressee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "7b88456beac638ab17a95561634b5bb3411e091a330380fcd48e7dc3bb17fba1"
+}

@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-16T13:00:56.466214+00:00",
+  "jobs_sha256": "0ac2be837a83c80a4b9b81657f30a2cfe19686f4648a40f72bf1e0930a51dc1f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "business-scope",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "f3e8b9f556fadfd6115a48d831c8164a3bfb59d4b03f6c60c4c9258caf5c9795"
+    },
+    {
+      "name": "business-knowledge",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "512e987bb801dd477695ed86c530a432148036825c4cb98ed1bd08afecdb387c"
+    },
+    {
+      "name": "business-exclusion",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "51c42a0df428291bc4d55a216b6549182d93c4891ea4698e3aba4c5d6cb8df68"
+    },
+    {
+      "name": "business-absence",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "0c5675dd25003b28a2df2c65017b95ece271ee1717abfe08a183270c4cec5627"
+    },
+    {
+      "name": "labels",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "b3a8f0470bc9fb9e1e4af16ccdd586ed3fb3fb46e7a6f269717578107061dafd"
+    },
+    {
+      "name": "electronic",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "68fd2d157cd9f2e9bad641253442535f28d5c370265619a7a1652897ab065a7c"
+    }
+  ]
+}

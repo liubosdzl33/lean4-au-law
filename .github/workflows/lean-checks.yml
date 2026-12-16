@@ -25,6 +25,8 @@ jobs:
         run: lake env lean examples/ReadCivilHearsay.lean
       - name: Audit Lean axioms
         run: python3 tools/audit_lean_axioms.py
+      - name: Check configured rule interactions
+        run: python3 tools/check_rule_conflicts.py --check
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
       - name: Check recorded draft comparisons
@@ -38,3 +40,5 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/evidence_relevance.json --output reports/evidence_relevance_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/evidence_hearsay.json --output reports/evidence_hearsay_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/civil_hearsay.json --output reports/civil_hearsay_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/business_records.json --output reports/business_records_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/business_records_drafts.json,reports/candidates/business_records --output reports/business_records_usage.json --include-reused --check

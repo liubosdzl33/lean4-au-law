@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "business-scope",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "focus": "1",
+      "task": "When does section 69(1) apply to a business record document containing a representation?"
+    },
+    {
+      "name": "business-knowledge",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "focus": "2",
+      "task": "When is the personal knowledge or directly or indirectly supplied information requirement in section 69(2) met?"
+    },
+    {
+      "name": "business-exclusion",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "focus": "3",
+      "task": "When does section 69(3) prevent reliance on subsection (2)?"
+    },
+    {
+      "name": "business-absence",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "focus": "4",
+      "task": "When does section 69(4) remove the hearsay rule for absence of an event record?"
+    },
+    {
+      "name": "labels",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:849037ad963fa25f9297b6b632162386ef15f5c461a650d3700c4fac31a88f68",
+      "focus": "",
+      "task": "When does the section 70(1) tags and labels exception apply, accounting for subsection (2) exclusions?"
+    },
+    {
+      "name": "electronic",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:2a06ee402b1502856ef8dea839fcc260471fa2951d48f48963c6596ed1396ee4",
+      "focus": "",
+      "task": "When does section 71 remove the hearsay rule for electronic communication metadata?"
+    }
+  ]
+}

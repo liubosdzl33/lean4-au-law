@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_representation_meets_business_records_exception (arg_representation_contains_fact arg_person_had_personal_knowledge arg_information_supplied_directly_or_indirectly arg_person_might_have_had_personal_knowledge : Bool) : Bool :=
+  ((arg_representation_contains_fact && arg_person_had_personal_knowledge) || (arg_information_supplied_directly_or_indirectly && arg_person_might_have_had_personal_knowledge))
+theorem candidate_representation_meets_business_records_exception_has_true_case : candidate_representation_meets_business_records_exception false false true true = true := by decide
+theorem candidate_representation_meets_business_records_exception_has_false_case : candidate_representation_meets_business_records_exception false false false false = false := by decide
+end LeanAuLawCandidate

@@ -4885,6 +4885,168 @@ theorem evidence_civil_objection_determination_permission_depends_on_atOrBeforeH
 theorem evidence_civil_objection_determination_permission_rejecting_assignment :
     evidence_civil_objection_determination_permission false false = false := rfl
 
+/- Reviewed on 2026-12-16. The document is or forms part of a business record, or formerly did, and contains a representation made or recorded in the course of or for the purposes of that business.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f. -/
+def evidence_business_document_scope (recordNow recordFormer businessRepresentation : Bool) : Bool :=
+  ((recordNow || recordFormer) && businessRepresentation)
+theorem evidence_business_document_scope_satisfying_assignment :
+    evidence_business_document_scope false true true = true := rfl
+theorem evidence_business_document_scope_depends_on_recordNow :
+    (evidence_business_document_scope false false true = false) ∧
+      evidence_business_document_scope true false true = true := by constructor <;> rfl
+theorem evidence_business_document_scope_depends_on_recordFormer :
+    (evidence_business_document_scope false false true = false) ∧
+      evidence_business_document_scope false true true = true := by constructor <;> rfl
+theorem evidence_business_document_scope_depends_on_businessRepresentation :
+    (evidence_business_document_scope false true false = false) ∧
+      evidence_business_document_scope false true true = true := by constructor <;> rfl
+theorem evidence_business_document_scope_rejecting_assignment :
+    evidence_business_document_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The representation was made by a person with actual or reasonably supposed personal knowledge, or on information directly or indirectly supplied by such a person.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f. -/
+def evidence_business_knowledge (makerPersonalKnowledge supplierPersonalKnowledge : Bool) : Bool :=
+  (makerPersonalKnowledge || supplierPersonalKnowledge)
+theorem evidence_business_knowledge_satisfying_assignment :
+    evidence_business_knowledge false true = true := rfl
+theorem evidence_business_knowledge_depends_on_makerPersonalKnowledge :
+    (evidence_business_knowledge false false = false) ∧
+      evidence_business_knowledge true false = true := by constructor <;> rfl
+theorem evidence_business_knowledge_depends_on_supplierPersonalKnowledge :
+    (evidence_business_knowledge false false = false) ∧
+      evidence_business_knowledge false true = true := by constructor <;> rfl
+theorem evidence_business_knowledge_rejecting_assignment :
+    evidence_business_knowledge false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) is excluded for the specified Australian or overseas proceeding preparation or connection, or connection with an investigation relating or leading to a criminal proceeding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f. -/
+def evidence_business_excluded (proceedingsPurposeOrConnection criminalInvestigationConnection : Bool) : Bool :=
+  (proceedingsPurposeOrConnection || criminalInvestigationConnection)
+theorem evidence_business_excluded_satisfying_assignment :
+    evidence_business_excluded false true = true := rfl
+theorem evidence_business_excluded_depends_on_proceedingsPurposeOrConnection :
+    (evidence_business_excluded false false = false) ∧
+      evidence_business_excluded true false = true := by constructor <;> rfl
+theorem evidence_business_excluded_depends_on_criminalInvestigationConnection :
+    (evidence_business_excluded false false = false) ∧
+      evidence_business_excluded false true = true := by constructor <;> rfl
+theorem evidence_business_excluded_rejecting_assignment :
+    evidence_business_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. The occurrence is in question, a business has followed the specified system of making and keeping records of all events of that kind, and the evidence tends to prove no record was kept in accordance with that system.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f. -/
+def evidence_business_absent_record (eventOccurrenceInQuestion businessSystemFollowed systemRecordsAndKeepsAllOfKind evidenceOfNoRecord : Bool) : Bool :=
+  (eventOccurrenceInQuestion && businessSystemFollowed && systemRecordsAndKeepsAllOfKind && evidenceOfNoRecord)
+theorem evidence_business_absent_record_satisfying_assignment :
+    evidence_business_absent_record true true true true = true := rfl
+theorem evidence_business_absent_record_depends_on_eventOccurrenceInQuestion :
+    (evidence_business_absent_record false true true true = false) ∧
+      evidence_business_absent_record true true true true = true := by constructor <;> rfl
+theorem evidence_business_absent_record_depends_on_businessSystemFollowed :
+    (evidence_business_absent_record true false true true = false) ∧
+      evidence_business_absent_record true true true true = true := by constructor <;> rfl
+theorem evidence_business_absent_record_depends_on_systemRecordsAndKeepsAllOfKind :
+    (evidence_business_absent_record true true false true = false) ∧
+      evidence_business_absent_record true true true true = true := by constructor <;> rfl
+theorem evidence_business_absent_record_depends_on_evidenceOfNoRecord :
+    (evidence_business_absent_record true true true false = false) ∧
+      evidence_business_absent_record true true true true = true := by constructor <;> rfl
+theorem evidence_business_absent_record_rejecting_assignment :
+    evidence_business_absent_record false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Knowledge was or might reasonably be supposed to have been based on what the person saw, heard or otherwise perceived, excluding a previous representation about the fact.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f. -/
+def evidence_business_personal_knowledge (perceptionOtherThanPreviousRepresentation reasonablySupposedPerceptionOtherThanPreviousRepresentation : Bool) : Bool :=
+  (perceptionOtherThanPreviousRepresentation || reasonablySupposedPerceptionOtherThanPreviousRepresentation)
+theorem evidence_business_personal_knowledge_satisfying_assignment :
+    evidence_business_personal_knowledge false true = true := rfl
+theorem evidence_business_personal_knowledge_depends_on_perceptionOtherThanPreviousRepresentation :
+    (evidence_business_personal_knowledge false false = false) ∧
+      evidence_business_personal_knowledge true false = true := by constructor <;> rfl
+theorem evidence_business_personal_knowledge_depends_on_reasonablySupposedPerceptionOtherThanPreviousRepresentation :
+    (evidence_business_personal_knowledge false false = false) ∧
+      evidence_business_personal_knowledge false true = true := by constructor <;> rfl
+theorem evidence_business_personal_knowledge_rejecting_assignment :
+    evidence_business_personal_knowledge false false = false := rfl
+
+/- Reviewed on 2026-12-16. A tag, label or writing on an object, including a document, may reasonably be supposed to have been attached or placed in business and for a listed descriptive purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 70 Exception: contents of tags, labels and writing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 79eb1a1b8e57a5693c2c6ac599155b052db867f9a8cc5b6992d53d04f7ae50c3. -/
+def evidence_label_scope (tagLabelOrWritingOnObject reasonablySupposedBusinessPlacement reasonablySupposedDescriptivePurpose : Bool) : Bool :=
+  (tagLabelOrWritingOnObject && reasonablySupposedBusinessPlacement && reasonablySupposedDescriptivePurpose)
+theorem evidence_label_scope_satisfying_assignment :
+    evidence_label_scope true true true = true := rfl
+theorem evidence_label_scope_depends_on_tagLabelOrWritingOnObject :
+    (evidence_label_scope false true true = false) ∧
+      evidence_label_scope true true true = true := by constructor <;> rfl
+theorem evidence_label_scope_depends_on_reasonablySupposedBusinessPlacement :
+    (evidence_label_scope true false true = false) ∧
+      evidence_label_scope true true true = true := by constructor <;> rfl
+theorem evidence_label_scope_depends_on_reasonablySupposedDescriptivePurpose :
+    (evidence_label_scope true true false = false) ∧
+      evidence_label_scope true true true = true := by constructor <;> rfl
+theorem evidence_label_scope_rejecting_assignment :
+    evidence_label_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section does not apply to a Customs Part XIV prosecution or an Excise Part XI prosecution as defined in the subsection.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 70 Exception: contents of tags, labels and writing / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 79eb1a1b8e57a5693c2c6ac599155b052db867f9a8cc5b6992d53d04f7ae50c3. -/
+def evidence_label_excluded_prosecution (customsProsecution exciseProsecution : Bool) : Bool :=
+  (customsProsecution || exciseProsecution)
+theorem evidence_label_excluded_prosecution_satisfying_assignment :
+    evidence_label_excluded_prosecution false true = true := rfl
+theorem evidence_label_excluded_prosecution_depends_on_customsProsecution :
+    (evidence_label_excluded_prosecution false false = false) ∧
+      evidence_label_excluded_prosecution true false = true := by constructor <;> rfl
+theorem evidence_label_excluded_prosecution_depends_on_exciseProsecution :
+    (evidence_label_excluded_prosecution false false = false) ∧
+      evidence_label_excluded_prosecution false true = true := by constructor <;> rfl
+theorem evidence_label_excluded_prosecution_rejecting_assignment :
+    evidence_label_excluded_prosecution false false = false := rfl
+
+/- Reviewed on 2026-12-16. The hearsay rule does not apply to the representation to the extent it concerns sender or behalf identity, sending date or time, destination or addressee identity in a document recording an electronic communication.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 71 Exception: electronic communications.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a3de1c4bfab46498c570d187b99ef84e23ae50a081c432213dc2cef691d233eb. -/
+def evidence_electronic_metadata (documentRecordsElectronicCommunication senderIdentity sendingDateOrTime destinationOrAddressee : Bool) : Bool :=
+  (documentRecordsElectronicCommunication && (senderIdentity || sendingDateOrTime || destinationOrAddressee))
+theorem evidence_electronic_metadata_satisfying_assignment :
+    evidence_electronic_metadata true false false true = true := rfl
+theorem evidence_electronic_metadata_depends_on_documentRecordsElectronicCommunication :
+    (evidence_electronic_metadata false false false true = false) ∧
+      evidence_electronic_metadata true false false true = true := by constructor <;> rfl
+theorem evidence_electronic_metadata_depends_on_senderIdentity :
+    (evidence_electronic_metadata true false false false = false) ∧
+      evidence_electronic_metadata true true false false = true := by constructor <;> rfl
+theorem evidence_electronic_metadata_depends_on_sendingDateOrTime :
+    (evidence_electronic_metadata true false false false = false) ∧
+      evidence_electronic_metadata true false true false = true := by constructor <;> rfl
+theorem evidence_electronic_metadata_depends_on_destinationOrAddressee :
+    (evidence_electronic_metadata true false false false = false) ∧
+      evidence_electronic_metadata true false false true = true := by constructor <;> rfl
+theorem evidence_electronic_metadata_rejecting_assignment :
+    evidence_electronic_metadata false false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -7404,5 +7566,101 @@ theorem evidence_civil_objection_determination_permission_input_assignments_are_
 theorem evidence_civil_objection_determination_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_civil_objection_determination_permission_truth_table_true_count : booleanTrueCount evidence_civil_objection_determination_permission_truth_table = 1 := by decide
 theorem evidence_civil_objection_determination_permission_truth_table_false_count : booleanFalseCount evidence_civil_objection_determination_permission_truth_table = 3 := by decide
+
+def evidence_business_document_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recordNow, recordFormer, businessRepresentation] =>
+        evidence_business_document_scope recordNow recordFormer businessRepresentation
+    | _ => false)
+theorem evidence_business_document_scope_truth_table_row_count : evidence_business_document_scope_truth_table.length = 8 := by simp [evidence_business_document_scope_truth_table, booleanAssignments_length]
+theorem evidence_business_document_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_business_document_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_business_document_scope_truth_table_true_count : booleanTrueCount evidence_business_document_scope_truth_table = 3 := by decide
+theorem evidence_business_document_scope_truth_table_false_count : booleanFalseCount evidence_business_document_scope_truth_table = 5 := by decide
+
+def evidence_business_knowledge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makerPersonalKnowledge, supplierPersonalKnowledge] =>
+        evidence_business_knowledge makerPersonalKnowledge supplierPersonalKnowledge
+    | _ => false)
+theorem evidence_business_knowledge_truth_table_row_count : evidence_business_knowledge_truth_table.length = 4 := by simp [evidence_business_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_business_knowledge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_business_knowledge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_business_knowledge_truth_table_true_count : booleanTrueCount evidence_business_knowledge_truth_table = 3 := by decide
+theorem evidence_business_knowledge_truth_table_false_count : booleanFalseCount evidence_business_knowledge_truth_table = 1 := by decide
+
+def evidence_business_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsPurposeOrConnection, criminalInvestigationConnection] =>
+        evidence_business_excluded proceedingsPurposeOrConnection criminalInvestigationConnection
+    | _ => false)
+theorem evidence_business_excluded_truth_table_row_count : evidence_business_excluded_truth_table.length = 4 := by simp [evidence_business_excluded_truth_table, booleanAssignments_length]
+theorem evidence_business_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_business_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_business_excluded_truth_table_true_count : booleanTrueCount evidence_business_excluded_truth_table = 3 := by decide
+theorem evidence_business_excluded_truth_table_false_count : booleanFalseCount evidence_business_excluded_truth_table = 1 := by decide
+
+def evidence_business_absent_record_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [eventOccurrenceInQuestion, businessSystemFollowed, systemRecordsAndKeepsAllOfKind, evidenceOfNoRecord] =>
+        evidence_business_absent_record eventOccurrenceInQuestion businessSystemFollowed systemRecordsAndKeepsAllOfKind evidenceOfNoRecord
+    | _ => false)
+theorem evidence_business_absent_record_truth_table_row_count : evidence_business_absent_record_truth_table.length = 16 := by simp [evidence_business_absent_record_truth_table, booleanAssignments_length]
+theorem evidence_business_absent_record_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_business_absent_record_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_business_absent_record_truth_table_true_count : booleanTrueCount evidence_business_absent_record_truth_table = 1 := by decide
+theorem evidence_business_absent_record_truth_table_false_count : booleanFalseCount evidence_business_absent_record_truth_table = 15 := by decide
+
+def evidence_business_personal_knowledge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [perceptionOtherThanPreviousRepresentation, reasonablySupposedPerceptionOtherThanPreviousRepresentation] =>
+        evidence_business_personal_knowledge perceptionOtherThanPreviousRepresentation reasonablySupposedPerceptionOtherThanPreviousRepresentation
+    | _ => false)
+theorem evidence_business_personal_knowledge_truth_table_row_count : evidence_business_personal_knowledge_truth_table.length = 4 := by simp [evidence_business_personal_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_business_personal_knowledge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_business_personal_knowledge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_business_personal_knowledge_truth_table_true_count : booleanTrueCount evidence_business_personal_knowledge_truth_table = 3 := by decide
+theorem evidence_business_personal_knowledge_truth_table_false_count : booleanFalseCount evidence_business_personal_knowledge_truth_table = 1 := by decide
+
+def evidence_label_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tagLabelOrWritingOnObject, reasonablySupposedBusinessPlacement, reasonablySupposedDescriptivePurpose] =>
+        evidence_label_scope tagLabelOrWritingOnObject reasonablySupposedBusinessPlacement reasonablySupposedDescriptivePurpose
+    | _ => false)
+theorem evidence_label_scope_truth_table_row_count : evidence_label_scope_truth_table.length = 8 := by simp [evidence_label_scope_truth_table, booleanAssignments_length]
+theorem evidence_label_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_label_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_label_scope_truth_table_true_count : booleanTrueCount evidence_label_scope_truth_table = 1 := by decide
+theorem evidence_label_scope_truth_table_false_count : booleanFalseCount evidence_label_scope_truth_table = 7 := by decide
+
+def evidence_label_excluded_prosecution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [customsProsecution, exciseProsecution] =>
+        evidence_label_excluded_prosecution customsProsecution exciseProsecution
+    | _ => false)
+theorem evidence_label_excluded_prosecution_truth_table_row_count : evidence_label_excluded_prosecution_truth_table.length = 4 := by simp [evidence_label_excluded_prosecution_truth_table, booleanAssignments_length]
+theorem evidence_label_excluded_prosecution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_label_excluded_prosecution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_label_excluded_prosecution_truth_table_true_count : booleanTrueCount evidence_label_excluded_prosecution_truth_table = 3 := by decide
+theorem evidence_label_excluded_prosecution_truth_table_false_count : booleanFalseCount evidence_label_excluded_prosecution_truth_table = 1 := by decide
+
+def evidence_electronic_metadata_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [documentRecordsElectronicCommunication, senderIdentity, sendingDateOrTime, destinationOrAddressee] =>
+        evidence_electronic_metadata documentRecordsElectronicCommunication senderIdentity sendingDateOrTime destinationOrAddressee
+    | _ => false)
+theorem evidence_electronic_metadata_truth_table_row_count : evidence_electronic_metadata_truth_table.length = 16 := by simp [evidence_electronic_metadata_truth_table, booleanAssignments_length]
+theorem evidence_electronic_metadata_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_electronic_metadata_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_electronic_metadata_truth_table_true_count : booleanTrueCount evidence_electronic_metadata_truth_table = 7 := by decide
+theorem evidence_electronic_metadata_truth_table_false_count : booleanFalseCount evidence_electronic_metadata_truth_table = 9 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

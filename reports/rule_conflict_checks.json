@@ -1,0 +1,316 @@
+{
+  "scenarios_sha256": "5f293d8954718bbd9db198e1784d81c888efad04b0bb263d982074a436c157e1",
+  "checks": [
+    {
+      "id": "business-raw-proceedings",
+      "interpretation": "Section 69(1) and (2) can be satisfied while 69(3) switches off subsection (2). This is an intended override.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 36,
+      "barred": 96,
+      "overlap": 27,
+      "witnesses": [
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": false,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": true
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": false,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": true,
+          "criminalInvestigationConnection": false
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": false,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": true,
+          "criminalInvestigationConnection": true
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": true,
+          "supplierPersonalKnowledge": false,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": true
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": true,
+          "supplierPersonalKnowledge": false,
+          "proceedingsPurposeOrConnection": true,
+          "criminalInvestigationConnection": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_business_document_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "4703d0932c960cfe5498287e9c3370677edec61d7b25c54297defb61ae771dac"
+        },
+        {
+          "id": "evidence_business_excluded",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "9f5bd046be64a3166d63ad10fc7429f6e35cd85e6542a17eeabf8ccfa98c2a46"
+        },
+        {
+          "id": "evidence_business_knowledge",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "ea004a60c8384fbdc710ed35fbee488f5b3f1c5f49451bb584ab1c2f2b439465"
+        }
+      ]
+    },
+    {
+      "id": "business-after-proceedings",
+      "interpretation": "After applying 69(3), the selected 69(2) route cannot be enabled in a barred proceeding.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 9,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_business_document_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "4703d0932c960cfe5498287e9c3370677edec61d7b25c54297defb61ae771dac"
+        },
+        {
+          "id": "evidence_business_excluded",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "9f5bd046be64a3166d63ad10fc7429f6e35cd85e6542a17eeabf8ccfa98c2a46"
+        },
+        {
+          "id": "evidence_business_knowledge",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "ea004a60c8384fbdc710ed35fbee488f5b3f1c5f49451bb584ab1c2f2b439465"
+        }
+      ]
+    },
+    {
+      "id": "business-raw-competency",
+      "interpretation": "A business-record route can coincide with the separate section 61 restriction. The restriction must be assessed independently.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 36,
+      "barred": 128,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": false,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": false,
+          "incompetentUnder13AtRepresentation": true,
+          "contemporaneousListedPersonalState": false
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": true,
+          "supplierPersonalKnowledge": false,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": false,
+          "incompetentUnder13AtRepresentation": true,
+          "contemporaneousListedPersonalState": false
+        },
+        {
+          "recordNow": false,
+          "recordFormer": true,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": true,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": false,
+          "incompetentUnder13AtRepresentation": true,
+          "contemporaneousListedPersonalState": false
+        },
+        {
+          "recordNow": true,
+          "recordFormer": false,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": false,
+          "supplierPersonalKnowledge": true,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": false,
+          "incompetentUnder13AtRepresentation": true,
+          "contemporaneousListedPersonalState": false
+        },
+        {
+          "recordNow": true,
+          "recordFormer": false,
+          "businessRepresentation": true,
+          "makerPersonalKnowledge": true,
+          "supplierPersonalKnowledge": false,
+          "proceedingsPurposeOrConnection": false,
+          "criminalInvestigationConnection": false,
+          "incompetentUnder13AtRepresentation": true,
+          "contemporaneousListedPersonalState": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_business_document_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "4703d0932c960cfe5498287e9c3370677edec61d7b25c54297defb61ae771dac"
+        },
+        {
+          "id": "evidence_business_excluded",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "9f5bd046be64a3166d63ad10fc7429f6e35cd85e6542a17eeabf8ccfa98c2a46"
+        },
+        {
+          "id": "evidence_business_knowledge",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "ea004a60c8384fbdc710ed35fbee488f5b3f1c5f49451bb584ab1c2f2b439465"
+        },
+        {
+          "id": "evidence_part_competency_restriction",
+          "source_key": "evidence-act-1995",
+          "provision": "61",
+          "sha256": "72382c898f4db05e6388e2f09211173324c5c62b6c1a3dfe69baab8a637c55b5"
+        }
+      ]
+    },
+    {
+      "id": "business-after-competency",
+      "interpretation": "The selected business route after the section 61 restriction cannot enable a restricted use.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 27,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_business_document_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "4703d0932c960cfe5498287e9c3370677edec61d7b25c54297defb61ae771dac"
+        },
+        {
+          "id": "evidence_business_excluded",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "9f5bd046be64a3166d63ad10fc7429f6e35cd85e6542a17eeabf8ccfa98c2a46"
+        },
+        {
+          "id": "evidence_business_knowledge",
+          "source_key": "evidence-act-1995",
+          "provision": "69",
+          "sha256": "ea004a60c8384fbdc710ed35fbee488f5b3f1c5f49451bb584ab1c2f2b439465"
+        },
+        {
+          "id": "evidence_part_competency_restriction",
+          "source_key": "evidence-act-1995",
+          "provision": "61",
+          "sha256": "72382c898f4db05e6388e2f09211173324c5c62b6c1a3dfe69baab8a637c55b5"
+        }
+      ]
+    },
+    {
+      "id": "labels-raw-prosecution",
+      "interpretation": "The section 70(1) description can hold in a prosecution excluded by section 70(2).",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "tagLabelOrWritingOnObject": true,
+          "reasonablySupposedBusinessPlacement": true,
+          "reasonablySupposedDescriptivePurpose": true,
+          "customsProsecution": false,
+          "exciseProsecution": true
+        },
+        {
+          "tagLabelOrWritingOnObject": true,
+          "reasonablySupposedBusinessPlacement": true,
+          "reasonablySupposedDescriptivePurpose": true,
+          "customsProsecution": true,
+          "exciseProsecution": false
+        },
+        {
+          "tagLabelOrWritingOnObject": true,
+          "reasonablySupposedBusinessPlacement": true,
+          "reasonablySupposedDescriptivePurpose": true,
+          "customsProsecution": true,
+          "exciseProsecution": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_label_excluded_prosecution",
+          "source_key": "evidence-act-1995",
+          "provision": "70",
+          "sha256": "154d30318e81e329514fee2e4edb391d9c2d9490ca5fe9b201dcea1d7b11850a"
+        },
+        {
+          "id": "evidence_label_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "70",
+          "sha256": "3ee51e02b182c468452b910989e5f06dd8aec0b84ce10bae6506584652f438d2"
+        }
+      ]
+    },
+    {
+      "id": "labels-after-prosecution",
+      "interpretation": "The section 70 route after the subsection (2) exclusions cannot apply to an excluded prosecution.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_label_excluded_prosecution",
+          "source_key": "evidence-act-1995",
+          "provision": "70",
+          "sha256": "154d30318e81e329514fee2e4edb391d9c2d9490ca5fe9b201dcea1d7b11850a"
+        },
+        {
+          "id": "evidence_label_scope",
+          "source_key": "evidence-act-1995",
+          "provision": "70",
+          "sha256": "3ee51e02b182c468452b910989e5f06dd8aec0b84ce10bae6506584652f438d2"
+        }
+      ]
+    }
+  ],
+  "limits": "Only configured Boolean scenarios are tested. Overlap may reflect an intended exception. Legal effects and bindings require review."
+}

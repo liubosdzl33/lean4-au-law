@@ -1,5 +1,10 @@
 # Australia-wide legislation campaign
 
+The [business records increment](BUSINESS_RECORDS.md) adds eight source-bound
+rules across Evidence Act sections 69–71. The ledger now has 2,191 records
+across 550 title-section pairs. The pinned-source audit matches 551 headings,
+with 21,050 unmatched. National semantic coverage remains incomplete.
+
 The [civil hearsay increment](CIVIL_HEARSAY.md) adds eleven source-bound
 rules across Evidence Act sections 63, 64, 67 and 68. The ledger has 2,183
 records across 547 title-section pairs. The pinned-source audit matches 548

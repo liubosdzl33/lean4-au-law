@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:58:46.759367+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "69",
+  "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records",
+  "extractor_version": 5,
+  "provision_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+  "focus": "3",
+  "focus_span": {
+    "start": 830,
+    "end": 1136,
+    "sha256": "ed73579f33c45ac0f22e890ae4b68ee072f21e3b6c217283c4d35ef718278327"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 69(3) prevent reliance on subsection (2)?",
+  "usage": {
+    "elapsed_ms": 2432.24,
+    "prompt_sha256": "1f7c00b430422e07a2438deb3240636b71afb91cc98476eca218222f651d14d8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 232,
+    "load_duration_ns": 126667652
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2432.24,
+        "prompt_sha256": "1f7c00b430422e07a2438deb3240636b71afb91cc98476eca218222f651d14d8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 126667652
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "prevent_reliance_on_subsection_2",
+    "meaning": "true means subsection (2) is not available for use",
+    "inputs": [
+      "purpose_conducting_proceeding",
+      "obtained_for_proceeding",
+      "made_in_connection_with_investigation",
+      "investigation_leading_to_criminal_proceeding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "purpose_conducting_proceeding",
+          "value": true
+        },
+        {
+          "input": "obtained_for_proceeding",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "made_in_connection_with_investigation",
+          "value": true
+        },
+        {
+          "input": "investigation_leading_to_criminal_proceeding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific type of proceeding",
+      "does not model the nature of the representation",
+      "does not model the legal threshold for 'purpose' or 'connection'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "purpose_conducting_proceeding"
+          },
+          {
+            "var": "obtained_for_proceeding"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "made_in_connection_with_investigation"
+          },
+          {
+            "var": "investigation_leading_to_criminal_proceeding"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 830,
+    "end": 886,
+    "sha256": "00d8e55ea276a749fbbea6a313105d9682e61865f1b63e93a353d018d44ba687"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

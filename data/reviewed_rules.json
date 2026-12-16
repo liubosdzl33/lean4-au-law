@@ -83828,6 +83828,246 @@
       "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (3)"
+    },
+    {
+      "id": "evidence_business_document_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The document is or forms part of a business record, or formerly did, and contains a representation made or recorded in the course of or for the purposes of that business.",
+      "boolean_inputs": [
+        "recordNow",
+        "recordFormer",
+        "businessRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "recordNow"
+              },
+              {
+                "var": "recordFormer"
+              }
+            ]
+          },
+          {
+            "var": "businessRepresentation"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "69",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (1)"
+    },
+    {
+      "id": "evidence_business_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The representation was made by a person with actual or reasonably supposed personal knowledge, or on information directly or indirectly supplied by such a person.",
+      "boolean_inputs": [
+        "makerPersonalKnowledge",
+        "supplierPersonalKnowledge"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "makerPersonalKnowledge"
+          },
+          {
+            "var": "supplierPersonalKnowledge"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "69",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (2)"
+    },
+    {
+      "id": "evidence_business_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) is excluded for the specified Australian or overseas proceeding preparation or connection, or connection with an investigation relating or leading to a criminal proceeding.",
+      "boolean_inputs": [
+        "proceedingsPurposeOrConnection",
+        "criminalInvestigationConnection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "proceedingsPurposeOrConnection"
+          },
+          {
+            "var": "criminalInvestigationConnection"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "69",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (3)"
+    },
+    {
+      "id": "evidence_business_absent_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The occurrence is in question, a business has followed the specified system of making and keeping records of all events of that kind, and the evidence tends to prove no record was kept in accordance with that system.",
+      "boolean_inputs": [
+        "eventOccurrenceInQuestion",
+        "businessSystemFollowed",
+        "systemRecordsAndKeepsAllOfKind",
+        "evidenceOfNoRecord"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eventOccurrenceInQuestion"
+          },
+          {
+            "var": "businessSystemFollowed"
+          },
+          {
+            "var": "systemRecordsAndKeepsAllOfKind"
+          },
+          {
+            "var": "evidenceOfNoRecord"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "69",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (4)"
+    },
+    {
+      "id": "evidence_business_personal_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Knowledge was or might reasonably be supposed to have been based on what the person saw, heard or otherwise perceived, excluding a previous representation about the fact.",
+      "boolean_inputs": [
+        "perceptionOtherThanPreviousRepresentation",
+        "reasonablySupposedPerceptionOtherThanPreviousRepresentation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "perceptionOtherThanPreviousRepresentation"
+          },
+          {
+            "var": "reasonablySupposedPerceptionOtherThanPreviousRepresentation"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "69",
+      "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+      "extractor_version": 5,
+      "excerpt_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records / subsection (5)"
+    },
+    {
+      "id": "evidence_label_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A tag, label or writing on an object, including a document, may reasonably be supposed to have been attached or placed in business and for a listed descriptive purpose.",
+      "boolean_inputs": [
+        "tagLabelOrWritingOnObject",
+        "reasonablySupposedBusinessPlacement",
+        "reasonablySupposedDescriptivePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tagLabelOrWritingOnObject"
+          },
+          {
+            "var": "reasonablySupposedBusinessPlacement"
+          },
+          {
+            "var": "reasonablySupposedDescriptivePurpose"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "70",
+      "provision_key": "v3:849037ad963fa25f9297b6b632162386ef15f5c461a650d3700c4fac31a88f68",
+      "extractor_version": 5,
+      "excerpt_sha256": "79eb1a1b8e57a5693c2c6ac599155b052db867f9a8cc5b6992d53d04f7ae50c3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 70 Exception: contents of tags, labels and writing / subsection (1)"
+    },
+    {
+      "id": "evidence_label_excluded_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply to a Customs Part XIV prosecution or an Excise Part XI prosecution as defined in the subsection.",
+      "boolean_inputs": [
+        "customsProsecution",
+        "exciseProsecution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "customsProsecution"
+          },
+          {
+            "var": "exciseProsecution"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "70",
+      "provision_key": "v3:849037ad963fa25f9297b6b632162386ef15f5c461a650d3700c4fac31a88f68",
+      "extractor_version": 5,
+      "excerpt_sha256": "79eb1a1b8e57a5693c2c6ac599155b052db867f9a8cc5b6992d53d04f7ae50c3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 70 Exception: contents of tags, labels and writing / subsection (2)"
+    },
+    {
+      "id": "evidence_electronic_metadata",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The hearsay rule does not apply to the representation to the extent it concerns sender or behalf identity, sending date or time, destination or addressee identity in a document recording an electronic communication.",
+      "boolean_inputs": [
+        "documentRecordsElectronicCommunication",
+        "senderIdentity",
+        "sendingDateOrTime",
+        "destinationOrAddressee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentRecordsElectronicCommunication"
+          },
+          {
+            "or": [
+              {
+                "var": "senderIdentity"
+              },
+              {
+                "var": "sendingDateOrTime"
+              },
+              {
+                "var": "destinationOrAddressee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "71",
+      "provision_key": "v3:2a06ee402b1502856ef8dea839fcc260471fa2951d48f48963c6596ed1396ee4",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3de1c4bfab46498c570d187b99ef84e23ae50a081c432213dc2cef691d233eb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 71 Exception: electronic communications"
     }
   ]
 }

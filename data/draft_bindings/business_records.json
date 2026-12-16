@@ -1,0 +1,337 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/business_records/business-scope.json",
+      "reviewed_rule": "evidence_business_document_scope",
+      "variables": [
+        "current",
+        "former",
+        "business"
+      ],
+      "candidate_bindings": {
+        "record_belongs_to_business": {
+          "or": [
+            {
+              "var": "current"
+            },
+            {
+              "var": "former"
+            }
+          ]
+        },
+        "representation_made_in_course_of_business": {
+          "var": "business"
+        }
+      },
+      "reviewed_bindings": {
+        "recordNow": {
+          "var": "current"
+        },
+        "recordFormer": {
+          "var": "former"
+        },
+        "businessRepresentation": {
+          "var": "business"
+        }
+      },
+      "assumptions": "The candidate business-record flag is interpreted as present or former record status. The representation flag includes recording for business purposes."
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-knowledge.json",
+      "reviewed_rule": "evidence_business_knowledge",
+      "variables": [
+        "makerActual",
+        "makerReasonable",
+        "supplied",
+        "supplierActual",
+        "supplierReasonable"
+      ],
+      "candidate_bindings": {
+        "representation_contains_fact": true,
+        "person_had_personal_knowledge": {
+          "var": "makerActual"
+        },
+        "information_supplied_directly_or_indirectly": {
+          "var": "supplied"
+        },
+        "person_might_have_had_personal_knowledge": {
+          "or": [
+            {
+              "var": "supplierActual"
+            },
+            {
+              "var": "supplierReasonable"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "makerPersonalKnowledge": {
+          "or": [
+            {
+              "var": "makerActual"
+            },
+            {
+              "var": "makerReasonable"
+            }
+          ]
+        },
+        "supplierPersonalKnowledge": {
+          "and": [
+            {
+              "var": "supplied"
+            },
+            {
+              "or": [
+                {
+                  "var": "supplierActual"
+                },
+                {
+                  "var": "supplierReasonable"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume an asserted fact. Actual and reasonably supposed personal knowledge are separate flags. The candidate might-have flag is interpreted as either kind of supplier knowledge."
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-exclusion.json",
+      "reviewed_rule": "evidence_business_excluded",
+      "variables": [
+        "prepared",
+        "obtained",
+        "otherConnection",
+        "investigationConnection",
+        "relatesOrLeads"
+      ],
+      "candidate_bindings": {
+        "purpose_conducting_proceeding": {
+          "var": "prepared"
+        },
+        "obtained_for_proceeding": {
+          "var": "obtained"
+        },
+        "made_in_connection_with_investigation": {
+          "var": "investigationConnection"
+        },
+        "investigation_leading_to_criminal_proceeding": {
+          "var": "relatesOrLeads"
+        }
+      },
+      "reviewed_bindings": {
+        "proceedingsPurposeOrConnection": {
+          "or": [
+            {
+              "var": "prepared"
+            },
+            {
+              "var": "obtained"
+            },
+            {
+              "var": "otherConnection"
+            }
+          ]
+        },
+        "criminalInvestigationConnection": {
+          "and": [
+            {
+              "var": "investigationConnection"
+            },
+            {
+              "var": "relatesOrLeads"
+            }
+          ]
+        }
+      },
+      "assumptions": "Proceedings flags refer to Australian or overseas proceedings. The investigation flag covers a criminal proceeding to which it relates or leads. Other connections are included only on the reviewed side."
+    },
+    {
+      "candidate": "reports/candidates/business_records/business-absence.json",
+      "reviewed_rule": "evidence_business_absent_record",
+      "variables": [
+        "inQuestion",
+        "systemInPlace",
+        "followed",
+        "recordsAll",
+        "noRecord"
+      ],
+      "candidate_bindings": {
+        "event_occurrence_in_question": {
+          "var": "inQuestion"
+        },
+        "business_record_system_in_place": {
+          "var": "systemInPlace"
+        },
+        "evidence_of_no_record": {
+          "var": "noRecord"
+        }
+      },
+      "reviewed_bindings": {
+        "eventOccurrenceInQuestion": {
+          "var": "inQuestion"
+        },
+        "businessSystemFollowed": {
+          "var": "followed"
+        },
+        "systemRecordsAndKeepsAllOfKind": {
+          "var": "recordsAll"
+        },
+        "evidenceOfNoRecord": {
+          "var": "noRecord"
+        }
+      },
+      "assumptions": "A followed business system must be in place. The reviewed rule also requires a system of making and keeping all event records of the kind. No-record evidence means evidence tending to prove absence.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "followed"
+            }
+          },
+          {
+            "var": "systemInPlace"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/business_records/labels.json",
+      "reviewed_rule": "evidence_label_scope",
+      "variables": [
+        "tag",
+        "business",
+        "identity",
+        "nature",
+        "ownership",
+        "destination",
+        "origin",
+        "weight",
+        "contents"
+      ],
+      "candidate_bindings": {
+        "tag_label_writing_attached": {
+          "var": "tag"
+        },
+        "course_of_business": {
+          "var": "business"
+        },
+        "purpose_describing_identity": {
+          "var": "identity"
+        },
+        "purpose_describing_nature": {
+          "var": "nature"
+        },
+        "purpose_describing_ownership": {
+          "var": "ownership"
+        },
+        "purpose_describing_destination": {
+          "var": "destination"
+        },
+        "purpose_describing_origin": {
+          "var": "origin"
+        },
+        "purpose_describing_weight": {
+          "var": "weight"
+        }
+      },
+      "reviewed_bindings": {
+        "tagLabelOrWritingOnObject": {
+          "var": "tag"
+        },
+        "reasonablySupposedBusinessPlacement": {
+          "var": "business"
+        },
+        "reasonablySupposedDescriptivePurpose": {
+          "or": [
+            {
+              "var": "identity"
+            },
+            {
+              "var": "nature"
+            },
+            {
+              "var": "ownership"
+            },
+            {
+              "var": "destination"
+            },
+            {
+              "var": "origin"
+            },
+            {
+              "var": "weight"
+            },
+            {
+              "var": "contents"
+            }
+          ]
+        }
+      },
+      "assumptions": "Compare subsection (1) only. Flags describe reasonable supposition about placement and listed purposes, including contents. Prosecution exclusions in subsection (2) are evaluated separately."
+    },
+    {
+      "candidate": "reports/candidates/business_records/electronic.json",
+      "reviewed_rule": "evidence_electronic_metadata",
+      "variables": [
+        "document",
+        "sender",
+        "addressee",
+        "date",
+        "time",
+        "destination"
+      ],
+      "candidate_bindings": {
+        "representation_identity": {
+          "or": [
+            {
+              "var": "sender"
+            },
+            {
+              "var": "addressee"
+            }
+          ]
+        },
+        "representation_date": {
+          "var": "date"
+        },
+        "representation_time": {
+          "var": "time"
+        },
+        "representation_destination": {
+          "var": "destination"
+        }
+      },
+      "reviewed_bindings": {
+        "documentRecordsElectronicCommunication": {
+          "var": "document"
+        },
+        "senderIdentity": {
+          "var": "sender"
+        },
+        "sendingDateOrTime": {
+          "or": [
+            {
+              "var": "date"
+            },
+            {
+              "var": "time"
+            }
+          ]
+        },
+        "destinationOrAddressee": {
+          "or": [
+            {
+              "var": "destination"
+            },
+            {
+              "var": "addressee"
+            }
+          ]
+        }
+      },
+      "assumptions": "Identity means sender, person on whose behalf sent, or addressee. Date and time mean sending date and time. The reviewed rule requires a document recording an electronic communication and applies only to the relevant aspect."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:58:51.248245+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "69",
+  "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records",
+  "extractor_version": 5,
+  "provision_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+  "focus": "4",
+  "focus_span": {
+    "start": 1136,
+    "end": 1511,
+    "sha256": "98a092517b9e742a4f62a7cec3eaef337dcd42412dd300f9f2b10936a263f88a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 69(4) remove the hearsay rule for absence of an event record?",
+  "usage": {
+    "elapsed_ms": 2243.45,
+    "prompt_sha256": "8277539db1c5d94d2054669b115338d54526196e3d5499b9e56e5fb8ee0590f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 126096338
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2243.45,
+        "prompt_sha256": "8277539db1c5d94d2054669b115338d54526196e3d5499b9e56e5fb8ee0590f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 126096338
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "remove_hearsay_rule_for_absence_of_event_record",
+    "meaning": "true means the hearsay rule is removed for evidence of absence of an event record",
+    "inputs": [
+      "event_occurrence_in_question",
+      "business_record_system_in_place",
+      "evidence_of_no_record"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "event_occurrence_in_question",
+          "value": true
+        },
+        {
+          "input": "business_record_system_in_place",
+          "value": true
+        },
+        {
+          "input": "evidence_of_no_record",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the legal standard for what constitutes a 'system' of record-keeping",
+      "does not model the legal standard for what constitutes 'evidence of no record'",
+      "does not model the relationship between the system and the specific event in question"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "event_occurrence_in_question"
+      },
+      {
+        "var": "business_record_system_in_place"
+      },
+      {
+        "var": "evidence_of_no_record"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1353,
+    "end": 1510,
+    "sha256": "b0fa02a765fad35fb3f71e73851957d9efc26a235751a1845b19c85b2e8d17fd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

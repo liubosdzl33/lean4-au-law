@@ -1,0 +1,413 @@
+{
+  "checks": [
+    {
+      "id": "business-raw-proceedings",
+      "variables": [
+        "recordNow",
+        "recordFormer",
+        "businessRepresentation",
+        "makerPersonalKnowledge",
+        "supplierPersonalKnowledge",
+        "proceedingsPurposeOrConnection",
+        "criminalInvestigationConnection"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "evidence_business_document_scope",
+              "inputs": {
+                "recordNow": {
+                  "var": "recordNow"
+                },
+                "recordFormer": {
+                  "var": "recordFormer"
+                },
+                "businessRepresentation": {
+                  "var": "businessRepresentation"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "evidence_business_knowledge",
+              "inputs": {
+                "makerPersonalKnowledge": {
+                  "var": "makerPersonalKnowledge"
+                },
+                "supplierPersonalKnowledge": {
+                  "var": "supplierPersonalKnowledge"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_business_excluded",
+          "inputs": {
+            "proceedingsPurposeOrConnection": {
+              "var": "proceedingsPurposeOrConnection"
+            },
+            "criminalInvestigationConnection": {
+              "var": "criminalInvestigationConnection"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 69(1) and (2) can be satisfied while 69(3) switches off subsection (2). This is an intended override."
+    },
+    {
+      "id": "business-after-proceedings",
+      "variables": [
+        "recordNow",
+        "recordFormer",
+        "businessRepresentation",
+        "makerPersonalKnowledge",
+        "supplierPersonalKnowledge",
+        "proceedingsPurposeOrConnection",
+        "criminalInvestigationConnection"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "evidence_business_document_scope",
+              "inputs": {
+                "recordNow": {
+                  "var": "recordNow"
+                },
+                "recordFormer": {
+                  "var": "recordFormer"
+                },
+                "businessRepresentation": {
+                  "var": "businessRepresentation"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "evidence_business_knowledge",
+              "inputs": {
+                "makerPersonalKnowledge": {
+                  "var": "makerPersonalKnowledge"
+                },
+                "supplierPersonalKnowledge": {
+                  "var": "supplierPersonalKnowledge"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "evidence_business_excluded",
+                "inputs": {
+                  "proceedingsPurposeOrConnection": {
+                    "var": "proceedingsPurposeOrConnection"
+                  },
+                  "criminalInvestigationConnection": {
+                    "var": "criminalInvestigationConnection"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_business_excluded",
+          "inputs": {
+            "proceedingsPurposeOrConnection": {
+              "var": "proceedingsPurposeOrConnection"
+            },
+            "criminalInvestigationConnection": {
+              "var": "criminalInvestigationConnection"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "After applying 69(3), the selected 69(2) route cannot be enabled in a barred proceeding."
+    },
+    {
+      "id": "business-raw-competency",
+      "variables": [
+        "recordNow",
+        "recordFormer",
+        "businessRepresentation",
+        "makerPersonalKnowledge",
+        "supplierPersonalKnowledge",
+        "proceedingsPurposeOrConnection",
+        "criminalInvestigationConnection",
+        "incompetentUnder13AtRepresentation",
+        "contemporaneousListedPersonalState"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "evidence_business_document_scope",
+              "inputs": {
+                "recordNow": {
+                  "var": "recordNow"
+                },
+                "recordFormer": {
+                  "var": "recordFormer"
+                },
+                "businessRepresentation": {
+                  "var": "businessRepresentation"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "evidence_business_knowledge",
+              "inputs": {
+                "makerPersonalKnowledge": {
+                  "var": "makerPersonalKnowledge"
+                },
+                "supplierPersonalKnowledge": {
+                  "var": "supplierPersonalKnowledge"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "evidence_business_excluded",
+                "inputs": {
+                  "proceedingsPurposeOrConnection": {
+                    "var": "proceedingsPurposeOrConnection"
+                  },
+                  "criminalInvestigationConnection": {
+                    "var": "criminalInvestigationConnection"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_part_competency_restriction",
+          "inputs": {
+            "incompetentUnder13AtRepresentation": {
+              "var": "incompetentUnder13AtRepresentation"
+            },
+            "contemporaneousListedPersonalState": {
+              "var": "contemporaneousListedPersonalState"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A business-record route can coincide with the separate section 61 restriction. The restriction must be assessed independently."
+    },
+    {
+      "id": "business-after-competency",
+      "variables": [
+        "recordNow",
+        "recordFormer",
+        "businessRepresentation",
+        "makerPersonalKnowledge",
+        "supplierPersonalKnowledge",
+        "proceedingsPurposeOrConnection",
+        "criminalInvestigationConnection",
+        "incompetentUnder13AtRepresentation",
+        "contemporaneousListedPersonalState"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "and": [
+              {
+                "rule": {
+                  "id": "evidence_business_document_scope",
+                  "inputs": {
+                    "recordNow": {
+                      "var": "recordNow"
+                    },
+                    "recordFormer": {
+                      "var": "recordFormer"
+                    },
+                    "businessRepresentation": {
+                      "var": "businessRepresentation"
+                    }
+                  }
+                }
+              },
+              {
+                "rule": {
+                  "id": "evidence_business_knowledge",
+                  "inputs": {
+                    "makerPersonalKnowledge": {
+                      "var": "makerPersonalKnowledge"
+                    },
+                    "supplierPersonalKnowledge": {
+                      "var": "supplierPersonalKnowledge"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "rule": {
+                    "id": "evidence_business_excluded",
+                    "inputs": {
+                      "proceedingsPurposeOrConnection": {
+                        "var": "proceedingsPurposeOrConnection"
+                      },
+                      "criminalInvestigationConnection": {
+                        "var": "criminalInvestigationConnection"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "evidence_part_competency_restriction",
+                "inputs": {
+                  "incompetentUnder13AtRepresentation": {
+                    "var": "incompetentUnder13AtRepresentation"
+                  },
+                  "contemporaneousListedPersonalState": {
+                    "var": "contemporaneousListedPersonalState"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_part_competency_restriction",
+          "inputs": {
+            "incompetentUnder13AtRepresentation": {
+              "var": "incompetentUnder13AtRepresentation"
+            },
+            "contemporaneousListedPersonalState": {
+              "var": "contemporaneousListedPersonalState"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected business route after the section 61 restriction cannot enable a restricted use."
+    },
+    {
+      "id": "labels-raw-prosecution",
+      "variables": [
+        "tagLabelOrWritingOnObject",
+        "reasonablySupposedBusinessPlacement",
+        "reasonablySupposedDescriptivePurpose",
+        "customsProsecution",
+        "exciseProsecution"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_label_scope",
+          "inputs": {
+            "tagLabelOrWritingOnObject": {
+              "var": "tagLabelOrWritingOnObject"
+            },
+            "reasonablySupposedBusinessPlacement": {
+              "var": "reasonablySupposedBusinessPlacement"
+            },
+            "reasonablySupposedDescriptivePurpose": {
+              "var": "reasonablySupposedDescriptivePurpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_label_excluded_prosecution",
+          "inputs": {
+            "customsProsecution": {
+              "var": "customsProsecution"
+            },
+            "exciseProsecution": {
+              "var": "exciseProsecution"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The section 70(1) description can hold in a prosecution excluded by section 70(2)."
+    },
+    {
+      "id": "labels-after-prosecution",
+      "variables": [
+        "tagLabelOrWritingOnObject",
+        "reasonablySupposedBusinessPlacement",
+        "reasonablySupposedDescriptivePurpose",
+        "customsProsecution",
+        "exciseProsecution"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "evidence_label_scope",
+              "inputs": {
+                "tagLabelOrWritingOnObject": {
+                  "var": "tagLabelOrWritingOnObject"
+                },
+                "reasonablySupposedBusinessPlacement": {
+                  "var": "reasonablySupposedBusinessPlacement"
+                },
+                "reasonablySupposedDescriptivePurpose": {
+                  "var": "reasonablySupposedDescriptivePurpose"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "evidence_label_excluded_prosecution",
+                "inputs": {
+                  "customsProsecution": {
+                    "var": "customsProsecution"
+                  },
+                  "exciseProsecution": {
+                    "var": "exciseProsecution"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_label_excluded_prosecution",
+          "inputs": {
+            "customsProsecution": {
+              "var": "customsProsecution"
+            },
+            "exciseProsecution": {
+              "var": "exciseProsecution"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 70 route after the subsection (2) exclusions cannot apply to an excluded prosecution."
+    }
+  ]
+}

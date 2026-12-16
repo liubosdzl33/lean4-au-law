@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:58:35.957055+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "69",
+  "provision_key": "v3:a38e5728fffe241f27d463400bd97d7f3bffcbe67e83f00bc0a962f3e133a4bf",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 69 Exception: business records",
+  "extractor_version": 5,
+  "provision_sha256": "4615fc9599a951a3b6355768f9c2e1a7e575031444ec16957b070f44f05d7f5f",
+  "focus": "2",
+  "focus_span": {
+    "start": 422,
+    "end": 830,
+    "sha256": "ebd046c4026c137be316df0631824911b8c071ab7d84a22c913ac9f25eca7efb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the personal knowledge or directly or indirectly supplied information requirement in section 69(2) met?",
+  "usage": {
+    "elapsed_ms": 2434.86,
+    "prompt_sha256": "11a12f70ec22810e9071fdc753df51f5c1af7bb5faf0ef77083b69d3c9cc6b46",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 208,
+    "load_duration_ns": 135979716
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2434.86,
+        "prompt_sha256": "11a12f70ec22810e9071fdc753df51f5c1af7bb5faf0ef77083b69d3c9cc6b46",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 135979716
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "representation_meets_business_records_exception",
+    "meaning": "true means the representation satisfies the business records exception under section 69(2) of the Evidence Act 1995",
+    "inputs": [
+      "representation_contains_fact",
+      "person_had_personal_knowledge",
+      "information_supplied_directly_or_indirectly",
+      "person_might_have_had_personal_knowledge"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_contains_fact",
+          "value": true
+        },
+        {
+          "input": "person_had_personal_knowledge",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "information_supplied_directly_or_indirectly",
+          "value": true
+        },
+        {
+          "input": "person_might_have_had_personal_knowledge",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the document must be a business record as defined in the Act",
+      "the representation must be in the ordinary course of business",
+      "the document must be produced by a person with authority to produce it"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "representation_contains_fact"
+          },
+          {
+            "var": "person_had_personal_knowledge"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "information_supplied_directly_or_indirectly"
+          },
+          {
+            "var": "person_might_have_had_personal_knowledge"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 422,
+    "end": 548,
+    "sha256": "aea064b569a79a1141dc6125acdd04c811220cb3959b14a53a40c649652cf247"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

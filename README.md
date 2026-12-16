@@ -22,7 +22,7 @@ relevant state or territory register for authoritative texts.
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
-| Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) |
+| Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |
 | Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md) and [local queue](docs/CONTINUOUS_QUEUE.md) |
 | Follow the national plan | [Project roadmap](docs/PROJECT_ROADMAP.md) and [campaign](docs/ALL_LAWS_CAMPAIGN.md) |
@@ -123,8 +123,8 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **548 of 21,601 extracted
-heading candidates**, with **2,183** source-linked rule records. These
+The pinned-source audit currently matches **551 of 21,601 extracted
+heading candidates**, with **2,191** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. See the

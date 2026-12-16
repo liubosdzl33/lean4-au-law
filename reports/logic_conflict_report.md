@@ -1,9 +1,30 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the civil hearsay review
+**Prepared:** 17 December 2026, after the business records review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+The [automated interaction checks](rule_conflict_checks.json) enumerate six
+configured scenarios. Raw business and label routes overlap their respective
+restrictions, as expected. After the modeled overrides, the selected routes
+are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)
+explains the bindings and limitations.
+
+## Business records and electronic communications
+
+The [model](../docs/BUSINESS_RECORDS.md) checks the business-record scope,
+knowledge route, proceedings exclusions and absent-record conditions.
+The labels screen applies the Customs and Excise exclusions. The electronic
+screen requires a recording document and a qualifying metadata aspect.
+
+The [local comparisons](business_records_bindings.json) found 0/8, 5/32,
+15/32, 3/24, 125/512 and 31/64 differences on the recorded domains.
+For example, a label describing only contents can satisfy section 70(1).
+A section 71 sending date can qualify without a sender identity. The
+compiled drafts omit or combine conditions in these examples. Lean checks
+the modeled boundaries and exclusions. These findings do not establish
+a statutory contradiction.
 
 ## Civil hearsay
 

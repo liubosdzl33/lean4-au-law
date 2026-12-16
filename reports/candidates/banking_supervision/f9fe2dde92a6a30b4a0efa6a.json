@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "11B",
+  "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+  "provision_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+  "extractor_version": 5,
+  "segment": {
+    "id": "6cbdd67d9ebced376201c7777091156fb1d83421af9ef7e4530237a61a042c6b",
+    "provision": "11B",
+    "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters",
+    "provision_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+    "start": 0,
+    "end": 408,
+    "sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "apra_monitors_prudential_matters",
+    "meaning": "true means APRA is responsible for monitoring prudential matters as stated in the source text",
+    "inputs": [
+      "apra_monitors_prudential_matters"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "apra_monitors_prudential_matters",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact scope of 'prudential matters' is not defined in the segment",
+      "the responsibilities of APRA are not fully detailed beyond the three listed functions",
+      "the legal consequences of failing to monitor prudential matters are not specified"
+    ]
+  },
+  "formula": {
+    "var": "apra_monitors_prudential_matters"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 38,
+    "sha256": "1c598bda362a6e01bda10daa0593282e9648aabab7ca6c49402386de74877104"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1914.32,
+        "prompt_sha256": "f0f1d6a646364eaf11857f62b5d9d3ff57a054d25e8177b61d9d8aea5019589f",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 126275746
+      }
+    }
+  ]
+}

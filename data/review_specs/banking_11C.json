@@ -1,0 +1,41 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "11C",
+  "provision_key": "v3:9dbf7c754764c37f129f76c81882828cb89fc3cac13060cba9d08d4c259f4b52",
+  "provision_sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11C": {
+      "start": 0,
+      "end": 184,
+      "sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_11c_preservation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "other_provision_of_banking_act",
+        "provision_of_reserve_bank_act"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "other_provision_of_banking_act"
+          },
+          {
+            "var": "provision_of_reserve_bank_act"
+          }
+        ]
+      },
+      "review_note": "Section 11C preserves the operation of other provisions of this Act and of the Reserve Bank Act 1959 against any implication of limitation by this Division.",
+      "passage_ids": [
+        "11C"
+      ]
+    }
+  ]
+}

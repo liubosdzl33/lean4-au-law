@@ -1,0 +1,59 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_supervision/7e924414f52fc36b6ace9538.json",
+      "reviewed_rule": "banking_11a_requirement",
+      "variables": [
+        "regulations",
+        "prudential",
+        "entity"
+      ],
+      "candidate_bindings": {
+        "regulations_exist": {
+          "var": "regulations"
+        },
+        "prudential_matters_covered": {
+          "var": "prudential"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_in_section_11a_scope": {
+          "var": "entity"
+        },
+        "prudential_requirement_specified_or_ascertained_under_regulations": {
+          "and": [
+            {
+              "var": "regulations"
+            },
+            {
+              "var": "prudential"
+            }
+          ]
+        }
+      },
+      "assumptions": "Compare the candidate as a requirement screen for a particular entity. Its formula omits entity scope."
+    },
+    {
+      "candidate": "reports/candidates/banking_supervision/c6de1a2158ed542b1ba56fea.json",
+      "reviewed_rule": "banking_12_depositor_purpose",
+      "variables": [
+        "exercise",
+        "purpose"
+      ],
+      "candidate_bindings": {
+        "apra_duty_to_protect_depositors": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "exercise_of_division_power_or_function": {
+          "var": "exercise"
+        },
+        "purpose_protect_adi_depositors": {
+          "var": "purpose"
+        }
+      },
+      "assumptions": "Interpret the candidate duty flag as the depositor-protection purpose; the reviewed screen also requires exercise of a Division power or function."
+    }
+  ]
+}

@@ -115417,6 +115417,522 @@
       "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
       "reviewed_on": "2026-12-17",
       "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (6)"
+    },
+    {
+      "id": "banking_11_determination_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a written determination. APRA retains discretion.",
+      "boolean_inputs": [
+        "determination_in_writing"
+      ],
+      "formula": {
+        "var": "determination_in_writing"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1)"
+    },
+    {
+      "id": "banking_11_eligible_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) specifies provisions eligible for non-application. Sections 11A–11C are excluded from the division route.",
+      "boolean_inputs": [
+        "in_part_ii_division_1_1aa_or_1a",
+        "is_section_11a_11b_or_11c",
+        "is_section_66",
+        "is_section_66a",
+        "is_section_67",
+        "is_section_69"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "in_part_ii_division_1_1aa_or_1a"
+              },
+              {
+                "not": {
+                  "var": "is_section_11a_11b_or_11c"
+                }
+              }
+            ]
+          },
+          {
+            "var": "is_section_66"
+          },
+          {
+            "var": "is_section_66a"
+          },
+          {
+            "var": "is_section_67"
+          },
+          {
+            "var": "is_section_69"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1)"
+    },
+    {
+      "id": "banking_11_non_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits non-application while a determination is in force. Conditions and scope are supplied findings.",
+      "boolean_inputs": [
+        "provision_eligible",
+        "determination_in_force",
+        "determination_applies_to_person",
+        "specified_provision_in_determination",
+        "applicable_conditions_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provision_eligible"
+          },
+          {
+            "var": "determination_in_force"
+          },
+          {
+            "var": "determination_applies_to_person"
+          },
+          {
+            "var": "specified_provision_in_determination"
+          },
+          {
+            "var": "applicable_conditions_satisfied"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1)"
+    },
+    {
+      "id": "banking_11_particular_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) requires written notice to the particular person when APRA makes the determination.",
+      "boolean_inputs": [
+        "determination_applies_to_particular_person"
+      ],
+      "formula": {
+        "var": "determination_applies_to_particular_person"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (2A)"
+    },
+    {
+      "id": "banking_11_condition_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) states offence elements for contravening a condition. General criminal responsibility is separate.",
+      "boolean_inputs": [
+        "person_acts_or_omits",
+        "act_or_omission_contravenes_condition",
+        "determination_in_force",
+        "determination_applies_to_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_acts_or_omits"
+          },
+          {
+            "var": "act_or_omission_contravenes_condition"
+          },
+          {
+            "var": "determination_in_force"
+          },
+          {
+            "var": "determination_applies_to_person"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3)"
+    },
+    {
+      "id": "banking_11_indictable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3A) classifies the offence as indictable.",
+      "boolean_inputs": [
+        "offence_against_11_3"
+      ],
+      "formula": {
+        "var": "offence_against_11_3"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3A)"
+    },
+    {
+      "id": "banking_11_daily",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3B) covers the first and subsequent days of continuing circumstances.",
+      "boolean_inputs": [
+        "section_11_3_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_11_3_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3B)"
+    },
+    {
+      "id": "banking_11_vary_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits APRA to vary or revoke a determination in writing.",
+      "boolean_inputs": [
+        "variation_or_revocation_in_writing"
+      ],
+      "formula": {
+        "var": "variation_or_revocation_in_writing"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (4)"
+    },
+    {
+      "id": "banking_11_nonlegislative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) excludes a particular-person determination and an instrument varying or revoking it from legislative instruments.",
+      "boolean_inputs": [
+        "instrument_applies_to_particular_person"
+      ],
+      "formula": {
+        "var": "instrument_applies_to_particular_person"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (5)"
+    },
+    {
+      "id": "banking_11_legislative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) classifies other instruments made under this section as legislative instruments.",
+      "boolean_inputs": [
+        "instrument_within_subsection_5"
+      ],
+      "formula": {
+        "not": {
+          "var": "instrument_within_subsection_5"
+        }
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (6)"
+    },
+    {
+      "id": "banking_11_review",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) applies Part VI to the listed particular-person decisions.",
+      "boolean_inputs": [
+        "refusal_to_determine_for_particular_person",
+        "variation_or_revocation_of_particular_person_order"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusal_to_determine_for_particular_person"
+          },
+          {
+            "var": "variation_or_revocation_of_particular_person_order"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11",
+      "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (7)"
+    },
+    {
+      "id": "banking_11a_regulation_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 11A permits regulations concerning these entities. Actual prudential requirements are specified or ascertained under regulations.",
+      "boolean_inputs": [
+        "entity_is_adi",
+        "entity_is_authorised_nohc",
+        "entity_is_subsidiary_of_adi",
+        "entity_is_subsidiary_of_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "entity_is_adi"
+          },
+          {
+            "var": "entity_is_authorised_nohc"
+          },
+          {
+            "var": "entity_is_subsidiary_of_adi"
+          },
+          {
+            "var": "entity_is_subsidiary_of_authorised_nohc"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11A",
+      "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11A Prudential requirements may also be prescribed by the regulations"
+    },
+    {
+      "id": "banking_11a_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 11A permits regulations requiring the listed entities to observe specified or ascertained prudential requirements.",
+      "boolean_inputs": [
+        "entity_in_section_11a_scope",
+        "prudential_requirement_specified_or_ascertained_under_regulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_in_section_11a_scope"
+          },
+          {
+            "var": "prudential_requirement_specified_or_ascertained_under_regulations"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11A",
+      "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11A Prudential requirements may also be prescribed by the regulations"
+    },
+    {
+      "id": "banking_11b_collection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (a) includes collection and analysis of prudential information among APRA functions.",
+      "boolean_inputs": [
+        "information_collection_or_analysis",
+        "prudential_matters_of_adi_or_authorised_nohc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_collection_or_analysis"
+          },
+          {
+            "var": "prudential_matters_of_adi_or_authorised_nohc"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11B",
+      "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters"
+    },
+    {
+      "id": "banking_11b_promotion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (b) includes promotion of sound prudential practices.",
+      "boolean_inputs": [
+        "encouragement_or_promotion",
+        "sound_prudential_practices_of_adi_or_authorised_nohc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "encouragement_or_promotion"
+          },
+          {
+            "var": "sound_prudential_practices_of_adi_or_authorised_nohc"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11B",
+      "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters"
+    },
+    {
+      "id": "banking_11b_evaluation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (c) includes evaluation of effectiveness and carrying out of those practices.",
+      "boolean_inputs": [
+        "evaluation_of_effectiveness_and_carrying_out_of_those_practices"
+      ],
+      "formula": {
+        "var": "evaluation_of_effectiveness_and_carrying_out_of_those_practices"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11B",
+      "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters"
+    },
+    {
+      "id": "banking_11c_preservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 11C preserves the operation of other provisions of this Act and of the Reserve Bank Act 1959 against any implication of limitation by this Division.",
+      "boolean_inputs": [
+        "other_provision_of_banking_act",
+        "provision_of_reserve_bank_act"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "other_provision_of_banking_act"
+          },
+          {
+            "var": "provision_of_reserve_bank_act"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "11C",
+      "provision_key": "v3:9dbf7c754764c37f129f76c81882828cb89fc3cac13060cba9d08d4c259f4b52",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11C Division not to limit operation of other provisions"
+    },
+    {
+      "id": "banking_12_depositor_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) states the depositor-protection purpose of APRA exercise of Division powers and functions.",
+      "boolean_inputs": [
+        "exercise_of_division_power_or_function",
+        "purpose_protect_adi_depositors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exercise_of_division_power_or_function"
+          },
+          {
+            "var": "purpose_protect_adi_depositors"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "12",
+      "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (1)"
+    },
+    {
+      "id": "banking_12_stability_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) also states the Australian financial-system stability purpose.",
+      "boolean_inputs": [
+        "exercise_of_division_power_or_function",
+        "purpose_promote_australian_financial_stability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exercise_of_division_power_or_function"
+          },
+          {
+            "var": "purpose_promote_australian_financial_stability"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "12",
+      "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (1)"
+    },
+    {
+      "id": "banking_12_tasman_cooperation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) confirms application of section 8A of the APRA Act to the performance of functions and exercise of powers under the Division.",
+      "boolean_inputs": [
+        "performance_of_division_function_or_exercise_of_power"
+      ],
+      "formula": {
+        "var": "performance_of_division_function_or_exercise_of_power"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "12",
+      "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (2)"
     }
   ]
 }

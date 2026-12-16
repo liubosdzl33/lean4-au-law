@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "308f53a6170950bb821ec0e6304f7d0e2c4fc23bf835fbe4ac83984d9aca267c",
+  "scenarios_sha256": "d794915149d95fb03812b8c7ed5803440b0dd5b03d01718ecfa3e92e87f5e2dd",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8765,6 +8765,75 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-285",
           "sha256": "b56585c79835f74a9df8d939d89315aa88dfe7bd2ffa50cb40833559d3943aca"
+        }
+      ]
+    },
+    {
+      "id": "banking-determination-expired",
+      "interpretation": "A determination cannot disapply a provision under 11(1) once it is no longer in force.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_11_non_application",
+          "source_key": "banking-act-1959",
+          "provision": "11",
+          "sha256": "0a65198822571b3fcdd9e9418fae048dfb35056888f22bbe7fc7e92524a7855d"
+        }
+      ]
+    },
+    {
+      "id": "banking-excluded-division-route",
+      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 61,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_11_eligible_provision",
+          "source_key": "banking-act-1959",
+          "provision": "11",
+          "sha256": "06355ccfb7dfd7f493eefd1a5f71b2ad71e1a953f1b01bf60fe5536334feedea"
+        }
+      ]
+    },
+    {
+      "id": "banking-depositor-and-stability-purposes",
+      "interpretation": "Section 12(1) states both purposes; they can be pursued in the same exercise.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "exercise": true,
+          "depositors": true,
+          "stability": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_12_depositor_purpose",
+          "source_key": "banking-act-1959",
+          "provision": "12",
+          "sha256": "7295497124f392a22b2e0121adb955a885a915248af0296c26cde7e987217114"
+        },
+        {
+          "id": "banking_12_stability_purpose",
+          "source_key": "banking-act-1959",
+          "provision": "12",
+          "sha256": "8e1c5fa350acec496e20cf9b5b6ede1cae6db8b717747a032a559730d7e88057"
         }
       ]
     }

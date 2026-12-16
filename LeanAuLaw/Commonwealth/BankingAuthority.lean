@@ -63,4 +63,25 @@ theorem apra_rights_before_protected_accounts :
 theorem industry_support_before_other :
     priorityRank .certifiedIndustrySupport < priorityRank .other := by decide
 
+-- A determination only disapplies a specified provision while in force,
+-- for a person within its scope and subject to applicable conditions.
+def determinationEffect (written eligible inForce applies specified conditions : Bool) : Bool :=
+  written && banking_11_non_application eligible inForce applies specified conditions
+
+theorem excluded_sections_cannot_use_division_route (inDivision : Bool) :
+    banking_11_eligible_provision inDivision true false false false false = false := by
+  simp [banking_11_eligible_provision]
+
+theorem expired_determination_has_no_effect (written eligible applies specified conditions : Bool) :
+    determinationEffect written eligible false applies specified conditions = false := by
+  simp [determinationEffect, banking_11_non_application]
+
+theorem unsatisfied_condition_prevents_effect (written eligible inForce applies specified : Bool) :
+    determinationEffect written eligible inForce applies specified false = false := by
+  simp [determinationEffect, banking_11_non_application]
+
+theorem depositor_and_stability_purposes_can_coexist :
+    banking_12_depositor_purpose true true = true ∧
+      banking_12_stability_purpose true true = true := by decide
+
 end LeanAuLaw.Commonwealth.BankingAuthority

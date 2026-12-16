@@ -3400,3 +3400,12 @@ The [banking](banking_authority_bindings.json) and
 candidate encodings. These are model discrepancies requiring review, not
 findings that the legislation conflicts. The full configured suite contains
 353 checks and all meet their stated expectations.
+
+
+## Banking exemptions and prudential supervision
+
+Three further configured checks cover expiry of a determination, excluded
+sections in the division route, and coexistence of the two section 12
+purposes. The last check expects overlap. All 356 configured checks meet
+their stated expectations. The [supervision comparisons](banking_supervision_bindings.json)
+record candidate differences under explicit bindings.

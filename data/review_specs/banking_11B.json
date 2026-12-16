@@ -1,0 +1,79 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "11B",
+  "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+  "provision_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11B": {
+      "start": 0,
+      "end": 408,
+      "sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_11b_collection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "information_collection_or_analysis",
+        "prudential_matters_of_adi_or_authorised_nohc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_collection_or_analysis"
+          },
+          {
+            "var": "prudential_matters_of_adi_or_authorised_nohc"
+          }
+        ]
+      },
+      "review_note": "Paragraph (a) includes collection and analysis of prudential information among APRA functions.",
+      "passage_ids": [
+        "11B"
+      ]
+    },
+    {
+      "id": "banking_11b_promotion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "encouragement_or_promotion",
+        "sound_prudential_practices_of_adi_or_authorised_nohc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "encouragement_or_promotion"
+          },
+          {
+            "var": "sound_prudential_practices_of_adi_or_authorised_nohc"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) includes promotion of sound prudential practices.",
+      "passage_ids": [
+        "11B"
+      ]
+    },
+    {
+      "id": "banking_11b_evaluation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "evaluation_of_effectiveness_and_carrying_out_of_those_practices"
+      ],
+      "formula": {
+        "var": "evaluation_of_effectiveness_and_carrying_out_of_those_practices"
+      },
+      "review_note": "Paragraph (c) includes evaluation of effectiveness and carrying out of those practices.",
+      "passage_ids": [
+        "11B"
+      ]
+    }
+  ]
+}

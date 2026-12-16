@@ -23699,6 +23699,106 @@
               "sha256": "19142a266a5d0d414618d0979c4ae1f5d4e92b1fc79755c9b191aeb565ddce5b"
             }
           }
+        },
+        "11": {
+          "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+          "text_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+          "passages": {
+            "11(3)": {
+              "start": 742,
+              "end": 1356,
+              "sha256": "375df83e6e087c285392ff8424c3b6004a393acc0002526a24ee3872031273a9"
+            },
+            "11(6)": {
+              "start": 2339,
+              "end": 2421,
+              "sha256": "2254fde4c2aa0968b8207d523fe7ebcc01573e6edeebf9c0a8faf4cf3814fe81"
+            },
+            "11(2A)": {
+              "start": 602,
+              "end": 742,
+              "sha256": "39629dba02094d693fd37514d0b6da0153ea50da1d21b91d0374edc1932cdc34"
+            },
+            "11(4)": {
+              "start": 2027,
+              "end": 2104,
+              "sha256": "85e45fdd6208c082c26520f3f46fd075281a9d61e4cf3e4be6ceed71542b1631"
+            },
+            "11(1)": {
+              "start": 63,
+              "end": 372,
+              "sha256": "82de6459e986a04075d00804bb930d0d70672f8f41c5ac3fe89f713de0fd875c"
+            },
+            "11(3A)": {
+              "start": 1356,
+              "end": 1421,
+              "sha256": "8e95e89cccd841b60c282cd61cd7b30748dbd75b05f35620b6d655d9e3cb1833"
+            },
+            "11(7)": {
+              "start": 2421,
+              "end": 2689,
+              "sha256": "aaf0d4f0374cdf011b8ded900619d1be90fab5c63319e2f3a2411d9b69300d82"
+            },
+            "11(3B)": {
+              "start": 1421,
+              "end": 2027,
+              "sha256": "5ea861f45aae237e0aa3a504502faba9f8befe1f8cd1f233739dcd7e9a80f55e"
+            },
+            "11(5)": {
+              "start": 2104,
+              "end": 2339,
+              "sha256": "c5d57fd6dd6c50513b584db73c7acd83c34dd4b7755e8bea749e1eca9aa56e1f"
+            }
+          }
+        },
+        "11A": {
+          "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+          "text_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+          "passages": {
+            "11A": {
+              "start": 0,
+              "end": 355,
+              "sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e"
+            }
+          }
+        },
+        "11B": {
+          "provision_key": "v3:2ed3091a3c87100ae58ab74a3eb697e9ad05c8947ae4fb86251bd25a758993ab",
+          "text_sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a",
+          "passages": {
+            "11B": {
+              "start": 0,
+              "end": 408,
+              "sha256": "7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a"
+            }
+          }
+        },
+        "11C": {
+          "provision_key": "v3:9dbf7c754764c37f129f76c81882828cb89fc3cac13060cba9d08d4c259f4b52",
+          "text_sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0",
+          "passages": {
+            "11C": {
+              "start": 0,
+              "end": 184,
+              "sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0"
+            }
+          }
+        },
+        "12": {
+          "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+          "text_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+          "passages": {
+            "12(2)": {
+              "start": 237,
+              "end": 468,
+              "sha256": "07798cbda840474273e79bc2dcb23d59165b326c3069ff2ee7b5d6f84675e1e4"
+            },
+            "12(1)": {
+              "start": 30,
+              "end": 237,
+              "sha256": "d44321208126e38213c1e98bf7a5ad2a2b6dfae8a1feae643e4846dfa9ebc4e5"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -23845,6 +23945,66 @@
         ],
         "banking_13a_daily": [
           "13A(6)"
+        ],
+        "banking_11_determination_form": [
+          "11(1)"
+        ],
+        "banking_11_eligible_provision": [
+          "11(1)"
+        ],
+        "banking_11_non_application": [
+          "11(1)"
+        ],
+        "banking_11_particular_notice": [
+          "11(2A)"
+        ],
+        "banking_11_condition_offence": [
+          "11(3)"
+        ],
+        "banking_11_indictable": [
+          "11(3A)"
+        ],
+        "banking_11_daily": [
+          "11(3B)"
+        ],
+        "banking_11_vary_revoke": [
+          "11(4)"
+        ],
+        "banking_11_nonlegislative": [
+          "11(5)"
+        ],
+        "banking_11_legislative": [
+          "11(6)"
+        ],
+        "banking_11_review": [
+          "11(7)"
+        ],
+        "banking_11a_regulation_scope": [
+          "11A"
+        ],
+        "banking_11a_requirement": [
+          "11A"
+        ],
+        "banking_11b_collection": [
+          "11B"
+        ],
+        "banking_11b_promotion": [
+          "11B"
+        ],
+        "banking_11b_evaluation": [
+          "11B"
+        ],
+        "banking_11c_preservation": [
+          "11C"
+        ],
+        "banking_12_depositor_purpose": [
+          "12(1)"
+        ],
+        "banking_12_stability_purpose": [
+          "12(1)"
+        ],
+        "banking_12_tasman_cooperation": [
+          "12(2)"
         ]
       }
     }

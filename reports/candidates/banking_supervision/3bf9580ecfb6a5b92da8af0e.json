@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "11",
+  "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+  "provision_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+  "extractor_version": 5,
+  "segment": {
+    "id": "1eccc102540ad0623e58f2bdbf4937f60cde49530c48e918c6adc3ea9e752753",
+    "provision": "11",
+    "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply",
+    "provision_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+    "start": 0,
+    "end": 2689,
+    "sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "determination_may_be_made",
+    "meaning": "true means APRA is authorized to make a determination that provisions of this Act do not apply",
+    "inputs": [
+      "apra_authority"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "apra_authority",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the scope of the determination is not modeled",
+      "the conditions under which the determination may be made are not modeled",
+      "the effect of the determination on specific provisions is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "apra_authority"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 62,
+    "sha256": "18dda549445893e4e6aedea474265ce34aeed01cc1f9f3e3372eee943d79a21b"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1825.45,
+        "prompt_sha256": "3c899858f5450966da1faa79c972c8d1cd41b989e052c89292b04948101aad4c",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 1032,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 127874348
+      }
+    }
+  ]
+}

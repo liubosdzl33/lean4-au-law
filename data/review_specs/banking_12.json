@@ -1,0 +1,84 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "12",
+  "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+  "provision_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12(2)": {
+      "start": 237,
+      "end": 468,
+      "sha256": "07798cbda840474273e79bc2dcb23d59165b326c3069ff2ee7b5d6f84675e1e4"
+    },
+    "12(1)": {
+      "start": 30,
+      "end": 237,
+      "sha256": "d44321208126e38213c1e98bf7a5ad2a2b6dfae8a1feae643e4846dfa9ebc4e5"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_12_depositor_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "exercise_of_division_power_or_function",
+        "purpose_protect_adi_depositors"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exercise_of_division_power_or_function"
+          },
+          {
+            "var": "purpose_protect_adi_depositors"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) states the depositor-protection purpose of APRA exercise of Division powers and functions.",
+      "passage_ids": [
+        "12(1)"
+      ]
+    },
+    {
+      "id": "banking_12_stability_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "exercise_of_division_power_or_function",
+        "purpose_promote_australian_financial_stability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exercise_of_division_power_or_function"
+          },
+          {
+            "var": "purpose_promote_australian_financial_stability"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) also states the Australian financial-system stability purpose.",
+      "passage_ids": [
+        "12(1)"
+      ]
+    },
+    {
+      "id": "banking_12_tasman_cooperation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "performance_of_division_function_or_exercise_of_power"
+      ],
+      "formula": {
+        "var": "performance_of_division_function_or_exercise_of_power"
+      },
+      "review_note": "Subsection (2) confirms application of section 8A of the APRA Act to the performance of functions and exercise of powers under the Division.",
+      "passage_ids": [
+        "12(2)"
+      ]
+    }
+  ]
+}

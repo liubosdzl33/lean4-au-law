@@ -14597,6 +14597,149 @@
           ]
         }
       }
+    },
+    {
+      "id": "banking-determination-expired",
+      "variables": [
+        "provision_eligible",
+        "determination_in_force",
+        "determination_applies_to_person",
+        "specified_provision_in_determination",
+        "applicable_conditions_satisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_11_non_application",
+          "inputs": {
+            "provision_eligible": {
+              "var": "provision_eligible"
+            },
+            "determination_in_force": {
+              "var": "determination_in_force"
+            },
+            "determination_applies_to_person": {
+              "var": "determination_applies_to_person"
+            },
+            "specified_provision_in_determination": {
+              "var": "specified_provision_in_determination"
+            },
+            "applicable_conditions_satisfied": {
+              "var": "applicable_conditions_satisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "determination_in_force"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A determination cannot disapply a provision under 11(1) once it is no longer in force.",
+      "domain": true
+    },
+    {
+      "id": "banking-excluded-division-route",
+      "variables": [
+        "division",
+        "excluded",
+        "s66",
+        "s66a",
+        "s67",
+        "s69"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_11_eligible_provision",
+          "inputs": {
+            "in_part_ii_division_1_1aa_or_1a": {
+              "var": "division"
+            },
+            "is_section_11a_11b_or_11c": {
+              "var": "excluded"
+            },
+            "is_section_66": {
+              "var": "s66"
+            },
+            "is_section_66a": {
+              "var": "s66a"
+            },
+            "is_section_67": {
+              "var": "s67"
+            },
+            "is_section_69": {
+              "var": "s69"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "excluded"
+          },
+          {
+            "not": {
+              "var": "s66"
+            }
+          },
+          {
+            "not": {
+              "var": "s66a"
+            }
+          },
+          {
+            "not": {
+              "var": "s67"
+            }
+          },
+          {
+            "not": {
+              "var": "s69"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
+      "domain": true
+    },
+    {
+      "id": "banking-depositor-and-stability-purposes",
+      "variables": [
+        "exercise",
+        "depositors",
+        "stability"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_12_depositor_purpose",
+          "inputs": {
+            "exercise_of_division_power_or_function": {
+              "var": "exercise"
+            },
+            "purpose_protect_adi_depositors": {
+              "var": "depositors"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "banking_12_stability_purpose",
+          "inputs": {
+            "exercise_of_division_power_or_function": {
+              "var": "exercise"
+            },
+            "purpose_promote_australian_financial_stability": {
+              "var": "stability"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 12(1) states both purposes; they can be pursued in the same exercise.",
+      "domain": true
     }
   ]
 }

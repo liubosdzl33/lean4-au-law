@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "12",
+  "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+  "provision_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+  "extractor_version": 5,
+  "segment": {
+    "id": "d3cdac4d2ad9572cf01cbb90b871b85eb0aa18001e60d89b853a8f6bbec90a75",
+    "provision": "12",
+    "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors",
+    "provision_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
+    "start": 0,
+    "end": 468,
+    "sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "apra_duty_to_protect_depositors",
+    "meaning": "apra must exercise its powers and functions under this division for the protection of depositors",
+    "inputs": [
+      "apra_duty_to_protect_depositors"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "apra_duty_to_protect_depositors",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exact scope of 'protection of depositors' is not defined",
+      "the duty is stated but not the mechanisms or criteria for fulfilling it",
+      "the reference to 'financial system stability' is not elaborated"
+    ]
+  },
+  "formula": {
+    "var": "apra_duty_to_protect_depositors"
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 236,
+    "sha256": "b00734f1004867f813f2ac6f4124e5750f69fcc0160e95e0e9a0fa16fe4cf74f"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2043.53,
+        "prompt_sha256": "c18df43acb5f13498f064d07cfd85da4a8bfaaa7812f5fbd6a705c09c2b15e6a",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 389,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 132528705
+      }
+    }
+  ]
+}

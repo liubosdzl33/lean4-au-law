@@ -1,0 +1,72 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "11A",
+  "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+  "provision_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11A": {
+      "start": 0,
+      "end": 355,
+      "sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_11a_regulation_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_is_adi",
+        "entity_is_authorised_nohc",
+        "entity_is_subsidiary_of_adi",
+        "entity_is_subsidiary_of_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "entity_is_adi"
+          },
+          {
+            "var": "entity_is_authorised_nohc"
+          },
+          {
+            "var": "entity_is_subsidiary_of_adi"
+          },
+          {
+            "var": "entity_is_subsidiary_of_authorised_nohc"
+          }
+        ]
+      },
+      "review_note": "Section 11A permits regulations concerning these entities. Actual prudential requirements are specified or ascertained under regulations.",
+      "passage_ids": [
+        "11A"
+      ]
+    },
+    {
+      "id": "banking_11a_requirement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_in_section_11a_scope",
+        "prudential_requirement_specified_or_ascertained_under_regulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_in_section_11a_scope"
+          },
+          {
+            "var": "prudential_requirement_specified_or_ascertained_under_regulations"
+          }
+        ]
+      },
+      "review_note": "Section 11A permits regulations requiring the listed entities to observe specified or ascertained prudential requirements.",
+      "passage_ids": [
+        "11A"
+      ]
+    }
+  ]
+}

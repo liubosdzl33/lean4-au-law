@@ -1,0 +1,315 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "11",
+  "provision_key": "v3:b752665437fc684232040a44b2eb940c4c66182ca1b02fc29969c4ba163d84a1",
+  "provision_sha256": "f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11(3)": {
+      "start": 742,
+      "end": 1356,
+      "sha256": "375df83e6e087c285392ff8424c3b6004a393acc0002526a24ee3872031273a9"
+    },
+    "11(6)": {
+      "start": 2339,
+      "end": 2421,
+      "sha256": "2254fde4c2aa0968b8207d523fe7ebcc01573e6edeebf9c0a8faf4cf3814fe81"
+    },
+    "11(2A)": {
+      "start": 602,
+      "end": 742,
+      "sha256": "39629dba02094d693fd37514d0b6da0153ea50da1d21b91d0374edc1932cdc34"
+    },
+    "11(4)": {
+      "start": 2027,
+      "end": 2104,
+      "sha256": "85e45fdd6208c082c26520f3f46fd075281a9d61e4cf3e4be6ceed71542b1631"
+    },
+    "11(1)": {
+      "start": 63,
+      "end": 372,
+      "sha256": "82de6459e986a04075d00804bb930d0d70672f8f41c5ac3fe89f713de0fd875c"
+    },
+    "11(3A)": {
+      "start": 1356,
+      "end": 1421,
+      "sha256": "8e95e89cccd841b60c282cd61cd7b30748dbd75b05f35620b6d655d9e3cb1833"
+    },
+    "11(7)": {
+      "start": 2421,
+      "end": 2689,
+      "sha256": "aaf0d4f0374cdf011b8ded900619d1be90fab5c63319e2f3a2411d9b69300d82"
+    },
+    "11(3B)": {
+      "start": 1421,
+      "end": 2027,
+      "sha256": "5ea861f45aae237e0aa3a504502faba9f8befe1f8cd1f233739dcd7e9a80f55e"
+    },
+    "11(5)": {
+      "start": 2104,
+      "end": 2339,
+      "sha256": "c5d57fd6dd6c50513b584db73c7acd83c34dd4b7755e8bea749e1eca9aa56e1f"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_11_determination_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "determination_in_writing"
+      ],
+      "formula": {
+        "var": "determination_in_writing"
+      },
+      "review_note": "Subsection (1) requires a written determination. APRA retains discretion.",
+      "passage_ids": [
+        "11(1)"
+      ]
+    },
+    {
+      "id": "banking_11_eligible_provision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_part_ii_division_1_1aa_or_1a",
+        "is_section_11a_11b_or_11c",
+        "is_section_66",
+        "is_section_66a",
+        "is_section_67",
+        "is_section_69"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "in_part_ii_division_1_1aa_or_1a"
+              },
+              {
+                "not": {
+                  "var": "is_section_11a_11b_or_11c"
+                }
+              }
+            ]
+          },
+          {
+            "var": "is_section_66"
+          },
+          {
+            "var": "is_section_66a"
+          },
+          {
+            "var": "is_section_67"
+          },
+          {
+            "var": "is_section_69"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) specifies provisions eligible for non-application. Sections 11A–11C are excluded from the division route.",
+      "passage_ids": [
+        "11(1)"
+      ]
+    },
+    {
+      "id": "banking_11_non_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "provision_eligible",
+        "determination_in_force",
+        "determination_applies_to_person",
+        "specified_provision_in_determination",
+        "applicable_conditions_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provision_eligible"
+          },
+          {
+            "var": "determination_in_force"
+          },
+          {
+            "var": "determination_applies_to_person"
+          },
+          {
+            "var": "specified_provision_in_determination"
+          },
+          {
+            "var": "applicable_conditions_satisfied"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits non-application while a determination is in force. Conditions and scope are supplied findings.",
+      "passage_ids": [
+        "11(1)"
+      ]
+    },
+    {
+      "id": "banking_11_particular_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "determination_applies_to_particular_person"
+      ],
+      "formula": {
+        "var": "determination_applies_to_particular_person"
+      },
+      "review_note": "Subsection (2A) requires written notice to the particular person when APRA makes the determination.",
+      "passage_ids": [
+        "11(2A)"
+      ]
+    },
+    {
+      "id": "banking_11_condition_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "person_acts_or_omits",
+        "act_or_omission_contravenes_condition",
+        "determination_in_force",
+        "determination_applies_to_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_acts_or_omits"
+          },
+          {
+            "var": "act_or_omission_contravenes_condition"
+          },
+          {
+            "var": "determination_in_force"
+          },
+          {
+            "var": "determination_applies_to_person"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) states offence elements for contravening a condition. General criminal responsibility is separate.",
+      "passage_ids": [
+        "11(3)"
+      ]
+    },
+    {
+      "id": "banking_11_indictable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "offence_against_11_3"
+      ],
+      "formula": {
+        "var": "offence_against_11_3"
+      },
+      "review_note": "Subsection (3A) classifies the offence as indictable.",
+      "passage_ids": [
+        "11(3A)"
+      ]
+    },
+    {
+      "id": "banking_11_daily",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "section_11_3_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_11_3_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3B) covers the first and subsequent days of continuing circumstances.",
+      "passage_ids": [
+        "11(3B)"
+      ]
+    },
+    {
+      "id": "banking_11_vary_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "variation_or_revocation_in_writing"
+      ],
+      "formula": {
+        "var": "variation_or_revocation_in_writing"
+      },
+      "review_note": "Subsection (4) permits APRA to vary or revoke a determination in writing.",
+      "passage_ids": [
+        "11(4)"
+      ]
+    },
+    {
+      "id": "banking_11_nonlegislative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "instrument_applies_to_particular_person"
+      ],
+      "formula": {
+        "var": "instrument_applies_to_particular_person"
+      },
+      "review_note": "Subsection (5) excludes a particular-person determination and an instrument varying or revoking it from legislative instruments.",
+      "passage_ids": [
+        "11(5)"
+      ]
+    },
+    {
+      "id": "banking_11_legislative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "instrument_within_subsection_5"
+      ],
+      "formula": {
+        "not": {
+          "var": "instrument_within_subsection_5"
+        }
+      },
+      "review_note": "Subsection (6) classifies other instruments made under this section as legislative instruments.",
+      "passage_ids": [
+        "11(6)"
+      ]
+    },
+    {
+      "id": "banking_11_review",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "refusal_to_determine_for_particular_person",
+        "variation_or_revocation_of_particular_person_order"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refusal_to_determine_for_particular_person"
+          },
+          {
+            "var": "variation_or_revocation_of_particular_person_order"
+          }
+        ]
+      },
+      "review_note": "Subsection (7) applies Part VI to the listed particular-person decisions.",
+      "passage_ids": [
+        "11(7)"
+      ]
+    }
+  ]
+}

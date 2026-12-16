@@ -1,0 +1,71 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_supervision/7e924414f52fc36b6ace9538.json",
+      "candidate_sha256": "c7bf9e6ff931d0883886cb4cc24afd373eea53053b52f43c98b77c73a5cf3828",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+      "reviewed_rule": "banking_11a_requirement",
+      "reviewed_formula_sha256": "df6f8ec6846aabea9f7a232d9ec3aaa861b634270413cdc2abb5d3004566c521",
+      "assumptions": "Compare the candidate as a requirement screen for a particular entity. Its formula omits entity scope.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "regulations": true,
+            "prudential": true,
+            "entity": false
+          },
+          "candidate_inputs": {
+            "regulations_exist": true,
+            "prudential_matters_covered": true
+          },
+          "reviewed_inputs": {
+            "entity_in_section_11a_scope": false,
+            "prudential_requirement_specified_or_ascertained_under_regulations": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/banking_supervision/c6de1a2158ed542b1ba56fea.json",
+      "candidate_sha256": "ed11cc80d16846777255ef7ef634630ca5e9f0d94bfe463487b299928a73332a",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:0f0a9273adabe71d4a6ff3db1b0c0a6791072575c39063841f09d0a5637ec2d4",
+      "reviewed_rule": "banking_12_depositor_purpose",
+      "reviewed_formula_sha256": "a1d3886a8892d58f18aff95a879cecda73037d2b86575e6df60f8ef2d2621c82",
+      "assumptions": "Interpret the candidate duty flag as the depositor-protection purpose; the reviewed screen also requires exercise of a Division power or function.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exercise": false,
+            "purpose": true
+          },
+          "candidate_inputs": {
+            "apra_duty_to_protect_depositors": true
+          },
+          "reviewed_inputs": {
+            "exercise_of_division_power_or_function": false,
+            "purpose_protect_adi_depositors": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "caaf342af6f29c8142201829ec4ee4a7432637c46b5ee44c612ab9f5d25a32b0"
+}

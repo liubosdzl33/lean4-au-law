@@ -1,12 +1,12 @@
 {
-  "created_at_utc": "2026-12-16T22:20:15.736773+00:00",
-  "ledger_sha256": "8068e449aa3fa541e170a04111658f3eac2b3bfdfe244364543c82135093cd4d",
+  "created_at_utc": "2026-12-16T22:28:59.807583+00:00",
+  "ledger_sha256": "d34de3718a87e7cdb293313002f64cd82b9e7a36c035cc985bdfaa12beb37ce1",
   "manifest_sha256": "1903106c780b30581767463629d68ee6dd53fc9617f4a743a86f1d73fcb81139",
   "checked_in_lean_sha256": "becd26077022a5dd8acffb1eaeb49ca6d7832e7ae3eaa49722570e0e703eef83",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "25a380805bcc57bf5002814033735d6491bb20ee5880ec4b97c38c94eea2945e",
-    "Reviewed/SourceBankingAct1959.lean": "b9a1f308dec3d03c1280b6c9b8027a2c5c3f2226710c0038c13b287bd2d51f2d",
+    "Reviewed/SourceBankingAct1959.lean": "05e927ec5a8957bca22e82a89d7893b79839c683220b7300af2c39e31d96d02f",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "73c1f0c13cf27bedadace375c309254f0f3f99ea2b2d3c282f5fe21bab2ca148",
     "Reviewed/SourceCorporationsAct2001.lean": "5b53e6680edae258acc3923c181d4fdc15f7fb44d7799cc9f80a5e0db9239513",
@@ -25,8 +25,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "becd26077022a5dd8acffb1eaeb49ca6d7832e7ae3eaa49722570e0e703eef83"
   },
-  "rule_count": 3309,
-  "title_section_pairs": 918,
+  "rule_count": 3329,
+  "title_section_pairs": 923,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -126,6 +126,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 42.362,
+  "elapsed_seconds": 42.7,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

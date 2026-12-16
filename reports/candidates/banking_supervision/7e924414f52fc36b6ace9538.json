@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "11A",
+  "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+  "provision_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+  "extractor_version": 5,
+  "segment": {
+    "id": "03a1f4a32af54659f09b655cb5bfc7a9d2c5f9a651f8a07e23ebe0d15d7df129",
+    "provision": "11A",
+    "provision_key": "v3:3d0c037afb1b2a6f47e8216a6997cf03dc81b7597ec853da009e3d197e12e29e",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11A Prudential requirements may also be prescribed by the regulations",
+    "provision_sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e",
+    "start": 0,
+    "end": 355,
+    "sha256": "e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "prudential_requirements_prescribed",
+    "meaning": "true means the regulations may prescribe prudential requirements",
+    "inputs": [
+      "regulations_exist",
+      "prudential_matters_covered"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_exist",
+          "value": true
+        },
+        {
+          "input": "prudential_matters_covered",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific prudential matters are not listed",
+      "the authority to prescribe is not limited in scope",
+      "the mechanism for ascertaining requirements is not detailed"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "regulations_exist"
+      },
+      {
+        "var": "prudential_matters_covered"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 69,
+    "sha256": "4a43e5d7a72cccac73c680e7aee4fd3f9cffe615d498f256ff9bd60198c7bfbe"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1923.28,
+        "prompt_sha256": "d50a98f1f06241714d5388d292e519704527a75540ec7cf9f23914636e510205",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 126543325
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "11C",
+  "provision_key": "v3:9dbf7c754764c37f129f76c81882828cb89fc3cac13060cba9d08d4c259f4b52",
+  "provision_sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0",
+  "extractor_version": 5,
+  "segment": {
+    "id": "44b6ff9722bf20b234ce3614bda6e485189f709fd3863fd6d3b6017dac341327",
+    "provision": "11C",
+    "provision_key": "v3:9dbf7c754764c37f129f76c81882828cb89fc3cac13060cba9d08d4c259f4b52",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11C Division not to limit operation of other provisions",
+    "provision_sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0",
+    "start": 0,
+    "end": 184,
+    "sha256": "7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "gate_division_does_not_limit_other_provisions",
+    "meaning": "true means that the operation of this Division is not intended to limit the operation of any other provision of this Act or of the Reserve Bank Act 1959",
+    "inputs": [
+      "division_does_not_limit_other_provisions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "division_does_not_limit_other_provisions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "The intent of the provision is not explicitly defined beyond the statement in L2.",
+      "The scope of 'any other provision' is not explicitly modeled.",
+      "The relationship between this provision and other provisions is not modeled."
+    ]
+  },
+  "formula": {
+    "var": "division_does_not_limit_other_provisions"
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 184,
+    "sha256": "105dbc6efc5cd3abc6a414e7a315f69ae2c29027f6828b42576f71753f4e97fe"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1942.67,
+        "prompt_sha256": "d1356891c5a2c0834c60e46fc7fe19c998c338213a1daa047b66a1a8b19a1f1f",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 127347376
+      }
+    }
+  ]
+}

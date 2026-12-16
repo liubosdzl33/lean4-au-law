@@ -37,3 +37,20 @@ python3 tools/check_rule_conflicts.py --check
 python3 tools/verify_reviewed_passages.py
 lake build
 ```
+
+
+## Exemptions and prudential supervision
+
+Sections 11–12, including 11A–11C, add 20 source-bound screens. The
+[composed model](../LeanAuLaw/Commonwealth/BankingAuthority.lean) checks
+expiry, applicable conditions and the exclusion of sections 11A–11C from
+the division route. It also shows that the two depositor-protection
+objectives can coexist. The model takes the scope and factual findings as
+inputs and does not exercise APRA's discretion.
+
+Five [Qwen3 8B snapshots](../reports/candidates/banking_supervision/) record
+2,550 prompt tokens and 806 generated tokens over 9.649 seconds of model
+calls. The [two comparisons](../reports/banking_supervision_bindings.json)
+find differences under their stated bindings. The other snapshots remain
+unreviewed. Run the comparison with
+`python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/banking_supervision.json --output reports/banking_supervision_bindings.json --check`.

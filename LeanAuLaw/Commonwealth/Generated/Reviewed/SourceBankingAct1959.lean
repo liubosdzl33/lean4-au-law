@@ -952,6 +952,378 @@ theorem banking_13a_daily_depends_on_subsequent_day_circumstances_continue :
 theorem banking_13a_daily_rejecting_assignment :
     banking_13a_daily false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) requires a written determination. APRA retains discretion.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_determination_form (determination_in_writing : Bool) : Bool :=
+  determination_in_writing
+theorem banking_11_determination_form_satisfying_assignment :
+    banking_11_determination_form true = true := rfl
+theorem banking_11_determination_form_depends_on_determination_in_writing :
+    (banking_11_determination_form false = false) ∧
+      banking_11_determination_form true = true := by constructor <;> rfl
+theorem banking_11_determination_form_rejecting_assignment :
+    banking_11_determination_form false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) specifies provisions eligible for non-application. Sections 11A–11C are excluded from the division route.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_eligible_provision (in_part_ii_division_1_1aa_or_1a is_section_11a_11b_or_11c is_section_66 is_section_66a is_section_67 is_section_69 : Bool) : Bool :=
+  ((in_part_ii_division_1_1aa_or_1a && (!is_section_11a_11b_or_11c)) || is_section_66 || is_section_66a || is_section_67 || is_section_69)
+theorem banking_11_eligible_provision_satisfying_assignment :
+    banking_11_eligible_provision false false false false false true = true := rfl
+theorem banking_11_eligible_provision_depends_on_in_part_ii_division_1_1aa_or_1a :
+    (banking_11_eligible_provision false false false false false false = false) ∧
+      banking_11_eligible_provision true false false false false false = true := by constructor <;> rfl
+theorem banking_11_eligible_provision_depends_on_is_section_11a_11b_or_11c :
+    (banking_11_eligible_provision true false false false false false = true) ∧
+      banking_11_eligible_provision true true false false false false = false := by constructor <;> rfl
+theorem banking_11_eligible_provision_depends_on_is_section_66 :
+    (banking_11_eligible_provision false false false false false false = false) ∧
+      banking_11_eligible_provision false false true false false false = true := by constructor <;> rfl
+theorem banking_11_eligible_provision_depends_on_is_section_66a :
+    (banking_11_eligible_provision false false false false false false = false) ∧
+      banking_11_eligible_provision false false false true false false = true := by constructor <;> rfl
+theorem banking_11_eligible_provision_depends_on_is_section_67 :
+    (banking_11_eligible_provision false false false false false false = false) ∧
+      banking_11_eligible_provision false false false false true false = true := by constructor <;> rfl
+theorem banking_11_eligible_provision_depends_on_is_section_69 :
+    (banking_11_eligible_provision false false false false false false = false) ∧
+      banking_11_eligible_provision false false false false false true = true := by constructor <;> rfl
+theorem banking_11_eligible_provision_rejecting_assignment :
+    banking_11_eligible_provision false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) permits non-application while a determination is in force. Conditions and scope are supplied findings.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_non_application (provision_eligible determination_in_force determination_applies_to_person specified_provision_in_determination applicable_conditions_satisfied : Bool) : Bool :=
+  (provision_eligible && determination_in_force && determination_applies_to_person && specified_provision_in_determination && applicable_conditions_satisfied)
+theorem banking_11_non_application_satisfying_assignment :
+    banking_11_non_application true true true true true = true := rfl
+theorem banking_11_non_application_depends_on_provision_eligible :
+    (banking_11_non_application false true true true true = false) ∧
+      banking_11_non_application true true true true true = true := by constructor <;> rfl
+theorem banking_11_non_application_depends_on_determination_in_force :
+    (banking_11_non_application true false true true true = false) ∧
+      banking_11_non_application true true true true true = true := by constructor <;> rfl
+theorem banking_11_non_application_depends_on_determination_applies_to_person :
+    (banking_11_non_application true true false true true = false) ∧
+      banking_11_non_application true true true true true = true := by constructor <;> rfl
+theorem banking_11_non_application_depends_on_specified_provision_in_determination :
+    (banking_11_non_application true true true false true = false) ∧
+      banking_11_non_application true true true true true = true := by constructor <;> rfl
+theorem banking_11_non_application_depends_on_applicable_conditions_satisfied :
+    (banking_11_non_application true true true true false = false) ∧
+      banking_11_non_application true true true true true = true := by constructor <;> rfl
+theorem banking_11_non_application_rejecting_assignment :
+    banking_11_non_application false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2A) requires written notice to the particular person when APRA makes the determination.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_particular_notice (determination_applies_to_particular_person : Bool) : Bool :=
+  determination_applies_to_particular_person
+theorem banking_11_particular_notice_satisfying_assignment :
+    banking_11_particular_notice true = true := rfl
+theorem banking_11_particular_notice_depends_on_determination_applies_to_particular_person :
+    (banking_11_particular_notice false = false) ∧
+      banking_11_particular_notice true = true := by constructor <;> rfl
+theorem banking_11_particular_notice_rejecting_assignment :
+    banking_11_particular_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) states offence elements for contravening a condition. General criminal responsibility is separate.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_condition_offence (person_acts_or_omits act_or_omission_contravenes_condition determination_in_force determination_applies_to_person : Bool) : Bool :=
+  (person_acts_or_omits && act_or_omission_contravenes_condition && determination_in_force && determination_applies_to_person)
+theorem banking_11_condition_offence_satisfying_assignment :
+    banking_11_condition_offence true true true true = true := rfl
+theorem banking_11_condition_offence_depends_on_person_acts_or_omits :
+    (banking_11_condition_offence false true true true = false) ∧
+      banking_11_condition_offence true true true true = true := by constructor <;> rfl
+theorem banking_11_condition_offence_depends_on_act_or_omission_contravenes_condition :
+    (banking_11_condition_offence true false true true = false) ∧
+      banking_11_condition_offence true true true true = true := by constructor <;> rfl
+theorem banking_11_condition_offence_depends_on_determination_in_force :
+    (banking_11_condition_offence true true false true = false) ∧
+      banking_11_condition_offence true true true true = true := by constructor <;> rfl
+theorem banking_11_condition_offence_depends_on_determination_applies_to_person :
+    (banking_11_condition_offence true true true false = false) ∧
+      banking_11_condition_offence true true true true = true := by constructor <;> rfl
+theorem banking_11_condition_offence_rejecting_assignment :
+    banking_11_condition_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3A) classifies the offence as indictable.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_indictable (offence_against_11_3 : Bool) : Bool :=
+  offence_against_11_3
+theorem banking_11_indictable_satisfying_assignment :
+    banking_11_indictable true = true := rfl
+theorem banking_11_indictable_depends_on_offence_against_11_3 :
+    (banking_11_indictable false = false) ∧
+      banking_11_indictable true = true := by constructor <;> rfl
+theorem banking_11_indictable_rejecting_assignment :
+    banking_11_indictable false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3B) covers the first and subsequent days of continuing circumstances.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_daily (section_11_3_offence_circumstances first_day_of_offence subsequent_day_circumstances_continue : Bool) : Bool :=
+  (section_11_3_offence_circumstances && (first_day_of_offence || subsequent_day_circumstances_continue))
+theorem banking_11_daily_satisfying_assignment :
+    banking_11_daily true false true = true := rfl
+theorem banking_11_daily_depends_on_section_11_3_offence_circumstances :
+    (banking_11_daily false false true = false) ∧
+      banking_11_daily true false true = true := by constructor <;> rfl
+theorem banking_11_daily_depends_on_first_day_of_offence :
+    (banking_11_daily true false false = false) ∧
+      banking_11_daily true true false = true := by constructor <;> rfl
+theorem banking_11_daily_depends_on_subsequent_day_circumstances_continue :
+    (banking_11_daily true false false = false) ∧
+      banking_11_daily true false true = true := by constructor <;> rfl
+theorem banking_11_daily_rejecting_assignment :
+    banking_11_daily false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) permits APRA to vary or revoke a determination in writing.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_vary_revoke (variation_or_revocation_in_writing : Bool) : Bool :=
+  variation_or_revocation_in_writing
+theorem banking_11_vary_revoke_satisfying_assignment :
+    banking_11_vary_revoke true = true := rfl
+theorem banking_11_vary_revoke_depends_on_variation_or_revocation_in_writing :
+    (banking_11_vary_revoke false = false) ∧
+      banking_11_vary_revoke true = true := by constructor <;> rfl
+theorem banking_11_vary_revoke_rejecting_assignment :
+    banking_11_vary_revoke false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) excludes a particular-person determination and an instrument varying or revoking it from legislative instruments.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_nonlegislative (instrument_applies_to_particular_person : Bool) : Bool :=
+  instrument_applies_to_particular_person
+theorem banking_11_nonlegislative_satisfying_assignment :
+    banking_11_nonlegislative true = true := rfl
+theorem banking_11_nonlegislative_depends_on_instrument_applies_to_particular_person :
+    (banking_11_nonlegislative false = false) ∧
+      banking_11_nonlegislative true = true := by constructor <;> rfl
+theorem banking_11_nonlegislative_rejecting_assignment :
+    banking_11_nonlegislative false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) classifies other instruments made under this section as legislative instruments.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_legislative (instrument_within_subsection_5 : Bool) : Bool :=
+  (!instrument_within_subsection_5)
+theorem banking_11_legislative_satisfying_assignment :
+    banking_11_legislative false = true := rfl
+theorem banking_11_legislative_depends_on_instrument_within_subsection_5 :
+    (banking_11_legislative false = true) ∧
+      banking_11_legislative true = false := by constructor <;> rfl
+theorem banking_11_legislative_rejecting_assignment :
+    banking_11_legislative true = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7) applies Part VI to the listed particular-person decisions.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 11 APRA may determine that provisions of this Act do not apply / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f25d27d9b037f1f4d25d5334fd30410eea0d816128d86055e40b39e18e8d1ab4. -/
+def banking_11_review (refusal_to_determine_for_particular_person variation_or_revocation_of_particular_person_order : Bool) : Bool :=
+  (refusal_to_determine_for_particular_person || variation_or_revocation_of_particular_person_order)
+theorem banking_11_review_satisfying_assignment :
+    banking_11_review false true = true := rfl
+theorem banking_11_review_depends_on_refusal_to_determine_for_particular_person :
+    (banking_11_review false false = false) ∧
+      banking_11_review true false = true := by constructor <;> rfl
+theorem banking_11_review_depends_on_variation_or_revocation_of_particular_person_order :
+    (banking_11_review false false = false) ∧
+      banking_11_review false true = true := by constructor <;> rfl
+theorem banking_11_review_rejecting_assignment :
+    banking_11_review false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 11A permits regulations concerning these entities. Actual prudential requirements are specified or ascertained under regulations.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11A Prudential requirements may also be prescribed by the regulations.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e. -/
+def banking_11a_regulation_scope (entity_is_adi entity_is_authorised_nohc entity_is_subsidiary_of_adi entity_is_subsidiary_of_authorised_nohc : Bool) : Bool :=
+  (entity_is_adi || entity_is_authorised_nohc || entity_is_subsidiary_of_adi || entity_is_subsidiary_of_authorised_nohc)
+theorem banking_11a_regulation_scope_satisfying_assignment :
+    banking_11a_regulation_scope false false false true = true := rfl
+theorem banking_11a_regulation_scope_depends_on_entity_is_adi :
+    (banking_11a_regulation_scope false false false false = false) ∧
+      banking_11a_regulation_scope true false false false = true := by constructor <;> rfl
+theorem banking_11a_regulation_scope_depends_on_entity_is_authorised_nohc :
+    (banking_11a_regulation_scope false false false false = false) ∧
+      banking_11a_regulation_scope false true false false = true := by constructor <;> rfl
+theorem banking_11a_regulation_scope_depends_on_entity_is_subsidiary_of_adi :
+    (banking_11a_regulation_scope false false false false = false) ∧
+      banking_11a_regulation_scope false false true false = true := by constructor <;> rfl
+theorem banking_11a_regulation_scope_depends_on_entity_is_subsidiary_of_authorised_nohc :
+    (banking_11a_regulation_scope false false false false = false) ∧
+      banking_11a_regulation_scope false false false true = true := by constructor <;> rfl
+theorem banking_11a_regulation_scope_rejecting_assignment :
+    banking_11a_regulation_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 11A permits regulations requiring the listed entities to observe specified or ascertained prudential requirements.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11A Prudential requirements may also be prescribed by the regulations.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: e9336009569fc6f3ebf207cf8ad842631e5a01da0d843aa4a6516f09278b581e. -/
+def banking_11a_requirement (entity_in_section_11a_scope prudential_requirement_specified_or_ascertained_under_regulations : Bool) : Bool :=
+  (entity_in_section_11a_scope && prudential_requirement_specified_or_ascertained_under_regulations)
+theorem banking_11a_requirement_satisfying_assignment :
+    banking_11a_requirement true true = true := rfl
+theorem banking_11a_requirement_depends_on_entity_in_section_11a_scope :
+    (banking_11a_requirement false true = false) ∧
+      banking_11a_requirement true true = true := by constructor <;> rfl
+theorem banking_11a_requirement_depends_on_prudential_requirement_specified_or_ascertained_under_regulations :
+    (banking_11a_requirement true false = false) ∧
+      banking_11a_requirement true true = true := by constructor <;> rfl
+theorem banking_11a_requirement_rejecting_assignment :
+    banking_11a_requirement false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (a) includes collection and analysis of prudential information among APRA functions.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a. -/
+def banking_11b_collection (information_collection_or_analysis prudential_matters_of_adi_or_authorised_nohc : Bool) : Bool :=
+  (information_collection_or_analysis && prudential_matters_of_adi_or_authorised_nohc)
+theorem banking_11b_collection_satisfying_assignment :
+    banking_11b_collection true true = true := rfl
+theorem banking_11b_collection_depends_on_information_collection_or_analysis :
+    (banking_11b_collection false true = false) ∧
+      banking_11b_collection true true = true := by constructor <;> rfl
+theorem banking_11b_collection_depends_on_prudential_matters_of_adi_or_authorised_nohc :
+    (banking_11b_collection true false = false) ∧
+      banking_11b_collection true true = true := by constructor <;> rfl
+theorem banking_11b_collection_rejecting_assignment :
+    banking_11b_collection false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (b) includes promotion of sound prudential practices.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a. -/
+def banking_11b_promotion (encouragement_or_promotion sound_prudential_practices_of_adi_or_authorised_nohc : Bool) : Bool :=
+  (encouragement_or_promotion && sound_prudential_practices_of_adi_or_authorised_nohc)
+theorem banking_11b_promotion_satisfying_assignment :
+    banking_11b_promotion true true = true := rfl
+theorem banking_11b_promotion_depends_on_encouragement_or_promotion :
+    (banking_11b_promotion false true = false) ∧
+      banking_11b_promotion true true = true := by constructor <;> rfl
+theorem banking_11b_promotion_depends_on_sound_prudential_practices_of_adi_or_authorised_nohc :
+    (banking_11b_promotion true false = false) ∧
+      banking_11b_promotion true true = true := by constructor <;> rfl
+theorem banking_11b_promotion_rejecting_assignment :
+    banking_11b_promotion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (c) includes evaluation of effectiveness and carrying out of those practices.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11B APRA to monitor prudential matters.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 7a5b11002f20dc316f8cc6f34fcfbe83ca150f7740b57c7a81e2ce8f04433e0a. -/
+def banking_11b_evaluation (evaluation_of_effectiveness_and_carrying_out_of_those_practices : Bool) : Bool :=
+  evaluation_of_effectiveness_and_carrying_out_of_those_practices
+theorem banking_11b_evaluation_satisfying_assignment :
+    banking_11b_evaluation true = true := rfl
+theorem banking_11b_evaluation_depends_on_evaluation_of_effectiveness_and_carrying_out_of_those_practices :
+    (banking_11b_evaluation false = false) ∧
+      banking_11b_evaluation true = true := by constructor <;> rfl
+theorem banking_11b_evaluation_rejecting_assignment :
+    banking_11b_evaluation false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 11C preserves the operation of other provisions of this Act and of the Reserve Bank Act 1959 against any implication of limitation by this Division.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 1A — Prudential supervision and monitoring of ADIs and authorised NOHCs / Subdivision A — Prudential supervision and monitoring of ADIs and authorised NOHCs generally / section 11C Division not to limit operation of other provisions.
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 7b17fa89086f5e3330ae8015f8b3da005a7cfcdd4d19e09a7af3f27f974a58a0. -/
+def banking_11c_preservation (other_provision_of_banking_act provision_of_reserve_bank_act : Bool) : Bool :=
+  (other_provision_of_banking_act || provision_of_reserve_bank_act)
+theorem banking_11c_preservation_satisfying_assignment :
+    banking_11c_preservation false true = true := rfl
+theorem banking_11c_preservation_depends_on_other_provision_of_banking_act :
+    (banking_11c_preservation false false = false) ∧
+      banking_11c_preservation true false = true := by constructor <;> rfl
+theorem banking_11c_preservation_depends_on_provision_of_reserve_bank_act :
+    (banking_11c_preservation false false = false) ∧
+      banking_11c_preservation false true = true := by constructor <;> rfl
+theorem banking_11c_preservation_rejecting_assignment :
+    banking_11c_preservation false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) states the depositor-protection purpose of APRA exercise of Division powers and functions.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd. -/
+def banking_12_depositor_purpose (exercise_of_division_power_or_function purpose_protect_adi_depositors : Bool) : Bool :=
+  (exercise_of_division_power_or_function && purpose_protect_adi_depositors)
+theorem banking_12_depositor_purpose_satisfying_assignment :
+    banking_12_depositor_purpose true true = true := rfl
+theorem banking_12_depositor_purpose_depends_on_exercise_of_division_power_or_function :
+    (banking_12_depositor_purpose false true = false) ∧
+      banking_12_depositor_purpose true true = true := by constructor <;> rfl
+theorem banking_12_depositor_purpose_depends_on_purpose_protect_adi_depositors :
+    (banking_12_depositor_purpose true false = false) ∧
+      banking_12_depositor_purpose true true = true := by constructor <;> rfl
+theorem banking_12_depositor_purpose_rejecting_assignment :
+    banking_12_depositor_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) also states the Australian financial-system stability purpose.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd. -/
+def banking_12_stability_purpose (exercise_of_division_power_or_function purpose_promote_australian_financial_stability : Bool) : Bool :=
+  (exercise_of_division_power_or_function && purpose_promote_australian_financial_stability)
+theorem banking_12_stability_purpose_satisfying_assignment :
+    banking_12_stability_purpose true true = true := rfl
+theorem banking_12_stability_purpose_depends_on_exercise_of_division_power_or_function :
+    (banking_12_stability_purpose false true = false) ∧
+      banking_12_stability_purpose true true = true := by constructor <;> rfl
+theorem banking_12_stability_purpose_depends_on_purpose_promote_australian_financial_stability :
+    (banking_12_stability_purpose true false = false) ∧
+      banking_12_stability_purpose true true = true := by constructor <;> rfl
+theorem banking_12_stability_purpose_rejecting_assignment :
+    banking_12_stability_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) confirms application of section 8A of the APRA Act to the performance of functions and exercise of powers under the Division.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd. -/
+def banking_12_tasman_cooperation (performance_of_division_function_or_exercise_of_power : Bool) : Bool :=
+  performance_of_division_function_or_exercise_of_power
+theorem banking_12_tasman_cooperation_satisfying_assignment :
+    banking_12_tasman_cooperation true = true := rfl
+theorem banking_12_tasman_cooperation_depends_on_performance_of_division_function_or_exercise_of_power :
+    (banking_12_tasman_cooperation false = false) ∧
+      banking_12_tasman_cooperation true = true := by constructor <;> rfl
+theorem banking_12_tasman_cooperation_rejecting_assignment :
+    banking_12_tasman_cooperation false = false := rfl
+
 def banking_7_elements_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1527,5 +1899,245 @@ theorem banking_13a_daily_input_assignments_are_distinct : (booleanAssignments 3
 theorem banking_13a_daily_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem banking_13a_daily_truth_table_true_count : booleanTrueCount banking_13a_daily_truth_table = 3 := by decide
 theorem banking_13a_daily_truth_table_false_count : booleanFalseCount banking_13a_daily_truth_table = 5 := by decide
+
+def banking_11_determination_form_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determination_in_writing] =>
+        banking_11_determination_form determination_in_writing
+    | _ => false)
+theorem banking_11_determination_form_truth_table_row_count : banking_11_determination_form_truth_table.length = 2 := by simp [banking_11_determination_form_truth_table, booleanAssignments_length]
+theorem banking_11_determination_form_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_determination_form_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_determination_form_truth_table_true_count : booleanTrueCount banking_11_determination_form_truth_table = 1 := by decide
+theorem banking_11_determination_form_truth_table_false_count : booleanFalseCount banking_11_determination_form_truth_table = 1 := by decide
+
+def banking_11_eligible_provision_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [in_part_ii_division_1_1aa_or_1a, is_section_11a_11b_or_11c, is_section_66, is_section_66a, is_section_67, is_section_69] =>
+        banking_11_eligible_provision in_part_ii_division_1_1aa_or_1a is_section_11a_11b_or_11c is_section_66 is_section_66a is_section_67 is_section_69
+    | _ => false)
+theorem banking_11_eligible_provision_truth_table_row_count : banking_11_eligible_provision_truth_table.length = 64 := by simp [banking_11_eligible_provision_truth_table, booleanAssignments_length]
+theorem banking_11_eligible_provision_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem banking_11_eligible_provision_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem banking_11_eligible_provision_truth_table_true_count : booleanTrueCount banking_11_eligible_provision_truth_table = 61 := by decide
+theorem banking_11_eligible_provision_truth_table_false_count : booleanFalseCount banking_11_eligible_provision_truth_table = 3 := by decide
+
+def banking_11_non_application_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [provision_eligible, determination_in_force, determination_applies_to_person, specified_provision_in_determination, applicable_conditions_satisfied] =>
+        banking_11_non_application provision_eligible determination_in_force determination_applies_to_person specified_provision_in_determination applicable_conditions_satisfied
+    | _ => false)
+theorem banking_11_non_application_truth_table_row_count : banking_11_non_application_truth_table.length = 32 := by simp [banking_11_non_application_truth_table, booleanAssignments_length]
+theorem banking_11_non_application_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem banking_11_non_application_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem banking_11_non_application_truth_table_true_count : booleanTrueCount banking_11_non_application_truth_table = 1 := by decide
+theorem banking_11_non_application_truth_table_false_count : booleanFalseCount banking_11_non_application_truth_table = 31 := by decide
+
+def banking_11_particular_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determination_applies_to_particular_person] =>
+        banking_11_particular_notice determination_applies_to_particular_person
+    | _ => false)
+theorem banking_11_particular_notice_truth_table_row_count : banking_11_particular_notice_truth_table.length = 2 := by simp [banking_11_particular_notice_truth_table, booleanAssignments_length]
+theorem banking_11_particular_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_particular_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_particular_notice_truth_table_true_count : booleanTrueCount banking_11_particular_notice_truth_table = 1 := by decide
+theorem banking_11_particular_notice_truth_table_false_count : booleanFalseCount banking_11_particular_notice_truth_table = 1 := by decide
+
+def banking_11_condition_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_acts_or_omits, act_or_omission_contravenes_condition, determination_in_force, determination_applies_to_person] =>
+        banking_11_condition_offence person_acts_or_omits act_or_omission_contravenes_condition determination_in_force determination_applies_to_person
+    | _ => false)
+theorem banking_11_condition_offence_truth_table_row_count : banking_11_condition_offence_truth_table.length = 16 := by simp [banking_11_condition_offence_truth_table, booleanAssignments_length]
+theorem banking_11_condition_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem banking_11_condition_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem banking_11_condition_offence_truth_table_true_count : booleanTrueCount banking_11_condition_offence_truth_table = 1 := by decide
+theorem banking_11_condition_offence_truth_table_false_count : booleanFalseCount banking_11_condition_offence_truth_table = 15 := by decide
+
+def banking_11_indictable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offence_against_11_3] =>
+        banking_11_indictable offence_against_11_3
+    | _ => false)
+theorem banking_11_indictable_truth_table_row_count : banking_11_indictable_truth_table.length = 2 := by simp [banking_11_indictable_truth_table, booleanAssignments_length]
+theorem banking_11_indictable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_indictable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_indictable_truth_table_true_count : booleanTrueCount banking_11_indictable_truth_table = 1 := by decide
+theorem banking_11_indictable_truth_table_false_count : booleanFalseCount banking_11_indictable_truth_table = 1 := by decide
+
+def banking_11_daily_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section_11_3_offence_circumstances, first_day_of_offence, subsequent_day_circumstances_continue] =>
+        banking_11_daily section_11_3_offence_circumstances first_day_of_offence subsequent_day_circumstances_continue
+    | _ => false)
+theorem banking_11_daily_truth_table_row_count : banking_11_daily_truth_table.length = 8 := by simp [banking_11_daily_truth_table, booleanAssignments_length]
+theorem banking_11_daily_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_11_daily_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_11_daily_truth_table_true_count : booleanTrueCount banking_11_daily_truth_table = 3 := by decide
+theorem banking_11_daily_truth_table_false_count : booleanFalseCount banking_11_daily_truth_table = 5 := by decide
+
+def banking_11_vary_revoke_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [variation_or_revocation_in_writing] =>
+        banking_11_vary_revoke variation_or_revocation_in_writing
+    | _ => false)
+theorem banking_11_vary_revoke_truth_table_row_count : banking_11_vary_revoke_truth_table.length = 2 := by simp [banking_11_vary_revoke_truth_table, booleanAssignments_length]
+theorem banking_11_vary_revoke_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_vary_revoke_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_vary_revoke_truth_table_true_count : booleanTrueCount banking_11_vary_revoke_truth_table = 1 := by decide
+theorem banking_11_vary_revoke_truth_table_false_count : booleanFalseCount banking_11_vary_revoke_truth_table = 1 := by decide
+
+def banking_11_nonlegislative_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [instrument_applies_to_particular_person] =>
+        banking_11_nonlegislative instrument_applies_to_particular_person
+    | _ => false)
+theorem banking_11_nonlegislative_truth_table_row_count : banking_11_nonlegislative_truth_table.length = 2 := by simp [banking_11_nonlegislative_truth_table, booleanAssignments_length]
+theorem banking_11_nonlegislative_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_nonlegislative_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_nonlegislative_truth_table_true_count : booleanTrueCount banking_11_nonlegislative_truth_table = 1 := by decide
+theorem banking_11_nonlegislative_truth_table_false_count : booleanFalseCount banking_11_nonlegislative_truth_table = 1 := by decide
+
+def banking_11_legislative_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [instrument_within_subsection_5] =>
+        banking_11_legislative instrument_within_subsection_5
+    | _ => false)
+theorem banking_11_legislative_truth_table_row_count : banking_11_legislative_truth_table.length = 2 := by simp [banking_11_legislative_truth_table, booleanAssignments_length]
+theorem banking_11_legislative_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11_legislative_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11_legislative_truth_table_true_count : booleanTrueCount banking_11_legislative_truth_table = 1 := by decide
+theorem banking_11_legislative_truth_table_false_count : booleanFalseCount banking_11_legislative_truth_table = 1 := by decide
+
+def banking_11_review_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusal_to_determine_for_particular_person, variation_or_revocation_of_particular_person_order] =>
+        banking_11_review refusal_to_determine_for_particular_person variation_or_revocation_of_particular_person_order
+    | _ => false)
+theorem banking_11_review_truth_table_row_count : banking_11_review_truth_table.length = 4 := by simp [banking_11_review_truth_table, booleanAssignments_length]
+theorem banking_11_review_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_11_review_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_11_review_truth_table_true_count : booleanTrueCount banking_11_review_truth_table = 3 := by decide
+theorem banking_11_review_truth_table_false_count : booleanFalseCount banking_11_review_truth_table = 1 := by decide
+
+def banking_11a_regulation_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [entity_is_adi, entity_is_authorised_nohc, entity_is_subsidiary_of_adi, entity_is_subsidiary_of_authorised_nohc] =>
+        banking_11a_regulation_scope entity_is_adi entity_is_authorised_nohc entity_is_subsidiary_of_adi entity_is_subsidiary_of_authorised_nohc
+    | _ => false)
+theorem banking_11a_regulation_scope_truth_table_row_count : banking_11a_regulation_scope_truth_table.length = 16 := by simp [banking_11a_regulation_scope_truth_table, booleanAssignments_length]
+theorem banking_11a_regulation_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem banking_11a_regulation_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem banking_11a_regulation_scope_truth_table_true_count : booleanTrueCount banking_11a_regulation_scope_truth_table = 15 := by decide
+theorem banking_11a_regulation_scope_truth_table_false_count : booleanFalseCount banking_11a_regulation_scope_truth_table = 1 := by decide
+
+def banking_11a_requirement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [entity_in_section_11a_scope, prudential_requirement_specified_or_ascertained_under_regulations] =>
+        banking_11a_requirement entity_in_section_11a_scope prudential_requirement_specified_or_ascertained_under_regulations
+    | _ => false)
+theorem banking_11a_requirement_truth_table_row_count : banking_11a_requirement_truth_table.length = 4 := by simp [banking_11a_requirement_truth_table, booleanAssignments_length]
+theorem banking_11a_requirement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_11a_requirement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_11a_requirement_truth_table_true_count : booleanTrueCount banking_11a_requirement_truth_table = 1 := by decide
+theorem banking_11a_requirement_truth_table_false_count : booleanFalseCount banking_11a_requirement_truth_table = 3 := by decide
+
+def banking_11b_collection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [information_collection_or_analysis, prudential_matters_of_adi_or_authorised_nohc] =>
+        banking_11b_collection information_collection_or_analysis prudential_matters_of_adi_or_authorised_nohc
+    | _ => false)
+theorem banking_11b_collection_truth_table_row_count : banking_11b_collection_truth_table.length = 4 := by simp [banking_11b_collection_truth_table, booleanAssignments_length]
+theorem banking_11b_collection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_11b_collection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_11b_collection_truth_table_true_count : booleanTrueCount banking_11b_collection_truth_table = 1 := by decide
+theorem banking_11b_collection_truth_table_false_count : booleanFalseCount banking_11b_collection_truth_table = 3 := by decide
+
+def banking_11b_promotion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [encouragement_or_promotion, sound_prudential_practices_of_adi_or_authorised_nohc] =>
+        banking_11b_promotion encouragement_or_promotion sound_prudential_practices_of_adi_or_authorised_nohc
+    | _ => false)
+theorem banking_11b_promotion_truth_table_row_count : banking_11b_promotion_truth_table.length = 4 := by simp [banking_11b_promotion_truth_table, booleanAssignments_length]
+theorem banking_11b_promotion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_11b_promotion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_11b_promotion_truth_table_true_count : booleanTrueCount banking_11b_promotion_truth_table = 1 := by decide
+theorem banking_11b_promotion_truth_table_false_count : booleanFalseCount banking_11b_promotion_truth_table = 3 := by decide
+
+def banking_11b_evaluation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [evaluation_of_effectiveness_and_carrying_out_of_those_practices] =>
+        banking_11b_evaluation evaluation_of_effectiveness_and_carrying_out_of_those_practices
+    | _ => false)
+theorem banking_11b_evaluation_truth_table_row_count : banking_11b_evaluation_truth_table.length = 2 := by simp [banking_11b_evaluation_truth_table, booleanAssignments_length]
+theorem banking_11b_evaluation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_11b_evaluation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_11b_evaluation_truth_table_true_count : booleanTrueCount banking_11b_evaluation_truth_table = 1 := by decide
+theorem banking_11b_evaluation_truth_table_false_count : booleanFalseCount banking_11b_evaluation_truth_table = 1 := by decide
+
+def banking_11c_preservation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [other_provision_of_banking_act, provision_of_reserve_bank_act] =>
+        banking_11c_preservation other_provision_of_banking_act provision_of_reserve_bank_act
+    | _ => false)
+theorem banking_11c_preservation_truth_table_row_count : banking_11c_preservation_truth_table.length = 4 := by simp [banking_11c_preservation_truth_table, booleanAssignments_length]
+theorem banking_11c_preservation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_11c_preservation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_11c_preservation_truth_table_true_count : booleanTrueCount banking_11c_preservation_truth_table = 3 := by decide
+theorem banking_11c_preservation_truth_table_false_count : booleanFalseCount banking_11c_preservation_truth_table = 1 := by decide
+
+def banking_12_depositor_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [exercise_of_division_power_or_function, purpose_protect_adi_depositors] =>
+        banking_12_depositor_purpose exercise_of_division_power_or_function purpose_protect_adi_depositors
+    | _ => false)
+theorem banking_12_depositor_purpose_truth_table_row_count : banking_12_depositor_purpose_truth_table.length = 4 := by simp [banking_12_depositor_purpose_truth_table, booleanAssignments_length]
+theorem banking_12_depositor_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_12_depositor_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_12_depositor_purpose_truth_table_true_count : booleanTrueCount banking_12_depositor_purpose_truth_table = 1 := by decide
+theorem banking_12_depositor_purpose_truth_table_false_count : booleanFalseCount banking_12_depositor_purpose_truth_table = 3 := by decide
+
+def banking_12_stability_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [exercise_of_division_power_or_function, purpose_promote_australian_financial_stability] =>
+        banking_12_stability_purpose exercise_of_division_power_or_function purpose_promote_australian_financial_stability
+    | _ => false)
+theorem banking_12_stability_purpose_truth_table_row_count : banking_12_stability_purpose_truth_table.length = 4 := by simp [banking_12_stability_purpose_truth_table, booleanAssignments_length]
+theorem banking_12_stability_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_12_stability_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_12_stability_purpose_truth_table_true_count : booleanTrueCount banking_12_stability_purpose_truth_table = 1 := by decide
+theorem banking_12_stability_purpose_truth_table_false_count : booleanFalseCount banking_12_stability_purpose_truth_table = 3 := by decide
+
+def banking_12_tasman_cooperation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [performance_of_division_function_or_exercise_of_power] =>
+        banking_12_tasman_cooperation performance_of_division_function_or_exercise_of_power
+    | _ => false)
+theorem banking_12_tasman_cooperation_truth_table_row_count : banking_12_tasman_cooperation_truth_table.length = 2 := by simp [banking_12_tasman_cooperation_truth_table, booleanAssignments_length]
+theorem banking_12_tasman_cooperation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_12_tasman_cooperation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_12_tasman_cooperation_truth_table_true_count : booleanTrueCount banking_12_tasman_cooperation_truth_table = 1 := by decide
+theorem banking_12_tasman_cooperation_truth_table_false_count : booleanFalseCount banking_12_tasman_cooperation_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

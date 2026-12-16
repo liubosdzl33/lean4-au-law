@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 119 pinned sections across two Acts. These are separate from the
+rules in 130 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -127,3 +127,21 @@ has already been taken.
 
 Eighteen attempts used 15,075 prompt tokens, 3,983 generated tokens and
 47.48 seconds of model-call time, excluding waiting and compilation.
+
+## Premiums and guarantees
+
+The [premiums and guarantees model](../LeanAuLaw/Queensland/PremiumsAndGuarantees.lean)
+covers selected rules in sections 170–180. It checks utility document
+requirements, purchase exceptions, prohibited incentives, void payment terms,
+benefit timing and guarantee ceilings. Findings about pet approvals and
+compliant reletting terms are supplied externally.
+
+The [draft comparisons](qld_premium_comparisons.json) record eleven unreviewed
+drafts. Sections 171, 172, 173, 175, 176, 178 and 180 differed on restricted
+assignments. Sections 170, 174, 177 and 179 agreed on their tested domains.
+The section 173 and 178 drafts required all listed breach payments together,
+although a single listed payment can make the relevant term void.
+
+Twenty-eight attempts used 18,782 prompt tokens, 7,206 generated tokens and
+83.38 seconds of model-call time, excluding waiting and compilation.
+Agreement on these domains does not establish complete interpretation of the Act.

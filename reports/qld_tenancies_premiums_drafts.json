@@ -1,0 +1,1241 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "170": "When is a rooming utility charge clause effective?",
+      "171": "When is a residential purchase requirement prohibited?",
+      "172": "When is a residential incentive amount prohibited?",
+      "173": "When is a residential breach-payment term void?",
+      "174": "When is a residential no-breach benefit immediately due?",
+      "175": "When is a moveable dwelling premium prohibited?",
+      "176": "When is a rooming purchase requirement prohibited?",
+      "177": "When is a rooming incentive amount prohibited?",
+      "178": "When is a rooming breach-payment term void?",
+      "179": "When is a rooming no-breach benefit immediately due?",
+      "180": "When does an undertaking qualify as a tenancy guarantee?"
+    }
+  },
+  "drafts": {
+    "170": {
+      "binding": {
+        "section": "170",
+        "text_sha256": "626633651b8bf5ca6624732fc6764694bbabb86b3b6e01e1705c04e2c4489496"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2044.27,
+            "prompt_sha256": "244a55353c477cfddee6ef6bacb7b39eca3a5f1df6584beb64c98778de374b18",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 862,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 156,
+            "load_duration_ns": 138857230
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1657.56,
+            "prompt_sha256": "2b400b3a8c90664f1110aaf47c676f7a0354094bdd5c8afe4f524f2da6a605da",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 881,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 137344082
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1992.74,
+            "prompt_sha256": "2b400b3a8c90664f1110aaf47c676f7a0354094bdd5c8afe4f524f2da6a605da",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 881,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 126431833
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2072.08,
+            "prompt_sha256": "b33cce7307a5fca5bd9a41fb6bd62faa50d874c0ef57bb00b9a5b3268d2b8f41",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 932,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 137768850
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_clause_effective",
+        "meaning": "true means the clause is effective when the resident's room is separately metered and the amount paid is not more than the provider's charge",
+        "inputs": [
+          "metered_separately",
+          "amount_not_more"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "metered_separately",
+              "value": true
+            },
+            {
+              "input": "amount_not_more",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "does not model the requirement for a document to be provided",
+          "does not model the 4-week compliance period",
+          "does not model the exception for residents who have not received the document"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "metered_separately"
+          },
+          {
+            "var": "amount_not_more"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 408,
+        "end": 486,
+        "sha256": "b1d474fd90ed7ec5b7ad69ef4f42801239822e0e440888d5e091236c4c2896e6",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_clause_effective (arg_metered_separately arg_amount_not_more : Bool) : Bool :=\n  (arg_metered_separately && arg_amount_not_more)\ntheorem candidate_charge_clause_effective_has_true_case : candidate_charge_clause_effective true true = true := by decide\ntheorem candidate_charge_clause_effective_has_false_case : candidate_charge_clause_effective false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "171": {
+      "binding": {
+        "section": "171",
+        "text_sha256": "8688b8f79329578f9cc565ca2dbfc6be3a31e6a84bc06ac8376541c7898229bb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4871.8,
+            "prompt_sha256": "5bb732227b9cf972479277376c278e0ffa42e35262ad63652892bdbb8e61bf4a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 668,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 418,
+            "load_duration_ns": 131547714
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4767.64,
+            "prompt_sha256": "87768648f981a5ee582ef8236e5e2cf00ca1a62d2cd9d6fc1dfa087b20b118c5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 687,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 391,
+            "load_duration_ns": 133337225
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4359.87,
+            "prompt_sha256": "87768648f981a5ee582ef8236e5e2cf00ca1a62d2cd9d6fc1dfa087b20b118c5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 687,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 373,
+            "load_duration_ns": 127992372
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_residential_purchase_requirement",
+        "meaning": "true means the requirement to buy goods or services is prohibited under subsection (1) or (2) of section 171",
+        "inputs": [
+          "proposer_requires_purchase",
+          "tenant_required_to_buy_from_lessor",
+          "requirement_about_service_charge",
+          "condition_of_pet_approval",
+          "requires_carpets_cleaned",
+          "complies_with_section_184f",
+          "does_not_require_buy_cleaning_fumigation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proposer_requires_purchase",
+              "value": false
+            },
+            {
+              "input": "tenant_required_to_buy_from_lessor",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "requirement_about_service_charge",
+              "value": true
+            },
+            {
+              "input": "condition_of_pet_approval",
+              "value": true
+            },
+            {
+              "input": "requires_carpets_cleaned",
+              "value": true
+            },
+            {
+              "input": "complies_with_section_184f",
+              "value": true
+            },
+            {
+              "input": "does_not_require_buy_cleaning_fumigation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the distinction between 'goods' and 'services' in the prohibited requirements",
+          "does not model the penalty units or their implications",
+          "does not model the specific conditions of subsection (3)(b) in full",
+          "does not model the legal consequences of violating the subsections"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "proposer_requires_purchase"
+                }
+              },
+              {
+                "not": {
+                  "var": "tenant_required_to_buy_from_lessor"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "requirement_about_service_charge"
+              },
+              {
+                "var": "condition_of_pet_approval"
+              },
+              {
+                "var": "requires_carpets_cleaned"
+              },
+              {
+                "var": "complies_with_section_184f"
+              },
+              {
+                "var": "does_not_require_buy_cleaning_fumigation"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 38,
+        "sha256": "9e7b61066820f316b91acd0e8d049e34360a5b09efc63bbb028b9d4d5c871ba0",
+        "truth_table_rows": 128,
+        "true_rows": 35
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_residential_purchase_requirement (arg_proposer_requires_purchase arg_tenant_required_to_buy_from_lessor arg_requirement_about_service_charge arg_condition_of_pet_approval arg_requires_carpets_cleaned arg_complies_with_section_184f arg_does_not_require_buy_cleaning_fumigation : Bool) : Bool :=\n  (((!arg_proposer_requires_purchase) && (!arg_tenant_required_to_buy_from_lessor)) || (arg_requirement_about_service_charge && arg_condition_of_pet_approval && arg_requires_carpets_cleaned && arg_complies_with_section_184f && arg_does_not_require_buy_cleaning_fumigation))\ntheorem candidate_prohibited_residential_purchase_requirement_has_true_case : candidate_prohibited_residential_purchase_requirement false false false false false false false = true := by decide\ntheorem candidate_prohibited_residential_purchase_requirement_has_false_case : candidate_prohibited_residential_purchase_requirement false true false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "172": {
+      "binding": {
+        "section": "172",
+        "text_sha256": "eb9c0def8e2e4c7e8a8e09188067893bfdd18de2c7978e6864d8511dc99dbd51"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3671.11,
+            "prompt_sha256": "917e3794898d01a422e963aa95157ed472fb1107d830689f87fe939ffcc587f3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 342,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 322,
+            "load_duration_ns": 138403447
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2542.26,
+            "prompt_sha256": "8f23c42f8a24bad45befcd7483fe5e376a0349a5aaeb96872551fd8869c6e25a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 137193773
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2708.53,
+            "prompt_sha256": "8f23c42f8a24bad45befcd7483fe5e376a0349a5aaeb96872551fd8869c6e25a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 234,
+            "load_duration_ns": 131942121
+          }
+        }
+      ],
+      "candidate": {
+        "name": "incentive_amount_prohibited",
+        "meaning": "true means the lessor or lessor’s agent is prohibited from asking for or receiving an amount for entering into, extending or continuing the agreement, other than an amount for rent, a rental bond, or other amount required or permitted to be paid under this Act.",
+        "inputs": [
+          "agreement_entering",
+          "agreement_extending",
+          "agreement_continuing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_entering",
+              "value": true
+            },
+            {
+              "input": "agreement_extending",
+              "value": true
+            },
+            {
+              "input": "agreement_continuing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'lessor' or 'lessor’s agent'",
+          "does not model the definition of 'tenant'",
+          "does not model the definition of 'amount'",
+          "does not model the exclusions for rent, rental bond, or other permitted amounts"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_entering"
+          },
+          {
+            "var": "agreement_extending"
+          },
+          {
+            "var": "agreement_continuing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 39,
+        "sha256": "12e847ce5400b3e7a4488379a736215d04efaca5b946bb2ee7479d8f91679b45",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_incentive_amount_prohibited (arg_agreement_entering arg_agreement_extending arg_agreement_continuing : Bool) : Bool :=\n  (arg_agreement_entering && arg_agreement_extending && arg_agreement_continuing)\ntheorem candidate_incentive_amount_prohibited_has_true_case : candidate_incentive_amount_prohibited true true true = true := by decide\ntheorem candidate_incentive_amount_prohibited_has_false_case : candidate_incentive_amount_prohibited false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "173": {
+      "binding": {
+        "section": "173",
+        "text_sha256": "d2db6bd9988aa91e6b2927f3c3a2cb83b746d7a5b5cac4db9c421bb1906a365c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2743.48,
+            "prompt_sha256": "c5c8fe5a1a9237bed12f9e87b47ac3a13345a0ff922ae6c860fc6676c1852b63",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 601,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 255,
+            "load_duration_ns": 125706497
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3813.59,
+            "prompt_sha256": "72f7671ed51bf7f916177a18337bfc7b1506ece1b420649e88b7373dd8a3e23d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 620,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 332,
+            "load_duration_ns": 125041620
+          }
+        }
+      ],
+      "candidate": {
+        "name": "term_void",
+        "meaning": "true means the term is void under subsection (1) of section 173",
+        "inputs": [
+          "term_provides_liability_for_rent",
+          "term_provides_liability_for_increased_rent",
+          "term_provides_liability_for_penalty",
+          "term_provides_liability_for_liquidated_damages"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_provides_liability_for_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_increased_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_penalty",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_liquidated_damages",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "term_provides_liability_for_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_increased_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_penalty",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_liquidated_damages",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not account for subsection (2) exceptions",
+          "does not account for subsection (3) obligations",
+          "does not model the legal consequences of void terms",
+          "does not model the penalty units referenced in subsection (3)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "term_provides_liability_for_rent"
+              },
+              {
+                "var": "term_provides_liability_for_increased_rent"
+              },
+              {
+                "var": "term_provides_liability_for_penalty"
+              },
+              {
+                "var": "term_provides_liability_for_liquidated_damages"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "term_provides_liability_for_rent"
+              },
+              {
+                "var": "term_provides_liability_for_increased_rent"
+              },
+              {
+                "var": "term_provides_liability_for_penalty"
+              },
+              {
+                "var": "term_provides_liability_for_liquidated_damages"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 64,
+        "sha256": "2ba6ada354616464544e6411f026f216cd0d5bc0f4e31313ea25d0f56f38df06",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_term_void (arg_term_provides_liability_for_rent arg_term_provides_liability_for_increased_rent arg_term_provides_liability_for_penalty arg_term_provides_liability_for_liquidated_damages : Bool) : Bool :=\n  ((arg_term_provides_liability_for_rent && arg_term_provides_liability_for_increased_rent && arg_term_provides_liability_for_penalty && arg_term_provides_liability_for_liquidated_damages) || (arg_term_provides_liability_for_rent && arg_term_provides_liability_for_increased_rent && arg_term_provides_liability_for_penalty && arg_term_provides_liability_for_liquidated_damages))\ntheorem candidate_term_void_has_true_case : candidate_term_void true true true true = true := by decide\ntheorem candidate_term_void_has_false_case : candidate_term_void false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "174": {
+      "binding": {
+        "section": "174",
+        "text_sha256": "47d77d6607d12b65111190fae5229f4486a55cd6d79ade51d85cd3d29ed55732"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2363.48,
+            "prompt_sha256": "db7cef34b9902b71c2d9cbd75d345a94877edf19546771cd8ab956a8e8b2844f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 581,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 127122186
+          }
+        }
+      ],
+      "candidate": {
+        "name": "benefit_immediately_due",
+        "meaning": "true means the tenant is entitled immediately to the reduction, rebate, refund or other benefit as per the term.",
+        "inputs": [
+          "term_applies",
+          "no_breach",
+          "rent_reduction_or_benefit"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_applies",
+              "value": true
+            },
+            {
+              "input": "no_breach",
+              "value": true
+            },
+            {
+              "input": "rent_reduction_or_benefit",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "the term must not be excluded by subsection (2)",
+          "the variation is effective on the commencement of the agreement or the application of this section, whichever is later",
+          "the term must be part of a residential tenancy agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_applies"
+          },
+          {
+            "var": "no_breach"
+          },
+          {
+            "var": "rent_reduction_or_benefit"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 864,
+        "end": 942,
+        "sha256": "c43ee10ad4c834d6f002ae665f0a3cc52064aba6ab7dc63672ce05e1144120dd",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_benefit_immediately_due (arg_term_applies arg_no_breach arg_rent_reduction_or_benefit : Bool) : Bool :=\n  (arg_term_applies && arg_no_breach && arg_rent_reduction_or_benefit)\ntheorem candidate_benefit_immediately_due_has_true_case : candidate_benefit_immediately_due true true true = true := by decide\ntheorem candidate_benefit_immediately_due_has_false_case : candidate_benefit_immediately_due false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "175": {
+      "binding": {
+        "section": "175",
+        "text_sha256": "da896c716739c151afe600ceda779b3c8a1a67428abc54223a85cf0e68439269"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2154.64,
+            "prompt_sha256": "13b5b5c253b93dae20a0c59dfcb9e0da5169ae3396c3e95a17ee909842e83998",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 132238928
+          }
+        }
+      ],
+      "candidate": {
+        "name": "premium_prohibited",
+        "meaning": "true means the payment of a premium is prohibited under this subsection",
+        "inputs": [
+          "premium_for_long_tenancy",
+          "no_benefit_as_tenant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premium_for_long_tenancy",
+              "value": false
+            },
+            {
+              "input": "no_benefit_as_tenant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the context of 'long tenancy (moveable dwelling)' is not modeled",
+          "the definition of 'benefit as tenant' is not modeled",
+          "the application to 'moveable dwelling premises in a moveable dwelling park' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "premium_for_long_tenancy"
+            }
+          },
+          {
+            "var": "no_benefit_as_tenant"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 412,
+        "end": 489,
+        "sha256": "65e3a87182c80adfe28170616998c16ff8b4d1ff5ebdf2c85294b5cdf3c3c2c8",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_premium_prohibited (arg_premium_for_long_tenancy arg_no_benefit_as_tenant : Bool) : Bool :=\n  ((!arg_premium_for_long_tenancy) && arg_no_benefit_as_tenant)\ntheorem candidate_premium_prohibited_has_true_case : candidate_premium_prohibited false true = true := by decide\ntheorem candidate_premium_prohibited_has_false_case : candidate_premium_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "176": {
+      "binding": {
+        "section": "176",
+        "text_sha256": "8d6e2797171faed0e6bda11e2edf5ea9034b5e649b9f614830fcb84e6485a42b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4328.21,
+            "prompt_sha256": "5dba06ede2b2366845010569a21bba9033c46448db7209b27706e7b1fda2b948",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 802,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 407,
+            "load_duration_ns": 138909638
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1888.95,
+            "prompt_sha256": "2f18e0f708f67b8865f5b750d9b6500358d5f0360489339a39566f013c7378b7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 819,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 136797193
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rooming_purchase_prohibited",
+        "meaning": "true means the requirement to buy goods or services is prohibited under this subsection",
+        "inputs": [
+          "condition_of_residency",
+          "not_food_service",
+          "not_pet_approval_condition",
+          "not_utility_service"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "condition_of_residency",
+              "value": false
+            },
+            {
+              "input": "not_food_service",
+              "value": true
+            },
+            {
+              "input": "not_pet_approval_condition",
+              "value": true
+            },
+            {
+              "input": "not_utility_service",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the definition of utility service is not fully modeled",
+          "the interaction between subsections is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "condition_of_residency"
+            }
+          },
+          {
+            "var": "not_food_service"
+          },
+          {
+            "var": "not_pet_approval_condition"
+          },
+          {
+            "var": "not_utility_service"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 742,
+        "end": 812,
+        "sha256": "0e6c5c77db8c8fa81f2e67e721a5edbc4a1cd22ec4f27455908517ce294f8ee6",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rooming_purchase_prohibited (arg_condition_of_residency arg_not_food_service arg_not_pet_approval_condition arg_not_utility_service : Bool) : Bool :=\n  ((!arg_condition_of_residency) && arg_not_food_service && arg_not_pet_approval_condition && arg_not_utility_service)\ntheorem candidate_rooming_purchase_prohibited_has_true_case : candidate_rooming_purchase_prohibited false true true true = true := by decide\ntheorem candidate_rooming_purchase_prohibited_has_false_case : candidate_rooming_purchase_prohibited false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "177": {
+      "binding": {
+        "section": "177",
+        "text_sha256": "00f4dde81c45841ad31225b78da64006ea74f1ba4ca8c58398db531666587ab1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2358.0,
+            "prompt_sha256": "85f2a3710fb699831c41acc95009c5e5a6f40120d321fada757cc40898bb02bc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 341,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 127235449
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3542.48,
+            "prompt_sha256": "6fb8b95f9bd3fded86774e09283576b67b1235512d03356f69a94bd461ac4d85",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 285,
+            "load_duration_ns": 126958756
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2990.95,
+            "prompt_sha256": "6fb8b95f9bd3fded86774e09283576b67b1235512d03356f69a94bd461ac4d85",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 128388563
+          }
+        }
+      ],
+      "candidate": {
+        "name": "incentive_amount_prohibited",
+        "meaning": "true means the provider or provider’s agent is prohibited from asking for or receiving an amount for entering into, extending or continuing the agreement, other than an amount for rent, a rental bond, or other amount required or permitted to be paid under this Act.",
+        "inputs": [
+          "provider_or_agent",
+          "amount_for_agreement",
+          "not_rent",
+          "not_rental_bond",
+          "not_permitted_amount"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "provider_or_agent",
+              "value": true
+            },
+            {
+              "input": "amount_for_agreement",
+              "value": true
+            },
+            {
+              "input": "not_rent",
+              "value": true
+            },
+            {
+              "input": "not_rental_bond",
+              "value": true
+            },
+            {
+              "input": "not_permitted_amount",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific types of amounts that are permitted under the Act.",
+          "Does not model the definition of 'provider' or 'agent'.",
+          "Does not model the legal consequences beyond prohibition."
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "provider_or_agent"
+          },
+          {
+            "var": "amount_for_agreement"
+          },
+          {
+            "var": "not_rent"
+          },
+          {
+            "var": "not_rental_bond"
+          },
+          {
+            "var": "not_permitted_amount"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 38,
+        "sha256": "c3bc646dc6274e77757d653dfd30c3207a03b8eb9e41cdc66cc983d587365a6a",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_incentive_amount_prohibited (arg_provider_or_agent arg_amount_for_agreement arg_not_rent arg_not_rental_bond arg_not_permitted_amount : Bool) : Bool :=\n  (arg_provider_or_agent && arg_amount_for_agreement && arg_not_rent && arg_not_rental_bond && arg_not_permitted_amount)\ntheorem candidate_incentive_amount_prohibited_has_true_case : candidate_incentive_amount_prohibited true true true true true = true := by decide\ntheorem candidate_incentive_amount_prohibited_has_false_case : candidate_incentive_amount_prohibited false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "178": {
+      "binding": {
+        "section": "178",
+        "text_sha256": "b66036c6a6189ffbc7ed3df043fd91faf88e3441b9e2c6270aa7c382d0ea9543"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2625.58,
+            "prompt_sha256": "5dabd6cfb7a5dd57d93c219bf6114ecb79fdb36436520ee705afcd73f594baa8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 598,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 126791775
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3779.81,
+            "prompt_sha256": "2e4ba7276bd8ce83676ca703e338bb444772c97b201aeebaa7b63531e3d12e5f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 617,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 318,
+            "load_duration_ns": 137603734
+          }
+        }
+      ],
+      "candidate": {
+        "name": "payment_term_void",
+        "meaning": "true means the term is void under subsection (1) of section 178",
+        "inputs": [
+          "term_provides_liability_for_rent",
+          "term_provides_liability_for_increased_rent",
+          "term_provides_liability_for_penalty",
+          "term_provides_liability_for_liquidated_damages"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_provides_liability_for_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_increased_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_penalty",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_liquidated_damages",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "term_provides_liability_for_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_increased_rent",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_penalty",
+              "value": true
+            },
+            {
+              "input": "term_provides_liability_for_liquidated_damages",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not account for subsection (2) exceptions",
+          "does not account for subsection (3) obligations",
+          "does not model the legal consequences of void terms"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "term_provides_liability_for_rent"
+              },
+              {
+                "var": "term_provides_liability_for_increased_rent"
+              },
+              {
+                "var": "term_provides_liability_for_penalty"
+              },
+              {
+                "var": "term_provides_liability_for_liquidated_damages"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "term_provides_liability_for_rent"
+              },
+              {
+                "var": "term_provides_liability_for_increased_rent"
+              },
+              {
+                "var": "term_provides_liability_for_penalty"
+              },
+              {
+                "var": "term_provides_liability_for_liquidated_damages"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 63,
+        "sha256": "de920f39429e82dae8bd35f703a39fa35e3b10fe2984afc5b1d3e78977f6b8dd",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_payment_term_void (arg_term_provides_liability_for_rent arg_term_provides_liability_for_increased_rent arg_term_provides_liability_for_penalty arg_term_provides_liability_for_liquidated_damages : Bool) : Bool :=\n  ((arg_term_provides_liability_for_rent && arg_term_provides_liability_for_increased_rent && arg_term_provides_liability_for_penalty && arg_term_provides_liability_for_liquidated_damages) || (arg_term_provides_liability_for_rent && arg_term_provides_liability_for_increased_rent && arg_term_provides_liability_for_penalty && arg_term_provides_liability_for_liquidated_damages))\ntheorem candidate_payment_term_void_has_true_case : candidate_payment_term_void true true true true = true := by decide\ntheorem candidate_payment_term_void_has_false_case : candidate_payment_term_void false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "179": {
+      "binding": {
+        "section": "179",
+        "text_sha256": "efa06e6908e84a31128db16d721480126271fb3feba8fade70cd6760bd7905c7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2388.08,
+            "prompt_sha256": "8023b30bfb7cd2e982f5b2ea85a21733089aa80339fafaeaf73a258d2d75568e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 594,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 137848148
+          }
+        }
+      ],
+      "candidate": {
+        "name": "rooming_no_breach_rebate_immediately_due",
+        "meaning": "true means the resident is entitled immediately to the rebate or other benefit as per the term, and the term is subject to this section.",
+        "inputs": [
+          "term_subject_to_section_179",
+          "resident_has_not_breached_agreement",
+          "rebate_or_other_benefit_provided"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_subject_to_section_179",
+              "value": true
+            },
+            {
+              "input": "resident_has_not_breached_agreement",
+              "value": true
+            },
+            {
+              "input": "rebate_or_other_benefit_provided",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "exact timing of commencement of agreement not modeled",
+          "definition of 'term' not fully modeled",
+          "interaction with other sections not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "term_subject_to_section_179"
+          },
+          {
+            "var": "resident_has_not_breached_agreement"
+          },
+          {
+            "var": "rebate_or_other_benefit_provided"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 882,
+        "end": 955,
+        "sha256": "d5e32a93cc698c3facd0143ee60674c9bcf7a8548914c175091b7f1d0d9aeba9",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_rooming_no_breach_rebate_immediately_due (arg_term_subject_to_section_179 arg_resident_has_not_breached_agreement arg_rebate_or_other_benefit_provided : Bool) : Bool :=\n  (arg_term_subject_to_section_179 && arg_resident_has_not_breached_agreement && arg_rebate_or_other_benefit_provided)\ntheorem candidate_rooming_no_breach_rebate_immediately_due_has_true_case : candidate_rooming_no_breach_rebate_immediately_due true true true = true := by decide\ntheorem candidate_rooming_no_breach_rebate_immediately_due_has_false_case : candidate_rooming_no_breach_rebate_immediately_due false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "180": {
+      "binding": {
+        "section": "180",
+        "text_sha256": "7d5c23096bd3741eb042312bae8afb56d7d5b0ebb6eba5f97c88e0f051d6d967"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2133.79,
+            "prompt_sha256": "a23c6949812c230b38278b6acf4ce4aa2c3196a0a5115a1d4824277962c03c0d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 854,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 127300833
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2816.41,
+            "prompt_sha256": "c6fb418a642cbe48c8af43e3bc841a96f1b9462a34aeafb2661904a1b8c023e0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 873,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 126788217
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2573.46,
+            "prompt_sha256": "c6fb418a642cbe48c8af43e3bc841a96f1b9462a34aeafb2661904a1b8c023e0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 873,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 127063820
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2502.34,
+            "prompt_sha256": "d86bd9c8c9282e0e4bf8da9d6afcca71dc6e25db076d8b156ecd43ae099401bb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 924,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 143615440
+          },
+          "error": "formula must reference every declared input; unused inputs: ['not_entry_extension_amount', 'not_financial_protection', 'not_rental_bond']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4795.17,
+            "prompt_sha256": "10e13071a035577141ccb29117f0f8d6c32fea36149910ad7b8a86b2d1739fe3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 918,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 391,
+            "load_duration_ns": 133882484
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2898.59,
+            "prompt_sha256": "59f57c088225735f07c6b78c817f1e89ca972b6d252a2506c967f76ba97e1355",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 898,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 259,
+            "load_duration_ns": 135876578
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenancy_guarantee_qualifies",
+        "meaning": "true means the guarantee meets the legal definition of a tenancy guarantee under s 180(1) and is not excluded by s 180(2)",
+        "inputs": [
+          "loss_or_expense_incurred",
+          "rental_bond_insufficient",
+          "not_rental_bond",
+          "not_financial_protection",
+          "not_entry_fee"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "loss_or_expense_incurred",
+              "value": true
+            },
+            {
+              "input": "rental_bond_insufficient",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "not_rental_bond",
+              "value": true
+            },
+            {
+              "input": "not_financial_protection",
+              "value": true
+            },
+            {
+              "input": "not_entry_fee",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the approval process by the department or community housing guarantor",
+          "does not model the definition of 'community housing guarantor'",
+          "does not model the definition of 'department'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "loss_or_expense_incurred"
+              },
+              {
+                "var": "rental_bond_insufficient"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "not_rental_bond"
+              },
+              {
+                "var": "not_financial_protection"
+              },
+              {
+                "var": "not_entry_fee"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 29,
+        "sha256": "6712203492bdc6a38836b2ce8d373a922e2bce062369771329fc1803f224846b",
+        "truth_table_rows": 32,
+        "true_rows": 11
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenancy_guarantee_qualifies (arg_loss_or_expense_incurred arg_rental_bond_insufficient arg_not_rental_bond arg_not_financial_protection arg_not_entry_fee : Bool) : Bool :=\n  ((arg_loss_or_expense_incurred && arg_rental_bond_insufficient) || (arg_not_rental_bond && arg_not_financial_protection && arg_not_entry_fee))\ntheorem candidate_tenancy_guarantee_qualifies_has_true_case : candidate_tenancy_guarantee_qualifies false false true true true = true := by decide\ntheorem candidate_tenancy_guarantee_qualifies_has_false_case : candidate_tenancy_guarantee_qualifies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

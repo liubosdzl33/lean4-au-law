@@ -111,6 +111,19 @@ DEPOSIT_JOBS = {
     "168": "When is reduced rent payable for a lost service?",
     "169": "When may a tribunal decide a disputed service charge?",
 }
+PREMIUM_JOBS = {
+    "170": "When is a rooming utility charge clause effective?",
+    "171": "When is a residential purchase requirement prohibited?",
+    "172": "When is a residential incentive amount prohibited?",
+    "173": "When is a residential breach-payment term void?",
+    "174": "When is a residential no-breach benefit immediately due?",
+    "175": "When is a moveable dwelling premium prohibited?",
+    "176": "When is a rooming purchase requirement prohibited?",
+    "177": "When is a rooming incentive amount prohibited?",
+    "178": "When is a rooming breach-payment term void?",
+    "179": "When is a rooming no-breach benefit immediately due?",
+    "180": "When does an undertaking qualify as a tenancy guarantee?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -134,6 +147,7 @@ def main() -> None:
     batch.add_argument("--refunds", action="store_true", help="use the bond-refund batch")
     batch.add_argument("--accounts", action="store_true", help="use the bond-account and enforcement batch")
     batch.add_argument("--deposits", action="store_true", help="use the deposits and outgoings batch")
+    batch.add_argument("--premiums", action="store_true", help="use the premiums and guarantees batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -146,9 +160,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

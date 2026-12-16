@@ -1,0 +1,551 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "04b84af969f551a3882f5efbb8a5c4a09fd767f28fef8a710047456836f2486f",
+  "lean_sha256": "b04f58d78288a6999d52916a987e77656a62992e46cba94a7508942fc89c5728",
+  "usage": {
+    "attempts": 28,
+    "missing_usage": 0,
+    "prompt_tokens": 18782,
+    "generated_tokens": 7206,
+    "model_elapsed_ms": 83384.87
+  },
+  "comparisons": [
+    {
+      "section": "170",
+      "status": "unreviewed",
+      "assumptions": "An approved appliance is used, the agreement requires payment and the utility is in scope. Document receipt is separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "171",
+      "status": "unreviewed",
+      "assumptions": "The proposer condition concerns acceptance. Cleaning occurs at tenancy end. A cleaning requirement, when present, specifies a particular supplier.",
+      "assignments": 128,
+      "differences": 80,
+      "counterexamples": [
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": false,
+            "complies_with_section_184f": false,
+            "does_not_require_buy_cleaning_fumigation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": false,
+            "complies_with_section_184f": false,
+            "does_not_require_buy_cleaning_fumigation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": false,
+            "complies_with_section_184f": true,
+            "does_not_require_buy_cleaning_fumigation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": false,
+            "complies_with_section_184f": true,
+            "does_not_require_buy_cleaning_fumigation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": true,
+            "complies_with_section_184f": false,
+            "does_not_require_buy_cleaning_fumigation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": true,
+            "complies_with_section_184f": false,
+            "does_not_require_buy_cleaning_fumigation": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": true,
+            "complies_with_section_184f": true,
+            "does_not_require_buy_cleaning_fumigation": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "proposer_requires_purchase": false,
+            "tenant_required_to_buy_from_lessor": false,
+            "requirement_about_service_charge": false,
+            "condition_of_pet_approval": false,
+            "requires_carpets_cleaned": true,
+            "complies_with_section_184f": true,
+            "does_not_require_buy_cleaning_fumigation": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "172",
+      "status": "unreviewed",
+      "assumptions": "The actor asks for or receives the amount and it is not rent, bond or another permitted amount.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement_entering": false,
+            "agreement_extending": false,
+            "agreement_continuing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_entering": false,
+            "agreement_extending": true,
+            "agreement_continuing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_entering": false,
+            "agreement_extending": true,
+            "agreement_continuing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_entering": true,
+            "agreement_extending": false,
+            "agreement_continuing": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_entering": true,
+            "agreement_extending": false,
+            "agreement_continuing": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agreement_entering": true,
+            "agreement_extending": true,
+            "agreement_continuing": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "173",
+      "status": "unreviewed",
+      "assumptions": "The terms operate on breach. Rent means remaining rent. No compliant reletting-cost term is involved.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": true,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "174",
+      "status": "unreviewed",
+      "assumptions": "No timely-rent-only exception applies. No breach describes the term's condition.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "175",
+      "status": "unreviewed",
+      "assumptions": "The premises are in a moveable dwelling park and the amount is required or accepted.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "premium_for_long_tenancy": false,
+            "no_benefit_as_tenant": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premium_for_long_tenancy": true,
+            "no_benefit_as_tenant": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "176",
+      "status": "unreviewed",
+      "assumptions": "Condition of residency means a purchase required for acceptance. Pet conditions satisfy section 256F and the supplier restriction. No personal-care service is involved.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "condition_of_residency": false,
+            "not_food_service": true,
+            "not_pet_approval_condition": true,
+            "not_utility_service": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "condition_of_residency": true,
+            "not_food_service": true,
+            "not_pet_approval_condition": true,
+            "not_utility_service": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "177",
+      "status": "unreviewed",
+      "assumptions": "The provider or agent asks for or receives the amount.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "178",
+      "status": "unreviewed",
+      "assumptions": "The terms operate on breach. Rent means remaining rent. No compliant reletting-cost term is involved.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": false,
+            "term_provides_liability_for_increased_rent": true,
+            "term_provides_liability_for_penalty": true,
+            "term_provides_liability_for_liquidated_damages": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "term_provides_liability_for_rent": true,
+            "term_provides_liability_for_increased_rent": false,
+            "term_provides_liability_for_penalty": false,
+            "term_provides_liability_for_liquidated_damages": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "179",
+      "status": "unreviewed",
+      "assumptions": "The term is subject to section 179 and is not solely a timely-rent term.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "180",
+      "status": "unreviewed",
+      "assumptions": "The undertaking is to the lessor for a stated maximum and the loss is caused by tenant breach.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "findings": {
+            "loss_or_expense_incurred": false,
+            "rental_bond_insufficient": false,
+            "not_rental_bond": true,
+            "not_financial_protection": true,
+            "not_entry_fee": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": false,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": true,
+            "not_financial_protection": true,
+            "not_entry_fee": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": false,
+            "not_rental_bond": true,
+            "not_financial_protection": true,
+            "not_entry_fee": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": false,
+            "not_financial_protection": false,
+            "not_entry_fee": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": false,
+            "not_financial_protection": false,
+            "not_entry_fee": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": false,
+            "not_financial_protection": true,
+            "not_entry_fee": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": false,
+            "not_financial_protection": true,
+            "not_entry_fee": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "loss_or_expense_incurred": true,
+            "rental_bond_insufficient": true,
+            "not_rental_bond": true,
+            "not_financial_protection": false,
+            "not_entry_fee": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ]
+}

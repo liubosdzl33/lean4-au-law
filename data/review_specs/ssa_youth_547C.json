@@ -1,0 +1,118 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "547C",
+  "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+  "provision_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "547C": {
+      "start": 0,
+      "end": 594,
+      "sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_limit_single_home",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "var": "homeowner"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) identifies the single homeowner base limit, subject to indexation.",
+      "passage_ids": [
+        "547C"
+      ]
+    },
+    {
+      "id": "ssa_youth_limit_single_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "not": {
+              "var": "homeowner"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (c) identifies the single non-homeowner base limit, subject to indexation.",
+      "passage_ids": [
+        "547C"
+      ]
+    },
+    {
+      "id": "ssa_youth_limit_couple_home",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_of_couple"
+          },
+          {
+            "var": "homeowner"
+          }
+        ]
+      },
+      "review_note": "Paragraph (d) identifies the member-of-couple homeowner base limit, subject to indexation.",
+      "passage_ids": [
+        "547C"
+      ]
+    },
+    {
+      "id": "ssa_youth_limit_couple_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_of_couple"
+          },
+          {
+            "not": {
+              "var": "homeowner"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (e) identifies the member-of-couple non-homeowner base limit, subject to indexation.",
+      "passage_ids": [
+        "547C"
+      ]
+    }
+  ]
+}

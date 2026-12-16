@@ -1,0 +1,100 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "553",
+  "provision_key": "v3:faeb5de8e8d51381d79f397ed65c86bd8ac1df1a8328617320f67ed57b480e94",
+  "provision_sha256": "5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "553(2)": {
+      "start": 186,
+      "end": 657,
+      "sha256": "f4b5282853b2ea8ba193d638ff269d1fd64f3ec6b346f70c2a6e818874c3d5d6"
+    },
+    "553(1)": {
+      "start": 36,
+      "end": 186,
+      "sha256": "a6bdb4bcf89239039a937fd4891e4b06ff4841c4592adcd5ce81e4797fe2f675"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_employment_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subject_to_employment_related_exclusion"
+      ],
+      "formula": {
+        "var": "subject_to_employment_related_exclusion"
+      },
+      "review_note": "Subsection (1) bars payment while the employment-related exclusion applies.",
+      "passage_ids": [
+        "553(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_employment_nonstudent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "full_time_study",
+        "new_apprentice",
+        "one_or_more_553a_to_553c_apply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "full_time_study"
+            }
+          },
+          {
+            "not": {
+              "var": "new_apprentice"
+            }
+          },
+          {
+            "var": "one_or_more_553a_to_553c_apply"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(a) applies any of sections 553A–553C for a person outside study and apprenticeship.",
+      "passage_ids": [
+        "553(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_employment_student",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "full_time_study",
+        "new_apprentice",
+        "section_553c_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "new_apprentice"
+              }
+            ]
+          },
+          {
+            "var": "section_553c_applies"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(b) applies section 553C to full-time students or new apprentices.",
+      "passage_ids": [
+        "553(2)"
+      ]
+    }
+  ]
+}

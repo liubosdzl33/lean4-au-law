@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e1a67ddd47a5fd7b1bb5cf258ea7a1645194a4d8a00bd1be0efbb0eb328afc39",
+  "scenarios_sha256": "d8dcd3fae521e33842a7de542ad5599430dad7da62ece01e78e0b1fd8d8106c2",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -9006,6 +9006,88 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "70-90",
           "sha256": "e6e7da15f9fbe8844fdb3fba304c63747fce085f0923504244cef2dfd4ce62f8"
+        }
+      ]
+    },
+    {
+      "id": "youth-work-hours",
+      "interpretation": "The 540(2)(a) pathway excludes full-time paid work of at least 35 hours per week.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_work_plan",
+          "source_key": "social-security-act-1991",
+          "provision": "540",
+          "sha256": "1c61476b975cb0867fb64f1b166d77b092feab6345c1b51c823b76ea03123307"
+        }
+      ]
+    },
+    {
+      "id": "youth-nil-rate-exception",
+      "interpretation": "The listed sole reasons for a nil rate exclude the 547(1) bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_nil_bar",
+          "source_key": "social-security-act-1991",
+          "provision": "547",
+          "sha256": "ed0697a02bcc9ae641ebffa432beabd76e2948d07ab22593d75b5671722b62c4"
+        }
+      ]
+    },
+    {
+      "id": "youth-assets-excluded",
+      "interpretation": "Section 547A does not bar a person excluded from the assets test.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_assets_bar",
+          "source_key": "social-security-act-1991",
+          "provision": "547A",
+          "sha256": "a913d6bd514b705e9ca65ccb7b5e35f4d33e718027a801ac028f61482e74ed69"
+        }
+      ]
+    },
+    {
+      "id": "youth-employment-routes",
+      "interpretation": "Section 553(2) uses distinct study or apprenticeship routes for the same period.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_employment_nonstudent",
+          "source_key": "social-security-act-1991",
+          "provision": "553",
+          "sha256": "ee1f35e3741df8d14eac88c59991df0b072a38916c2647f089513ed8f38d23ca"
+        },
+        {
+          "id": "ssa_youth_employment_student",
+          "source_key": "social-security-act-1991",
+          "provision": "553",
+          "sha256": "a83a38ee9047abbc063888df7988ac61ce33a5c9d5dea924abcf23cec6366494"
         }
       ]
     }

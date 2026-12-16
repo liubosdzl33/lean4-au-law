@@ -1,0 +1,61 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "542",
+  "provision_key": "v3:5570f9dc8b35be437fec8eedadbd591a51d7aa857f5ebee427d401d17b583a15",
+  "provision_sha256": "3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "542": {
+      "start": 0,
+      "end": 809,
+      "sha256": "3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_study_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "temporary_incapacity_exemption",
+        "pre_or_post_natal_exemption",
+        "death_of_partner_exemption",
+        "domestic_violence_or_special_family_exemption",
+        "disabled_children_or_other_family_exemption",
+        "training_camp_exemption",
+        "special_circumstances_exemption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporary_incapacity_exemption"
+          },
+          {
+            "var": "pre_or_post_natal_exemption"
+          },
+          {
+            "var": "death_of_partner_exemption"
+          },
+          {
+            "var": "domestic_violence_or_special_family_exemption"
+          },
+          {
+            "var": "disabled_children_or_other_family_exemption"
+          },
+          {
+            "var": "training_camp_exemption"
+          },
+          {
+            "var": "special_circumstances_exemption"
+          }
+        ]
+      },
+      "review_note": "Section 542 lists the alternative full-time-study exemptions, each subject to its own provision and throughout-period requirement.",
+      "passage_ids": [
+        "542"
+      ]
+    }
+  ]
+}

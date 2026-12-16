@@ -117581,6 +117581,1314 @@
       "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (10)"
+    },
+    {
+      "id": "ssa_youth_general_study",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes the full-time-study route, subject to the Subdivision.",
+      "boolean_inputs": [
+        "full_time_study_throughout",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "full_time_study_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540",
+      "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_general_exempt_study",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1)(a)(ii) includes an exemption plus the Secretary’s otherwise-study finding.",
+      "boolean_inputs": [
+        "study_exempt_throughout",
+        "secretary_satisfied_would_study",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "study_exempt_throughout"
+          },
+          {
+            "var": "secretary_satisfied_would_study"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540",
+      "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_general_work",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1)(a)(iii) uses the work pathway in subsection (2).",
+      "boolean_inputs": [
+        "section_540_2_satisfied",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_540_2_satisfied"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540",
+      "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_work_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a) requires the plan, willingness finding and absence of full-time paid work of at least 35 hours.",
+      "boolean_inputs": [
+        "employment_pathway_plan_requirements_satisfied",
+        "employment_secretary_satisfied_willing_suitable_paid_work",
+        "full_time_paid_work_at_least_35_hours_weekly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_pathway_plan_requirements_satisfied"
+          },
+          {
+            "var": "employment_secretary_satisfied_willing_suitable_paid_work"
+          },
+          {
+            "not": {
+              "var": "full_time_paid_work_at_least_35_hours_weekly"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540",
+      "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_work_plan_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(b) provides the alternative plan-exemption route and the same hours condition.",
+      "boolean_inputs": [
+        "not_required_to_satisfy_plan_requirements_under_admin_act",
+        "employment_secretary_satisfied_otherwise_willing_suitable_paid_work",
+        "full_time_paid_work_at_least_35_hours_weekly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_required_to_satisfy_plan_requirements_under_admin_act"
+          },
+          {
+            "var": "employment_secretary_satisfied_otherwise_willing_suitable_paid_work"
+          },
+          {
+            "not": {
+              "var": "full_time_paid_work_at_least_35_hours_weekly"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540",
+      "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+      "extractor_version": 5,
+      "excerpt_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_dsp_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires age, pending DSP claim, medical finding, residence and a subsection (2) condition.",
+      "boolean_inputs": [
+        "youth_age_throughout",
+        "dsp_claim_made_by_start_and_not_determined_before_end",
+        "secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout",
+        "residency_requirements_satisfied_throughout",
+        "one_condition_in_540a_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "var": "dsp_claim_made_by_start_and_not_determined_before_end"
+          },
+          {
+            "var": "secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout"
+          },
+          {
+            "var": "residency_requirements_satisfied_throughout"
+          },
+          {
+            "var": "one_condition_in_540a_2"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540A",
+      "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_dsp_onset_resident",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) supplies the residence-at-onset condition.",
+      "boolean_inputs": [
+        "australian_resident_at_onset_of_significant_effect"
+      ],
+      "formula": {
+        "var": "australian_resident_at_onset_of_significant_effect"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540A",
+      "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_dsp_residence_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) supplies the ten-year or qualifying-exemption condition.",
+      "boolean_inputs": [
+        "ten_years_qualifying_residence_at_start",
+        "qualifying_residence_exemption_at_start"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ten_years_qualifying_residence_at_start"
+          },
+          {
+            "var": "qualifying_residence_exemption_at_start"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540A",
+      "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_dsp_dependent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(c) supplies the dependent-child condition.",
+      "boolean_inputs": [
+        "born_outside_australia",
+        "not_resident_but_dependent_child_of_resident_at_onset",
+        "became_resident_while_dependent_child_of_resident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "born_outside_australia"
+          },
+          {
+            "var": "not_resident_but_dependent_child_of_resident_at_onset"
+          },
+          {
+            "var": "became_resident_while_dependent_child_of_resident"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540A",
+      "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+      "extractor_version": 5,
+      "excerpt_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_apprentice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 540AA provides the new-apprentice qualification route subject to the Subdivision.",
+      "boolean_inputs": [
+        "new_apprentice_throughout",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "new_apprentice_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AA",
+      "provision_key": "v3:1536c7480c8caf4547b7628f8278c8425d3f987209b971ca342f76973bcda298",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AA Qualification for youth allowance—new apprentices"
+    },
+    {
+      "id": "ssa_youth_medical_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) specifies the medical claimant route, with period boundaries in (2) and (3).",
+      "boolean_inputs": [
+        "secretary_satisfied_unemployed_throughout",
+        "youth_age_throughout",
+        "claim_made_or_deemed",
+        "secretary_satisfied_likely_permanent_condition_preventing_full_time_work",
+        "secretary_satisfied_unreasonable_to_require_plan_until_assessment",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_satisfied_unemployed_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "var": "claim_made_or_deemed"
+          },
+          {
+            "var": "secretary_satisfied_likely_permanent_condition_preventing_full_time_work"
+          },
+          {
+            "var": "secretary_satisfied_unreasonable_to_require_plan_until_assessment"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_medical_start_awareness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) starts the period when the Secretary becomes aware if already receiving allowance.",
+      "boolean_inputs": [
+        "receiving_youth_allowance_when_secretary_becomes_aware"
+      ],
+      "formula": {
+        "var": "receiving_youth_allowance_when_secretary_becomes_aware"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_medical_start_claim",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) starts the period at the actual or deemed claim in other cases.",
+      "boolean_inputs": [
+        "receiving_youth_allowance_when_secretary_becomes_aware"
+      ],
+      "formula": {
+        "not": {
+          "var": "receiving_youth_allowance_when_secretary_becomes_aware"
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_medical_end_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(a) ends the period on the day of failure to comply with the requirement to enter the plan.",
+      "boolean_inputs": [
+        "failed_to_enter_required_youth_pathway_plan"
+      ],
+      "formula": {
+        "var": "failed_to_enter_required_youth_pathway_plan"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (3)"
+    },
+    {
+      "id": "ssa_youth_medical_end_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(b) ends the period on entering the plan in other cases.",
+      "boolean_inputs": [
+        "failed_to_enter_required_youth_pathway_plan",
+        "entered_youth_pathway_plan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "failed_to_enter_required_youth_pathway_plan"
+            }
+          },
+          {
+            "var": "entered_youth_pathway_plan"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (3)"
+    },
+    {
+      "id": "ssa_youth_medical_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (4)–(5) permit treating the person as unemployed for suitable paid work or other activity, subject to excluded kinds.",
+      "boolean_inputs": [
+        "otherwise_not_unemployed_due_to_work_or_activity",
+        "paid_work_suitable_in_secretary_opinion",
+        "other_activity",
+        "secretary_satisfied_activity_should_be_disregarded",
+        "activity_kind_excluded_by_6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_not_unemployed_due_to_work_or_activity"
+          },
+          {
+            "or": [
+              {
+                "var": "paid_work_suitable_in_secretary_opinion"
+              },
+              {
+                "var": "other_activity"
+              }
+            ]
+          },
+          {
+            "var": "secretary_satisfied_activity_should_be_disregarded"
+          },
+          {
+            "not": {
+              "var": "activity_kind_excluded_by_6"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (4)"
+    },
+    {
+      "id": "ssa_youth_medical_excluded_activity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) excludes activity of a kind determined under subsection (6).",
+      "boolean_inputs": [
+        "activity_kind_excluded_by_6"
+      ],
+      "formula": {
+        "var": "activity_kind_excluded_by_6"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540AB",
+      "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (5)"
+    },
+    {
+      "id": "ssa_youth_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 540B deems qualification for the whole 14-day period when the stated transfer conditions hold.",
+      "boolean_inputs": [
+        "received_social_security_pension",
+        "claim_within_14_days_after_last_instalment",
+        "qualified_after_first_day_within_14_day_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_social_security_pension"
+          },
+          {
+            "var": "claim_within_14_days_after_last_instalment"
+          },
+          {
+            "var": "qualified_after_first_day_within_14_day_period"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540B",
+      "provision_key": "v3:ac571becf82fbca05664fa816d339957c3410656eb5cce79042129e45dbddcae",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540B Qualification for youth allowance—transferee from social security pension"
+    },
+    {
+      "id": "ssa_youth_age_continuation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 540C continues qualification until the payment period ends in the specified age case.",
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "would_cease_due_to_maximum_age",
+        "age_day_in_payment_period",
+        "age_day_last_day_of_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receiving_youth_allowance"
+          },
+          {
+            "var": "would_cease_due_to_maximum_age"
+          },
+          {
+            "var": "age_day_in_payment_period"
+          },
+          {
+            "not": {
+              "var": "age_day_last_day_of_period"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540C",
+      "provision_key": "v3:1a0796bb0d873a9665df6b748739453cb3dd184b1bd1659eb7fde00020f9f0e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540C Qualification for youth allowance may continue to end of payment period"
+    },
+    {
+      "id": "ssa_youth_study_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 542 lists the alternative full-time-study exemptions, each subject to its own provision and throughout-period requirement.",
+      "boolean_inputs": [
+        "temporary_incapacity_exemption",
+        "pre_or_post_natal_exemption",
+        "death_of_partner_exemption",
+        "domestic_violence_or_special_family_exemption",
+        "disabled_children_or_other_family_exemption",
+        "training_camp_exemption",
+        "special_circumstances_exemption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporary_incapacity_exemption"
+          },
+          {
+            "var": "pre_or_post_natal_exemption"
+          },
+          {
+            "var": "death_of_partner_exemption"
+          },
+          {
+            "var": "domestic_violence_or_special_family_exemption"
+          },
+          {
+            "var": "disabled_children_or_other_family_exemption"
+          },
+          {
+            "var": "training_camp_exemption"
+          },
+          {
+            "var": "special_circumstances_exemption"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "542",
+      "provision_key": "v3:5570f9dc8b35be437fec8eedadbd591a51d7aa857f5ebee427d401d17b583a15",
+      "extractor_version": 5,
+      "excerpt_sha256": "3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision C — Exemptions from undertaking full ‑ time study / section 542 Situations in which a person is exempt from undertaking full ‑ time study"
+    },
+    {
+      "id": "ssa_youth_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 543 requires the minimum age and non-attainment of the maximum as determined under 543A and 543B.",
+      "boolean_inputs": [
+        "minimum_youth_age_attained",
+        "maximum_youth_age_attained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minimum_youth_age_attained"
+          },
+          {
+            "not": {
+              "var": "maximum_youth_age_attained"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543",
+      "provision_key": "v3:d9b0d7745a63416a6680443c166f2d758b625e7497918b8605e05e4183b5ace5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543 Youth allowance age"
+    },
+    {
+      "id": "ssa_youth_maximum_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) gives the maximum-age routes subject to subsection (2).",
+      "boolean_inputs": [
+        "full_time_study",
+        "age_at_least_22",
+        "course_less_than_12_months",
+        "receiving_jobseeker_immediately_before_course",
+        "age_at_least_25",
+        "new_apprentice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "full_time_study"
+                }
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "course_less_than_12_months"
+              },
+              {
+                "var": "receiving_jobseeker_immediately_before_course"
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "age_at_least_25"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "new_apprentice"
+                }
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "new_apprentice"
+              },
+              {
+                "var": "age_at_least_25"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543B",
+      "provision_key": "v3:3197adacd41036ae3aea3278cd127cd85889da853004dc5aad133aa57183c928",
+      "extractor_version": 5,
+      "excerpt_sha256": "30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543B Maximum age for youth allowance / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_maximum_age_continued",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) deems the maximum age not attained for the specified continuing study or apprenticeship.",
+      "boolean_inputs": [
+        "age_at_least_25",
+        "receiving_youth_allowance_immediately_before_25",
+        "full_time_study",
+        "course_commenced_before_25",
+        "new_apprentice",
+        "apprenticeship_started_before_25"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "age_at_least_25"
+          },
+          {
+            "var": "receiving_youth_allowance_immediately_before_25"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "full_time_study"
+                  },
+                  {
+                    "var": "course_commenced_before_25"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "new_apprentice"
+                  },
+                  {
+                    "var": "apprenticeship_started_before_25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543B",
+      "provision_key": "v3:3197adacd41036ae3aea3278cd127cd85889da853004dc5aad133aa57183c928",
+      "extractor_version": 5,
+      "excerpt_sha256": "30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543B Maximum age for youth allowance / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_nil_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1)–(2) bar payment at nil rate except where the nil rate is merely due to the listed causes.",
+      "boolean_inputs": [
+        "rate_would_be_nil",
+        "nil_merely_due_to_915a_election",
+        "nil_merely_due_to_advance_pharmaceutical_allowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rate_would_be_nil"
+          },
+          {
+            "not": {
+              "var": "nil_merely_due_to_915a_election"
+            }
+          },
+          {
+            "not": {
+              "var": "nil_merely_due_to_advance_pharmaceutical_allowance"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547",
+      "provision_key": "v3:a88c923631ad6129d1776311fd62742553182efe27220c0db581190a3d9e4c80",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3a124b2893236865cab64dedc6ec989e23f905987f5b9b4aa86d000dd877325",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision A — Situations in which allowance not payable (general) / section 547 Youth allowance not payable if allowance rate nil / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_assets_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 547A bars payment only if the test applies and the asset value exceeds the limit.",
+      "boolean_inputs": [
+        "excluded_from_youth_assets_test",
+        "assets_value_more_than_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "excluded_from_youth_assets_test"
+            }
+          },
+          {
+            "var": "assets_value_more_than_limit"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547A",
+      "provision_key": "v3:bf1f7c49b322019472389589061ab9f179df5a8929e9cd7728998724583f2412",
+      "extractor_version": 5,
+      "excerpt_sha256": "7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547A Allowance not payable if assets value limit exceeded"
+    },
+    {
+      "id": "ssa_youth_assets_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 547B excludes a person who is not independent from the youth allowance assets test.",
+      "boolean_inputs": [
+        "person_is_independent"
+      ],
+      "formula": {
+        "not": {
+          "var": "person_is_independent"
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547B",
+      "provision_key": "v3:a74a49bc99e8ed7467c6418fa049e2ee203adb788a0600e864d26defcf42ac80",
+      "extractor_version": 5,
+      "excerpt_sha256": "6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547B Who is excluded from application of assets test?"
+    },
+    {
+      "id": "ssa_youth_limit_single_home",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (b) identifies the single homeowner base limit, subject to indexation.",
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "var": "homeowner"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547C",
+      "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit"
+    },
+    {
+      "id": "ssa_youth_limit_single_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (c) identifies the single non-homeowner base limit, subject to indexation.",
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "not": {
+              "var": "homeowner"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547C",
+      "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit"
+    },
+    {
+      "id": "ssa_youth_limit_couple_home",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (d) identifies the member-of-couple homeowner base limit, subject to indexation.",
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_of_couple"
+          },
+          {
+            "var": "homeowner"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547C",
+      "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit"
+    },
+    {
+      "id": "ssa_youth_limit_couple_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (e) identifies the member-of-couple non-homeowner base limit, subject to indexation.",
+      "boolean_inputs": [
+        "member_of_couple",
+        "homeowner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member_of_couple"
+          },
+          {
+            "not": {
+              "var": "homeowner"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547C",
+      "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit"
+    },
+    {
+      "id": "ssa_youth_partner_assets",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 547D adds the partner’s assets for a member of a couple.",
+      "boolean_inputs": [
+        "member_of_couple"
+      ],
+      "formula": {
+        "var": "member_of_couple"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "547D",
+      "provision_key": "v3:703b8a3da8c3b3e10c5f5f9a1aa88b70ad173004d0d3d46415c13f1ec4e92ac7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547D Value of person’s assets to include value of assets of partner in certain circumstances"
+    },
+    {
+      "id": "ssa_youth_multiple_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) specifies alternative multiple-entitlement exclusions.",
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "other_listed_payment_becomes_payable",
+        "payment_under_552a_scheme_made_or_may_be_made",
+        "assurance_of_support_applies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "receiving_youth_allowance"
+              },
+              {
+                "var": "other_listed_payment_becomes_payable"
+              }
+            ]
+          },
+          {
+            "var": "payment_under_552a_scheme_made_or_may_be_made"
+          },
+          {
+            "var": "assurance_of_support_applies"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "552",
+      "provision_key": "v3:3ac41da9fc7d68c407c72bba6282e36c2bd3643a19b4d57267dbac5ab1e44606",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_multiple_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) makes youth allowance not payable while the exclusion applies.",
+      "boolean_inputs": [
+        "subject_to_multiple_entitlement_exclusion"
+      ],
+      "formula": {
+        "var": "subject_to_multiple_entitlement_exclusion"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "552",
+      "provision_key": "v3:3ac41da9fc7d68c407c72bba6282e36c2bd3643a19b4d57267dbac5ab1e44606",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) excludes the specified MRCA weekly or lump-sum recipients.",
+      "boolean_inputs": [
+        "armed_services_widow_or_widower",
+        "receiving_mrca_234_1_b_weekly_amount",
+        "received_mrca_236_5_lump_sum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armed_services_widow_or_widower"
+          },
+          {
+            "or": [
+              {
+                "var": "receiving_mrca_234_1_b_weekly_amount"
+              },
+              {
+                "var": "received_mrca_236_5_lump_sum"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "552",
+      "provision_key": "v3:3ac41da9fc7d68c407c72bba6282e36c2bd3643a19b4d57267dbac5ab1e44606",
+      "extractor_version": 5,
+      "excerpt_sha256": "ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (3)"
+    },
+    {
+      "id": "ssa_youth_employment_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) bars payment while the employment-related exclusion applies.",
+      "boolean_inputs": [
+        "subject_to_employment_related_exclusion"
+      ],
+      "formula": {
+        "var": "subject_to_employment_related_exclusion"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "553",
+      "provision_key": "v3:faeb5de8e8d51381d79f397ed65c86bd8ac1df1a8328617320f67ed57b480e94",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_employment_nonstudent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) applies any of sections 553A–553C for a person outside study and apprenticeship.",
+      "boolean_inputs": [
+        "full_time_study",
+        "new_apprentice",
+        "one_or_more_553a_to_553c_apply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "full_time_study"
+            }
+          },
+          {
+            "not": {
+              "var": "new_apprentice"
+            }
+          },
+          {
+            "var": "one_or_more_553a_to_553c_apply"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "553",
+      "provision_key": "v3:faeb5de8e8d51381d79f397ed65c86bd8ac1df1a8328617320f67ed57b480e94",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_employment_student",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) applies section 553C to full-time students or new apprentices.",
+      "boolean_inputs": [
+        "full_time_study",
+        "new_apprentice",
+        "section_553c_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "new_apprentice"
+              }
+            ]
+          },
+          {
+            "var": "section_553c_applies"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "553",
+      "provision_key": "v3:faeb5de8e8d51381d79f397ed65c86bd8ac1df1a8328617320f67ed57b480e94",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_covid_historical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 540BA applies only to the specified 2021 period and requires the Secretary’s findings about leave and circumstances.",
+      "boolean_inputs": [
+        "period_between_1_april_and_30_june_2021",
+        "secretary_satisfied_covid_quarantine_or_caring_throughout",
+        "secretary_satisfied_hours_reduced_due_to_circumstance",
+        "activity_condition_satisfied",
+        "leave_condition_satisfied",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "period_between_1_april_and_30_june_2021"
+          },
+          {
+            "var": "secretary_satisfied_covid_quarantine_or_caring_throughout"
+          },
+          {
+            "var": "secretary_satisfied_hours_reduced_due_to_circumstance"
+          },
+          {
+            "var": "activity_condition_satisfied"
+          },
+          {
+            "var": "leave_condition_satisfied"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540BA",
+      "provision_key": "v3:73502bb1bc67600aec6a6d505c2380f8fb6fc10baf66e0ff6a3114cef8f5e82f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus"
+    },
+    {
+      "id": "ssa_youth_covid_activity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (c) requires the activity test throughout or an exemption from it.",
+      "boolean_inputs": [
+        "activity_test_satisfied_throughout",
+        "activity_test_not_required"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "activity_test_satisfied_throughout"
+          },
+          {
+            "var": "activity_test_not_required"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540BA",
+      "provision_key": "v3:73502bb1bc67600aec6a6d505c2380f8fb6fc10baf66e0ff6a3114cef8f5e82f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus"
+    },
+    {
+      "id": "ssa_youth_covid_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (d) specifies alternative leave-payment findings.",
+      "boolean_inputs": [
+        "no_leave_entitlement",
+        "reasonable_steps_to_access_leave",
+        "leave_reduced_due_to_covid",
+        "leave_less_than_youth_allowance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "no_leave_entitlement"
+          },
+          {
+            "var": "reasonable_steps_to_access_leave"
+          },
+          {
+            "var": "leave_reduced_due_to_covid"
+          },
+          {
+            "var": "leave_less_than_youth_allowance"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "540BA",
+      "provision_key": "v3:73502bb1bc67600aec6a6d505c2380f8fb6fc10baf66e0ff6a3114cef8f5e82f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus"
     }
   ]
 }

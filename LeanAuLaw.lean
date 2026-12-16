@@ -25,6 +25,7 @@ import LeanAuLaw.Commonwealth.AbnWithholding
 import LeanAuLaw.Commonwealth.ForeignWithholding
 import LeanAuLaw.Commonwealth.BankingAuthority
 import LeanAuLaw.Commonwealth.TradingStock
+import LeanAuLaw.Commonwealth.YouthAllowance
 import LeanAuLaw.Commonwealth.CompanyExecution
 import LeanAuLaw.Commonwealth.FairWork
 import LeanAuLaw.Commonwealth.MaximumWeeklyHours

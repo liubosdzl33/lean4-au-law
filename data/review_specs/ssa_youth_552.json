@@ -1,0 +1,109 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "552",
+  "provision_key": "v3:3ac41da9fc7d68c407c72bba6282e36c2bd3643a19b4d57267dbac5ab1e44606",
+  "provision_sha256": "ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "552(3)": {
+      "start": 688,
+      "end": 1182,
+      "sha256": "257c1e5dfe3f3663f6dcb02216da23ac084465ba51030de0b91d3c601d5d26df"
+    },
+    "552(2)": {
+      "start": 185,
+      "end": 688,
+      "sha256": "c956c3b3e63a0198b1349a510e56e21dc5fe77540b293d6944d3cedf34d129f4"
+    },
+    "552(1)": {
+      "start": 36,
+      "end": 185,
+      "sha256": "7480c36f4ebc0b389ce7c122fa45708e0dd25c6f9fa1873e8b2f42d7077ded4c"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_multiple_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "other_listed_payment_becomes_payable",
+        "payment_under_552a_scheme_made_or_may_be_made",
+        "assurance_of_support_applies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "receiving_youth_allowance"
+              },
+              {
+                "var": "other_listed_payment_becomes_payable"
+              }
+            ]
+          },
+          {
+            "var": "payment_under_552a_scheme_made_or_may_be_made"
+          },
+          {
+            "var": "assurance_of_support_applies"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) specifies alternative multiple-entitlement exclusions.",
+      "passage_ids": [
+        "552(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_multiple_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subject_to_multiple_entitlement_exclusion"
+      ],
+      "formula": {
+        "var": "subject_to_multiple_entitlement_exclusion"
+      },
+      "review_note": "Subsection (1) makes youth allowance not payable while the exclusion applies.",
+      "passage_ids": [
+        "552(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "armed_services_widow_or_widower",
+        "receiving_mrca_234_1_b_weekly_amount",
+        "received_mrca_236_5_lump_sum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armed_services_widow_or_widower"
+          },
+          {
+            "or": [
+              {
+                "var": "receiving_mrca_234_1_b_weekly_amount"
+              },
+              {
+                "var": "received_mrca_236_5_lump_sum"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) excludes the specified MRCA weekly or lump-sum recipients.",
+      "passage_ids": [
+        "552(3)"
+      ]
+    }
+  ]
+}

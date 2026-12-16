@@ -1,0 +1,123 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540A",
+  "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+  "provision_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540A(2)": {
+      "start": 861,
+      "end": 1849,
+      "sha256": "b38fcf7eab44e476907879a12c8c577bcfe4a4a0122446a31a425cd24d2c1505"
+    },
+    "540A(1)": {
+      "start": 93,
+      "end": 861,
+      "sha256": "9443cc1dee3cab03cc04bf7c513c86d3269e287bf05f27e89e69524e13d74946"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_dsp_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "youth_age_throughout",
+        "dsp_claim_made_by_start_and_not_determined_before_end",
+        "secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout",
+        "residency_requirements_satisfied_throughout",
+        "one_condition_in_540a_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "var": "dsp_claim_made_by_start_and_not_determined_before_end"
+          },
+          {
+            "var": "secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout"
+          },
+          {
+            "var": "residency_requirements_satisfied_throughout"
+          },
+          {
+            "var": "one_condition_in_540a_2"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires age, pending DSP claim, medical finding, residence and a subsection (2) condition.",
+      "passage_ids": [
+        "540A(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_dsp_onset_resident",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "australian_resident_at_onset_of_significant_effect"
+      ],
+      "formula": {
+        "var": "australian_resident_at_onset_of_significant_effect"
+      },
+      "review_note": "Paragraph (2)(a) supplies the residence-at-onset condition.",
+      "passage_ids": [
+        "540A(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_dsp_residence_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ten_years_qualifying_residence_at_start",
+        "qualifying_residence_exemption_at_start"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ten_years_qualifying_residence_at_start"
+          },
+          {
+            "var": "qualifying_residence_exemption_at_start"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(b) supplies the ten-year or qualifying-exemption condition.",
+      "passage_ids": [
+        "540A(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_dsp_dependent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "born_outside_australia",
+        "not_resident_but_dependent_child_of_resident_at_onset",
+        "became_resident_while_dependent_child_of_resident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "born_outside_australia"
+          },
+          {
+            "var": "not_resident_but_dependent_child_of_resident_at_onset"
+          },
+          {
+            "var": "became_resident_while_dependent_child_of_resident"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(c) supplies the dependent-child condition.",
+      "passage_ids": [
+        "540A(2)"
+      ]
+    }
+  ]
+}

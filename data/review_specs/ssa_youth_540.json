@@ -1,0 +1,190 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540",
+  "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+  "provision_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540(2)": {
+      "start": 952,
+      "end": 2330,
+      "sha256": "d59ceb98b5356fa6238cd4f026edf4dd9138ea1769cf1d08ab5256d9d5394564"
+    },
+    "540(1)": {
+      "start": 51,
+      "end": 952,
+      "sha256": "65a047988ca4d8d5790d7b52075c7889a3f1212178aad37119eb743f6e51547b"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_general_study",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "full_time_study_throughout",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "full_time_study_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes the full-time-study route, subject to the Subdivision.",
+      "passage_ids": [
+        "540(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_general_exempt_study",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "study_exempt_throughout",
+        "secretary_satisfied_would_study",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "study_exempt_throughout"
+          },
+          {
+            "var": "secretary_satisfied_would_study"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1)(a)(ii) includes an exemption plus the Secretary’s otherwise-study finding.",
+      "passage_ids": [
+        "540(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_general_work",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section_540_2_satisfied",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_540_2_satisfied"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1)(a)(iii) uses the work pathway in subsection (2).",
+      "passage_ids": [
+        "540(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_work_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employment_pathway_plan_requirements_satisfied",
+        "employment_secretary_satisfied_willing_suitable_paid_work",
+        "full_time_paid_work_at_least_35_hours_weekly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_pathway_plan_requirements_satisfied"
+          },
+          {
+            "var": "employment_secretary_satisfied_willing_suitable_paid_work"
+          },
+          {
+            "not": {
+              "var": "full_time_paid_work_at_least_35_hours_weekly"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a) requires the plan, willingness finding and absence of full-time paid work of at least 35 hours.",
+      "passage_ids": [
+        "540(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_work_plan_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "not_required_to_satisfy_plan_requirements_under_admin_act",
+        "employment_secretary_satisfied_otherwise_willing_suitable_paid_work",
+        "full_time_paid_work_at_least_35_hours_weekly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_required_to_satisfy_plan_requirements_under_admin_act"
+          },
+          {
+            "var": "employment_secretary_satisfied_otherwise_willing_suitable_paid_work"
+          },
+          {
+            "not": {
+              "var": "full_time_paid_work_at_least_35_hours_weekly"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(b) provides the alternative plan-exemption route and the same hours condition.",
+      "passage_ids": [
+        "540(2)"
+      ]
+    }
+  ]
+}

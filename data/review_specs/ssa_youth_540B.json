@@ -1,0 +1,45 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540B",
+  "provision_key": "v3:ac571becf82fbca05664fa816d339957c3410656eb5cce79042129e45dbddcae",
+  "provision_sha256": "ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540B": {
+      "start": 0,
+      "end": 503,
+      "sha256": "ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "received_social_security_pension",
+        "claim_within_14_days_after_last_instalment",
+        "qualified_after_first_day_within_14_day_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_social_security_pension"
+          },
+          {
+            "var": "claim_within_14_days_after_last_instalment"
+          },
+          {
+            "var": "qualified_after_first_day_within_14_day_period"
+          }
+        ]
+      },
+      "review_note": "Section 540B deems qualification for the whole 14-day period when the stated transfer conditions hold.",
+      "passage_ids": [
+        "540B"
+      ]
+    }
+  ]
+}

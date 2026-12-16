@@ -1,0 +1,43 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "543",
+  "provision_key": "v3:d9b0d7745a63416a6680443c166f2d758b625e7497918b8605e05e4183b5ace5",
+  "provision_sha256": "2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "543": {
+      "start": 0,
+      "end": 262,
+      "sha256": "2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "minimum_youth_age_attained",
+        "maximum_youth_age_attained"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minimum_youth_age_attained"
+          },
+          {
+            "not": {
+              "var": "maximum_youth_age_attained"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 543 requires the minimum age and non-attainment of the maximum as determined under 543A and 543B.",
+      "passage_ids": [
+        "543"
+      ]
+    }
+  ]
+}

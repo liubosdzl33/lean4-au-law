@@ -1,0 +1,35 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "547B",
+  "provision_key": "v3:a74a49bc99e8ed7467c6418fa049e2ee203adb788a0600e864d26defcf42ac80",
+  "provision_sha256": "6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "547B": {
+      "start": 0,
+      "end": 164,
+      "sha256": "6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_assets_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "person_is_independent"
+      ],
+      "formula": {
+        "not": {
+          "var": "person_is_independent"
+        }
+      },
+      "review_note": "Section 547B excludes a person who is not independent from the youth allowance assets test.",
+      "passage_ids": [
+        "547B"
+      ]
+    }
+  ]
+}

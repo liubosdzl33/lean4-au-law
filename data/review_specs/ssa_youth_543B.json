@@ -1,0 +1,155 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "543B",
+  "provision_key": "v3:3197adacd41036ae3aea3278cd127cd85889da853004dc5aad133aa57183c928",
+  "provision_sha256": "30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "543B(2)": {
+      "start": 758,
+      "end": 1168,
+      "sha256": "547e0d37692eb9566f7ca5ae7f0d661c012db6273292e4824e83f56cf5278421"
+    },
+    "543B(1)": {
+      "start": 45,
+      "end": 758,
+      "sha256": "0b9551cc7715fc08dbae0bc058bfd4f42a95134de9dfdc4c839a8bcf1982c8ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_maximum_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "full_time_study",
+        "age_at_least_22",
+        "course_less_than_12_months",
+        "receiving_jobseeker_immediately_before_course",
+        "age_at_least_25",
+        "new_apprentice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "full_time_study"
+                }
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "course_less_than_12_months"
+              },
+              {
+                "var": "receiving_jobseeker_immediately_before_course"
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "full_time_study"
+              },
+              {
+                "var": "age_at_least_25"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "new_apprentice"
+                }
+              },
+              {
+                "var": "age_at_least_22"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "new_apprentice"
+              },
+              {
+                "var": "age_at_least_25"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) gives the maximum-age routes subject to subsection (2).",
+      "passage_ids": [
+        "543B(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_maximum_age_continued",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "age_at_least_25",
+        "receiving_youth_allowance_immediately_before_25",
+        "full_time_study",
+        "course_commenced_before_25",
+        "new_apprentice",
+        "apprenticeship_started_before_25"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "age_at_least_25"
+          },
+          {
+            "var": "receiving_youth_allowance_immediately_before_25"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "full_time_study"
+                  },
+                  {
+                    "var": "course_commenced_before_25"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "new_apprentice"
+                  },
+                  {
+                    "var": "apprenticeship_started_before_25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) deems the maximum age not attained for the specified continuing study or apprenticeship.",
+      "passage_ids": [
+        "543B(2)"
+      ]
+    }
+  ]
+}

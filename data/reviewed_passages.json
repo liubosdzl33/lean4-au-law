@@ -19941,6 +19941,243 @@
               "sha256": "7e5f6a654c9a84683905584736e3fd80e6256debee40025128ac0091ceb3d7f1"
             }
           }
+        },
+        "540": {
+          "provision_key": "v3:0ef742a1fc5673ff0c31e39c7db949473bae6880a3671f6365b22254dd92975c",
+          "text_sha256": "2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962",
+          "passages": {
+            "540(1)": {
+              "start": 51,
+              "end": 952,
+              "sha256": "65a047988ca4d8d5790d7b52075c7889a3f1212178aad37119eb743f6e51547b"
+            },
+            "540(2)": {
+              "start": 952,
+              "end": 2330,
+              "sha256": "d59ceb98b5356fa6238cd4f026edf4dd9138ea1769cf1d08ab5256d9d5394564"
+            }
+          }
+        },
+        "540A": {
+          "provision_key": "v3:1bb2a83976bb6cd126583108731a4f53e0e7ccb67336c579a615d68eb966fea0",
+          "text_sha256": "efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0",
+          "passages": {
+            "540A(1)": {
+              "start": 93,
+              "end": 861,
+              "sha256": "9443cc1dee3cab03cc04bf7c513c86d3269e287bf05f27e89e69524e13d74946"
+            },
+            "540A(2)": {
+              "start": 861,
+              "end": 1849,
+              "sha256": "b38fcf7eab44e476907879a12c8c577bcfe4a4a0122446a31a425cd24d2c1505"
+            }
+          }
+        },
+        "540AA": {
+          "provision_key": "v3:1536c7480c8caf4547b7628f8278c8425d3f987209b971ca342f76973bcda298",
+          "text_sha256": "8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0",
+          "passages": {
+            "540AA": {
+              "start": 0,
+              "end": 617,
+              "sha256": "8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0"
+            }
+          }
+        },
+        "540AB": {
+          "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+          "text_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+          "passages": {
+            "540AB(2)": {
+              "start": 1369,
+              "end": 1767,
+              "sha256": "1448ec5eccb268a5a9bc694a5c41e97b0d7ad2bf638f4f65e5f220bb0d7afacf"
+            },
+            "540AB(4)": {
+              "start": 2158,
+              "end": 2941,
+              "sha256": "c4fe99c5276bd617e3435d5528a7d970b70a98555b6b3ef3bb94d2fd94439845"
+            },
+            "540AB(5)": {
+              "start": 2941,
+              "end": 3064,
+              "sha256": "3ee99e026084e56824b82ed571ef1f0a69b70ede5e3b6528c488d89f2503b3d5"
+            },
+            "540AB(3)": {
+              "start": 1767,
+              "end": 2158,
+              "sha256": "2bc3cf8a89dd67b5f0ee484f1ed3d7800fcdaddb1b5fdda43bb176c1fc98feda"
+            },
+            "540AB(1)": {
+              "start": 120,
+              "end": 1369,
+              "sha256": "69334d7730fc25b1f06dc478fa535644d68848c18c1d77da1bf3d6352e3b3812"
+            }
+          }
+        },
+        "540B": {
+          "provision_key": "v3:ac571becf82fbca05664fa816d339957c3410656eb5cce79042129e45dbddcae",
+          "text_sha256": "ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689",
+          "passages": {
+            "540B": {
+              "start": 0,
+              "end": 503,
+              "sha256": "ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689"
+            }
+          }
+        },
+        "540C": {
+          "provision_key": "v3:1a0796bb0d873a9665df6b748739453cb3dd184b1bd1659eb7fde00020f9f0e2",
+          "text_sha256": "ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32",
+          "passages": {
+            "540C": {
+              "start": 0,
+              "end": 521,
+              "sha256": "ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32"
+            }
+          }
+        },
+        "542": {
+          "provision_key": "v3:5570f9dc8b35be437fec8eedadbd591a51d7aa857f5ebee427d401d17b583a15",
+          "text_sha256": "3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261",
+          "passages": {
+            "542": {
+              "start": 0,
+              "end": 809,
+              "sha256": "3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261"
+            }
+          }
+        },
+        "543": {
+          "provision_key": "v3:d9b0d7745a63416a6680443c166f2d758b625e7497918b8605e05e4183b5ace5",
+          "text_sha256": "2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d",
+          "passages": {
+            "543": {
+              "start": 0,
+              "end": 262,
+              "sha256": "2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d"
+            }
+          }
+        },
+        "543B": {
+          "provision_key": "v3:3197adacd41036ae3aea3278cd127cd85889da853004dc5aad133aa57183c928",
+          "text_sha256": "30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738",
+          "passages": {
+            "543B(1)": {
+              "start": 45,
+              "end": 758,
+              "sha256": "0b9551cc7715fc08dbae0bc058bfd4f42a95134de9dfdc4c839a8bcf1982c8ea"
+            },
+            "543B(2)": {
+              "start": 758,
+              "end": 1168,
+              "sha256": "547e0d37692eb9566f7ca5ae7f0d661c012db6273292e4824e83f56cf5278421"
+            }
+          }
+        },
+        "547": {
+          "provision_key": "v3:a88c923631ad6129d1776311fd62742553182efe27220c0db581190a3d9e4c80",
+          "text_sha256": "f3a124b2893236865cab64dedc6ec989e23f905987f5b9b4aa86d000dd877325",
+          "passages": {
+            "547(1)": {
+              "start": 54,
+              "end": 181,
+              "sha256": "5b599e56272f6245a72bba7f3009b151538f5f906c7547ba44238359f05af7a6"
+            }
+          }
+        },
+        "547A": {
+          "provision_key": "v3:bf1f7c49b322019472389589061ab9f179df5a8929e9cd7728998724583f2412",
+          "text_sha256": "7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76",
+          "passages": {
+            "547A": {
+              "start": 0,
+              "end": 402,
+              "sha256": "7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76"
+            }
+          }
+        },
+        "547B": {
+          "provision_key": "v3:a74a49bc99e8ed7467c6418fa049e2ee203adb788a0600e864d26defcf42ac80",
+          "text_sha256": "6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84",
+          "passages": {
+            "547B": {
+              "start": 0,
+              "end": 164,
+              "sha256": "6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84"
+            }
+          }
+        },
+        "547C": {
+          "provision_key": "v3:370aef24e8a02e6974a43f04e2ea07dde2e84c72ca6f3961e7d6c673ba25ce82",
+          "text_sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee",
+          "passages": {
+            "547C": {
+              "start": 0,
+              "end": 594,
+              "sha256": "d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee"
+            }
+          }
+        },
+        "547D": {
+          "provision_key": "v3:703b8a3da8c3b3e10c5f5f9a1aa88b70ad173004d0d3d46415c13f1ec4e92ac7",
+          "text_sha256": "c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684",
+          "passages": {
+            "547D": {
+              "start": 0,
+              "end": 333,
+              "sha256": "c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684"
+            }
+          }
+        },
+        "552": {
+          "provision_key": "v3:3ac41da9fc7d68c407c72bba6282e36c2bd3643a19b4d57267dbac5ab1e44606",
+          "text_sha256": "ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09",
+          "passages": {
+            "552(1)": {
+              "start": 36,
+              "end": 185,
+              "sha256": "7480c36f4ebc0b389ce7c122fa45708e0dd25c6f9fa1873e8b2f42d7077ded4c"
+            },
+            "552(2)": {
+              "start": 185,
+              "end": 688,
+              "sha256": "c956c3b3e63a0198b1349a510e56e21dc5fe77540b293d6944d3cedf34d129f4"
+            },
+            "552(3)": {
+              "start": 688,
+              "end": 1182,
+              "sha256": "257c1e5dfe3f3663f6dcb02216da23ac084465ba51030de0b91d3c601d5d26df"
+            }
+          }
+        },
+        "553": {
+          "provision_key": "v3:faeb5de8e8d51381d79f397ed65c86bd8ac1df1a8328617320f67ed57b480e94",
+          "text_sha256": "5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245",
+          "passages": {
+            "553(1)": {
+              "start": 36,
+              "end": 186,
+              "sha256": "a6bdb4bcf89239039a937fd4891e4b06ff4841c4592adcd5ce81e4797fe2f675"
+            },
+            "553(2)": {
+              "start": 186,
+              "end": 657,
+              "sha256": "f4b5282853b2ea8ba193d638ff269d1fd64f3ec6b346f70c2a6e818874c3d5d6"
+            }
+          }
+        },
+        "540BA": {
+          "provision_key": "v3:73502bb1bc67600aec6a6d505c2380f8fb6fc10baf66e0ff6a3114cef8f5e82f",
+          "text_sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c",
+          "passages": {
+            "540BA": {
+              "start": 0,
+              "end": 1872,
+              "sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -20321,6 +20558,126 @@
         ],
         "social_granny_resident_s12a": [
           "12A(3)"
+        ],
+        "ssa_youth_general_study": [
+          "540(1)"
+        ],
+        "ssa_youth_general_exempt_study": [
+          "540(1)"
+        ],
+        "ssa_youth_general_work": [
+          "540(1)"
+        ],
+        "ssa_youth_work_plan": [
+          "540(2)"
+        ],
+        "ssa_youth_work_plan_exempt": [
+          "540(2)"
+        ],
+        "ssa_youth_dsp_general": [
+          "540A(1)"
+        ],
+        "ssa_youth_dsp_onset_resident": [
+          "540A(2)"
+        ],
+        "ssa_youth_dsp_residence_period": [
+          "540A(2)"
+        ],
+        "ssa_youth_dsp_dependent": [
+          "540A(2)"
+        ],
+        "ssa_youth_apprentice": [
+          "540AA"
+        ],
+        "ssa_youth_medical_general": [
+          "540AB(1)"
+        ],
+        "ssa_youth_medical_start_awareness": [
+          "540AB(2)"
+        ],
+        "ssa_youth_medical_start_claim": [
+          "540AB(2)"
+        ],
+        "ssa_youth_medical_end_failure": [
+          "540AB(3)"
+        ],
+        "ssa_youth_medical_end_plan": [
+          "540AB(3)"
+        ],
+        "ssa_youth_medical_disregard": [
+          "540AB(4)"
+        ],
+        "ssa_youth_medical_excluded_activity": [
+          "540AB(5)"
+        ],
+        "ssa_youth_transfer": [
+          "540B"
+        ],
+        "ssa_youth_age_continuation": [
+          "540C"
+        ],
+        "ssa_youth_study_exemption": [
+          "542"
+        ],
+        "ssa_youth_age": [
+          "543"
+        ],
+        "ssa_youth_maximum_age": [
+          "543B(1)"
+        ],
+        "ssa_youth_maximum_age_continued": [
+          "543B(2)"
+        ],
+        "ssa_youth_nil_bar": [
+          "547(1)"
+        ],
+        "ssa_youth_assets_bar": [
+          "547A"
+        ],
+        "ssa_youth_assets_excluded": [
+          "547B"
+        ],
+        "ssa_youth_limit_single_home": [
+          "547C"
+        ],
+        "ssa_youth_limit_single_other": [
+          "547C"
+        ],
+        "ssa_youth_limit_couple_home": [
+          "547C"
+        ],
+        "ssa_youth_limit_couple_other": [
+          "547C"
+        ],
+        "ssa_youth_partner_assets": [
+          "547D"
+        ],
+        "ssa_youth_multiple_exclusion": [
+          "552(2)"
+        ],
+        "ssa_youth_multiple_bar": [
+          "552(1)"
+        ],
+        "ssa_youth_widow_bar": [
+          "552(3)"
+        ],
+        "ssa_youth_employment_bar": [
+          "553(1)"
+        ],
+        "ssa_youth_employment_nonstudent": [
+          "553(2)"
+        ],
+        "ssa_youth_employment_student": [
+          "553(2)"
+        ],
+        "ssa_youth_covid_historical": [
+          "540BA"
+        ],
+        "ssa_youth_covid_activity": [
+          "540BA"
+        ],
+        "ssa_youth_covid_leave": [
+          "540BA"
         ]
       }
     },

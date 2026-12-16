@@ -1,0 +1,43 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "547A",
+  "provision_key": "v3:bf1f7c49b322019472389589061ab9f179df5a8929e9cd7728998724583f2412",
+  "provision_sha256": "7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "547A": {
+      "start": 0,
+      "end": 402,
+      "sha256": "7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_assets_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "excluded_from_youth_assets_test",
+        "assets_value_more_than_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "excluded_from_youth_assets_test"
+            }
+          },
+          {
+            "var": "assets_value_more_than_limit"
+          }
+        ]
+      },
+      "review_note": "Section 547A bars payment only if the test applies and the asset value exceeds the limit.",
+      "passage_ids": [
+        "547A"
+      ]
+    }
+  ]
+}

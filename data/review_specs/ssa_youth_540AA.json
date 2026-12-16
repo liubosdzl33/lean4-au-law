@@ -1,0 +1,53 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540AA",
+  "provision_key": "v3:1536c7480c8caf4547b7628f8278c8425d3f987209b971ca342f76973bcda298",
+  "provision_sha256": "8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540AA": {
+      "start": 0,
+      "end": 617,
+      "sha256": "8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_apprentice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "new_apprentice_throughout",
+        "youth_age_throughout",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "new_apprentice_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 540AA provides the new-apprentice qualification route subject to the Subdivision.",
+      "passage_ids": [
+        "540AA"
+      ]
+    }
+  ]
+}

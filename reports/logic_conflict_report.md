@@ -3427,3 +3427,11 @@ adjustments, the registered-emissions-unit exception, and ineffective
 elections. Market-value inclusion and exclusion of actual proceeds can
 coexist. These checks use supplied facts and do not establish nationwide
 consistency.
+
+
+## Youth allowance
+
+Four [youth-allowance checks](../docs/YOUTH_ALLOWANCE.md) test the work-hours
+threshold, nil-rate exceptions, assets-test exclusion and employment routes.
+All 368 configured checks meet their stated expectations. The tests rely on
+supplied findings and cannot establish the absence of legal conflicts.

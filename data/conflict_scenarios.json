@@ -15032,6 +15032,143 @@
       "expect": "overlap",
       "interpretation": "A qualifying disposal can include market value while excluding actual proceeds under 70-90(2).",
       "domain": true
+    },
+    {
+      "id": "youth-work-hours",
+      "variables": [
+        "employment_pathway_plan_requirements_satisfied",
+        "employment_secretary_satisfied_willing_suitable_paid_work",
+        "full_time_paid_work_at_least_35_hours_weekly"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_work_plan",
+          "inputs": {
+            "employment_pathway_plan_requirements_satisfied": {
+              "var": "employment_pathway_plan_requirements_satisfied"
+            },
+            "employment_secretary_satisfied_willing_suitable_paid_work": {
+              "var": "employment_secretary_satisfied_willing_suitable_paid_work"
+            },
+            "full_time_paid_work_at_least_35_hours_weekly": {
+              "var": "full_time_paid_work_at_least_35_hours_weekly"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "full_time_paid_work_at_least_35_hours_weekly"
+      },
+      "expect": "disjoint",
+      "interpretation": "The 540(2)(a) pathway excludes full-time paid work of at least 35 hours per week.",
+      "domain": true
+    },
+    {
+      "id": "youth-nil-rate-exception",
+      "variables": [
+        "rate_would_be_nil",
+        "nil_merely_due_to_915a_election",
+        "nil_merely_due_to_advance_pharmaceutical_allowance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_nil_bar",
+          "inputs": {
+            "rate_would_be_nil": {
+              "var": "rate_would_be_nil"
+            },
+            "nil_merely_due_to_915a_election": {
+              "var": "nil_merely_due_to_915a_election"
+            },
+            "nil_merely_due_to_advance_pharmaceutical_allowance": {
+              "var": "nil_merely_due_to_advance_pharmaceutical_allowance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "nil_merely_due_to_915a_election"
+          },
+          {
+            "var": "nil_merely_due_to_advance_pharmaceutical_allowance"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The listed sole reasons for a nil rate exclude the 547(1) bar.",
+      "domain": true
+    },
+    {
+      "id": "youth-assets-excluded",
+      "variables": [
+        "excluded_from_youth_assets_test",
+        "assets_value_more_than_limit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_assets_bar",
+          "inputs": {
+            "excluded_from_youth_assets_test": {
+              "var": "excluded_from_youth_assets_test"
+            },
+            "assets_value_more_than_limit": {
+              "var": "assets_value_more_than_limit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded_from_youth_assets_test"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 547A does not bar a person excluded from the assets test.",
+      "domain": true
+    },
+    {
+      "id": "youth-employment-routes",
+      "variables": [
+        "study",
+        "apprentice",
+        "other",
+        "seasonal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_employment_nonstudent",
+          "inputs": {
+            "full_time_study": {
+              "var": "study"
+            },
+            "new_apprentice": {
+              "var": "apprentice"
+            },
+            "one_or_more_553a_to_553c_apply": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_employment_student",
+          "inputs": {
+            "full_time_study": {
+              "var": "study"
+            },
+            "new_apprentice": {
+              "var": "apprentice"
+            },
+            "section_553c_applies": {
+              "var": "seasonal"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 553(2) uses distinct study or apprenticeship routes for the same period.",
+      "domain": true
     }
   ]
 }

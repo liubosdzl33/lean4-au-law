@@ -127,14 +127,15 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **938 of 23,111 extracted
-heading candidates**, with **3,392** source-linked rule records. These
+The pinned-source audit currently matches **955 of 23,111 extracted
+heading candidates**, with **3,432** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the
 [coverage audit](reports/formalization_gap.json),
 [banking and royalty models](docs/BANKING_AND_ROYALTIES.md),
 [trading-stock models](docs/TRADING_STOCK.md),
+[youth-allowance models](docs/YOUTH_ALLOWANCE.md),
 [completion estimate](reports/completion_estimate_20261217.md) and
 [logic report](reports/logic_conflict_report.md) for limits.
 

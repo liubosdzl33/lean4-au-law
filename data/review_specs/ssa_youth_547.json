@@ -1,0 +1,49 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "547",
+  "provision_key": "v3:a88c923631ad6129d1776311fd62742553182efe27220c0db581190a3d9e4c80",
+  "provision_sha256": "f3a124b2893236865cab64dedc6ec989e23f905987f5b9b4aa86d000dd877325",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "547(1)": {
+      "start": 54,
+      "end": 181,
+      "sha256": "5b599e56272f6245a72bba7f3009b151538f5f906c7547ba44238359f05af7a6"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_nil_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rate_would_be_nil",
+        "nil_merely_due_to_915a_election",
+        "nil_merely_due_to_advance_pharmaceutical_allowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rate_would_be_nil"
+          },
+          {
+            "not": {
+              "var": "nil_merely_due_to_915a_election"
+            }
+          },
+          {
+            "not": {
+              "var": "nil_merely_due_to_advance_pharmaceutical_allowance"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1)–(2) bar payment at nil rate except where the nil rate is merely due to the listed causes.",
+      "passage_ids": [
+        "547(1)"
+      ]
+    }
+  ]
+}

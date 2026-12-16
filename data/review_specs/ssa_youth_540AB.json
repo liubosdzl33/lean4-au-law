@@ -1,0 +1,213 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540AB",
+  "provision_key": "v3:f6632ce7529774fd8565dbed44bf3f74aad61eae970517f1cb39c9278a52b3d3",
+  "provision_sha256": "2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540AB(5)": {
+      "start": 2941,
+      "end": 3064,
+      "sha256": "3ee99e026084e56824b82ed571ef1f0a69b70ede5e3b6528c488d89f2503b3d5"
+    },
+    "540AB(4)": {
+      "start": 2158,
+      "end": 2941,
+      "sha256": "c4fe99c5276bd617e3435d5528a7d970b70a98555b6b3ef3bb94d2fd94439845"
+    },
+    "540AB(2)": {
+      "start": 1369,
+      "end": 1767,
+      "sha256": "1448ec5eccb268a5a9bc694a5c41e97b0d7ad2bf638f4f65e5f220bb0d7afacf"
+    },
+    "540AB(3)": {
+      "start": 1767,
+      "end": 2158,
+      "sha256": "2bc3cf8a89dd67b5f0ee484f1ed3d7800fcdaddb1b5fdda43bb176c1fc98feda"
+    },
+    "540AB(1)": {
+      "start": 120,
+      "end": 1369,
+      "sha256": "69334d7730fc25b1f06dc478fa535644d68848c18c1d77da1bf3d6352e3b3812"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_medical_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "secretary_satisfied_unemployed_throughout",
+        "youth_age_throughout",
+        "claim_made_or_deemed",
+        "secretary_satisfied_likely_permanent_condition_preventing_full_time_work",
+        "secretary_satisfied_unreasonable_to_require_plan_until_assessment",
+        "resident_throughout",
+        "residence_exempt_throughout"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_satisfied_unemployed_throughout"
+          },
+          {
+            "var": "youth_age_throughout"
+          },
+          {
+            "var": "claim_made_or_deemed"
+          },
+          {
+            "var": "secretary_satisfied_likely_permanent_condition_preventing_full_time_work"
+          },
+          {
+            "var": "secretary_satisfied_unreasonable_to_require_plan_until_assessment"
+          },
+          {
+            "or": [
+              {
+                "var": "resident_throughout"
+              },
+              {
+                "var": "residence_exempt_throughout"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) specifies the medical claimant route, with period boundaries in (2) and (3).",
+      "passage_ids": [
+        "540AB(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_start_awareness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "receiving_youth_allowance_when_secretary_becomes_aware"
+      ],
+      "formula": {
+        "var": "receiving_youth_allowance_when_secretary_becomes_aware"
+      },
+      "review_note": "Paragraph (2)(a) starts the period when the Secretary becomes aware if already receiving allowance.",
+      "passage_ids": [
+        "540AB(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_start_claim",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "receiving_youth_allowance_when_secretary_becomes_aware"
+      ],
+      "formula": {
+        "not": {
+          "var": "receiving_youth_allowance_when_secretary_becomes_aware"
+        }
+      },
+      "review_note": "Paragraph (2)(b) starts the period at the actual or deemed claim in other cases.",
+      "passage_ids": [
+        "540AB(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_end_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failed_to_enter_required_youth_pathway_plan"
+      ],
+      "formula": {
+        "var": "failed_to_enter_required_youth_pathway_plan"
+      },
+      "review_note": "Paragraph (3)(a) ends the period on the day of failure to comply with the requirement to enter the plan.",
+      "passage_ids": [
+        "540AB(3)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_end_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failed_to_enter_required_youth_pathway_plan",
+        "entered_youth_pathway_plan"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "failed_to_enter_required_youth_pathway_plan"
+            }
+          },
+          {
+            "var": "entered_youth_pathway_plan"
+          }
+        ]
+      },
+      "review_note": "Paragraph (3)(b) ends the period on entering the plan in other cases.",
+      "passage_ids": [
+        "540AB(3)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "otherwise_not_unemployed_due_to_work_or_activity",
+        "paid_work_suitable_in_secretary_opinion",
+        "other_activity",
+        "secretary_satisfied_activity_should_be_disregarded",
+        "activity_kind_excluded_by_6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_not_unemployed_due_to_work_or_activity"
+          },
+          {
+            "or": [
+              {
+                "var": "paid_work_suitable_in_secretary_opinion"
+              },
+              {
+                "var": "other_activity"
+              }
+            ]
+          },
+          {
+            "var": "secretary_satisfied_activity_should_be_disregarded"
+          },
+          {
+            "not": {
+              "var": "activity_kind_excluded_by_6"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (4)–(5) permit treating the person as unemployed for suitable paid work or other activity, subject to excluded kinds.",
+      "passage_ids": [
+        "540AB(4)"
+      ]
+    },
+    {
+      "id": "ssa_youth_medical_excluded_activity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "activity_kind_excluded_by_6"
+      ],
+      "formula": {
+        "var": "activity_kind_excluded_by_6"
+      },
+      "review_note": "Subsection (5) excludes activity of a kind determined under subsection (6).",
+      "passage_ids": [
+        "540AB(5)"
+      ]
+    }
+  ]
+}

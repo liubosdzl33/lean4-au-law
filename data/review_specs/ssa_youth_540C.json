@@ -1,0 +1,51 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "540C",
+  "provision_key": "v3:1a0796bb0d873a9665df6b748739453cb3dd184b1bd1659eb7fde00020f9f0e2",
+  "provision_sha256": "ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "540C": {
+      "start": 0,
+      "end": 521,
+      "sha256": "ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_age_continuation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "would_cease_due_to_maximum_age",
+        "age_day_in_payment_period",
+        "age_day_last_day_of_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receiving_youth_allowance"
+          },
+          {
+            "var": "would_cease_due_to_maximum_age"
+          },
+          {
+            "var": "age_day_in_payment_period"
+          },
+          {
+            "not": {
+              "var": "age_day_last_day_of_period"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 540C continues qualification until the payment period ends in the specified age case.",
+      "passage_ids": [
+        "540C"
+      ]
+    }
+  ]
+}

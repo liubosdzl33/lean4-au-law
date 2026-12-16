@@ -1,0 +1,33 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "547D",
+  "provision_key": "v3:703b8a3da8c3b3e10c5f5f9a1aa88b70ad173004d0d3d46415c13f1ec4e92ac7",
+  "provision_sha256": "c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "547D": {
+      "start": 0,
+      "end": 333,
+      "sha256": "c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_partner_assets",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "member_of_couple"
+      ],
+      "formula": {
+        "var": "member_of_couple"
+      },
+      "review_note": "Section 547D adds the partner’s assets for a member of a couple.",
+      "passage_ids": [
+        "547D"
+      ]
+    }
+  ]
+}

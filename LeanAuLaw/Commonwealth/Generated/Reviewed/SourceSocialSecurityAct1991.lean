@@ -2416,6 +2416,858 @@ theorem social_granny_resident_s12a_depends_on_hasGrannyFlatInterestInPrincipalH
 theorem social_granny_resident_s12a_rejecting_assignment :
     social_granny_resident_s12a false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) includes the full-time-study route, subject to the Subdivision.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962. -/
+def ssa_youth_general_study (full_time_study_throughout youth_age_throughout resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (full_time_study_throughout && youth_age_throughout && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_general_study_satisfying_assignment :
+    ssa_youth_general_study true true false true = true := rfl
+theorem ssa_youth_general_study_depends_on_full_time_study_throughout :
+    (ssa_youth_general_study false true false true = false) ∧
+      ssa_youth_general_study true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_study_depends_on_youth_age_throughout :
+    (ssa_youth_general_study true false false true = false) ∧
+      ssa_youth_general_study true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_study_depends_on_resident_throughout :
+    (ssa_youth_general_study true true false false = false) ∧
+      ssa_youth_general_study true true true false = true := by constructor <;> rfl
+theorem ssa_youth_general_study_depends_on_residence_exempt_throughout :
+    (ssa_youth_general_study true true false false = false) ∧
+      ssa_youth_general_study true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_study_rejecting_assignment :
+    ssa_youth_general_study false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1)(a)(ii) includes an exemption plus the Secretary’s otherwise-study finding.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962. -/
+def ssa_youth_general_exempt_study (study_exempt_throughout secretary_satisfied_would_study youth_age_throughout resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (study_exempt_throughout && secretary_satisfied_would_study && youth_age_throughout && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_general_exempt_study_satisfying_assignment :
+    ssa_youth_general_exempt_study true true true false true = true := rfl
+theorem ssa_youth_general_exempt_study_depends_on_study_exempt_throughout :
+    (ssa_youth_general_exempt_study false true true false true = false) ∧
+      ssa_youth_general_exempt_study true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_exempt_study_depends_on_secretary_satisfied_would_study :
+    (ssa_youth_general_exempt_study true false true false true = false) ∧
+      ssa_youth_general_exempt_study true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_exempt_study_depends_on_youth_age_throughout :
+    (ssa_youth_general_exempt_study true true false false true = false) ∧
+      ssa_youth_general_exempt_study true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_exempt_study_depends_on_resident_throughout :
+    (ssa_youth_general_exempt_study true true true false false = false) ∧
+      ssa_youth_general_exempt_study true true true true false = true := by constructor <;> rfl
+theorem ssa_youth_general_exempt_study_depends_on_residence_exempt_throughout :
+    (ssa_youth_general_exempt_study true true true false false = false) ∧
+      ssa_youth_general_exempt_study true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_exempt_study_rejecting_assignment :
+    ssa_youth_general_exempt_study false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1)(a)(iii) uses the work pathway in subsection (2).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962. -/
+def ssa_youth_general_work (section_540_2_satisfied youth_age_throughout resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (section_540_2_satisfied && youth_age_throughout && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_general_work_satisfying_assignment :
+    ssa_youth_general_work true true false true = true := rfl
+theorem ssa_youth_general_work_depends_on_section_540_2_satisfied :
+    (ssa_youth_general_work false true false true = false) ∧
+      ssa_youth_general_work true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_work_depends_on_youth_age_throughout :
+    (ssa_youth_general_work true false false true = false) ∧
+      ssa_youth_general_work true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_work_depends_on_resident_throughout :
+    (ssa_youth_general_work true true false false = false) ∧
+      ssa_youth_general_work true true true false = true := by constructor <;> rfl
+theorem ssa_youth_general_work_depends_on_residence_exempt_throughout :
+    (ssa_youth_general_work true true false false = false) ∧
+      ssa_youth_general_work true true false true = true := by constructor <;> rfl
+theorem ssa_youth_general_work_rejecting_assignment :
+    ssa_youth_general_work false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) requires the plan, willingness finding and absence of full-time paid work of at least 35 hours.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962. -/
+def ssa_youth_work_plan (employment_pathway_plan_requirements_satisfied employment_secretary_satisfied_willing_suitable_paid_work full_time_paid_work_at_least_35_hours_weekly : Bool) : Bool :=
+  (employment_pathway_plan_requirements_satisfied && employment_secretary_satisfied_willing_suitable_paid_work && (!full_time_paid_work_at_least_35_hours_weekly))
+theorem ssa_youth_work_plan_satisfying_assignment :
+    ssa_youth_work_plan true true false = true := rfl
+theorem ssa_youth_work_plan_depends_on_employment_pathway_plan_requirements_satisfied :
+    (ssa_youth_work_plan false true false = false) ∧
+      ssa_youth_work_plan true true false = true := by constructor <;> rfl
+theorem ssa_youth_work_plan_depends_on_employment_secretary_satisfied_willing_suitable_paid_work :
+    (ssa_youth_work_plan true false false = false) ∧
+      ssa_youth_work_plan true true false = true := by constructor <;> rfl
+theorem ssa_youth_work_plan_depends_on_full_time_paid_work_at_least_35_hours_weekly :
+    (ssa_youth_work_plan true true false = true) ∧
+      ssa_youth_work_plan true true true = false := by constructor <;> rfl
+theorem ssa_youth_work_plan_rejecting_assignment :
+    ssa_youth_work_plan false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(b) provides the alternative plan-exemption route and the same hours condition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540 Qualification for youth allowance—general rule / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2aabf441b4c1cd0baafc116c6419ec7e75de8000bb9738e2d6614fc7e9357962. -/
+def ssa_youth_work_plan_exempt (not_required_to_satisfy_plan_requirements_under_admin_act employment_secretary_satisfied_otherwise_willing_suitable_paid_work full_time_paid_work_at_least_35_hours_weekly : Bool) : Bool :=
+  (not_required_to_satisfy_plan_requirements_under_admin_act && employment_secretary_satisfied_otherwise_willing_suitable_paid_work && (!full_time_paid_work_at_least_35_hours_weekly))
+theorem ssa_youth_work_plan_exempt_satisfying_assignment :
+    ssa_youth_work_plan_exempt true true false = true := rfl
+theorem ssa_youth_work_plan_exempt_depends_on_not_required_to_satisfy_plan_requirements_under_admin_act :
+    (ssa_youth_work_plan_exempt false true false = false) ∧
+      ssa_youth_work_plan_exempt true true false = true := by constructor <;> rfl
+theorem ssa_youth_work_plan_exempt_depends_on_employment_secretary_satisfied_otherwise_willing_suitable_paid_work :
+    (ssa_youth_work_plan_exempt true false false = false) ∧
+      ssa_youth_work_plan_exempt true true false = true := by constructor <;> rfl
+theorem ssa_youth_work_plan_exempt_depends_on_full_time_paid_work_at_least_35_hours_weekly :
+    (ssa_youth_work_plan_exempt true true false = true) ∧
+      ssa_youth_work_plan_exempt true true true = false := by constructor <;> rfl
+theorem ssa_youth_work_plan_exempt_rejecting_assignment :
+    ssa_youth_work_plan_exempt false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires age, pending DSP claim, medical finding, residence and a subsection (2) condition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0. -/
+def ssa_youth_dsp_general (youth_age_throughout dsp_claim_made_by_start_and_not_determined_before_end secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout residency_requirements_satisfied_throughout one_condition_in_540a_2 : Bool) : Bool :=
+  (youth_age_throughout && dsp_claim_made_by_start_and_not_determined_before_end && secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout && residency_requirements_satisfied_throughout && one_condition_in_540a_2)
+theorem ssa_youth_dsp_general_satisfying_assignment :
+    ssa_youth_dsp_general true true true true true = true := rfl
+theorem ssa_youth_dsp_general_depends_on_youth_age_throughout :
+    (ssa_youth_dsp_general false true true true true = false) ∧
+      ssa_youth_dsp_general true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_general_depends_on_dsp_claim_made_by_start_and_not_determined_before_end :
+    (ssa_youth_dsp_general true false true true true = false) ∧
+      ssa_youth_dsp_general true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_general_depends_on_secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout :
+    (ssa_youth_dsp_general true true false true true = false) ∧
+      ssa_youth_dsp_general true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_general_depends_on_residency_requirements_satisfied_throughout :
+    (ssa_youth_dsp_general true true true false true = false) ∧
+      ssa_youth_dsp_general true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_general_depends_on_one_condition_in_540a_2 :
+    (ssa_youth_dsp_general true true true true false = false) ∧
+      ssa_youth_dsp_general true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_general_rejecting_assignment :
+    ssa_youth_dsp_general false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(a) supplies the residence-at-onset condition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0. -/
+def ssa_youth_dsp_onset_resident (australian_resident_at_onset_of_significant_effect : Bool) : Bool :=
+  australian_resident_at_onset_of_significant_effect
+theorem ssa_youth_dsp_onset_resident_satisfying_assignment :
+    ssa_youth_dsp_onset_resident true = true := rfl
+theorem ssa_youth_dsp_onset_resident_depends_on_australian_resident_at_onset_of_significant_effect :
+    (ssa_youth_dsp_onset_resident false = false) ∧
+      ssa_youth_dsp_onset_resident true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_onset_resident_rejecting_assignment :
+    ssa_youth_dsp_onset_resident false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(b) supplies the ten-year or qualifying-exemption condition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0. -/
+def ssa_youth_dsp_residence_period (ten_years_qualifying_residence_at_start qualifying_residence_exemption_at_start : Bool) : Bool :=
+  (ten_years_qualifying_residence_at_start || qualifying_residence_exemption_at_start)
+theorem ssa_youth_dsp_residence_period_satisfying_assignment :
+    ssa_youth_dsp_residence_period false true = true := rfl
+theorem ssa_youth_dsp_residence_period_depends_on_ten_years_qualifying_residence_at_start :
+    (ssa_youth_dsp_residence_period false false = false) ∧
+      ssa_youth_dsp_residence_period true false = true := by constructor <;> rfl
+theorem ssa_youth_dsp_residence_period_depends_on_qualifying_residence_exemption_at_start :
+    (ssa_youth_dsp_residence_period false false = false) ∧
+      ssa_youth_dsp_residence_period false true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_residence_period_rejecting_assignment :
+    ssa_youth_dsp_residence_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(c) supplies the dependent-child condition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540A Qualification for youth allowance—claimants for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: efd731fe1c3d4e19e7718ee6aef0aecab49832206ad18e688602493b3a6f5cc0. -/
+def ssa_youth_dsp_dependent (born_outside_australia not_resident_but_dependent_child_of_resident_at_onset became_resident_while_dependent_child_of_resident : Bool) : Bool :=
+  (born_outside_australia && not_resident_but_dependent_child_of_resident_at_onset && became_resident_while_dependent_child_of_resident)
+theorem ssa_youth_dsp_dependent_satisfying_assignment :
+    ssa_youth_dsp_dependent true true true = true := rfl
+theorem ssa_youth_dsp_dependent_depends_on_born_outside_australia :
+    (ssa_youth_dsp_dependent false true true = false) ∧
+      ssa_youth_dsp_dependent true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_dependent_depends_on_not_resident_but_dependent_child_of_resident_at_onset :
+    (ssa_youth_dsp_dependent true false true = false) ∧
+      ssa_youth_dsp_dependent true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_dependent_depends_on_became_resident_while_dependent_child_of_resident :
+    (ssa_youth_dsp_dependent true true false = false) ∧
+      ssa_youth_dsp_dependent true true true = true := by constructor <;> rfl
+theorem ssa_youth_dsp_dependent_rejecting_assignment :
+    ssa_youth_dsp_dependent false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 540AA provides the new-apprentice qualification route subject to the Subdivision.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AA Qualification for youth allowance—new apprentices.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8e4a726b8d68d8431ea17ed1995acf808c55ceb9df8a9b9a674aa0caa6732ac0. -/
+def ssa_youth_apprentice (new_apprentice_throughout youth_age_throughout resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (new_apprentice_throughout && youth_age_throughout && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_apprentice_satisfying_assignment :
+    ssa_youth_apprentice true true false true = true := rfl
+theorem ssa_youth_apprentice_depends_on_new_apprentice_throughout :
+    (ssa_youth_apprentice false true false true = false) ∧
+      ssa_youth_apprentice true true false true = true := by constructor <;> rfl
+theorem ssa_youth_apprentice_depends_on_youth_age_throughout :
+    (ssa_youth_apprentice true false false true = false) ∧
+      ssa_youth_apprentice true true false true = true := by constructor <;> rfl
+theorem ssa_youth_apprentice_depends_on_resident_throughout :
+    (ssa_youth_apprentice true true false false = false) ∧
+      ssa_youth_apprentice true true true false = true := by constructor <;> rfl
+theorem ssa_youth_apprentice_depends_on_residence_exempt_throughout :
+    (ssa_youth_apprentice true true false false = false) ∧
+      ssa_youth_apprentice true true false true = true := by constructor <;> rfl
+theorem ssa_youth_apprentice_rejecting_assignment :
+    ssa_youth_apprentice false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) specifies the medical claimant route, with period boundaries in (2) and (3).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_general (secretary_satisfied_unemployed_throughout youth_age_throughout claim_made_or_deemed secretary_satisfied_likely_permanent_condition_preventing_full_time_work secretary_satisfied_unreasonable_to_require_plan_until_assessment resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (secretary_satisfied_unemployed_throughout && youth_age_throughout && claim_made_or_deemed && secretary_satisfied_likely_permanent_condition_preventing_full_time_work && secretary_satisfied_unreasonable_to_require_plan_until_assessment && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_medical_general_satisfying_assignment :
+    ssa_youth_medical_general true true true true true false true = true := rfl
+theorem ssa_youth_medical_general_depends_on_secretary_satisfied_unemployed_throughout :
+    (ssa_youth_medical_general false true true true true false true = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_youth_age_throughout :
+    (ssa_youth_medical_general true false true true true false true = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_claim_made_or_deemed :
+    (ssa_youth_medical_general true true false true true false true = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_secretary_satisfied_likely_permanent_condition_preventing_full_time_work :
+    (ssa_youth_medical_general true true true false true false true = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_secretary_satisfied_unreasonable_to_require_plan_until_assessment :
+    (ssa_youth_medical_general true true true true false false true = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_resident_throughout :
+    (ssa_youth_medical_general true true true true true false false = false) ∧
+      ssa_youth_medical_general true true true true true true false = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_depends_on_residence_exempt_throughout :
+    (ssa_youth_medical_general true true true true true false false = false) ∧
+      ssa_youth_medical_general true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_general_rejecting_assignment :
+    ssa_youth_medical_general false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(a) starts the period when the Secretary becomes aware if already receiving allowance.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_start_awareness (receiving_youth_allowance_when_secretary_becomes_aware : Bool) : Bool :=
+  receiving_youth_allowance_when_secretary_becomes_aware
+theorem ssa_youth_medical_start_awareness_satisfying_assignment :
+    ssa_youth_medical_start_awareness true = true := rfl
+theorem ssa_youth_medical_start_awareness_depends_on_receiving_youth_allowance_when_secretary_becomes_aware :
+    (ssa_youth_medical_start_awareness false = false) ∧
+      ssa_youth_medical_start_awareness true = true := by constructor <;> rfl
+theorem ssa_youth_medical_start_awareness_rejecting_assignment :
+    ssa_youth_medical_start_awareness false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(b) starts the period at the actual or deemed claim in other cases.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_start_claim (receiving_youth_allowance_when_secretary_becomes_aware : Bool) : Bool :=
+  (!receiving_youth_allowance_when_secretary_becomes_aware)
+theorem ssa_youth_medical_start_claim_satisfying_assignment :
+    ssa_youth_medical_start_claim false = true := rfl
+theorem ssa_youth_medical_start_claim_depends_on_receiving_youth_allowance_when_secretary_becomes_aware :
+    (ssa_youth_medical_start_claim false = true) ∧
+      ssa_youth_medical_start_claim true = false := by constructor <;> rfl
+theorem ssa_youth_medical_start_claim_rejecting_assignment :
+    ssa_youth_medical_start_claim true = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (3)(a) ends the period on the day of failure to comply with the requirement to enter the plan.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_end_failure (failed_to_enter_required_youth_pathway_plan : Bool) : Bool :=
+  failed_to_enter_required_youth_pathway_plan
+theorem ssa_youth_medical_end_failure_satisfying_assignment :
+    ssa_youth_medical_end_failure true = true := rfl
+theorem ssa_youth_medical_end_failure_depends_on_failed_to_enter_required_youth_pathway_plan :
+    (ssa_youth_medical_end_failure false = false) ∧
+      ssa_youth_medical_end_failure true = true := by constructor <;> rfl
+theorem ssa_youth_medical_end_failure_rejecting_assignment :
+    ssa_youth_medical_end_failure false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (3)(b) ends the period on entering the plan in other cases.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_end_plan (failed_to_enter_required_youth_pathway_plan entered_youth_pathway_plan : Bool) : Bool :=
+  ((!failed_to_enter_required_youth_pathway_plan) && entered_youth_pathway_plan)
+theorem ssa_youth_medical_end_plan_satisfying_assignment :
+    ssa_youth_medical_end_plan false true = true := rfl
+theorem ssa_youth_medical_end_plan_depends_on_failed_to_enter_required_youth_pathway_plan :
+    (ssa_youth_medical_end_plan false true = true) ∧
+      ssa_youth_medical_end_plan true true = false := by constructor <;> rfl
+theorem ssa_youth_medical_end_plan_depends_on_entered_youth_pathway_plan :
+    (ssa_youth_medical_end_plan false false = false) ∧
+      ssa_youth_medical_end_plan false true = true := by constructor <;> rfl
+theorem ssa_youth_medical_end_plan_rejecting_assignment :
+    ssa_youth_medical_end_plan false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (4)–(5) permit treating the person as unemployed for suitable paid work or other activity, subject to excluded kinds.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_disregard (otherwise_not_unemployed_due_to_work_or_activity paid_work_suitable_in_secretary_opinion other_activity secretary_satisfied_activity_should_be_disregarded activity_kind_excluded_by_6 : Bool) : Bool :=
+  (otherwise_not_unemployed_due_to_work_or_activity && (paid_work_suitable_in_secretary_opinion || other_activity) && secretary_satisfied_activity_should_be_disregarded && (!activity_kind_excluded_by_6))
+theorem ssa_youth_medical_disregard_satisfying_assignment :
+    ssa_youth_medical_disregard true false true true false = true := rfl
+theorem ssa_youth_medical_disregard_depends_on_otherwise_not_unemployed_due_to_work_or_activity :
+    (ssa_youth_medical_disregard false false true true false = false) ∧
+      ssa_youth_medical_disregard true false true true false = true := by constructor <;> rfl
+theorem ssa_youth_medical_disregard_depends_on_paid_work_suitable_in_secretary_opinion :
+    (ssa_youth_medical_disregard true false false true false = false) ∧
+      ssa_youth_medical_disregard true true false true false = true := by constructor <;> rfl
+theorem ssa_youth_medical_disregard_depends_on_other_activity :
+    (ssa_youth_medical_disregard true false false true false = false) ∧
+      ssa_youth_medical_disregard true false true true false = true := by constructor <;> rfl
+theorem ssa_youth_medical_disregard_depends_on_secretary_satisfied_activity_should_be_disregarded :
+    (ssa_youth_medical_disregard true false true false false = false) ∧
+      ssa_youth_medical_disregard true false true true false = true := by constructor <;> rfl
+theorem ssa_youth_medical_disregard_depends_on_activity_kind_excluded_by_6 :
+    (ssa_youth_medical_disregard true false true true false = true) ∧
+      ssa_youth_medical_disregard true false true true true = false := by constructor <;> rfl
+theorem ssa_youth_medical_disregard_rejecting_assignment :
+    ssa_youth_medical_disregard false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) excludes activity of a kind determined under subsection (6).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540AB Qualification for youth allowance—claimants with medical conditions affecting their capacity to work / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2b2ed865e177e9a6f30c1639577115ea9023705be6f00745f0fe07fb6ad9e47c. -/
+def ssa_youth_medical_excluded_activity (activity_kind_excluded_by_6 : Bool) : Bool :=
+  activity_kind_excluded_by_6
+theorem ssa_youth_medical_excluded_activity_satisfying_assignment :
+    ssa_youth_medical_excluded_activity true = true := rfl
+theorem ssa_youth_medical_excluded_activity_depends_on_activity_kind_excluded_by_6 :
+    (ssa_youth_medical_excluded_activity false = false) ∧
+      ssa_youth_medical_excluded_activity true = true := by constructor <;> rfl
+theorem ssa_youth_medical_excluded_activity_rejecting_assignment :
+    ssa_youth_medical_excluded_activity false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 540B deems qualification for the whole 14-day period when the stated transfer conditions hold.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540B Qualification for youth allowance—transferee from social security pension.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ac26ecd5533f69051edd1cfba4044d9d6cfc96be7a9ecba7d0d8d924683d8689. -/
+def ssa_youth_transfer (received_social_security_pension claim_within_14_days_after_last_instalment qualified_after_first_day_within_14_day_period : Bool) : Bool :=
+  (received_social_security_pension && claim_within_14_days_after_last_instalment && qualified_after_first_day_within_14_day_period)
+theorem ssa_youth_transfer_satisfying_assignment :
+    ssa_youth_transfer true true true = true := rfl
+theorem ssa_youth_transfer_depends_on_received_social_security_pension :
+    (ssa_youth_transfer false true true = false) ∧
+      ssa_youth_transfer true true true = true := by constructor <;> rfl
+theorem ssa_youth_transfer_depends_on_claim_within_14_days_after_last_instalment :
+    (ssa_youth_transfer true false true = false) ∧
+      ssa_youth_transfer true true true = true := by constructor <;> rfl
+theorem ssa_youth_transfer_depends_on_qualified_after_first_day_within_14_day_period :
+    (ssa_youth_transfer true true false = false) ∧
+      ssa_youth_transfer true true true = true := by constructor <;> rfl
+theorem ssa_youth_transfer_rejecting_assignment :
+    ssa_youth_transfer false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 540C continues qualification until the payment period ends in the specified age case.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540C Qualification for youth allowance may continue to end of payment period.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ff60359749d1fe1d30817c640c99bed3b5e4f4428e878ac96fab65b211a07e32. -/
+def ssa_youth_age_continuation (receiving_youth_allowance would_cease_due_to_maximum_age age_day_in_payment_period age_day_last_day_of_period : Bool) : Bool :=
+  (receiving_youth_allowance && would_cease_due_to_maximum_age && age_day_in_payment_period && (!age_day_last_day_of_period))
+theorem ssa_youth_age_continuation_satisfying_assignment :
+    ssa_youth_age_continuation true true true false = true := rfl
+theorem ssa_youth_age_continuation_depends_on_receiving_youth_allowance :
+    (ssa_youth_age_continuation false true true false = false) ∧
+      ssa_youth_age_continuation true true true false = true := by constructor <;> rfl
+theorem ssa_youth_age_continuation_depends_on_would_cease_due_to_maximum_age :
+    (ssa_youth_age_continuation true false true false = false) ∧
+      ssa_youth_age_continuation true true true false = true := by constructor <;> rfl
+theorem ssa_youth_age_continuation_depends_on_age_day_in_payment_period :
+    (ssa_youth_age_continuation true true false false = false) ∧
+      ssa_youth_age_continuation true true true false = true := by constructor <;> rfl
+theorem ssa_youth_age_continuation_depends_on_age_day_last_day_of_period :
+    (ssa_youth_age_continuation true true true false = true) ∧
+      ssa_youth_age_continuation true true true true = false := by constructor <;> rfl
+theorem ssa_youth_age_continuation_rejecting_assignment :
+    ssa_youth_age_continuation false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 542 lists the alternative full-time-study exemptions, each subject to its own provision and throughout-period requirement.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision C — Exemptions from undertaking full ‑ time study / section 542 Situations in which a person is exempt from undertaking full ‑ time study.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3dc94d67cfc157106a47166d1e0337f9fd7e1471d53b2ced2514d25a69982261. -/
+def ssa_youth_study_exemption (temporary_incapacity_exemption pre_or_post_natal_exemption death_of_partner_exemption domestic_violence_or_special_family_exemption disabled_children_or_other_family_exemption training_camp_exemption special_circumstances_exemption : Bool) : Bool :=
+  (temporary_incapacity_exemption || pre_or_post_natal_exemption || death_of_partner_exemption || domestic_violence_or_special_family_exemption || disabled_children_or_other_family_exemption || training_camp_exemption || special_circumstances_exemption)
+theorem ssa_youth_study_exemption_satisfying_assignment :
+    ssa_youth_study_exemption false false false false false false true = true := rfl
+theorem ssa_youth_study_exemption_depends_on_temporary_incapacity_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption true false false false false false false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_pre_or_post_natal_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false true false false false false false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_death_of_partner_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false false true false false false false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_domestic_violence_or_special_family_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false false false true false false false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_disabled_children_or_other_family_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false false false false true false false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_training_camp_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false false false false false true false = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_depends_on_special_circumstances_exemption :
+    (ssa_youth_study_exemption false false false false false false false = false) ∧
+      ssa_youth_study_exemption false false false false false false true = true := by constructor <;> rfl
+theorem ssa_youth_study_exemption_rejecting_assignment :
+    ssa_youth_study_exemption false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 543 requires the minimum age and non-attainment of the maximum as determined under 543A and 543B.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543 Youth allowance age.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 2f92823e2db60fbf45f16b69774cfe3edbe31031a81c016ab2882252e85a6b0d. -/
+def ssa_youth_age (minimum_youth_age_attained maximum_youth_age_attained : Bool) : Bool :=
+  (minimum_youth_age_attained && (!maximum_youth_age_attained))
+theorem ssa_youth_age_satisfying_assignment :
+    ssa_youth_age true false = true := rfl
+theorem ssa_youth_age_depends_on_minimum_youth_age_attained :
+    (ssa_youth_age false false = false) ∧
+      ssa_youth_age true false = true := by constructor <;> rfl
+theorem ssa_youth_age_depends_on_maximum_youth_age_attained :
+    (ssa_youth_age true false = true) ∧
+      ssa_youth_age true true = false := by constructor <;> rfl
+theorem ssa_youth_age_rejecting_assignment :
+    ssa_youth_age false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) gives the maximum-age routes subject to subsection (2).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543B Maximum age for youth allowance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738. -/
+def ssa_youth_maximum_age (full_time_study age_at_least_22 course_less_than_12_months receiving_jobseeker_immediately_before_course age_at_least_25 new_apprentice : Bool) : Bool :=
+  (((!full_time_study) && age_at_least_22) || (full_time_study && course_less_than_12_months && receiving_jobseeker_immediately_before_course && age_at_least_22) || (full_time_study && age_at_least_25) || ((!new_apprentice) && age_at_least_22) || (new_apprentice && age_at_least_25))
+theorem ssa_youth_maximum_age_satisfying_assignment :
+    ssa_youth_maximum_age false false false false true true = true := rfl
+theorem ssa_youth_maximum_age_depends_on_full_time_study :
+    (ssa_youth_maximum_age false false false false true false = false) ∧
+      ssa_youth_maximum_age true false false false true false = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_depends_on_age_at_least_22 :
+    (ssa_youth_maximum_age false false false false false false = false) ∧
+      ssa_youth_maximum_age false true false false false false = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_depends_on_course_less_than_12_months :
+    (ssa_youth_maximum_age true true false true false true = false) ∧
+      ssa_youth_maximum_age true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_depends_on_receiving_jobseeker_immediately_before_course :
+    (ssa_youth_maximum_age true true true false false true = false) ∧
+      ssa_youth_maximum_age true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_depends_on_age_at_least_25 :
+    (ssa_youth_maximum_age false false false false false true = false) ∧
+      ssa_youth_maximum_age false false false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_depends_on_new_apprentice :
+    (ssa_youth_maximum_age false false false false true false = false) ∧
+      ssa_youth_maximum_age false false false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_rejecting_assignment :
+    ssa_youth_maximum_age false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) deems the maximum age not attained for the specified continuing study or apprenticeship.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543B Maximum age for youth allowance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 30813d26dbbcbb363f620ad85c1778be1bf7755c0fdf105fedc4c27378c67738. -/
+def ssa_youth_maximum_age_continued (age_at_least_25 receiving_youth_allowance_immediately_before_25 full_time_study course_commenced_before_25 new_apprentice apprenticeship_started_before_25 : Bool) : Bool :=
+  (age_at_least_25 && receiving_youth_allowance_immediately_before_25 && ((full_time_study && course_commenced_before_25) || (new_apprentice && apprenticeship_started_before_25)))
+theorem ssa_youth_maximum_age_continued_satisfying_assignment :
+    ssa_youth_maximum_age_continued true true false false true true = true := rfl
+theorem ssa_youth_maximum_age_continued_depends_on_age_at_least_25 :
+    (ssa_youth_maximum_age_continued false true false false true true = false) ∧
+      ssa_youth_maximum_age_continued true true false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_depends_on_receiving_youth_allowance_immediately_before_25 :
+    (ssa_youth_maximum_age_continued true false false false true true = false) ∧
+      ssa_youth_maximum_age_continued true true false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_depends_on_full_time_study :
+    (ssa_youth_maximum_age_continued true true false true false false = false) ∧
+      ssa_youth_maximum_age_continued true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_depends_on_course_commenced_before_25 :
+    (ssa_youth_maximum_age_continued true true true false false false = false) ∧
+      ssa_youth_maximum_age_continued true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_depends_on_new_apprentice :
+    (ssa_youth_maximum_age_continued true true false false false true = false) ∧
+      ssa_youth_maximum_age_continued true true false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_depends_on_apprenticeship_started_before_25 :
+    (ssa_youth_maximum_age_continued true true false false true false = false) ∧
+      ssa_youth_maximum_age_continued true true false false true true = true := by constructor <;> rfl
+theorem ssa_youth_maximum_age_continued_rejecting_assignment :
+    ssa_youth_maximum_age_continued false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1)–(2) bar payment at nil rate except where the nil rate is merely due to the listed causes.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision A — Situations in which allowance not payable (general) / section 547 Youth allowance not payable if allowance rate nil / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f3a124b2893236865cab64dedc6ec989e23f905987f5b9b4aa86d000dd877325. -/
+def ssa_youth_nil_bar (rate_would_be_nil nil_merely_due_to_915a_election nil_merely_due_to_advance_pharmaceutical_allowance : Bool) : Bool :=
+  (rate_would_be_nil && (!nil_merely_due_to_915a_election) && (!nil_merely_due_to_advance_pharmaceutical_allowance))
+theorem ssa_youth_nil_bar_satisfying_assignment :
+    ssa_youth_nil_bar true false false = true := rfl
+theorem ssa_youth_nil_bar_depends_on_rate_would_be_nil :
+    (ssa_youth_nil_bar false false false = false) ∧
+      ssa_youth_nil_bar true false false = true := by constructor <;> rfl
+theorem ssa_youth_nil_bar_depends_on_nil_merely_due_to_915a_election :
+    (ssa_youth_nil_bar true false false = true) ∧
+      ssa_youth_nil_bar true true false = false := by constructor <;> rfl
+theorem ssa_youth_nil_bar_depends_on_nil_merely_due_to_advance_pharmaceutical_allowance :
+    (ssa_youth_nil_bar true false false = true) ∧
+      ssa_youth_nil_bar true false true = false := by constructor <;> rfl
+theorem ssa_youth_nil_bar_rejecting_assignment :
+    ssa_youth_nil_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 547A bars payment only if the test applies and the asset value exceeds the limit.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547A Allowance not payable if assets value limit exceeded.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 7399773752271c1fbcab0332fea29083e4f8cf4ad197248b3f4f83a06c27da76. -/
+def ssa_youth_assets_bar (excluded_from_youth_assets_test assets_value_more_than_limit : Bool) : Bool :=
+  ((!excluded_from_youth_assets_test) && assets_value_more_than_limit)
+theorem ssa_youth_assets_bar_satisfying_assignment :
+    ssa_youth_assets_bar false true = true := rfl
+theorem ssa_youth_assets_bar_depends_on_excluded_from_youth_assets_test :
+    (ssa_youth_assets_bar false true = true) ∧
+      ssa_youth_assets_bar true true = false := by constructor <;> rfl
+theorem ssa_youth_assets_bar_depends_on_assets_value_more_than_limit :
+    (ssa_youth_assets_bar false false = false) ∧
+      ssa_youth_assets_bar false true = true := by constructor <;> rfl
+theorem ssa_youth_assets_bar_rejecting_assignment :
+    ssa_youth_assets_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 547B excludes a person who is not independent from the youth allowance assets test.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547B Who is excluded from application of assets test?.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 6567ecf248b7608a76ab7f8d9681ef178f844272506a3420c6e78406351e9e84. -/
+def ssa_youth_assets_excluded (person_is_independent : Bool) : Bool :=
+  (!person_is_independent)
+theorem ssa_youth_assets_excluded_satisfying_assignment :
+    ssa_youth_assets_excluded false = true := rfl
+theorem ssa_youth_assets_excluded_depends_on_person_is_independent :
+    (ssa_youth_assets_excluded false = true) ∧
+      ssa_youth_assets_excluded true = false := by constructor <;> rfl
+theorem ssa_youth_assets_excluded_rejecting_assignment :
+    ssa_youth_assets_excluded true = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (b) identifies the single homeowner base limit, subject to indexation.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee. -/
+def ssa_youth_limit_single_home (member_of_couple homeowner : Bool) : Bool :=
+  ((!member_of_couple) && homeowner)
+theorem ssa_youth_limit_single_home_satisfying_assignment :
+    ssa_youth_limit_single_home false true = true := rfl
+theorem ssa_youth_limit_single_home_depends_on_member_of_couple :
+    (ssa_youth_limit_single_home false true = true) ∧
+      ssa_youth_limit_single_home true true = false := by constructor <;> rfl
+theorem ssa_youth_limit_single_home_depends_on_homeowner :
+    (ssa_youth_limit_single_home false false = false) ∧
+      ssa_youth_limit_single_home false true = true := by constructor <;> rfl
+theorem ssa_youth_limit_single_home_rejecting_assignment :
+    ssa_youth_limit_single_home false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (c) identifies the single non-homeowner base limit, subject to indexation.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee. -/
+def ssa_youth_limit_single_other (member_of_couple homeowner : Bool) : Bool :=
+  ((!member_of_couple) && (!homeowner))
+theorem ssa_youth_limit_single_other_satisfying_assignment :
+    ssa_youth_limit_single_other false false = true := rfl
+theorem ssa_youth_limit_single_other_depends_on_member_of_couple :
+    (ssa_youth_limit_single_other false false = true) ∧
+      ssa_youth_limit_single_other true false = false := by constructor <;> rfl
+theorem ssa_youth_limit_single_other_depends_on_homeowner :
+    (ssa_youth_limit_single_other false false = true) ∧
+      ssa_youth_limit_single_other false true = false := by constructor <;> rfl
+theorem ssa_youth_limit_single_other_rejecting_assignment :
+    ssa_youth_limit_single_other false true = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (d) identifies the member-of-couple homeowner base limit, subject to indexation.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee. -/
+def ssa_youth_limit_couple_home (member_of_couple homeowner : Bool) : Bool :=
+  (member_of_couple && homeowner)
+theorem ssa_youth_limit_couple_home_satisfying_assignment :
+    ssa_youth_limit_couple_home true true = true := rfl
+theorem ssa_youth_limit_couple_home_depends_on_member_of_couple :
+    (ssa_youth_limit_couple_home false true = false) ∧
+      ssa_youth_limit_couple_home true true = true := by constructor <;> rfl
+theorem ssa_youth_limit_couple_home_depends_on_homeowner :
+    (ssa_youth_limit_couple_home true false = false) ∧
+      ssa_youth_limit_couple_home true true = true := by constructor <;> rfl
+theorem ssa_youth_limit_couple_home_rejecting_assignment :
+    ssa_youth_limit_couple_home false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (e) identifies the member-of-couple non-homeowner base limit, subject to indexation.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547C Assets value limit.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d655f5a8aba9b7901838372933afd199d438b7d9f5d52a46a722950ccaa888ee. -/
+def ssa_youth_limit_couple_other (member_of_couple homeowner : Bool) : Bool :=
+  (member_of_couple && (!homeowner))
+theorem ssa_youth_limit_couple_other_satisfying_assignment :
+    ssa_youth_limit_couple_other true false = true := rfl
+theorem ssa_youth_limit_couple_other_depends_on_member_of_couple :
+    (ssa_youth_limit_couple_other false false = false) ∧
+      ssa_youth_limit_couple_other true false = true := by constructor <;> rfl
+theorem ssa_youth_limit_couple_other_depends_on_homeowner :
+    (ssa_youth_limit_couple_other true false = true) ∧
+      ssa_youth_limit_couple_other true true = false := by constructor <;> rfl
+theorem ssa_youth_limit_couple_other_rejecting_assignment :
+    ssa_youth_limit_couple_other false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 547D adds the partner’s assets for a member of a couple.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision AB — Assets test / section 547D Value of person’s assets to include value of assets of partner in certain circumstances.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: c46711da47d274082e734967379f2eb648bccebf828aeda9aa36013c795e4684. -/
+def ssa_youth_partner_assets (member_of_couple : Bool) : Bool :=
+  member_of_couple
+theorem ssa_youth_partner_assets_satisfying_assignment :
+    ssa_youth_partner_assets true = true := rfl
+theorem ssa_youth_partner_assets_depends_on_member_of_couple :
+    (ssa_youth_partner_assets false = false) ∧
+      ssa_youth_partner_assets true = true := by constructor <;> rfl
+theorem ssa_youth_partner_assets_rejecting_assignment :
+    ssa_youth_partner_assets false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) specifies alternative multiple-entitlement exclusions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09. -/
+def ssa_youth_multiple_exclusion (receiving_youth_allowance other_listed_payment_becomes_payable payment_under_552a_scheme_made_or_may_be_made assurance_of_support_applies : Bool) : Bool :=
+  ((receiving_youth_allowance && other_listed_payment_becomes_payable) || payment_under_552a_scheme_made_or_may_be_made || assurance_of_support_applies)
+theorem ssa_youth_multiple_exclusion_satisfying_assignment :
+    ssa_youth_multiple_exclusion false false false true = true := rfl
+theorem ssa_youth_multiple_exclusion_depends_on_receiving_youth_allowance :
+    (ssa_youth_multiple_exclusion false true false false = false) ∧
+      ssa_youth_multiple_exclusion true true false false = true := by constructor <;> rfl
+theorem ssa_youth_multiple_exclusion_depends_on_other_listed_payment_becomes_payable :
+    (ssa_youth_multiple_exclusion true false false false = false) ∧
+      ssa_youth_multiple_exclusion true true false false = true := by constructor <;> rfl
+theorem ssa_youth_multiple_exclusion_depends_on_payment_under_552a_scheme_made_or_may_be_made :
+    (ssa_youth_multiple_exclusion false false false false = false) ∧
+      ssa_youth_multiple_exclusion false false true false = true := by constructor <;> rfl
+theorem ssa_youth_multiple_exclusion_depends_on_assurance_of_support_applies :
+    (ssa_youth_multiple_exclusion false false false false = false) ∧
+      ssa_youth_multiple_exclusion false false false true = true := by constructor <;> rfl
+theorem ssa_youth_multiple_exclusion_rejecting_assignment :
+    ssa_youth_multiple_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) makes youth allowance not payable while the exclusion applies.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09. -/
+def ssa_youth_multiple_bar (subject_to_multiple_entitlement_exclusion : Bool) : Bool :=
+  subject_to_multiple_entitlement_exclusion
+theorem ssa_youth_multiple_bar_satisfying_assignment :
+    ssa_youth_multiple_bar true = true := rfl
+theorem ssa_youth_multiple_bar_depends_on_subject_to_multiple_entitlement_exclusion :
+    (ssa_youth_multiple_bar false = false) ∧
+      ssa_youth_multiple_bar true = true := by constructor <;> rfl
+theorem ssa_youth_multiple_bar_rejecting_assignment :
+    ssa_youth_multiple_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) excludes the specified MRCA weekly or lump-sum recipients.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision F — Multiple entitlement exclusions / section 552 Multiple entitlement exclusions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ed6846d4aefe5fb8b4e1901bac7986591f24e0fa5716a6a45cc31d6c087bba09. -/
+def ssa_youth_widow_bar (armed_services_widow_or_widower receiving_mrca_234_1_b_weekly_amount received_mrca_236_5_lump_sum : Bool) : Bool :=
+  (armed_services_widow_or_widower && (receiving_mrca_234_1_b_weekly_amount || received_mrca_236_5_lump_sum))
+theorem ssa_youth_widow_bar_satisfying_assignment :
+    ssa_youth_widow_bar true false true = true := rfl
+theorem ssa_youth_widow_bar_depends_on_armed_services_widow_or_widower :
+    (ssa_youth_widow_bar false false true = false) ∧
+      ssa_youth_widow_bar true false true = true := by constructor <;> rfl
+theorem ssa_youth_widow_bar_depends_on_receiving_mrca_234_1_b_weekly_amount :
+    (ssa_youth_widow_bar true false false = false) ∧
+      ssa_youth_widow_bar true true false = true := by constructor <;> rfl
+theorem ssa_youth_widow_bar_depends_on_received_mrca_236_5_lump_sum :
+    (ssa_youth_widow_bar true false false = false) ∧
+      ssa_youth_widow_bar true false true = true := by constructor <;> rfl
+theorem ssa_youth_widow_bar_rejecting_assignment :
+    ssa_youth_widow_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) bars payment while the employment-related exclusion applies.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245. -/
+def ssa_youth_employment_bar (subject_to_employment_related_exclusion : Bool) : Bool :=
+  subject_to_employment_related_exclusion
+theorem ssa_youth_employment_bar_satisfying_assignment :
+    ssa_youth_employment_bar true = true := rfl
+theorem ssa_youth_employment_bar_depends_on_subject_to_employment_related_exclusion :
+    (ssa_youth_employment_bar false = false) ∧
+      ssa_youth_employment_bar true = true := by constructor <;> rfl
+theorem ssa_youth_employment_bar_rejecting_assignment :
+    ssa_youth_employment_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(a) applies any of sections 553A–553C for a person outside study and apprenticeship.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245. -/
+def ssa_youth_employment_nonstudent (full_time_study new_apprentice one_or_more_553a_to_553c_apply : Bool) : Bool :=
+  ((!full_time_study) && (!new_apprentice) && one_or_more_553a_to_553c_apply)
+theorem ssa_youth_employment_nonstudent_satisfying_assignment :
+    ssa_youth_employment_nonstudent false false true = true := rfl
+theorem ssa_youth_employment_nonstudent_depends_on_full_time_study :
+    (ssa_youth_employment_nonstudent false false true = true) ∧
+      ssa_youth_employment_nonstudent true false true = false := by constructor <;> rfl
+theorem ssa_youth_employment_nonstudent_depends_on_new_apprentice :
+    (ssa_youth_employment_nonstudent false false true = true) ∧
+      ssa_youth_employment_nonstudent false true true = false := by constructor <;> rfl
+theorem ssa_youth_employment_nonstudent_depends_on_one_or_more_553a_to_553c_apply :
+    (ssa_youth_employment_nonstudent false false false = false) ∧
+      ssa_youth_employment_nonstudent false false true = true := by constructor <;> rfl
+theorem ssa_youth_employment_nonstudent_rejecting_assignment :
+    ssa_youth_employment_nonstudent false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(b) applies section 553C to full-time students or new apprentices.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision G — Employment ‑ related exclusions / section 553 Employment ‑ related exclusions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 5dea212309a9c8ccb3e40dd40a6a56473d6accd34121e6835751483b9ecea245. -/
+def ssa_youth_employment_student (full_time_study new_apprentice section_553c_applies : Bool) : Bool :=
+  ((full_time_study || new_apprentice) && section_553c_applies)
+theorem ssa_youth_employment_student_satisfying_assignment :
+    ssa_youth_employment_student false true true = true := rfl
+theorem ssa_youth_employment_student_depends_on_full_time_study :
+    (ssa_youth_employment_student false false true = false) ∧
+      ssa_youth_employment_student true false true = true := by constructor <;> rfl
+theorem ssa_youth_employment_student_depends_on_new_apprentice :
+    (ssa_youth_employment_student false false true = false) ∧
+      ssa_youth_employment_student false true true = true := by constructor <;> rfl
+theorem ssa_youth_employment_student_depends_on_section_553c_applies :
+    (ssa_youth_employment_student false true false = false) ∧
+      ssa_youth_employment_student false true true = true := by constructor <;> rfl
+theorem ssa_youth_employment_student_rejecting_assignment :
+    ssa_youth_employment_student false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 540BA applies only to the specified 2021 period and requires the Secretary’s findings about leave and circumstances.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c. -/
+def ssa_youth_covid_historical (period_between_1_april_and_30_june_2021 secretary_satisfied_covid_quarantine_or_caring_throughout secretary_satisfied_hours_reduced_due_to_circumstance activity_condition_satisfied leave_condition_satisfied youth_age_throughout resident_throughout residence_exempt_throughout : Bool) : Bool :=
+  (period_between_1_april_and_30_june_2021 && secretary_satisfied_covid_quarantine_or_caring_throughout && secretary_satisfied_hours_reduced_due_to_circumstance && activity_condition_satisfied && leave_condition_satisfied && youth_age_throughout && (resident_throughout || residence_exempt_throughout))
+theorem ssa_youth_covid_historical_satisfying_assignment :
+    ssa_youth_covid_historical true true true true true true false true = true := rfl
+theorem ssa_youth_covid_historical_depends_on_period_between_1_april_and_30_june_2021 :
+    (ssa_youth_covid_historical false true true true true true false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_secretary_satisfied_covid_quarantine_or_caring_throughout :
+    (ssa_youth_covid_historical true false true true true true false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_secretary_satisfied_hours_reduced_due_to_circumstance :
+    (ssa_youth_covid_historical true true false true true true false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_activity_condition_satisfied :
+    (ssa_youth_covid_historical true true true false true true false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_leave_condition_satisfied :
+    (ssa_youth_covid_historical true true true true false true false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_youth_age_throughout :
+    (ssa_youth_covid_historical true true true true true false false true = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_resident_throughout :
+    (ssa_youth_covid_historical true true true true true true false false = false) ∧
+      ssa_youth_covid_historical true true true true true true true false = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_depends_on_residence_exempt_throughout :
+    (ssa_youth_covid_historical true true true true true true false false = false) ∧
+      ssa_youth_covid_historical true true true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_historical_rejecting_assignment :
+    ssa_youth_covid_historical false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (c) requires the activity test throughout or an exemption from it.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c. -/
+def ssa_youth_covid_activity (activity_test_satisfied_throughout activity_test_not_required : Bool) : Bool :=
+  (activity_test_satisfied_throughout || activity_test_not_required)
+theorem ssa_youth_covid_activity_satisfying_assignment :
+    ssa_youth_covid_activity false true = true := rfl
+theorem ssa_youth_covid_activity_depends_on_activity_test_satisfied_throughout :
+    (ssa_youth_covid_activity false false = false) ∧
+      ssa_youth_covid_activity true false = true := by constructor <;> rfl
+theorem ssa_youth_covid_activity_depends_on_activity_test_not_required :
+    (ssa_youth_covid_activity false false = false) ∧
+      ssa_youth_covid_activity false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_activity_rejecting_assignment :
+    ssa_youth_covid_activity false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (d) specifies alternative leave-payment findings.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c. -/
+def ssa_youth_covid_leave (no_leave_entitlement reasonable_steps_to_access_leave leave_reduced_due_to_covid leave_less_than_youth_allowance : Bool) : Bool :=
+  (no_leave_entitlement || reasonable_steps_to_access_leave || leave_reduced_due_to_covid || leave_less_than_youth_allowance)
+theorem ssa_youth_covid_leave_satisfying_assignment :
+    ssa_youth_covid_leave false false false true = true := rfl
+theorem ssa_youth_covid_leave_depends_on_no_leave_entitlement :
+    (ssa_youth_covid_leave false false false false = false) ∧
+      ssa_youth_covid_leave true false false false = true := by constructor <;> rfl
+theorem ssa_youth_covid_leave_depends_on_reasonable_steps_to_access_leave :
+    (ssa_youth_covid_leave false false false false = false) ∧
+      ssa_youth_covid_leave false true false false = true := by constructor <;> rfl
+theorem ssa_youth_covid_leave_depends_on_leave_reduced_due_to_covid :
+    (ssa_youth_covid_leave false false false false = false) ∧
+      ssa_youth_covid_leave false false true false = true := by constructor <;> rfl
+theorem ssa_youth_covid_leave_depends_on_leave_less_than_youth_allowance :
+    (ssa_youth_covid_leave false false false false = false) ∧
+      ssa_youth_covid_leave false false false true = true := by constructor <;> rfl
+theorem ssa_youth_covid_leave_rejecting_assignment :
+    ssa_youth_covid_leave false false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -3747,5 +4599,485 @@ theorem social_granny_resident_s12a_input_assignments_are_distinct : (booleanAss
 theorem social_granny_resident_s12a_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem social_granny_resident_s12a_truth_table_true_count : booleanTrueCount social_granny_resident_s12a_truth_table = 1 := by decide
 theorem social_granny_resident_s12a_truth_table_false_count : booleanFalseCount social_granny_resident_s12a_truth_table = 1 := by decide
+
+def ssa_youth_general_study_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [full_time_study_throughout, youth_age_throughout, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_general_study full_time_study_throughout youth_age_throughout resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_general_study_truth_table_row_count : ssa_youth_general_study_truth_table.length = 16 := by simp [ssa_youth_general_study_truth_table, booleanAssignments_length]
+theorem ssa_youth_general_study_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_general_study_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_general_study_truth_table_true_count : booleanTrueCount ssa_youth_general_study_truth_table = 3 := by decide
+theorem ssa_youth_general_study_truth_table_false_count : booleanFalseCount ssa_youth_general_study_truth_table = 13 := by decide
+
+def ssa_youth_general_exempt_study_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [study_exempt_throughout, secretary_satisfied_would_study, youth_age_throughout, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_general_exempt_study study_exempt_throughout secretary_satisfied_would_study youth_age_throughout resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_general_exempt_study_truth_table_row_count : ssa_youth_general_exempt_study_truth_table.length = 32 := by simp [ssa_youth_general_exempt_study_truth_table, booleanAssignments_length]
+theorem ssa_youth_general_exempt_study_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_youth_general_exempt_study_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_youth_general_exempt_study_truth_table_true_count : booleanTrueCount ssa_youth_general_exempt_study_truth_table = 3 := by decide
+theorem ssa_youth_general_exempt_study_truth_table_false_count : booleanFalseCount ssa_youth_general_exempt_study_truth_table = 29 := by decide
+
+def ssa_youth_general_work_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section_540_2_satisfied, youth_age_throughout, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_general_work section_540_2_satisfied youth_age_throughout resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_general_work_truth_table_row_count : ssa_youth_general_work_truth_table.length = 16 := by simp [ssa_youth_general_work_truth_table, booleanAssignments_length]
+theorem ssa_youth_general_work_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_general_work_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_general_work_truth_table_true_count : booleanTrueCount ssa_youth_general_work_truth_table = 3 := by decide
+theorem ssa_youth_general_work_truth_table_false_count : booleanFalseCount ssa_youth_general_work_truth_table = 13 := by decide
+
+def ssa_youth_work_plan_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employment_pathway_plan_requirements_satisfied, employment_secretary_satisfied_willing_suitable_paid_work, full_time_paid_work_at_least_35_hours_weekly] =>
+        ssa_youth_work_plan employment_pathway_plan_requirements_satisfied employment_secretary_satisfied_willing_suitable_paid_work full_time_paid_work_at_least_35_hours_weekly
+    | _ => false)
+theorem ssa_youth_work_plan_truth_table_row_count : ssa_youth_work_plan_truth_table.length = 8 := by simp [ssa_youth_work_plan_truth_table, booleanAssignments_length]
+theorem ssa_youth_work_plan_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_work_plan_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_work_plan_truth_table_true_count : booleanTrueCount ssa_youth_work_plan_truth_table = 1 := by decide
+theorem ssa_youth_work_plan_truth_table_false_count : booleanFalseCount ssa_youth_work_plan_truth_table = 7 := by decide
+
+def ssa_youth_work_plan_exempt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [not_required_to_satisfy_plan_requirements_under_admin_act, employment_secretary_satisfied_otherwise_willing_suitable_paid_work, full_time_paid_work_at_least_35_hours_weekly] =>
+        ssa_youth_work_plan_exempt not_required_to_satisfy_plan_requirements_under_admin_act employment_secretary_satisfied_otherwise_willing_suitable_paid_work full_time_paid_work_at_least_35_hours_weekly
+    | _ => false)
+theorem ssa_youth_work_plan_exempt_truth_table_row_count : ssa_youth_work_plan_exempt_truth_table.length = 8 := by simp [ssa_youth_work_plan_exempt_truth_table, booleanAssignments_length]
+theorem ssa_youth_work_plan_exempt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_work_plan_exempt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_work_plan_exempt_truth_table_true_count : booleanTrueCount ssa_youth_work_plan_exempt_truth_table = 1 := by decide
+theorem ssa_youth_work_plan_exempt_truth_table_false_count : booleanFalseCount ssa_youth_work_plan_exempt_truth_table = 7 := by decide
+
+def ssa_youth_dsp_general_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [youth_age_throughout, dsp_claim_made_by_start_and_not_determined_before_end, secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout, residency_requirements_satisfied_throughout, one_condition_in_540a_2] =>
+        ssa_youth_dsp_general youth_age_throughout dsp_claim_made_by_start_and_not_determined_before_end secretary_satisfied_significant_adverse_medical_effect_on_work_or_study_throughout residency_requirements_satisfied_throughout one_condition_in_540a_2
+    | _ => false)
+theorem ssa_youth_dsp_general_truth_table_row_count : ssa_youth_dsp_general_truth_table.length = 32 := by simp [ssa_youth_dsp_general_truth_table, booleanAssignments_length]
+theorem ssa_youth_dsp_general_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_youth_dsp_general_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_youth_dsp_general_truth_table_true_count : booleanTrueCount ssa_youth_dsp_general_truth_table = 1 := by decide
+theorem ssa_youth_dsp_general_truth_table_false_count : booleanFalseCount ssa_youth_dsp_general_truth_table = 31 := by decide
+
+def ssa_youth_dsp_onset_resident_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [australian_resident_at_onset_of_significant_effect] =>
+        ssa_youth_dsp_onset_resident australian_resident_at_onset_of_significant_effect
+    | _ => false)
+theorem ssa_youth_dsp_onset_resident_truth_table_row_count : ssa_youth_dsp_onset_resident_truth_table.length = 2 := by simp [ssa_youth_dsp_onset_resident_truth_table, booleanAssignments_length]
+theorem ssa_youth_dsp_onset_resident_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_dsp_onset_resident_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_dsp_onset_resident_truth_table_true_count : booleanTrueCount ssa_youth_dsp_onset_resident_truth_table = 1 := by decide
+theorem ssa_youth_dsp_onset_resident_truth_table_false_count : booleanFalseCount ssa_youth_dsp_onset_resident_truth_table = 1 := by decide
+
+def ssa_youth_dsp_residence_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ten_years_qualifying_residence_at_start, qualifying_residence_exemption_at_start] =>
+        ssa_youth_dsp_residence_period ten_years_qualifying_residence_at_start qualifying_residence_exemption_at_start
+    | _ => false)
+theorem ssa_youth_dsp_residence_period_truth_table_row_count : ssa_youth_dsp_residence_period_truth_table.length = 4 := by simp [ssa_youth_dsp_residence_period_truth_table, booleanAssignments_length]
+theorem ssa_youth_dsp_residence_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_dsp_residence_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_dsp_residence_period_truth_table_true_count : booleanTrueCount ssa_youth_dsp_residence_period_truth_table = 3 := by decide
+theorem ssa_youth_dsp_residence_period_truth_table_false_count : booleanFalseCount ssa_youth_dsp_residence_period_truth_table = 1 := by decide
+
+def ssa_youth_dsp_dependent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [born_outside_australia, not_resident_but_dependent_child_of_resident_at_onset, became_resident_while_dependent_child_of_resident] =>
+        ssa_youth_dsp_dependent born_outside_australia not_resident_but_dependent_child_of_resident_at_onset became_resident_while_dependent_child_of_resident
+    | _ => false)
+theorem ssa_youth_dsp_dependent_truth_table_row_count : ssa_youth_dsp_dependent_truth_table.length = 8 := by simp [ssa_youth_dsp_dependent_truth_table, booleanAssignments_length]
+theorem ssa_youth_dsp_dependent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_dsp_dependent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_dsp_dependent_truth_table_true_count : booleanTrueCount ssa_youth_dsp_dependent_truth_table = 1 := by decide
+theorem ssa_youth_dsp_dependent_truth_table_false_count : booleanFalseCount ssa_youth_dsp_dependent_truth_table = 7 := by decide
+
+def ssa_youth_apprentice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [new_apprentice_throughout, youth_age_throughout, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_apprentice new_apprentice_throughout youth_age_throughout resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_apprentice_truth_table_row_count : ssa_youth_apprentice_truth_table.length = 16 := by simp [ssa_youth_apprentice_truth_table, booleanAssignments_length]
+theorem ssa_youth_apprentice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_apprentice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_apprentice_truth_table_true_count : booleanTrueCount ssa_youth_apprentice_truth_table = 3 := by decide
+theorem ssa_youth_apprentice_truth_table_false_count : booleanFalseCount ssa_youth_apprentice_truth_table = 13 := by decide
+
+def ssa_youth_medical_general_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [secretary_satisfied_unemployed_throughout, youth_age_throughout, claim_made_or_deemed, secretary_satisfied_likely_permanent_condition_preventing_full_time_work, secretary_satisfied_unreasonable_to_require_plan_until_assessment, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_medical_general secretary_satisfied_unemployed_throughout youth_age_throughout claim_made_or_deemed secretary_satisfied_likely_permanent_condition_preventing_full_time_work secretary_satisfied_unreasonable_to_require_plan_until_assessment resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_medical_general_truth_table_row_count : ssa_youth_medical_general_truth_table.length = 128 := by simp [ssa_youth_medical_general_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_general_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_youth_medical_general_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_youth_medical_general_truth_table_true_count : booleanTrueCount ssa_youth_medical_general_truth_table = 3 := by decide
+theorem ssa_youth_medical_general_truth_table_false_count : booleanFalseCount ssa_youth_medical_general_truth_table = 125 := by decide
+
+def ssa_youth_medical_start_awareness_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [receiving_youth_allowance_when_secretary_becomes_aware] =>
+        ssa_youth_medical_start_awareness receiving_youth_allowance_when_secretary_becomes_aware
+    | _ => false)
+theorem ssa_youth_medical_start_awareness_truth_table_row_count : ssa_youth_medical_start_awareness_truth_table.length = 2 := by simp [ssa_youth_medical_start_awareness_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_start_awareness_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_medical_start_awareness_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_medical_start_awareness_truth_table_true_count : booleanTrueCount ssa_youth_medical_start_awareness_truth_table = 1 := by decide
+theorem ssa_youth_medical_start_awareness_truth_table_false_count : booleanFalseCount ssa_youth_medical_start_awareness_truth_table = 1 := by decide
+
+def ssa_youth_medical_start_claim_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [receiving_youth_allowance_when_secretary_becomes_aware] =>
+        ssa_youth_medical_start_claim receiving_youth_allowance_when_secretary_becomes_aware
+    | _ => false)
+theorem ssa_youth_medical_start_claim_truth_table_row_count : ssa_youth_medical_start_claim_truth_table.length = 2 := by simp [ssa_youth_medical_start_claim_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_start_claim_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_medical_start_claim_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_medical_start_claim_truth_table_true_count : booleanTrueCount ssa_youth_medical_start_claim_truth_table = 1 := by decide
+theorem ssa_youth_medical_start_claim_truth_table_false_count : booleanFalseCount ssa_youth_medical_start_claim_truth_table = 1 := by decide
+
+def ssa_youth_medical_end_failure_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failed_to_enter_required_youth_pathway_plan] =>
+        ssa_youth_medical_end_failure failed_to_enter_required_youth_pathway_plan
+    | _ => false)
+theorem ssa_youth_medical_end_failure_truth_table_row_count : ssa_youth_medical_end_failure_truth_table.length = 2 := by simp [ssa_youth_medical_end_failure_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_end_failure_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_medical_end_failure_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_medical_end_failure_truth_table_true_count : booleanTrueCount ssa_youth_medical_end_failure_truth_table = 1 := by decide
+theorem ssa_youth_medical_end_failure_truth_table_false_count : booleanFalseCount ssa_youth_medical_end_failure_truth_table = 1 := by decide
+
+def ssa_youth_medical_end_plan_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failed_to_enter_required_youth_pathway_plan, entered_youth_pathway_plan] =>
+        ssa_youth_medical_end_plan failed_to_enter_required_youth_pathway_plan entered_youth_pathway_plan
+    | _ => false)
+theorem ssa_youth_medical_end_plan_truth_table_row_count : ssa_youth_medical_end_plan_truth_table.length = 4 := by simp [ssa_youth_medical_end_plan_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_end_plan_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_medical_end_plan_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_medical_end_plan_truth_table_true_count : booleanTrueCount ssa_youth_medical_end_plan_truth_table = 1 := by decide
+theorem ssa_youth_medical_end_plan_truth_table_false_count : booleanFalseCount ssa_youth_medical_end_plan_truth_table = 3 := by decide
+
+def ssa_youth_medical_disregard_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [otherwise_not_unemployed_due_to_work_or_activity, paid_work_suitable_in_secretary_opinion, other_activity, secretary_satisfied_activity_should_be_disregarded, activity_kind_excluded_by_6] =>
+        ssa_youth_medical_disregard otherwise_not_unemployed_due_to_work_or_activity paid_work_suitable_in_secretary_opinion other_activity secretary_satisfied_activity_should_be_disregarded activity_kind_excluded_by_6
+    | _ => false)
+theorem ssa_youth_medical_disregard_truth_table_row_count : ssa_youth_medical_disregard_truth_table.length = 32 := by simp [ssa_youth_medical_disregard_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_disregard_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_youth_medical_disregard_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_youth_medical_disregard_truth_table_true_count : booleanTrueCount ssa_youth_medical_disregard_truth_table = 3 := by decide
+theorem ssa_youth_medical_disregard_truth_table_false_count : booleanFalseCount ssa_youth_medical_disregard_truth_table = 29 := by decide
+
+def ssa_youth_medical_excluded_activity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [activity_kind_excluded_by_6] =>
+        ssa_youth_medical_excluded_activity activity_kind_excluded_by_6
+    | _ => false)
+theorem ssa_youth_medical_excluded_activity_truth_table_row_count : ssa_youth_medical_excluded_activity_truth_table.length = 2 := by simp [ssa_youth_medical_excluded_activity_truth_table, booleanAssignments_length]
+theorem ssa_youth_medical_excluded_activity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_medical_excluded_activity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_medical_excluded_activity_truth_table_true_count : booleanTrueCount ssa_youth_medical_excluded_activity_truth_table = 1 := by decide
+theorem ssa_youth_medical_excluded_activity_truth_table_false_count : booleanFalseCount ssa_youth_medical_excluded_activity_truth_table = 1 := by decide
+
+def ssa_youth_transfer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [received_social_security_pension, claim_within_14_days_after_last_instalment, qualified_after_first_day_within_14_day_period] =>
+        ssa_youth_transfer received_social_security_pension claim_within_14_days_after_last_instalment qualified_after_first_day_within_14_day_period
+    | _ => false)
+theorem ssa_youth_transfer_truth_table_row_count : ssa_youth_transfer_truth_table.length = 8 := by simp [ssa_youth_transfer_truth_table, booleanAssignments_length]
+theorem ssa_youth_transfer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_transfer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_transfer_truth_table_true_count : booleanTrueCount ssa_youth_transfer_truth_table = 1 := by decide
+theorem ssa_youth_transfer_truth_table_false_count : booleanFalseCount ssa_youth_transfer_truth_table = 7 := by decide
+
+def ssa_youth_age_continuation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [receiving_youth_allowance, would_cease_due_to_maximum_age, age_day_in_payment_period, age_day_last_day_of_period] =>
+        ssa_youth_age_continuation receiving_youth_allowance would_cease_due_to_maximum_age age_day_in_payment_period age_day_last_day_of_period
+    | _ => false)
+theorem ssa_youth_age_continuation_truth_table_row_count : ssa_youth_age_continuation_truth_table.length = 16 := by simp [ssa_youth_age_continuation_truth_table, booleanAssignments_length]
+theorem ssa_youth_age_continuation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_age_continuation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_age_continuation_truth_table_true_count : booleanTrueCount ssa_youth_age_continuation_truth_table = 1 := by decide
+theorem ssa_youth_age_continuation_truth_table_false_count : booleanFalseCount ssa_youth_age_continuation_truth_table = 15 := by decide
+
+def ssa_youth_study_exemption_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [temporary_incapacity_exemption, pre_or_post_natal_exemption, death_of_partner_exemption, domestic_violence_or_special_family_exemption, disabled_children_or_other_family_exemption, training_camp_exemption, special_circumstances_exemption] =>
+        ssa_youth_study_exemption temporary_incapacity_exemption pre_or_post_natal_exemption death_of_partner_exemption domestic_violence_or_special_family_exemption disabled_children_or_other_family_exemption training_camp_exemption special_circumstances_exemption
+    | _ => false)
+theorem ssa_youth_study_exemption_truth_table_row_count : ssa_youth_study_exemption_truth_table.length = 128 := by simp [ssa_youth_study_exemption_truth_table, booleanAssignments_length]
+theorem ssa_youth_study_exemption_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_youth_study_exemption_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_youth_study_exemption_truth_table_true_count : booleanTrueCount ssa_youth_study_exemption_truth_table = 127 := by decide
+theorem ssa_youth_study_exemption_truth_table_false_count : booleanFalseCount ssa_youth_study_exemption_truth_table = 1 := by decide
+
+def ssa_youth_age_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [minimum_youth_age_attained, maximum_youth_age_attained] =>
+        ssa_youth_age minimum_youth_age_attained maximum_youth_age_attained
+    | _ => false)
+theorem ssa_youth_age_truth_table_row_count : ssa_youth_age_truth_table.length = 4 := by simp [ssa_youth_age_truth_table, booleanAssignments_length]
+theorem ssa_youth_age_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_age_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_age_truth_table_true_count : booleanTrueCount ssa_youth_age_truth_table = 1 := by decide
+theorem ssa_youth_age_truth_table_false_count : booleanFalseCount ssa_youth_age_truth_table = 3 := by decide
+
+def ssa_youth_maximum_age_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [full_time_study, age_at_least_22, course_less_than_12_months, receiving_jobseeker_immediately_before_course, age_at_least_25, new_apprentice] =>
+        ssa_youth_maximum_age full_time_study age_at_least_22 course_less_than_12_months receiving_jobseeker_immediately_before_course age_at_least_25 new_apprentice
+    | _ => false)
+theorem ssa_youth_maximum_age_truth_table_row_count : ssa_youth_maximum_age_truth_table.length = 64 := by simp [ssa_youth_maximum_age_truth_table, booleanAssignments_length]
+theorem ssa_youth_maximum_age_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_youth_maximum_age_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_youth_maximum_age_truth_table_true_count : booleanTrueCount ssa_youth_maximum_age_truth_table = 41 := by decide
+theorem ssa_youth_maximum_age_truth_table_false_count : booleanFalseCount ssa_youth_maximum_age_truth_table = 23 := by decide
+
+def ssa_youth_maximum_age_continued_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [age_at_least_25, receiving_youth_allowance_immediately_before_25, full_time_study, course_commenced_before_25, new_apprentice, apprenticeship_started_before_25] =>
+        ssa_youth_maximum_age_continued age_at_least_25 receiving_youth_allowance_immediately_before_25 full_time_study course_commenced_before_25 new_apprentice apprenticeship_started_before_25
+    | _ => false)
+theorem ssa_youth_maximum_age_continued_truth_table_row_count : ssa_youth_maximum_age_continued_truth_table.length = 64 := by simp [ssa_youth_maximum_age_continued_truth_table, booleanAssignments_length]
+theorem ssa_youth_maximum_age_continued_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_youth_maximum_age_continued_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_youth_maximum_age_continued_truth_table_true_count : booleanTrueCount ssa_youth_maximum_age_continued_truth_table = 7 := by decide
+theorem ssa_youth_maximum_age_continued_truth_table_false_count : booleanFalseCount ssa_youth_maximum_age_continued_truth_table = 57 := by decide
+
+def ssa_youth_nil_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rate_would_be_nil, nil_merely_due_to_915a_election, nil_merely_due_to_advance_pharmaceutical_allowance] =>
+        ssa_youth_nil_bar rate_would_be_nil nil_merely_due_to_915a_election nil_merely_due_to_advance_pharmaceutical_allowance
+    | _ => false)
+theorem ssa_youth_nil_bar_truth_table_row_count : ssa_youth_nil_bar_truth_table.length = 8 := by simp [ssa_youth_nil_bar_truth_table, booleanAssignments_length]
+theorem ssa_youth_nil_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_nil_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_nil_bar_truth_table_true_count : booleanTrueCount ssa_youth_nil_bar_truth_table = 1 := by decide
+theorem ssa_youth_nil_bar_truth_table_false_count : booleanFalseCount ssa_youth_nil_bar_truth_table = 7 := by decide
+
+def ssa_youth_assets_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [excluded_from_youth_assets_test, assets_value_more_than_limit] =>
+        ssa_youth_assets_bar excluded_from_youth_assets_test assets_value_more_than_limit
+    | _ => false)
+theorem ssa_youth_assets_bar_truth_table_row_count : ssa_youth_assets_bar_truth_table.length = 4 := by simp [ssa_youth_assets_bar_truth_table, booleanAssignments_length]
+theorem ssa_youth_assets_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_assets_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_assets_bar_truth_table_true_count : booleanTrueCount ssa_youth_assets_bar_truth_table = 1 := by decide
+theorem ssa_youth_assets_bar_truth_table_false_count : booleanFalseCount ssa_youth_assets_bar_truth_table = 3 := by decide
+
+def ssa_youth_assets_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [person_is_independent] =>
+        ssa_youth_assets_excluded person_is_independent
+    | _ => false)
+theorem ssa_youth_assets_excluded_truth_table_row_count : ssa_youth_assets_excluded_truth_table.length = 2 := by simp [ssa_youth_assets_excluded_truth_table, booleanAssignments_length]
+theorem ssa_youth_assets_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_assets_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_assets_excluded_truth_table_true_count : booleanTrueCount ssa_youth_assets_excluded_truth_table = 1 := by decide
+theorem ssa_youth_assets_excluded_truth_table_false_count : booleanFalseCount ssa_youth_assets_excluded_truth_table = 1 := by decide
+
+def ssa_youth_limit_single_home_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member_of_couple, homeowner] =>
+        ssa_youth_limit_single_home member_of_couple homeowner
+    | _ => false)
+theorem ssa_youth_limit_single_home_truth_table_row_count : ssa_youth_limit_single_home_truth_table.length = 4 := by simp [ssa_youth_limit_single_home_truth_table, booleanAssignments_length]
+theorem ssa_youth_limit_single_home_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_limit_single_home_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_limit_single_home_truth_table_true_count : booleanTrueCount ssa_youth_limit_single_home_truth_table = 1 := by decide
+theorem ssa_youth_limit_single_home_truth_table_false_count : booleanFalseCount ssa_youth_limit_single_home_truth_table = 3 := by decide
+
+def ssa_youth_limit_single_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member_of_couple, homeowner] =>
+        ssa_youth_limit_single_other member_of_couple homeowner
+    | _ => false)
+theorem ssa_youth_limit_single_other_truth_table_row_count : ssa_youth_limit_single_other_truth_table.length = 4 := by simp [ssa_youth_limit_single_other_truth_table, booleanAssignments_length]
+theorem ssa_youth_limit_single_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_limit_single_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_limit_single_other_truth_table_true_count : booleanTrueCount ssa_youth_limit_single_other_truth_table = 1 := by decide
+theorem ssa_youth_limit_single_other_truth_table_false_count : booleanFalseCount ssa_youth_limit_single_other_truth_table = 3 := by decide
+
+def ssa_youth_limit_couple_home_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member_of_couple, homeowner] =>
+        ssa_youth_limit_couple_home member_of_couple homeowner
+    | _ => false)
+theorem ssa_youth_limit_couple_home_truth_table_row_count : ssa_youth_limit_couple_home_truth_table.length = 4 := by simp [ssa_youth_limit_couple_home_truth_table, booleanAssignments_length]
+theorem ssa_youth_limit_couple_home_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_limit_couple_home_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_limit_couple_home_truth_table_true_count : booleanTrueCount ssa_youth_limit_couple_home_truth_table = 1 := by decide
+theorem ssa_youth_limit_couple_home_truth_table_false_count : booleanFalseCount ssa_youth_limit_couple_home_truth_table = 3 := by decide
+
+def ssa_youth_limit_couple_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member_of_couple, homeowner] =>
+        ssa_youth_limit_couple_other member_of_couple homeowner
+    | _ => false)
+theorem ssa_youth_limit_couple_other_truth_table_row_count : ssa_youth_limit_couple_other_truth_table.length = 4 := by simp [ssa_youth_limit_couple_other_truth_table, booleanAssignments_length]
+theorem ssa_youth_limit_couple_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_limit_couple_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_limit_couple_other_truth_table_true_count : booleanTrueCount ssa_youth_limit_couple_other_truth_table = 1 := by decide
+theorem ssa_youth_limit_couple_other_truth_table_false_count : booleanFalseCount ssa_youth_limit_couple_other_truth_table = 3 := by decide
+
+def ssa_youth_partner_assets_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [member_of_couple] =>
+        ssa_youth_partner_assets member_of_couple
+    | _ => false)
+theorem ssa_youth_partner_assets_truth_table_row_count : ssa_youth_partner_assets_truth_table.length = 2 := by simp [ssa_youth_partner_assets_truth_table, booleanAssignments_length]
+theorem ssa_youth_partner_assets_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_partner_assets_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_partner_assets_truth_table_true_count : booleanTrueCount ssa_youth_partner_assets_truth_table = 1 := by decide
+theorem ssa_youth_partner_assets_truth_table_false_count : booleanFalseCount ssa_youth_partner_assets_truth_table = 1 := by decide
+
+def ssa_youth_multiple_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [receiving_youth_allowance, other_listed_payment_becomes_payable, payment_under_552a_scheme_made_or_may_be_made, assurance_of_support_applies] =>
+        ssa_youth_multiple_exclusion receiving_youth_allowance other_listed_payment_becomes_payable payment_under_552a_scheme_made_or_may_be_made assurance_of_support_applies
+    | _ => false)
+theorem ssa_youth_multiple_exclusion_truth_table_row_count : ssa_youth_multiple_exclusion_truth_table.length = 16 := by simp [ssa_youth_multiple_exclusion_truth_table, booleanAssignments_length]
+theorem ssa_youth_multiple_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_multiple_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_multiple_exclusion_truth_table_true_count : booleanTrueCount ssa_youth_multiple_exclusion_truth_table = 13 := by decide
+theorem ssa_youth_multiple_exclusion_truth_table_false_count : booleanFalseCount ssa_youth_multiple_exclusion_truth_table = 3 := by decide
+
+def ssa_youth_multiple_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subject_to_multiple_entitlement_exclusion] =>
+        ssa_youth_multiple_bar subject_to_multiple_entitlement_exclusion
+    | _ => false)
+theorem ssa_youth_multiple_bar_truth_table_row_count : ssa_youth_multiple_bar_truth_table.length = 2 := by simp [ssa_youth_multiple_bar_truth_table, booleanAssignments_length]
+theorem ssa_youth_multiple_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_multiple_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_multiple_bar_truth_table_true_count : booleanTrueCount ssa_youth_multiple_bar_truth_table = 1 := by decide
+theorem ssa_youth_multiple_bar_truth_table_false_count : booleanFalseCount ssa_youth_multiple_bar_truth_table = 1 := by decide
+
+def ssa_youth_widow_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [armed_services_widow_or_widower, receiving_mrca_234_1_b_weekly_amount, received_mrca_236_5_lump_sum] =>
+        ssa_youth_widow_bar armed_services_widow_or_widower receiving_mrca_234_1_b_weekly_amount received_mrca_236_5_lump_sum
+    | _ => false)
+theorem ssa_youth_widow_bar_truth_table_row_count : ssa_youth_widow_bar_truth_table.length = 8 := by simp [ssa_youth_widow_bar_truth_table, booleanAssignments_length]
+theorem ssa_youth_widow_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_widow_bar_truth_table_true_count : booleanTrueCount ssa_youth_widow_bar_truth_table = 3 := by decide
+theorem ssa_youth_widow_bar_truth_table_false_count : booleanFalseCount ssa_youth_widow_bar_truth_table = 5 := by decide
+
+def ssa_youth_employment_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subject_to_employment_related_exclusion] =>
+        ssa_youth_employment_bar subject_to_employment_related_exclusion
+    | _ => false)
+theorem ssa_youth_employment_bar_truth_table_row_count : ssa_youth_employment_bar_truth_table.length = 2 := by simp [ssa_youth_employment_bar_truth_table, booleanAssignments_length]
+theorem ssa_youth_employment_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_employment_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_employment_bar_truth_table_true_count : booleanTrueCount ssa_youth_employment_bar_truth_table = 1 := by decide
+theorem ssa_youth_employment_bar_truth_table_false_count : booleanFalseCount ssa_youth_employment_bar_truth_table = 1 := by decide
+
+def ssa_youth_employment_nonstudent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [full_time_study, new_apprentice, one_or_more_553a_to_553c_apply] =>
+        ssa_youth_employment_nonstudent full_time_study new_apprentice one_or_more_553a_to_553c_apply
+    | _ => false)
+theorem ssa_youth_employment_nonstudent_truth_table_row_count : ssa_youth_employment_nonstudent_truth_table.length = 8 := by simp [ssa_youth_employment_nonstudent_truth_table, booleanAssignments_length]
+theorem ssa_youth_employment_nonstudent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_employment_nonstudent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_employment_nonstudent_truth_table_true_count : booleanTrueCount ssa_youth_employment_nonstudent_truth_table = 1 := by decide
+theorem ssa_youth_employment_nonstudent_truth_table_false_count : booleanFalseCount ssa_youth_employment_nonstudent_truth_table = 7 := by decide
+
+def ssa_youth_employment_student_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [full_time_study, new_apprentice, section_553c_applies] =>
+        ssa_youth_employment_student full_time_study new_apprentice section_553c_applies
+    | _ => false)
+theorem ssa_youth_employment_student_truth_table_row_count : ssa_youth_employment_student_truth_table.length = 8 := by simp [ssa_youth_employment_student_truth_table, booleanAssignments_length]
+theorem ssa_youth_employment_student_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_employment_student_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_employment_student_truth_table_true_count : booleanTrueCount ssa_youth_employment_student_truth_table = 3 := by decide
+theorem ssa_youth_employment_student_truth_table_false_count : booleanFalseCount ssa_youth_employment_student_truth_table = 5 := by decide
+
+def ssa_youth_covid_historical_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [period_between_1_april_and_30_june_2021, secretary_satisfied_covid_quarantine_or_caring_throughout, secretary_satisfied_hours_reduced_due_to_circumstance, activity_condition_satisfied, leave_condition_satisfied, youth_age_throughout, resident_throughout, residence_exempt_throughout] =>
+        ssa_youth_covid_historical period_between_1_april_and_30_june_2021 secretary_satisfied_covid_quarantine_or_caring_throughout secretary_satisfied_hours_reduced_due_to_circumstance activity_condition_satisfied leave_condition_satisfied youth_age_throughout resident_throughout residence_exempt_throughout
+    | _ => false)
+theorem ssa_youth_covid_historical_truth_table_row_count : ssa_youth_covid_historical_truth_table.length = 256 := by simp [ssa_youth_covid_historical_truth_table, booleanAssignments_length]
+theorem ssa_youth_covid_historical_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem ssa_youth_covid_historical_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem ssa_youth_covid_historical_truth_table_true_count : booleanTrueCount ssa_youth_covid_historical_truth_table = 3 := by decide
+theorem ssa_youth_covid_historical_truth_table_false_count : booleanFalseCount ssa_youth_covid_historical_truth_table = 253 := by decide
+
+def ssa_youth_covid_activity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [activity_test_satisfied_throughout, activity_test_not_required] =>
+        ssa_youth_covid_activity activity_test_satisfied_throughout activity_test_not_required
+    | _ => false)
+theorem ssa_youth_covid_activity_truth_table_row_count : ssa_youth_covid_activity_truth_table.length = 4 := by simp [ssa_youth_covid_activity_truth_table, booleanAssignments_length]
+theorem ssa_youth_covid_activity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_covid_activity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_covid_activity_truth_table_true_count : booleanTrueCount ssa_youth_covid_activity_truth_table = 3 := by decide
+theorem ssa_youth_covid_activity_truth_table_false_count : booleanFalseCount ssa_youth_covid_activity_truth_table = 1 := by decide
+
+def ssa_youth_covid_leave_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [no_leave_entitlement, reasonable_steps_to_access_leave, leave_reduced_due_to_covid, leave_less_than_youth_allowance] =>
+        ssa_youth_covid_leave no_leave_entitlement reasonable_steps_to_access_leave leave_reduced_due_to_covid leave_less_than_youth_allowance
+    | _ => false)
+theorem ssa_youth_covid_leave_truth_table_row_count : ssa_youth_covid_leave_truth_table.length = 16 := by simp [ssa_youth_covid_leave_truth_table, booleanAssignments_length]
+theorem ssa_youth_covid_leave_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_youth_covid_leave_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_youth_covid_leave_truth_table_true_count : booleanTrueCount ssa_youth_covid_leave_truth_table = 15 := by decide
+theorem ssa_youth_covid_leave_truth_table_false_count : booleanFalseCount ssa_youth_covid_leave_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

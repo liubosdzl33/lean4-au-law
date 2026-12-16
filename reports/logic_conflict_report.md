@@ -3351,3 +3351,11 @@ are alternatives once the other requirements hold. Lean proves examples
 using hardship alone or the specified remote-location difficulty alone.
 The disagreement concerns the draft encoding and does not establish a
 conflict in the legislation.
+
+
+## Queensland moveable-dwelling relocation
+
+The [relocation comparisons](qld_relocation_comparisons.json) found differences
+in sections 223 and 224. The reference distinguishes alternative notice
+grounds and alternative authority to enforce relocation. These draft
+differences do not establish a conflict in the Act.

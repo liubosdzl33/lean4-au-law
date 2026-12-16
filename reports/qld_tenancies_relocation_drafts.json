@@ -1,0 +1,521 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "222": "When does part 6 apply to premises under an agreement?",
+      "223": "When may a lessor give a notice to relocate for work in the park?",
+      "224": "When may a lessor enforce relocation under a notice?",
+      "225": "When is the agreement taken to be amended after relocation?",
+      "226": "When are a tenant's relocation costs payable by the lessor?",
+      "227": "When may either party apply to the tribunal about relocation?"
+    }
+  },
+  "drafts": {
+    "222": {
+      "binding": {
+        "section": "222",
+        "text_sha256": "77d4efd2b06f86258a40024d63c640bff8bad4d2ac7a6c3280e9b394a15d701b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2268.18,
+            "prompt_sha256": "ddadb4190aec62d14d45fe9a8051b55dd90fe4bb300c4ed0d274426c94db5b80",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 392,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 132647068
+          }
+        }
+      ],
+      "candidate": {
+        "name": "part_6_applies",
+        "meaning": "true means part 6 applies to premises under an agreement",
+        "inputs": [
+          "agreement_exists",
+          "premises_are_moveable",
+          "premises_are_in_moveable_dwelling_park"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_exists",
+              "value": true
+            },
+            {
+              "input": "premises_are_moveable",
+              "value": true
+            },
+            {
+              "input": "premises_are_in_moveable_dwelling_park",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "does not model the legal definition of 'moveable dwelling premises'",
+          "does not model the legal definition of 'moveable dwelling park'",
+          "does not model the legal definition of 'agreement' in this context"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_exists"
+          },
+          {
+            "var": "premises_are_moveable"
+          },
+          {
+            "var": "premises_are_in_moveable_dwelling_park"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 31,
+        "end": 176,
+        "sha256": "0e62778d852d12f5803778292f6fc6dbe6db6e467a1eec284d8cfd1f1f2774f7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_part_6_applies (arg_agreement_exists arg_premises_are_moveable arg_premises_are_in_moveable_dwelling_park : Bool) : Bool :=\n  (arg_agreement_exists && arg_premises_are_moveable && arg_premises_are_in_moveable_dwelling_park)\ntheorem candidate_part_6_applies_has_true_case : candidate_part_6_applies true true true = true := by decide\ntheorem candidate_part_6_applies_has_false_case : candidate_part_6_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "223": {
+      "binding": {
+        "section": "223",
+        "text_sha256": "799853ec6fa7d4625addaec4ceaa66f9e1d1a63704c76d5b892f6efbbc067db1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3024.39,
+            "prompt_sha256": "32d7405caedec25b046985da192b01ce9f4fb13d37223d5c8b83ea0e26dd6a5f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 834,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 280,
+            "load_duration_ns": 130819510
+          },
+          "original_name": "can_lessor_give_notice_to_relocate_for_work_in_park",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_223",
+        "meaning": "true means the lessor may give a notice to relocate for work in the park as per the condition stated",
+        "inputs": [
+          "relocation_necessary_for_work_in_park",
+          "relocation_necessary_for_emergency",
+          "relocation_necessary_for_health_or_safety",
+          "relocation_necessary_for_site_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "relocation_necessary_for_work_in_park",
+              "value": true
+            },
+            {
+              "input": "relocation_necessary_for_emergency",
+              "value": true
+            },
+            {
+              "input": "relocation_necessary_for_health_or_safety",
+              "value": true
+            },
+            {
+              "input": "relocation_necessary_for_site_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8",
+        "limitations": [
+          "other_site_reasonably_comparable",
+          "notice_period_not_less_than_1_month",
+          "notice_in_writing",
+          "identify_relocation_site",
+          "state_relocation_period",
+          "state_reasons_for_relocation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "relocation_necessary_for_work_in_park"
+          },
+          {
+            "var": "relocation_necessary_for_emergency"
+          },
+          {
+            "var": "relocation_necessary_for_health_or_safety"
+          },
+          {
+            "var": "relocation_necessary_for_site_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 328,
+        "end": 442,
+        "sha256": "19d259978d82d3431ccdc318f21c4d5197abe32eb97a6ed3cb59cacb074681f4",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_223 (arg_relocation_necessary_for_work_in_park arg_relocation_necessary_for_emergency arg_relocation_necessary_for_health_or_safety arg_relocation_necessary_for_site_agreement : Bool) : Bool :=\n  (arg_relocation_necessary_for_work_in_park && arg_relocation_necessary_for_emergency && arg_relocation_necessary_for_health_or_safety && arg_relocation_necessary_for_site_agreement)\ntheorem candidate_qld_section_223_has_true_case : candidate_qld_section_223 true true true true = true := by decide\ntheorem candidate_qld_section_223_has_false_case : candidate_qld_section_223 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "224": {
+      "binding": {
+        "section": "224",
+        "text_sha256": "1565a3a911260bc95e1f23c54560a16dd9ece08de360f8443b8585d763a5bbf5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1407.7,
+            "prompt_sha256": "01d9d56b4bc7578531010c042d204c951ebc88bda654de153a401f777add17ab",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 366,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 116,
+            "load_duration_ns": 127568147
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_enforce_relocation",
+        "meaning": "true means the lessor may take action to enforce the tenant’s relocation under a notice to relocate",
+        "inputs": [
+          "tenant_agrees",
+          "tribunal_orders_relocation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_agrees",
+              "value": true
+            },
+            {
+              "input": "tribunal_orders_relocation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "notice_to_relocate",
+          "penalty_units"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_agrees"
+          },
+          {
+            "var": "tribunal_orders_relocation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 224,
+        "end": 392,
+        "sha256": "02185a297cdb490d9c16d9ba97bc14b9a7d9f2a57393ec5660b172a23ff88854",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_enforce_relocation (arg_tenant_agrees arg_tribunal_orders_relocation : Bool) : Bool :=\n  (arg_tenant_agrees && arg_tribunal_orders_relocation)\ntheorem candidate_can_enforce_relocation_has_true_case : candidate_can_enforce_relocation true true = true := by decide\ntheorem candidate_can_enforce_relocation_has_false_case : candidate_can_enforce_relocation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "225": {
+      "binding": {
+        "section": "225",
+        "text_sha256": "37126e55e13cdb9ac05607feff02a61c3512e61c615a4f672c0dc4a756220c08"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1965.07,
+            "prompt_sha256": "6f5abe84124376b6a3f4534ee053e77e75e117e4bd9e8926989aef8c484f0af1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 330,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 127211690
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_amended_after_relocation",
+        "meaning": "true means the tenant has complied with the notice to relocate and the agreement is amended to reflect the new site",
+        "inputs": [
+          "notice_given",
+          "compliance_with_notice",
+          "relocation_occurred"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "compliance_with_notice",
+              "value": true
+            },
+            {
+              "input": "relocation_occurred",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5",
+        "limitations": [
+          "does not model the content of the amendment",
+          "does not model the legal consequences of the amendment",
+          "does not model the conditions under which notice is given"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "compliance_with_notice"
+          },
+          {
+            "var": "relocation_occurred"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 32,
+        "end": 300,
+        "sha256": "a8384f231a47828f70bdadc6b653956e5cbba9aea1e7541cf72d5751aaccf9b7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_amended_after_relocation (arg_notice_given arg_compliance_with_notice arg_relocation_occurred : Bool) : Bool :=\n  (arg_notice_given && arg_compliance_with_notice && arg_relocation_occurred)\ntheorem candidate_agreement_amended_after_relocation_has_true_case : candidate_agreement_amended_after_relocation true true true = true := by decide\ntheorem candidate_agreement_amended_after_relocation_has_false_case : candidate_agreement_amended_after_relocation false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "226": {
+      "binding": {
+        "section": "226",
+        "text_sha256": "7e328202a9b7b1ef705627c0c8fb6cd25e62107a17f117d2bd9bd2a83e35a227"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2187.48,
+            "prompt_sha256": "778002823edcaf6c95fd98893bedc2de4b5457ef916d7f763ee2d3c900eb0eb6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 380,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 129214448
+          }
+        }
+      ],
+      "candidate": {
+        "name": "relocation_costs_payable",
+        "meaning": "true means the lessor must pay the tenant's reasonable relocation costs as defined in subsection (1)",
+        "inputs": [
+          "notice_given",
+          "complying_with_notice",
+          "reasonable_costs_incurred"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "complying_with_notice",
+              "value": true
+            },
+            {
+              "input": "reasonable_costs_incurred",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4",
+        "limitations": [
+          "no mention of tribunal application affecting payable costs",
+          "no mention of specific cost thresholds or definitions",
+          "no mention of time limits for claiming costs"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "complying_with_notice"
+          },
+          {
+            "var": "reasonable_costs_incurred"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 211,
+        "sha256": "cabbf3222c82f9e6a8ece94d856c47ed1b5fa5e3b9aac70cf36d2d51068bb3d3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_relocation_costs_payable (arg_notice_given arg_complying_with_notice arg_reasonable_costs_incurred : Bool) : Bool :=\n  (arg_notice_given && arg_complying_with_notice && arg_reasonable_costs_incurred)\ntheorem candidate_relocation_costs_payable_has_true_case : candidate_relocation_costs_payable true true true = true := by decide\ntheorem candidate_relocation_costs_payable_has_false_case : candidate_relocation_costs_payable false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "227": {
+      "binding": {
+        "section": "227",
+        "text_sha256": "a2704c5235c7d1b23fef84916efebbb9eefce2951fec3ed03f3457135e961602"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2730.8,
+            "prompt_sha256": "4d359273af1fc57fadf4f3f29868cff6a9e9b82f27b74925b08ce66636d95c22",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 571,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 131604131
+          }
+        }
+      ],
+      "candidate": {
+        "name": "relocation_application_allowed",
+        "meaning": "true means either party may apply to the tribunal about relocation",
+        "inputs": [
+          "notice_to_relocate_given",
+          "tenant_has_not_complied",
+          "tenant_proposing_not_to_comply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_relocate_given",
+              "value": true
+            },
+            {
+              "input": "tenant_has_not_complied",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_to_relocate_given",
+              "value": true
+            },
+            {
+              "input": "tenant_proposing_not_to_comply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the tribunal's discretion in making orders is not modeled",
+          "the conditions for compliance or non-compliance are not fully detailed",
+          "the effect of the notice to relocate is not modeled",
+          "the process for applying to the tribunal is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_to_relocate_given"
+              },
+              {
+                "var": "tenant_has_not_complied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_to_relocate_given"
+              },
+              {
+                "var": "tenant_proposing_not_to_comply"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 829,
+        "end": 900,
+        "sha256": "b13ef8d08863478f79bf8d1c61825bec570b94c8d2898c487b87051e1490c9ec",
+        "truth_table_rows": 8,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_relocation_application_allowed (arg_notice_to_relocate_given arg_tenant_has_not_complied arg_tenant_proposing_not_to_comply : Bool) : Bool :=\n  ((arg_notice_to_relocate_given && arg_tenant_has_not_complied) || (arg_notice_to_relocate_given && arg_tenant_proposing_not_to_comply))\ntheorem candidate_relocation_application_allowed_has_true_case : candidate_relocation_application_allowed true false true = true := by decide\ntheorem candidate_relocation_application_allowed_has_false_case : candidate_relocation_application_allowed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

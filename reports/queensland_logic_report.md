@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 187 pinned sections across two Acts. These are separate from the
+rules in 193 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -261,3 +261,17 @@ assignments because the draft required all four grounds. Sections 221A and
 221C agreed on their restricted domains. Nine attempts used 8,256 prompt
 tokens, 2,492 generated tokens and 29.44 seconds of model-call time.
 Waiting and compilation are excluded.
+
+
+## Moveable-dwelling relocation
+
+The [model](../LeanAuLaw/Queensland/MoveableDwellingRelocation.lean) adds
+selected rules in sections 222–227. It covers notice grounds and timing,
+enforcement, agreement amendment, costs and tribunal applications.
+
+The [comparisons](qld_relocation_comparisons.json) cover six local drafts.
+Section 223 differed on 14 of 16 restricted ground assignments. Section 224
+differed on two of four assignments because either agreement or a tribunal
+order can suffice. The other comparisons agreed on their restricted domains.
+Six attempts used 2,873 prompt tokens, 1,211 generated tokens and 13.58 seconds
+of model-call time. Waiting and compilation are excluded.

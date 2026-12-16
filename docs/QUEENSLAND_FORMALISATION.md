@@ -206,3 +206,17 @@ Run `python3 tools/draft_queensland.py --source tenancies --repair-orders`
 to generate missing local drafts. Run
 `python3 -m tools.compare_queensland_repair_orders --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Moveable-dwelling relocation
+
+[MoveableDwellingRelocation.lean](../LeanAuLaw/Queensland/MoveableDwellingRelocation.lean)
+covers selected rules in sections 222–227. The notice screen checks the
+applicable grounds, destination, comparability, reasonable period and written
+contents. The calendar-month finding is supplied by the caller. Separate
+screens cover enforcement, amendment of the agreement, costs and applications
+to the tribunal.
+
+Run `python3 tools/draft_queensland.py --source tenancies --relocation`
+to generate missing local drafts. Run
+`python3 -m tools.compare_queensland_relocation --check --verify-lean`
+to reproduce the restricted comparisons.

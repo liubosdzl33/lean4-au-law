@@ -1,0 +1,160 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "74c4e76dbaf5f683ea72f1b09e875a5865ecebc71e9bbce5b274449e97611b96",
+  "lean_sha256": "d42eb31d1c6a97f6ce3235def6cb0401c560a98ede9b2a8967b22fd706f08191",
+  "usage": {
+    "attempts": 6,
+    "missing_usage": 0,
+    "prompt_tokens": 2873,
+    "generated_tokens": 1211,
+    "model_elapsed_ms": 13583.62
+  },
+  "comparisons": [
+    {
+      "section": "222",
+      "status": "unreviewed",
+      "assumptions": "The premises are assessed under an agreement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "223",
+      "status": "unreviewed",
+      "assumptions": "The lessor is a home owner. All other notice requirements are met. The grounds are alternatives.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": false,
+            "relocation_necessary_for_health_or_safety": false,
+            "relocation_necessary_for_site_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": false,
+            "relocation_necessary_for_health_or_safety": true,
+            "relocation_necessary_for_site_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": false,
+            "relocation_necessary_for_health_or_safety": true,
+            "relocation_necessary_for_site_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": true,
+            "relocation_necessary_for_health_or_safety": false,
+            "relocation_necessary_for_site_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": true,
+            "relocation_necessary_for_health_or_safety": false,
+            "relocation_necessary_for_site_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": true,
+            "relocation_necessary_for_health_or_safety": true,
+            "relocation_necessary_for_site_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": false,
+            "relocation_necessary_for_emergency": true,
+            "relocation_necessary_for_health_or_safety": true,
+            "relocation_necessary_for_site_agreement": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "relocation_necessary_for_work_in_park": true,
+            "relocation_necessary_for_emergency": false,
+            "relocation_necessary_for_health_or_safety": false,
+            "relocation_necessary_for_site_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "224",
+      "status": "unreviewed",
+      "assumptions": "The order specifies relocation to the site in the notice.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_agrees": false,
+            "tribunal_orders_relocation": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "tribunal_orders_relocation": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "225",
+      "status": "unreviewed",
+      "assumptions": "A notice was given. Compliance entails relocation to the noticed site.",
+      "assignments": 3,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "226",
+      "status": "unreviewed",
+      "assumptions": "Costs means reasonable expenses incurred by the tenant in complying with the notice.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "227",
+      "status": "unreviewed",
+      "assumptions": "The tenant need not have informed the lessor of a proposal not to comply.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

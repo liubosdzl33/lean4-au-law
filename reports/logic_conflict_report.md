@@ -1,24 +1,31 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the specific-deduction review
+**Prepared:** 16 December 2026, after the consumer-guarantee review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,704 source-reviewed
-Commonwealth rule records across 444 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,765 source-reviewed
+Commonwealth rule records across 461 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,569 Boolean truth tables. Lean's kernel checks 1,568
-exhaustive tables over 75,584 rows. The 15-input Migration Act section 46
+The generator checks 1,627 Boolean truth tables. Lean's kernel checks 1,626
+exhaustive tables over 75,932 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 17,157 public theorem declarations were audited.
-Together the tables cover 108,352 assignments. Each table has at least one
+The build passed and 17,709 public theorem declarations were audited.
+Together the tables cover 108,700 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The consumer-guarantee proofs cover the prescribed price boundary,
+resupply exclusions, simultaneous description and sample guarantees, and
+the separation of due care from the professional-services exception.
+Section 65 exclusions apply across the Division. The section 62 time
+interpretation and supplied factual judgments are documented in
+[consumer guarantees](../docs/CONSUMER_GUARANTEES.md).
+
 The [segment drafting sample](../docs/SOURCE_SEGMENTS.md) compiled four
 unreviewed gates for section 25-25. Their limitations include omitted
 calculations and context. These drafts contribute no reviewed rules.

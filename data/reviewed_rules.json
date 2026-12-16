@@ -69691,6 +69691,1654 @@
       "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (4)"
+    },
+    {
+      "id": "acl_s3_goods_routes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods qualify by price, ordinary household kind, or a vehicle or trailer principally for road transport of goods, subject to subsection (2).",
+      "boolean_inputs": [
+        "price_within_limit",
+        "household_kind",
+        "road_goods_vehicle"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "price_within_limit"
+          },
+          {
+            "var": "household_kind"
+          },
+          {
+            "var": "road_goods_vehicle"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1)"
+    },
+    {
+      "id": "acl_s3_resupply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Resupply excludes goods, with the trade or commerce qualification for gift cards.",
+      "boolean_inputs": [
+        "resupply",
+        "gift_card",
+        "resupply_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resupply"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "gift_card"
+                }
+              },
+              {
+                "var": "resupply_in_trade"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (2)"
+    },
+    {
+      "id": "acl_s3_transformation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods used up or transformed in trade or commerce in the stated production or repair processes are excluded.",
+      "boolean_inputs": [
+        "using_up_or_transforming",
+        "in_trade",
+        "production_or_manufacture",
+        "repairing_or_treating"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "using_up_or_transforming"
+          },
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "production_or_manufacture"
+              },
+              {
+                "var": "repairing_or_treating"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (2)"
+    },
+    {
+      "id": "acl_s3_services_routes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services qualify by price or ordinary household kind.",
+      "boolean_inputs": [
+        "price_within_limit",
+        "household_kind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "price_within_limit"
+          },
+          {
+            "var": "household_kind"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (3)"
+    },
+    {
+      "id": "acl_s3_price_limit_1",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.",
+      "unit": "dollars",
+      "value": 40000,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1)"
+    },
+    {
+      "id": "acl_s3_price_limit_3",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.",
+      "unit": "dollars",
+      "value": 40000,
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (3)"
+    },
+    {
+      "id": "acl_s3_purchase_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The purchase price applies unless the mixed-supply allocation rule applies.",
+      "boolean_inputs": [
+        "purchased",
+        "mixed_unallocated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purchased"
+          },
+          {
+            "not": {
+              "var": "mixed_unallocated"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (4)"
+    },
+    {
+      "id": "acl_s3_mixed_supplier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an unallocated mixed purchase, use the supplier standalone price if available.",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "supplier_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "var": "supplier_standalone_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5)"
+    },
+    {
+      "id": "acl_s3_mixed_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise use the lowest reasonable other-supplier standalone price when available.",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "supplier_standalone_available",
+        "other_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "not": {
+              "var": "supplier_standalone_available"
+            }
+          },
+          {
+            "var": "other_standalone_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5)"
+    },
+    {
+      "id": "acl_s3_mixed_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no standalone purchase is possible, use the value at acquisition.",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "any_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "not": {
+              "var": "any_standalone_available"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5)"
+    },
+    {
+      "id": "acl_s3_nonpurchase_supplier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-purchase use the supplier standalone price unless subsection (7) or (8) applies.",
+      "boolean_inputs": [
+        "not_purchased",
+        "supplier_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "var": "supplier_standalone_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (6)"
+    },
+    {
+      "id": "acl_s3_nonpurchase_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-purchase unavailable standalone from the supplier, use the lowest reasonable other-supplier price.",
+      "boolean_inputs": [
+        "not_purchased",
+        "supplier_standalone_available",
+        "other_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "not": {
+              "var": "supplier_standalone_available"
+            }
+          },
+          {
+            "var": "other_standalone_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (7)"
+    },
+    {
+      "id": "acl_s3_nonpurchase_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-purchase unavailable standalone from any supplier, use its value at acquisition.",
+      "boolean_inputs": [
+        "not_purchased",
+        "any_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "not": {
+              "var": "any_standalone_available"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (8)"
+    },
+    {
+      "id": "acl_s3_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Obtaining connected credit that increases the price is a service whose price includes that increase.",
+      "boolean_inputs": [
+        "credit_connected",
+        "price_increased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "credit_connected"
+          },
+          {
+            "var": "price_increased"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (9)"
+    },
+    {
+      "id": "acl_s3_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In relevant proceedings consumer status is presumed unless the contrary is established.",
+      "boolean_inputs": [
+        "alleged_in_relevant_proceeding",
+        "contrary_established"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleged_in_relevant_proceeding"
+          },
+          {
+            "not": {
+              "var": "contrary_established"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (10)"
+    },
+    {
+      "id": "acl_s3_mixed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A mixed supply combines the goods or services with other property or services.",
+      "boolean_inputs": [
+        "acquired_with_other_property_or_services"
+      ],
+      "formula": {
+        "var": "acquired_with_other_property_or_services"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (11)"
+    },
+    {
+      "id": "acl_s3_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A supply to a consumer is a supply to a person taken to have acquired the goods or services as a consumer.",
+      "boolean_inputs": [
+        "acquired_as_consumer"
+      ],
+      "formula": {
+        "var": "acquired_as_consumer"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "3",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "extractor_version": 5,
+      "excerpt_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (12)"
+    },
+    {
+      "id": "acl_s51_title",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The title guarantee applies to goods supplied to a consumer except hire, lease or limited-title supplies.",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "hire_or_lease",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "hire_or_lease"
+            }
+          },
+          {
+            "not": {
+              "var": "limited_title"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "51",
+      "provision_key": "v3:bccd0fe3f80a58acd943bd5d8df5a7d71b7980926f1adfde8634ebc8637a61ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 51 Guarantee as to title / subsection (1)"
+    },
+    {
+      "id": "acl_s51_limited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Limited title arises where the contract or its circumstances show an intention to transfer only the title held by the supplier or another.",
+      "boolean_inputs": [
+        "transfer_only_existing_title",
+        "contract_express_or_inferred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer_only_existing_title"
+          },
+          {
+            "var": "contract_express_or_inferred"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "51",
+      "provision_key": "v3:bccd0fe3f80a58acd943bd5d8df5a7d71b7980926f1adfde8634ebc8637a61ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 51 Guarantee as to title / subsection (2)"
+    },
+    {
+      "id": "acl_s52_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Undisturbed possession is guaranteed for non-limited-title supplies of goods to consumers.",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "limited_title"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "52",
+      "provision_key": "v3:d1b7c567e8a881ba20e1e3f524efc123d5dade02e4a52730e5284a89c7495052",
+      "extractor_version": 5,
+      "excerpt_sha256": "9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (1)"
+    },
+    {
+      "id": "acl_s52_disclosed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary guarantee does not apply to the extent of lawful disturbance by an entitled person under a previously disclosed security, charge or encumbrance.",
+      "boolean_inputs": [
+        "lawfully_disturbed",
+        "entitled_person",
+        "disclosed_before_agreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawfully_disturbed"
+          },
+          {
+            "var": "entitled_person"
+          },
+          {
+            "var": "disclosed_before_agreement"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "52",
+      "provision_key": "v3:d1b7c567e8a881ba20e1e3f524efc123d5dade02e4a52730e5284a89c7495052",
+      "extractor_version": 5,
+      "excerpt_sha256": "9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (2)"
+    },
+    {
+      "id": "acl_s52_limited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Limited-title supplies have the distinct non-disturbance guarantee for the persons listed in subsection (3).",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "var": "limited_title"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "52",
+      "provision_key": "v3:d1b7c567e8a881ba20e1e3f524efc123d5dade02e4a52730e5284a89c7495052",
+      "extractor_version": 5,
+      "excerpt_sha256": "9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (3)"
+    },
+    {
+      "id": "acl_s52_hire_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For hire or lease, the guarantee applies only for the hire or lease period.",
+      "boolean_inputs": [
+        "hire_or_lease",
+        "within_hire_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hire_or_lease"
+          },
+          {
+            "var": "within_hire_period"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "52",
+      "provision_key": "v3:d1b7c567e8a881ba20e1e3f524efc123d5dade02e4a52730e5284a89c7495052",
+      "extractor_version": 5,
+      "excerpt_sha256": "9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (4)"
+    },
+    {
+      "id": "acl_s53_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-limited-title consumer supplies carry the guarantee about encumbrances until property passes.",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "limited_title"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "53",
+      "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s53_encumbrance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an encumbrance, subsection (1)(c) refers to lack of prior written disclosure or lack of express consumer consent.",
+      "boolean_inputs": [
+        "not_disclosed_in_writing_before",
+        "not_expressly_consented"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "not_disclosed_in_writing_before"
+          },
+          {
+            "var": "not_expressly_consented"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "53",
+      "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s53_floating",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A floating charge alone does not establish failure until it becomes fixed and enforceable.",
+      "boolean_inputs": [
+        "floating_charge",
+        "becomes_fixed_enforceable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "floating_charge"
+          },
+          {
+            "not": {
+              "var": "becomes_fixed_enforceable"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "53",
+      "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (2)"
+    },
+    {
+      "id": "acl_s53_limited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For limited title, securities known to the supplier and unknown to the consumer must be disclosed before agreement.",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title",
+        "known_supplier",
+        "known_consumer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "var": "limited_title"
+          },
+          {
+            "var": "known_supplier"
+          },
+          {
+            "not": {
+              "var": "known_consumer"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "53",
+      "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (3)"
+    },
+    {
+      "id": "acl_s53_hire_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply to hire or lease.",
+      "boolean_inputs": [
+        "hire_or_lease"
+      ],
+      "formula": {
+        "var": "hire_or_lease"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "53",
+      "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+      "extractor_version": 5,
+      "excerpt_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (4)"
+    },
+    {
+      "id": "acl_s54_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The acceptable-quality guarantee applies to trade or commerce supplies of goods to consumers except auction sales.",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (1)"
+    },
+    {
+      "id": "acl_s54_reasonable_quality",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Assess common-purpose fitness, appearance, defects, safety and durability as a fully informed reasonable consumer would, having regard to subsection (3).",
+      "boolean_inputs": [
+        "reasonable_consumer_accepts_with_full_knowledge"
+      ],
+      "formula": {
+        "var": "reasonable_consumer_accepts_with_full_knowledge"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (2)"
+    },
+    {
+      "id": "acl_s54_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods otherwise of unacceptable quality are deemed acceptable if the only reasons were specifically drawn to the consumer before agreement.",
+      "boolean_inputs": [
+        "only_reasons_specifically_drawn_before"
+      ],
+      "formula": {
+        "var": "only_reasons_specifically_drawn_before"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (4)"
+    },
+    {
+      "id": "acl_s54_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For displayed goods the reasons are taken to have been specifically drawn to attention if disclosed on a transparent written notice displayed with them.",
+      "boolean_inputs": [
+        "display_sale_or_hire",
+        "would_be_unacceptable",
+        "reasons_on_written_notice",
+        "notice_displayed",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "display_sale_or_hire"
+          },
+          {
+            "var": "would_be_unacceptable"
+          },
+          {
+            "var": "reasons_on_written_notice"
+          },
+          {
+            "var": "notice_displayed"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (5)"
+    },
+    {
+      "id": "acl_s54_abnormal_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires the consumer causation or failure of reasonable prevention and damage by abnormal use.",
+      "boolean_inputs": [
+        "consumer_caused_or_failed_reasonable_steps",
+        "damaged_by_abnormal_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_caused_or_failed_reasonable_steps"
+          },
+          {
+            "var": "damaged_by_abnormal_use"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (6)"
+    },
+    {
+      "id": "acl_s54_examination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The guarantee does not fail for a defect that the pre-agreement examination ought reasonably to have revealed.",
+      "boolean_inputs": [
+        "examined_before_agreement",
+        "ought_reveal_unacceptable_quality"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examined_before_agreement"
+          },
+          {
+            "var": "ought_reveal_unacceptable_quality"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "54",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "extractor_version": 5,
+      "excerpt_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (7)"
+    },
+    {
+      "id": "acl_s55_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The disclosed or represented purpose guarantee applies to trade supplies of goods to consumers except auctions, subject to subsection (3).",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "55",
+      "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+      "extractor_version": 5,
+      "excerpt_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s55_disclosed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A particular acquisition purpose may be made known to the supplier, prior negotiator or manufacturer through the routes in subsection (2).",
+      "boolean_inputs": [
+        "particular_acquisition_purpose",
+        "known_supplier",
+        "known_negotiator",
+        "known_manufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particular_acquisition_purpose"
+          },
+          {
+            "or": [
+              {
+                "var": "known_supplier"
+              },
+              {
+                "var": "known_negotiator"
+              },
+              {
+                "var": "known_manufacturer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "55",
+      "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+      "extractor_version": 5,
+      "excerpt_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (2)"
+    },
+    {
+      "id": "acl_s55_reliance_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply where circumstances show no reliance or unreasonable reliance on the relevant person’s skill or judgment.",
+      "boolean_inputs": [
+        "no_reliance",
+        "unreasonable_reliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "no_reliance"
+          },
+          {
+            "var": "unreasonable_reliance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "55",
+      "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+      "extractor_version": 5,
+      "excerpt_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (3)"
+    },
+    {
+      "id": "acl_s56_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods supplied by description in trade or commerce to a consumer, other than by auction, must correspond with the description.",
+      "boolean_inputs": [
+        "trade_description_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_description_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "56",
+      "provision_key": "v3:3f4709a7efbd17eff3b9917cf5e2b14a1b549682cc8c82c71d125db9667f6324",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (1)"
+    },
+    {
+      "id": "acl_s56_selection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Selection by the consumer from goods exposed for sale or hire does not alone prevent a supply by description.",
+      "boolean_inputs": [
+        "consumer_selected",
+        "exposed_for_sale_or_hire"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_selected"
+          },
+          {
+            "var": "exposed_for_sale_or_hire"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "56",
+      "provision_key": "v3:3f4709a7efbd17eff3b9917cf5e2b14a1b549682cc8c82c71d125db9667f6324",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (2)"
+    },
+    {
+      "id": "acl_s56_both",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The description and sample guarantees can both apply.",
+      "boolean_inputs": [
+        "description",
+        "sample_or_model"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "description"
+          },
+          {
+            "var": "sample_or_model"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "56",
+      "provision_key": "v3:3f4709a7efbd17eff3b9917cf5e2b14a1b549682cc8c82c71d125db9667f6324",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (3)"
+    },
+    {
+      "id": "acl_s57_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The sample or demonstration model guarantee applies to trade supplies to consumers except auction sales.",
+      "boolean_inputs": [
+        "trade_sample_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_sample_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "57",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1)"
+    },
+    {
+      "id": "acl_s57_compare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For supply by sample, the consumer must have a reasonable opportunity to compare the goods with the sample.",
+      "boolean_inputs": [
+        "sample_supply",
+        "reasonable_comparison_opportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sample_supply"
+          },
+          {
+            "var": "reasonable_comparison_opportunity"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "57",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1)"
+    },
+    {
+      "id": "acl_s57_latent_defect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The guarantee excludes defects not apparent on reasonable examination of the sample or model that would make the goods unacceptable.",
+      "boolean_inputs": [
+        "not_apparent_on_reasonable_examination",
+        "would_be_unacceptable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_apparent_on_reasonable_examination"
+          },
+          {
+            "var": "would_be_unacceptable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "57",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1)"
+    },
+    {
+      "id": "acl_s57_both",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The sample and description guarantees can both apply.",
+      "boolean_inputs": [
+        "description",
+        "sample_or_model"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "description"
+          },
+          {
+            "var": "sample_or_model"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "57",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "extractor_version": 5,
+      "excerpt_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (2)"
+    },
+    {
+      "id": "acl_s58_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The manufacturer must take reasonable action for reasonable availability of repair facilities and parts for a reasonable period, subject to subsection (2).",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "58",
+      "provision_key": "v3:0db91e67845251aaf58cbe8bc21a94f34e9525263dc66a2f366e95836faa83bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "71eb704cf62fe661f2c8c52630ca63f16a064ce3cea80efde4e7262784f13894",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 58 Guarantee as to repairs and spare parts / subsection (1)"
+    },
+    {
+      "id": "acl_s58_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires reasonable action to give timely written notice of unavailability or unavailability after a specified period.",
+      "boolean_inputs": [
+        "reasonable_action_written_notice",
+        "timely_notice",
+        "facilities_unavailable",
+        "parts_unavailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_action_written_notice"
+          },
+          {
+            "var": "timely_notice"
+          },
+          {
+            "or": [
+              {
+                "var": "facilities_unavailable"
+              },
+              {
+                "var": "parts_unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "58",
+      "provision_key": "v3:0db91e67845251aaf58cbe8bc21a94f34e9525263dc66a2f366e95836faa83bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "71eb704cf62fe661f2c8c52630ca63f16a064ce3cea80efde4e7262784f13894",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 58 Guarantee as to repairs and spare parts / subsection (2)"
+    },
+    {
+      "id": "acl_s59_manufacturer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-auction trade supplies to consumers the manufacturer must comply with its express warranties.",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "59",
+      "provision_key": "v3:ef61e4ad96de9307a1c662dc603e83bd971d4c32edd1b8851790f4fb39e58a1d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 59 Guarantee as to express warranties / subsection (1)"
+    },
+    {
+      "id": "acl_s59_supplier",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-auction trade supplies to consumers the supplier must comply with its express warranties.",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "59",
+      "provision_key": "v3:ef61e4ad96de9307a1c662dc603e83bd971d4c32edd1b8851790f4fb39e58a1d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 59 Guarantee as to express warranties / subsection (2)"
+    },
+    {
+      "id": "acl_s60_due_care",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trade or commerce services supplied to a consumer are guaranteed to be rendered with due care and skill, subject to section 63 and 65.",
+      "boolean_inputs": [
+        "trade_services_to_consumer"
+      ],
+      "formula": {
+        "var": "trade_services_to_consumer"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "60",
+      "provision_key": "v3:a9762709d5057d5169c5379943859def15693d577ee95aab75c0d5e900ab0bdd",
+      "extractor_version": 5,
+      "excerpt_sha256": "329fc2d5bdc742454b8045cbedc19f8efe4c6fe5cb89c99158398558d009ad83",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 60 Guarantee as to due care and skill"
+    },
+    {
+      "id": "acl_s61_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A purpose made known to the supplier gives the reasonable-fitness guarantee for services and resulting products.",
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "purpose_made_known_supplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "var": "purpose_made_known_supplier"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "61",
+      "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s61_result",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A result made known to the supplier or prior negotiator gives the reasonably-expected-result guarantee.",
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "result_known_supplier",
+        "result_known_negotiator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "or": [
+              {
+                "var": "result_known_supplier"
+              },
+              {
+                "var": "result_known_negotiator"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "61",
+      "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (2)"
+    },
+    {
+      "id": "acl_s61_reliance_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not apply where the consumer did not rely or reasonably could not rely on the supplier’s skill or judgment.",
+      "boolean_inputs": [
+        "no_reliance",
+        "unreasonable_reliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "no_reliance"
+          },
+          {
+            "var": "unreasonable_reliance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "61",
+      "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (3)"
+    },
+    {
+      "id": "acl_s61_professional_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Professional services by a qualified architect or engineer are excluded from section 61.",
+      "boolean_inputs": [
+        "professional_services",
+        "qualified_architect_or_engineer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "professional_services"
+          },
+          {
+            "var": "qualified_architect_or_engineer"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "61",
+      "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (4)"
+    },
+    {
+      "id": "acl_s62_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reasonable-time guarantee applies where the supply time is not fixed or determined by an agreed manner. The input reflects that reading of subsection (b).",
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "no_agreed_time_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "var": "no_agreed_time_basis"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "62",
+      "provision_key": "v3:d106b76a6da1234ba28fd29816cbdd8e58cd1dd380e92f7723beb9a831ea5602",
+      "extractor_version": 5,
+      "excerpt_sha256": "565e1cf292546df3a4139e62560dfc5a29153bbe5a850f8bd6a2dd97ebf621dd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 62 Guarantee as to reasonable time for supply"
+    },
+    {
+      "id": "acl_s63_business_transport",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The services exclusion covers business transportation or storage where the consignee carries on the relevant business, subject to subsection (2).",
+      "boolean_inputs": [
+        "transport_or_storage",
+        "business_purpose",
+        "consignee_in_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transport_or_storage"
+          },
+          {
+            "var": "business_purpose"
+          },
+          {
+            "var": "consignee_in_business"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "63",
+      "provision_key": "v3:bc0c960cd40f692891e97a170d1f3ace1d6be9b751d0f05fdf63290e9e1641e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (1)"
+    },
+    {
+      "id": "acl_s63_insurance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services under a contract of insurance are excluded.",
+      "boolean_inputs": [
+        "insurance_contract"
+      ],
+      "formula": {
+        "var": "insurance_contract"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "63",
+      "provision_key": "v3:bc0c960cd40f692891e97a170d1f3ace1d6be9b751d0f05fdf63290e9e1641e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (1)"
+    },
+    {
+      "id": "acl_s63_consignee_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The transport or storage exclusion does not apply if the consignee is not in the relevant business.",
+      "boolean_inputs": [
+        "consignee_in_business"
+      ],
+      "formula": {
+        "not": {
+          "var": "consignee_in_business"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "63",
+      "provision_key": "v3:bc0c960cd40f692891e97a170d1f3ace1d6be9b751d0f05fdf63290e9e1641e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (2)"
+    },
+    {
+      "id": "acl_s64_term_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term is void to the extent it excludes, restricts or modifies the Division, a conferred right or guarantee liability.",
+      "boolean_inputs": [
+        "purports_or_effects",
+        "application",
+        "right_exercise",
+        "guarantee_liability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purports_or_effects"
+          },
+          {
+            "or": [
+              {
+                "var": "application"
+              },
+              {
+                "var": "right_exercise"
+              },
+              {
+                "var": "guarantee_liability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "64",
+      "provision_key": "v3:ace6b9980875cedc2bbed18efbabd61f44d04fc5154df41d0f6d324a9d2594a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Guarantees not to be excluded etc. by contract / section 64 Guarantees not to be excluded etc. by contract / subsection (1)"
+    },
+    {
+      "id": "acl_s64_application_test",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term is not taken to affect a provision’s application unless it does so expressly or is inconsistent with it.",
+      "boolean_inputs": [
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "64",
+      "provision_key": "v3:ace6b9980875cedc2bbed18efbabd61f44d04fc5154df41d0f6d324a9d2594a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Guarantees not to be excluded etc. by contract / section 64 Guarantees not to be excluded etc. by contract / subsection (2)"
+    },
+    {
+      "id": "acl_s65_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not apply to a specified regulatory kind of gas, electricity or telecommunications supply.",
+      "boolean_inputs": [
+        "specified_kind",
+        "gas",
+        "electricity",
+        "telecommunications"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_kind"
+          },
+          {
+            "or": [
+              {
+                "var": "gas"
+              },
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "telecommunications"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "65",
+      "provision_key": "v3:27a4911268c31b611413a069521fd67c1b314f0832554defa5f5f5d6fbce186a",
+      "extractor_version": 5,
+      "excerpt_sha256": "30f98fc15fbc2d309393bbb4d3d24e12d4d216007cee6bd19ea54cfc8c2936a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 65 Application of this Division to supplies of gas, electricity and telecommunications / subsection (1)"
+    },
+    {
+      "id": "ccr_r77a_consumer_amount",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Regulation 77A prescribes $100,000 for ACL paragraph 3(1)(a).",
+      "unit": "dollars",
+      "value": 100000,
+      "source_key": "competition-and-consumer-regulations-2010",
+      "provision": "77A",
+      "provision_key": "v3:7a5f942b72bbd1ec5ab520684ace7e165c38d7291001d1d9ba93ed29e61702d5",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf5b9be151d9b81120717e7e743fd4a396592e1e1178d1acc0d3ab26d7f67f87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 6 — Australian Consumer Law / section 77A Prescribed amount—acquiring goods or services as a consumer"
     }
   ]
 }

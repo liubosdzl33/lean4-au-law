@@ -1,0 +1,27 @@
+{
+  "updated_at_utc": "2026-12-16T09:22:29.318644+00:00",
+  "jobs_sha256": "f858b12f4656533278b71afb47b4320eea5e8d94d76319a0a1cc365f29822f6a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-54-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f00e94638966b754a09d05e4496467ea19f0d0bd596aca8bd197e202717dda62"
+    },
+    {
+      "name": "acl-54-7",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 288, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 255, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "acl-57-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "62b06c3833dc0b00d988cc93d0de72c8a7e0519cbde65146c0b64db12fae9d6e"
+    },
+    {
+      "name": "acl-58-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "278c55aed3a2fea5b3a5f7a9e7c1507c2e609c8ac6a57a240e66f2556e8257cf"
+    }
+  ]
+}

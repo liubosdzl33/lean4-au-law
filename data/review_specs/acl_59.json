@@ -1,0 +1,78 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "59",
+  "provision_key": "v3:ef61e4ad96de9307a1c662dc603e83bd971d4c32edd1b8851790f4fb39e58a1d",
+  "provision_sha256": "f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "59": {
+      "start": 0,
+      "end": 594,
+      "sha256": "f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae"
+    },
+    "59(1)": {
+      "start": 38,
+      "end": 326,
+      "sha256": "ece02343d7ff03e11a8eb8322ba7b3653101687b051c834aa8e89f64193071dd"
+    },
+    "59(2)": {
+      "start": 327,
+      "end": 594,
+      "sha256": "eef78b9dcb935d022247193cca5af301d51c1402f0c440d40fb978961d5b72d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s59_manufacturer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "review_note": "For non-auction trade supplies to consumers the manufacturer must comply with its express warranties.",
+      "passage_ids": [
+        "59(1)"
+      ]
+    },
+    {
+      "id": "acl_s59_supplier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "review_note": "For non-auction trade supplies to consumers the supplier must comply with its express warranties.",
+      "passage_ids": [
+        "59(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "65",
+  "provision_key": "v3:27a4911268c31b611413a069521fd67c1b314f0832554defa5f5f5d6fbce186a",
+  "provision_sha256": "30f98fc15fbc2d309393bbb4d3d24e12d4d216007cee6bd19ea54cfc8c2936a5",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "65": {
+      "start": 0,
+      "end": 412,
+      "sha256": "30f98fc15fbc2d309393bbb4d3d24e12d4d216007cee6bd19ea54cfc8c2936a5"
+    },
+    "65(1)": {
+      "start": 87,
+      "end": 275,
+      "sha256": "ce4af193f8a07e6fb52b4991ca9457d73acd913f88444f0d73b1dff161bdae13"
+    },
+    "65(2)": {
+      "start": 276,
+      "end": 412,
+      "sha256": "c34b3a7b6e9b97f2ddf2323df9975ca799a132c7d5900d5df635d87e5c3ccb2e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s65_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specified_kind",
+        "gas",
+        "electricity",
+        "telecommunications"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_kind"
+          },
+          {
+            "or": [
+              {
+                "var": "gas"
+              },
+              {
+                "var": "electricity"
+              },
+              {
+                "var": "telecommunications"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Division does not apply to a specified regulatory kind of gas, electricity or telecommunications supply.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    }
+  ]
+}

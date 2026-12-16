@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:22:12.989215+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "54",
+  "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality",
+  "extractor_version": 5,
+  "provision_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+  "focus": "6",
+  "focus_span": {
+    "start": 1770,
+    "end": 2045,
+    "sha256": "0c4efc1a777e1762af0c520d02764b240a154f4991516931f3c2275fa1bce96a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check the two conditions in subsection 6 for the quality exception.",
+  "usage": {
+    "elapsed_ms": 2279.18,
+    "prompt_tokens": 352,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 126885683
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1879.9,
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 126898285
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2279.18,
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 126885683
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "quality_exception",
+    "meaning": "true means the goods do not fail to be of acceptable quality under the conditions described in subsection 6",
+    "inputs": [
+      "consumer_causes_unacceptable_quality",
+      "consumer_fails_to_prevent_unacceptable_quality",
+      "damaged_by_abnormal_use"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consumer_causes_unacceptable_quality",
+          "value": true
+        },
+        {
+          "input": "consumer_fails_to_prevent_unacceptable_quality",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "damaged_by_abnormal_use",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the interaction between subsections or other sections of the Act",
+      "does not model the definition of 'acceptable quality' or 'abnormal use'",
+      "does not model the burden of proof or evidentiary requirements"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "consumer_causes_unacceptable_quality"
+          },
+          {
+            "var": "consumer_fails_to_prevent_unacceptable_quality"
+          }
+        ]
+      },
+      {
+        "var": "damaged_by_abnormal_use"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1770,
+    "end": 1823,
+    "sha256": "f70eb06381991e76a9ed3a035a4cb0c52c863b2addca198b69b599002e784263"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

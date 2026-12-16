@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:21:46.224514+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "61",
+  "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc.",
+  "extractor_version": 5,
+  "provision_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+  "focus": "4",
+  "focus_span": {
+    "start": 1208,
+    "end": 1326,
+    "sha256": "8f1ecbd4442dd6ef71c15a7d445f113d97d17fce3eebc6b8615533c90665270f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the professional services exception applicable?",
+  "usage": {
+    "elapsed_ms": 1907.4,
+    "prompt_tokens": 295,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 127181219
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1907.4,
+        "prompt_tokens": 295,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 127181219
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "professional_services_exception_applicable",
+    "meaning": "true means the supply of services is of a professional nature by a qualified architect or engineer",
+    "inputs": [
+      "supply_of_services_professional_nature",
+      "qualified_architect_or_engineer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "supply_of_services_professional_nature",
+          "value": true
+        },
+        {
+          "input": "qualified_architect_or_engineer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'professional nature' or 'qualified architect or engineer'",
+      "does not model the context of the supply of services",
+      "does not model the exclusions or exceptions beyond the stated exception"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "supply_of_services_professional_nature"
+      },
+      {
+        "var": "qualified_architect_or_engineer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1208,
+    "end": 1326,
+    "sha256": "8f1ecbd4442dd6ef71c15a7d445f113d97d17fce3eebc6b8615533c90665270f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

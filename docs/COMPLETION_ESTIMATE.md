@@ -1,12 +1,19 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,704
-Commonwealth rule records across 444 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,765
+Commonwealth rule records across 461 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Consumer guarantees
+
+Seventeen selected provisions, including regulation 77A, add 61 records.
+The model composes consumer status, goods and services guarantees and
+exceptions. See [consumer guarantees](CONSUMER_GUARANTEES.md). These rules
+do not establish all remedies or nationwide completion.
 
 ## Specific deductions
 
@@ -31,9 +38,9 @@ unavailable. See [company execution](CORPORATIONS_EXECUTION.md).
 
 ## Measured source-heading gap
 
-The [offline gap audit](FORMALIZATION_GAP.md) found 445 of 21,470 extracted
+The [offline gap audit](FORMALIZATION_GAP.md) found 462 of 21,607 extracted
 heading candidates with at least one matching rule across 15 pinned
-Commonwealth sources. The remaining 21,025 have no matching rule. Even the
+Commonwealth sources. The remaining 21,145 have no matching rule. Even the
 400 may be partly modeled. This is a parser-based count and cannot support a
 nationwide completion date.
 

@@ -1,0 +1,475 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "3",
+  "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+  "provision_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "3": {
+      "start": 0,
+      "end": 5563,
+      "sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679"
+    },
+    "3(1)": {
+      "start": 52,
+      "end": 586,
+      "sha256": "38706a33a22f10e624a838e0d0dc310eb4987384f64c86e9ee8d6897c8cdb606"
+    },
+    "3(2)": {
+      "start": 587,
+      "end": 1148,
+      "sha256": "5b28629654e5678eb62cc681bfa883350a0f624a927caa56519b1a4bc882136f"
+    },
+    "3(3)": {
+      "start": 1149,
+      "end": 1610,
+      "sha256": "4d8885e3ae88385c5c32be217fc57355af3ab90e852966216fbe9aa27726c612"
+    },
+    "3(4)": {
+      "start": 1611,
+      "end": 1841,
+      "sha256": "84af23e15ca990ce300f01a211a78215de15f306bfd8545fc7412b99c9128a0c"
+    },
+    "3(5)": {
+      "start": 1842,
+      "end": 2927,
+      "sha256": "9d1255a257496d90b45a7ef4902e0e0c335c35c6558c1149825eb946769fbe59"
+    },
+    "3(6)": {
+      "start": 2928,
+      "end": 3252,
+      "sha256": "0af453cd87f44be71246eaa6b3eaf8f83f69bda9fb7fe08f756a66442556914f"
+    },
+    "3(7)": {
+      "start": 3253,
+      "end": 3856,
+      "sha256": "983477ac8fd0aa1d33c8d366b0af23ce3c3e86e2889c15b10806ac09cdf37280"
+    },
+    "3(8)": {
+      "start": 3857,
+      "end": 4248,
+      "sha256": "1562a0a1a5818d20a572e27ca9b2fa67856b37b55fef47570474ac6c27025c6a"
+    },
+    "3(9)": {
+      "start": 4249,
+      "end": 4763,
+      "sha256": "8526a4edfa6f4209fc878de1d5d1b2f0b84f1d8aeff5502015bd2f62824ade68"
+    },
+    "3(10)": {
+      "start": 4764,
+      "end": 5115,
+      "sha256": "76525319329b0a94ecf557d53f82ab846c3289b7ef2bb4ad446d9a6474250ba3"
+    },
+    "3(11)": {
+      "start": 5116,
+      "end": 5371,
+      "sha256": "19598b91adbfb139d9ad61057612dcdcce0ca49a70743cb390cdc642cf16308a"
+    },
+    "3(12)": {
+      "start": 5372,
+      "end": 5563,
+      "sha256": "990106b0984a20f51c1262693d156ada27f711e2955c9f1af132f3306bb0ac1c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s3_goods_routes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "price_within_limit",
+        "household_kind",
+        "road_goods_vehicle"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "price_within_limit"
+          },
+          {
+            "var": "household_kind"
+          },
+          {
+            "var": "road_goods_vehicle"
+          }
+        ]
+      },
+      "review_note": "Goods qualify by price, ordinary household kind, or a vehicle or trailer principally for road transport of goods, subject to subsection (2).",
+      "passage_ids": [
+        "3(1)"
+      ]
+    },
+    {
+      "id": "acl_s3_resupply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "resupply",
+        "gift_card",
+        "resupply_in_trade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resupply"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "gift_card"
+                }
+              },
+              {
+                "var": "resupply_in_trade"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Resupply excludes goods, with the trade or commerce qualification for gift cards.",
+      "passage_ids": [
+        "3(2)"
+      ]
+    },
+    {
+      "id": "acl_s3_transformation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "using_up_or_transforming",
+        "in_trade",
+        "production_or_manufacture",
+        "repairing_or_treating"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "using_up_or_transforming"
+          },
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "production_or_manufacture"
+              },
+              {
+                "var": "repairing_or_treating"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Goods used up or transformed in trade or commerce in the stated production or repair processes are excluded.",
+      "passage_ids": [
+        "3(2)"
+      ]
+    },
+    {
+      "id": "acl_s3_services_routes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "price_within_limit",
+        "household_kind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "price_within_limit"
+          },
+          {
+            "var": "household_kind"
+          }
+        ]
+      },
+      "review_note": "Services qualify by price or ordinary household kind.",
+      "passage_ids": [
+        "3(3)"
+      ]
+    },
+    {
+      "id": "acl_s3_price_limit_1",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 40000,
+      "unit": "dollars",
+      "review_note": "The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.",
+      "passage_ids": [
+        "3(1)"
+      ]
+    },
+    {
+      "id": "acl_s3_price_limit_3",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 40000,
+      "unit": "dollars",
+      "review_note": "The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.",
+      "passage_ids": [
+        "3(3)"
+      ]
+    },
+    {
+      "id": "acl_s3_purchase_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "purchased",
+        "mixed_unallocated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purchased"
+          },
+          {
+            "not": {
+              "var": "mixed_unallocated"
+            }
+          }
+        ]
+      },
+      "review_note": "The purchase price applies unless the mixed-supply allocation rule applies.",
+      "passage_ids": [
+        "3(4)"
+      ]
+    },
+    {
+      "id": "acl_s3_mixed_supplier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "supplier_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "var": "supplier_standalone_available"
+          }
+        ]
+      },
+      "review_note": "For an unallocated mixed purchase, use the supplier standalone price if available.",
+      "passage_ids": [
+        "3(5)"
+      ]
+    },
+    {
+      "id": "acl_s3_mixed_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "supplier_standalone_available",
+        "other_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "not": {
+              "var": "supplier_standalone_available"
+            }
+          },
+          {
+            "var": "other_standalone_available"
+          }
+        ]
+      },
+      "review_note": "Otherwise use the lowest reasonable other-supplier standalone price when available.",
+      "passage_ids": [
+        "3(5)"
+      ]
+    },
+    {
+      "id": "acl_s3_mixed_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "mixed_unallocated",
+        "any_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mixed_unallocated"
+          },
+          {
+            "not": {
+              "var": "any_standalone_available"
+            }
+          }
+        ]
+      },
+      "review_note": "If no standalone purchase is possible, use the value at acquisition.",
+      "passage_ids": [
+        "3(5)"
+      ]
+    },
+    {
+      "id": "acl_s3_nonpurchase_supplier",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "not_purchased",
+        "supplier_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "var": "supplier_standalone_available"
+          }
+        ]
+      },
+      "review_note": "For a non-purchase use the supplier standalone price unless subsection (7) or (8) applies.",
+      "passage_ids": [
+        "3(6)"
+      ]
+    },
+    {
+      "id": "acl_s3_nonpurchase_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "not_purchased",
+        "supplier_standalone_available",
+        "other_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "not": {
+              "var": "supplier_standalone_available"
+            }
+          },
+          {
+            "var": "other_standalone_available"
+          }
+        ]
+      },
+      "review_note": "For a non-purchase unavailable standalone from the supplier, use the lowest reasonable other-supplier price.",
+      "passage_ids": [
+        "3(7)"
+      ]
+    },
+    {
+      "id": "acl_s3_nonpurchase_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "not_purchased",
+        "any_standalone_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_purchased"
+          },
+          {
+            "not": {
+              "var": "any_standalone_available"
+            }
+          }
+        ]
+      },
+      "review_note": "For a non-purchase unavailable standalone from any supplier, use its value at acquisition.",
+      "passage_ids": [
+        "3(8)"
+      ]
+    },
+    {
+      "id": "acl_s3_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "credit_connected",
+        "price_increased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "credit_connected"
+          },
+          {
+            "var": "price_increased"
+          }
+        ]
+      },
+      "review_note": "Obtaining connected credit that increases the price is a service whose price includes that increase.",
+      "passage_ids": [
+        "3(9)"
+      ]
+    },
+    {
+      "id": "acl_s3_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "alleged_in_relevant_proceeding",
+        "contrary_established"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleged_in_relevant_proceeding"
+          },
+          {
+            "not": {
+              "var": "contrary_established"
+            }
+          }
+        ]
+      },
+      "review_note": "In relevant proceedings consumer status is presumed unless the contrary is established.",
+      "passage_ids": [
+        "3(10)"
+      ]
+    },
+    {
+      "id": "acl_s3_mixed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "11",
+      "boolean_inputs": [
+        "acquired_with_other_property_or_services"
+      ],
+      "formula": {
+        "var": "acquired_with_other_property_or_services"
+      },
+      "review_note": "A mixed supply combines the goods or services with other property or services.",
+      "passage_ids": [
+        "3(11)"
+      ]
+    },
+    {
+      "id": "acl_s3_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "12",
+      "boolean_inputs": [
+        "acquired_as_consumer"
+      ],
+      "formula": {
+        "var": "acquired_as_consumer"
+      },
+      "review_note": "A supply to a consumer is a supply to a person taken to have acquired the goods or services as a consumer.",
+      "passage_ids": [
+        "3(12)"
+      ]
+    }
+  ]
+}

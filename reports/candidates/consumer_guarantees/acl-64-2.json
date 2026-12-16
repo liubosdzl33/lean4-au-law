@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:21:53.468922+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "64",
+  "provision_key": "v3:ace6b9980875cedc2bbed18efbabd61f44d04fc5154df41d0f6d324a9d2594a7",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Guarantees not to be excluded etc. by contract / section 64 Guarantees not to be excluded etc. by contract",
+  "extractor_version": 5,
+  "provision_sha256": "4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043",
+  "focus": "2",
+  "focus_span": {
+    "start": 606,
+    "end": 830,
+    "sha256": "65ac959bf8e1d146b5a707390d08986411f6b4db9d6964e54993e421cea4926c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a contract term treated as affecting the application of a guarantee?",
+  "usage": {
+    "elapsed_ms": 1902.21,
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 128735992
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1902.21,
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 128735992
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "guarantee_application_excluded",
+    "meaning": "true means the contract term excludes, restricts or modifies the application of a provision of this Division",
+    "inputs": [
+      "term_expressly_excludes",
+      "term_inconsistent_with_provision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "term_expressly_excludes",
+          "value": true
+        },
+        {
+          "input": "term_inconsistent_with_provision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific provision of this Division that may be affected",
+      "does not model the nature or content of the contract term",
+      "does not model the context of the consumer transaction"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "term_expressly_excludes"
+      },
+      {
+        "var": "term_inconsistent_with_provision"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 606,
+    "end": 830,
+    "sha256": "65ac959bf8e1d146b5a707390d08986411f6b4db9d6964e54993e421cea4926c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

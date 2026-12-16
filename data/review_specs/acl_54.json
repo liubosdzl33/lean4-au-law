@@ -1,0 +1,189 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "54",
+  "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+  "provision_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "54": {
+      "start": 0,
+      "end": 2309,
+      "sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a"
+    },
+    "54(1)": {
+      "start": 38,
+      "end": 235,
+      "sha256": "81a3eaa2ecd025ebd229a22e499ad251686ae934692b836b5557958ab466fa97"
+    },
+    "54(2)": {
+      "start": 236,
+      "end": 675,
+      "sha256": "d46565100a2902c088bdfaa274f7ac353cd4fc01c653e460a7d6f28952b0e92e"
+    },
+    "54(3)": {
+      "start": 676,
+      "end": 1062,
+      "sha256": "152d7b205df25a3734775107bb91a5a054cc3049834570de996572689055b16d"
+    },
+    "54(4)": {
+      "start": 1063,
+      "end": 1351,
+      "sha256": "5f39b831b12b38b724ce2a4c7c8b6d76b4ca053b0364565b4427670804d271e5"
+    },
+    "54(5)": {
+      "start": 1352,
+      "end": 1769,
+      "sha256": "27074cdaceb7676c6f4772da9dc241fcd820b02cc0d9e4340daca226dafbdc78"
+    },
+    "54(6)": {
+      "start": 1770,
+      "end": 2044,
+      "sha256": "d7b7bc20103819a9bcaedfb90a47ca85095040f932ecb4d1877d539079780323"
+    },
+    "54(7)": {
+      "start": 2045,
+      "end": 2309,
+      "sha256": "8452981b1aa37dbe8bdb0040a73a357d64bfee78fe6fb9fb42dc6351d9da8d1f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s54_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "review_note": "The acceptable-quality guarantee applies to trade or commerce supplies of goods to consumers except auction sales.",
+      "passage_ids": [
+        "54(1)"
+      ]
+    },
+    {
+      "id": "acl_s54_reasonable_quality",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonable_consumer_accepts_with_full_knowledge"
+      ],
+      "formula": {
+        "var": "reasonable_consumer_accepts_with_full_knowledge"
+      },
+      "review_note": "Assess common-purpose fitness, appearance, defects, safety and durability as a fully informed reasonable consumer would, having regard to subsection (3).",
+      "passage_ids": [
+        "54(2)"
+      ]
+    },
+    {
+      "id": "acl_s54_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "only_reasons_specifically_drawn_before"
+      ],
+      "formula": {
+        "var": "only_reasons_specifically_drawn_before"
+      },
+      "review_note": "Goods otherwise of unacceptable quality are deemed acceptable if the only reasons were specifically drawn to the consumer before agreement.",
+      "passage_ids": [
+        "54(4)"
+      ]
+    },
+    {
+      "id": "acl_s54_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "display_sale_or_hire",
+        "would_be_unacceptable",
+        "reasons_on_written_notice",
+        "notice_displayed",
+        "transparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "display_sale_or_hire"
+          },
+          {
+            "var": "would_be_unacceptable"
+          },
+          {
+            "var": "reasons_on_written_notice"
+          },
+          {
+            "var": "notice_displayed"
+          },
+          {
+            "var": "transparent"
+          }
+        ]
+      },
+      "review_note": "For displayed goods the reasons are taken to have been specifically drawn to attention if disclosed on a transparent written notice displayed with them.",
+      "passage_ids": [
+        "54(5)"
+      ]
+    },
+    {
+      "id": "acl_s54_abnormal_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "consumer_caused_or_failed_reasonable_steps",
+        "damaged_by_abnormal_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumer_caused_or_failed_reasonable_steps"
+          },
+          {
+            "var": "damaged_by_abnormal_use"
+          }
+        ]
+      },
+      "review_note": "The exception requires the consumer causation or failure of reasonable prevention and damage by abnormal use.",
+      "passage_ids": [
+        "54(6)"
+      ]
+    },
+    {
+      "id": "acl_s54_examination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "examined_before_agreement",
+        "ought_reveal_unacceptable_quality"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examined_before_agreement"
+          },
+          {
+            "var": "ought_reveal_unacceptable_quality"
+          }
+        ]
+      },
+      "review_note": "The guarantee does not fail for a defect that the pre-agreement examination ought reasonably to have revealed.",
+      "passage_ids": [
+        "54(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_key": "competition-and-consumer-regulations-2010",
+  "version_id": "F2026C01330",
+  "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+  "provision": "77A",
+  "provision_key": "v3:7a5f942b72bbd1ec5ab520684ace7e165c38d7291001d1d9ba93ed29e61702d5",
+  "provision_sha256": "bf5b9be151d9b81120717e7e743fd4a396592e1e1178d1acc0d3ab26d7f67f87",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "77A": {
+      "start": 0,
+      "end": 171,
+      "sha256": "bf5b9be151d9b81120717e7e743fd4a396592e1e1178d1acc0d3ab26d7f67f87"
+    }
+  },
+  "rules": [
+    {
+      "id": "ccr_r77a_consumer_amount",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 100000,
+      "unit": "dollars",
+      "review_note": "Regulation 77A prescribes $100,000 for ACL paragraph 3(1)(a).",
+      "passage_ids": [
+        "77A"
+      ]
+    }
+  ]
+}

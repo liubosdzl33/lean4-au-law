@@ -35,3 +35,5 @@ import LeanAuLaw.WesternAustralia.CriminalCode1913
 import LeanAuLaw.Commonwealth.TaxIncomeAndDeductions
 
 import LeanAuLaw.Commonwealth.SpecificDeductions
+
+import LeanAuLaw.Commonwealth.ConsumerGuarantees

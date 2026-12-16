@@ -1,0 +1,159 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "53",
+  "provision_key": "v3:969628bdedaaf77f61b82abedbf066df41d9c03bc0fbf856b1c40506e0c4d516",
+  "provision_sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "53": {
+      "start": 0,
+      "end": 1372,
+      "sha256": "c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e"
+    },
+    "53(1)": {
+      "start": 47,
+      "end": 582,
+      "sha256": "75637e20d3ae41bc4651eb700e2c5d3ba1f75eba6d830759d205b5f271e935b6"
+    },
+    "53(2)": {
+      "start": 583,
+      "end": 980,
+      "sha256": "aac8f40585691e31795fc16bb8ebf68e1d69b3568e68985602b72554f1475908"
+    },
+    "53(3)": {
+      "start": 981,
+      "end": 1289,
+      "sha256": "608ff264238c7c8e8736155315f04bdef85741fc5821bb8dbe349815f25116f2"
+    },
+    "53(4)": {
+      "start": 1290,
+      "end": 1372,
+      "sha256": "7ee9d8fbe7678a6f712231136e7168bb1ddd987535a1a7b2fcc524fdd7352de3"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s53_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "limited_title"
+            }
+          }
+        ]
+      },
+      "review_note": "Non-limited-title consumer supplies carry the guarantee about encumbrances until property passes.",
+      "passage_ids": [
+        "53(1)"
+      ]
+    },
+    {
+      "id": "acl_s53_encumbrance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "not_disclosed_in_writing_before",
+        "not_expressly_consented"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "not_disclosed_in_writing_before"
+          },
+          {
+            "var": "not_expressly_consented"
+          }
+        ]
+      },
+      "review_note": "For an encumbrance, subsection (1)(c) refers to lack of prior written disclosure or lack of express consumer consent.",
+      "passage_ids": [
+        "53(1)"
+      ]
+    },
+    {
+      "id": "acl_s53_floating",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "floating_charge",
+        "becomes_fixed_enforceable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "floating_charge"
+          },
+          {
+            "not": {
+              "var": "becomes_fixed_enforceable"
+            }
+          }
+        ]
+      },
+      "review_note": "A floating charge alone does not establish failure until it becomes fixed and enforceable.",
+      "passage_ids": [
+        "53(2)"
+      ]
+    },
+    {
+      "id": "acl_s53_limited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "limited_title",
+        "known_supplier",
+        "known_consumer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "var": "limited_title"
+          },
+          {
+            "var": "known_supplier"
+          },
+          {
+            "not": {
+              "var": "known_consumer"
+            }
+          }
+        ]
+      },
+      "review_note": "For limited title, securities known to the supplier and unknown to the consumer must be disclosed before agreement.",
+      "passage_ids": [
+        "53(3)"
+      ]
+    },
+    {
+      "id": "acl_s53_hire_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "hire_or_lease"
+      ],
+      "formula": {
+        "var": "hire_or_lease"
+      },
+      "review_note": "The section does not apply to hire or lease.",
+      "passage_ids": [
+        "53(4)"
+      ]
+    }
+  ]
+}

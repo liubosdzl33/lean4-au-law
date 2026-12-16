@@ -1,0 +1,41 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "62",
+  "provision_key": "v3:d106b76a6da1234ba28fd29816cbdd8e58cd1dd380e92f7723beb9a831ea5602",
+  "provision_sha256": "565e1cf292546df3a4139e62560dfc5a29153bbe5a850f8bd6a2dd97ebf621dd",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "62": {
+      "start": 0,
+      "end": 428,
+      "sha256": "565e1cf292546df3a4139e62560dfc5a29153bbe5a850f8bd6a2dd97ebf621dd"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s62_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "no_agreed_time_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "var": "no_agreed_time_basis"
+          }
+        ]
+      },
+      "review_note": "A reasonable-time guarantee applies where the supply time is not fixed or determined by an agreed manner. The input reflects that reading of subsection (b).",
+      "passage_ids": [
+        "62"
+      ]
+    }
+  ]
+}

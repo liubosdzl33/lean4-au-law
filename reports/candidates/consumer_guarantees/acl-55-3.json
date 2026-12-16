@@ -1,0 +1,144 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:21:27.752517+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "55",
+  "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc.",
+  "extractor_version": 5,
+  "provision_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+  "focus": "3",
+  "focus_span": {
+    "start": 939,
+    "end": 1216,
+    "sha256": "a36e5c8fb429b54baabe9ce27cef791c0dcb841e3336d9b7965c667c016d8b9c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does lack of reliance exclude the fitness guarantee?",
+  "usage": {
+    "elapsed_ms": 2550.52,
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 255,
+    "load_duration_ns": 131708652
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2515.22,
+        "prompt_tokens": 334,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 249,
+        "load_duration_ns": 128377348
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2550.52,
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 255,
+        "load_duration_ns": 131708652
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "lack_of_reliance_excludes_fitness_guarantee",
+    "meaning": "true means the consumer did not rely on, or it was unreasonable for the consumer to rely on, the skill or judgment of the supplier, the person referred to in subsection (2)(a)(ii) or the manufacturer",
+    "inputs": [
+      "consumer_did_not_rely_on_skill",
+      "unreasonable_to_rely_on_skill"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consumer_did_not_rely_on_skill",
+          "value": true
+        },
+        {
+          "input": "unreasonable_to_rely_on_skill",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "consumer_did_not_rely_on_skill",
+          "value": true
+        },
+        {
+          "input": "unreasonable_to_rely_on_skill",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "consumer_did_not_rely_on_skill",
+          "value": true
+        },
+        {
+          "input": "unreasonable_to_rely_on_skill",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific roles of the supplier, the person referred to in subsection (2)(a)(ii), and the manufacturer are not modeled",
+      "the reasonableness of reliance is not quantified or modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "consumer_did_not_rely_on_skill"
+          },
+          {
+            "var": "unreasonable_to_rely_on_skill"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "consumer_did_not_rely_on_skill"
+          },
+          {
+            "var": "unreasonable_to_rely_on_skill"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "consumer_did_not_rely_on_skill"
+          },
+          {
+            "var": "unreasonable_to_rely_on_skill"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 939,
+    "end": 1216,
+    "sha256": "a36e5c8fb429b54baabe9ce27cef791c0dcb841e3336d9b7965c667c016d8b9c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

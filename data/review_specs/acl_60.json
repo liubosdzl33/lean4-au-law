@@ -1,0 +1,33 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "60",
+  "provision_key": "v3:a9762709d5057d5169c5379943859def15693d577ee95aab75c0d5e900ab0bdd",
+  "provision_sha256": "329fc2d5bdc742454b8045cbedc19f8efe4c6fe5cb89c99158398558d009ad83",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "60": {
+      "start": 0,
+      "end": 186,
+      "sha256": "329fc2d5bdc742454b8045cbedc19f8efe4c6fe5cb89c99158398558d009ad83"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s60_due_care",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "trade_services_to_consumer"
+      ],
+      "formula": {
+        "var": "trade_services_to_consumer"
+      },
+      "review_note": "Trade or commerce services supplied to a consumer are guaranteed to be rendered with due care and skill, subject to section 63 and 65.",
+      "passage_ids": [
+        "60"
+      ]
+    }
+  ]
+}

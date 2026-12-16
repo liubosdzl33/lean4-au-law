@@ -1,0 +1,87 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "51",
+  "provision_key": "v3:bccd0fe3f80a58acd943bd5d8df5a7d71b7980926f1adfde8634ebc8637a61ba",
+  "provision_sha256": "36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "51": {
+      "start": 0,
+      "end": 625,
+      "sha256": "36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b"
+    },
+    "51(1)": {
+      "start": 25,
+      "end": 230,
+      "sha256": "e4dc4c902856f00ba3c7a89c4075736945b959d043c352ff8ff3cf3f145b636e"
+    },
+    "51(2)": {
+      "start": 231,
+      "end": 542,
+      "sha256": "c6afcc31071647b5254a73e76a121ed8fef556dcf99e9cdcde5e084dee4b9976"
+    },
+    "51(3)": {
+      "start": 543,
+      "end": 625,
+      "sha256": "d937d2a7fcf775acfbb28b6bb3344bc83d9c751556536efe45f879a1b6e5d657"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s51_title",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goods_to_consumer",
+        "hire_or_lease",
+        "limited_title"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "hire_or_lease"
+            }
+          },
+          {
+            "not": {
+              "var": "limited_title"
+            }
+          }
+        ]
+      },
+      "review_note": "The title guarantee applies to goods supplied to a consumer except hire, lease or limited-title supplies.",
+      "passage_ids": [
+        "51(1)"
+      ]
+    },
+    {
+      "id": "acl_s51_limited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transfer_only_existing_title",
+        "contract_express_or_inferred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer_only_existing_title"
+          },
+          {
+            "var": "contract_express_or_inferred"
+          }
+        ]
+      },
+      "review_note": "Limited title arises where the contract or its circumstances show an intention to transfer only the title held by the supplier or another.",
+      "passage_ids": [
+        "51(2)"
+      ]
+    }
+  ]
+}

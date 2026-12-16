@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "acl-3-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+      "focus": "2",
+      "task": "When does resupply exclude goods from consumer status?"
+    },
+    {
+      "name": "acl-54-6",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "focus": "6",
+      "task": "When do consumer actions and abnormal use prevent a quality failure?"
+    },
+    {
+      "name": "acl-54-7",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "focus": "7",
+      "task": "When does a pre-agreement examination prevent a quality failure?"
+    },
+    {
+      "name": "acl-55-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+      "focus": "3",
+      "task": "When does lack of reliance exclude the fitness guarantee?"
+    },
+    {
+      "name": "acl-57-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "focus": "1",
+      "task": "When is a latent defect prohibited for sample supplies?"
+    },
+    {
+      "name": "acl-58-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:0db91e67845251aaf58cbe8bc21a94f34e9525263dc66a2f366e95836faa83bd",
+      "focus": "2",
+      "task": "When does written notice exclude the repair facilities guarantee?"
+    },
+    {
+      "name": "acl-61-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+      "focus": "4",
+      "task": "When is the professional services exception applicable?"
+    },
+    {
+      "name": "acl-63-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:bc0c960cd40f692891e97a170d1f3ace1d6be9b751d0f05fdf63290e9e1641e5",
+      "focus": "2",
+      "task": "When does the business transport exclusion not apply?"
+    },
+    {
+      "name": "acl-64-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ace6b9980875cedc2bbed18efbabd61f44d04fc5154df41d0f6d324a9d2594a7",
+      "focus": "2",
+      "task": "When is a contract term treated as affecting the application of a guarantee?"
+    }
+  ]
+}

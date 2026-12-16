@@ -4,10 +4,19 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Consumer guarantees increment — 16 December 2026
+
+ACL section 3 and sections 51–65 plus regulation 77A add 61 records.
+The ledger contains 1,765 records across 461 title-section pairs.
+The generator checks 1,627 Boolean tables over 108,700 assignments,
+including 75,932 rows in 1,626 Lean tables and 32,768 Python rows.
+The passage check verified 746 links across 808 passages.
+See [consumer guarantees](CONSUMER_GUARANTEES.md).
+
 ## Source segment planning — 16 December 2026
 
-The [segment workflow](SOURCE_SEGMENTS.md) partitions 21,470 extracted
-provisions from 15 pinned sources into 22,005 bounded segments. A local
+The [segment workflow](SOURCE_SEGMENTS.md) partitions 21,607 extracted
+provisions from 16 pinned sources into 22,143 bounded segments. A local
 section 25-25 sample has four unreviewed, Lean-compiling drafts. Segment
 coverage does not establish semantic coverage or complete source parsing.
 
@@ -40,8 +49,8 @@ in 52 cases. See [company execution](CORPORATIONS_EXECUTION.md).
 
 ## Source-heading gap audit — 16 December 2026
 
-The [gap audit](FORMALIZATION_GAP.md) matches 1,704 rules to 445 extracted
-headings across 15 pinned Commonwealth sources. Another 21,025 headings have
+The [gap audit](FORMALIZATION_GAP.md) matches 1,765 rules to 462 extracted
+headings across 15 pinned Commonwealth sources. Another 21,145 headings have
 no matching rule. A source-bound rule does not establish full heading coverage.
 The audit also exposed a legacy section 345 excerpt containing the next
 division heading. Its binding now uses the exact section text and provision key.

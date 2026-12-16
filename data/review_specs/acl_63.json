@@ -1,0 +1,87 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "63",
+  "provision_key": "v3:bc0c960cd40f692891e97a170d1f3ace1d6be9b751d0f05fdf63290e9e1641e5",
+  "provision_sha256": "5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "63": {
+      "start": 0,
+      "end": 752,
+      "sha256": "5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0"
+    },
+    "63(1)": {
+      "start": 53,
+      "end": 397,
+      "sha256": "7dd8329db7adfa35d3bb5a0502a388346e1aa9d8de6eb056d4a68bd0171a1437"
+    },
+    "63(2)": {
+      "start": 398,
+      "end": 752,
+      "sha256": "162da7fc1e71ba7a5430f4fd6efde673c2e978bea8a675c6d01a2f87209bdeb6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s63_business_transport",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "transport_or_storage",
+        "business_purpose",
+        "consignee_in_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transport_or_storage"
+          },
+          {
+            "var": "business_purpose"
+          },
+          {
+            "var": "consignee_in_business"
+          }
+        ]
+      },
+      "review_note": "The services exclusion covers business transportation or storage where the consignee carries on the relevant business, subject to subsection (2).",
+      "passage_ids": [
+        "63(1)"
+      ]
+    },
+    {
+      "id": "acl_s63_insurance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "insurance_contract"
+      ],
+      "formula": {
+        "var": "insurance_contract"
+      },
+      "review_note": "Services under a contract of insurance are excluded.",
+      "passage_ids": [
+        "63(1)"
+      ]
+    },
+    {
+      "id": "acl_s63_consignee_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consignee_in_business"
+      ],
+      "formula": {
+        "not": {
+          "var": "consignee_in_business"
+        }
+      },
+      "review_note": "The transport or storage exclusion does not apply if the consignee is not in the relevant business.",
+      "passage_ids": [
+        "63(2)"
+      ]
+    }
+  ]
+}

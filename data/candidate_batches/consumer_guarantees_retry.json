@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "acl-54-6",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "focus": "6",
+      "task": "Check the two conditions in subsection 6 for the quality exception."
+    },
+    {
+      "name": "acl-54-7",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+      "focus": "7",
+      "task": "Check whether examination before agreement ought reasonably to reveal unacceptable quality."
+    },
+    {
+      "name": "acl-57-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+      "focus": "1",
+      "task": "Check only the latent defect condition in paragraph 1(e)."
+    },
+    {
+      "name": "acl-58-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:0db91e67845251aaf58cbe8bc21a94f34e9525263dc66a2f366e95836faa83bd",
+      "focus": "2",
+      "task": "Check whether reasonable action to give timely written notice of unavailable parts or facilities triggers the exception."
+    }
+  ]
+}

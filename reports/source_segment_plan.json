@@ -153,6 +153,16 @@
       "split_provisions": 46,
       "segments": 1375,
       "largest_segment_chars": 6000
+    },
+    {
+      "source_key": "competition-and-consumer-regulations-2010",
+      "version_id": "F2026C01330",
+      "source_sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d",
+      "provisions": 137,
+      "characters": 140078,
+      "split_provisions": 1,
+      "segments": 138,
+      "largest_segment_chars": 5916
     }
   ]
 }

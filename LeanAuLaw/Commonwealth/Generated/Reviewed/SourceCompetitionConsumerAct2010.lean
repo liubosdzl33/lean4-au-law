@@ -40,6 +40,1113 @@ theorem competition_consumer_act_acl_section29_1a_scope_requires_a_false_or_misl
 theorem competition_consumer_act_acl_section29_1a_scope_requires_a_paragraph_1a_subject :
     competition_consumer_act_acl_section29_1a_scope true true true true false = false := rfl
 
+/- Reviewed on 2026-12-16. Goods qualify by price, ordinary household kind, or a vehicle or trailer principally for road transport of goods, subject to subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_goods_routes (price_within_limit household_kind road_goods_vehicle : Bool) : Bool :=
+  (price_within_limit || household_kind || road_goods_vehicle)
+theorem acl_s3_goods_routes_satisfying_assignment :
+    acl_s3_goods_routes false false true = true := rfl
+theorem acl_s3_goods_routes_depends_on_price_within_limit :
+    (acl_s3_goods_routes false false false = false) ∧
+      acl_s3_goods_routes true false false = true := by constructor <;> rfl
+theorem acl_s3_goods_routes_depends_on_household_kind :
+    (acl_s3_goods_routes false false false = false) ∧
+      acl_s3_goods_routes false true false = true := by constructor <;> rfl
+theorem acl_s3_goods_routes_depends_on_road_goods_vehicle :
+    (acl_s3_goods_routes false false false = false) ∧
+      acl_s3_goods_routes false false true = true := by constructor <;> rfl
+theorem acl_s3_goods_routes_rejecting_assignment :
+    acl_s3_goods_routes false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Resupply excludes goods, with the trade or commerce qualification for gift cards.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_resupply (resupply gift_card resupply_in_trade : Bool) : Bool :=
+  (resupply && ((!gift_card) || resupply_in_trade))
+theorem acl_s3_resupply_satisfying_assignment :
+    acl_s3_resupply true false false = true := rfl
+theorem acl_s3_resupply_depends_on_resupply :
+    (acl_s3_resupply false false false = false) ∧
+      acl_s3_resupply true false false = true := by constructor <;> rfl
+theorem acl_s3_resupply_depends_on_gift_card :
+    (acl_s3_resupply true false false = true) ∧
+      acl_s3_resupply true true false = false := by constructor <;> rfl
+theorem acl_s3_resupply_depends_on_resupply_in_trade :
+    (acl_s3_resupply true true false = false) ∧
+      acl_s3_resupply true true true = true := by constructor <;> rfl
+theorem acl_s3_resupply_rejecting_assignment :
+    acl_s3_resupply false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Goods used up or transformed in trade or commerce in the stated production or repair processes are excluded.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_transformation (using_up_or_transforming in_trade production_or_manufacture repairing_or_treating : Bool) : Bool :=
+  (using_up_or_transforming && in_trade && (production_or_manufacture || repairing_or_treating))
+theorem acl_s3_transformation_satisfying_assignment :
+    acl_s3_transformation true true false true = true := rfl
+theorem acl_s3_transformation_depends_on_using_up_or_transforming :
+    (acl_s3_transformation false true false true = false) ∧
+      acl_s3_transformation true true false true = true := by constructor <;> rfl
+theorem acl_s3_transformation_depends_on_in_trade :
+    (acl_s3_transformation true false false true = false) ∧
+      acl_s3_transformation true true false true = true := by constructor <;> rfl
+theorem acl_s3_transformation_depends_on_production_or_manufacture :
+    (acl_s3_transformation true true false false = false) ∧
+      acl_s3_transformation true true true false = true := by constructor <;> rfl
+theorem acl_s3_transformation_depends_on_repairing_or_treating :
+    (acl_s3_transformation true true false false = false) ∧
+      acl_s3_transformation true true false true = true := by constructor <;> rfl
+theorem acl_s3_transformation_rejecting_assignment :
+    acl_s3_transformation false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Services qualify by price or ordinary household kind.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_services_routes (price_within_limit household_kind : Bool) : Bool :=
+  (price_within_limit || household_kind)
+theorem acl_s3_services_routes_satisfying_assignment :
+    acl_s3_services_routes false true = true := rfl
+theorem acl_s3_services_routes_depends_on_price_within_limit :
+    (acl_s3_services_routes false false = false) ∧
+      acl_s3_services_routes true false = true := by constructor <;> rfl
+theorem acl_s3_services_routes_depends_on_household_kind :
+    (acl_s3_services_routes false false = false) ∧
+      acl_s3_services_routes false true = true := by constructor <;> rfl
+theorem acl_s3_services_routes_rejecting_assignment :
+    acl_s3_services_routes false false = false := rfl
+
+/- Reviewed on 2026-12-16. The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+/-- The source amount is expressed in dollars. -/
+def acl_s3_price_limit_1 : Nat := 40000
+theorem acl_s3_price_limit_1_equals_40000 : acl_s3_price_limit_1 = 40000 := rfl
+
+/- Reviewed on 2026-12-16. The statutory amount is $40,000, with a greater prescribed amount replacing it if applicable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+/-- The source amount is expressed in dollars. -/
+def acl_s3_price_limit_3 : Nat := 40000
+theorem acl_s3_price_limit_3_equals_40000 : acl_s3_price_limit_3 = 40000 := rfl
+
+/- Reviewed on 2026-12-16. The purchase price applies unless the mixed-supply allocation rule applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_purchase_default (purchased mixed_unallocated : Bool) : Bool :=
+  (purchased && (!mixed_unallocated))
+theorem acl_s3_purchase_default_satisfying_assignment :
+    acl_s3_purchase_default true false = true := rfl
+theorem acl_s3_purchase_default_depends_on_purchased :
+    (acl_s3_purchase_default false false = false) ∧
+      acl_s3_purchase_default true false = true := by constructor <;> rfl
+theorem acl_s3_purchase_default_depends_on_mixed_unallocated :
+    (acl_s3_purchase_default true false = true) ∧
+      acl_s3_purchase_default true true = false := by constructor <;> rfl
+theorem acl_s3_purchase_default_rejecting_assignment :
+    acl_s3_purchase_default false false = false := rfl
+
+/- Reviewed on 2026-12-16. For an unallocated mixed purchase, use the supplier standalone price if available.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_mixed_supplier (mixed_unallocated supplier_standalone_available : Bool) : Bool :=
+  (mixed_unallocated && supplier_standalone_available)
+theorem acl_s3_mixed_supplier_satisfying_assignment :
+    acl_s3_mixed_supplier true true = true := rfl
+theorem acl_s3_mixed_supplier_depends_on_mixed_unallocated :
+    (acl_s3_mixed_supplier false true = false) ∧
+      acl_s3_mixed_supplier true true = true := by constructor <;> rfl
+theorem acl_s3_mixed_supplier_depends_on_supplier_standalone_available :
+    (acl_s3_mixed_supplier true false = false) ∧
+      acl_s3_mixed_supplier true true = true := by constructor <;> rfl
+theorem acl_s3_mixed_supplier_rejecting_assignment :
+    acl_s3_mixed_supplier false false = false := rfl
+
+/- Reviewed on 2026-12-16. Otherwise use the lowest reasonable other-supplier standalone price when available.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_mixed_other (mixed_unallocated supplier_standalone_available other_standalone_available : Bool) : Bool :=
+  (mixed_unallocated && (!supplier_standalone_available) && other_standalone_available)
+theorem acl_s3_mixed_other_satisfying_assignment :
+    acl_s3_mixed_other true false true = true := rfl
+theorem acl_s3_mixed_other_depends_on_mixed_unallocated :
+    (acl_s3_mixed_other false false true = false) ∧
+      acl_s3_mixed_other true false true = true := by constructor <;> rfl
+theorem acl_s3_mixed_other_depends_on_supplier_standalone_available :
+    (acl_s3_mixed_other true false true = true) ∧
+      acl_s3_mixed_other true true true = false := by constructor <;> rfl
+theorem acl_s3_mixed_other_depends_on_other_standalone_available :
+    (acl_s3_mixed_other true false false = false) ∧
+      acl_s3_mixed_other true false true = true := by constructor <;> rfl
+theorem acl_s3_mixed_other_rejecting_assignment :
+    acl_s3_mixed_other false false false = false := rfl
+
+/- Reviewed on 2026-12-16. If no standalone purchase is possible, use the value at acquisition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_mixed_value (mixed_unallocated any_standalone_available : Bool) : Bool :=
+  (mixed_unallocated && (!any_standalone_available))
+theorem acl_s3_mixed_value_satisfying_assignment :
+    acl_s3_mixed_value true false = true := rfl
+theorem acl_s3_mixed_value_depends_on_mixed_unallocated :
+    (acl_s3_mixed_value false false = false) ∧
+      acl_s3_mixed_value true false = true := by constructor <;> rfl
+theorem acl_s3_mixed_value_depends_on_any_standalone_available :
+    (acl_s3_mixed_value true false = true) ∧
+      acl_s3_mixed_value true true = false := by constructor <;> rfl
+theorem acl_s3_mixed_value_rejecting_assignment :
+    acl_s3_mixed_value false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a non-purchase use the supplier standalone price unless subsection (7) or (8) applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_nonpurchase_supplier (not_purchased supplier_standalone_available : Bool) : Bool :=
+  (not_purchased && supplier_standalone_available)
+theorem acl_s3_nonpurchase_supplier_satisfying_assignment :
+    acl_s3_nonpurchase_supplier true true = true := rfl
+theorem acl_s3_nonpurchase_supplier_depends_on_not_purchased :
+    (acl_s3_nonpurchase_supplier false true = false) ∧
+      acl_s3_nonpurchase_supplier true true = true := by constructor <;> rfl
+theorem acl_s3_nonpurchase_supplier_depends_on_supplier_standalone_available :
+    (acl_s3_nonpurchase_supplier true false = false) ∧
+      acl_s3_nonpurchase_supplier true true = true := by constructor <;> rfl
+theorem acl_s3_nonpurchase_supplier_rejecting_assignment :
+    acl_s3_nonpurchase_supplier false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a non-purchase unavailable standalone from the supplier, use the lowest reasonable other-supplier price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_nonpurchase_other (not_purchased supplier_standalone_available other_standalone_available : Bool) : Bool :=
+  (not_purchased && (!supplier_standalone_available) && other_standalone_available)
+theorem acl_s3_nonpurchase_other_satisfying_assignment :
+    acl_s3_nonpurchase_other true false true = true := rfl
+theorem acl_s3_nonpurchase_other_depends_on_not_purchased :
+    (acl_s3_nonpurchase_other false false true = false) ∧
+      acl_s3_nonpurchase_other true false true = true := by constructor <;> rfl
+theorem acl_s3_nonpurchase_other_depends_on_supplier_standalone_available :
+    (acl_s3_nonpurchase_other true false true = true) ∧
+      acl_s3_nonpurchase_other true true true = false := by constructor <;> rfl
+theorem acl_s3_nonpurchase_other_depends_on_other_standalone_available :
+    (acl_s3_nonpurchase_other true false false = false) ∧
+      acl_s3_nonpurchase_other true false true = true := by constructor <;> rfl
+theorem acl_s3_nonpurchase_other_rejecting_assignment :
+    acl_s3_nonpurchase_other false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a non-purchase unavailable standalone from any supplier, use its value at acquisition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_nonpurchase_value (not_purchased any_standalone_available : Bool) : Bool :=
+  (not_purchased && (!any_standalone_available))
+theorem acl_s3_nonpurchase_value_satisfying_assignment :
+    acl_s3_nonpurchase_value true false = true := rfl
+theorem acl_s3_nonpurchase_value_depends_on_not_purchased :
+    (acl_s3_nonpurchase_value false false = false) ∧
+      acl_s3_nonpurchase_value true false = true := by constructor <;> rfl
+theorem acl_s3_nonpurchase_value_depends_on_any_standalone_available :
+    (acl_s3_nonpurchase_value true false = true) ∧
+      acl_s3_nonpurchase_value true true = false := by constructor <;> rfl
+theorem acl_s3_nonpurchase_value_rejecting_assignment :
+    acl_s3_nonpurchase_value false false = false := rfl
+
+/- Reviewed on 2026-12-16. Obtaining connected credit that increases the price is a service whose price includes that increase.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_credit (credit_connected price_increased : Bool) : Bool :=
+  (credit_connected && price_increased)
+theorem acl_s3_credit_satisfying_assignment :
+    acl_s3_credit true true = true := rfl
+theorem acl_s3_credit_depends_on_credit_connected :
+    (acl_s3_credit false true = false) ∧
+      acl_s3_credit true true = true := by constructor <;> rfl
+theorem acl_s3_credit_depends_on_price_increased :
+    (acl_s3_credit true false = false) ∧
+      acl_s3_credit true true = true := by constructor <;> rfl
+theorem acl_s3_credit_rejecting_assignment :
+    acl_s3_credit false false = false := rfl
+
+/- Reviewed on 2026-12-16. In relevant proceedings consumer status is presumed unless the contrary is established.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_presumption (alleged_in_relevant_proceeding contrary_established : Bool) : Bool :=
+  (alleged_in_relevant_proceeding && (!contrary_established))
+theorem acl_s3_presumption_satisfying_assignment :
+    acl_s3_presumption true false = true := rfl
+theorem acl_s3_presumption_depends_on_alleged_in_relevant_proceeding :
+    (acl_s3_presumption false false = false) ∧
+      acl_s3_presumption true false = true := by constructor <;> rfl
+theorem acl_s3_presumption_depends_on_contrary_established :
+    (acl_s3_presumption true false = true) ∧
+      acl_s3_presumption true true = false := by constructor <;> rfl
+theorem acl_s3_presumption_rejecting_assignment :
+    acl_s3_presumption false false = false := rfl
+
+/- Reviewed on 2026-12-16. A mixed supply combines the goods or services with other property or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (11).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_mixed (acquired_with_other_property_or_services : Bool) : Bool :=
+  acquired_with_other_property_or_services
+theorem acl_s3_mixed_satisfying_assignment :
+    acl_s3_mixed true = true := rfl
+theorem acl_s3_mixed_depends_on_acquired_with_other_property_or_services :
+    (acl_s3_mixed false = false) ∧
+      acl_s3_mixed true = true := by constructor <;> rfl
+theorem acl_s3_mixed_rejecting_assignment :
+    acl_s3_mixed false = false := rfl
+
+/- Reviewed on 2026-12-16. A supply to a consumer is a supply to a person taken to have acquired the goods or services as a consumer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (12).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679. -/
+def acl_s3_supply (acquired_as_consumer : Bool) : Bool :=
+  acquired_as_consumer
+theorem acl_s3_supply_satisfying_assignment :
+    acl_s3_supply true = true := rfl
+theorem acl_s3_supply_depends_on_acquired_as_consumer :
+    (acl_s3_supply false = false) ∧
+      acl_s3_supply true = true := by constructor <;> rfl
+theorem acl_s3_supply_rejecting_assignment :
+    acl_s3_supply false = false := rfl
+
+/- Reviewed on 2026-12-16. The title guarantee applies to goods supplied to a consumer except hire, lease or limited-title supplies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 51 Guarantee as to title / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b. -/
+def acl_s51_title (goods_to_consumer hire_or_lease limited_title : Bool) : Bool :=
+  (goods_to_consumer && (!hire_or_lease) && (!limited_title))
+theorem acl_s51_title_satisfying_assignment :
+    acl_s51_title true false false = true := rfl
+theorem acl_s51_title_depends_on_goods_to_consumer :
+    (acl_s51_title false false false = false) ∧
+      acl_s51_title true false false = true := by constructor <;> rfl
+theorem acl_s51_title_depends_on_hire_or_lease :
+    (acl_s51_title true false false = true) ∧
+      acl_s51_title true true false = false := by constructor <;> rfl
+theorem acl_s51_title_depends_on_limited_title :
+    (acl_s51_title true false false = true) ∧
+      acl_s51_title true false true = false := by constructor <;> rfl
+theorem acl_s51_title_rejecting_assignment :
+    acl_s51_title false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Limited title arises where the contract or its circumstances show an intention to transfer only the title held by the supplier or another.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 51 Guarantee as to title / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b. -/
+def acl_s51_limited (transfer_only_existing_title contract_express_or_inferred : Bool) : Bool :=
+  (transfer_only_existing_title && contract_express_or_inferred)
+theorem acl_s51_limited_satisfying_assignment :
+    acl_s51_limited true true = true := rfl
+theorem acl_s51_limited_depends_on_transfer_only_existing_title :
+    (acl_s51_limited false true = false) ∧
+      acl_s51_limited true true = true := by constructor <;> rfl
+theorem acl_s51_limited_depends_on_contract_express_or_inferred :
+    (acl_s51_limited true false = false) ∧
+      acl_s51_limited true true = true := by constructor <;> rfl
+theorem acl_s51_limited_rejecting_assignment :
+    acl_s51_limited false false = false := rfl
+
+/- Reviewed on 2026-12-16. Undisturbed possession is guaranteed for non-limited-title supplies of goods to consumers.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4. -/
+def acl_s52_ordinary (goods_to_consumer limited_title : Bool) : Bool :=
+  (goods_to_consumer && (!limited_title))
+theorem acl_s52_ordinary_satisfying_assignment :
+    acl_s52_ordinary true false = true := rfl
+theorem acl_s52_ordinary_depends_on_goods_to_consumer :
+    (acl_s52_ordinary false false = false) ∧
+      acl_s52_ordinary true false = true := by constructor <;> rfl
+theorem acl_s52_ordinary_depends_on_limited_title :
+    (acl_s52_ordinary true false = true) ∧
+      acl_s52_ordinary true true = false := by constructor <;> rfl
+theorem acl_s52_ordinary_rejecting_assignment :
+    acl_s52_ordinary false false = false := rfl
+
+/- Reviewed on 2026-12-16. The ordinary guarantee does not apply to the extent of lawful disturbance by an entitled person under a previously disclosed security, charge or encumbrance.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4. -/
+def acl_s52_disclosed (lawfully_disturbed entitled_person disclosed_before_agreement : Bool) : Bool :=
+  (lawfully_disturbed && entitled_person && disclosed_before_agreement)
+theorem acl_s52_disclosed_satisfying_assignment :
+    acl_s52_disclosed true true true = true := rfl
+theorem acl_s52_disclosed_depends_on_lawfully_disturbed :
+    (acl_s52_disclosed false true true = false) ∧
+      acl_s52_disclosed true true true = true := by constructor <;> rfl
+theorem acl_s52_disclosed_depends_on_entitled_person :
+    (acl_s52_disclosed true false true = false) ∧
+      acl_s52_disclosed true true true = true := by constructor <;> rfl
+theorem acl_s52_disclosed_depends_on_disclosed_before_agreement :
+    (acl_s52_disclosed true true false = false) ∧
+      acl_s52_disclosed true true true = true := by constructor <;> rfl
+theorem acl_s52_disclosed_rejecting_assignment :
+    acl_s52_disclosed false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Limited-title supplies have the distinct non-disturbance guarantee for the persons listed in subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4. -/
+def acl_s52_limited (goods_to_consumer limited_title : Bool) : Bool :=
+  (goods_to_consumer && limited_title)
+theorem acl_s52_limited_satisfying_assignment :
+    acl_s52_limited true true = true := rfl
+theorem acl_s52_limited_depends_on_goods_to_consumer :
+    (acl_s52_limited false true = false) ∧
+      acl_s52_limited true true = true := by constructor <;> rfl
+theorem acl_s52_limited_depends_on_limited_title :
+    (acl_s52_limited true false = false) ∧
+      acl_s52_limited true true = true := by constructor <;> rfl
+theorem acl_s52_limited_rejecting_assignment :
+    acl_s52_limited false false = false := rfl
+
+/- Reviewed on 2026-12-16. For hire or lease, the guarantee applies only for the hire or lease period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 52 Guarantee as to undisturbed possession / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 9429183265e86530c608954bbab06a5a6c0af9bc62551d78c4152f21c10f61f4. -/
+def acl_s52_hire_period (hire_or_lease within_hire_period : Bool) : Bool :=
+  (hire_or_lease && within_hire_period)
+theorem acl_s52_hire_period_satisfying_assignment :
+    acl_s52_hire_period true true = true := rfl
+theorem acl_s52_hire_period_depends_on_hire_or_lease :
+    (acl_s52_hire_period false true = false) ∧
+      acl_s52_hire_period true true = true := by constructor <;> rfl
+theorem acl_s52_hire_period_depends_on_within_hire_period :
+    (acl_s52_hire_period true false = false) ∧
+      acl_s52_hire_period true true = true := by constructor <;> rfl
+theorem acl_s52_hire_period_rejecting_assignment :
+    acl_s52_hire_period false false = false := rfl
+
+/- Reviewed on 2026-12-16. Non-limited-title consumer supplies carry the guarantee about encumbrances until property passes.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e. -/
+def acl_s53_ordinary (goods_to_consumer limited_title : Bool) : Bool :=
+  (goods_to_consumer && (!limited_title))
+theorem acl_s53_ordinary_satisfying_assignment :
+    acl_s53_ordinary true false = true := rfl
+theorem acl_s53_ordinary_depends_on_goods_to_consumer :
+    (acl_s53_ordinary false false = false) ∧
+      acl_s53_ordinary true false = true := by constructor <;> rfl
+theorem acl_s53_ordinary_depends_on_limited_title :
+    (acl_s53_ordinary true false = true) ∧
+      acl_s53_ordinary true true = false := by constructor <;> rfl
+theorem acl_s53_ordinary_rejecting_assignment :
+    acl_s53_ordinary false false = false := rfl
+
+/- Reviewed on 2026-12-16. For an encumbrance, subsection (1)(c) refers to lack of prior written disclosure or lack of express consumer consent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e. -/
+def acl_s53_encumbrance (not_disclosed_in_writing_before not_expressly_consented : Bool) : Bool :=
+  (not_disclosed_in_writing_before || not_expressly_consented)
+theorem acl_s53_encumbrance_satisfying_assignment :
+    acl_s53_encumbrance false true = true := rfl
+theorem acl_s53_encumbrance_depends_on_not_disclosed_in_writing_before :
+    (acl_s53_encumbrance false false = false) ∧
+      acl_s53_encumbrance true false = true := by constructor <;> rfl
+theorem acl_s53_encumbrance_depends_on_not_expressly_consented :
+    (acl_s53_encumbrance false false = false) ∧
+      acl_s53_encumbrance false true = true := by constructor <;> rfl
+theorem acl_s53_encumbrance_rejecting_assignment :
+    acl_s53_encumbrance false false = false := rfl
+
+/- Reviewed on 2026-12-16. A floating charge alone does not establish failure until it becomes fixed and enforceable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e. -/
+def acl_s53_floating (floating_charge becomes_fixed_enforceable : Bool) : Bool :=
+  (floating_charge && (!becomes_fixed_enforceable))
+theorem acl_s53_floating_satisfying_assignment :
+    acl_s53_floating true false = true := rfl
+theorem acl_s53_floating_depends_on_floating_charge :
+    (acl_s53_floating false false = false) ∧
+      acl_s53_floating true false = true := by constructor <;> rfl
+theorem acl_s53_floating_depends_on_becomes_fixed_enforceable :
+    (acl_s53_floating true false = true) ∧
+      acl_s53_floating true true = false := by constructor <;> rfl
+theorem acl_s53_floating_rejecting_assignment :
+    acl_s53_floating false false = false := rfl
+
+/- Reviewed on 2026-12-16. For limited title, securities known to the supplier and unknown to the consumer must be disclosed before agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e. -/
+def acl_s53_limited (goods_to_consumer limited_title known_supplier known_consumer : Bool) : Bool :=
+  (goods_to_consumer && limited_title && known_supplier && (!known_consumer))
+theorem acl_s53_limited_satisfying_assignment :
+    acl_s53_limited true true true false = true := rfl
+theorem acl_s53_limited_depends_on_goods_to_consumer :
+    (acl_s53_limited false true true false = false) ∧
+      acl_s53_limited true true true false = true := by constructor <;> rfl
+theorem acl_s53_limited_depends_on_limited_title :
+    (acl_s53_limited true false true false = false) ∧
+      acl_s53_limited true true true false = true := by constructor <;> rfl
+theorem acl_s53_limited_depends_on_known_supplier :
+    (acl_s53_limited true true false false = false) ∧
+      acl_s53_limited true true true false = true := by constructor <;> rfl
+theorem acl_s53_limited_depends_on_known_consumer :
+    (acl_s53_limited true true true false = true) ∧
+      acl_s53_limited true true true true = false := by constructor <;> rfl
+theorem acl_s53_limited_rejecting_assignment :
+    acl_s53_limited false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section does not apply to hire or lease.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 53 Guarantee as to undisclosed securities etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c2db7a78b5781f56c56979506b33f4d6fb46c1e17b46d71482123d68ca53052e. -/
+def acl_s53_hire_excluded (hire_or_lease : Bool) : Bool :=
+  hire_or_lease
+theorem acl_s53_hire_excluded_satisfying_assignment :
+    acl_s53_hire_excluded true = true := rfl
+theorem acl_s53_hire_excluded_depends_on_hire_or_lease :
+    (acl_s53_hire_excluded false = false) ∧
+      acl_s53_hire_excluded true = true := by constructor <;> rfl
+theorem acl_s53_hire_excluded_rejecting_assignment :
+    acl_s53_hire_excluded false = false := rfl
+
+/- Reviewed on 2026-12-16. The acceptable-quality guarantee applies to trade or commerce supplies of goods to consumers except auction sales.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_scope (trade_goods_to_consumer auction : Bool) : Bool :=
+  (trade_goods_to_consumer && (!auction))
+theorem acl_s54_scope_satisfying_assignment :
+    acl_s54_scope true false = true := rfl
+theorem acl_s54_scope_depends_on_trade_goods_to_consumer :
+    (acl_s54_scope false false = false) ∧
+      acl_s54_scope true false = true := by constructor <;> rfl
+theorem acl_s54_scope_depends_on_auction :
+    (acl_s54_scope true false = true) ∧
+      acl_s54_scope true true = false := by constructor <;> rfl
+theorem acl_s54_scope_rejecting_assignment :
+    acl_s54_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Assess common-purpose fitness, appearance, defects, safety and durability as a fully informed reasonable consumer would, having regard to subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_reasonable_quality (reasonable_consumer_accepts_with_full_knowledge : Bool) : Bool :=
+  reasonable_consumer_accepts_with_full_knowledge
+theorem acl_s54_reasonable_quality_satisfying_assignment :
+    acl_s54_reasonable_quality true = true := rfl
+theorem acl_s54_reasonable_quality_depends_on_reasonable_consumer_accepts_with_full_knowledge :
+    (acl_s54_reasonable_quality false = false) ∧
+      acl_s54_reasonable_quality true = true := by constructor <;> rfl
+theorem acl_s54_reasonable_quality_rejecting_assignment :
+    acl_s54_reasonable_quality false = false := rfl
+
+/- Reviewed on 2026-12-16. Goods otherwise of unacceptable quality are deemed acceptable if the only reasons were specifically drawn to the consumer before agreement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_disclosure (only_reasons_specifically_drawn_before : Bool) : Bool :=
+  only_reasons_specifically_drawn_before
+theorem acl_s54_disclosure_satisfying_assignment :
+    acl_s54_disclosure true = true := rfl
+theorem acl_s54_disclosure_depends_on_only_reasons_specifically_drawn_before :
+    (acl_s54_disclosure false = false) ∧
+      acl_s54_disclosure true = true := by constructor <;> rfl
+theorem acl_s54_disclosure_rejecting_assignment :
+    acl_s54_disclosure false = false := rfl
+
+/- Reviewed on 2026-12-16. For displayed goods the reasons are taken to have been specifically drawn to attention if disclosed on a transparent written notice displayed with them.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_notice (display_sale_or_hire would_be_unacceptable reasons_on_written_notice notice_displayed transparent : Bool) : Bool :=
+  (display_sale_or_hire && would_be_unacceptable && reasons_on_written_notice && notice_displayed && transparent)
+theorem acl_s54_notice_satisfying_assignment :
+    acl_s54_notice true true true true true = true := rfl
+theorem acl_s54_notice_depends_on_display_sale_or_hire :
+    (acl_s54_notice false true true true true = false) ∧
+      acl_s54_notice true true true true true = true := by constructor <;> rfl
+theorem acl_s54_notice_depends_on_would_be_unacceptable :
+    (acl_s54_notice true false true true true = false) ∧
+      acl_s54_notice true true true true true = true := by constructor <;> rfl
+theorem acl_s54_notice_depends_on_reasons_on_written_notice :
+    (acl_s54_notice true true false true true = false) ∧
+      acl_s54_notice true true true true true = true := by constructor <;> rfl
+theorem acl_s54_notice_depends_on_notice_displayed :
+    (acl_s54_notice true true true false true = false) ∧
+      acl_s54_notice true true true true true = true := by constructor <;> rfl
+theorem acl_s54_notice_depends_on_transparent :
+    (acl_s54_notice true true true true false = false) ∧
+      acl_s54_notice true true true true true = true := by constructor <;> rfl
+theorem acl_s54_notice_rejecting_assignment :
+    acl_s54_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The exception requires the consumer causation or failure of reasonable prevention and damage by abnormal use.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_abnormal_use (consumer_caused_or_failed_reasonable_steps damaged_by_abnormal_use : Bool) : Bool :=
+  (consumer_caused_or_failed_reasonable_steps && damaged_by_abnormal_use)
+theorem acl_s54_abnormal_use_satisfying_assignment :
+    acl_s54_abnormal_use true true = true := rfl
+theorem acl_s54_abnormal_use_depends_on_consumer_caused_or_failed_reasonable_steps :
+    (acl_s54_abnormal_use false true = false) ∧
+      acl_s54_abnormal_use true true = true := by constructor <;> rfl
+theorem acl_s54_abnormal_use_depends_on_damaged_by_abnormal_use :
+    (acl_s54_abnormal_use true false = false) ∧
+      acl_s54_abnormal_use true true = true := by constructor <;> rfl
+theorem acl_s54_abnormal_use_rejecting_assignment :
+    acl_s54_abnormal_use false false = false := rfl
+
+/- Reviewed on 2026-12-16. The guarantee does not fail for a defect that the pre-agreement examination ought reasonably to have revealed.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a. -/
+def acl_s54_examination (examined_before_agreement ought_reveal_unacceptable_quality : Bool) : Bool :=
+  (examined_before_agreement && ought_reveal_unacceptable_quality)
+theorem acl_s54_examination_satisfying_assignment :
+    acl_s54_examination true true = true := rfl
+theorem acl_s54_examination_depends_on_examined_before_agreement :
+    (acl_s54_examination false true = false) ∧
+      acl_s54_examination true true = true := by constructor <;> rfl
+theorem acl_s54_examination_depends_on_ought_reveal_unacceptable_quality :
+    (acl_s54_examination true false = false) ∧
+      acl_s54_examination true true = true := by constructor <;> rfl
+theorem acl_s54_examination_rejecting_assignment :
+    acl_s54_examination false false = false := rfl
+
+/- Reviewed on 2026-12-16. The disclosed or represented purpose guarantee applies to trade supplies of goods to consumers except auctions, subject to subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605. -/
+def acl_s55_scope (trade_goods_to_consumer auction : Bool) : Bool :=
+  (trade_goods_to_consumer && (!auction))
+theorem acl_s55_scope_satisfying_assignment :
+    acl_s55_scope true false = true := rfl
+theorem acl_s55_scope_depends_on_trade_goods_to_consumer :
+    (acl_s55_scope false false = false) ∧
+      acl_s55_scope true false = true := by constructor <;> rfl
+theorem acl_s55_scope_depends_on_auction :
+    (acl_s55_scope true false = true) ∧
+      acl_s55_scope true true = false := by constructor <;> rfl
+theorem acl_s55_scope_rejecting_assignment :
+    acl_s55_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. A particular acquisition purpose may be made known to the supplier, prior negotiator or manufacturer through the routes in subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605. -/
+def acl_s55_disclosed (particular_acquisition_purpose known_supplier known_negotiator known_manufacturer : Bool) : Bool :=
+  (particular_acquisition_purpose && (known_supplier || known_negotiator || known_manufacturer))
+theorem acl_s55_disclosed_satisfying_assignment :
+    acl_s55_disclosed true false false true = true := rfl
+theorem acl_s55_disclosed_depends_on_particular_acquisition_purpose :
+    (acl_s55_disclosed false false false true = false) ∧
+      acl_s55_disclosed true false false true = true := by constructor <;> rfl
+theorem acl_s55_disclosed_depends_on_known_supplier :
+    (acl_s55_disclosed true false false false = false) ∧
+      acl_s55_disclosed true true false false = true := by constructor <;> rfl
+theorem acl_s55_disclosed_depends_on_known_negotiator :
+    (acl_s55_disclosed true false false false = false) ∧
+      acl_s55_disclosed true false true false = true := by constructor <;> rfl
+theorem acl_s55_disclosed_depends_on_known_manufacturer :
+    (acl_s55_disclosed true false false false = false) ∧
+      acl_s55_disclosed true false false true = true := by constructor <;> rfl
+theorem acl_s55_disclosed_rejecting_assignment :
+    acl_s55_disclosed false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section does not apply where circumstances show no reliance or unreasonable reliance on the relevant person’s skill or judgment.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605. -/
+def acl_s55_reliance_exception (no_reliance unreasonable_reliance : Bool) : Bool :=
+  (no_reliance || unreasonable_reliance)
+theorem acl_s55_reliance_exception_satisfying_assignment :
+    acl_s55_reliance_exception false true = true := rfl
+theorem acl_s55_reliance_exception_depends_on_no_reliance :
+    (acl_s55_reliance_exception false false = false) ∧
+      acl_s55_reliance_exception true false = true := by constructor <;> rfl
+theorem acl_s55_reliance_exception_depends_on_unreasonable_reliance :
+    (acl_s55_reliance_exception false false = false) ∧
+      acl_s55_reliance_exception false true = true := by constructor <;> rfl
+theorem acl_s55_reliance_exception_rejecting_assignment :
+    acl_s55_reliance_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Goods supplied by description in trade or commerce to a consumer, other than by auction, must correspond with the description.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7. -/
+def acl_s56_scope (trade_description_to_consumer auction : Bool) : Bool :=
+  (trade_description_to_consumer && (!auction))
+theorem acl_s56_scope_satisfying_assignment :
+    acl_s56_scope true false = true := rfl
+theorem acl_s56_scope_depends_on_trade_description_to_consumer :
+    (acl_s56_scope false false = false) ∧
+      acl_s56_scope true false = true := by constructor <;> rfl
+theorem acl_s56_scope_depends_on_auction :
+    (acl_s56_scope true false = true) ∧
+      acl_s56_scope true true = false := by constructor <;> rfl
+theorem acl_s56_scope_rejecting_assignment :
+    acl_s56_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Selection by the consumer from goods exposed for sale or hire does not alone prevent a supply by description.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7. -/
+def acl_s56_selection (consumer_selected exposed_for_sale_or_hire : Bool) : Bool :=
+  (consumer_selected && exposed_for_sale_or_hire)
+theorem acl_s56_selection_satisfying_assignment :
+    acl_s56_selection true true = true := rfl
+theorem acl_s56_selection_depends_on_consumer_selected :
+    (acl_s56_selection false true = false) ∧
+      acl_s56_selection true true = true := by constructor <;> rfl
+theorem acl_s56_selection_depends_on_exposed_for_sale_or_hire :
+    (acl_s56_selection true false = false) ∧
+      acl_s56_selection true true = true := by constructor <;> rfl
+theorem acl_s56_selection_rejecting_assignment :
+    acl_s56_selection false false = false := rfl
+
+/- Reviewed on 2026-12-16. The description and sample guarantees can both apply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 56 Guarantee relating to the supply of goods by description / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d9bc18a8690bc0dc50f64bf9caba259b78a37541230964db2ef1fc684391f5a7. -/
+def acl_s56_both (description sample_or_model : Bool) : Bool :=
+  (description && sample_or_model)
+theorem acl_s56_both_satisfying_assignment :
+    acl_s56_both true true = true := rfl
+theorem acl_s56_both_depends_on_description :
+    (acl_s56_both false true = false) ∧
+      acl_s56_both true true = true := by constructor <;> rfl
+theorem acl_s56_both_depends_on_sample_or_model :
+    (acl_s56_both true false = false) ∧
+      acl_s56_both true true = true := by constructor <;> rfl
+theorem acl_s56_both_rejecting_assignment :
+    acl_s56_both false false = false := rfl
+
+/- Reviewed on 2026-12-16. The sample or demonstration model guarantee applies to trade supplies to consumers except auction sales.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412. -/
+def acl_s57_scope (trade_sample_to_consumer auction : Bool) : Bool :=
+  (trade_sample_to_consumer && (!auction))
+theorem acl_s57_scope_satisfying_assignment :
+    acl_s57_scope true false = true := rfl
+theorem acl_s57_scope_depends_on_trade_sample_to_consumer :
+    (acl_s57_scope false false = false) ∧
+      acl_s57_scope true false = true := by constructor <;> rfl
+theorem acl_s57_scope_depends_on_auction :
+    (acl_s57_scope true false = true) ∧
+      acl_s57_scope true true = false := by constructor <;> rfl
+theorem acl_s57_scope_rejecting_assignment :
+    acl_s57_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. For supply by sample, the consumer must have a reasonable opportunity to compare the goods with the sample.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412. -/
+def acl_s57_compare (sample_supply reasonable_comparison_opportunity : Bool) : Bool :=
+  (sample_supply && reasonable_comparison_opportunity)
+theorem acl_s57_compare_satisfying_assignment :
+    acl_s57_compare true true = true := rfl
+theorem acl_s57_compare_depends_on_sample_supply :
+    (acl_s57_compare false true = false) ∧
+      acl_s57_compare true true = true := by constructor <;> rfl
+theorem acl_s57_compare_depends_on_reasonable_comparison_opportunity :
+    (acl_s57_compare true false = false) ∧
+      acl_s57_compare true true = true := by constructor <;> rfl
+theorem acl_s57_compare_rejecting_assignment :
+    acl_s57_compare false false = false := rfl
+
+/- Reviewed on 2026-12-16. The guarantee excludes defects not apparent on reasonable examination of the sample or model that would make the goods unacceptable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412. -/
+def acl_s57_latent_defect (not_apparent_on_reasonable_examination would_be_unacceptable : Bool) : Bool :=
+  (not_apparent_on_reasonable_examination && would_be_unacceptable)
+theorem acl_s57_latent_defect_satisfying_assignment :
+    acl_s57_latent_defect true true = true := rfl
+theorem acl_s57_latent_defect_depends_on_not_apparent_on_reasonable_examination :
+    (acl_s57_latent_defect false true = false) ∧
+      acl_s57_latent_defect true true = true := by constructor <;> rfl
+theorem acl_s57_latent_defect_depends_on_would_be_unacceptable :
+    (acl_s57_latent_defect true false = false) ∧
+      acl_s57_latent_defect true true = true := by constructor <;> rfl
+theorem acl_s57_latent_defect_rejecting_assignment :
+    acl_s57_latent_defect false false = false := rfl
+
+/- Reviewed on 2026-12-16. The sample and description guarantees can both apply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412. -/
+def acl_s57_both (description sample_or_model : Bool) : Bool :=
+  (description && sample_or_model)
+theorem acl_s57_both_satisfying_assignment :
+    acl_s57_both true true = true := rfl
+theorem acl_s57_both_depends_on_description :
+    (acl_s57_both false true = false) ∧
+      acl_s57_both true true = true := by constructor <;> rfl
+theorem acl_s57_both_depends_on_sample_or_model :
+    (acl_s57_both true false = false) ∧
+      acl_s57_both true true = true := by constructor <;> rfl
+theorem acl_s57_both_rejecting_assignment :
+    acl_s57_both false false = false := rfl
+
+/- Reviewed on 2026-12-16. The manufacturer must take reasonable action for reasonable availability of repair facilities and parts for a reasonable period, subject to subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 58 Guarantee as to repairs and spare parts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 71eb704cf62fe661f2c8c52630ca63f16a064ce3cea80efde4e7262784f13894. -/
+def acl_s58_scope (trade_goods_to_consumer auction : Bool) : Bool :=
+  (trade_goods_to_consumer && (!auction))
+theorem acl_s58_scope_satisfying_assignment :
+    acl_s58_scope true false = true := rfl
+theorem acl_s58_scope_depends_on_trade_goods_to_consumer :
+    (acl_s58_scope false false = false) ∧
+      acl_s58_scope true false = true := by constructor <;> rfl
+theorem acl_s58_scope_depends_on_auction :
+    (acl_s58_scope true false = true) ∧
+      acl_s58_scope true true = false := by constructor <;> rfl
+theorem acl_s58_scope_rejecting_assignment :
+    acl_s58_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. The exception requires reasonable action to give timely written notice of unavailability or unavailability after a specified period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 58 Guarantee as to repairs and spare parts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 71eb704cf62fe661f2c8c52630ca63f16a064ce3cea80efde4e7262784f13894. -/
+def acl_s58_notice (reasonable_action_written_notice timely_notice facilities_unavailable parts_unavailable : Bool) : Bool :=
+  (reasonable_action_written_notice && timely_notice && (facilities_unavailable || parts_unavailable))
+theorem acl_s58_notice_satisfying_assignment :
+    acl_s58_notice true true false true = true := rfl
+theorem acl_s58_notice_depends_on_reasonable_action_written_notice :
+    (acl_s58_notice false true false true = false) ∧
+      acl_s58_notice true true false true = true := by constructor <;> rfl
+theorem acl_s58_notice_depends_on_timely_notice :
+    (acl_s58_notice true false false true = false) ∧
+      acl_s58_notice true true false true = true := by constructor <;> rfl
+theorem acl_s58_notice_depends_on_facilities_unavailable :
+    (acl_s58_notice true true false false = false) ∧
+      acl_s58_notice true true true false = true := by constructor <;> rfl
+theorem acl_s58_notice_depends_on_parts_unavailable :
+    (acl_s58_notice true true false false = false) ∧
+      acl_s58_notice true true false true = true := by constructor <;> rfl
+theorem acl_s58_notice_rejecting_assignment :
+    acl_s58_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For non-auction trade supplies to consumers the manufacturer must comply with its express warranties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 59 Guarantee as to express warranties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae. -/
+def acl_s59_manufacturer (trade_goods_to_consumer auction : Bool) : Bool :=
+  (trade_goods_to_consumer && (!auction))
+theorem acl_s59_manufacturer_satisfying_assignment :
+    acl_s59_manufacturer true false = true := rfl
+theorem acl_s59_manufacturer_depends_on_trade_goods_to_consumer :
+    (acl_s59_manufacturer false false = false) ∧
+      acl_s59_manufacturer true false = true := by constructor <;> rfl
+theorem acl_s59_manufacturer_depends_on_auction :
+    (acl_s59_manufacturer true false = true) ∧
+      acl_s59_manufacturer true true = false := by constructor <;> rfl
+theorem acl_s59_manufacturer_rejecting_assignment :
+    acl_s59_manufacturer false false = false := rfl
+
+/- Reviewed on 2026-12-16. For non-auction trade supplies to consumers the supplier must comply with its express warranties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 59 Guarantee as to express warranties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f7657afbcc7b169d75e8d11f764fc3435dca45ae811f24e1ac3ae481e6ecf9ae. -/
+def acl_s59_supplier (trade_goods_to_consumer auction : Bool) : Bool :=
+  (trade_goods_to_consumer && (!auction))
+theorem acl_s59_supplier_satisfying_assignment :
+    acl_s59_supplier true false = true := rfl
+theorem acl_s59_supplier_depends_on_trade_goods_to_consumer :
+    (acl_s59_supplier false false = false) ∧
+      acl_s59_supplier true false = true := by constructor <;> rfl
+theorem acl_s59_supplier_depends_on_auction :
+    (acl_s59_supplier true false = true) ∧
+      acl_s59_supplier true true = false := by constructor <;> rfl
+theorem acl_s59_supplier_rejecting_assignment :
+    acl_s59_supplier false false = false := rfl
+
+/- Reviewed on 2026-12-16. Trade or commerce services supplied to a consumer are guaranteed to be rendered with due care and skill, subject to section 63 and 65.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 60 Guarantee as to due care and skill.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 329fc2d5bdc742454b8045cbedc19f8efe4c6fe5cb89c99158398558d009ad83. -/
+def acl_s60_due_care (trade_services_to_consumer : Bool) : Bool :=
+  trade_services_to_consumer
+theorem acl_s60_due_care_satisfying_assignment :
+    acl_s60_due_care true = true := rfl
+theorem acl_s60_due_care_depends_on_trade_services_to_consumer :
+    (acl_s60_due_care false = false) ∧
+      acl_s60_due_care true = true := by constructor <;> rfl
+theorem acl_s60_due_care_rejecting_assignment :
+    acl_s60_due_care false = false := rfl
+
+/- Reviewed on 2026-12-16. A purpose made known to the supplier gives the reasonable-fitness guarantee for services and resulting products.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95. -/
+def acl_s61_purpose (trade_services_to_consumer purpose_made_known_supplier : Bool) : Bool :=
+  (trade_services_to_consumer && purpose_made_known_supplier)
+theorem acl_s61_purpose_satisfying_assignment :
+    acl_s61_purpose true true = true := rfl
+theorem acl_s61_purpose_depends_on_trade_services_to_consumer :
+    (acl_s61_purpose false true = false) ∧
+      acl_s61_purpose true true = true := by constructor <;> rfl
+theorem acl_s61_purpose_depends_on_purpose_made_known_supplier :
+    (acl_s61_purpose true false = false) ∧
+      acl_s61_purpose true true = true := by constructor <;> rfl
+theorem acl_s61_purpose_rejecting_assignment :
+    acl_s61_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-16. A result made known to the supplier or prior negotiator gives the reasonably-expected-result guarantee.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95. -/
+def acl_s61_result (trade_services_to_consumer result_known_supplier result_known_negotiator : Bool) : Bool :=
+  (trade_services_to_consumer && (result_known_supplier || result_known_negotiator))
+theorem acl_s61_result_satisfying_assignment :
+    acl_s61_result true false true = true := rfl
+theorem acl_s61_result_depends_on_trade_services_to_consumer :
+    (acl_s61_result false false true = false) ∧
+      acl_s61_result true false true = true := by constructor <;> rfl
+theorem acl_s61_result_depends_on_result_known_supplier :
+    (acl_s61_result true false false = false) ∧
+      acl_s61_result true true false = true := by constructor <;> rfl
+theorem acl_s61_result_depends_on_result_known_negotiator :
+    (acl_s61_result true false false = false) ∧
+      acl_s61_result true false true = true := by constructor <;> rfl
+theorem acl_s61_result_rejecting_assignment :
+    acl_s61_result false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section does not apply where the consumer did not rely or reasonably could not rely on the supplier’s skill or judgment.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95. -/
+def acl_s61_reliance_exception (no_reliance unreasonable_reliance : Bool) : Bool :=
+  (no_reliance || unreasonable_reliance)
+theorem acl_s61_reliance_exception_satisfying_assignment :
+    acl_s61_reliance_exception false true = true := rfl
+theorem acl_s61_reliance_exception_depends_on_no_reliance :
+    (acl_s61_reliance_exception false false = false) ∧
+      acl_s61_reliance_exception true false = true := by constructor <;> rfl
+theorem acl_s61_reliance_exception_depends_on_unreasonable_reliance :
+    (acl_s61_reliance_exception false false = false) ∧
+      acl_s61_reliance_exception false true = true := by constructor <;> rfl
+theorem acl_s61_reliance_exception_rejecting_assignment :
+    acl_s61_reliance_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Professional services by a qualified architect or engineer are excluded from section 61.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 61 Guarantees as to fitness for a particular purpose etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95. -/
+def acl_s61_professional_exception (professional_services qualified_architect_or_engineer : Bool) : Bool :=
+  (professional_services && qualified_architect_or_engineer)
+theorem acl_s61_professional_exception_satisfying_assignment :
+    acl_s61_professional_exception true true = true := rfl
+theorem acl_s61_professional_exception_depends_on_professional_services :
+    (acl_s61_professional_exception false true = false) ∧
+      acl_s61_professional_exception true true = true := by constructor <;> rfl
+theorem acl_s61_professional_exception_depends_on_qualified_architect_or_engineer :
+    (acl_s61_professional_exception true false = false) ∧
+      acl_s61_professional_exception true true = true := by constructor <;> rfl
+theorem acl_s61_professional_exception_rejecting_assignment :
+    acl_s61_professional_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. A reasonable-time guarantee applies where the supply time is not fixed or determined by an agreed manner. The input reflects that reading of subsection (b).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 62 Guarantee as to reasonable time for supply.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 565e1cf292546df3a4139e62560dfc5a29153bbe5a850f8bd6a2dd97ebf621dd. -/
+def acl_s62_scope (trade_services_to_consumer no_agreed_time_basis : Bool) : Bool :=
+  (trade_services_to_consumer && no_agreed_time_basis)
+theorem acl_s62_scope_satisfying_assignment :
+    acl_s62_scope true true = true := rfl
+theorem acl_s62_scope_depends_on_trade_services_to_consumer :
+    (acl_s62_scope false true = false) ∧
+      acl_s62_scope true true = true := by constructor <;> rfl
+theorem acl_s62_scope_depends_on_no_agreed_time_basis :
+    (acl_s62_scope true false = false) ∧
+      acl_s62_scope true true = true := by constructor <;> rfl
+theorem acl_s62_scope_rejecting_assignment :
+    acl_s62_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. The services exclusion covers business transportation or storage where the consignee carries on the relevant business, subject to subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0. -/
+def acl_s63_business_transport (transport_or_storage business_purpose consignee_in_business : Bool) : Bool :=
+  (transport_or_storage && business_purpose && consignee_in_business)
+theorem acl_s63_business_transport_satisfying_assignment :
+    acl_s63_business_transport true true true = true := rfl
+theorem acl_s63_business_transport_depends_on_transport_or_storage :
+    (acl_s63_business_transport false true true = false) ∧
+      acl_s63_business_transport true true true = true := by constructor <;> rfl
+theorem acl_s63_business_transport_depends_on_business_purpose :
+    (acl_s63_business_transport true false true = false) ∧
+      acl_s63_business_transport true true true = true := by constructor <;> rfl
+theorem acl_s63_business_transport_depends_on_consignee_in_business :
+    (acl_s63_business_transport true true false = false) ∧
+      acl_s63_business_transport true true true = true := by constructor <;> rfl
+theorem acl_s63_business_transport_rejecting_assignment :
+    acl_s63_business_transport false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Services under a contract of insurance are excluded.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0. -/
+def acl_s63_insurance (insurance_contract : Bool) : Bool :=
+  insurance_contract
+theorem acl_s63_insurance_satisfying_assignment :
+    acl_s63_insurance true = true := rfl
+theorem acl_s63_insurance_depends_on_insurance_contract :
+    (acl_s63_insurance false = false) ∧
+      acl_s63_insurance true = true := by constructor <;> rfl
+theorem acl_s63_insurance_rejecting_assignment :
+    acl_s63_insurance false = false := rfl
+
+/- Reviewed on 2026-12-16. The transport or storage exclusion does not apply if the consignee is not in the relevant business.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Guarantees relating to the supply of services / section 63 Services to which this Subdivision does not apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5321b64babbe12272ad515c095231736940ddbb157243b249b40cbeae32c07a0. -/
+def acl_s63_consignee_exception (consignee_in_business : Bool) : Bool :=
+  (!consignee_in_business)
+theorem acl_s63_consignee_exception_satisfying_assignment :
+    acl_s63_consignee_exception false = true := rfl
+theorem acl_s63_consignee_exception_depends_on_consignee_in_business :
+    (acl_s63_consignee_exception false = true) ∧
+      acl_s63_consignee_exception true = false := by constructor <;> rfl
+theorem acl_s63_consignee_exception_rejecting_assignment :
+    acl_s63_consignee_exception true = false := rfl
+
+/- Reviewed on 2026-12-16. A term is void to the extent it excludes, restricts or modifies the Division, a conferred right or guarantee liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Guarantees not to be excluded etc. by contract / section 64 Guarantees not to be excluded etc. by contract / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043. -/
+def acl_s64_term_void (purports_or_effects application right_exercise guarantee_liability : Bool) : Bool :=
+  (purports_or_effects && (application || right_exercise || guarantee_liability))
+theorem acl_s64_term_void_satisfying_assignment :
+    acl_s64_term_void true false false true = true := rfl
+theorem acl_s64_term_void_depends_on_purports_or_effects :
+    (acl_s64_term_void false false false true = false) ∧
+      acl_s64_term_void true false false true = true := by constructor <;> rfl
+theorem acl_s64_term_void_depends_on_application :
+    (acl_s64_term_void true false false false = false) ∧
+      acl_s64_term_void true true false false = true := by constructor <;> rfl
+theorem acl_s64_term_void_depends_on_right_exercise :
+    (acl_s64_term_void true false false false = false) ∧
+      acl_s64_term_void true false true false = true := by constructor <;> rfl
+theorem acl_s64_term_void_depends_on_guarantee_liability :
+    (acl_s64_term_void true false false false = false) ∧
+      acl_s64_term_void true false false true = true := by constructor <;> rfl
+theorem acl_s64_term_void_rejecting_assignment :
+    acl_s64_term_void false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A term is not taken to affect a provision’s application unless it does so expressly or is inconsistent with it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Guarantees not to be excluded etc. by contract / section 64 Guarantees not to be excluded etc. by contract / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043. -/
+def acl_s64_application_test (express inconsistent : Bool) : Bool :=
+  (express || inconsistent)
+theorem acl_s64_application_test_satisfying_assignment :
+    acl_s64_application_test false true = true := rfl
+theorem acl_s64_application_test_depends_on_express :
+    (acl_s64_application_test false false = false) ∧
+      acl_s64_application_test true false = true := by constructor <;> rfl
+theorem acl_s64_application_test_depends_on_inconsistent :
+    (acl_s64_application_test false false = false) ∧
+      acl_s64_application_test false true = true := by constructor <;> rfl
+theorem acl_s64_application_test_rejecting_assignment :
+    acl_s64_application_test false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Division does not apply to a specified regulatory kind of gas, electricity or telecommunications supply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 65 Application of this Division to supplies of gas, electricity and telecommunications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 30f98fc15fbc2d309393bbb4d3d24e12d4d216007cee6bd19ea54cfc8c2936a5. -/
+def acl_s65_exclusion (specified_kind gas electricity telecommunications : Bool) : Bool :=
+  (specified_kind && (gas || electricity || telecommunications))
+theorem acl_s65_exclusion_satisfying_assignment :
+    acl_s65_exclusion true false false true = true := rfl
+theorem acl_s65_exclusion_depends_on_specified_kind :
+    (acl_s65_exclusion false false false true = false) ∧
+      acl_s65_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s65_exclusion_depends_on_gas :
+    (acl_s65_exclusion true false false false = false) ∧
+      acl_s65_exclusion true true false false = true := by constructor <;> rfl
+theorem acl_s65_exclusion_depends_on_electricity :
+    (acl_s65_exclusion true false false false = false) ∧
+      acl_s65_exclusion true false true false = true := by constructor <;> rfl
+theorem acl_s65_exclusion_depends_on_telecommunications :
+    (acl_s65_exclusion true false false false = false) ∧
+      acl_s65_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s65_exclusion_rejecting_assignment :
+    acl_s65_exclusion false false false false = false := rfl
+
 def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -63,5 +1170,701 @@ theorem competition_consumer_act_acl_section29_1a_scope_input_assignments_are_di
 theorem competition_consumer_act_acl_section29_1a_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem competition_consumer_act_acl_section29_1a_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section29_1a_scope_truth_table = 1 := by decide
 theorem competition_consumer_act_acl_section29_1a_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section29_1a_scope_truth_table = 31 := by decide
+
+def acl_s3_goods_routes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [price_within_limit, household_kind, road_goods_vehicle] =>
+        acl_s3_goods_routes price_within_limit household_kind road_goods_vehicle
+    | _ => false)
+theorem acl_s3_goods_routes_truth_table_row_count : acl_s3_goods_routes_truth_table.length = 8 := by simp [acl_s3_goods_routes_truth_table, booleanAssignments_length]
+theorem acl_s3_goods_routes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s3_goods_routes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s3_goods_routes_truth_table_true_count : booleanTrueCount acl_s3_goods_routes_truth_table = 7 := by decide
+theorem acl_s3_goods_routes_truth_table_false_count : booleanFalseCount acl_s3_goods_routes_truth_table = 1 := by decide
+
+def acl_s3_resupply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [resupply, gift_card, resupply_in_trade] =>
+        acl_s3_resupply resupply gift_card resupply_in_trade
+    | _ => false)
+theorem acl_s3_resupply_truth_table_row_count : acl_s3_resupply_truth_table.length = 8 := by simp [acl_s3_resupply_truth_table, booleanAssignments_length]
+theorem acl_s3_resupply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s3_resupply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s3_resupply_truth_table_true_count : booleanTrueCount acl_s3_resupply_truth_table = 3 := by decide
+theorem acl_s3_resupply_truth_table_false_count : booleanFalseCount acl_s3_resupply_truth_table = 5 := by decide
+
+def acl_s3_transformation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [using_up_or_transforming, in_trade, production_or_manufacture, repairing_or_treating] =>
+        acl_s3_transformation using_up_or_transforming in_trade production_or_manufacture repairing_or_treating
+    | _ => false)
+theorem acl_s3_transformation_truth_table_row_count : acl_s3_transformation_truth_table.length = 16 := by simp [acl_s3_transformation_truth_table, booleanAssignments_length]
+theorem acl_s3_transformation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s3_transformation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s3_transformation_truth_table_true_count : booleanTrueCount acl_s3_transformation_truth_table = 3 := by decide
+theorem acl_s3_transformation_truth_table_false_count : booleanFalseCount acl_s3_transformation_truth_table = 13 := by decide
+
+def acl_s3_services_routes_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [price_within_limit, household_kind] =>
+        acl_s3_services_routes price_within_limit household_kind
+    | _ => false)
+theorem acl_s3_services_routes_truth_table_row_count : acl_s3_services_routes_truth_table.length = 4 := by simp [acl_s3_services_routes_truth_table, booleanAssignments_length]
+theorem acl_s3_services_routes_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_services_routes_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_services_routes_truth_table_true_count : booleanTrueCount acl_s3_services_routes_truth_table = 3 := by decide
+theorem acl_s3_services_routes_truth_table_false_count : booleanFalseCount acl_s3_services_routes_truth_table = 1 := by decide
+
+def acl_s3_purchase_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [purchased, mixed_unallocated] =>
+        acl_s3_purchase_default purchased mixed_unallocated
+    | _ => false)
+theorem acl_s3_purchase_default_truth_table_row_count : acl_s3_purchase_default_truth_table.length = 4 := by simp [acl_s3_purchase_default_truth_table, booleanAssignments_length]
+theorem acl_s3_purchase_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_purchase_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_purchase_default_truth_table_true_count : booleanTrueCount acl_s3_purchase_default_truth_table = 1 := by decide
+theorem acl_s3_purchase_default_truth_table_false_count : booleanFalseCount acl_s3_purchase_default_truth_table = 3 := by decide
+
+def acl_s3_mixed_supplier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mixed_unallocated, supplier_standalone_available] =>
+        acl_s3_mixed_supplier mixed_unallocated supplier_standalone_available
+    | _ => false)
+theorem acl_s3_mixed_supplier_truth_table_row_count : acl_s3_mixed_supplier_truth_table.length = 4 := by simp [acl_s3_mixed_supplier_truth_table, booleanAssignments_length]
+theorem acl_s3_mixed_supplier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_mixed_supplier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_mixed_supplier_truth_table_true_count : booleanTrueCount acl_s3_mixed_supplier_truth_table = 1 := by decide
+theorem acl_s3_mixed_supplier_truth_table_false_count : booleanFalseCount acl_s3_mixed_supplier_truth_table = 3 := by decide
+
+def acl_s3_mixed_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [mixed_unallocated, supplier_standalone_available, other_standalone_available] =>
+        acl_s3_mixed_other mixed_unallocated supplier_standalone_available other_standalone_available
+    | _ => false)
+theorem acl_s3_mixed_other_truth_table_row_count : acl_s3_mixed_other_truth_table.length = 8 := by simp [acl_s3_mixed_other_truth_table, booleanAssignments_length]
+theorem acl_s3_mixed_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s3_mixed_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s3_mixed_other_truth_table_true_count : booleanTrueCount acl_s3_mixed_other_truth_table = 1 := by decide
+theorem acl_s3_mixed_other_truth_table_false_count : booleanFalseCount acl_s3_mixed_other_truth_table = 7 := by decide
+
+def acl_s3_mixed_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mixed_unallocated, any_standalone_available] =>
+        acl_s3_mixed_value mixed_unallocated any_standalone_available
+    | _ => false)
+theorem acl_s3_mixed_value_truth_table_row_count : acl_s3_mixed_value_truth_table.length = 4 := by simp [acl_s3_mixed_value_truth_table, booleanAssignments_length]
+theorem acl_s3_mixed_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_mixed_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_mixed_value_truth_table_true_count : booleanTrueCount acl_s3_mixed_value_truth_table = 1 := by decide
+theorem acl_s3_mixed_value_truth_table_false_count : booleanFalseCount acl_s3_mixed_value_truth_table = 3 := by decide
+
+def acl_s3_nonpurchase_supplier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_purchased, supplier_standalone_available] =>
+        acl_s3_nonpurchase_supplier not_purchased supplier_standalone_available
+    | _ => false)
+theorem acl_s3_nonpurchase_supplier_truth_table_row_count : acl_s3_nonpurchase_supplier_truth_table.length = 4 := by simp [acl_s3_nonpurchase_supplier_truth_table, booleanAssignments_length]
+theorem acl_s3_nonpurchase_supplier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_nonpurchase_supplier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_nonpurchase_supplier_truth_table_true_count : booleanTrueCount acl_s3_nonpurchase_supplier_truth_table = 1 := by decide
+theorem acl_s3_nonpurchase_supplier_truth_table_false_count : booleanFalseCount acl_s3_nonpurchase_supplier_truth_table = 3 := by decide
+
+def acl_s3_nonpurchase_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [not_purchased, supplier_standalone_available, other_standalone_available] =>
+        acl_s3_nonpurchase_other not_purchased supplier_standalone_available other_standalone_available
+    | _ => false)
+theorem acl_s3_nonpurchase_other_truth_table_row_count : acl_s3_nonpurchase_other_truth_table.length = 8 := by simp [acl_s3_nonpurchase_other_truth_table, booleanAssignments_length]
+theorem acl_s3_nonpurchase_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s3_nonpurchase_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s3_nonpurchase_other_truth_table_true_count : booleanTrueCount acl_s3_nonpurchase_other_truth_table = 1 := by decide
+theorem acl_s3_nonpurchase_other_truth_table_false_count : booleanFalseCount acl_s3_nonpurchase_other_truth_table = 7 := by decide
+
+def acl_s3_nonpurchase_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_purchased, any_standalone_available] =>
+        acl_s3_nonpurchase_value not_purchased any_standalone_available
+    | _ => false)
+theorem acl_s3_nonpurchase_value_truth_table_row_count : acl_s3_nonpurchase_value_truth_table.length = 4 := by simp [acl_s3_nonpurchase_value_truth_table, booleanAssignments_length]
+theorem acl_s3_nonpurchase_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_nonpurchase_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_nonpurchase_value_truth_table_true_count : booleanTrueCount acl_s3_nonpurchase_value_truth_table = 1 := by decide
+theorem acl_s3_nonpurchase_value_truth_table_false_count : booleanFalseCount acl_s3_nonpurchase_value_truth_table = 3 := by decide
+
+def acl_s3_credit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [credit_connected, price_increased] =>
+        acl_s3_credit credit_connected price_increased
+    | _ => false)
+theorem acl_s3_credit_truth_table_row_count : acl_s3_credit_truth_table.length = 4 := by simp [acl_s3_credit_truth_table, booleanAssignments_length]
+theorem acl_s3_credit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_credit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_credit_truth_table_true_count : booleanTrueCount acl_s3_credit_truth_table = 1 := by decide
+theorem acl_s3_credit_truth_table_false_count : booleanFalseCount acl_s3_credit_truth_table = 3 := by decide
+
+def acl_s3_presumption_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [alleged_in_relevant_proceeding, contrary_established] =>
+        acl_s3_presumption alleged_in_relevant_proceeding contrary_established
+    | _ => false)
+theorem acl_s3_presumption_truth_table_row_count : acl_s3_presumption_truth_table.length = 4 := by simp [acl_s3_presumption_truth_table, booleanAssignments_length]
+theorem acl_s3_presumption_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s3_presumption_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s3_presumption_truth_table_true_count : booleanTrueCount acl_s3_presumption_truth_table = 1 := by decide
+theorem acl_s3_presumption_truth_table_false_count : booleanFalseCount acl_s3_presumption_truth_table = 3 := by decide
+
+def acl_s3_mixed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquired_with_other_property_or_services] =>
+        acl_s3_mixed acquired_with_other_property_or_services
+    | _ => false)
+theorem acl_s3_mixed_truth_table_row_count : acl_s3_mixed_truth_table.length = 2 := by simp [acl_s3_mixed_truth_table, booleanAssignments_length]
+theorem acl_s3_mixed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s3_mixed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s3_mixed_truth_table_true_count : booleanTrueCount acl_s3_mixed_truth_table = 1 := by decide
+theorem acl_s3_mixed_truth_table_false_count : booleanFalseCount acl_s3_mixed_truth_table = 1 := by decide
+
+def acl_s3_supply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquired_as_consumer] =>
+        acl_s3_supply acquired_as_consumer
+    | _ => false)
+theorem acl_s3_supply_truth_table_row_count : acl_s3_supply_truth_table.length = 2 := by simp [acl_s3_supply_truth_table, booleanAssignments_length]
+theorem acl_s3_supply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s3_supply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s3_supply_truth_table_true_count : booleanTrueCount acl_s3_supply_truth_table = 1 := by decide
+theorem acl_s3_supply_truth_table_false_count : booleanFalseCount acl_s3_supply_truth_table = 1 := by decide
+
+def acl_s51_title_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [goods_to_consumer, hire_or_lease, limited_title] =>
+        acl_s51_title goods_to_consumer hire_or_lease limited_title
+    | _ => false)
+theorem acl_s51_title_truth_table_row_count : acl_s51_title_truth_table.length = 8 := by simp [acl_s51_title_truth_table, booleanAssignments_length]
+theorem acl_s51_title_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s51_title_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s51_title_truth_table_true_count : booleanTrueCount acl_s51_title_truth_table = 1 := by decide
+theorem acl_s51_title_truth_table_false_count : booleanFalseCount acl_s51_title_truth_table = 7 := by decide
+
+def acl_s51_limited_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transfer_only_existing_title, contract_express_or_inferred] =>
+        acl_s51_limited transfer_only_existing_title contract_express_or_inferred
+    | _ => false)
+theorem acl_s51_limited_truth_table_row_count : acl_s51_limited_truth_table.length = 4 := by simp [acl_s51_limited_truth_table, booleanAssignments_length]
+theorem acl_s51_limited_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s51_limited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s51_limited_truth_table_true_count : booleanTrueCount acl_s51_limited_truth_table = 1 := by decide
+theorem acl_s51_limited_truth_table_false_count : booleanFalseCount acl_s51_limited_truth_table = 3 := by decide
+
+def acl_s52_ordinary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [goods_to_consumer, limited_title] =>
+        acl_s52_ordinary goods_to_consumer limited_title
+    | _ => false)
+theorem acl_s52_ordinary_truth_table_row_count : acl_s52_ordinary_truth_table.length = 4 := by simp [acl_s52_ordinary_truth_table, booleanAssignments_length]
+theorem acl_s52_ordinary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s52_ordinary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s52_ordinary_truth_table_true_count : booleanTrueCount acl_s52_ordinary_truth_table = 1 := by decide
+theorem acl_s52_ordinary_truth_table_false_count : booleanFalseCount acl_s52_ordinary_truth_table = 3 := by decide
+
+def acl_s52_disclosed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lawfully_disturbed, entitled_person, disclosed_before_agreement] =>
+        acl_s52_disclosed lawfully_disturbed entitled_person disclosed_before_agreement
+    | _ => false)
+theorem acl_s52_disclosed_truth_table_row_count : acl_s52_disclosed_truth_table.length = 8 := by simp [acl_s52_disclosed_truth_table, booleanAssignments_length]
+theorem acl_s52_disclosed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s52_disclosed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s52_disclosed_truth_table_true_count : booleanTrueCount acl_s52_disclosed_truth_table = 1 := by decide
+theorem acl_s52_disclosed_truth_table_false_count : booleanFalseCount acl_s52_disclosed_truth_table = 7 := by decide
+
+def acl_s52_limited_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [goods_to_consumer, limited_title] =>
+        acl_s52_limited goods_to_consumer limited_title
+    | _ => false)
+theorem acl_s52_limited_truth_table_row_count : acl_s52_limited_truth_table.length = 4 := by simp [acl_s52_limited_truth_table, booleanAssignments_length]
+theorem acl_s52_limited_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s52_limited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s52_limited_truth_table_true_count : booleanTrueCount acl_s52_limited_truth_table = 1 := by decide
+theorem acl_s52_limited_truth_table_false_count : booleanFalseCount acl_s52_limited_truth_table = 3 := by decide
+
+def acl_s52_hire_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hire_or_lease, within_hire_period] =>
+        acl_s52_hire_period hire_or_lease within_hire_period
+    | _ => false)
+theorem acl_s52_hire_period_truth_table_row_count : acl_s52_hire_period_truth_table.length = 4 := by simp [acl_s52_hire_period_truth_table, booleanAssignments_length]
+theorem acl_s52_hire_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s52_hire_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s52_hire_period_truth_table_true_count : booleanTrueCount acl_s52_hire_period_truth_table = 1 := by decide
+theorem acl_s52_hire_period_truth_table_false_count : booleanFalseCount acl_s52_hire_period_truth_table = 3 := by decide
+
+def acl_s53_ordinary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [goods_to_consumer, limited_title] =>
+        acl_s53_ordinary goods_to_consumer limited_title
+    | _ => false)
+theorem acl_s53_ordinary_truth_table_row_count : acl_s53_ordinary_truth_table.length = 4 := by simp [acl_s53_ordinary_truth_table, booleanAssignments_length]
+theorem acl_s53_ordinary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s53_ordinary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s53_ordinary_truth_table_true_count : booleanTrueCount acl_s53_ordinary_truth_table = 1 := by decide
+theorem acl_s53_ordinary_truth_table_false_count : booleanFalseCount acl_s53_ordinary_truth_table = 3 := by decide
+
+def acl_s53_encumbrance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_disclosed_in_writing_before, not_expressly_consented] =>
+        acl_s53_encumbrance not_disclosed_in_writing_before not_expressly_consented
+    | _ => false)
+theorem acl_s53_encumbrance_truth_table_row_count : acl_s53_encumbrance_truth_table.length = 4 := by simp [acl_s53_encumbrance_truth_table, booleanAssignments_length]
+theorem acl_s53_encumbrance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s53_encumbrance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s53_encumbrance_truth_table_true_count : booleanTrueCount acl_s53_encumbrance_truth_table = 3 := by decide
+theorem acl_s53_encumbrance_truth_table_false_count : booleanFalseCount acl_s53_encumbrance_truth_table = 1 := by decide
+
+def acl_s53_floating_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [floating_charge, becomes_fixed_enforceable] =>
+        acl_s53_floating floating_charge becomes_fixed_enforceable
+    | _ => false)
+theorem acl_s53_floating_truth_table_row_count : acl_s53_floating_truth_table.length = 4 := by simp [acl_s53_floating_truth_table, booleanAssignments_length]
+theorem acl_s53_floating_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s53_floating_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s53_floating_truth_table_true_count : booleanTrueCount acl_s53_floating_truth_table = 1 := by decide
+theorem acl_s53_floating_truth_table_false_count : booleanFalseCount acl_s53_floating_truth_table = 3 := by decide
+
+def acl_s53_limited_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [goods_to_consumer, limited_title, known_supplier, known_consumer] =>
+        acl_s53_limited goods_to_consumer limited_title known_supplier known_consumer
+    | _ => false)
+theorem acl_s53_limited_truth_table_row_count : acl_s53_limited_truth_table.length = 16 := by simp [acl_s53_limited_truth_table, booleanAssignments_length]
+theorem acl_s53_limited_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s53_limited_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s53_limited_truth_table_true_count : booleanTrueCount acl_s53_limited_truth_table = 1 := by decide
+theorem acl_s53_limited_truth_table_false_count : booleanFalseCount acl_s53_limited_truth_table = 15 := by decide
+
+def acl_s53_hire_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hire_or_lease] =>
+        acl_s53_hire_excluded hire_or_lease
+    | _ => false)
+theorem acl_s53_hire_excluded_truth_table_row_count : acl_s53_hire_excluded_truth_table.length = 2 := by simp [acl_s53_hire_excluded_truth_table, booleanAssignments_length]
+theorem acl_s53_hire_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s53_hire_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s53_hire_excluded_truth_table_true_count : booleanTrueCount acl_s53_hire_excluded_truth_table = 1 := by decide
+theorem acl_s53_hire_excluded_truth_table_false_count : booleanFalseCount acl_s53_hire_excluded_truth_table = 1 := by decide
+
+def acl_s54_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_goods_to_consumer, auction] =>
+        acl_s54_scope trade_goods_to_consumer auction
+    | _ => false)
+theorem acl_s54_scope_truth_table_row_count : acl_s54_scope_truth_table.length = 4 := by simp [acl_s54_scope_truth_table, booleanAssignments_length]
+theorem acl_s54_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s54_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s54_scope_truth_table_true_count : booleanTrueCount acl_s54_scope_truth_table = 1 := by decide
+theorem acl_s54_scope_truth_table_false_count : booleanFalseCount acl_s54_scope_truth_table = 3 := by decide
+
+def acl_s54_reasonable_quality_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonable_consumer_accepts_with_full_knowledge] =>
+        acl_s54_reasonable_quality reasonable_consumer_accepts_with_full_knowledge
+    | _ => false)
+theorem acl_s54_reasonable_quality_truth_table_row_count : acl_s54_reasonable_quality_truth_table.length = 2 := by simp [acl_s54_reasonable_quality_truth_table, booleanAssignments_length]
+theorem acl_s54_reasonable_quality_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s54_reasonable_quality_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s54_reasonable_quality_truth_table_true_count : booleanTrueCount acl_s54_reasonable_quality_truth_table = 1 := by decide
+theorem acl_s54_reasonable_quality_truth_table_false_count : booleanFalseCount acl_s54_reasonable_quality_truth_table = 1 := by decide
+
+def acl_s54_disclosure_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [only_reasons_specifically_drawn_before] =>
+        acl_s54_disclosure only_reasons_specifically_drawn_before
+    | _ => false)
+theorem acl_s54_disclosure_truth_table_row_count : acl_s54_disclosure_truth_table.length = 2 := by simp [acl_s54_disclosure_truth_table, booleanAssignments_length]
+theorem acl_s54_disclosure_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s54_disclosure_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s54_disclosure_truth_table_true_count : booleanTrueCount acl_s54_disclosure_truth_table = 1 := by decide
+theorem acl_s54_disclosure_truth_table_false_count : booleanFalseCount acl_s54_disclosure_truth_table = 1 := by decide
+
+def acl_s54_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [display_sale_or_hire, would_be_unacceptable, reasons_on_written_notice, notice_displayed, transparent] =>
+        acl_s54_notice display_sale_or_hire would_be_unacceptable reasons_on_written_notice notice_displayed transparent
+    | _ => false)
+theorem acl_s54_notice_truth_table_row_count : acl_s54_notice_truth_table.length = 32 := by simp [acl_s54_notice_truth_table, booleanAssignments_length]
+theorem acl_s54_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s54_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s54_notice_truth_table_true_count : booleanTrueCount acl_s54_notice_truth_table = 1 := by decide
+theorem acl_s54_notice_truth_table_false_count : booleanFalseCount acl_s54_notice_truth_table = 31 := by decide
+
+def acl_s54_abnormal_use_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumer_caused_or_failed_reasonable_steps, damaged_by_abnormal_use] =>
+        acl_s54_abnormal_use consumer_caused_or_failed_reasonable_steps damaged_by_abnormal_use
+    | _ => false)
+theorem acl_s54_abnormal_use_truth_table_row_count : acl_s54_abnormal_use_truth_table.length = 4 := by simp [acl_s54_abnormal_use_truth_table, booleanAssignments_length]
+theorem acl_s54_abnormal_use_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s54_abnormal_use_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s54_abnormal_use_truth_table_true_count : booleanTrueCount acl_s54_abnormal_use_truth_table = 1 := by decide
+theorem acl_s54_abnormal_use_truth_table_false_count : booleanFalseCount acl_s54_abnormal_use_truth_table = 3 := by decide
+
+def acl_s54_examination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [examined_before_agreement, ought_reveal_unacceptable_quality] =>
+        acl_s54_examination examined_before_agreement ought_reveal_unacceptable_quality
+    | _ => false)
+theorem acl_s54_examination_truth_table_row_count : acl_s54_examination_truth_table.length = 4 := by simp [acl_s54_examination_truth_table, booleanAssignments_length]
+theorem acl_s54_examination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s54_examination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s54_examination_truth_table_true_count : booleanTrueCount acl_s54_examination_truth_table = 1 := by decide
+theorem acl_s54_examination_truth_table_false_count : booleanFalseCount acl_s54_examination_truth_table = 3 := by decide
+
+def acl_s55_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_goods_to_consumer, auction] =>
+        acl_s55_scope trade_goods_to_consumer auction
+    | _ => false)
+theorem acl_s55_scope_truth_table_row_count : acl_s55_scope_truth_table.length = 4 := by simp [acl_s55_scope_truth_table, booleanAssignments_length]
+theorem acl_s55_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s55_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s55_scope_truth_table_true_count : booleanTrueCount acl_s55_scope_truth_table = 1 := by decide
+theorem acl_s55_scope_truth_table_false_count : booleanFalseCount acl_s55_scope_truth_table = 3 := by decide
+
+def acl_s55_disclosed_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [particular_acquisition_purpose, known_supplier, known_negotiator, known_manufacturer] =>
+        acl_s55_disclosed particular_acquisition_purpose known_supplier known_negotiator known_manufacturer
+    | _ => false)
+theorem acl_s55_disclosed_truth_table_row_count : acl_s55_disclosed_truth_table.length = 16 := by simp [acl_s55_disclosed_truth_table, booleanAssignments_length]
+theorem acl_s55_disclosed_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s55_disclosed_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s55_disclosed_truth_table_true_count : booleanTrueCount acl_s55_disclosed_truth_table = 7 := by decide
+theorem acl_s55_disclosed_truth_table_false_count : booleanFalseCount acl_s55_disclosed_truth_table = 9 := by decide
+
+def acl_s55_reliance_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [no_reliance, unreasonable_reliance] =>
+        acl_s55_reliance_exception no_reliance unreasonable_reliance
+    | _ => false)
+theorem acl_s55_reliance_exception_truth_table_row_count : acl_s55_reliance_exception_truth_table.length = 4 := by simp [acl_s55_reliance_exception_truth_table, booleanAssignments_length]
+theorem acl_s55_reliance_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s55_reliance_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s55_reliance_exception_truth_table_true_count : booleanTrueCount acl_s55_reliance_exception_truth_table = 3 := by decide
+theorem acl_s55_reliance_exception_truth_table_false_count : booleanFalseCount acl_s55_reliance_exception_truth_table = 1 := by decide
+
+def acl_s56_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_description_to_consumer, auction] =>
+        acl_s56_scope trade_description_to_consumer auction
+    | _ => false)
+theorem acl_s56_scope_truth_table_row_count : acl_s56_scope_truth_table.length = 4 := by simp [acl_s56_scope_truth_table, booleanAssignments_length]
+theorem acl_s56_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s56_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s56_scope_truth_table_true_count : booleanTrueCount acl_s56_scope_truth_table = 1 := by decide
+theorem acl_s56_scope_truth_table_false_count : booleanFalseCount acl_s56_scope_truth_table = 3 := by decide
+
+def acl_s56_selection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consumer_selected, exposed_for_sale_or_hire] =>
+        acl_s56_selection consumer_selected exposed_for_sale_or_hire
+    | _ => false)
+theorem acl_s56_selection_truth_table_row_count : acl_s56_selection_truth_table.length = 4 := by simp [acl_s56_selection_truth_table, booleanAssignments_length]
+theorem acl_s56_selection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s56_selection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s56_selection_truth_table_true_count : booleanTrueCount acl_s56_selection_truth_table = 1 := by decide
+theorem acl_s56_selection_truth_table_false_count : booleanFalseCount acl_s56_selection_truth_table = 3 := by decide
+
+def acl_s56_both_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [description, sample_or_model] =>
+        acl_s56_both description sample_or_model
+    | _ => false)
+theorem acl_s56_both_truth_table_row_count : acl_s56_both_truth_table.length = 4 := by simp [acl_s56_both_truth_table, booleanAssignments_length]
+theorem acl_s56_both_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s56_both_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s56_both_truth_table_true_count : booleanTrueCount acl_s56_both_truth_table = 1 := by decide
+theorem acl_s56_both_truth_table_false_count : booleanFalseCount acl_s56_both_truth_table = 3 := by decide
+
+def acl_s57_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_sample_to_consumer, auction] =>
+        acl_s57_scope trade_sample_to_consumer auction
+    | _ => false)
+theorem acl_s57_scope_truth_table_row_count : acl_s57_scope_truth_table.length = 4 := by simp [acl_s57_scope_truth_table, booleanAssignments_length]
+theorem acl_s57_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s57_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s57_scope_truth_table_true_count : booleanTrueCount acl_s57_scope_truth_table = 1 := by decide
+theorem acl_s57_scope_truth_table_false_count : booleanFalseCount acl_s57_scope_truth_table = 3 := by decide
+
+def acl_s57_compare_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sample_supply, reasonable_comparison_opportunity] =>
+        acl_s57_compare sample_supply reasonable_comparison_opportunity
+    | _ => false)
+theorem acl_s57_compare_truth_table_row_count : acl_s57_compare_truth_table.length = 4 := by simp [acl_s57_compare_truth_table, booleanAssignments_length]
+theorem acl_s57_compare_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s57_compare_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s57_compare_truth_table_true_count : booleanTrueCount acl_s57_compare_truth_table = 1 := by decide
+theorem acl_s57_compare_truth_table_false_count : booleanFalseCount acl_s57_compare_truth_table = 3 := by decide
+
+def acl_s57_latent_defect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_apparent_on_reasonable_examination, would_be_unacceptable] =>
+        acl_s57_latent_defect not_apparent_on_reasonable_examination would_be_unacceptable
+    | _ => false)
+theorem acl_s57_latent_defect_truth_table_row_count : acl_s57_latent_defect_truth_table.length = 4 := by simp [acl_s57_latent_defect_truth_table, booleanAssignments_length]
+theorem acl_s57_latent_defect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s57_latent_defect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s57_latent_defect_truth_table_true_count : booleanTrueCount acl_s57_latent_defect_truth_table = 1 := by decide
+theorem acl_s57_latent_defect_truth_table_false_count : booleanFalseCount acl_s57_latent_defect_truth_table = 3 := by decide
+
+def acl_s57_both_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [description, sample_or_model] =>
+        acl_s57_both description sample_or_model
+    | _ => false)
+theorem acl_s57_both_truth_table_row_count : acl_s57_both_truth_table.length = 4 := by simp [acl_s57_both_truth_table, booleanAssignments_length]
+theorem acl_s57_both_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s57_both_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s57_both_truth_table_true_count : booleanTrueCount acl_s57_both_truth_table = 1 := by decide
+theorem acl_s57_both_truth_table_false_count : booleanFalseCount acl_s57_both_truth_table = 3 := by decide
+
+def acl_s58_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_goods_to_consumer, auction] =>
+        acl_s58_scope trade_goods_to_consumer auction
+    | _ => false)
+theorem acl_s58_scope_truth_table_row_count : acl_s58_scope_truth_table.length = 4 := by simp [acl_s58_scope_truth_table, booleanAssignments_length]
+theorem acl_s58_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s58_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s58_scope_truth_table_true_count : booleanTrueCount acl_s58_scope_truth_table = 1 := by decide
+theorem acl_s58_scope_truth_table_false_count : booleanFalseCount acl_s58_scope_truth_table = 3 := by decide
+
+def acl_s58_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonable_action_written_notice, timely_notice, facilities_unavailable, parts_unavailable] =>
+        acl_s58_notice reasonable_action_written_notice timely_notice facilities_unavailable parts_unavailable
+    | _ => false)
+theorem acl_s58_notice_truth_table_row_count : acl_s58_notice_truth_table.length = 16 := by simp [acl_s58_notice_truth_table, booleanAssignments_length]
+theorem acl_s58_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s58_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s58_notice_truth_table_true_count : booleanTrueCount acl_s58_notice_truth_table = 3 := by decide
+theorem acl_s58_notice_truth_table_false_count : booleanFalseCount acl_s58_notice_truth_table = 13 := by decide
+
+def acl_s59_manufacturer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_goods_to_consumer, auction] =>
+        acl_s59_manufacturer trade_goods_to_consumer auction
+    | _ => false)
+theorem acl_s59_manufacturer_truth_table_row_count : acl_s59_manufacturer_truth_table.length = 4 := by simp [acl_s59_manufacturer_truth_table, booleanAssignments_length]
+theorem acl_s59_manufacturer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s59_manufacturer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s59_manufacturer_truth_table_true_count : booleanTrueCount acl_s59_manufacturer_truth_table = 1 := by decide
+theorem acl_s59_manufacturer_truth_table_false_count : booleanFalseCount acl_s59_manufacturer_truth_table = 3 := by decide
+
+def acl_s59_supplier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_goods_to_consumer, auction] =>
+        acl_s59_supplier trade_goods_to_consumer auction
+    | _ => false)
+theorem acl_s59_supplier_truth_table_row_count : acl_s59_supplier_truth_table.length = 4 := by simp [acl_s59_supplier_truth_table, booleanAssignments_length]
+theorem acl_s59_supplier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s59_supplier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s59_supplier_truth_table_true_count : booleanTrueCount acl_s59_supplier_truth_table = 1 := by decide
+theorem acl_s59_supplier_truth_table_false_count : booleanFalseCount acl_s59_supplier_truth_table = 3 := by decide
+
+def acl_s60_due_care_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [trade_services_to_consumer] =>
+        acl_s60_due_care trade_services_to_consumer
+    | _ => false)
+theorem acl_s60_due_care_truth_table_row_count : acl_s60_due_care_truth_table.length = 2 := by simp [acl_s60_due_care_truth_table, booleanAssignments_length]
+theorem acl_s60_due_care_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s60_due_care_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s60_due_care_truth_table_true_count : booleanTrueCount acl_s60_due_care_truth_table = 1 := by decide
+theorem acl_s60_due_care_truth_table_false_count : booleanFalseCount acl_s60_due_care_truth_table = 1 := by decide
+
+def acl_s61_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_services_to_consumer, purpose_made_known_supplier] =>
+        acl_s61_purpose trade_services_to_consumer purpose_made_known_supplier
+    | _ => false)
+theorem acl_s61_purpose_truth_table_row_count : acl_s61_purpose_truth_table.length = 4 := by simp [acl_s61_purpose_truth_table, booleanAssignments_length]
+theorem acl_s61_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s61_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s61_purpose_truth_table_true_count : booleanTrueCount acl_s61_purpose_truth_table = 1 := by decide
+theorem acl_s61_purpose_truth_table_false_count : booleanFalseCount acl_s61_purpose_truth_table = 3 := by decide
+
+def acl_s61_result_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trade_services_to_consumer, result_known_supplier, result_known_negotiator] =>
+        acl_s61_result trade_services_to_consumer result_known_supplier result_known_negotiator
+    | _ => false)
+theorem acl_s61_result_truth_table_row_count : acl_s61_result_truth_table.length = 8 := by simp [acl_s61_result_truth_table, booleanAssignments_length]
+theorem acl_s61_result_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s61_result_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s61_result_truth_table_true_count : booleanTrueCount acl_s61_result_truth_table = 3 := by decide
+theorem acl_s61_result_truth_table_false_count : booleanFalseCount acl_s61_result_truth_table = 5 := by decide
+
+def acl_s61_reliance_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [no_reliance, unreasonable_reliance] =>
+        acl_s61_reliance_exception no_reliance unreasonable_reliance
+    | _ => false)
+theorem acl_s61_reliance_exception_truth_table_row_count : acl_s61_reliance_exception_truth_table.length = 4 := by simp [acl_s61_reliance_exception_truth_table, booleanAssignments_length]
+theorem acl_s61_reliance_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s61_reliance_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s61_reliance_exception_truth_table_true_count : booleanTrueCount acl_s61_reliance_exception_truth_table = 3 := by decide
+theorem acl_s61_reliance_exception_truth_table_false_count : booleanFalseCount acl_s61_reliance_exception_truth_table = 1 := by decide
+
+def acl_s61_professional_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [professional_services, qualified_architect_or_engineer] =>
+        acl_s61_professional_exception professional_services qualified_architect_or_engineer
+    | _ => false)
+theorem acl_s61_professional_exception_truth_table_row_count : acl_s61_professional_exception_truth_table.length = 4 := by simp [acl_s61_professional_exception_truth_table, booleanAssignments_length]
+theorem acl_s61_professional_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s61_professional_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s61_professional_exception_truth_table_true_count : booleanTrueCount acl_s61_professional_exception_truth_table = 1 := by decide
+theorem acl_s61_professional_exception_truth_table_false_count : booleanFalseCount acl_s61_professional_exception_truth_table = 3 := by decide
+
+def acl_s62_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trade_services_to_consumer, no_agreed_time_basis] =>
+        acl_s62_scope trade_services_to_consumer no_agreed_time_basis
+    | _ => false)
+theorem acl_s62_scope_truth_table_row_count : acl_s62_scope_truth_table.length = 4 := by simp [acl_s62_scope_truth_table, booleanAssignments_length]
+theorem acl_s62_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s62_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s62_scope_truth_table_true_count : booleanTrueCount acl_s62_scope_truth_table = 1 := by decide
+theorem acl_s62_scope_truth_table_false_count : booleanFalseCount acl_s62_scope_truth_table = 3 := by decide
+
+def acl_s63_business_transport_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transport_or_storage, business_purpose, consignee_in_business] =>
+        acl_s63_business_transport transport_or_storage business_purpose consignee_in_business
+    | _ => false)
+theorem acl_s63_business_transport_truth_table_row_count : acl_s63_business_transport_truth_table.length = 8 := by simp [acl_s63_business_transport_truth_table, booleanAssignments_length]
+theorem acl_s63_business_transport_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s63_business_transport_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s63_business_transport_truth_table_true_count : booleanTrueCount acl_s63_business_transport_truth_table = 1 := by decide
+theorem acl_s63_business_transport_truth_table_false_count : booleanFalseCount acl_s63_business_transport_truth_table = 7 := by decide
+
+def acl_s63_insurance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [insurance_contract] =>
+        acl_s63_insurance insurance_contract
+    | _ => false)
+theorem acl_s63_insurance_truth_table_row_count : acl_s63_insurance_truth_table.length = 2 := by simp [acl_s63_insurance_truth_table, booleanAssignments_length]
+theorem acl_s63_insurance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s63_insurance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s63_insurance_truth_table_true_count : booleanTrueCount acl_s63_insurance_truth_table = 1 := by decide
+theorem acl_s63_insurance_truth_table_false_count : booleanFalseCount acl_s63_insurance_truth_table = 1 := by decide
+
+def acl_s63_consignee_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consignee_in_business] =>
+        acl_s63_consignee_exception consignee_in_business
+    | _ => false)
+theorem acl_s63_consignee_exception_truth_table_row_count : acl_s63_consignee_exception_truth_table.length = 2 := by simp [acl_s63_consignee_exception_truth_table, booleanAssignments_length]
+theorem acl_s63_consignee_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s63_consignee_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s63_consignee_exception_truth_table_true_count : booleanTrueCount acl_s63_consignee_exception_truth_table = 1 := by decide
+theorem acl_s63_consignee_exception_truth_table_false_count : booleanFalseCount acl_s63_consignee_exception_truth_table = 1 := by decide
+
+def acl_s64_term_void_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [purports_or_effects, application, right_exercise, guarantee_liability] =>
+        acl_s64_term_void purports_or_effects application right_exercise guarantee_liability
+    | _ => false)
+theorem acl_s64_term_void_truth_table_row_count : acl_s64_term_void_truth_table.length = 16 := by simp [acl_s64_term_void_truth_table, booleanAssignments_length]
+theorem acl_s64_term_void_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s64_term_void_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s64_term_void_truth_table_true_count : booleanTrueCount acl_s64_term_void_truth_table = 7 := by decide
+theorem acl_s64_term_void_truth_table_false_count : booleanFalseCount acl_s64_term_void_truth_table = 9 := by decide
+
+def acl_s64_application_test_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [express, inconsistent] =>
+        acl_s64_application_test express inconsistent
+    | _ => false)
+theorem acl_s64_application_test_truth_table_row_count : acl_s64_application_test_truth_table.length = 4 := by simp [acl_s64_application_test_truth_table, booleanAssignments_length]
+theorem acl_s64_application_test_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s64_application_test_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s64_application_test_truth_table_true_count : booleanTrueCount acl_s64_application_test_truth_table = 3 := by decide
+theorem acl_s64_application_test_truth_table_false_count : booleanFalseCount acl_s64_application_test_truth_table = 1 := by decide
+
+def acl_s65_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [specified_kind, gas, electricity, telecommunications] =>
+        acl_s65_exclusion specified_kind gas electricity telecommunications
+    | _ => false)
+theorem acl_s65_exclusion_truth_table_row_count : acl_s65_exclusion_truth_table.length = 16 := by simp [acl_s65_exclusion_truth_table, booleanAssignments_length]
+theorem acl_s65_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s65_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s65_exclusion_truth_table_true_count : booleanTrueCount acl_s65_exclusion_truth_table = 7 := by decide
+theorem acl_s65_exclusion_truth_table_false_count : booleanFalseCount acl_s65_exclusion_truth_table = 9 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

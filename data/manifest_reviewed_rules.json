@@ -188,6 +188,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
       "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+    },
+    {
+      "key": "competition-and-consumer-regulations-2010",
+      "title": "Competition and Consumer Regulations 2010",
+      "series_id": "F1996B01420",
+      "version_id": "F2026C01330",
+      "version_date": "2026-12-05",
+      "status": "inForce",
+      "status_as_at": "2026-12-16",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub",
+      "sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d"
     }
   ],
   "purpose": "Pinned sources used by the source-reviewed Lean rule generator, including the 15 December 2026 Criminal Code Act compilation."

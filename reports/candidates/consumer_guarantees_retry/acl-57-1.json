@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:22:26.134366+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "57",
+  "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 57 Guarantees relating to the supply of goods by sample or demonstration model",
+  "extractor_version": 5,
+  "provision_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+  "focus": "1",
+  "focus_span": {
+    "start": 79,
+    "end": 733,
+    "sha256": "b5cb5ffd39ccd0894425b7795f0d5d0bfd4545b993ef6a5824b5044bb6b93d25"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check only the latent defect condition in paragraph 1(e).",
+  "usage": {
+    "elapsed_ms": 2003.62,
+    "prompt_tokens": 470,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 127653095
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2334.99,
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 126848588
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2003.62,
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 127653095
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "latent_defect_condition",
+    "meaning": "true means the defect is not apparent on reasonable examination of the sample or demonstration model and would cause the goods not to be of acceptable quality",
+    "inputs": [
+      "defect_apparent_on_reasonable_examination",
+      "defect_affects_acceptable_quality"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "defect_apparent_on_reasonable_examination",
+          "value": false
+        },
+        {
+          "input": "defect_affects_acceptable_quality",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "the definition of 'defect' is not modeled",
+      "the definition of 'acceptable quality' is not modeled",
+      "the definition of 'reasonable examination' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "defect_apparent_on_reasonable_examination"
+        }
+      },
+      {
+        "var": "defect_affects_acceptable_quality"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 673,
+    "end": 732,
+    "sha256": "ee5cc98c92b5776ce6b74dfdd7679ad8ebc24bcda55ce1e56e8d8ae5c5a4251d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,134 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:21:05.855490+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "3",
+  "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer",
+  "extractor_version": 5,
+  "provision_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+  "focus": "2",
+  "focus_span": {
+    "start": 587,
+    "end": 1149,
+    "sha256": "e04cddd864710de95789b1c37cb3fadb4ae541fd6f6df1ad4a9a9d40337a7085"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does resupply exclude goods from consumer status?",
+  "usage": {
+    "elapsed_ms": 2738.41,
+    "prompt_tokens": 412,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 265,
+    "load_duration_ns": 132277597
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4436.78,
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 133813137
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2738.41,
+        "prompt_tokens": 412,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 265,
+        "load_duration_ns": 132277597
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "resupply_excludes_consumer_status",
+    "meaning": "true means the goods are not considered consumer goods under section 3(2) of the Competition and Consumer Act 2010",
+    "inputs": [
+      "purpose_re_supply",
+      "purpose_use_up_transform",
+      "goods_not_gift_cards",
+      "goods_for_trade_commerce"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "purpose_re_supply",
+          "value": true
+        },
+        {
+          "input": "goods_not_gift_cards",
+          "value": true
+        },
+        {
+          "input": "goods_for_trade_commerce",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "purpose_use_up_transform",
+          "value": true
+        },
+        {
+          "input": "goods_for_trade_commerce",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the distinction between gift cards and other goods",
+      "does not model the specific conditions of 're-supply' or 'using up or transforming'",
+      "does not model the legal definition of 'trade or commerce'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "purpose_re_supply"
+          },
+          {
+            "var": "goods_not_gift_cards"
+          },
+          {
+            "var": "goods_for_trade_commerce"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "purpose_use_up_transform"
+          },
+          {
+            "var": "goods_for_trade_commerce"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 750,
+    "end": 817,
+    "sha256": "7883a914e156ac87c346006be701e09ea68fa8f48416b9d39ab87533e2db4dd7"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

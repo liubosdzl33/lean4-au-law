@@ -44,6 +44,8 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Australian Consumer Law guarantees are documented in
+[`docs/CONSUMER_GUARANTEES.md`](docs/CONSUMER_GUARANTEES.md).
 The lossless extracted-text segment planner is documented in
 [`docs/SOURCE_SEGMENTS.md`](docs/SOURCE_SEGMENTS.md).
 Specific income tax deductions are documented in

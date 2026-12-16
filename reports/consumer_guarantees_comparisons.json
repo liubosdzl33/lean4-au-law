@@ -1,0 +1,524 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_guarantees/acl-3-2.json",
+      "candidate_sha256": "322c9306de48b972d529601674e8bf99da8dcfd76f64d50a36883e127217fcd3",
+      "reviewed_rules": {
+        "acl_s3_resupply": "ab7fb8c04b7b323a6181c3b9602ae2f415a1b7bcb42f3a21db2e6a9678d54c79",
+        "acl_s3_transformation": "d288bce71447e291a92562fb489c70d19ceafc54a0361e89460b32c32ca2f7a9"
+      },
+      "reference_formula": {
+        "or": [
+          {
+            "var": "acl_s3_resupply"
+          },
+          {
+            "var": "acl_s3_transformation"
+          }
+        ]
+      },
+      "reference_variables": [
+        "acl_s3_resupply",
+        "acl_s3_transformation"
+      ],
+      "findings": "The draft requires trade or commerce for all resupply, including non-gift-card goods.",
+      "assumptions": "The trade flag describes the relevant purpose. Transformation means qualifying production or repair.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "purpose_re_supply": true,
+            "goods_not_gift_cards": true,
+            "goods_for_trade_commerce": false,
+            "purpose_use_up_transform": false
+          },
+          "reviewed_inputs": {
+            "resupply": true,
+            "gift_card": false,
+            "resupply_in_trade": false,
+            "using_up_or_transforming": false,
+            "in_trade": false,
+            "production_or_manufacture": true,
+            "repairing_or_treating": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "purpose_re_supply": true,
+            "goods_not_gift_cards": false,
+            "goods_for_trade_commerce": false,
+            "purpose_use_up_transform": false
+          },
+          "reviewed_inputs": {
+            "resupply": true,
+            "gift_card": true,
+            "resupply_in_trade": false,
+            "using_up_or_transforming": false,
+            "in_trade": false,
+            "production_or_manufacture": true,
+            "repairing_or_treating": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "purpose_re_supply": true,
+            "goods_not_gift_cards": false,
+            "goods_for_trade_commerce": true,
+            "purpose_use_up_transform": false
+          },
+          "reviewed_inputs": {
+            "resupply": true,
+            "gift_card": true,
+            "resupply_in_trade": true,
+            "using_up_or_transforming": false,
+            "in_trade": true,
+            "production_or_manufacture": true,
+            "repairing_or_treating": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "purpose_re_supply": false,
+            "goods_not_gift_cards": true,
+            "goods_for_trade_commerce": true,
+            "purpose_use_up_transform": true
+          },
+          "reviewed_inputs": {
+            "resupply": false,
+            "gift_card": false,
+            "resupply_in_trade": true,
+            "using_up_or_transforming": true,
+            "in_trade": true,
+            "production_or_manufacture": true,
+            "repairing_or_treating": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees/acl-55-3.json",
+      "candidate_sha256": "28717fbd9abe2c7074d1e890902b7d41e37da0bbacacefd4a0cbd377f3de7a50",
+      "reviewed_rules": {
+        "acl_s55_reliance_exception": "013463fdea74093fdb6133a6402864818300fa23e2ba41232c44c6d33cf02904"
+      },
+      "reference_formula": {
+        "var": "acl_s55_reliance_exception"
+      },
+      "reference_variables": [
+        "acl_s55_reliance_exception"
+      ],
+      "findings": "The draft requires both no reliance and unreasonable reliance. Either suffices.",
+      "assumptions": "The findings concern the relevant supplier, negotiator or manufacturer.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "consumer_did_not_rely_on_skill": true,
+            "unreasonable_to_rely_on_skill": false
+          },
+          "reviewed_inputs": {
+            "no_reliance": true,
+            "unreasonable_reliance": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consumer_did_not_rely_on_skill": false,
+            "unreasonable_to_rely_on_skill": true
+          },
+          "reviewed_inputs": {
+            "no_reliance": false,
+            "unreasonable_reliance": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consumer_did_not_rely_on_skill": true,
+            "unreasonable_to_rely_on_skill": true
+          },
+          "reviewed_inputs": {
+            "no_reliance": true,
+            "unreasonable_reliance": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consumer_did_not_rely_on_skill": false,
+            "unreasonable_to_rely_on_skill": false
+          },
+          "reviewed_inputs": {
+            "no_reliance": false,
+            "unreasonable_reliance": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees/acl-61-4.json",
+      "candidate_sha256": "a127cf227ae07d17120af097a6b8278c5f26e3c9b7d84338cfc7cf48047b3f72",
+      "reviewed_rules": {
+        "acl_s61_professional_exception": "940f031efa91b0e64d13a606d0f8bffc6da262377fffdbbc5ca6dc44cce2cb73"
+      },
+      "reference_formula": {
+        "var": "acl_s61_professional_exception"
+      },
+      "reference_variables": [
+        "acl_s61_professional_exception"
+      ],
+      "findings": "The draft matches the professional-services exception.",
+      "assumptions": "The qualification refers to the person providing the professional service.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "supply_of_services_professional_nature": true,
+            "qualified_architect_or_engineer": true
+          },
+          "reviewed_inputs": {
+            "professional_services": true,
+            "qualified_architect_or_engineer": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "supply_of_services_professional_nature": true,
+            "qualified_architect_or_engineer": false
+          },
+          "reviewed_inputs": {
+            "professional_services": true,
+            "qualified_architect_or_engineer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "supply_of_services_professional_nature": false,
+            "qualified_architect_or_engineer": true
+          },
+          "reviewed_inputs": {
+            "professional_services": false,
+            "qualified_architect_or_engineer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees/acl-63-2.json",
+      "candidate_sha256": "9b52b829df3a91b5a5334e1a11353d37b5401a6ccf0dacbf73091d4662c0a321",
+      "reviewed_rules": {
+        "acl_s63_consignee_exception": "4e528cc0c39366103a0d1379563bd48c69e7f1cb7dc3e87f642560381d464353"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "acl_s63_consignee_exception"
+        }
+      },
+      "reference_variables": [
+        "acl_s63_consignee_exception"
+      ],
+      "findings": "The draft matches absence of the consignee exception.",
+      "assumptions": "The transport or storage business-purpose conditions are otherwise met.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "consignee_carries_on_business": false
+          },
+          "reviewed_inputs": {
+            "consignee_in_business": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "consignee_carries_on_business": true
+          },
+          "reviewed_inputs": {
+            "consignee_in_business": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees/acl-64-2.json",
+      "candidate_sha256": "b040f9298a20066360df799f845d2b16ae4b42db03e11947c3cb1675aac11aab",
+      "reviewed_rules": {
+        "acl_s64_application_test": "ac37e8f3a587fe52543b0681e4ff482d3aaac4c0bf124d38169b372ab3db1667"
+      },
+      "reference_formula": {
+        "var": "acl_s64_application_test"
+      },
+      "reference_variables": [
+        "acl_s64_application_test"
+      ],
+      "findings": "The draft requires express exclusion and inconsistency. The provision permits either.",
+      "assumptions": "The effect concerns the application of a Division provision.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "term_expressly_excludes": true,
+            "term_inconsistent_with_provision": false
+          },
+          "reviewed_inputs": {
+            "express": true,
+            "inconsistent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_expressly_excludes": false,
+            "term_inconsistent_with_provision": true
+          },
+          "reviewed_inputs": {
+            "express": false,
+            "inconsistent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_expressly_excludes": true,
+            "term_inconsistent_with_provision": true
+          },
+          "reviewed_inputs": {
+            "express": true,
+            "inconsistent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_expressly_excludes": false,
+            "term_inconsistent_with_provision": false
+          },
+          "reviewed_inputs": {
+            "express": false,
+            "inconsistent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees_retry/acl-54-6.json",
+      "candidate_sha256": "f00e94638966b754a09d05e4496467ea19f0d0bd596aca8bd197e202717dda62",
+      "reviewed_rules": {
+        "acl_s54_abnormal_use": "07dcd599326e945d7358534c009652ead295b21a4492f993fe248e4f91a1976a"
+      },
+      "reference_formula": {
+        "var": "acl_s54_abnormal_use"
+      },
+      "reference_variables": [
+        "acl_s54_abnormal_use"
+      ],
+      "findings": "The draft changes the conjunction with abnormal damage into an alternative.",
+      "assumptions": "The consumer either caused the condition or failed to take reasonable preventive steps.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "consumer_causes_unacceptable_quality": true,
+            "consumer_fails_to_prevent_unacceptable_quality": false,
+            "damaged_by_abnormal_use": false
+          },
+          "reviewed_inputs": {
+            "consumer_caused_or_failed_reasonable_steps": true,
+            "damaged_by_abnormal_use": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "consumer_causes_unacceptable_quality": false,
+            "consumer_fails_to_prevent_unacceptable_quality": false,
+            "damaged_by_abnormal_use": true
+          },
+          "reviewed_inputs": {
+            "consumer_caused_or_failed_reasonable_steps": false,
+            "damaged_by_abnormal_use": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "consumer_causes_unacceptable_quality": true,
+            "consumer_fails_to_prevent_unacceptable_quality": false,
+            "damaged_by_abnormal_use": true
+          },
+          "reviewed_inputs": {
+            "consumer_caused_or_failed_reasonable_steps": true,
+            "damaged_by_abnormal_use": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consumer_causes_unacceptable_quality": false,
+            "consumer_fails_to_prevent_unacceptable_quality": true,
+            "damaged_by_abnormal_use": true
+          },
+          "reviewed_inputs": {
+            "consumer_caused_or_failed_reasonable_steps": true,
+            "damaged_by_abnormal_use": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees_retry/acl-57-1.json",
+      "candidate_sha256": "62b06c3833dc0b00d988cc93d0de72c8a7e0519cbde65146c0b64db12fae9d6e",
+      "reviewed_rules": {
+        "acl_s57_latent_defect": "8eb40a4c019a6e32bb5e24df517aba1e33597cd6b00e71df3569f35e33ef759b"
+      },
+      "reference_formula": {
+        "var": "acl_s57_latent_defect"
+      },
+      "reference_variables": [
+        "acl_s57_latent_defect"
+      ],
+      "findings": "The draft matches the latent unacceptable-defect condition.",
+      "assumptions": "The gate concerns a defect in goods supplied by sample or demonstration model.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "defect_apparent_on_reasonable_examination": false,
+            "defect_affects_acceptable_quality": true
+          },
+          "reviewed_inputs": {
+            "not_apparent_on_reasonable_examination": true,
+            "would_be_unacceptable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "defect_apparent_on_reasonable_examination": true,
+            "defect_affects_acceptable_quality": true
+          },
+          "reviewed_inputs": {
+            "not_apparent_on_reasonable_examination": false,
+            "would_be_unacceptable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "defect_apparent_on_reasonable_examination": false,
+            "defect_affects_acceptable_quality": false
+          },
+          "reviewed_inputs": {
+            "not_apparent_on_reasonable_examination": true,
+            "would_be_unacceptable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/consumer_guarantees_retry/acl-58-2.json",
+      "candidate_sha256": "278c55aed3a2fea5b3a5f7a9e7c1507c2e609c8ac6a57a240e66f2556e8257cf",
+      "reviewed_rules": {
+        "acl_s58_notice": "609c8f3d93dfd1b21a675cdd75e1fea79e733874fb1b5ed53a9504cdee518e61"
+      },
+      "reference_formula": {
+        "var": "acl_s58_notice"
+      },
+      "reference_variables": [
+        "acl_s58_notice"
+      ],
+      "findings": "The draft conjoins unavailable facilities and parts and omits the notice action and timing.",
+      "assumptions": "The reference flags establish reasonable action to give timely written notice. Availability refers to the statutory period.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "facilities_unavailable": true,
+            "parts_unavailable": false
+          },
+          "reviewed_inputs": {
+            "reasonable_action_written_notice": true,
+            "timely_notice": true,
+            "facilities_unavailable": true,
+            "parts_unavailable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "facilities_unavailable": false,
+            "parts_unavailable": true
+          },
+          "reviewed_inputs": {
+            "reasonable_action_written_notice": true,
+            "timely_notice": true,
+            "facilities_unavailable": false,
+            "parts_unavailable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "facilities_unavailable": true,
+            "parts_unavailable": true
+          },
+          "reviewed_inputs": {
+            "reasonable_action_written_notice": false,
+            "timely_notice": true,
+            "facilities_unavailable": true,
+            "parts_unavailable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "facilities_unavailable": true,
+            "parts_unavailable": true
+          },
+          "reviewed_inputs": {
+            "reasonable_action_written_notice": true,
+            "timely_notice": true,
+            "facilities_unavailable": true,
+            "parts_unavailable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

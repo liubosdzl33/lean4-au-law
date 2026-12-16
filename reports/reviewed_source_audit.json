@@ -1,11 +1,12 @@
 {
-  "created_at_utc": "2026-12-16T09:08:45.527390+00:00",
-  "ledger_sha256": "a767e54d833e48a7f79c65f2daf120b788f8e1da0f5faf2c32ad2c910f55c767",
-  "manifest_sha256": "4161be49fe79f89d829b6931ce1c6d29aaafec426817383a3d156dfc08f025bc",
-  "checked_in_lean_sha256": "a24eebbe3d20fb45b91884d070b76f88fdbe86889ed9eeac11b914706f9cad4d",
+  "created_at_utc": "2026-12-16T09:18:18.777848+00:00",
+  "ledger_sha256": "ab64e8ffb177e47e05dfc3db5401952972b2e530688022186c2e2171fb41ee06",
+  "manifest_sha256": "ac8a754798684b572a53feaf7b881f949a375473b5bf9504c9a4395778cfa829",
+  "checked_in_lean_sha256": "46805bf03a6972a28b9bf9bb64a62fd15261205af34d4edc1565bf02a752d1d3",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
-    "Reviewed/SourceCompetitionConsumerAct2010.lean": "6237738e8aa6d19697eb63ce47376c5893ccbba65e66a574d85fadef633c71d4",
+    "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
+    "Reviewed/SourceCompetitionConsumerAct2010.lean": "b1e5472f0f6b02cd15aec1b93a3d237a8d0c9a7d824bcb5615238323f50c89d7",
     "Reviewed/SourceCorporationsAct2001.lean": "234dbb29fe98431736dbaa1a0a3eab875e27868024884ac5d460b7aba93b4c58",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
@@ -19,11 +20,16 @@
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "6550e46f2cd4760053c83a4c3775810660297e5f02aacaf1568504793f7501a7",
     "Reviewed/SourceNdisSupportsForParticipantsRules2013.lean": "d1d9fc08365f75252bd462d294f7ff6f625d169a03f6dba5eb7e0b7a8286a88c",
     "Reviewed/SourceSocialSecurityAct1991.lean": "6326eb80a22dcd6646cf9582f893d22fe59a966eeb8657f12bcfd1d734ebe5f9",
-    "ReviewedRules.lean": "a24eebbe3d20fb45b91884d070b76f88fdbe86889ed9eeac11b914706f9cad4d"
+    "ReviewedRules.lean": "46805bf03a6972a28b9bf9bb64a62fd15261205af34d4edc1565bf02a752d1d3"
   },
-  "rule_count": 1704,
-  "title_section_pairs": 444,
+  "rule_count": 1765,
+  "title_section_pairs": 461,
   "sources": [
+    {
+      "key": "competition-and-consumer-regulations-2010",
+      "version_id": "F2026C01330",
+      "sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d"
+    },
     {
       "key": "competition-consumer-act-2010",
       "version_id": "C2026C00486",
@@ -97,6 +103,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 34.509,
+  "elapsed_seconds": 37.097,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

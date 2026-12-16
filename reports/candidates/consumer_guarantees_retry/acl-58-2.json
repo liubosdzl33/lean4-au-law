@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:22:29.305604+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "58",
+  "provision_key": "v3:0db91e67845251aaf58cbe8bc21a94f34e9525263dc66a2f366e95836faa83bd",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 58 Guarantee as to repairs and spare parts",
+  "extractor_version": 5,
+  "provision_sha256": "71eb704cf62fe661f2c8c52630ca63f16a064ce3cea80efde4e7262784f13894",
+  "focus": "2",
+  "focus_span": {
+    "start": 421,
+    "end": 855,
+    "sha256": "fa7e3cd90c8982eb5b2ccc70288e798457c31a2a658fda9989e96291865e8e9d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check whether reasonable action to give timely written notice of unavailable parts or facilities triggers the exception.",
+  "usage": {
+    "elapsed_ms": 1577.49,
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 127316614
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1577.49,
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 127316614
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_given",
+    "meaning": "true means the consumer was given written notice at or before agreement to supply goods",
+    "inputs": [
+      "facilities_unavailable",
+      "parts_unavailable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "facilities_unavailable",
+          "value": true
+        },
+        {
+          "input": "parts_unavailable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness of action not modeled",
+      "specified period not modeled",
+      "consumer agreement time not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "facilities_unavailable"
+      },
+      {
+        "var": "parts_unavailable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 421,
+    "end": 635,
+    "sha256": "f7dbb9fc0b6c570d88219067fb65096415f3e14bff6f73c17e78588968237920"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

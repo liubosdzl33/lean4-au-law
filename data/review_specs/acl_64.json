@@ -1,0 +1,86 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "64",
+  "provision_key": "v3:ace6b9980875cedc2bbed18efbabd61f44d04fc5154df41d0f6d324a9d2594a7",
+  "provision_sha256": "4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "64": {
+      "start": 0,
+      "end": 830,
+      "sha256": "4b574974c8230de60aa2ad90ed5deeeae0178efa3794a3684b090c34e91c3043"
+    },
+    "64(1)": {
+      "start": 50,
+      "end": 605,
+      "sha256": "405024c46d3255f3cc3afe89cb7fc81bbdffdfc0b879be3dd027fa667ce78459"
+    },
+    "64(2)": {
+      "start": 606,
+      "end": 830,
+      "sha256": "65ac959bf8e1d146b5a707390d08986411f6b4db9d6964e54993e421cea4926c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s64_term_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "purports_or_effects",
+        "application",
+        "right_exercise",
+        "guarantee_liability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purports_or_effects"
+          },
+          {
+            "or": [
+              {
+                "var": "application"
+              },
+              {
+                "var": "right_exercise"
+              },
+              {
+                "var": "guarantee_liability"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A term is void to the extent it excludes, restricts or modifies the Division, a conferred right or guarantee liability.",
+      "passage_ids": [
+        "64(1)"
+      ]
+    },
+    {
+      "id": "acl_s64_application_test",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "express",
+        "inconsistent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "review_note": "A term is not taken to affect a provision’s application unless it does so expressly or is inconsistent with it.",
+      "passage_ids": [
+        "64(2)"
+      ]
+    }
+  ]
+}

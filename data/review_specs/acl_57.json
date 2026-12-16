@@ -1,0 +1,122 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "57",
+  "provision_key": "v3:ccc286fd3f1c700b3a955fe3ec59e0e63e1d53db45a5bcd55788875261c79d07",
+  "provision_sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "57": {
+      "start": 0,
+      "end": 894,
+      "sha256": "92a5eb95a5b99ea6109bb4e1847ff6f9ac4fa73b09fd6fef1f26bdc580d1a412"
+    },
+    "57(1)": {
+      "start": 79,
+      "end": 732,
+      "sha256": "575953e423c630f8c8b897f18b2be86901c5e53ac60e679e64802b77467b51f1"
+    },
+    "57(2)": {
+      "start": 733,
+      "end": 894,
+      "sha256": "bb49b5ff5f922f308ba13dc684355c7783c3e82de8a18adcd72a3e4e3ee0e733"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s57_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade_sample_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_sample_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "review_note": "The sample or demonstration model guarantee applies to trade supplies to consumers except auction sales.",
+      "passage_ids": [
+        "57(1)"
+      ]
+    },
+    {
+      "id": "acl_s57_compare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sample_supply",
+        "reasonable_comparison_opportunity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sample_supply"
+          },
+          {
+            "var": "reasonable_comparison_opportunity"
+          }
+        ]
+      },
+      "review_note": "For supply by sample, the consumer must have a reasonable opportunity to compare the goods with the sample.",
+      "passage_ids": [
+        "57(1)"
+      ]
+    },
+    {
+      "id": "acl_s57_latent_defect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "not_apparent_on_reasonable_examination",
+        "would_be_unacceptable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_apparent_on_reasonable_examination"
+          },
+          {
+            "var": "would_be_unacceptable"
+          }
+        ]
+      },
+      "review_note": "The guarantee excludes defects not apparent on reasonable examination of the sample or model that would make the goods unacceptable.",
+      "passage_ids": [
+        "57(1)"
+      ]
+    },
+    {
+      "id": "acl_s57_both",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "description",
+        "sample_or_model"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "description"
+          },
+          {
+            "var": "sample_or_model"
+          }
+        ]
+      },
+      "review_note": "The sample and description guarantees can both apply.",
+      "passage_ids": [
+        "57(2)"
+      ]
+    }
+  ]
+}

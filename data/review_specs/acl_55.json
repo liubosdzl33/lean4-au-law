@@ -1,0 +1,116 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "55",
+  "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+  "provision_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "55": {
+      "start": 0,
+      "end": 1216,
+      "sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605"
+    },
+    "55(1)": {
+      "start": 58,
+      "end": 374,
+      "sha256": "b2b77e10215af264dadbd41870aa953b1c0fc109bf0696c35fcca55f0c31e5c5"
+    },
+    "55(2)": {
+      "start": 375,
+      "end": 938,
+      "sha256": "c97ac2a5c6b2fb5d8ca8b31ce620dc243ecfd86b056da20dbbe316612663283d"
+    },
+    "55(3)": {
+      "start": 939,
+      "end": 1216,
+      "sha256": "a36e5c8fb429b54baabe9ce27cef791c0dcb841e3336d9b7965c667c016d8b9c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s55_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade_goods_to_consumer",
+        "auction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_goods_to_consumer"
+          },
+          {
+            "not": {
+              "var": "auction"
+            }
+          }
+        ]
+      },
+      "review_note": "The disclosed or represented purpose guarantee applies to trade supplies of goods to consumers except auctions, subject to subsection (3).",
+      "passage_ids": [
+        "55(1)"
+      ]
+    },
+    {
+      "id": "acl_s55_disclosed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "particular_acquisition_purpose",
+        "known_supplier",
+        "known_negotiator",
+        "known_manufacturer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particular_acquisition_purpose"
+          },
+          {
+            "or": [
+              {
+                "var": "known_supplier"
+              },
+              {
+                "var": "known_negotiator"
+              },
+              {
+                "var": "known_manufacturer"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A particular acquisition purpose may be made known to the supplier, prior negotiator or manufacturer through the routes in subsection (2).",
+      "passage_ids": [
+        "55(2)"
+      ]
+    },
+    {
+      "id": "acl_s55_reliance_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "no_reliance",
+        "unreasonable_reliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "no_reliance"
+          },
+          {
+            "var": "unreasonable_reliance"
+          }
+        ]
+      },
+      "review_note": "The section does not apply where circumstances show no reliance or unreasonable reliance on the relevant person’s skill or judgment.",
+      "passage_ids": [
+        "55(3)"
+      ]
+    }
+  ]
+}

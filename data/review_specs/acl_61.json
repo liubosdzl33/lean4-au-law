@@ -1,0 +1,138 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "61",
+  "provision_key": "v3:d042100b6e54a13321eee53fe50482d1940fe75cf79915d3972fb2ec454dfc2b",
+  "provision_sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "61": {
+      "start": 0,
+      "end": 1326,
+      "sha256": "cbb62915f64ced853857f33f54e6fe91a9293ea20c125b34d1a733d633604a95"
+    },
+    "61(1)": {
+      "start": 58,
+      "end": 437,
+      "sha256": "03513fa7265fef9217432e01b2113659d467655f5547cf2b274e2b37d15527bb"
+    },
+    "61(2)": {
+      "start": 438,
+      "end": 1018,
+      "sha256": "6c956d297c29c17e95c551b8c7cb53a8b1392ac73724bd5cee6dc3e38662ffb1"
+    },
+    "61(3)": {
+      "start": 1019,
+      "end": 1207,
+      "sha256": "7728ceb7717c286ddf63cbb8a6fa2d39393af98b5daf3c83cf76c1e7238c6d57"
+    },
+    "61(4)": {
+      "start": 1208,
+      "end": 1326,
+      "sha256": "8f1ecbd4442dd6ef71c15a7d445f113d97d17fce3eebc6b8615533c90665270f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s61_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "purpose_made_known_supplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "var": "purpose_made_known_supplier"
+          }
+        ]
+      },
+      "review_note": "A purpose made known to the supplier gives the reasonable-fitness guarantee for services and resulting products.",
+      "passage_ids": [
+        "61(1)"
+      ]
+    },
+    {
+      "id": "acl_s61_result",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "trade_services_to_consumer",
+        "result_known_supplier",
+        "result_known_negotiator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trade_services_to_consumer"
+          },
+          {
+            "or": [
+              {
+                "var": "result_known_supplier"
+              },
+              {
+                "var": "result_known_negotiator"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A result made known to the supplier or prior negotiator gives the reasonably-expected-result guarantee.",
+      "passage_ids": [
+        "61(2)"
+      ]
+    },
+    {
+      "id": "acl_s61_reliance_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "no_reliance",
+        "unreasonable_reliance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "no_reliance"
+          },
+          {
+            "var": "unreasonable_reliance"
+          }
+        ]
+      },
+      "review_note": "The section does not apply where the consumer did not rely or reasonably could not rely on the supplier’s skill or judgment.",
+      "passage_ids": [
+        "61(3)"
+      ]
+    },
+    {
+      "id": "acl_s61_professional_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "professional_services",
+        "qualified_architect_or_engineer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "professional_services"
+          },
+          {
+            "var": "qualified_architect_or_engineer"
+          }
+        ]
+      },
+      "review_note": "Professional services by a qualified architect or engineer are excluded from section 61.",
+      "passage_ids": [
+        "61(4)"
+      ]
+    }
+  ]
+}

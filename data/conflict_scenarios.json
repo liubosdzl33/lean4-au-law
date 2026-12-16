@@ -9083,6 +9083,400 @@
       },
       "expect": "disjoint",
       "interpretation": "The general interest rule requires an unpaid amount after its due time."
+    },
+    {
+      "id": "residence-consumer-consumer-presumption-rebutted",
+      "variables": [
+        "consumerAlleged",
+        "contraryEstablished",
+        "qualifyingProceeding"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_consumer_presumption",
+          "inputs": {
+            "consumerAlleged": {
+              "var": "consumerAlleged"
+            },
+            "qualifyingProceeding": {
+              "var": "qualifyingProceeding"
+            },
+            "contraryEstablished": {
+              "var": "contraryEstablished"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryEstablished"
+      },
+      "expect": "disjoint",
+      "interpretation": "A contrary finding defeats the section 4B presumption."
+    },
+    {
+      "id": "residence-consumer-market-australia",
+      "variables": [
+        "contraryIntention",
+        "marketInAustralia",
+        "otherwiseCompetitive",
+        "substitutable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_market_substitutes",
+          "inputs": {
+            "marketInAustralia": {
+              "var": "marketInAustralia"
+            },
+            "contraryIntention": {
+              "var": "contraryIntention"
+            },
+            "substitutable": {
+              "var": "substitutable"
+            },
+            "otherwiseCompetitive": {
+              "var": "otherwiseCompetitive"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "marketInAustralia"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 4E market definition is subject to the Australian market requirement."
+    },
+    {
+      "id": "residence-consumer-market-contrary-intention",
+      "variables": [
+        "contraryIntention",
+        "marketInAustralia"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_market_australia",
+          "inputs": {
+            "marketInAustralia": {
+              "var": "marketInAustralia"
+            },
+            "contraryIntention": {
+              "var": "contraryIntention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryIntention"
+      },
+      "expect": "disjoint",
+      "interpretation": "The default market definition yields to contrary intention."
+    },
+    {
+      "id": "residence-consumer-consumer-contrary-intention",
+      "variables": [
+        "aclSection3Consumer",
+        "contraryIntention"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_consumer_deemed",
+          "inputs": {
+            "aclSection3Consumer": {
+              "var": "aclSection3Consumer"
+            },
+            "contraryIntention": {
+              "var": "contraryIntention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryIntention"
+      },
+      "expect": "disjoint",
+      "interpretation": "The consumer deeming rule is subject to contrary intention."
+    },
+    {
+      "id": "residence-consumer-child-knowledge",
+      "variables": [
+        "ageAtLeastTen",
+        "ageUnderFourteen",
+        "knowsConductWrong"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_child_responsibility_necessary",
+          "inputs": {
+            "ageAtLeastTen": {
+              "var": "ageAtLeastTen"
+            },
+            "ageUnderFourteen": {
+              "var": "ageUnderFourteen"
+            },
+            "knowsConductWrong": {
+              "var": "knowsConductWrong"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "knowsConductWrong"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Knowledge of wrongfulness is necessary in the specified age range."
+    },
+    {
+      "id": "residence-consumer-impairment-causation",
+      "variables": [
+        "didNotKnowNatureQuality",
+        "didNotKnowWrong",
+        "impairmentAtConduct",
+        "impairmentCausedEffect",
+        "unableControl"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_impairment_responsibility",
+          "inputs": {
+            "impairmentAtConduct": {
+              "var": "impairmentAtConduct"
+            },
+            "didNotKnowNatureQuality": {
+              "var": "didNotKnowNatureQuality"
+            },
+            "didNotKnowWrong": {
+              "var": "didNotKnowWrong"
+            },
+            "unableControl": {
+              "var": "unableControl"
+            },
+            "impairmentCausedEffect": {
+              "var": "impairmentCausedEffect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "impairmentCausedEffect"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The mental impairment must cause the specified effect."
+    },
+    {
+      "id": "residence-consumer-impairment-presumption",
+      "variables": [
+        "impairmentProvedOnBalance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_impairment_presumed_absent",
+          "inputs": {
+            "impairmentProvedOnBalance": {
+              "var": "impairmentProvedOnBalance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "impairmentProvedOnBalance"
+      },
+      "expect": "disjoint",
+      "interpretation": "Proof on the balance displaces the presumption of absence."
+    },
+    {
+      "id": "residence-consumer-impairment-leave",
+      "variables": [
+        "courtGivesLeave",
+        "prosecutionRelies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_impairment_prosecution_leave",
+          "inputs": {
+            "prosecutionRelies": {
+              "var": "prosecutionRelies"
+            },
+            "courtGivesLeave": {
+              "var": "courtGivesLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "courtGivesLeave"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Prosecution reliance under the provision requires leave."
+    },
+    {
+      "id": "residence-consumer-residence-required",
+      "variables": [
+        "citizen",
+        "permanentVisa",
+        "protectedScvHolder",
+        "residesAustralia"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_resident_definition",
+          "inputs": {
+            "residesAustralia": {
+              "var": "residesAustralia"
+            },
+            "citizen": {
+              "var": "citizen"
+            },
+            "permanentVisa": {
+              "var": "permanentVisa"
+            },
+            "protectedScvHolder": {
+              "var": "protectedScvHolder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "residesAustralia"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The resident definition requires residence in Australia."
+    },
+    {
+      "id": "residence-consumer-protected-residence-path",
+      "variables": [
+        "present",
+        "residesAustralia",
+        "scv"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_resident_definition",
+          "inputs": {
+            "residesAustralia": {
+              "var": "residesAustralia"
+            },
+            "citizen": false,
+            "permanentVisa": false,
+            "protectedScvHolder": {
+              "rule": {
+                "id": "social_protected_scv_present",
+                "inputs": {
+                  "inAustraliaOnDate": {
+                    "var": "present"
+                  },
+                  "scvOnDate": {
+                    "var": "scv"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_protected_scv_present",
+          "inputs": {
+            "inAustraliaOnDate": {
+              "var": "present"
+            },
+            "scvOnDate": {
+              "var": "scv"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The protected SCV presence pathway can contribute to resident status if residence also holds."
+    },
+    {
+      "id": "residence-consumer-protected-return",
+      "variables": [
+        "returnedAfterDate",
+        "twelveMonthsInPriorTwoYears"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_protected_scv_returned",
+          "inputs": {
+            "twelveMonthsInPriorTwoYears": {
+              "var": "twelveMonthsInPriorTwoYears"
+            },
+            "returnedAfterDate": {
+              "var": "returnedAfterDate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "returnedAfterDate"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prior presence pathway also requires return after the specified date."
+    },
+    {
+      "id": "residence-consumer-status-change-day",
+      "variables": [
+        "noticeUnder66AAC",
+        "onOrAfterSpecifiedDay"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_work_change_status",
+          "inputs": {
+            "noticeUnder66AAC": {
+              "var": "noticeUnder66AAC"
+            },
+            "onOrAfterSpecifiedDay": {
+              "var": "onOrAfterSpecifiedDay"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "onOrAfterSpecifiedDay"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notified change takes effect on or after the specified day."
+    },
+    {
+      "id": "residence-consumer-tax-express-limit",
+      "variables": [
+        "expresslyLimited",
+        "usesYou"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_you_general_entities",
+          "inputs": {
+            "usesYou": {
+              "var": "usesYou"
+            },
+            "expresslyLimited": {
+              "var": "expresslyLimited"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "expresslyLimited"
+      },
+      "expect": "disjoint",
+      "interpretation": "The general entity interpretation yields to express limitation."
     }
   ]
 }

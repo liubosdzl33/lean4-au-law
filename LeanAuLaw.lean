@@ -145,3 +145,6 @@ import LeanAuLaw.Commonwealth.CarrierDeclarations
 
 import LeanAuLaw.Commonwealth.FaultElements
 import LeanAuLaw.Commonwealth.TaxPaymentTiming
+
+import LeanAuLaw.Commonwealth.ResidenceAndConsumer
+import LeanAuLaw.Commonwealth.ResponsibilityScreens

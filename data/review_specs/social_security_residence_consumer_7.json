@@ -1,0 +1,241 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "7",
+  "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+  "provision_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "7": {
+      "start": 0,
+      "end": 12616,
+      "sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7"
+    },
+    "7(2)": {
+      "start": 1325,
+      "end": 1616,
+      "sha256": "febdda0914e97f80c3f48e6582b88df750955d8665bbd50fb72420136f6d204e"
+    },
+    "7(2A)": {
+      "start": 1616,
+      "end": 1966,
+      "sha256": "b7561c3b0b24e087ae8394ae3db0c11f90b8930914c3619c0ee43e45da21a0a3"
+    },
+    "7(2B)": {
+      "start": 1966,
+      "end": 2575,
+      "sha256": "3b052ddf608ff0673cf99f0664429ae80a88cbcb927384c08cf0eba74d7df55d"
+    },
+    "7(2E)": {
+      "start": 3765,
+      "end": 4156,
+      "sha256": "15fbfc8d822cd5d50cf8882e3bea5d2b3fd05d217c23ce8a80bbac7804538460"
+    },
+    "7(2F)": {
+      "start": 4156,
+      "end": 4711,
+      "sha256": "1722d2988dfb7e0e77cdd4017dbce0f0a0d719a50e34fb429a78551db42f846a"
+    },
+    "7(2G)": {
+      "start": 4711,
+      "end": 5250,
+      "sha256": "21fbf6d31df6dc0c1498c8025b1e4def2edd79b5ea31148ad313678392e8b057"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_resident_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "residesAustralia",
+        "citizen",
+        "permanentVisa",
+        "protectedScvHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residesAustralia"
+          },
+          {
+            "or": [
+              {
+                "var": "citizen"
+              },
+              {
+                "var": "permanentVisa"
+              },
+              {
+                "var": "protectedScvHolder"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Australian resident status requires residence and one of the listed status categories.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "social_protected_scv_present",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "inAustraliaOnDate",
+        "scvOnDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAustraliaOnDate"
+          },
+          {
+            "var": "scvOnDate"
+          }
+        ]
+      },
+      "review_note": "Presence and special category visa status on 26 February 2001 is one protected SCV pathway.",
+      "passage_ids": [
+        "7(2A)"
+      ]
+    },
+    {
+      "id": "social_protected_scv_returned",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "twelveMonthsInPriorTwoYears",
+        "returnedAfterDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twelveMonthsInPriorTwoYears"
+          },
+          {
+            "var": "returnedAfterDate"
+          }
+        ]
+      },
+      "review_note": "The prior presence and return pathway is an alternative protected SCV basis.",
+      "passage_ids": [
+        "7(2A)"
+      ]
+    },
+    {
+      "id": "social_protected_scv_absent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "residingOnDate",
+        "temporarilyAbsentOnDate",
+        "scvBeforeAbsence",
+        "receivingPaymentOnDate",
+        "returnedWithinApplicablePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residingOnDate"
+          },
+          {
+            "var": "temporarilyAbsentOnDate"
+          },
+          {
+            "var": "scvBeforeAbsence"
+          },
+          {
+            "var": "receivingPaymentOnDate"
+          },
+          {
+            "var": "returnedWithinApplicablePeriod"
+          }
+        ]
+      },
+      "review_note": "The temporary absence pathway requires all listed conditions and return within the applicable period.",
+      "passage_ids": [
+        "7(2B)"
+      ]
+    },
+    {
+      "id": "social_scv_determination_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2E",
+      "boolean_inputs": [
+        "residingAustralia",
+        "inAustralia",
+        "residedOnDateAndTemporarilyAbsent",
+        "commencedResidenceWithinThreeMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residingAustralia"
+          },
+          {
+            "var": "inAustralia"
+          },
+          {
+            "or": [
+              {
+                "var": "residedOnDateAndTemporarilyAbsent"
+              },
+              {
+                "var": "commencedResidenceWithinThreeMonths"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A person in Australia and residing here may apply on one of the specified grounds.",
+      "passage_ids": [
+        "7(2E)"
+      ]
+    },
+    {
+      "id": "social_scv_determination_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2F",
+      "boolean_inputs": [
+        "applicationMade",
+        "secretarySatisfiedGround",
+        "withinApplicablePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationMade"
+          },
+          {
+            "var": "secretarySatisfiedGround"
+          },
+          {
+            "var": "withinApplicablePeriod"
+          }
+        ]
+      },
+      "review_note": "The Secretary must determine the application when satisfied of the ground and the applicable historical deadline is met.",
+      "passage_ids": [
+        "7(2F)"
+      ]
+    },
+    {
+      "id": "social_scv_determination_required_absence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2G",
+      "boolean_inputs": [
+        "protectedUnder2B"
+      ],
+      "formula": {
+        "var": "protectedUnder2B"
+      },
+      "review_note": "The Secretary must make the determination for a person protected under subsection (2B).",
+      "passage_ids": [
+        "7(2G)"
+      ]
+    }
+  ]
+}

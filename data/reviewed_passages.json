@@ -8951,6 +8951,17 @@
               "sha256": "ecba0372c30413f781102cdb4b31cc005a0a023ec778448b763224525ce2c291"
             }
           }
+        },
+        "66K": {
+          "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+          "text_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c",
+          "passages": {
+            "66K": {
+              "start": 0,
+              "end": 445,
+              "sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -10285,6 +10296,9 @@
         ],
         "fwa_redundancy_subdivision_excluded": [
           "123(4)"
+        ],
+        "fair_work_change_status": [
+          "66K"
         ]
       }
     },
@@ -12866,6 +12880,17 @@
               "sha256": "215d12732d00d57be13be6cc43e6c589d8dc57cf78f9821722657fb9de8ff05f"
             }
           }
+        },
+        "4-5": {
+          "provision_key": "v3:435b87997b4066d5c1705bee386d6263bdc28a84b63349cbf190e34ca79a9951",
+          "text_sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a",
+          "passages": {
+            "4-5": {
+              "start": 0,
+              "end": 523,
+              "sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -13577,6 +13602,9 @@
         ],
         "tax_amended_extra_due": [
           "5-5(7)"
+        ],
+        "tax_you_general_entities": [
+          "4-5"
         ]
       }
     },
@@ -15456,6 +15484,49 @@
               "sha256": "bddfaff39d1b0cbcda21c7e4c36fccee10b92ad3927546d1c79e237a8cf92284"
             }
           }
+        },
+        "4B": {
+          "provision_key": "v3:828b9a47742d916a4712ffdf10c4d4b9af45604a4300860ec2fe493737bc5507",
+          "text_sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467",
+          "passages": {
+            "4B": {
+              "start": 0,
+              "end": 625,
+              "sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467"
+            },
+            "4B(1)": {
+              "start": 13,
+              "end": 294,
+              "sha256": "e1d2e7bec131ae9127b7c529801bfe61ce06e0583bfb575e0a4227976685f76a"
+            },
+            "4B(2)": {
+              "start": 294,
+              "end": 625,
+              "sha256": "5b90ece018000fe215819626cd92e4847f124be3e3be149ded556d478874ee42"
+            }
+          }
+        },
+        "4E": {
+          "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+          "text_sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f",
+          "passages": {
+            "4E": {
+              "start": 0,
+              "end": 340,
+              "sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f"
+            }
+          }
+        },
+        "4G": {
+          "provision_key": "v3:aad4e7591df062b3a37a0c7d6e6e2bccf191c236b83d5bd95f45349fa39c819b",
+          "text_sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479",
+          "passages": {
+            "4G": {
+              "start": 0,
+              "end": 225,
+              "sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -16376,6 +16447,21 @@
         ],
         "acl_def_call_on_telephone_excluded": [
           "2(1)"
+        ],
+        "cca_consumer_deemed": [
+          "4B(1)"
+        ],
+        "cca_consumer_presumption": [
+          "4B(2)"
+        ],
+        "cca_market_australia": [
+          "4E"
+        ],
+        "cca_market_substitutes": [
+          "4E"
+        ],
+        "cca_lessening_competition": [
+          "4G"
         ]
       }
     },
@@ -16829,6 +16915,47 @@
               "sha256": "e019c85fbf2e78086511e6d7e19ae289319d26099939f03772d9158268f1e6af"
             }
           }
+        },
+        "7": {
+          "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+          "text_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+          "passages": {
+            "7": {
+              "start": 0,
+              "end": 12616,
+              "sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7"
+            },
+            "7(2)": {
+              "start": 1325,
+              "end": 1616,
+              "sha256": "febdda0914e97f80c3f48e6582b88df750955d8665bbd50fb72420136f6d204e"
+            },
+            "7(2A)": {
+              "start": 1616,
+              "end": 1966,
+              "sha256": "b7561c3b0b24e087ae8394ae3db0c11f90b8930914c3619c0ee43e45da21a0a3"
+            },
+            "7(2B)": {
+              "start": 1966,
+              "end": 2575,
+              "sha256": "3b052ddf608ff0673cf99f0664429ae80a88cbcb927384c08cf0eba74d7df55d"
+            },
+            "7(2E)": {
+              "start": 3765,
+              "end": 4156,
+              "sha256": "15fbfc8d822cd5d50cf8882e3bea5d2b3fd05d217c23ce8a80bbac7804538460"
+            },
+            "7(2F)": {
+              "start": 4156,
+              "end": 4711,
+              "sha256": "1722d2988dfb7e0e77cdd4017dbce0f0a0d719a50e34fb429a78551db42f846a"
+            },
+            "7(2G)": {
+              "start": 4711,
+              "end": 5250,
+              "sha256": "21fbf6d31df6dc0c1498c8025b1e4def2edd79b5ea31148ad313678392e8b057"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -17014,6 +17141,27 @@
         "ssa_dsp_nil_rate_bar": [
           "98(1)",
           "98(2)"
+        ],
+        "social_resident_definition": [
+          "7(2)"
+        ],
+        "social_protected_scv_present": [
+          "7(2A)"
+        ],
+        "social_protected_scv_returned": [
+          "7(2A)"
+        ],
+        "social_protected_scv_absent": [
+          "7(2B)"
+        ],
+        "social_scv_determination_application": [
+          "7(2E)"
+        ],
+        "social_scv_determination_required": [
+          "7(2F)"
+        ],
+        "social_scv_determination_required_absence": [
+          "7(2G)"
         ]
       }
     },
@@ -19062,6 +19210,68 @@
               "sha256": "7211dcc645f5e9f6b598bc580c14e311aec152685457a2404a56f41e25b4901d"
             }
           }
+        },
+        "7.2": {
+          "provision_key": "v3:e3a3f2de117206cab9f8e40958ef9edc43cd1e259b46c4aa89cf01a17abac4c0",
+          "text_sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189",
+          "passages": {
+            "7.2": {
+              "start": 0,
+              "end": 331,
+              "sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189"
+            },
+            "7.2(1)": {
+              "start": 34,
+              "end": 194,
+              "sha256": "7fc839506d5a9a3ebd47909b9e67709e6f8d69c3c63d794d67a8a90a2409ecf0"
+            },
+            "7.2(2)": {
+              "start": 194,
+              "end": 331,
+              "sha256": "5c85f17fdc0e0ed58080e12f89e42f7da2fe2a52f595b12036afac20a0071645"
+            }
+          }
+        },
+        "7.3": {
+          "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+          "text_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+          "passages": {
+            "7.3": {
+              "start": 0,
+              "end": 2171,
+              "sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d"
+            },
+            "7.3(1)": {
+              "start": 22,
+              "end": 562,
+              "sha256": "66ea79e535606b2c18cc30c2854ce835be7677163f62b3282171afd9715fcf25"
+            },
+            "7.3(3)": {
+              "start": 653,
+              "end": 915,
+              "sha256": "27958206eb4beff9a58de23af43d07a02d0713d436674d2a40902c1d9ae1655b"
+            },
+            "7.3(4)": {
+              "start": 915,
+              "end": 991,
+              "sha256": "9c94cf0556a6dfb09f0410b09d3e30113b4f13bb083e202c1a0a31355ce02564"
+            },
+            "7.3(5)": {
+              "start": 991,
+              "end": 1247,
+              "sha256": "c1b0fa05a5da9feec3f717bed11e2c9f2938cc55c9fa02e110a81d9181c1dab7"
+            },
+            "7.3(6)": {
+              "start": 1247,
+              "end": 1415,
+              "sha256": "552b099f69a0fda91bb2ee81fc22b9cbdee799c212665a5c83f924a4c620ce89"
+            },
+            "7.3(7)": {
+              "start": 1415,
+              "end": 1604,
+              "sha256": "39a2f587b4c4eda6285108aabb2eaf4c146b716d39bd2b11ed0b5f0d28e12a21"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -19109,6 +19319,30 @@
         ],
         "code_default_result_fault": [
           "5.6(2)"
+        ],
+        "code_child_responsibility_necessary": [
+          "7.2(1)"
+        ],
+        "code_child_prosecution_burden": [
+          "7.2(2)"
+        ],
+        "code_impairment_responsibility": [
+          "7.3(1)"
+        ],
+        "code_impairment_presumed_absent": [
+          "7.3(3)"
+        ],
+        "code_impairment_prosecution_leave": [
+          "7.3(4)"
+        ],
+        "code_impairment_special_verdict": [
+          "7.3(5)"
+        ],
+        "code_impairment_no_fault_denial": [
+          "7.3(6)"
+        ],
+        "code_impairment_delusion_limit": [
+          "7.3(7)"
         ]
       }
     }

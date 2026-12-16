@@ -4987,6 +4987,24 @@ theorem tax_amended_extra_due_depends_on_extraIncomeTax :
 theorem tax_amended_extra_due_rejecting_assignment :
     tax_amended_extra_due false false = false := rfl
 
+/- Reviewed on 2026-12-17. The expression you applies to entities generally unless its application is expressly limited.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-5 Meaning of you.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a. -/
+def tax_you_general_entities (usesYou expresslyLimited : Bool) : Bool :=
+  (usesYou && (!expresslyLimited))
+theorem tax_you_general_entities_satisfying_assignment :
+    tax_you_general_entities true false = true := rfl
+theorem tax_you_general_entities_depends_on_usesYou :
+    (tax_you_general_entities false false = false) ∧
+      tax_you_general_entities true false = true := by constructor <;> rfl
+theorem tax_you_general_entities_depends_on_expresslyLimited :
+    (tax_you_general_entities true false = true) ∧
+      tax_you_general_entities true true = false := by constructor <;> rfl
+theorem tax_you_general_entities_rejecting_assignment :
+    tax_you_general_entities false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -7870,5 +7888,17 @@ theorem tax_amended_extra_due_input_assignments_are_distinct : (booleanAssignmen
 theorem tax_amended_extra_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_amended_extra_due_truth_table_true_count : booleanTrueCount tax_amended_extra_due_truth_table = 1 := by decide
 theorem tax_amended_extra_due_truth_table_false_count : booleanFalseCount tax_amended_extra_due_truth_table = 3 := by decide
+
+def tax_you_general_entities_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [usesYou, expresslyLimited] =>
+        tax_you_general_entities usesYou expresslyLimited
+    | _ => false)
+theorem tax_you_general_entities_truth_table_row_count : tax_you_general_entities_truth_table.length = 4 := by simp [tax_you_general_entities_truth_table, booleanAssignments_length]
+theorem tax_you_general_entities_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_you_general_entities_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_you_general_entities_truth_table_true_count : booleanTrueCount tax_you_general_entities_truth_table = 1 := by decide
+theorem tax_you_general_entities_truth_table_false_count : booleanFalseCount tax_you_general_entities_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -102026,6 +102026,634 @@
       "excerpt_sha256": "527b6914cede45a064117ff4645425cd734c1606b2cc77beebee551c5ba5b63d",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 5 — How to work out when to pay your income tax / Subdivision 5 ‑ A — How to work out when to pay your income tax / section 5-5 When income tax is payable / subsection (7)"
+    },
+    {
+      "id": "cca_consumer_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person is taken to have acquired as consumer where ACL section 3 would so provide, subject to contrary intention.",
+      "boolean_inputs": [
+        "aclSection3Consumer",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aclSection3Consumer"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4B",
+      "provision_key": "v3:828b9a47742d916a4712ffdf10c4d4b9af45604a4300860ec2fe493737bc5507",
+      "extractor_version": 5,
+      "excerpt_sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4B Consumers / subsection (1)"
+    },
+    {
+      "id": "cca_consumer_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consumer allegation is presumed unless the contrary is established in a qualifying proceeding.",
+      "boolean_inputs": [
+        "consumerAlleged",
+        "qualifyingProceeding",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerAlleged"
+          },
+          {
+            "var": "qualifyingProceeding"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4B",
+      "provision_key": "v3:828b9a47742d916a4712ffdf10c4d4b9af45604a4300860ec2fe493737bc5507",
+      "extractor_version": 5,
+      "excerpt_sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4B Consumers / subsection (2)"
+    },
+    {
+      "id": "cca_market_australia",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act’s market definition requires an Australian market unless a contrary intention appears.",
+      "boolean_inputs": [
+        "marketInAustralia",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketInAustralia"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4E",
+      "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4E Market"
+    },
+    {
+      "id": "cca_market_substitutes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A market relating to goods or services includes substitutable or otherwise competitive goods or services.",
+      "boolean_inputs": [
+        "marketInAustralia",
+        "contraryIntention",
+        "substitutable",
+        "otherwiseCompetitive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketInAustralia"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "substitutable"
+              },
+              {
+                "var": "otherwiseCompetitive"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4E",
+      "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4E Market"
+    },
+    {
+      "id": "cca_lessening_competition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to lessening competition include preventing or hindering competition.",
+      "boolean_inputs": [
+        "preventingCompetition",
+        "hinderingCompetition"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "preventingCompetition"
+          },
+          {
+            "var": "hinderingCompetition"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4G",
+      "provision_key": "v3:aad4e7591df062b3a37a0c7d6e6e2bccf191c236b83d5bd95f45349fa39c819b",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4G Lessening of competition to include preventing or hindering competition"
+    },
+    {
+      "id": "code_child_responsibility_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a child in this age range, knowledge of wrongfulness is necessary for criminal responsibility. Other elements remain necessary.",
+      "boolean_inputs": [
+        "ageAtLeastTen",
+        "ageUnderFourteen",
+        "knowsConductWrong"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ageAtLeastTen"
+          },
+          {
+            "var": "ageUnderFourteen"
+          },
+          {
+            "var": "knowsConductWrong"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.2",
+      "provision_key": "v3:e3a3f2de117206cab9f8e40958ef9edc43cd1e259b46c4aa89cf01a17abac4c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.2 Children over 10 but under 14 / subsection (1)"
+    },
+    {
+      "id": "code_child_prosecution_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prosecution bears the burden of proving the factual question of knowledge of wrongfulness.",
+      "boolean_inputs": [
+        "childKnowledgeInIssue"
+      ],
+      "formula": {
+        "var": "childKnowledgeInIssue"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.2",
+      "provision_key": "v3:e3a3f2de117206cab9f8e40958ef9edc43cd1e259b46c4aa89cf01a17abac4c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.2 Children over 10 but under 14 / subsection (2)"
+    },
+    {
+      "id": "code_impairment_responsibility",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Mental impairment causing any specified effect at the time excludes criminal responsibility.",
+      "boolean_inputs": [
+        "impairmentAtConduct",
+        "didNotKnowNatureQuality",
+        "didNotKnowWrong",
+        "unableControl",
+        "impairmentCausedEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "impairmentAtConduct"
+          },
+          {
+            "or": [
+              {
+                "var": "didNotKnowNatureQuality"
+              },
+              {
+                "var": "didNotKnowWrong"
+              },
+              {
+                "var": "unableControl"
+              }
+            ]
+          },
+          {
+            "var": "impairmentCausedEffect"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (1)"
+    },
+    {
+      "id": "code_impairment_presumed_absent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Mental impairment is presumed absent unless proved on the balance of probabilities.",
+      "boolean_inputs": [
+        "impairmentProvedOnBalance"
+      ],
+      "formula": {
+        "not": {
+          "var": "impairmentProvedOnBalance"
+        }
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (3)"
+    },
+    {
+      "id": "code_impairment_prosecution_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prosecution requires leave to rely on this section.",
+      "boolean_inputs": [
+        "prosecutionRelies",
+        "courtGivesLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionRelies"
+          },
+          {
+            "var": "courtGivesLeave"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (4)"
+    },
+    {
+      "id": "code_impairment_special_verdict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The tribunal must return the special verdict if and only if the statutory condition is satisfied.",
+      "boolean_inputs": [
+        "tribunalSatisfiedOnlyBecauseImpairment"
+      ],
+      "formula": {
+        "var": "tribunalSatisfiedOnlyBecauseImpairment"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (5)"
+    },
+    {
+      "id": "code_impairment_no_fault_denial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Impairment cannot be used to deny voluntariness or a fault element under this provision.",
+      "boolean_inputs": [
+        "reliesOnImpairment",
+        "seekingToDenyFaultOrVoluntariness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reliesOnImpairment"
+          },
+          {
+            "var": "seekingToDenyFaultOrVoluntariness"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (6)"
+    },
+    {
+      "id": "code_impairment_delusion_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The delusion cannot otherwise be relied on as a defence in the stated circumstances.",
+      "boolean_inputs": [
+        "tribunalSatisfiedDelusionCausedConduct",
+        "delusionCausedByImpairment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tribunalSatisfiedDelusionCausedConduct"
+          },
+          {
+            "var": "delusionCausedByImpairment"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "7.3",
+      "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (7)"
+    },
+    {
+      "id": "fair_work_change_status",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee is taken to have the notified full-time or part-time status for the listed purposes on and after the specified day.",
+      "boolean_inputs": [
+        "noticeUnder66AAC",
+        "onOrAfterSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeUnder66AAC"
+          },
+          {
+            "var": "onOrAfterSpecifiedDay"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66K",
+      "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66K Effect of change"
+    },
+    {
+      "id": "tax_you_general_entities",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The expression you applies to entities generally unless its application is expressly limited.",
+      "boolean_inputs": [
+        "usesYou",
+        "expresslyLimited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesYou"
+          },
+          {
+            "not": {
+              "var": "expresslyLimited"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-5",
+      "provision_key": "v3:435b87997b4066d5c1705bee386d6263bdc28a84b63349cbf190e34ca79a9951",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-5 Meaning of you"
+    },
+    {
+      "id": "social_resident_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Australian resident status requires residence and one of the listed status categories.",
+      "boolean_inputs": [
+        "residesAustralia",
+        "citizen",
+        "permanentVisa",
+        "protectedScvHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residesAustralia"
+          },
+          {
+            "or": [
+              {
+                "var": "citizen"
+              },
+              {
+                "var": "permanentVisa"
+              },
+              {
+                "var": "protectedScvHolder"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2)"
+    },
+    {
+      "id": "social_protected_scv_present",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Presence and special category visa status on 26 February 2001 is one protected SCV pathway.",
+      "boolean_inputs": [
+        "inAustraliaOnDate",
+        "scvOnDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inAustraliaOnDate"
+          },
+          {
+            "var": "scvOnDate"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2A)"
+    },
+    {
+      "id": "social_protected_scv_returned",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prior presence and return pathway is an alternative protected SCV basis.",
+      "boolean_inputs": [
+        "twelveMonthsInPriorTwoYears",
+        "returnedAfterDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twelveMonthsInPriorTwoYears"
+          },
+          {
+            "var": "returnedAfterDate"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2A)"
+    },
+    {
+      "id": "social_protected_scv_absent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The temporary absence pathway requires all listed conditions and return within the applicable period.",
+      "boolean_inputs": [
+        "residingOnDate",
+        "temporarilyAbsentOnDate",
+        "scvBeforeAbsence",
+        "receivingPaymentOnDate",
+        "returnedWithinApplicablePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residingOnDate"
+          },
+          {
+            "var": "temporarilyAbsentOnDate"
+          },
+          {
+            "var": "scvBeforeAbsence"
+          },
+          {
+            "var": "receivingPaymentOnDate"
+          },
+          {
+            "var": "returnedWithinApplicablePeriod"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2B)"
+    },
+    {
+      "id": "social_scv_determination_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person in Australia and residing here may apply on one of the specified grounds.",
+      "boolean_inputs": [
+        "residingAustralia",
+        "inAustralia",
+        "residedOnDateAndTemporarilyAbsent",
+        "commencedResidenceWithinThreeMonths"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residingAustralia"
+          },
+          {
+            "var": "inAustralia"
+          },
+          {
+            "or": [
+              {
+                "var": "residedOnDateAndTemporarilyAbsent"
+              },
+              {
+                "var": "commencedResidenceWithinThreeMonths"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2E)"
+    },
+    {
+      "id": "social_scv_determination_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary must determine the application when satisfied of the ground and the applicable historical deadline is met.",
+      "boolean_inputs": [
+        "applicationMade",
+        "secretarySatisfiedGround",
+        "withinApplicablePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationMade"
+          },
+          {
+            "var": "secretarySatisfiedGround"
+          },
+          {
+            "var": "withinApplicablePeriod"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2F)"
+    },
+    {
+      "id": "social_scv_determination_required_absence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary must make the determination for a person protected under subsection (2B).",
+      "boolean_inputs": [
+        "protectedUnder2B"
+      ],
+      "formula": {
+        "var": "protectedUnder2B"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "7",
+      "provision_key": "v3:5b057a7d0bc79ef28978a8c52adc5f81a9147c671ff61ba9f6b0dc6e36c961b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2G)"
     }
   ]
 }

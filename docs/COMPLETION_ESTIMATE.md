@@ -2,25 +2,21 @@
 
 ## Current measured pace — 17 December 2026
 
-The [fault and tax increment](FAULT_AND_TAX.md) brings the
-ledger to 2,839 rules and 760 matched headings out of 21,601 in 16 pinned
-Commonwealth sources. That leaves 20,841 unmatched. A matched heading may
+The [residence and consumer increment](RESIDENCE_AND_CONSUMER.md) brings
+the ledger to 2,861 rules and 768 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,833 unmatched. A matched heading may
 still be partly modeled.
 
-From 23:07 to 03:09 AEDT, committed snapshots rose from 535 to 677 matched
-headings in 4.03 hours, about 35 per hour. At that rate the remaining
-20,841 headings would take about 25 days of uninterrupted first-pass
-matching. The latest 86-minute interval, from 600 to 677, averaged about
-54 per hour and implies about 16 days. The earlier slower rate of 24–28
-per hour implies about 31–36 days. At eight productive hours per day,
-25 continuous days corresponds to about 75 working days.
+Committed snapshots increased from 535 to 760 headings between 23:07 and
+03:52 AEDT, about 47 per hour. From 01:43 to 03:52 the count rose from 600
+to 760, about 74 per hour. At those rates, 20,833 remaining headings imply
+about 12–19 days of uninterrupted first-pass matching. These rates are
+based on short periods of reviewed work and may change with complexity.
 
-These are source-heading matching scenarios for the pinned corpus. They
-include review and testing activity, and do not establish complete
-semantics for each heading. National coverage, historical versions and
-independent legal review remain outside this estimate. There is no
-supportable completion date for all Australian law. See the scale
-scenarios below for the assumptions behind a broader workload estimate.
+These scenarios cover the pinned corpus only. National coverage, historical
+versions, complete semantics and independent legal review remain outside
+this estimate. There is no supportable completion date for all Australian
+law. See the scale scenarios below for assumptions about broader workloads.
 
 ## Earlier measured pace
 

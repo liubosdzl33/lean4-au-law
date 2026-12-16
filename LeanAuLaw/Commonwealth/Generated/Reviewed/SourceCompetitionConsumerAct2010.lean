@@ -6271,6 +6271,105 @@ theorem acl_def_call_on_telephone_excluded_depends_on_callByTelephone :
 theorem acl_def_call_on_telephone_excluded_rejecting_assignment :
     acl_def_call_on_telephone_excluded false false = false := rfl
 
+/- Reviewed on 2026-12-17. A person is taken to have acquired as consumer where ACL section 3 would so provide, subject to contrary intention.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4B Consumers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467. -/
+def cca_consumer_deemed (aclSection3Consumer contraryIntention : Bool) : Bool :=
+  (aclSection3Consumer && (!contraryIntention))
+theorem cca_consumer_deemed_satisfying_assignment :
+    cca_consumer_deemed true false = true := rfl
+theorem cca_consumer_deemed_depends_on_aclSection3Consumer :
+    (cca_consumer_deemed false false = false) ∧
+      cca_consumer_deemed true false = true := by constructor <;> rfl
+theorem cca_consumer_deemed_depends_on_contraryIntention :
+    (cca_consumer_deemed true false = true) ∧
+      cca_consumer_deemed true true = false := by constructor <;> rfl
+theorem cca_consumer_deemed_rejecting_assignment :
+    cca_consumer_deemed false false = false := rfl
+
+/- Reviewed on 2026-12-17. The consumer allegation is presumed unless the contrary is established in a qualifying proceeding.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4B Consumers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467. -/
+def cca_consumer_presumption (consumerAlleged qualifyingProceeding contraryEstablished : Bool) : Bool :=
+  (consumerAlleged && qualifyingProceeding && (!contraryEstablished))
+theorem cca_consumer_presumption_satisfying_assignment :
+    cca_consumer_presumption true true false = true := rfl
+theorem cca_consumer_presumption_depends_on_consumerAlleged :
+    (cca_consumer_presumption false true false = false) ∧
+      cca_consumer_presumption true true false = true := by constructor <;> rfl
+theorem cca_consumer_presumption_depends_on_qualifyingProceeding :
+    (cca_consumer_presumption true false false = false) ∧
+      cca_consumer_presumption true true false = true := by constructor <;> rfl
+theorem cca_consumer_presumption_depends_on_contraryEstablished :
+    (cca_consumer_presumption true true false = true) ∧
+      cca_consumer_presumption true true true = false := by constructor <;> rfl
+theorem cca_consumer_presumption_rejecting_assignment :
+    cca_consumer_presumption false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Act’s market definition requires an Australian market unless a contrary intention appears.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4E Market.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f. -/
+def cca_market_australia (marketInAustralia contraryIntention : Bool) : Bool :=
+  (marketInAustralia && (!contraryIntention))
+theorem cca_market_australia_satisfying_assignment :
+    cca_market_australia true false = true := rfl
+theorem cca_market_australia_depends_on_marketInAustralia :
+    (cca_market_australia false false = false) ∧
+      cca_market_australia true false = true := by constructor <;> rfl
+theorem cca_market_australia_depends_on_contraryIntention :
+    (cca_market_australia true false = true) ∧
+      cca_market_australia true true = false := by constructor <;> rfl
+theorem cca_market_australia_rejecting_assignment :
+    cca_market_australia false false = false := rfl
+
+/- Reviewed on 2026-12-17. A market relating to goods or services includes substitutable or otherwise competitive goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4E Market.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f. -/
+def cca_market_substitutes (marketInAustralia contraryIntention substitutable otherwiseCompetitive : Bool) : Bool :=
+  (marketInAustralia && (!contraryIntention) && (substitutable || otherwiseCompetitive))
+theorem cca_market_substitutes_satisfying_assignment :
+    cca_market_substitutes true false false true = true := rfl
+theorem cca_market_substitutes_depends_on_marketInAustralia :
+    (cca_market_substitutes false false false true = false) ∧
+      cca_market_substitutes true false false true = true := by constructor <;> rfl
+theorem cca_market_substitutes_depends_on_contraryIntention :
+    (cca_market_substitutes true false false true = true) ∧
+      cca_market_substitutes true true false true = false := by constructor <;> rfl
+theorem cca_market_substitutes_depends_on_substitutable :
+    (cca_market_substitutes true false false false = false) ∧
+      cca_market_substitutes true false true false = true := by constructor <;> rfl
+theorem cca_market_substitutes_depends_on_otherwiseCompetitive :
+    (cca_market_substitutes true false false false = false) ∧
+      cca_market_substitutes true false false true = true := by constructor <;> rfl
+theorem cca_market_substitutes_rejecting_assignment :
+    cca_market_substitutes false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. References to lessening competition include preventing or hindering competition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4G Lessening of competition to include preventing or hindering competition.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479. -/
+def cca_lessening_competition (preventingCompetition hinderingCompetition : Bool) : Bool :=
+  (preventingCompetition || hinderingCompetition)
+theorem cca_lessening_competition_satisfying_assignment :
+    cca_lessening_competition false true = true := rfl
+theorem cca_lessening_competition_depends_on_preventingCompetition :
+    (cca_lessening_competition false false = false) ∧
+      cca_lessening_competition true false = true := by constructor <;> rfl
+theorem cca_lessening_competition_depends_on_hinderingCompetition :
+    (cca_lessening_competition false false = false) ∧
+      cca_lessening_competition false true = true := by constructor <;> rfl
+theorem cca_lessening_competition_rejecting_assignment :
+    cca_lessening_competition false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -9918,5 +10017,65 @@ theorem acl_def_call_on_telephone_excluded_input_assignments_are_distinct : (boo
 theorem acl_def_call_on_telephone_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_def_call_on_telephone_excluded_truth_table_true_count : booleanTrueCount acl_def_call_on_telephone_excluded_truth_table = 1 := by decide
 theorem acl_def_call_on_telephone_excluded_truth_table_false_count : booleanFalseCount acl_def_call_on_telephone_excluded_truth_table = 3 := by decide
+
+def cca_consumer_deemed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [aclSection3Consumer, contraryIntention] =>
+        cca_consumer_deemed aclSection3Consumer contraryIntention
+    | _ => false)
+theorem cca_consumer_deemed_truth_table_row_count : cca_consumer_deemed_truth_table.length = 4 := by simp [cca_consumer_deemed_truth_table, booleanAssignments_length]
+theorem cca_consumer_deemed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_consumer_deemed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_consumer_deemed_truth_table_true_count : booleanTrueCount cca_consumer_deemed_truth_table = 1 := by decide
+theorem cca_consumer_deemed_truth_table_false_count : booleanFalseCount cca_consumer_deemed_truth_table = 3 := by decide
+
+def cca_consumer_presumption_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerAlleged, qualifyingProceeding, contraryEstablished] =>
+        cca_consumer_presumption consumerAlleged qualifyingProceeding contraryEstablished
+    | _ => false)
+theorem cca_consumer_presumption_truth_table_row_count : cca_consumer_presumption_truth_table.length = 8 := by simp [cca_consumer_presumption_truth_table, booleanAssignments_length]
+theorem cca_consumer_presumption_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem cca_consumer_presumption_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem cca_consumer_presumption_truth_table_true_count : booleanTrueCount cca_consumer_presumption_truth_table = 1 := by decide
+theorem cca_consumer_presumption_truth_table_false_count : booleanFalseCount cca_consumer_presumption_truth_table = 7 := by decide
+
+def cca_market_australia_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [marketInAustralia, contraryIntention] =>
+        cca_market_australia marketInAustralia contraryIntention
+    | _ => false)
+theorem cca_market_australia_truth_table_row_count : cca_market_australia_truth_table.length = 4 := by simp [cca_market_australia_truth_table, booleanAssignments_length]
+theorem cca_market_australia_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_market_australia_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_market_australia_truth_table_true_count : booleanTrueCount cca_market_australia_truth_table = 1 := by decide
+theorem cca_market_australia_truth_table_false_count : booleanFalseCount cca_market_australia_truth_table = 3 := by decide
+
+def cca_market_substitutes_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [marketInAustralia, contraryIntention, substitutable, otherwiseCompetitive] =>
+        cca_market_substitutes marketInAustralia contraryIntention substitutable otherwiseCompetitive
+    | _ => false)
+theorem cca_market_substitutes_truth_table_row_count : cca_market_substitutes_truth_table.length = 16 := by simp [cca_market_substitutes_truth_table, booleanAssignments_length]
+theorem cca_market_substitutes_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem cca_market_substitutes_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem cca_market_substitutes_truth_table_true_count : booleanTrueCount cca_market_substitutes_truth_table = 3 := by decide
+theorem cca_market_substitutes_truth_table_false_count : booleanFalseCount cca_market_substitutes_truth_table = 13 := by decide
+
+def cca_lessening_competition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [preventingCompetition, hinderingCompetition] =>
+        cca_lessening_competition preventingCompetition hinderingCompetition
+    | _ => false)
+theorem cca_lessening_competition_truth_table_row_count : cca_lessening_competition_truth_table.length = 4 := by simp [cca_lessening_competition_truth_table, booleanAssignments_length]
+theorem cca_lessening_competition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_lessening_competition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_lessening_competition_truth_table_true_count : booleanTrueCount cca_lessening_competition_truth_table = 3 := by decide
+theorem cca_lessening_competition_truth_table_false_count : booleanFalseCount cca_lessening_competition_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

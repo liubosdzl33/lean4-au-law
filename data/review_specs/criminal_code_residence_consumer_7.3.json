@@ -1,0 +1,188 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "7.3",
+  "provision_key": "v3:4c95cde45fd9994fc1005c1dc919c8cc61ac0baf354d2f7ede8bc374504abb69",
+  "provision_sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "7.3": {
+      "start": 0,
+      "end": 2171,
+      "sha256": "5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d"
+    },
+    "7.3(1)": {
+      "start": 22,
+      "end": 562,
+      "sha256": "66ea79e535606b2c18cc30c2854ce835be7677163f62b3282171afd9715fcf25"
+    },
+    "7.3(3)": {
+      "start": 653,
+      "end": 915,
+      "sha256": "27958206eb4beff9a58de23af43d07a02d0713d436674d2a40902c1d9ae1655b"
+    },
+    "7.3(4)": {
+      "start": 915,
+      "end": 991,
+      "sha256": "9c94cf0556a6dfb09f0410b09d3e30113b4f13bb083e202c1a0a31355ce02564"
+    },
+    "7.3(5)": {
+      "start": 991,
+      "end": 1247,
+      "sha256": "c1b0fa05a5da9feec3f717bed11e2c9f2938cc55c9fa02e110a81d9181c1dab7"
+    },
+    "7.3(6)": {
+      "start": 1247,
+      "end": 1415,
+      "sha256": "552b099f69a0fda91bb2ee81fc22b9cbdee799c212665a5c83f924a4c620ce89"
+    },
+    "7.3(7)": {
+      "start": 1415,
+      "end": 1604,
+      "sha256": "39a2f587b4c4eda6285108aabb2eaf4c146b716d39bd2b11ed0b5f0d28e12a21"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_impairment_responsibility",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "impairmentAtConduct",
+        "didNotKnowNatureQuality",
+        "didNotKnowWrong",
+        "unableControl",
+        "impairmentCausedEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "impairmentAtConduct"
+          },
+          {
+            "or": [
+              {
+                "var": "didNotKnowNatureQuality"
+              },
+              {
+                "var": "didNotKnowWrong"
+              },
+              {
+                "var": "unableControl"
+              }
+            ]
+          },
+          {
+            "var": "impairmentCausedEffect"
+          }
+        ]
+      },
+      "review_note": "Mental impairment causing any specified effect at the time excludes criminal responsibility.",
+      "passage_ids": [
+        "7.3(1)"
+      ]
+    },
+    {
+      "id": "code_impairment_presumed_absent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "impairmentProvedOnBalance"
+      ],
+      "formula": {
+        "not": {
+          "var": "impairmentProvedOnBalance"
+        }
+      },
+      "review_note": "Mental impairment is presumed absent unless proved on the balance of probabilities.",
+      "passage_ids": [
+        "7.3(3)"
+      ]
+    },
+    {
+      "id": "code_impairment_prosecution_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prosecutionRelies",
+        "courtGivesLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionRelies"
+          },
+          {
+            "var": "courtGivesLeave"
+          }
+        ]
+      },
+      "review_note": "The prosecution requires leave to rely on this section.",
+      "passage_ids": [
+        "7.3(4)"
+      ]
+    },
+    {
+      "id": "code_impairment_special_verdict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "tribunalSatisfiedOnlyBecauseImpairment"
+      ],
+      "formula": {
+        "var": "tribunalSatisfiedOnlyBecauseImpairment"
+      },
+      "review_note": "The tribunal must return the special verdict if and only if the statutory condition is satisfied.",
+      "passage_ids": [
+        "7.3(5)"
+      ]
+    },
+    {
+      "id": "code_impairment_no_fault_denial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "reliesOnImpairment",
+        "seekingToDenyFaultOrVoluntariness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reliesOnImpairment"
+          },
+          {
+            "var": "seekingToDenyFaultOrVoluntariness"
+          }
+        ]
+      },
+      "review_note": "Impairment cannot be used to deny voluntariness or a fault element under this provision.",
+      "passage_ids": [
+        "7.3(6)"
+      ]
+    },
+    {
+      "id": "code_impairment_delusion_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "tribunalSatisfiedDelusionCausedConduct",
+        "delusionCausedByImpairment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tribunalSatisfiedDelusionCausedConduct"
+          },
+          {
+            "var": "delusionCausedByImpairment"
+          }
+        ]
+      },
+      "review_note": "The delusion cannot otherwise be relied on as a defence in the stated circumstances.",
+      "passage_ids": [
+        "7.3(7)"
+      ]
+    }
+  ]
+}

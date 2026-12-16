@@ -1,0 +1,41 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4G",
+  "provision_key": "v3:aad4e7591df062b3a37a0c7d6e6e2bccf191c236b83d5bd95f45349fa39c819b",
+  "provision_sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4G": {
+      "start": 0,
+      "end": 225,
+      "sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_lessening_competition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "preventingCompetition",
+        "hinderingCompetition"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "preventingCompetition"
+          },
+          {
+            "var": "hinderingCompetition"
+          }
+        ]
+      },
+      "review_note": "References to lessening competition include preventing or hindering competition.",
+      "passage_ids": [
+        "4G"
+      ]
+    }
+  ]
+}

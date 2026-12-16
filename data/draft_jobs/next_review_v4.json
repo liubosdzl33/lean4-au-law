@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "name": "draft-9cf330e9ee0084ef6293",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:a5c5bd519dee90176d3b26cef859472b81b05671200a0267fef1366d346173df",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9cf330e9ee0084ef6293."
+    },
+    {
+      "name": "draft-b6ab704b98ea3450ab75",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b6ab704b98ea3450ab75."
+    },
+    {
+      "name": "draft-1e427365918bd74082e5",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:a66478ce5a38db19f22b07909aa0792074419341d9e0c0f6baa36cadc40781ff",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1e427365918bd74082e5."
+    },
+    {
+      "name": "draft-e2db01c3686578234959",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:809c8bb322d2feab3ef2609145b578379a9853dde490ceb68829e52acf01237f",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e2db01c3686578234959."
+    },
+    {
+      "name": "draft-fe6aec2ca57067335439",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fe6aec2ca57067335439."
+    },
+    {
+      "name": "draft-19443fef688710f4f197",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:dd09069ed2a9ebae004f580de6cb53ed60e300d457f7afeb240b5b0e9d959db0",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_19443fef688710f4f197."
+    },
+    {
+      "name": "draft-315664d1743b15eb045e",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:4af36d538e9b46484c98cc834c34ff686fc2a39c96dfe9f9f7a7c32c183f76c9",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_315664d1743b15eb045e."
+    },
+    {
+      "name": "draft-516838fbf4245111144a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_516838fbf4245111144a."
+    },
+    {
+      "name": "draft-97fd18d83ca7e67e585f",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:9dd73570f00234a7876018d9b334df76c742c9e6984ac3f97f9c2afc598be98b",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_97fd18d83ca7e67e585f."
+    },
+    {
+      "name": "draft-6f309b2c3e63289e1dfc",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:939918e8efdf64112ba1a701886b46043031e10119ce12b0cb313d78aad97d90",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_6f309b2c3e63289e1dfc."
+    },
+    {
+      "name": "draft-c27902f25a8474753b07",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c61c533c98da9df148b86fa443785dc34178d777eab5623143e5b8bd8fb35181",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c27902f25a8474753b07."
+    },
+    {
+      "name": "draft-677e9f1fa4987da31ece",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_677e9f1fa4987da31ece."
+    },
+    {
+      "name": "draft-db97555fcb4062d11515",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b66cb1cad7114750375993885545a16a8719e6a122c56d2edb00ebc4e0b07055",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_db97555fcb4062d11515."
+    },
+    {
+      "name": "draft-fff9ee55ae8765926187",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ff1efa0cddc3c12d75246ec174adc0bbcb502ee22d361339d420298d4a6dad20",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fff9ee55ae8765926187."
+    },
+    {
+      "name": "draft-aacf523a57ffc52607b0",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aacf523a57ffc52607b0."
+    },
+    {
+      "name": "draft-0584a148162aea2759a4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:6f9e894cb489b2fe10a6c5573578a2008ed064f2ab229664d18270c8e0458358",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0584a148162aea2759a4."
+    },
+    {
+      "name": "draft-2806943d50d9779ad39c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fd0961b09dff5c80a30bd446acbe6fbad214d96291f97a8c54bb7c9c2386e748",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2806943d50d9779ad39c."
+    },
+    {
+      "name": "draft-1e52c256fbf132742c3c",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:d8fe87025e9159e74dab7cb0bbf03a3142dc642cb34cca2be85e261ecd7da369",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1e52c256fbf132742c3c."
+    },
+    {
+      "name": "draft-aa8729d7220c108bdc1e",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c1b2b0f5d887de317f29474273f0f85e153575d48e5c5ba870db4c9bfaf7f30e",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aa8729d7220c108bdc1e."
+    },
+    {
+      "name": "draft-4b11236f890504ed3e2c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1556b0c77851b3e25c4d5ef7f4d43698f53e4854f457a2872fd0c90f37e58d03",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4b11236f890504ed3e2c."
+    }
+  ],
+  "skipped": [],
+  "offset": 0,
+  "total_jobs": 96,
+  "remaining_jobs": 76,
+  "limits": "Drafts are unreviewed. Review source context and cross-references before promotion.",
+  "worklist_sha256": "a44d66f6c2db3f74de13d4f9496bcca4d0ebcea6ee4dea713c9ea16edacdc673"
+}

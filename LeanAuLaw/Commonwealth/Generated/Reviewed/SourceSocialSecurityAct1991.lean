@@ -1165,6 +1165,153 @@ theorem ssa_dsp_nil_rate_bar_depends_on_specifiedElectionInForce :
 theorem ssa_dsp_nil_rate_bar_rejecting_assignment :
     ssa_dsp_nil_rate_bar false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Australian resident status requires residence and one of the listed status categories.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_resident_definition (residesAustralia citizen permanentVisa protectedScvHolder : Bool) : Bool :=
+  (residesAustralia && (citizen || permanentVisa || protectedScvHolder))
+theorem social_resident_definition_satisfying_assignment :
+    social_resident_definition true false false true = true := rfl
+theorem social_resident_definition_depends_on_residesAustralia :
+    (social_resident_definition false false false true = false) ∧
+      social_resident_definition true false false true = true := by constructor <;> rfl
+theorem social_resident_definition_depends_on_citizen :
+    (social_resident_definition true false false false = false) ∧
+      social_resident_definition true true false false = true := by constructor <;> rfl
+theorem social_resident_definition_depends_on_permanentVisa :
+    (social_resident_definition true false false false = false) ∧
+      social_resident_definition true false true false = true := by constructor <;> rfl
+theorem social_resident_definition_depends_on_protectedScvHolder :
+    (social_resident_definition true false false false = false) ∧
+      social_resident_definition true false false true = true := by constructor <;> rfl
+theorem social_resident_definition_rejecting_assignment :
+    social_resident_definition false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Presence and special category visa status on 26 February 2001 is one protected SCV pathway.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_protected_scv_present (inAustraliaOnDate scvOnDate : Bool) : Bool :=
+  (inAustraliaOnDate && scvOnDate)
+theorem social_protected_scv_present_satisfying_assignment :
+    social_protected_scv_present true true = true := rfl
+theorem social_protected_scv_present_depends_on_inAustraliaOnDate :
+    (social_protected_scv_present false true = false) ∧
+      social_protected_scv_present true true = true := by constructor <;> rfl
+theorem social_protected_scv_present_depends_on_scvOnDate :
+    (social_protected_scv_present true false = false) ∧
+      social_protected_scv_present true true = true := by constructor <;> rfl
+theorem social_protected_scv_present_rejecting_assignment :
+    social_protected_scv_present false false = false := rfl
+
+/- Reviewed on 2026-12-17. The prior presence and return pathway is an alternative protected SCV basis.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_protected_scv_returned (twelveMonthsInPriorTwoYears returnedAfterDate : Bool) : Bool :=
+  (twelveMonthsInPriorTwoYears && returnedAfterDate)
+theorem social_protected_scv_returned_satisfying_assignment :
+    social_protected_scv_returned true true = true := rfl
+theorem social_protected_scv_returned_depends_on_twelveMonthsInPriorTwoYears :
+    (social_protected_scv_returned false true = false) ∧
+      social_protected_scv_returned true true = true := by constructor <;> rfl
+theorem social_protected_scv_returned_depends_on_returnedAfterDate :
+    (social_protected_scv_returned true false = false) ∧
+      social_protected_scv_returned true true = true := by constructor <;> rfl
+theorem social_protected_scv_returned_rejecting_assignment :
+    social_protected_scv_returned false false = false := rfl
+
+/- Reviewed on 2026-12-17. The temporary absence pathway requires all listed conditions and return within the applicable period.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_protected_scv_absent (residingOnDate temporarilyAbsentOnDate scvBeforeAbsence receivingPaymentOnDate returnedWithinApplicablePeriod : Bool) : Bool :=
+  (residingOnDate && temporarilyAbsentOnDate && scvBeforeAbsence && receivingPaymentOnDate && returnedWithinApplicablePeriod)
+theorem social_protected_scv_absent_satisfying_assignment :
+    social_protected_scv_absent true true true true true = true := rfl
+theorem social_protected_scv_absent_depends_on_residingOnDate :
+    (social_protected_scv_absent false true true true true = false) ∧
+      social_protected_scv_absent true true true true true = true := by constructor <;> rfl
+theorem social_protected_scv_absent_depends_on_temporarilyAbsentOnDate :
+    (social_protected_scv_absent true false true true true = false) ∧
+      social_protected_scv_absent true true true true true = true := by constructor <;> rfl
+theorem social_protected_scv_absent_depends_on_scvBeforeAbsence :
+    (social_protected_scv_absent true true false true true = false) ∧
+      social_protected_scv_absent true true true true true = true := by constructor <;> rfl
+theorem social_protected_scv_absent_depends_on_receivingPaymentOnDate :
+    (social_protected_scv_absent true true true false true = false) ∧
+      social_protected_scv_absent true true true true true = true := by constructor <;> rfl
+theorem social_protected_scv_absent_depends_on_returnedWithinApplicablePeriod :
+    (social_protected_scv_absent true true true true false = false) ∧
+      social_protected_scv_absent true true true true true = true := by constructor <;> rfl
+theorem social_protected_scv_absent_rejecting_assignment :
+    social_protected_scv_absent false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person in Australia and residing here may apply on one of the specified grounds.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2E).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_scv_determination_application (residingAustralia inAustralia residedOnDateAndTemporarilyAbsent commencedResidenceWithinThreeMonths : Bool) : Bool :=
+  (residingAustralia && inAustralia && (residedOnDateAndTemporarilyAbsent || commencedResidenceWithinThreeMonths))
+theorem social_scv_determination_application_satisfying_assignment :
+    social_scv_determination_application true true false true = true := rfl
+theorem social_scv_determination_application_depends_on_residingAustralia :
+    (social_scv_determination_application false true false true = false) ∧
+      social_scv_determination_application true true false true = true := by constructor <;> rfl
+theorem social_scv_determination_application_depends_on_inAustralia :
+    (social_scv_determination_application true false false true = false) ∧
+      social_scv_determination_application true true false true = true := by constructor <;> rfl
+theorem social_scv_determination_application_depends_on_residedOnDateAndTemporarilyAbsent :
+    (social_scv_determination_application true true false false = false) ∧
+      social_scv_determination_application true true true false = true := by constructor <;> rfl
+theorem social_scv_determination_application_depends_on_commencedResidenceWithinThreeMonths :
+    (social_scv_determination_application true true false false = false) ∧
+      social_scv_determination_application true true false true = true := by constructor <;> rfl
+theorem social_scv_determination_application_rejecting_assignment :
+    social_scv_determination_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary must determine the application when satisfied of the ground and the applicable historical deadline is met.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2F).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_scv_determination_required (applicationMade secretarySatisfiedGround withinApplicablePeriod : Bool) : Bool :=
+  (applicationMade && secretarySatisfiedGround && withinApplicablePeriod)
+theorem social_scv_determination_required_satisfying_assignment :
+    social_scv_determination_required true true true = true := rfl
+theorem social_scv_determination_required_depends_on_applicationMade :
+    (social_scv_determination_required false true true = false) ∧
+      social_scv_determination_required true true true = true := by constructor <;> rfl
+theorem social_scv_determination_required_depends_on_secretarySatisfiedGround :
+    (social_scv_determination_required true false true = false) ∧
+      social_scv_determination_required true true true = true := by constructor <;> rfl
+theorem social_scv_determination_required_depends_on_withinApplicablePeriod :
+    (social_scv_determination_required true true false = false) ∧
+      social_scv_determination_required true true true = true := by constructor <;> rfl
+theorem social_scv_determination_required_rejecting_assignment :
+    social_scv_determination_required false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary must make the determination for a person protected under subsection (2B).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2G).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7. -/
+def social_scv_determination_required_absence (protectedUnder2B : Bool) : Bool :=
+  protectedUnder2B
+theorem social_scv_determination_required_absence_satisfying_assignment :
+    social_scv_determination_required_absence true = true := rfl
+theorem social_scv_determination_required_absence_depends_on_protectedUnder2B :
+    (social_scv_determination_required_absence false = false) ∧
+      social_scv_determination_required_absence true = true := by constructor <;> rfl
+theorem social_scv_determination_required_absence_rejecting_assignment :
+    social_scv_determination_required_absence false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -1716,5 +1863,89 @@ theorem ssa_dsp_nil_rate_bar_input_assignments_are_distinct : (booleanAssignment
 theorem ssa_dsp_nil_rate_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ssa_dsp_nil_rate_bar_truth_table_true_count : booleanTrueCount ssa_dsp_nil_rate_bar_truth_table = 3 := by decide
 theorem ssa_dsp_nil_rate_bar_truth_table_false_count : booleanFalseCount ssa_dsp_nil_rate_bar_truth_table = 5 := by decide
+
+def social_resident_definition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [residesAustralia, citizen, permanentVisa, protectedScvHolder] =>
+        social_resident_definition residesAustralia citizen permanentVisa protectedScvHolder
+    | _ => false)
+theorem social_resident_definition_truth_table_row_count : social_resident_definition_truth_table.length = 16 := by simp [social_resident_definition_truth_table, booleanAssignments_length]
+theorem social_resident_definition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_resident_definition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_resident_definition_truth_table_true_count : booleanTrueCount social_resident_definition_truth_table = 7 := by decide
+theorem social_resident_definition_truth_table_false_count : booleanFalseCount social_resident_definition_truth_table = 9 := by decide
+
+def social_protected_scv_present_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inAustraliaOnDate, scvOnDate] =>
+        social_protected_scv_present inAustraliaOnDate scvOnDate
+    | _ => false)
+theorem social_protected_scv_present_truth_table_row_count : social_protected_scv_present_truth_table.length = 4 := by simp [social_protected_scv_present_truth_table, booleanAssignments_length]
+theorem social_protected_scv_present_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_protected_scv_present_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_protected_scv_present_truth_table_true_count : booleanTrueCount social_protected_scv_present_truth_table = 1 := by decide
+theorem social_protected_scv_present_truth_table_false_count : booleanFalseCount social_protected_scv_present_truth_table = 3 := by decide
+
+def social_protected_scv_returned_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [twelveMonthsInPriorTwoYears, returnedAfterDate] =>
+        social_protected_scv_returned twelveMonthsInPriorTwoYears returnedAfterDate
+    | _ => false)
+theorem social_protected_scv_returned_truth_table_row_count : social_protected_scv_returned_truth_table.length = 4 := by simp [social_protected_scv_returned_truth_table, booleanAssignments_length]
+theorem social_protected_scv_returned_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_protected_scv_returned_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_protected_scv_returned_truth_table_true_count : booleanTrueCount social_protected_scv_returned_truth_table = 1 := by decide
+theorem social_protected_scv_returned_truth_table_false_count : booleanFalseCount social_protected_scv_returned_truth_table = 3 := by decide
+
+def social_protected_scv_absent_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [residingOnDate, temporarilyAbsentOnDate, scvBeforeAbsence, receivingPaymentOnDate, returnedWithinApplicablePeriod] =>
+        social_protected_scv_absent residingOnDate temporarilyAbsentOnDate scvBeforeAbsence receivingPaymentOnDate returnedWithinApplicablePeriod
+    | _ => false)
+theorem social_protected_scv_absent_truth_table_row_count : social_protected_scv_absent_truth_table.length = 32 := by simp [social_protected_scv_absent_truth_table, booleanAssignments_length]
+theorem social_protected_scv_absent_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_protected_scv_absent_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_protected_scv_absent_truth_table_true_count : booleanTrueCount social_protected_scv_absent_truth_table = 1 := by decide
+theorem social_protected_scv_absent_truth_table_false_count : booleanFalseCount social_protected_scv_absent_truth_table = 31 := by decide
+
+def social_scv_determination_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [residingAustralia, inAustralia, residedOnDateAndTemporarilyAbsent, commencedResidenceWithinThreeMonths] =>
+        social_scv_determination_application residingAustralia inAustralia residedOnDateAndTemporarilyAbsent commencedResidenceWithinThreeMonths
+    | _ => false)
+theorem social_scv_determination_application_truth_table_row_count : social_scv_determination_application_truth_table.length = 16 := by simp [social_scv_determination_application_truth_table, booleanAssignments_length]
+theorem social_scv_determination_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_scv_determination_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_scv_determination_application_truth_table_true_count : booleanTrueCount social_scv_determination_application_truth_table = 3 := by decide
+theorem social_scv_determination_application_truth_table_false_count : booleanFalseCount social_scv_determination_application_truth_table = 13 := by decide
+
+def social_scv_determination_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicationMade, secretarySatisfiedGround, withinApplicablePeriod] =>
+        social_scv_determination_required applicationMade secretarySatisfiedGround withinApplicablePeriod
+    | _ => false)
+theorem social_scv_determination_required_truth_table_row_count : social_scv_determination_required_truth_table.length = 8 := by simp [social_scv_determination_required_truth_table, booleanAssignments_length]
+theorem social_scv_determination_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_scv_determination_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_scv_determination_required_truth_table_true_count : booleanTrueCount social_scv_determination_required_truth_table = 1 := by decide
+theorem social_scv_determination_required_truth_table_false_count : booleanFalseCount social_scv_determination_required_truth_table = 7 := by decide
+
+def social_scv_determination_required_absence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [protectedUnder2B] =>
+        social_scv_determination_required_absence protectedUnder2B
+    | _ => false)
+theorem social_scv_determination_required_absence_truth_table_row_count : social_scv_determination_required_absence_truth_table.length = 2 := by simp [social_scv_determination_required_absence_truth_table, booleanAssignments_length]
+theorem social_scv_determination_required_absence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_scv_determination_required_absence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_scv_determination_required_absence_truth_table_true_count : booleanTrueCount social_scv_determination_required_absence_truth_table = 1 := by decide
+theorem social_scv_determination_required_absence_truth_table_false_count : booleanFalseCount social_scv_determination_required_absence_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

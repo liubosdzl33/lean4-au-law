@@ -1,0 +1,70 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "7.2",
+  "provision_key": "v3:e3a3f2de117206cab9f8e40958ef9edc43cd1e259b46c4aa89cf01a17abac4c0",
+  "provision_sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "7.2": {
+      "start": 0,
+      "end": 331,
+      "sha256": "865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189"
+    },
+    "7.2(1)": {
+      "start": 34,
+      "end": 194,
+      "sha256": "7fc839506d5a9a3ebd47909b9e67709e6f8d69c3c63d794d67a8a90a2409ecf0"
+    },
+    "7.2(2)": {
+      "start": 194,
+      "end": 331,
+      "sha256": "5c85f17fdc0e0ed58080e12f89e42f7da2fe2a52f595b12036afac20a0071645"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_child_responsibility_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ageAtLeastTen",
+        "ageUnderFourteen",
+        "knowsConductWrong"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ageAtLeastTen"
+          },
+          {
+            "var": "ageUnderFourteen"
+          },
+          {
+            "var": "knowsConductWrong"
+          }
+        ]
+      },
+      "review_note": "For a child in this age range, knowledge of wrongfulness is necessary for criminal responsibility. Other elements remain necessary.",
+      "passage_ids": [
+        "7.2(1)"
+      ]
+    },
+    {
+      "id": "code_child_prosecution_burden",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "childKnowledgeInIssue"
+      ],
+      "formula": {
+        "var": "childKnowledgeInIssue"
+      },
+      "review_note": "The prosecution bears the burden of proving the factual question of knowledge of wrongfulness.",
+      "passage_ids": [
+        "7.2(2)"
+      ]
+    }
+  ]
+}

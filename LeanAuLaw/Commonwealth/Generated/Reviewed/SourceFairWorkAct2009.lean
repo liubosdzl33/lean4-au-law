@@ -7688,6 +7688,24 @@ theorem fwa_redundancy_subdivision_excluded_depends_on_prescribed :
 theorem fwa_redundancy_subdivision_excluded_rejecting_assignment :
     fwa_redundancy_subdivision_excluded false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The employee is taken to have the notified full-time or part-time status for the listed purposes on and after the specified day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66K Effect of change.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c. -/
+def fair_work_change_status (noticeUnder66AAC onOrAfterSpecifiedDay : Bool) : Bool :=
+  (noticeUnder66AAC && onOrAfterSpecifiedDay)
+theorem fair_work_change_status_satisfying_assignment :
+    fair_work_change_status true true = true := rfl
+theorem fair_work_change_status_depends_on_noticeUnder66AAC :
+    (fair_work_change_status false true = false) ∧
+      fair_work_change_status true true = true := by constructor <;> rfl
+theorem fair_work_change_status_depends_on_onOrAfterSpecifiedDay :
+    (fair_work_change_status true false = false) ∧
+      fair_work_change_status true true = true := by constructor <;> rfl
+theorem fair_work_change_status_rejecting_assignment :
+    fair_work_change_status false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -12079,5 +12097,17 @@ theorem fwa_redundancy_subdivision_excluded_input_assignments_are_distinct : (bo
 theorem fwa_redundancy_subdivision_excluded_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem fwa_redundancy_subdivision_excluded_truth_table_true_count : booleanTrueCount fwa_redundancy_subdivision_excluded_truth_table = 29 := by decide
 theorem fwa_redundancy_subdivision_excluded_truth_table_false_count : booleanFalseCount fwa_redundancy_subdivision_excluded_truth_table = 3 := by decide
+
+def fair_work_change_status_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeUnder66AAC, onOrAfterSpecifiedDay] =>
+        fair_work_change_status noticeUnder66AAC onOrAfterSpecifiedDay
+    | _ => false)
+theorem fair_work_change_status_truth_table_row_count : fair_work_change_status_truth_table.length = 4 := by simp [fair_work_change_status_truth_table, booleanAssignments_length]
+theorem fair_work_change_status_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_change_status_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_change_status_truth_table_true_count : booleanTrueCount fair_work_change_status_truth_table = 1 := by decide
+theorem fair_work_change_status_truth_table_false_count : booleanFalseCount fair_work_change_status_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

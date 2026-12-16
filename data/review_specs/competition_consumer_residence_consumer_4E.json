@@ -1,0 +1,80 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4E",
+  "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+  "provision_sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4E": {
+      "start": 0,
+      "end": 340,
+      "sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_market_australia",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "marketInAustralia",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketInAustralia"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "review_note": "The Act’s market definition requires an Australian market unless a contrary intention appears.",
+      "passage_ids": [
+        "4E"
+      ]
+    },
+    {
+      "id": "cca_market_substitutes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "marketInAustralia",
+        "contraryIntention",
+        "substitutable",
+        "otherwiseCompetitive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketInAustralia"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "substitutable"
+              },
+              {
+                "var": "otherwiseCompetitive"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A market relating to goods or services includes substitutable or otherwise competitive goods or services.",
+      "passage_ids": [
+        "4E"
+      ]
+    }
+  ]
+}

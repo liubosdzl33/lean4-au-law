@@ -1,9 +1,16 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the fault and tax review
+**Prepared:** 17 December 2026, after the residence and consumer increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Residence and consumer screens
+
+The [new increment](../docs/RESIDENCE_AND_CONSUMER.md) adds 13 checks for
+consumer presumptions, market scope, child knowledge, impairment causation,
+residence, employment status timing and tax interpretation. These checks
+use supplied Boolean findings and do not establish legal completeness.
 
 ## Fault, tax, board limits and cancellation
 

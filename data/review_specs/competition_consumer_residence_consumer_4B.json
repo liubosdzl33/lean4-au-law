@@ -1,0 +1,82 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4B",
+  "provision_key": "v3:828b9a47742d916a4712ffdf10c4d4b9af45604a4300860ec2fe493737bc5507",
+  "provision_sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4B": {
+      "start": 0,
+      "end": 625,
+      "sha256": "ebc5f7450713bc1c20c3cb852bad13bd956ff92a3583f596e0fabe0aed051467"
+    },
+    "4B(1)": {
+      "start": 13,
+      "end": 294,
+      "sha256": "e1d2e7bec131ae9127b7c529801bfe61ce06e0583bfb575e0a4227976685f76a"
+    },
+    "4B(2)": {
+      "start": 294,
+      "end": 625,
+      "sha256": "5b90ece018000fe215819626cd92e4847f124be3e3be149ded556d478874ee42"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_consumer_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "aclSection3Consumer",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aclSection3Consumer"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "review_note": "A person is taken to have acquired as consumer where ACL section 3 would so provide, subject to contrary intention.",
+      "passage_ids": [
+        "4B(1)"
+      ]
+    },
+    {
+      "id": "cca_consumer_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consumerAlleged",
+        "qualifyingProceeding",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerAlleged"
+          },
+          {
+            "var": "qualifyingProceeding"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "review_note": "The consumer allegation is presumed unless the contrary is established in a qualifying proceeding.",
+      "passage_ids": [
+        "4B(2)"
+      ]
+    }
+  ]
+}

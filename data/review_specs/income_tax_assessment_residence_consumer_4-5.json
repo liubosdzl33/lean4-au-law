@@ -1,0 +1,43 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "4-5",
+  "provision_key": "v3:435b87997b4066d5c1705bee386d6263bdc28a84b63349cbf190e34ca79a9951",
+  "provision_sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4-5": {
+      "start": 0,
+      "end": 523,
+      "sha256": "d0e252c4ae98744c6ab66ab599e8592332d1fec38ac879017425c8f90718d45a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_you_general_entities",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "usesYou",
+        "expresslyLimited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesYou"
+          },
+          {
+            "not": {
+              "var": "expresslyLimited"
+            }
+          }
+        ]
+      },
+      "review_note": "The expression you applies to entities generally unless its application is expressly limited.",
+      "passage_ids": [
+        "4-5"
+      ]
+    }
+  ]
+}

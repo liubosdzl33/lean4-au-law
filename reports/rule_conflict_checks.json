@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "755cbd64e1fe637d4d2208f8cc3725c2ab5be4f5b0dba36c3f7e93942cd92546",
+  "scenarios_sha256": "b47868375cd1d7c23990dcd9881f18f6cc06817d9585933c1fd52f2b4d1bcb60",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -5556,6 +5556,265 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "5-15",
           "sha256": "103a23d3678e30f85791952c1bde940f6ce2c62bd5c7ae83dcbec8e3315ecc3d"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-consumer-presumption-rebutted",
+      "interpretation": "A contrary finding defeats the section 4B presumption.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_consumer_presumption",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4B",
+          "sha256": "6ba0f0356290235b0af8156f2c69db9fef540cf388ca029709d8c7619941af36"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-market-australia",
+      "interpretation": "The section 4E market definition is subject to the Australian market requirement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_market_substitutes",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4E",
+          "sha256": "b5c09b299c2a6c74f7e8f06039a007a28172ebdf377d06bea16464deb07505e6"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-market-contrary-intention",
+      "interpretation": "The default market definition yields to contrary intention.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_market_australia",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4E",
+          "sha256": "8c7c12c86387aaa4b8d570163d5c749acbeb25036a5039f88e163397c0ba0f63"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-consumer-contrary-intention",
+      "interpretation": "The consumer deeming rule is subject to contrary intention.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_consumer_deemed",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4B",
+          "sha256": "2dc83672789fc2e84dfd3268d53b559a3a08cf92a8e9ce4c9c56f46ff761e137"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-child-knowledge",
+      "interpretation": "Knowledge of wrongfulness is necessary in the specified age range.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_child_responsibility_necessary",
+          "source_key": "criminal-code-act-1995",
+          "provision": "7.2",
+          "sha256": "212883e7aced13eba0c8cec11652aae78d3f45728fff55ba6cd280c1204030ea"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-impairment-causation",
+      "interpretation": "The mental impairment must cause the specified effect.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_impairment_responsibility",
+          "source_key": "criminal-code-act-1995",
+          "provision": "7.3",
+          "sha256": "31c2188ad49241ede0e9da141b178dc7d83d173528fbe3a6dd777783b59cc4f4"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-impairment-presumption",
+      "interpretation": "Proof on the balance displaces the presumption of absence.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_impairment_presumed_absent",
+          "source_key": "criminal-code-act-1995",
+          "provision": "7.3",
+          "sha256": "eab61a88d3e81fcea2f5e80eb9ea47ce9f87573394fdb3a325f896ac442f05b0"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-impairment-leave",
+      "interpretation": "Prosecution reliance under the provision requires leave.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_impairment_prosecution_leave",
+          "source_key": "criminal-code-act-1995",
+          "provision": "7.3",
+          "sha256": "1c38827148cb295df1b170689eba957d65faca1ddd16b5e3156196bbb6cd3fee"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-residence-required",
+      "interpretation": "The resident definition requires residence in Australia.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_resident_definition",
+          "source_key": "social-security-act-1991",
+          "provision": "7",
+          "sha256": "46cf97ac384b43e79d5b20ff5d1f2010088c15200d76e5100dbed771f3933c8f"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-protected-residence-path",
+      "interpretation": "The protected SCV presence pathway can contribute to resident status if residence also holds.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "present": true,
+          "residesAustralia": true,
+          "scv": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_protected_scv_present",
+          "source_key": "social-security-act-1991",
+          "provision": "7",
+          "sha256": "d75587945c5e0b2f528ff7fbd2e0b846c22368038952d5bede3852267b307d9a"
+        },
+        {
+          "id": "social_resident_definition",
+          "source_key": "social-security-act-1991",
+          "provision": "7",
+          "sha256": "46cf97ac384b43e79d5b20ff5d1f2010088c15200d76e5100dbed771f3933c8f"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-protected-return",
+      "interpretation": "The prior presence pathway also requires return after the specified date.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_protected_scv_returned",
+          "source_key": "social-security-act-1991",
+          "provision": "7",
+          "sha256": "2b24d7c39264c8ca408115560cc3e9e933dd38a141794620d7c4b98aa1c7fcb6"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-status-change-day",
+      "interpretation": "The notified change takes effect on or after the specified day.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_work_change_status",
+          "source_key": "fair-work-act-2009",
+          "provision": "66K",
+          "sha256": "72f84e227dbf43b66d96141c8c4521ff2ac94d7340d5ed3bcf15e7bb192ca27e"
+        }
+      ]
+    },
+    {
+      "id": "residence-consumer-tax-express-limit",
+      "interpretation": "The general entity interpretation yields to express limitation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_you_general_entities",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "4-5",
+          "sha256": "bef050b8283be733ab3c3847890db24499c7eafbc78dc3df2c255b426cb02bc8"
         }
       ]
     }

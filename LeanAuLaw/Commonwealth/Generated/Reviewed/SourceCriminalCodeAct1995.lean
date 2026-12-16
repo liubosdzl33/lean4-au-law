@@ -10729,6 +10729,153 @@ theorem code_default_result_fault_depends_on_result :
 theorem code_default_result_fault_rejecting_assignment :
     code_default_result_fault false false false = false := rfl
 
+/- Reviewed on 2026-12-17. For a child in this age range, knowledge of wrongfulness is necessary for criminal responsibility. Other elements remain necessary.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.2 Children over 10 but under 14 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189. -/
+def code_child_responsibility_necessary (ageAtLeastTen ageUnderFourteen knowsConductWrong : Bool) : Bool :=
+  (ageAtLeastTen && ageUnderFourteen && knowsConductWrong)
+theorem code_child_responsibility_necessary_satisfying_assignment :
+    code_child_responsibility_necessary true true true = true := rfl
+theorem code_child_responsibility_necessary_depends_on_ageAtLeastTen :
+    (code_child_responsibility_necessary false true true = false) ∧
+      code_child_responsibility_necessary true true true = true := by constructor <;> rfl
+theorem code_child_responsibility_necessary_depends_on_ageUnderFourteen :
+    (code_child_responsibility_necessary true false true = false) ∧
+      code_child_responsibility_necessary true true true = true := by constructor <;> rfl
+theorem code_child_responsibility_necessary_depends_on_knowsConductWrong :
+    (code_child_responsibility_necessary true true false = false) ∧
+      code_child_responsibility_necessary true true true = true := by constructor <;> rfl
+theorem code_child_responsibility_necessary_rejecting_assignment :
+    code_child_responsibility_necessary false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The prosecution bears the burden of proving the factual question of knowledge of wrongfulness.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.2 Children over 10 but under 14 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 865a0aa3902b15adae9784ea2597f936f3a4e46916a04ad795d8ca2df2519189. -/
+def code_child_prosecution_burden (childKnowledgeInIssue : Bool) : Bool :=
+  childKnowledgeInIssue
+theorem code_child_prosecution_burden_satisfying_assignment :
+    code_child_prosecution_burden true = true := rfl
+theorem code_child_prosecution_burden_depends_on_childKnowledgeInIssue :
+    (code_child_prosecution_burden false = false) ∧
+      code_child_prosecution_burden true = true := by constructor <;> rfl
+theorem code_child_prosecution_burden_rejecting_assignment :
+    code_child_prosecution_burden false = false := rfl
+
+/- Reviewed on 2026-12-17. Mental impairment causing any specified effect at the time excludes criminal responsibility.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_responsibility (impairmentAtConduct didNotKnowNatureQuality didNotKnowWrong unableControl impairmentCausedEffect : Bool) : Bool :=
+  (impairmentAtConduct && (didNotKnowNatureQuality || didNotKnowWrong || unableControl) && impairmentCausedEffect)
+theorem code_impairment_responsibility_satisfying_assignment :
+    code_impairment_responsibility true false false true true = true := rfl
+theorem code_impairment_responsibility_depends_on_impairmentAtConduct :
+    (code_impairment_responsibility false false false true true = false) ∧
+      code_impairment_responsibility true false false true true = true := by constructor <;> rfl
+theorem code_impairment_responsibility_depends_on_didNotKnowNatureQuality :
+    (code_impairment_responsibility true false false false true = false) ∧
+      code_impairment_responsibility true true false false true = true := by constructor <;> rfl
+theorem code_impairment_responsibility_depends_on_didNotKnowWrong :
+    (code_impairment_responsibility true false false false true = false) ∧
+      code_impairment_responsibility true false true false true = true := by constructor <;> rfl
+theorem code_impairment_responsibility_depends_on_unableControl :
+    (code_impairment_responsibility true false false false true = false) ∧
+      code_impairment_responsibility true false false true true = true := by constructor <;> rfl
+theorem code_impairment_responsibility_depends_on_impairmentCausedEffect :
+    (code_impairment_responsibility true false false true false = false) ∧
+      code_impairment_responsibility true false false true true = true := by constructor <;> rfl
+theorem code_impairment_responsibility_rejecting_assignment :
+    code_impairment_responsibility false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Mental impairment is presumed absent unless proved on the balance of probabilities.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_presumed_absent (impairmentProvedOnBalance : Bool) : Bool :=
+  (!impairmentProvedOnBalance)
+theorem code_impairment_presumed_absent_satisfying_assignment :
+    code_impairment_presumed_absent false = true := rfl
+theorem code_impairment_presumed_absent_depends_on_impairmentProvedOnBalance :
+    (code_impairment_presumed_absent false = true) ∧
+      code_impairment_presumed_absent true = false := by constructor <;> rfl
+theorem code_impairment_presumed_absent_rejecting_assignment :
+    code_impairment_presumed_absent true = false := rfl
+
+/- Reviewed on 2026-12-17. The prosecution requires leave to rely on this section.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_prosecution_leave (prosecutionRelies courtGivesLeave : Bool) : Bool :=
+  (prosecutionRelies && courtGivesLeave)
+theorem code_impairment_prosecution_leave_satisfying_assignment :
+    code_impairment_prosecution_leave true true = true := rfl
+theorem code_impairment_prosecution_leave_depends_on_prosecutionRelies :
+    (code_impairment_prosecution_leave false true = false) ∧
+      code_impairment_prosecution_leave true true = true := by constructor <;> rfl
+theorem code_impairment_prosecution_leave_depends_on_courtGivesLeave :
+    (code_impairment_prosecution_leave true false = false) ∧
+      code_impairment_prosecution_leave true true = true := by constructor <;> rfl
+theorem code_impairment_prosecution_leave_rejecting_assignment :
+    code_impairment_prosecution_leave false false = false := rfl
+
+/- Reviewed on 2026-12-17. The tribunal must return the special verdict if and only if the statutory condition is satisfied.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_special_verdict (tribunalSatisfiedOnlyBecauseImpairment : Bool) : Bool :=
+  tribunalSatisfiedOnlyBecauseImpairment
+theorem code_impairment_special_verdict_satisfying_assignment :
+    code_impairment_special_verdict true = true := rfl
+theorem code_impairment_special_verdict_depends_on_tribunalSatisfiedOnlyBecauseImpairment :
+    (code_impairment_special_verdict false = false) ∧
+      code_impairment_special_verdict true = true := by constructor <;> rfl
+theorem code_impairment_special_verdict_rejecting_assignment :
+    code_impairment_special_verdict false = false := rfl
+
+/- Reviewed on 2026-12-17. Impairment cannot be used to deny voluntariness or a fault element under this provision.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_no_fault_denial (reliesOnImpairment seekingToDenyFaultOrVoluntariness : Bool) : Bool :=
+  (reliesOnImpairment && seekingToDenyFaultOrVoluntariness)
+theorem code_impairment_no_fault_denial_satisfying_assignment :
+    code_impairment_no_fault_denial true true = true := rfl
+theorem code_impairment_no_fault_denial_depends_on_reliesOnImpairment :
+    (code_impairment_no_fault_denial false true = false) ∧
+      code_impairment_no_fault_denial true true = true := by constructor <;> rfl
+theorem code_impairment_no_fault_denial_depends_on_seekingToDenyFaultOrVoluntariness :
+    (code_impairment_no_fault_denial true false = false) ∧
+      code_impairment_no_fault_denial true true = true := by constructor <;> rfl
+theorem code_impairment_no_fault_denial_rejecting_assignment :
+    code_impairment_no_fault_denial false false = false := rfl
+
+/- Reviewed on 2026-12-17. The delusion cannot otherwise be relied on as a defence in the stated circumstances.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.3 — Circumstances in which there is no criminal responsibility / Division 7 — Circumstances involving lack of capacity / section 7.3 Mental impairment / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 5e9cdc9dc5d791914d806e071dd4ee61f5507b2f2e1d699ab3ff6e9de4db566d. -/
+def code_impairment_delusion_limit (tribunalSatisfiedDelusionCausedConduct delusionCausedByImpairment : Bool) : Bool :=
+  (tribunalSatisfiedDelusionCausedConduct && delusionCausedByImpairment)
+theorem code_impairment_delusion_limit_satisfying_assignment :
+    code_impairment_delusion_limit true true = true := rfl
+theorem code_impairment_delusion_limit_depends_on_tribunalSatisfiedDelusionCausedConduct :
+    (code_impairment_delusion_limit false true = false) ∧
+      code_impairment_delusion_limit true true = true := by constructor <;> rfl
+theorem code_impairment_delusion_limit_depends_on_delusionCausedByImpairment :
+    (code_impairment_delusion_limit true false = false) ∧
+      code_impairment_delusion_limit true true = true := by constructor <;> rfl
+theorem code_impairment_delusion_limit_rejecting_assignment :
+    code_impairment_delusion_limit false false = false := rfl
+
 def criminal_code_act_1995_s4_1_physical_element_category_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15972,5 +16119,101 @@ theorem code_default_result_fault_input_assignments_are_distinct : (booleanAssig
 theorem code_default_result_fault_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem code_default_result_fault_truth_table_true_count : booleanTrueCount code_default_result_fault_truth_table = 3 := by decide
 theorem code_default_result_fault_truth_table_false_count : booleanFalseCount code_default_result_fault_truth_table = 5 := by decide
+
+def code_child_responsibility_necessary_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ageAtLeastTen, ageUnderFourteen, knowsConductWrong] =>
+        code_child_responsibility_necessary ageAtLeastTen ageUnderFourteen knowsConductWrong
+    | _ => false)
+theorem code_child_responsibility_necessary_truth_table_row_count : code_child_responsibility_necessary_truth_table.length = 8 := by simp [code_child_responsibility_necessary_truth_table, booleanAssignments_length]
+theorem code_child_responsibility_necessary_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_child_responsibility_necessary_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_child_responsibility_necessary_truth_table_true_count : booleanTrueCount code_child_responsibility_necessary_truth_table = 1 := by decide
+theorem code_child_responsibility_necessary_truth_table_false_count : booleanFalseCount code_child_responsibility_necessary_truth_table = 7 := by decide
+
+def code_child_prosecution_burden_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [childKnowledgeInIssue] =>
+        code_child_prosecution_burden childKnowledgeInIssue
+    | _ => false)
+theorem code_child_prosecution_burden_truth_table_row_count : code_child_prosecution_burden_truth_table.length = 2 := by simp [code_child_prosecution_burden_truth_table, booleanAssignments_length]
+theorem code_child_prosecution_burden_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_child_prosecution_burden_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_child_prosecution_burden_truth_table_true_count : booleanTrueCount code_child_prosecution_burden_truth_table = 1 := by decide
+theorem code_child_prosecution_burden_truth_table_false_count : booleanFalseCount code_child_prosecution_burden_truth_table = 1 := by decide
+
+def code_impairment_responsibility_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [impairmentAtConduct, didNotKnowNatureQuality, didNotKnowWrong, unableControl, impairmentCausedEffect] =>
+        code_impairment_responsibility impairmentAtConduct didNotKnowNatureQuality didNotKnowWrong unableControl impairmentCausedEffect
+    | _ => false)
+theorem code_impairment_responsibility_truth_table_row_count : code_impairment_responsibility_truth_table.length = 32 := by simp [code_impairment_responsibility_truth_table, booleanAssignments_length]
+theorem code_impairment_responsibility_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem code_impairment_responsibility_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem code_impairment_responsibility_truth_table_true_count : booleanTrueCount code_impairment_responsibility_truth_table = 7 := by decide
+theorem code_impairment_responsibility_truth_table_false_count : booleanFalseCount code_impairment_responsibility_truth_table = 25 := by decide
+
+def code_impairment_presumed_absent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [impairmentProvedOnBalance] =>
+        code_impairment_presumed_absent impairmentProvedOnBalance
+    | _ => false)
+theorem code_impairment_presumed_absent_truth_table_row_count : code_impairment_presumed_absent_truth_table.length = 2 := by simp [code_impairment_presumed_absent_truth_table, booleanAssignments_length]
+theorem code_impairment_presumed_absent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_impairment_presumed_absent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_impairment_presumed_absent_truth_table_true_count : booleanTrueCount code_impairment_presumed_absent_truth_table = 1 := by decide
+theorem code_impairment_presumed_absent_truth_table_false_count : booleanFalseCount code_impairment_presumed_absent_truth_table = 1 := by decide
+
+def code_impairment_prosecution_leave_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prosecutionRelies, courtGivesLeave] =>
+        code_impairment_prosecution_leave prosecutionRelies courtGivesLeave
+    | _ => false)
+theorem code_impairment_prosecution_leave_truth_table_row_count : code_impairment_prosecution_leave_truth_table.length = 4 := by simp [code_impairment_prosecution_leave_truth_table, booleanAssignments_length]
+theorem code_impairment_prosecution_leave_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_impairment_prosecution_leave_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_impairment_prosecution_leave_truth_table_true_count : booleanTrueCount code_impairment_prosecution_leave_truth_table = 1 := by decide
+theorem code_impairment_prosecution_leave_truth_table_false_count : booleanFalseCount code_impairment_prosecution_leave_truth_table = 3 := by decide
+
+def code_impairment_special_verdict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [tribunalSatisfiedOnlyBecauseImpairment] =>
+        code_impairment_special_verdict tribunalSatisfiedOnlyBecauseImpairment
+    | _ => false)
+theorem code_impairment_special_verdict_truth_table_row_count : code_impairment_special_verdict_truth_table.length = 2 := by simp [code_impairment_special_verdict_truth_table, booleanAssignments_length]
+theorem code_impairment_special_verdict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_impairment_special_verdict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_impairment_special_verdict_truth_table_true_count : booleanTrueCount code_impairment_special_verdict_truth_table = 1 := by decide
+theorem code_impairment_special_verdict_truth_table_false_count : booleanFalseCount code_impairment_special_verdict_truth_table = 1 := by decide
+
+def code_impairment_no_fault_denial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reliesOnImpairment, seekingToDenyFaultOrVoluntariness] =>
+        code_impairment_no_fault_denial reliesOnImpairment seekingToDenyFaultOrVoluntariness
+    | _ => false)
+theorem code_impairment_no_fault_denial_truth_table_row_count : code_impairment_no_fault_denial_truth_table.length = 4 := by simp [code_impairment_no_fault_denial_truth_table, booleanAssignments_length]
+theorem code_impairment_no_fault_denial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_impairment_no_fault_denial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_impairment_no_fault_denial_truth_table_true_count : booleanTrueCount code_impairment_no_fault_denial_truth_table = 1 := by decide
+theorem code_impairment_no_fault_denial_truth_table_false_count : booleanFalseCount code_impairment_no_fault_denial_truth_table = 3 := by decide
+
+def code_impairment_delusion_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tribunalSatisfiedDelusionCausedConduct, delusionCausedByImpairment] =>
+        code_impairment_delusion_limit tribunalSatisfiedDelusionCausedConduct delusionCausedByImpairment
+    | _ => false)
+theorem code_impairment_delusion_limit_truth_table_row_count : code_impairment_delusion_limit_truth_table.length = 4 := by simp [code_impairment_delusion_limit_truth_table, booleanAssignments_length]
+theorem code_impairment_delusion_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_impairment_delusion_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_impairment_delusion_limit_truth_table_true_count : booleanTrueCount code_impairment_delusion_limit_truth_table = 1 := by decide
+theorem code_impairment_delusion_limit_truth_table_false_count : booleanFalseCount code_impairment_delusion_limit_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

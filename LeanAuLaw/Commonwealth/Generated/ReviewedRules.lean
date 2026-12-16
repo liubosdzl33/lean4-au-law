@@ -24393,6 +24393,339 @@ theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days_equals_7 
 def ndis_act_s73p_subsection_7_decision_notice_deadline_days : Nat := 28
 theorem ndis_act_s73p_subsection_7_decision_notice_deadline_days_equals_28 : ndis_act_s73p_subsection_7_decision_notice_deadline_days = 28 := rfl
 
+/- Reviewed on 2026-12-16. Models s 74(1): for an Act-required or permitted thing in relation to a child, the actor is a person (or joint persons) with parental responsibility, or a person determined in writing by the CEO after the CEO is satisfied the parental-responsibility route is not appropriate. Parental-responsibility and appropriateness facts remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_1_child_actor_authority (act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child thing_is_done_by_person_with_parental_responsibility ceo_is_satisfied_parental_responsibility_route_is_not_appropriate thing_is_done_by_person_determined_in_writing_by_ceo : Bool) : Bool :=
+  ((!act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child) || (thing_is_done_by_person_with_parental_responsibility || (ceo_is_satisfied_parental_responsibility_route_is_not_appropriate && thing_is_done_by_person_determined_in_writing_by_ceo)))
+theorem ndis_act_s74_subsection_1_child_actor_authority_satisfying_assignment :
+    ndis_act_s74_subsection_1_child_actor_authority false false false false = true := rfl
+theorem ndis_act_s74_subsection_1_child_actor_authority_depends_on_act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child :
+    (ndis_act_s74_subsection_1_child_actor_authority false false false false = true) ∧
+      ndis_act_s74_subsection_1_child_actor_authority true false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1_child_actor_authority_depends_on_thing_is_done_by_person_with_parental_responsibility :
+    (ndis_act_s74_subsection_1_child_actor_authority true false false false = false) ∧
+      ndis_act_s74_subsection_1_child_actor_authority true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1_child_actor_authority_depends_on_ceo_is_satisfied_parental_responsibility_route_is_not_appropriate :
+    (ndis_act_s74_subsection_1_child_actor_authority true false false true = false) ∧
+      ndis_act_s74_subsection_1_child_actor_authority true false true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1_child_actor_authority_depends_on_thing_is_done_by_person_determined_in_writing_by_ceo :
+    (ndis_act_s74_subsection_1_child_actor_authority true false true false = false) ∧
+      ndis_act_s74_subsection_1_child_actor_authority true false true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1_child_actor_authority_rejecting_assignment :
+    ndis_act_s74_subsection_1_child_actor_authority true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(1A): written agreement is a precondition to a s 74(1)(b) determination only where a State or Territory Minister or Department head has parental responsibility. The source proposal generalized this consent condition; this rule keeps its statutory trigger.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_1a_state_authority_written_agreement (ceo_makes_subsection_1b_determination state_or_territory_minister_or_department_head_has_parental_responsibility minister_or_department_head_agrees_in_writing_to_determination : Bool) : Bool :=
+  ((!ceo_makes_subsection_1b_determination) || ((!state_or_territory_minister_or_department_head_has_parental_responsibility) || minister_or_department_head_agrees_in_writing_to_determination))
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_satisfying_assignment :
+    ndis_act_s74_subsection_1a_state_authority_written_agreement false false false = true := rfl
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_depends_on_ceo_makes_subsection_1b_determination :
+    (ndis_act_s74_subsection_1a_state_authority_written_agreement false true false = true) ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement true true false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_depends_on_state_or_territory_minister_or_department_head_has_parental_responsibility :
+    (ndis_act_s74_subsection_1a_state_authority_written_agreement true false false = true) ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement true true false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_depends_on_minister_or_department_head_agrees_in_writing_to_determination :
+    (ndis_act_s74_subsection_1a_state_authority_written_agreement true true false = false) ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_rejecting_assignment :
+    ndis_act_s74_subsection_1a_state_authority_written_agreement true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(2): a plan-management request for a child participant is made by a person in s 74(1) and selects one of the three statutory management routes. The nominated-provider route is expressly the registered-provider route in paragraph (b); agency-specified recipients remain classified as inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_2_child_plan_management_request_routes (plan_management_request_is_made_for_participant participant_is_a_child requester_is_person_mentioned_in_subsection_1 request_is_for_person_to_manage_plan_wholly_or_to_requested_extent request_is_for_nominated_registered_plan_management_provider request_is_for_agency_or_person_specified_by_agency : Bool) : Bool :=
+  ((!plan_management_request_is_made_for_participant) || (participant_is_a_child && requester_is_person_mentioned_in_subsection_1 && (request_is_for_person_to_manage_plan_wholly_or_to_requested_extent || request_is_for_nominated_registered_plan_management_provider || request_is_for_agency_or_person_specified_by_agency)))
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_satisfying_assignment :
+    ndis_act_s74_subsection_2_child_plan_management_request_routes false false false false false false = true := rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_plan_management_request_is_made_for_participant :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes false false false false false false = true) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_participant_is_a_child :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes true false true false false true = false) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_requester_is_person_mentioned_in_subsection_1 :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes true true false false false true = false) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_request_is_for_person_to_manage_plan_wholly_or_to_requested_extent :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false false = false) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_request_is_for_nominated_registered_plan_management_provider :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false false = false) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_depends_on_request_is_for_agency_or_person_specified_by_agency :
+    (ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false false = false) ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_rejecting_assignment :
+    ndis_act_s74_subsection_2_child_plan_management_request_routes true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the default in s 74(3): the plan statement gives effect to a valid request unless the identified s 74(3A), (4), (4A), or (5) exception applies. The scope of an exception is limited to the affected funding or child as stated in the Act.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_3_request_effect_subject_to_exceptions (valid_child_plan_management_request_exists subsection_3a_decision_affects_requested_funding subsection_4_restriction_applies_to_requested_funding subsection_4a_restriction_applies_to_requested_funding subsection_5_determination_disapplies_subsections_1_and_2 plan_statement_gives_effect_to_request : Bool) : Bool :=
+  ((!valid_child_plan_management_request_exists) || subsection_3a_decision_affects_requested_funding || subsection_4_restriction_applies_to_requested_funding || subsection_4a_restriction_applies_to_requested_funding || subsection_5_determination_disapplies_subsections_1_and_2 || plan_statement_gives_effect_to_request)
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_satisfying_assignment :
+    ndis_act_s74_subsection_3_request_effect_subject_to_exceptions false false false false false false = true := rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_valid_child_plan_management_request_exists :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions false false false false false false = true) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_subsection_3a_decision_affects_requested_funding :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_subsection_4_restriction_applies_to_requested_funding :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false true false false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_subsection_4a_restriction_applies_to_requested_funding :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_subsection_5_determination_disapplies_subsections_1_and_2 :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false true false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_depends_on_plan_statement_gives_effect_to_request :
+    (ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false) ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_rejecting_assignment :
+    ndis_act_s74_subsection_3_request_effect_subject_to_exceptions true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(3A): the special decision is available only for a new framework plan, when the CEO is satisfied a s 74(3C) circumstance exists, for a s 74(3B) person, and for a particular proportion of flexible funding or funding for a particular stated support or class. Whether a plan is new framework and the decision scope are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate (ceo_makes_subsection_3a_special_management_decision plan_is_new_framework_plan ceo_is_satisfied_subsection_3c_circumstance_exists decision_targets_person_eligible_under_subsection_3b decision_specifies_proportion_of_flexible_funding_or_stated_support_funding : Bool) : Bool :=
+  ((!ceo_makes_subsection_3a_special_management_decision) || (plan_is_new_framework_plan && ceo_is_satisfied_subsection_3c_circumstance_exists && decision_targets_person_eligible_under_subsection_3b && decision_specifies_proportion_of_flexible_funding_or_stated_support_funding))
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_satisfying_assignment :
+    ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate false false false false false = true := rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_depends_on_ceo_makes_subsection_3a_special_management_decision :
+    (ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate false false false false false = true) ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_depends_on_plan_is_new_framework_plan :
+    (ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true false true true true = false) ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_depends_on_ceo_is_satisfied_subsection_3c_circumstance_exists :
+    (ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true false true true = false) ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_depends_on_decision_targets_person_eligible_under_subsection_3b :
+    (ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true false true = false) ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_depends_on_decision_specifies_proportion_of_flexible_funding_or_stated_support_funding :
+    (ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true true false = false) ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_rejecting_assignment :
+    ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(3B): an eligible management person is the Agency, the s 74(1) person who requested self-management under s 74(2)(a), or a registered plan-management provider nominated by that person under s 74(2)(b). The note to s 74(3A) permits multiple decisions where more than one person qualifies; this rule imposes no exclusivity.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_3b_special_decision_eligible_persons (special_management_decision_targets_a_person target_is_the_agency target_is_the_person_who_made_subsection_2a_request target_person_made_request_for_self_management_under_subsection_2a target_is_registered_plan_management_provider person_who_made_subsection_1_request_nominated_target_under_subsection_2b : Bool) : Bool :=
+  ((!special_management_decision_targets_a_person) || (target_is_the_agency || (target_is_the_person_who_made_subsection_2a_request && target_person_made_request_for_self_management_under_subsection_2a) || (target_is_registered_plan_management_provider && person_who_made_subsection_1_request_nominated_target_under_subsection_2b)))
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_satisfying_assignment :
+    ndis_act_s74_subsection_3b_special_decision_eligible_persons false false false false false false = true := rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_special_management_decision_targets_a_person :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons false false false false false false = true) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_target_is_the_agency :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false false false = false) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_target_is_the_person_who_made_subsection_2a_request :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false true false false = false) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_target_person_made_request_for_self_management_under_subsection_2a :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons true false true false false false = false) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_target_is_registered_plan_management_provider :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false false true = false) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_depends_on_person_who_made_subsection_1_request_nominated_target_under_subsection_2b :
+    (ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false true false = false) ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_rejecting_assignment :
+    ndis_act_s74_subsection_3b_special_decision_eligible_persons true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(3C): CEO satisfaction that a listed circumstance exists is supported by likely physical, mental or financial harm if no decision is made; failure to comply with s 46 for this or a previous plan; or a prescribed circumstance. Harm, s 46 compliance, and prescribed rules remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_3c_special_decision_circumstances (ceo_is_satisfied_a_subsection_3c_circumstance_exists participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision section_46_acquittal_not_complied_with_for_this_or_previous_plan a_circumstance_is_prescribed_for_subsection_3c : Bool) : Bool :=
+  ((!ceo_is_satisfied_a_subsection_3c_circumstance_exists) || (participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision || section_46_acquittal_not_complied_with_for_this_or_previous_plan || a_circumstance_is_prescribed_for_subsection_3c))
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_satisfying_assignment :
+    ndis_act_s74_subsection_3c_special_decision_circumstances false false false false = true := rfl
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_depends_on_ceo_is_satisfied_a_subsection_3c_circumstance_exists :
+    (ndis_act_s74_subsection_3c_special_decision_circumstances false false false false = true) ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances true false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_depends_on_participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision :
+    (ndis_act_s74_subsection_3c_special_decision_circumstances true false false false = false) ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_depends_on_section_46_acquittal_not_complied_with_for_this_or_previous_plan :
+    (ndis_act_s74_subsection_3c_special_decision_circumstances true false false false = false) ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances true false true false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_depends_on_a_circumstance_is_prescribed_for_subsection_3c :
+    (ndis_act_s74_subsection_3c_special_decision_circumstances true false false false = false) ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances true false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_rejecting_assignment :
+    ndis_act_s74_subsection_3c_special_decision_circumstances true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(3A)(b) subject to s 74(3D): the statement gives effect to the CEO decision except to the extent s 74(4) or (4A) applies to the funding. The restriction is extent-specific.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_3d_special_decision_effect_exceptions (subsection_3a_decision_requires_effect_for_funding subsection_4_restriction_applies_to_that_funding_extent subsection_4a_restriction_applies_to_that_funding_extent plan_statement_gives_effect_to_subsection_3a_decision : Bool) : Bool :=
+  ((!subsection_3a_decision_requires_effect_for_funding) || subsection_4_restriction_applies_to_that_funding_extent || subsection_4a_restriction_applies_to_that_funding_extent || plan_statement_gives_effect_to_subsection_3a_decision)
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_satisfying_assignment :
+    ndis_act_s74_subsection_3d_special_decision_effect_exceptions false false false false = true := rfl
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_depends_on_subsection_3a_decision_requires_effect_for_funding :
+    (ndis_act_s74_subsection_3d_special_decision_effect_exceptions false false false false = true) ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_depends_on_subsection_4_restriction_applies_to_that_funding_extent :
+    (ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false false = false) ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions true true false false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_depends_on_subsection_4a_restriction_applies_to_that_funding_extent :
+    (ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false false = false) ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false true false = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_depends_on_plan_statement_gives_effect_to_subsection_3a_decision :
+    (ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false false = false) ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_rejecting_assignment :
+    ndis_act_s74_subsection_3d_special_decision_effect_exceptions true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(4)(a): if the s 74(2)(a) person is insolvent under administration, the plan must not provide for that person to manage funding to any extent.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_4a_insolvent_self_management_prohibition (person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration plan_statement_assigns_any_funding_management_to_that_person : Bool) : Bool :=
+  (!(person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration && plan_statement_assigns_any_funding_management_to_that_person))
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_satisfying_assignment :
+    ndis_act_s74_subsection_4a_insolvent_self_management_prohibition false false = true := rfl
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_depends_on_person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration :
+    (ndis_act_s74_subsection_4a_insolvent_self_management_prohibition false true = true) ∧
+      ndis_act_s74_subsection_4a_insolvent_self_management_prohibition true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_depends_on_plan_statement_assigns_any_funding_management_to_that_person :
+    (ndis_act_s74_subsection_4a_insolvent_self_management_prohibition true false = true) ∧
+      ndis_act_s74_subsection_4a_insolvent_self_management_prohibition true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_rejecting_assignment :
+    ndis_act_s74_subsection_4a_insolvent_self_management_prohibition true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(4)(b): at a particular extent, the plan cannot assign the s 74(2)(a) person funding management if the CEO is satisfied of any listed unreasonable-risk, Rules-prohibited-matters, or s 46 non-compliance ground. The Rules and the CEO assessments remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_4b_extent_based_self_management_restrictions (plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent : Bool) : Bool :=
+  (!(plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent && (ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk || ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters || ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent)))
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_satisfying_assignment :
+    ndis_act_s74_subsection_4b_extent_based_self_management_restrictions false false false false = true := rfl
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_depends_on_plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent :
+    (ndis_act_s74_subsection_4b_extent_based_self_management_restrictions false false false true = true) ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_depends_on_ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk :
+    (ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false false = true) ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true true false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_depends_on_ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters :
+    (ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false false = true) ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false true false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_depends_on_ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent :
+    (ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false false = true) ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_rejecting_assignment :
+    ndis_act_s74_subsection_4b_extent_based_self_management_restrictions true false false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(4A): when a s 74(2)(b) request nominates a registered provider, the plan must not assign funding management to that provider to a particular extent if the CEO is satisfied that doing so would present an unreasonable risk to the participant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_4a_nominated_provider_risk_restriction (subsection_2b_request_nominates_registered_plan_management_provider ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk plan_statement_assigns_funding_to_nominated_provider_at_that_extent : Bool) : Bool :=
+  (!(subsection_2b_request_nominates_registered_plan_management_provider && ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk && plan_statement_assigns_funding_to_nominated_provider_at_that_extent))
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_satisfying_assignment :
+    ndis_act_s74_subsection_4a_nominated_provider_risk_restriction false false false = true := rfl
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_depends_on_subsection_2b_request_nominates_registered_plan_management_provider :
+    (ndis_act_s74_subsection_4a_nominated_provider_risk_restriction false true true = true) ∧
+      ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_depends_on_ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk :
+    (ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true false true = true) ∧
+      ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_depends_on_plan_statement_assigns_funding_to_nominated_provider_at_that_extent :
+    (ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true true false = true) ∧
+      ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_rejecting_assignment :
+    ndis_act_s74_subsection_4a_nominated_provider_risk_restriction true true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(5): for a child participant, the CEO may determine that subsections (1) and (2) do not apply only when satisfied that the child can make decisions and that disapplication is appropriate in the circumstances.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_5_child_independent_decision_gate (ceo_determines_subsections_1_and_2_do_not_apply_to_child participant_is_a_child ceo_is_satisfied_child_is_capable_of_making_decisions ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply : Bool) : Bool :=
+  ((!ceo_determines_subsections_1_and_2_do_not_apply_to_child) || (participant_is_a_child && ceo_is_satisfied_child_is_capable_of_making_decisions && ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply))
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_satisfying_assignment :
+    ndis_act_s74_subsection_5_child_independent_decision_gate false false false false = true := rfl
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_depends_on_ceo_determines_subsections_1_and_2_do_not_apply_to_child :
+    (ndis_act_s74_subsection_5_child_independent_decision_gate false false false false = true) ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate true false false false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_depends_on_participant_is_a_child :
+    (ndis_act_s74_subsection_5_child_independent_decision_gate true false true true = false) ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_depends_on_ceo_is_satisfied_child_is_capable_of_making_decisions :
+    (ndis_act_s74_subsection_5_child_independent_decision_gate true true false true = false) ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_depends_on_ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply :
+    (ndis_act_s74_subsection_5_child_independent_decision_gate true true true false = false) ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate true true true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_rejecting_assignment :
+    ndis_act_s74_subsection_5_child_independent_decision_gate true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 74(7): a determination under paragraph (5)(c) is not a legislative instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_7_determination_not_legislative_instrument (determination_is_made_under_subsection_5c determination_is_a_legislative_instrument : Bool) : Bool :=
+  ((!determination_is_made_under_subsection_5c) || (!determination_is_a_legislative_instrument))
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_satisfying_assignment :
+    ndis_act_s74_subsection_7_determination_not_legislative_instrument false false = true := rfl
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_depends_on_determination_is_made_under_subsection_5c :
+    (ndis_act_s74_subsection_7_determination_not_legislative_instrument false true = true) ∧
+      ndis_act_s74_subsection_7_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_depends_on_determination_is_a_legislative_instrument :
+    (ndis_act_s74_subsection_7_determination_not_legislative_instrument true false = true) ∧
+      ndis_act_s74_subsection_7_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_rejecting_assignment :
+    ndis_act_s74_subsection_7_determination_not_legislative_instrument true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the purpose scope of s 74(6): Rules made under this subsection are for determining matters for the purposes of s 74. The subsection gives non-exhaustive examples: CEO requirements, methods or criteria, and matters the CEO may, must or must not consider. This scope predicate does not encode the contents or validity of any particular Rule.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f. -/
+def ndis_act_s74_subsection_6_rules_making_purpose_scope (rules_are_made_under_s74_subsection_6 rules_provision_is_for_determining_a_matter_for_s74 : Bool) : Bool :=
+  ((!rules_are_made_under_s74_subsection_6) || rules_provision_is_for_determining_a_matter_for_s74)
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_satisfying_assignment :
+    ndis_act_s74_subsection_6_rules_making_purpose_scope false false = true := rfl
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_depends_on_rules_are_made_under_s74_subsection_6 :
+    (ndis_act_s74_subsection_6_rules_making_purpose_scope false false = true) ∧
+      ndis_act_s74_subsection_6_rules_making_purpose_scope true false = false := by constructor <;> rfl
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_depends_on_rules_provision_is_for_determining_a_matter_for_s74 :
+    (ndis_act_s74_subsection_6_rules_making_purpose_scope true false = false) ∧
+      ndis_act_s74_subsection_6_rules_making_purpose_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_rejecting_assignment :
+    ndis_act_s74_subsection_6_rules_making_purpose_scope true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -36340,6 +36673,174 @@ theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_input_assign
 theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table = 7 := by decide
 theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_1_child_actor_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child, thing_is_done_by_person_with_parental_responsibility, ceo_is_satisfied_parental_responsibility_route_is_not_appropriate, thing_is_done_by_person_determined_in_writing_by_ceo] =>
+        ndis_act_s74_subsection_1_child_actor_authority act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child thing_is_done_by_person_with_parental_responsibility ceo_is_satisfied_parental_responsibility_route_is_not_appropriate thing_is_done_by_person_determined_in_writing_by_ceo
+    | _ => false)
+theorem ndis_act_s74_subsection_1_child_actor_authority_truth_table_row_count : ndis_act_s74_subsection_1_child_actor_authority_truth_table.length = 16 := by simp [ndis_act_s74_subsection_1_child_actor_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_1_child_actor_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s74_subsection_1_child_actor_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s74_subsection_1_child_actor_authority_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_1_child_actor_authority_truth_table = 13 := by decide
+theorem ndis_act_s74_subsection_1_child_actor_authority_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_1_child_actor_authority_truth_table = 3 := by decide
+
+def ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_subsection_1b_determination, state_or_territory_minister_or_department_head_has_parental_responsibility, minister_or_department_head_agrees_in_writing_to_determination] =>
+        ndis_act_s74_subsection_1a_state_authority_written_agreement ceo_makes_subsection_1b_determination state_or_territory_minister_or_department_head_has_parental_responsibility minister_or_department_head_agrees_in_writing_to_determination
+    | _ => false)
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table_row_count : ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table.length = 8 := by simp [ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table = 7 := by decide
+theorem ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_1a_state_authority_written_agreement_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [plan_management_request_is_made_for_participant, participant_is_a_child, requester_is_person_mentioned_in_subsection_1, request_is_for_person_to_manage_plan_wholly_or_to_requested_extent, request_is_for_nominated_registered_plan_management_provider, request_is_for_agency_or_person_specified_by_agency] =>
+        ndis_act_s74_subsection_2_child_plan_management_request_routes plan_management_request_is_made_for_participant participant_is_a_child requester_is_person_mentioned_in_subsection_1 request_is_for_person_to_manage_plan_wholly_or_to_requested_extent request_is_for_nominated_registered_plan_management_provider request_is_for_agency_or_person_specified_by_agency
+    | _ => false)
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table_row_count : ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table.length = 64 := by simp [ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table = 39 := by decide
+theorem ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_2_child_plan_management_request_routes_truth_table = 25 := by decide
+
+def ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [valid_child_plan_management_request_exists, subsection_3a_decision_affects_requested_funding, subsection_4_restriction_applies_to_requested_funding, subsection_4a_restriction_applies_to_requested_funding, subsection_5_determination_disapplies_subsections_1_and_2, plan_statement_gives_effect_to_request] =>
+        ndis_act_s74_subsection_3_request_effect_subject_to_exceptions valid_child_plan_management_request_exists subsection_3a_decision_affects_requested_funding subsection_4_restriction_applies_to_requested_funding subsection_4a_restriction_applies_to_requested_funding subsection_5_determination_disapplies_subsections_1_and_2 plan_statement_gives_effect_to_request
+    | _ => false)
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table_row_count : ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table.length = 64 := by simp [ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table = 63 := by decide
+theorem ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_3_request_effect_subject_to_exceptions_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_subsection_3a_special_management_decision, plan_is_new_framework_plan, ceo_is_satisfied_subsection_3c_circumstance_exists, decision_targets_person_eligible_under_subsection_3b, decision_specifies_proportion_of_flexible_funding_or_stated_support_funding] =>
+        ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate ceo_makes_subsection_3a_special_management_decision plan_is_new_framework_plan ceo_is_satisfied_subsection_3c_circumstance_exists decision_targets_person_eligible_under_subsection_3b decision_specifies_proportion_of_flexible_funding_or_stated_support_funding
+    | _ => false)
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table_row_count : ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table.length = 32 := by simp [ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table = 17 := by decide
+theorem ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate_truth_table = 15 := by decide
+
+def ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [special_management_decision_targets_a_person, target_is_the_agency, target_is_the_person_who_made_subsection_2a_request, target_person_made_request_for_self_management_under_subsection_2a, target_is_registered_plan_management_provider, person_who_made_subsection_1_request_nominated_target_under_subsection_2b] =>
+        ndis_act_s74_subsection_3b_special_decision_eligible_persons special_management_decision_targets_a_person target_is_the_agency target_is_the_person_who_made_subsection_2a_request target_person_made_request_for_self_management_under_subsection_2a target_is_registered_plan_management_provider person_who_made_subsection_1_request_nominated_target_under_subsection_2b
+    | _ => false)
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table_row_count : ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table.length = 64 := by simp [ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table = 55 := by decide
+theorem ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_3b_special_decision_eligible_persons_truth_table = 9 := by decide
+
+def ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_is_satisfied_a_subsection_3c_circumstance_exists, participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision, section_46_acquittal_not_complied_with_for_this_or_previous_plan, a_circumstance_is_prescribed_for_subsection_3c] =>
+        ndis_act_s74_subsection_3c_special_decision_circumstances ceo_is_satisfied_a_subsection_3c_circumstance_exists participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision section_46_acquittal_not_complied_with_for_this_or_previous_plan a_circumstance_is_prescribed_for_subsection_3c
+    | _ => false)
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table_row_count : ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table.length = 16 := by simp [ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table = 15 := by decide
+theorem ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_3c_special_decision_circumstances_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [subsection_3a_decision_requires_effect_for_funding, subsection_4_restriction_applies_to_that_funding_extent, subsection_4a_restriction_applies_to_that_funding_extent, plan_statement_gives_effect_to_subsection_3a_decision] =>
+        ndis_act_s74_subsection_3d_special_decision_effect_exceptions subsection_3a_decision_requires_effect_for_funding subsection_4_restriction_applies_to_that_funding_extent subsection_4a_restriction_applies_to_that_funding_extent plan_statement_gives_effect_to_subsection_3a_decision
+    | _ => false)
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table_row_count : ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table.length = 16 := by simp [ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table = 15 := by decide
+theorem ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_3d_special_decision_effect_exceptions_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration, plan_statement_assigns_any_funding_management_to_that_person] =>
+        ndis_act_s74_subsection_4a_insolvent_self_management_prohibition person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration plan_statement_assigns_any_funding_management_to_that_person
+    | _ => false)
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table_row_count : ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table.length = 4 := by simp [ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table = 3 := by decide
+theorem ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_4a_insolvent_self_management_prohibition_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent, ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk, ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters, ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent] =>
+        ndis_act_s74_subsection_4b_extent_based_self_management_restrictions plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent
+    | _ => false)
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table_row_count : ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table.length = 16 := by simp [ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table = 9 := by decide
+theorem ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_4b_extent_based_self_management_restrictions_truth_table = 7 := by decide
+
+def ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection_2b_request_nominates_registered_plan_management_provider, ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk, plan_statement_assigns_funding_to_nominated_provider_at_that_extent] =>
+        ndis_act_s74_subsection_4a_nominated_provider_risk_restriction subsection_2b_request_nominates_registered_plan_management_provider ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk plan_statement_assigns_funding_to_nominated_provider_at_that_extent
+    | _ => false)
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table_row_count : ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table.length = 8 := by simp [ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table = 7 := by decide
+theorem ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_4a_nominated_provider_risk_restriction_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_determines_subsections_1_and_2_do_not_apply_to_child, participant_is_a_child, ceo_is_satisfied_child_is_capable_of_making_decisions, ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply] =>
+        ndis_act_s74_subsection_5_child_independent_decision_gate ceo_determines_subsections_1_and_2_do_not_apply_to_child participant_is_a_child ceo_is_satisfied_child_is_capable_of_making_decisions ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply
+    | _ => false)
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table_row_count : ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table.length = 16 := by simp [ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table = 9 := by decide
+theorem ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_5_child_independent_decision_gate_truth_table = 7 := by decide
+
+def ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determination_is_made_under_subsection_5c, determination_is_a_legislative_instrument] =>
+        ndis_act_s74_subsection_7_determination_not_legislative_instrument determination_is_made_under_subsection_5c determination_is_a_legislative_instrument
+    | _ => false)
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table_row_count : ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table.length = 4 := by simp [ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table = 3 := by decide
+theorem ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_7_determination_not_legislative_instrument_truth_table = 1 := by decide
+
+def ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rules_are_made_under_s74_subsection_6, rules_provision_is_for_determining_a_matter_for_s74] =>
+        ndis_act_s74_subsection_6_rules_making_purpose_scope rules_are_made_under_s74_subsection_6 rules_provision_is_for_determining_a_matter_for_s74
+    | _ => false)
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table_row_count : ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table.length = 4 := by simp [ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table = 3 := by decide
+theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

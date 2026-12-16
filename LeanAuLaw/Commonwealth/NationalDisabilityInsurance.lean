@@ -1896,6 +1896,90 @@ theorem section_73p_revocation_routes_and_procedural_safeguards :
       ndis_act_s73p_subsection_7_decision_notice_deadline_days = 28 := by
   decide
 
+theorem section_74_child_representation_and_plan_management_routes :
+    ndis_act_s74_subsection_1_child_actor_authority
+      true true false false = true ∧
+      ndis_act_s74_subsection_1_child_actor_authority
+        true false true true = true ∧
+      ndis_act_s74_subsection_1_child_actor_authority
+        true false false true = false ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement
+        true false false = true ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement
+        true true false = false ∧
+      ndis_act_s74_subsection_1a_state_authority_written_agreement
+        true true true = true ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes
+        true true
+        (ndis_act_s74_subsection_1_child_actor_authority true true false false)
+        true false false = true ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes
+        true true false true false false = false ∧
+      ndis_act_s74_subsection_2_child_plan_management_request_routes
+        true false true true false false = false ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true false false true
+        (ndis_act_s74_subsection_2_child_plan_management_request_routes
+          true true
+          (ndis_act_s74_subsection_1_child_actor_authority true true false false)
+          true false false) = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true false false true false = false ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions
+        true false false false false false = false ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances
+        true true false false = true ∧
+      ndis_act_s74_subsection_3c_special_decision_circumstances
+        true false false false = false ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons
+        true false true true false false = true ∧
+      ndis_act_s74_subsection_3b_special_decision_eligible_persons
+        true false false false false false = false ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate
+        true true
+        (ndis_act_s74_subsection_3c_special_decision_circumstances
+          true true false false)
+        (ndis_act_s74_subsection_3b_special_decision_eligible_persons
+          true false true true false false)
+        true = true ∧
+      ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate
+        true false true true true = false ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions
+        true false false false = false ∧
+      ndis_act_s74_subsection_3d_special_decision_effect_exceptions
+        true true false false = true ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions
+        true true false false false false = true ∧
+      ndis_act_s74_subsection_4a_insolvent_self_management_prohibition
+        true true = false ∧
+      ndis_act_s74_subsection_4a_insolvent_self_management_prohibition
+        false true = true ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions
+        true true false false = false ∧
+      ndis_act_s74_subsection_4b_extent_based_self_management_restrictions
+        true false false false = true ∧
+      ndis_act_s74_subsection_4a_nominated_provider_risk_restriction
+        true true true = false ∧
+      ndis_act_s74_subsection_4a_nominated_provider_risk_restriction
+        true false true = true ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate
+        true true true true = true ∧
+      ndis_act_s74_subsection_5_child_independent_decision_gate
+        true true false true = false ∧
+      ndis_act_s74_subsection_3_request_effect_subject_to_exceptions
+        true false false false true false = true ∧
+      ndis_act_s74_subsection_7_determination_not_legislative_instrument
+        true true = false ∧
+      ndis_act_s74_subsection_7_determination_not_legislative_instrument
+        false true = true ∧
+      ndis_act_s74_subsection_6_rules_making_purpose_scope
+        true true = true ∧
+      ndis_act_s74_subsection_6_rules_making_purpose_scope
+        true false = false ∧
+      ndis_act_s74_subsection_6_rules_making_purpose_scope
+        false false = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

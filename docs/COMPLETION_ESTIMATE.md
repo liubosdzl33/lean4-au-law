@@ -1,7 +1,7 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 15:11 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73P. The ledger covers 1,070
+**Snapshot:** 16 December 2026 at 15:35 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 74. The ledger covers 1,084
 Commonwealth rule records across 301 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
@@ -10,6 +10,26 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 74 adds 14 predicates over 332 assignments for child representation,
+the conditional written-agreement requirement, child plan-management request
+routes, the request-effect default and exceptions, special new-framework-plan
+decisions, eligible management persons and circumstances, self-management and
+provider risk restrictions, the subsection (6) Rules-purpose boundary, a
+child-capacity determination, and the non-legislative-instrument rule. The
+complete 5,504-character section is
+pinned to C2026C00517. The Qwen3 8B proposal used 1,517 prompt and 209
+generated tokens in 2.469 seconds, with 0.135 seconds of reported model-load
+time. Source review restored the omitted subsections (3A)–(5) conditions and
+limited subsection (1A)'s written-agreement trigger to the State/Territory
+Minister or Department-head case. The 38-job Lean build passed; the axiom
+audit checked 11,605 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The generator checks 1,010
+Boolean tables over 102,154 assignments. The ledger has 1,084 records across
+301 title-section pairs: 1,009 Lean tables check 69,386 rows. The remaining
+32,768-row Migration Act section 46 table is enumerated in Python. Luna usage
+was not measured. See
+[`NDIS_ACT_74.md`](NDIS_ACT_74.md).
 
 Section 73P adds eight predicates over 884 assignments and three distinct
 time constants for the six subsection (1) revocation grounds, mandatory
@@ -24,7 +44,7 @@ review restored the 7-day timing and late-notice consequence and confined the
 reasonable-belief qualifier to paragraph (1)(a). The 38-job Lean build passed;
 the axiom audit checked 11,451 public theorem declarations without `sorry`,
 `native_decide`, or unapproved project axioms. The ledger has 1,070 records
-across 301 title-section pairs and 996 predicates over 101,822 assignments:
+across 300 title-section pairs and 996 Boolean tables over 101,822 assignments:
 995 Lean tables check 69,054 rows, while 32,768 Migration Act section 46 rows
 remain Python-enumerated. Luna usage was not measured. See
 [`NDIS_ACT_73P.md`](NDIS_ACT_73P.md).

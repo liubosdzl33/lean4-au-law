@@ -52134,6 +52134,558 @@
       "value": 28,
       "unit": "days",
       "review_note": "Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7)."
+    },
+    {
+      "id": "ndis_act_s74_subsection_1_child_actor_authority",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child",
+        "thing_is_done_by_person_with_parental_responsibility",
+        "ceo_is_satisfied_parental_responsibility_route_is_not_appropriate",
+        "thing_is_done_by_person_determined_in_writing_by_ceo"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "act_requires_or_permits_a_thing_to_be_done_in_relation_to_a_child"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "thing_is_done_by_person_with_parental_responsibility"
+              },
+              {
+                "and": [
+                  {
+                    "var": "ceo_is_satisfied_parental_responsibility_route_is_not_appropriate"
+                  },
+                  {
+                    "var": "thing_is_done_by_person_determined_in_writing_by_ceo"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(1): for an Act-required or permitted thing in relation to a child, the actor is a person (or joint persons) with parental responsibility, or a person determined in writing by the CEO after the CEO is satisfied the parental-responsibility route is not appropriate. Parental-responsibility and appropriateness facts remain inputs."
+    },
+    {
+      "id": "ndis_act_s74_subsection_1a_state_authority_written_agreement",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_makes_subsection_1b_determination",
+        "state_or_territory_minister_or_department_head_has_parental_responsibility",
+        "minister_or_department_head_agrees_in_writing_to_determination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_makes_subsection_1b_determination"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "state_or_territory_minister_or_department_head_has_parental_responsibility"
+                }
+              },
+              {
+                "var": "minister_or_department_head_agrees_in_writing_to_determination"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(1A): written agreement is a precondition to a s 74(1)(b) determination only where a State or Territory Minister or Department head has parental responsibility. The source proposal generalized this consent condition; this rule keeps its statutory trigger."
+    },
+    {
+      "id": "ndis_act_s74_subsection_2_child_plan_management_request_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "plan_management_request_is_made_for_participant",
+        "participant_is_a_child",
+        "requester_is_person_mentioned_in_subsection_1",
+        "request_is_for_person_to_manage_plan_wholly_or_to_requested_extent",
+        "request_is_for_nominated_registered_plan_management_provider",
+        "request_is_for_agency_or_person_specified_by_agency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "plan_management_request_is_made_for_participant"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "participant_is_a_child"
+              },
+              {
+                "var": "requester_is_person_mentioned_in_subsection_1"
+              },
+              {
+                "or": [
+                  {
+                    "var": "request_is_for_person_to_manage_plan_wholly_or_to_requested_extent"
+                  },
+                  {
+                    "var": "request_is_for_nominated_registered_plan_management_provider"
+                  },
+                  {
+                    "var": "request_is_for_agency_or_person_specified_by_agency"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(2): a plan-management request for a child participant is made by a person in s 74(1) and selects one of the three statutory management routes. The nominated-provider route is expressly the registered-provider route in paragraph (b); agency-specified recipients remain classified as inputs."
+    },
+    {
+      "id": "ndis_act_s74_subsection_3_request_effect_subject_to_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "valid_child_plan_management_request_exists",
+        "subsection_3a_decision_affects_requested_funding",
+        "subsection_4_restriction_applies_to_requested_funding",
+        "subsection_4a_restriction_applies_to_requested_funding",
+        "subsection_5_determination_disapplies_subsections_1_and_2",
+        "plan_statement_gives_effect_to_request"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "valid_child_plan_management_request_exists"
+            }
+          },
+          {
+            "var": "subsection_3a_decision_affects_requested_funding"
+          },
+          {
+            "var": "subsection_4_restriction_applies_to_requested_funding"
+          },
+          {
+            "var": "subsection_4a_restriction_applies_to_requested_funding"
+          },
+          {
+            "var": "subsection_5_determination_disapplies_subsections_1_and_2"
+          },
+          {
+            "var": "plan_statement_gives_effect_to_request"
+          }
+        ]
+      },
+      "review_note": "Models the default in s 74(3): the plan statement gives effect to a valid request unless the identified s 74(3A), (4), (4A), or (5) exception applies. The scope of an exception is limited to the affected funding or child as stated in the Act."
+    },
+    {
+      "id": "ndis_act_s74_subsection_3a_new_framework_plan_special_decision_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_makes_subsection_3a_special_management_decision",
+        "plan_is_new_framework_plan",
+        "ceo_is_satisfied_subsection_3c_circumstance_exists",
+        "decision_targets_person_eligible_under_subsection_3b",
+        "decision_specifies_proportion_of_flexible_funding_or_stated_support_funding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_makes_subsection_3a_special_management_decision"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "plan_is_new_framework_plan"
+              },
+              {
+                "var": "ceo_is_satisfied_subsection_3c_circumstance_exists"
+              },
+              {
+                "var": "decision_targets_person_eligible_under_subsection_3b"
+              },
+              {
+                "var": "decision_specifies_proportion_of_flexible_funding_or_stated_support_funding"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(3A): the special decision is available only for a new framework plan, when the CEO is satisfied a s 74(3C) circumstance exists, for a s 74(3B) person, and for a particular proportion of flexible funding or funding for a particular stated support or class. Whether a plan is new framework and the decision scope are inputs."
+    },
+    {
+      "id": "ndis_act_s74_subsection_3b_special_decision_eligible_persons",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "special_management_decision_targets_a_person",
+        "target_is_the_agency",
+        "target_is_the_person_who_made_subsection_2a_request",
+        "target_person_made_request_for_self_management_under_subsection_2a",
+        "target_is_registered_plan_management_provider",
+        "person_who_made_subsection_1_request_nominated_target_under_subsection_2b"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "special_management_decision_targets_a_person"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "target_is_the_agency"
+              },
+              {
+                "and": [
+                  {
+                    "var": "target_is_the_person_who_made_subsection_2a_request"
+                  },
+                  {
+                    "var": "target_person_made_request_for_self_management_under_subsection_2a"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "target_is_registered_plan_management_provider"
+                  },
+                  {
+                    "var": "person_who_made_subsection_1_request_nominated_target_under_subsection_2b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(3B): an eligible management person is the Agency, the s 74(1) person who requested self-management under s 74(2)(a), or a registered plan-management provider nominated by that person under s 74(2)(b). The note to s 74(3A) permits multiple decisions where more than one person qualifies; this rule imposes no exclusivity."
+    },
+    {
+      "id": "ndis_act_s74_subsection_3c_special_decision_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_is_satisfied_a_subsection_3c_circumstance_exists",
+        "participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision",
+        "section_46_acquittal_not_complied_with_for_this_or_previous_plan",
+        "a_circumstance_is_prescribed_for_subsection_3c"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_is_satisfied_a_subsection_3c_circumstance_exists"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "participant_would_likely_suffer_physical_mental_or_financial_harm_without_decision"
+              },
+              {
+                "var": "section_46_acquittal_not_complied_with_for_this_or_previous_plan"
+              },
+              {
+                "var": "a_circumstance_is_prescribed_for_subsection_3c"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(3C): CEO satisfaction that a listed circumstance exists is supported by likely physical, mental or financial harm if no decision is made; failure to comply with s 46 for this or a previous plan; or a prescribed circumstance. Harm, s 46 compliance, and prescribed rules remain inputs."
+    },
+    {
+      "id": "ndis_act_s74_subsection_3d_special_decision_effect_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "subsection_3a_decision_requires_effect_for_funding",
+        "subsection_4_restriction_applies_to_that_funding_extent",
+        "subsection_4a_restriction_applies_to_that_funding_extent",
+        "plan_statement_gives_effect_to_subsection_3a_decision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "subsection_3a_decision_requires_effect_for_funding"
+            }
+          },
+          {
+            "var": "subsection_4_restriction_applies_to_that_funding_extent"
+          },
+          {
+            "var": "subsection_4a_restriction_applies_to_that_funding_extent"
+          },
+          {
+            "var": "plan_statement_gives_effect_to_subsection_3a_decision"
+          }
+        ]
+      },
+      "review_note": "Models s 74(3A)(b) subject to s 74(3D): the statement gives effect to the CEO decision except to the extent s 74(4) or (4A) applies to the funding. The restriction is extent-specific."
+    },
+    {
+      "id": "ndis_act_s74_subsection_4a_insolvent_self_management_prohibition",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration",
+        "plan_statement_assigns_any_funding_management_to_that_person"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "person_who_requested_self_management_under_subsection_2a_is_insolvent_under_administration"
+            },
+            {
+              "var": "plan_statement_assigns_any_funding_management_to_that_person"
+            }
+          ]
+        }
+      },
+      "review_note": "Models s 74(4)(a): if the s 74(2)(a) person is insolvent under administration, the plan must not provide for that person to manage funding to any extent."
+    },
+    {
+      "id": "ndis_act_s74_subsection_4b_extent_based_self_management_restrictions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent",
+        "ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk",
+        "ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters",
+        "ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "plan_statement_assigns_funding_to_subsection_2a_person_at_particular_extent"
+            },
+            {
+              "or": [
+                {
+                  "var": "ceo_is_satisfied_management_at_extent_would_present_unreasonable_risk"
+                },
+                {
+                  "var": "ceo_is_satisfied_management_at_extent_would_permit_rules_prohibited_matters"
+                },
+                {
+                  "var": "ceo_is_satisfied_section_46_unlikely_to_be_complied_with_at_extent"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "review_note": "Models s 74(4)(b): at a particular extent, the plan cannot assign the s 74(2)(a) person funding management if the CEO is satisfied of any listed unreasonable-risk, Rules-prohibited-matters, or s 46 non-compliance ground. The Rules and the CEO assessments remain inputs."
+    },
+    {
+      "id": "ndis_act_s74_subsection_4a_nominated_provider_risk_restriction",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "subsection_2b_request_nominates_registered_plan_management_provider",
+        "ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk",
+        "plan_statement_assigns_funding_to_nominated_provider_at_that_extent"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "subsection_2b_request_nominates_registered_plan_management_provider"
+            },
+            {
+              "var": "ceo_is_satisfied_provider_management_at_extent_would_present_unreasonable_risk"
+            },
+            {
+              "var": "plan_statement_assigns_funding_to_nominated_provider_at_that_extent"
+            }
+          ]
+        }
+      },
+      "review_note": "Models s 74(4A): when a s 74(2)(b) request nominates a registered provider, the plan must not assign funding management to that provider to a particular extent if the CEO is satisfied that doing so would present an unreasonable risk to the participant."
+    },
+    {
+      "id": "ndis_act_s74_subsection_5_child_independent_decision_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_determines_subsections_1_and_2_do_not_apply_to_child",
+        "participant_is_a_child",
+        "ceo_is_satisfied_child_is_capable_of_making_decisions",
+        "ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_determines_subsections_1_and_2_do_not_apply_to_child"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "participant_is_a_child"
+              },
+              {
+                "var": "ceo_is_satisfied_child_is_capable_of_making_decisions"
+              },
+              {
+                "var": "ceo_is_satisfied_it_is_appropriate_for_subsections_1_and_2_not_to_apply"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 74(5): for a child participant, the CEO may determine that subsections (1) and (2) do not apply only when satisfied that the child can make decisions and that disapplication is appropriate in the circumstances."
+    },
+    {
+      "id": "ndis_act_s74_subsection_7_determination_not_legislative_instrument",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "determination_is_made_under_subsection_5c",
+        "determination_is_a_legislative_instrument"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "determination_is_made_under_subsection_5c"
+            }
+          },
+          {
+            "not": {
+              "var": "determination_is_a_legislative_instrument"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 74(7): a determination under paragraph (5)(c) is not a legislative instrument."
+    },
+    {
+      "id": "ndis_act_s74_subsection_6_rules_making_purpose_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "74",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "extractor_version": 5,
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "rules_are_made_under_s74_subsection_6",
+        "rules_provision_is_for_determining_a_matter_for_s74"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "rules_are_made_under_s74_subsection_6"
+            }
+          },
+          {
+            "var": "rules_provision_is_for_determining_a_matter_for_s74"
+          }
+        ]
+      },
+      "review_note": "Models the purpose scope of s 74(6): Rules made under this subsection are for determining matters for the purposes of s 74. The subsection gives non-exhaustive examples: CEO requirements, methods or criteria, and matters the CEO may, must or must not consider. This scope predicate does not encode the contents or validity of any particular Rule."
     }
   ]
 }

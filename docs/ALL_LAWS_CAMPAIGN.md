@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 15:11 AEDT
+## Live status: 16 December 2026; runtime sampled at 15:35 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -19,6 +19,29 @@ prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
 
+At 15:16 AEDT, section 74 added 14 predicates over 332 assignments for
+children's statutory representatives, the conditional State/Territory
+agreement, three plan-management request routes, the default plan effect and
+its exceptions, new-framework-plan decisions, eligible managers, listed risk
+circumstances, self-management and provider restrictions, the child-capacity
+determination, its instrument status, and the subsection (6) Rules-purpose
+boundary. The complete 5,504-character source
+matches compilation C2026C00517. The full-text Qwen3 8B proposal used 1,517
+prompt and 209 generated tokens in 2.469 seconds, including 0.135 seconds of
+reported model-load time. It omitted most of the intervention and child-
+capacity gates and overstated when subsection (1A)'s written agreement is
+required; source review restored those conditions. The generator rebuilt
+1,084 records across 301 title-section pairs. The 38-job Lean build passed;
+the axiom audit checked 11,605 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The generator checks 1,010
+Boolean tables over 102,154 assignments: 1,009 Lean tables cover 69,386 rows; the
+32,768-row Migration Act section 46 table remains Python-enumerated. Selected
+witnesses composed a child representative's plan request with the existing
+section 48 route and found no contradiction in the modeled cases. At 15:35
+Qwen3 8B remained resident at 100% GPU placement; the RTX 3080 showed 0%
+utilization and 7,504 MiB of 10,240 MiB in use. Luna usage was unavailable.
+See [`NDIS_ACT_74.md`](NDIS_ACT_74.md).
+
 At 15:08 AEDT, section 73P added eight predicates over 884 assignments and
 three time constants for revocation grounds, decision factors, the separate
 provider-request route, notice and submission requirements, 7-day and 28-day
@@ -29,10 +52,10 @@ used 959 prompt and 185 generated tokens in 2.087 seconds, including 0.137
 seconds of reported model-load time. Source review restored the omitted
 7-day effect timing and deemed-not-to-revoke outcome and kept the reasonable
 belief qualifier scoped to paragraph (1)(a). The generator rebuilt 1,070
-records across 301 title-section pairs. The 38-job Lean build passed; the
+records across 300 title-section pairs. The 38-job Lean build passed; the
 axiom audit checked 11,451 public theorem declarations without `sorry`,
 `native_decide`, or unapproved project axioms. The inventory contains 996
-predicates over 101,822 assignments: 995 Lean tables cover 69,054 rows; the
+Boolean tables over 101,822 assignments: 995 Lean tables cover 69,054 rows; the
 32,768-row Migration Act section 46 table remains Python-enumerated. Selected
 witnesses found no contradiction in the modeled section 73P routes and
 safeguards. At 15:11 Qwen3 8B remained resident at 100% GPU placement; the

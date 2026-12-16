@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T04:16:45.176773+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 6000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "74",
+      "title": "Children",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "c17794827a939452e415be270eb5a5d7b68a37953ba6d455c9f4a88e2da8293f",
+      "excerpt_chars": 5504,
+      "source_section_chars": 5504,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:8387a90435c6a6d645fc437c5944fed7504e35d32649ad9e931651b29fd99b84",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 74 Children",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2469.26,
+      "load_duration_ns": 135493101,
+      "total_duration_ns": 2468651468,
+      "prompt_tokens": 1517,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 322797000,
+      "generated_tokens": 209,
+      "eval_duration_ns": 1932460000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children\"],\n  \"conditions\": [\"Parental responsibility for a child determines who acts on their behalf\", \"CEO must obtain written agreement for determinations under (1)(b)\"],\n  \"consequence\": [\"Plans must reflect plan management requests\", \"Funding management may be restricted if risks or legal non-compliance exist\"],\n  \"exceptions_or_limits\": [\"CEO discretion in determining plan management\", \"Insolvency or risk of harm limits management authority\"],\n  \"unresolved_terms\": [\"'Physical, mental or financial harm' not defined\", \"'Matters that must not be managed by the person' not specified\"],\n  \"lean_model_sketch\": \"Section 74 outlines who manages a child's plan, with CEO discretion, but does not define key terms or specify sanctions for non-compliance.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2469.26,
+          "prompt_tokens": 1517,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 322797000,
+          "generated_tokens": 209,
+          "eval_duration_ns": 1932460000,
+          "load_duration_ns": 135493101,
+          "total_duration_ns": 2468651468,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 74 Children\"],\n  \"conditions\": [\"Parental responsibility for a child determines who acts on their behalf\", \"CEO must obtain written agreement for determinations under (1)(b)\"],\n  \"consequence\": [\"Plans must reflect plan management requests\", \"Funding management may be restricted if risks or legal non-compliance exist\"],\n  \"exceptions_or_limits\": [\"CEO discretion in determining plan management\", \"Insolvency or risk of harm limits management authority\"],\n  \"unresolved_terms\": [\"'Physical, mental or financial harm' not defined\", \"'Matters that must not be managed by the person' not specified\"],\n  \"lean_model_sketch\": \"Section 74 outlines who manages a child's plan, with CEO discretion, but does not define key terms or specify sanctions for non-compliance.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1517,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 209,
+    "prompt_eval_duration_ns_total": 322797000,
+    "eval_duration_ns_total": 1932460000,
+    "model_elapsed_ms_total": 2469.26,
+    "wall_elapsed_ms": 2469.34,
+    "wall_elapsed_ms_total": 2469.34
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

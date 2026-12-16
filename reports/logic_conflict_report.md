@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 15:11 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73P
+**Prepared:** 16 December 2026 at 15:35 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–74
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,070 source-reviewed
+The current Lean build proves the listed properties of 1,084 source-reviewed
 Commonwealth rule records across 301 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 996 predicates, Lean's kernel checks 995 exhaustive truth tables over
-69,054 rows. The 15-input Migration Act section 46 table is enumerated in
-Python because reflecting all 32,768 rows into Lean exceeded practical
+The generator checks 1,010 Boolean truth tables; Lean's kernel checks 1,009
+exhaustive tables over 69,386 rows. The 15-input Migration Act section 46
+table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 101,822 assignments. Each predicate has at least one
+Together the tables cover 102,154 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -288,6 +288,26 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 74 adds fourteen predicates over 332 assignments. The modeled rules
+cover the child-actor gate and conditional State/Territory written agreement;
+three plan-management request routes and the default plan effect; new-
+framework-plan special decisions, eligible managers, the three listed
+circumstances, and restrictions in subsections (4) and (4A); the CEO's
+child-capacity determination; paragraph (5)(c)'s instrument status; and the
+subsection (6) Rules-purpose boundary. The
+complete 5,504-character source matches C2026C00517. The Qwen3 8B proposal
+used 1,517 prompt and 209 generated tokens in 2.469 seconds. Source review
+restored most of subsections (3A)–(5), which the proposal omitted, and limited
+subsection (1A)'s written-agreement requirement to its specified
+State/Territory authority case. The 38-job build passed; the axiom audit
+checked 11,605 public theorem declarations. A composed witness carries a
+valid subsection (1) child actor through a subsection (2) plan-management
+request into the existing section 48 child-request gate. Selected cases found
+no contradiction. The subsection (6) scope predicate does not encode actual
+NDIS Rules content; full section 46 acquittal analysis remains outside this model.
+The witness does not establish consistency across Australian law. See
+[`NDIS_ACT_74.md`](../docs/NDIS_ACT_74.md).
 
 Section 73P adds eight predicates over 884 assignments and three time
 constants: 28 days for the minimum submission period, 7 days before a

@@ -127,6 +127,8 @@ Section 73H's all-registration and specified-class Rules condition routes are
 documented in [`docs/NDIS_ACT_73H.md`](docs/NDIS_ACT_73H.md).
 Section 73J's provider-condition breach trigger and civil-penalty tiers are
 documented in [`docs/NDIS_ACT_73J.md`](docs/NDIS_ACT_73J.md).
+Section 73K's pending-application extension to provider registration is
+documented in [`docs/NDIS_ACT_73K.md`](docs/NDIS_ACT_73K.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

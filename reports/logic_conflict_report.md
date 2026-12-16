@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 14:13 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73J
+**Prepared:** 16 December 2026 at 14:19 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73K
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,035 source-reviewed
-Commonwealth rule records across 295 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,038 source-reviewed
+Commonwealth rule records across 296 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 967 predicates, Lean's kernel checks 966 exhaustive truth tables over
-67,350 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 969 predicates, Lean's kernel checks 968 exhaustive truth tables over
+67,374 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,118 assignments. Each predicate has at least one
+Together the tables cover 100,142 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -275,6 +275,19 @@ declarations. A composed Lean screen maps section 73F(a)-(h) compliance to
 the section 73J trigger and found no contradiction in those encoded cases.
 Serious-contravention classification and external condition applicability
 remain inputs. See [`NDIS_ACT_73J.md`](../docs/NDIS_ACT_73J.md).
+
+Section 73K adds two predicates over 24 assignments and a six-month constant
+for the scheduled-cessation and timely-application trigger, and the interim
+continuation until a decision under section 73E(1). The complete saved Qwen3
+8B proposal was reused (433 prompt and 137 generated tokens in 2.099 seconds).
+Source-hash generation rebuilt 1,038 records across 296 title-section pairs.
+The 38-job build passed, and the axiom audit checked 11,145 public
+declarations. A composed witness checks valid ordinary and prescribed-class
+section 73C routes, rejects an incomplete or out-of-window application, and
+checks continuation after the scheduled expiry while a decision is pending.
+It found no contradiction in those cases. This does not decide withdrawal
+effects or disputes over the six-month calendar window. See
+[`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

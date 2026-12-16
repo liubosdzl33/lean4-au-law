@@ -1700,6 +1700,43 @@ theorem section_73j_s73f_condition_breach_composition :
         true true true true true true true false = true := by
   decide
 
+/-- Combine the section 73C application routes and requirements into the
+section 73K application trigger, including the prescribed non-Scheme route. -/
+def ndis_act_s73k_trigger_from_valid_s73c_application
+    (registration_will_cease core_chapter2_route core_plan_funding_route
+      core_participant_plan_route non_scheme_applicant_is_a_person
+      non_scheme_support_or_service_route non_scheme_class_is_prescribed
+      application_is_written approved_form_is_used required_information_is_included
+      application_is_within_six_months : Bool) : Bool :=
+  ndis_act_s73k_subsection_1_pre_expiry_application_trigger registration_will_cease
+    ((ndis_act_s73c_subsection_1_core_application_routes core_chapter2_route
+        core_plan_funding_route core_participant_plan_route ||
+      ndis_act_s73c_subsection_2_non_scheme_application_route non_scheme_applicant_is_a_person
+        non_scheme_support_or_service_route non_scheme_class_is_prescribed) &&
+      ndis_act_s73c_subsection_3_application_requirements application_is_written
+        approved_form_is_used required_information_is_included)
+    application_is_within_six_months
+
+theorem section_73k_s73c_application_and_extension_routes :
+    ndis_act_s73k_trigger_from_valid_s73c_application
+      true true false false false false false true true true true = true ∧
+      ndis_act_s73k_trigger_from_valid_s73c_application
+        true false false false true true true true true true true = true ∧
+      ndis_act_s73k_trigger_from_valid_s73c_application
+        true true false false false false false true true false true = false ∧
+      ndis_act_s73k_trigger_from_valid_s73c_application
+        true true false false false false false true true true false = false ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision
+        true true false true = true ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision
+        true true false false = false ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision
+        true true true false = true ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision
+        true false false false = true ∧
+      ndis_act_s73k_application_window_months = 6 := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

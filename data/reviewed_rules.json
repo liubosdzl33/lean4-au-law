@@ -50888,6 +50888,92 @@
       "value": 250,
       "unit": "penalty_units",
       "review_note": "Records s 73J's 250-unit civil penalty for any other contravention."
+    },
+    {
+      "id": "ndis_act_s73k_subsection_1_pre_expiry_application_trigger",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73K",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force",
+      "provision_key": "v3:f5d3546609eef34d3b2a32188494582dadf53c46b2c1bd0c3330b7339da5c0a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "registration_will_cease_to_be_in_force_on_a_particular_day",
+        "person_makes_an_application_under_s73c",
+        "application_is_made_within_6_months_before_that_day"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registration_will_cease_to_be_in_force_on_a_particular_day"
+          },
+          {
+            "var": "person_makes_an_application_under_s73c"
+          },
+          {
+            "var": "application_is_made_within_6_months_before_that_day"
+          }
+        ]
+      },
+      "review_note": "Models both s 73K(1) conditions: registration will cease on a particular day, and the provider makes an application under s 73C within the six months before that day."
+    },
+    {
+      "id": "ndis_act_s73k_subsection_2_continuation_until_commissioner_decision",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73K",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force",
+      "provision_key": "v3:f5d3546609eef34d3b2a32188494582dadf53c46b2c1bd0c3330b7339da5c0a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "s73k_subsection_1_conditions_are_met",
+        "the_particular_cease_day_has_arrived",
+        "commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1",
+        "registration_continues_to_remain_in_force"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "s73k_subsection_1_conditions_are_met"
+                },
+                {
+                  "var": "the_particular_cease_day_has_arrived"
+                },
+                {
+                  "not": {
+                    "var": "commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "var": "registration_continues_to_remain_in_force"
+          }
+        ]
+      },
+      "review_note": "Models s 73K(2): once both subsection (1) conditions hold and the scheduled cessation day arrives, registration remains in force while the Commissioner has not yet decided the s 73C application under s 73E(1), despite the certificate period in s 73E(5)(e). It does not model any outcome after that decision."
+    },
+    {
+      "id": "ndis_act_s73k_application_window_months",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73K",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force",
+      "provision_key": "v3:f5d3546609eef34d3b2a32188494582dadf53c46b2c1bd0c3330b7339da5c0a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721",
+      "reviewed_on": "2026-12-16",
+      "value": 6,
+      "unit": "months",
+      "review_note": "Records the six-month period before the scheduled cessation day in s 73K(1)(b)."
     }
   ]
 }

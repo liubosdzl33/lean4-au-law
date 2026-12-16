@@ -23649,6 +23649,60 @@ theorem ndis_act_s73j_serious_contravention_penalty_units_equals_10000 : ndis_ac
 def ndis_act_s73j_other_contravention_penalty_units : Nat := 250
 theorem ndis_act_s73j_other_contravention_penalty_units_equals_250 : ndis_act_s73j_other_contravention_penalty_units = 250 := rfl
 
+/- Reviewed on 2026-12-16. Models both s 73K(1) conditions: registration will cease on a particular day, and the provider makes an application under s 73C within the six months before that day.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721. -/
+def ndis_act_s73k_subsection_1_pre_expiry_application_trigger (registration_will_cease_to_be_in_force_on_a_particular_day person_makes_an_application_under_s73c application_is_made_within_6_months_before_that_day : Bool) : Bool :=
+  (registration_will_cease_to_be_in_force_on_a_particular_day && person_makes_an_application_under_s73c && application_is_made_within_6_months_before_that_day)
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_satisfying_assignment :
+    ndis_act_s73k_subsection_1_pre_expiry_application_trigger true true true = true := rfl
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_depends_on_registration_will_cease_to_be_in_force_on_a_particular_day :
+    (ndis_act_s73k_subsection_1_pre_expiry_application_trigger false true true = false) ∧
+      ndis_act_s73k_subsection_1_pre_expiry_application_trigger true true true = true := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_depends_on_person_makes_an_application_under_s73c :
+    (ndis_act_s73k_subsection_1_pre_expiry_application_trigger true false true = false) ∧
+      ndis_act_s73k_subsection_1_pre_expiry_application_trigger true true true = true := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_depends_on_application_is_made_within_6_months_before_that_day :
+    (ndis_act_s73k_subsection_1_pre_expiry_application_trigger true true false = false) ∧
+      ndis_act_s73k_subsection_1_pre_expiry_application_trigger true true true = true := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_rejecting_assignment :
+    ndis_act_s73k_subsection_1_pre_expiry_application_trigger false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73K(2): once both subsection (1) conditions hold and the scheduled cessation day arrives, registration remains in force while the Commissioner has not yet decided the s 73C application under s 73E(1), despite the certificate period in s 73E(5)(e). It does not model any outcome after that decision.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721. -/
+def ndis_act_s73k_subsection_2_continuation_until_commissioner_decision (s73k_subsection_1_conditions_are_met the_particular_cease_day_has_arrived commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1 registration_continues_to_remain_in_force : Bool) : Bool :=
+  ((!(s73k_subsection_1_conditions_are_met && the_particular_cease_day_has_arrived && (!commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1))) || registration_continues_to_remain_in_force)
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_satisfying_assignment :
+    ndis_act_s73k_subsection_2_continuation_until_commissioner_decision false false false false = true := rfl
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_depends_on_s73k_subsection_1_conditions_are_met :
+    (ndis_act_s73k_subsection_2_continuation_until_commissioner_decision false true false false = true) ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false false = false := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_depends_on_the_particular_cease_day_has_arrived :
+    (ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true false false false = true) ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false false = false := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_depends_on_commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1 :
+    (ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false false = false) ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true true false = true := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_depends_on_registration_continues_to_remain_in_force :
+    (ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false false = false) ∧
+      ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false true = true := by constructor <;> rfl
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_rejecting_assignment :
+    ndis_act_s73k_subsection_2_continuation_until_commissioner_decision true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the six-month period before the scheduled cessation day in s 73K(1)(b).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73K Extension of period for which registration is in force.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1a615e619cc5a8c4e03856ffc03c7a81a5f54c8bb2fb7e997a40cb902d4d0721. -/
+/-- The source amount is expressed in months. -/
+def ndis_act_s73k_application_window_months : Nat := 6
+theorem ndis_act_s73k_application_window_months_equals_6 : ndis_act_s73k_application_window_months = 6 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -35248,6 +35302,30 @@ theorem ndis_act_s73j_civil_penalty_other_contravention_tier_input_assignments_a
 theorem ndis_act_s73j_civil_penalty_other_contravention_tier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table_true_count : booleanTrueCount ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table = 1 := by decide
 theorem ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table_false_count : booleanFalseCount ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table = 3 := by decide
+
+def ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [registration_will_cease_to_be_in_force_on_a_particular_day, person_makes_an_application_under_s73c, application_is_made_within_6_months_before_that_day] =>
+        ndis_act_s73k_subsection_1_pre_expiry_application_trigger registration_will_cease_to_be_in_force_on_a_particular_day person_makes_an_application_under_s73c application_is_made_within_6_months_before_that_day
+    | _ => false)
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table_row_count : ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table.length = 8 := by simp [ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table_true_count : booleanTrueCount ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table = 1 := by decide
+theorem ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table_false_count : booleanFalseCount ndis_act_s73k_subsection_1_pre_expiry_application_trigger_truth_table = 7 := by decide
+
+def ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [s73k_subsection_1_conditions_are_met, the_particular_cease_day_has_arrived, commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1, registration_continues_to_remain_in_force] =>
+        ndis_act_s73k_subsection_2_continuation_until_commissioner_decision s73k_subsection_1_conditions_are_met the_particular_cease_day_has_arrived commissioner_has_made_a_decision_on_the_s73c_application_under_s73e_1 registration_continues_to_remain_in_force
+    | _ => false)
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table_row_count : ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table.length = 16 := by simp [ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table, booleanAssignments_length]
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table_true_count : booleanTrueCount ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table = 15 := by decide
+theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table_false_count : booleanFalseCount ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

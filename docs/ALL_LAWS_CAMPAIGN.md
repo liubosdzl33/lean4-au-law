@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 14:13 and Lean validation completed at 14:13 AEDT
+## Live status: 16 December 2026; runtime sampled at 14:19 AEDT and the latest Lean build and audit passed
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,24 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 14:19 AEDT, section 73K added two predicates over 24 assignments and a
+six-month constant for the pre-expiry application trigger and continuation
+while a decision is pending. The complete 458-character provision is current
+in compilation C2026C00517. We reused the complete saved Qwen3 8B proposal
+(433 prompt and 137 generated tokens in 2.099 seconds, including 0.128 seconds
+of reported model-load time); this increment made no new model call. Source
+review connected section 73K to the ordinary and prescribed-class section 73C
+application routes and their general requirements. The generator rebuilt
+1,038 records across 296 title-section pairs. The 38-job build passed, and the
+axiom audit checked 11,145 public declarations with no `sorry`,
+`native_decide`, or unapproved project axioms. The inventory contains 969
+predicates over 100,142 assignments: 968 Lean tables cover 67,374 rows; the
+32,768-row Migration Act section 46 table remains Python-enumerated. The
+selected witness found no contradiction in the modeled extension cases. Luna
+usage was not measured. Qwen3 8B remained resident at 100% GPU placement; the
+RTX 3080 sample showed 0% utilization and 7,512 MiB of 10,240 MiB in use. See
+[`NDIS_ACT_73K.md`](NDIS_ACT_73K.md).
 
 At 14:13 AEDT, section 73J added three predicates over 12 assignments and two
 penalty constants for the registered-provider breach trigger and the serious

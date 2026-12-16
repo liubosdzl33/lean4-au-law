@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:13 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73J. The ledger covers 1,035
-Commonwealth rule records across 295 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:19 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73K. The ledger covers 1,038
+Commonwealth rule records across 296 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -11,6 +11,21 @@ date.
 
 ## Latest local section run
 
+Section 73K adds two predicates over 24 assignments and a six-month constant
+for the pre-expiry section 73C application and extension while the Commissioner
+decides that application under section 73E(1). The complete 458-character
+source is pinned to current compilation C2026C00517. We reused the complete
+Qwen3 8B proposal (433 prompt and 137 generated tokens in 2.099 seconds;
+0.128 seconds of reported model-load time), making no new inference call. A
+composed Lean witness uses all represented section 73C application routes and
+general application requirements. The 38-job build passed; the axiom audit
+checked 11,145 public theorem declarations without `sorry`, `native_decide`, or
+unapproved project axioms. The inventory contains 969 predicates over 100,142
+assignments: 968 Lean tables check 67,374 rows, with 32,768 Migration Act
+section 46 rows enumerated in Python. Luna usage was not measured. See
+[`NDIS_ACT_73K.md`](NDIS_ACT_73K.md).
+
+Section 73J adds three predicates over 12 assignments and two penalty constants
 Section 73J adds three predicates over 12 assignments and two penalty constants
 for the registered-provider condition breach and its serious (10,000-unit) or
 other (250-unit) civil-penalty tiers. The current compilation contains no

@@ -34,9 +34,24 @@ python3 tools/audit_pdf_continuations.py --output .lake/pdf-continuations.json
 ```
 
 The [pinned audit](../reports/pdf_continuations.json) records changed blocks and
-legacy rules matching the old text hash. Review those rules against the full
-source. Exported packets flag differing v6 text alongside the original v5
-binding. Existing campaign checkpoints and reviewed rules remain pinned to v5.
-The v6 extraction is available for comparison through
-`tools/propose_sections.py --extractor-version 6`. Migrating a rule requires
-reviewing and updating its source binding and associated audit tooling.
+legacy rules matching the old text hash and rules bound to recovered text.
+Governor-General Act section 4AA has been reviewed and rebound to v6.
+Exported packets flag differing v6 text alongside the original v5 draft.
+Existing campaign checkpoints retain their v5 bindings.
+
+The review worklist uses v6 for PDF sources. Its jobs carry the extractor
+version through candidate generation and verification. To generate a candidate
+directly, pass `--extractor-version 6` to `tools/propose_boolean_rule.py`.
+Review specifications can set `extractor_version` to 6. A source's passage
+index currently uses one extractor version, so existing indexed sources need
+an explicit migration before changing that version.
+
+The section 4AA migration replaced the pinned legacy scope rule using
+`--replace-legacy ID:OLD_SHA256`. This option accepts only a matching legacy
+guarded-scope rule and a v6 specification. Subsequent checks use the ordinary
+`--check` option.
+
+The [local v6 trial](../reports/governor_4aa_v6_usage.json) records two
+failed attempts at subsection (1) and one checked draft for subsection (4).
+The checked draft omits two prerequisites. Its successful Lean check therefore
+does not establish the complete statutory condition.

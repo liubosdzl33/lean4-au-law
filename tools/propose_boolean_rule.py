@@ -228,9 +228,27 @@ def lean_candidate(name: str, inputs: list[str], formula: dict) -> str:
     )
 
 
+def evidence_schema(excerpt: str) -> dict:
+    """Constrain model citations to valid contiguous source-line spans."""
+    lines = list(focus_lines(excerpt).items())
+    choices = []
+    for i, (label, (start, _)) in enumerate(lines):
+        for j in range(i, min(len(lines), i + 3)):
+            end = lines[j][1][1]
+            if 8 <= end - start <= 2000:
+                choices.append(", ".join(x[0] for x in lines[i:j + 1]))
+    if not choices:
+        raise ValueError("no source lines meet the evidence span limits")
+    if len(choices) > 512:
+        choices = [choices[i * (len(choices) - 1) // 511] for i in range(512)]
+    return {**SCHEMA, "properties": {**SCHEMA["properties"],
+            "evidence": {"type": "string", "enum": choices}}}
+
+
 def request_candidate(model: str, source: dict, provision: dict, focus: str, excerpt: str,
                       task: str, feedback: str = "", *, context_label: str | None = None,
-                      previous_candidate: dict | None = None, refine: bool = False) -> tuple[dict | None, dict]:
+                      previous_candidate: dict | None = None, refine: bool = False,
+                      constrain_evidence: bool = False) -> tuple[dict | None, dict]:
     labelled = "\n".join(f"{label}: {excerpt[start:end]}" for label, (start, end) in focus_lines(excerpt).items())
     scope = "segment" if context_label else "subsection"
     prompt = (
@@ -253,7 +271,8 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         + (f"Previous candidate as data: {json.dumps(previous_candidate, ensure_ascii=False)[:2500]}\n"
            if feedback and previous_candidate is not None else "")
     )
-    body = {"model": model, "keep_alive": -1, "stream": False, "think": False, "format": SCHEMA,
+    schema = evidence_schema(excerpt) if constrain_evidence else SCHEMA
+    body = {"model": model, "keep_alive": -1, "stream": False, "think": False, "format": schema,
             "messages": [{"role": "user", "content": prompt}],
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 900}}
     req = Request(OLLAMA_URL + "/api/chat", data=json.dumps(body).encode(),
@@ -263,7 +282,8 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         result = json.load(response)
     telemetry = {"elapsed_ms": round((time.perf_counter() - start) * 1000, 2),
                  "prompt_sha256": hash_text(prompt),
-                 "prompt_variant": "boolean-refine-v1" if refine else "boolean-v1",
+                 "prompt_variant": ("boolean-line-enum-v1" if constrain_evidence else
+                                    "boolean-refine-v1" if refine else "boolean-v1"),
                  "prompt_tokens": result.get("prompt_eval_count"),
                  "prompt_cached_tokens": result.get("prompt_eval_cached_count"),
                  "generated_tokens": result.get("eval_count"),
@@ -281,6 +301,7 @@ def main() -> int:
     parser.add_argument("--provision", required=True, help="unique label or stable provision key")
     parser.add_argument("--focus", default="", help="subsection, paragraph such as 1(n), or def:term")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
+    parser.add_argument("--extractor-version", type=int, choices=(5, 6), default=5)
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--task", required=True, help="precise gate to propose for review")
     parser.add_argument("--output", type=Path, required=True, help="new candidate JSON path")
@@ -304,7 +325,7 @@ def main() -> int:
     if source is None:
         parser.error("source key not found")
     payload, _ = fetch_or_load_source(source, user_agent="lean-au-law-candidate/1")
-    matches = [p for p in extract_provisions(source, payload, 5)
+    matches = [p for p in extract_provisions(source, payload, args.extractor_version)
                if args.provision.casefold() in (p["label"].casefold(), p["provision_key"].casefold())]
     if len(matches) != 1:
         parser.error(f"provision matched {len(matches)} candidates; use a stable provision key")
@@ -327,7 +348,7 @@ def main() -> int:
             candidate, telemetry = request_candidate(
                 args.model, source, provision, args.focus, excerpt, args.task, feedback,
                 context_label=args.focus[4:] if args.focus.startswith("def:") else None,
-                previous_candidate=previous_candidate, refine=True)
+                previous_candidate=previous_candidate, refine=True, constrain_evidence=args.extractor_version == 6)
             try:
                 formula, check = validate_candidate(candidate, excerpt)
             except (ValueError, TypeError) as exc:
@@ -343,6 +364,7 @@ def main() -> int:
                 args.failure_report.write_text(json.dumps({
                     "status": "failed_validation", "model": args.model,
                     "source_key": source["key"], "source_sha256": source["sha256"],
+                    "extractor_version": args.extractor_version,
                     "provision_key": provision["provision_key"], "focus": args.focus,
                     "focus_sha256": hash_text(excerpt), "attempts": attempts,
                 }, indent=2) + "\n")
@@ -363,7 +385,7 @@ def main() -> int:
         "status": "unreviewed", "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {k: source[k] for k in ("key", "title", "version_id", "url", "sha256")},
         "provision": provision["label"], "provision_key": provision["provision_key"],
-        "locator": provision["locator"], "extractor_version": 5, "provision_sha256": hash_text(text),
+        "locator": provision["locator"], "extractor_version": args.extractor_version, "provision_sha256": hash_text(text),
         "focus": args.focus, "focus_span": {"start": start, "end": end, "sha256": hash_text(excerpt)},
         "model": args.model, "requested_gate": args.task, "usage": telemetry, "attempts": attempts, "candidate": candidate, "formula": formula,
         "evidence_span": {"start": start + check["start"], "end": start + check["end"], "sha256": check["sha256"]},

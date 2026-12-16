@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d2cd3ce2ce77579917c2affaa33c9b646bd78c16c9a09c02e70839523c5285ee",
+  "scenarios_sha256": "0401d2e7d03d0243e748db7245d4ee11a9ff27b5418cf0fde994d40b6f8e6cc4",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -7982,6 +7982,37 @@
           "source_key": "acts-interpretation-act-1901",
           "provision": "2F",
           "sha256": "5efe0bbd3d447bd07db89f31c78883be58c38d0415f22f1fcd9c9a28f88e649d"
+        }
+      ]
+    },
+    {
+      "id": "governor-general-4aa-qualified-exclusion",
+      "interpretation": "The shared final condition in section 4AA(1) excludes a person qualified on the last day in office even when a modeled death path holds.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 10,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "governor_general_4aa_death_with_spouse",
+          "source_key": "governor-general-act-1974",
+          "provision": "4AA",
+          "sha256": "67d612ceef496417461ddf1f389de90e392fde222db52c6f052e14661e668829"
+        },
+        {
+          "id": "governor_general_4aa_death_without_spouse",
+          "source_key": "governor-general-act-1974",
+          "provision": "4AA",
+          "sha256": "4bdaf28a312a0f407d7e54aca4f817b807ea8a1cb91a5d6a04bf1e4bccdaa541"
+        },
+        {
+          "id": "governor_general_section_4aa_1_scope",
+          "source_key": "governor-general-act-1974",
+          "provision": "4AA",
+          "sha256": "da19f0704fa846d00337ca62000b7a470d7b8ce920e17cfdc40c976f66fc2a0a"
         }
       ]
     }

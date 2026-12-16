@@ -1,0 +1,40 @@
+{
+  "source_key": "governor-general-act-1974",
+  "version_id": "C2026C00257",
+  "extractor_version": 6,
+  "model": "qwen3:8b",
+  "runs": [
+    {
+      "artifact": "reports/candidates/governor_4aa_v6/initial_failure.json",
+      "sha256": "f6defc5b674ac7540c36d12eeca9dc1bfe0f52139cdba9c2d2e99058f6e82959",
+      "focus": "1",
+      "status": "failed_validation",
+      "attempts": 3,
+      "prompt_tokens": 2245,
+      "generated_tokens": 949,
+      "model_elapsed_ms": 11615.02
+    },
+    {
+      "artifact": "reports/candidates/governor_4aa_v6/line_enum_failure.json",
+      "sha256": "4c224ddc788bd0e7606397c34f79d288aa6f0d04b418934ec81267fceeeb35ba",
+      "focus": "1",
+      "status": "failed_validation",
+      "attempts": 3,
+      "prompt_tokens": 2172,
+      "generated_tokens": 806,
+      "model_elapsed_ms": 9636.57
+    },
+    {
+      "artifact": "reports/candidates/governor_4aa_v6/checked_draft.json",
+      "sha256": "e349f9fcb317b5d8388d49fbbbc3950883d226060e4f87e975ca1b2ef0665d64",
+      "focus": "4",
+      "status": "unreviewed",
+      "attempts": 1,
+      "prompt_tokens": 371,
+      "generated_tokens": 154,
+      "model_elapsed_ms": 1721.26
+    }
+  ],
+  "lean_artifact_sha256": "d60f6ab8e014f7d7c5574e4d4c893267c80b1178a5144577bde62aa3f5aec1db",
+  "limits": "Model-call time excludes queue waiting and Lean compilation. The first two runs target subsection (1), the checked draft targets (4). The checked draft omits the payable-benefit and no-representative conditions; it remains unreviewed."
+}

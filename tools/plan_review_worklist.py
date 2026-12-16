@@ -26,15 +26,16 @@ def digest(data: bytes) -> str:
     return sha256(data).hexdigest()
 
 
-def load_provisions(source: dict) -> list[dict]:
+def load_provisions(source: dict, version: int = 5) -> list[dict]:
     directory = configured_source_dir() or default_source_cache_dir()
     versioned = f"{source['key']}.{source['version_id']}.{source['format']}"
     filename = versioned if (directory / versioned).is_file() else None
-    return extract_provisions(source, load_local_source(source, directory, filename=filename), 5)
+    return extract_provisions(source, load_local_source(source, directory, filename=filename), version)
 
 
 def plan(sources: list[dict], rules: list[dict], loader, limit: int,
-         include_matched: bool = False, preferred: dict[str, list[str]] | None = None) -> dict:
+         include_matched: bool = False, preferred: dict[str, list[str]] | None = None,
+         recovered_loader=None) -> dict:
     if not 1 <= limit <= 1000:
         raise ValueError("limit must be between 1 and 1000")
     by_source = defaultdict(list)
@@ -51,7 +52,28 @@ def plan(sources: list[dict], rules: list[dict], loader, limit: int,
                 raise ValueError(f"unknown preferred provisions for {source['key']}: {sorted(missing)}")
             rank = {label: i for i, label in enumerate(labels)}
             provisions = sorted(provisions, key=lambda p: rank.get(p["label"], len(rank)))
-        matched, unmatched = match_rules(provisions, by_source[source["key"]])
+        source_rules = by_source[source["key"]]
+        recovered_rules = [r for r in source_rules if r.get("extractor_version") == 6]
+        matched, unmatched = match_rules(provisions, [r for r in source_rules if r.get("extractor_version") != 6])
+        recovered_keys = set()
+        if recovered_rules or (source.get("format") == "pdf" and recovered_loader is not None):
+            if recovered_loader is None:
+                raise ValueError("v6 rules require a continuation-aware loader")
+            recovered = recovered_loader(source)
+            extra, missing = match_rules(recovered, recovered_rules)
+            unmatched.extend(missing)
+            original_by_key = {p["provision_key"]: p for p in provisions}
+            recovered_keys = set(extra) | {
+                p["provision_key"] for p in recovered
+                if p["provision_key"] in original_by_key
+                and p["text"] != original_by_key[p["provision_key"]]["text"]}
+            if source.get("format") == "pdf":
+                recovered_keys = set(original_by_key)
+            for key, ids in extra.items():
+                matched.setdefault(key, []).extend(ids)
+            recovered_by_key = {p["provision_key"]: p for p in recovered}
+            provisions = [recovered_by_key[p["provision_key"]] if p["provision_key"] in recovered_keys else p
+                          for p in provisions]
         if unmatched:
             raise ValueError(f"unmatched ledger rules for {source['key']}: {unmatched[:5]}")
         pending, revisits = deque(), deque()
@@ -71,6 +93,7 @@ def plan(sources: list[dict], rules: list[dict], loader, limit: int,
                 "provision": provision["label"], "provision_key": key,
                 "provision_sha256": text_hash, "locator": provision.get("locator"),
                 "matching_rule_ids": ids,
+                "extractor_version": 6 if key in recovered_keys else 5,
                 "status": "review_existing" if ids else "no_matching_rule",
             }
             (revisits if ids else pending).append(item)
@@ -116,7 +139,8 @@ def main() -> None:
             parser.error(f"invalid or duplicate preference: {value}")
         preferred[key].append(label)
     rules = json.loads(args.ledger.read_text())["rules"]
-    result = plan(sources, rules, load_provisions, args.limit, args.include_matched, preferred)
+    result = plan(sources, rules, load_provisions, args.limit, args.include_matched, preferred,
+                  recovered_loader=lambda source: load_provisions(source, 6))
     result.update({"extractor_version": 5, "manifest_sha256": digest(args.manifest.read_bytes()),
                    "ledger_sha256": digest(args.ledger.read_bytes()), "preferred": dict(preferred),
                    "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."})

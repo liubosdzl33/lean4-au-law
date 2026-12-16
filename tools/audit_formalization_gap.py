@@ -30,7 +30,7 @@ def match_rules(provisions, rules):
     unmatched = []
     for rule in rules:
         keys = by_text.get((rule["provision"].casefold(), rule["excerpt_sha256"]), [])
-        if rule.get("extractor_version") == 5 and rule.get("provision_key"):
+        if rule.get("extractor_version") in (5, 6) and rule.get("provision_key"):
             keys = [key for key in keys if key == rule["provision_key"]]
         if len(keys) == 1:
             matched[keys[0]].append(rule["id"])
@@ -61,7 +61,17 @@ def main():
         filename = versioned if (directory / versioned).is_file() else None
         payload = load_local_source(source, directory, filename=filename)
         provisions = extract_provisions(source, payload, 5)
-        matched, unmatched = match_rules(provisions, by_source[key])
+        current = [r for r in by_source[key] if r.get("extractor_version") != 6]
+        recovered = [r for r in by_source[key] if r.get("extractor_version") == 6]
+        matched, unmatched = match_rules(provisions, current)
+        if recovered:
+            v6 = extract_provisions(source, payload, 6)
+            if [p["provision_key"] for p in provisions] != [p["provision_key"] for p in v6]:
+                raise ValueError(f"Extractor heading identities differ for {key}")
+            extra, missing = match_rules(v6, recovered)
+            for provision_key, ids in extra.items():
+                matched.setdefault(provision_key, []).extend(ids)
+            unmatched.extend(missing)
         rows.append({
             "source_key": key, "version_id": source["version_id"], "sha256": source["sha256"],
             "extracted_headings": len(provisions),
@@ -81,6 +91,8 @@ def main():
         "manifest_sha256": sha256(args.manifest.read_bytes()).hexdigest(),
         "ledger_sha256": sha256(args.ledger.read_bytes()).hexdigest(),
         "extractor_version": 5, "source_count": len(rows), "summary": summary, "sources": rows,
+        "additional_extractor_versions": sorted({r["extractor_version"] for r in rules
+                                                 if r.get("extractor_version") == 6}),
         "limits": [
             "Only sources in this manifest are counted. This is not an Australian inventory.",
             "Headings are parser candidates, not a complete count of legal rules.",

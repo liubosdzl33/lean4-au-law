@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "governor-general-act-1974",
+  "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+  "extractor_version": 6,
+  "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+  "focus": "1",
+  "focus_sha256": "695e93daf99ebb25a8eee53e1314354c5c329c57957d531b7ee80336e0707d31",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2868.08,
+        "prompt_sha256": "f7413818cef22348e628c376229ba65e360763b095f1e5b710ccf2fbbc6453af",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 548,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 268,
+        "load_duration_ns": 129420519
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_qualified_employee']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3470.91,
+        "prompt_sha256": "dcb43ba7e4ebb9f0251525bfa7c1a4c838910a95969422d42d78dc0e15e50de9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 812,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 269,
+        "load_duration_ns": 137458201
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_qualified_employee']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3297.58,
+        "prompt_sha256": "dcb43ba7e4ebb9f0251525bfa7c1a4c838910a95969422d42d78dc0e15e50de9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 812,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 269,
+        "load_duration_ns": 131888119
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_qualified_employee']"
+    }
+  ]
+}

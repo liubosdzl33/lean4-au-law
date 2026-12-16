@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "governor-general-act-1974",
+  "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+  "extractor_version": 6,
+  "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+  "focus": "1",
+  "focus_sha256": "695e93daf99ebb25a8eee53e1314354c5c329c57957d531b7ee80336e0707d31",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3553.91,
+        "prompt_sha256": "f7413818cef22348e628c376229ba65e360763b095f1e5b710ccf2fbbc6453af",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 548,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 317,
+        "load_duration_ns": 130886676
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4361.22,
+        "prompt_sha256": "4ec6d9852bc56cf71ae24f508cd65143ea406bf47b49c0801d4a5193bf2efc92",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 848,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 316,
+        "load_duration_ns": 131624058
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3699.89,
+        "prompt_sha256": "8d95c4941e8d9a6bc11d0d9c2b836794f4544699451b2b62bc376cd8e7bda2c4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 849,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 316,
+        "load_duration_ns": 130329231
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    }
+  ]
+}

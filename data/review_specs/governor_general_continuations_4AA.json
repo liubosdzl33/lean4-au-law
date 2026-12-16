@@ -1,0 +1,162 @@
+{
+  "source_key": "governor-general-act-1974",
+  "version_id": "C2026C00257",
+  "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+  "extractor_version": 6,
+  "provision": "4AA",
+  "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+  "provision_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4AA(1)": {
+      "start": 98,
+      "end": 786,
+      "sha256": "695e93daf99ebb25a8eee53e1314354c5c329c57957d531b7ee80336e0707d31"
+    },
+    "4AA(4)": {
+      "start": 2174,
+      "end": 2426,
+      "sha256": "f221048f9ea5635db972778eeb15e32a427c8f2e92bbe07eb56ae0a4a2832fa2"
+    },
+    "4AA(5)": {
+      "start": 2426,
+      "end": 2575,
+      "sha256": "efef0321f9b0dea8df60a4550e37a176ef1dec47db35298c4d16a5e34321e503"
+    }
+  },
+  "rules": [
+    {
+      "id": "governor_general_section_4aa_1_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "deathPathA",
+        "deathPathB",
+        "lastDayQualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "deathPathA"
+              },
+              {
+                "var": "deathPathB"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lastDayQualified"
+            }
+          }
+        ]
+      },
+      "review_note": "The final not-qualified-employee condition applies to both death paths in subsection (1). The paths and qualification are supplied facts.",
+      "passage_ids": [
+        "4AA(1)"
+      ]
+    },
+    {
+      "id": "governor_general_4aa_death_without_spouse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "currentOrFormerGovernorGeneral",
+        "deathOnOrAfterJuly2006",
+        "withoutLeavingSpouse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentOrFormerGovernorGeneral"
+          },
+          {
+            "var": "deathOnOrAfterJuly2006"
+          },
+          {
+            "var": "withoutLeavingSpouse"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) requires a current or former Governor-General, death on or after 1 July 2006 and no spouse left.",
+      "passage_ids": [
+        "4AA(1)"
+      ]
+    },
+    {
+      "id": "governor_general_4aa_death_with_spouse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "currentOrFormerGovernorGeneral",
+        "diedLeavingSpouseOrSpouses",
+        "soleSpouseDiedOnOrAfterDate",
+        "multipleSpousesAllDiedLastOnOrAfterDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentOrFormerGovernorGeneral"
+          },
+          {
+            "var": "diedLeavingSpouseOrSpouses"
+          },
+          {
+            "or": [
+              {
+                "var": "soleSpouseDiedOnOrAfterDate"
+              },
+              {
+                "var": "multipleSpousesAllDiedLastOnOrAfterDate"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b) distinguishes one spouse from multiple spouses. The date is 1 July 2006. The multiple-spouse input includes all deaths and the last death date.",
+      "passage_ids": [
+        "4AA(1)"
+      ]
+    },
+    {
+      "id": "governor_general_4aa_payment_fallback",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "benefitPayableUnderTwo",
+        "noPersonalRepresentativeFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitPayableUnderTwo"
+          },
+          {
+            "var": "noPersonalRepresentativeFound"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) directs payment to individuals determined by the Minister when the benefit is payable under (2) and no personal representative can be found. Recipient selection is external.",
+      "passage_ids": [
+        "4AA(4)"
+      ]
+    },
+    {
+      "id": "governor_general_4aa_appropriation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "benefitUnderTwo"
+      ],
+      "formula": {
+        "var": "benefitUnderTwo"
+      },
+      "review_note": "Subsection (5) charges a benefit under (2) to the Consolidated Revenue Fund. The input assumes the benefit is established under (2).",
+      "passage_ids": [
+        "4AA(5)"
+      ]
+    }
+  ]
+}

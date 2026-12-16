@@ -62,10 +62,12 @@ def packets(source: dict, provisions: list[dict], drafts: dict, rules: list[dict
             max_chars: int, recovered: dict | None = None) -> list[dict]:
     """One packet per provision with at least one usable proposal."""
     matching = {}
+    recovered_matching = {}
     for rule in rules:
         if rule["source_key"] == source["key"]:
             identity = rule.get("provision_key") or rule["provision"]
-            matching.setdefault((identity, rule.get("excerpt_sha256")), []).append(rule["id"])
+            target = recovered_matching if rule.get("extractor_version") == 6 else matching
+            target.setdefault((identity, rule.get("excerpt_sha256")), []).append(rule["id"])
     result = []
     seen = set()
     for provision in provisions:
@@ -96,6 +98,8 @@ def packets(source: dict, provisions: list[dict], drafts: dict, rules: list[dict
                                                       if drafts.get(s["id"], {}).get("status") != "unreviewed"],
                        "proposals": proposals}
         alternate = (recovered or {}).get(key)
+        recovered_ids = sorted(recovered_matching.get((key, alternate["excerpt_sha256"]), [])) if alternate else []
+        packet["recovered_matching_rule_ids"] = recovered_ids
         if alternate and alternate["text"] != provision["text"]:
             packet["extraction_review_required"] = {
                 "extractor_version": 6, "provision_sha256": alternate["excerpt_sha256"],
@@ -103,7 +107,8 @@ def packets(source: dict, provisions: list[dict], drafts: dict, rules: list[dict
                 "reason": "PDF continuation extraction differs from the draft's v5 binding."}
         result.append(packet)
     # Review unmodeled headings first, then complete single-segment packets.
-    return sorted(result, key=lambda p: (bool(p["matching_rule_ids"]), p["segment_count"] != 1))
+    return sorted(result, key=lambda p: (bool(p["matching_rule_ids"] or p["recovered_matching_rule_ids"]),
+                                         p["segment_count"] != 1))
 
 
 def main() -> int:

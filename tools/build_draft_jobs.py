@@ -51,10 +51,13 @@ def focus_jobs(item: dict, text: str) -> tuple[list[dict], list[dict]]:
             "task": ("Propose one Boolean rule explicitly supported by this source span. "
                      "Preserve conditions and exceptions. Name the rule " + identifier + "."),
         })
+        if item.get("extractor_version", 5) != 5:
+            jobs[-1]["extractor_version"] = item["extractor_version"]
     return jobs, skipped
 
 
-def build(worklist: dict, sources: dict, loader, limit: int, offset: int = 0) -> dict:
+def build(worklist: dict, sources: dict, loader, limit: int, offset: int = 0,
+          recovered_loader=None) -> dict:
     if not 1 <= limit <= 1000:
         raise ValueError("limit must be between 1 and 1000")
     if offset < 0:
@@ -71,9 +74,14 @@ def build(worklist: dict, sources: dict, loader, limit: int, offset: int = 0) ->
         if item["id"] in seen:
             raise ValueError("duplicate worklist item")
         seen.add(item["id"])
-        if key not in cache:
-            cache[key] = {p["provision_key"]: p for p in loader(source)}
-        provision = cache[key].get(item["provision_key"])
+        version = item.get("extractor_version", 5)
+        if version not in (5, 6) or (version == 6 and recovered_loader is None):
+            raise ValueError("unsupported worklist extractor")
+        cache_key = (key, version)
+        if cache_key not in cache:
+            active_loader = loader if version == 5 else recovered_loader
+            cache[cache_key] = {p["provision_key"]: p for p in active_loader(source)}
+        provision = cache[cache_key].get(item["provision_key"])
         if (not provision or provision["label"] != item["provision"]
                 or digest(provision["text"].encode()) != item["provision_sha256"]):
             raise ValueError(f"stale provision pin for {key}:{item['provision']}")
@@ -109,7 +117,8 @@ def main() -> None:
         if worklist.get(field) != digest(path.read_bytes()):
             parser.error(f"stale worklist {field}")
     sources = {s["key"]: s for s in validate_manifest(json.loads(args.manifest.read_text()))}
-    result = build(worklist, sources, load_provisions, args.limit, args.offset)
+    result = build(worklist, sources, load_provisions, args.limit, args.offset,
+                   recovered_loader=lambda source: load_provisions(source, 6))
     result["worklist_sha256"] = digest(args.worklist.read_bytes())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

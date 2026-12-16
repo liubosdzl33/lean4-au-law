@@ -50,6 +50,20 @@ class ReviewWorklistTests(unittest.TestCase):
         second = plan([{**s, "version_id": "v2"}], [], load, 1)["items"][0]["id"]
         self.assertNotEqual(first, second)
 
+    def test_pdf_worklist_uses_recovered_text_and_matches_v6_rules(self):
+        s = {**source("a"), "format": "pdf"}
+        old = provision("1")
+        new = {**old, "text": "text 1 continued"}
+        r = {**rule("a", "1"), "extractor_version": 6, "provision_key": old["provision_key"],
+             "excerpt_sha256": sha256(new["text"].encode()).hexdigest()}
+        result = plan([s], [r], lambda _: [old], 1, True, recovered_loader=lambda _: [new])
+        item = result["items"][0]
+        self.assertEqual(item["extractor_version"], 6)
+        self.assertEqual(item["provision_sha256"], r["excerpt_sha256"])
+        self.assertEqual(item["matching_rule_ids"], [r["id"]])
+        with self.assertRaises(ValueError):
+            plan([s], [r], lambda _: [old], 1, True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12922,6 +12922,69 @@
       },
       "expect": "disjoint",
       "interpretation": "Under section 2F(1)(b), a family relationship defined by 2F(6) excludes the modeled de facto test. The family predicate is bound directly to the negative family input."
+    },
+    {
+      "id": "governor-general-4aa-qualified-exclusion",
+      "variables": [
+        "currentOrFormer",
+        "deathDate",
+        "leavesSpouse",
+        "soleSpouseDate",
+        "multipleSpousesDate",
+        "lastDayQualified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "governor_general_section_4aa_1_scope",
+          "inputs": {
+            "deathPathA": {
+              "rule": {
+                "id": "governor_general_4aa_death_without_spouse",
+                "inputs": {
+                  "currentOrFormerGovernorGeneral": {
+                    "var": "currentOrFormer"
+                  },
+                  "deathOnOrAfterJuly2006": {
+                    "var": "deathDate"
+                  },
+                  "withoutLeavingSpouse": {
+                    "not": {
+                      "var": "leavesSpouse"
+                    }
+                  }
+                }
+              }
+            },
+            "deathPathB": {
+              "rule": {
+                "id": "governor_general_4aa_death_with_spouse",
+                "inputs": {
+                  "currentOrFormerGovernorGeneral": {
+                    "var": "currentOrFormer"
+                  },
+                  "diedLeavingSpouseOrSpouses": {
+                    "var": "leavesSpouse"
+                  },
+                  "soleSpouseDiedOnOrAfterDate": {
+                    "var": "soleSpouseDate"
+                  },
+                  "multipleSpousesAllDiedLastOnOrAfterDate": {
+                    "var": "multipleSpousesDate"
+                  }
+                }
+              }
+            },
+            "lastDayQualified": {
+              "var": "lastDayQualified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "lastDayQualified"
+      },
+      "expect": "disjoint",
+      "interpretation": "The shared final condition in section 4AA(1) excludes a person qualified on the last day in office even when a modeled death path holds."
     }
   ]
 }

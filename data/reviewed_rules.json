@@ -22,20 +22,6 @@
       "review_note": "Encodes only the stated funding source; the model proposal's unsupported consequence was excluded."
     },
     {
-      "id": "governor_general_section_4aa_1_scope",
-      "kind": "guarded_disjunction_scope",
-      "source_key": "governor-general-act-1974",
-      "provision": "4AA",
-      "locator": "4AA(1)",
-      "excerpt_sha256": "662e011f14c9df4bc0f07195aae966bb9ecfb284de626e2f109a47f761d62b09",
-      "disjunct_variables": [
-        "deathPathA",
-        "deathPathB"
-      ],
-      "shared_gate_variable": "lastDayQualified",
-      "review_note": "Models the two death paths under the shared final qualified-employee condition; legal definitions of the inputs remain unmodeled."
-    },
-    {
       "id": "income_tax_assessment_act_1997_section_6_5_scope",
       "kind": "ordinary_income_scope",
       "source_key": "income-tax-assessment-act-1997",
@@ -110198,6 +110184,154 @@
       "excerpt_sha256": "91a1de2ce39ff6df7dd3d813c1c507899e22b03d4bef2d57336b2c717c5cc76c",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Definitions / section 2M Sitting day / subsection (3)"
+    },
+    {
+      "id": "governor_general_section_4aa_1_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The final not-qualified-employee condition applies to both death paths in subsection (1). The paths and qualification are supplied facts.",
+      "boolean_inputs": [
+        "deathPathA",
+        "deathPathB",
+        "lastDayQualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "deathPathA"
+              },
+              {
+                "var": "deathPathB"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "lastDayQualified"
+            }
+          }
+        ]
+      },
+      "source_key": "governor-general-act-1974",
+      "provision": "4AA",
+      "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+      "extractor_version": 6,
+      "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+      "reviewed_on": "2026-12-17",
+      "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (1)"
+    },
+    {
+      "id": "governor_general_4aa_death_without_spouse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) requires a current or former Governor-General, death on or after 1 July 2006 and no spouse left.",
+      "boolean_inputs": [
+        "currentOrFormerGovernorGeneral",
+        "deathOnOrAfterJuly2006",
+        "withoutLeavingSpouse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentOrFormerGovernorGeneral"
+          },
+          {
+            "var": "deathOnOrAfterJuly2006"
+          },
+          {
+            "var": "withoutLeavingSpouse"
+          }
+        ]
+      },
+      "source_key": "governor-general-act-1974",
+      "provision": "4AA",
+      "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+      "extractor_version": 6,
+      "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+      "reviewed_on": "2026-12-17",
+      "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (1)"
+    },
+    {
+      "id": "governor_general_4aa_death_with_spouse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) distinguishes one spouse from multiple spouses. The date is 1 July 2006. The multiple-spouse input includes all deaths and the last death date.",
+      "boolean_inputs": [
+        "currentOrFormerGovernorGeneral",
+        "diedLeavingSpouseOrSpouses",
+        "soleSpouseDiedOnOrAfterDate",
+        "multipleSpousesAllDiedLastOnOrAfterDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentOrFormerGovernorGeneral"
+          },
+          {
+            "var": "diedLeavingSpouseOrSpouses"
+          },
+          {
+            "or": [
+              {
+                "var": "soleSpouseDiedOnOrAfterDate"
+              },
+              {
+                "var": "multipleSpousesAllDiedLastOnOrAfterDate"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "governor-general-act-1974",
+      "provision": "4AA",
+      "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+      "extractor_version": 6,
+      "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+      "reviewed_on": "2026-12-17",
+      "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (1)"
+    },
+    {
+      "id": "governor_general_4aa_payment_fallback",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) directs payment to individuals determined by the Minister when the benefit is payable under (2) and no personal representative can be found. Recipient selection is external.",
+      "boolean_inputs": [
+        "benefitPayableUnderTwo",
+        "noPersonalRepresentativeFound"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitPayableUnderTwo"
+          },
+          {
+            "var": "noPersonalRepresentativeFound"
+          }
+        ]
+      },
+      "source_key": "governor-general-act-1974",
+      "provision": "4AA",
+      "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+      "extractor_version": 6,
+      "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+      "reviewed_on": "2026-12-17",
+      "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (4)"
+    },
+    {
+      "id": "governor_general_4aa_appropriation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) charges a benefit under (2) to the Consolidated Revenue Fund. The input assumes the benefit is established under (2).",
+      "boolean_inputs": [
+        "benefitUnderTwo"
+      ],
+      "formula": {
+        "var": "benefitUnderTwo"
+      },
+      "source_key": "governor-general-act-1974",
+      "provision": "4AA",
+      "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+      "extractor_version": 6,
+      "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+      "reviewed_on": "2026-12-17",
+      "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (5)"
     }
   ]
 }

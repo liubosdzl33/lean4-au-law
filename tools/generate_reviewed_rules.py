@@ -399,8 +399,8 @@ def validate_rule(rule: dict, source_by_key: dict[str, dict]) -> None:
         if variables != expected_inputs:
             raise ValueError(f"Corporations Act section 530 Boolean inputs must be {expected_inputs}")
     if rule["kind"] == "reviewed_boolean_formula":
-        if rule["extractor_version"] not in {3, 5}:
-            raise ValueError("reviewed Boolean formulas must use schedule-aware extractor version 3 or 5")
+        if rule["extractor_version"] not in {3, 5, 6}:
+            raise ValueError("reviewed Boolean formulas require extractor version 3, 5 or 6")
         if not re.fullmatch(r"v3:[0-9a-f]{64}", rule["provision_key"]):
             raise ValueError("reviewed Boolean formulas require a v3 provision key")
         variables = rule["boolean_inputs"]

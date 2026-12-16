@@ -1,8 +1,8 @@
 # Australian law interaction checks
 
 The [configured report](../reports/rule_conflict_checks.json) evaluates
-320 Boolean scenarios against reviewed rules. All 320 match their stated
-expectations. There are 260 disjoint scenarios and 60 with expected overlap.
+321 Boolean scenarios against reviewed rules. All 321 match their stated
+expectations. There are 261 disjoint scenarios and 60 with expected overlap.
 An overlap can represent an intended exception or override.
 
 For example, the Acts Interpretation Act section 2F check binds the
@@ -20,8 +20,7 @@ interpretations when adding rules.
 python3 tools/check_rule_conflicts.py --check
 ```
 
-The [PDF continuation audit](../reports/pdf_continuations.json) flags a
-legacy binding for Governor-General Act section 4AA(1) whose extracted
-provision changes under the continuation-aware extractor. Review the
-official PDF and rebind the rule before treating its source coverage as
-complete. The existing interaction results retain their v5 bindings.
+The [PDF continuation audit](../reports/pdf_continuations.json) records the
+recovered Governor-General Act section 4AA bindings. A configured check
+tests the shared qualification exclusion against the modeled death paths.
+The recovered text and its legal interpretation still require review.

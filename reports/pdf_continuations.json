@@ -3,7 +3,7 @@
     5,
     6
   ],
-  "ledger_sha256": "efadcc361cd6046a3c21218dd208070550a960b2dadd2536ca2b6c3cab1cc980",
+  "ledger_sha256": "4728d227796842af232e6e47fdb59df45d5591bbc442dfa93e92f42413915876",
   "sources": [
     {
       "source_key": "governor-general-act-1974",
@@ -20,7 +20,8 @@
           "v6_sha256": "c480d6a1825728a197fa6afc9e946a494b95e62368ad865c470d83ce056eeba4",
           "v5_chars": 493,
           "v6_chars": 4941,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "2B",
@@ -30,7 +31,8 @@
           "v6_sha256": "527b643c014a00d489bdb962569ac37181e1c48874c6ca8cd67b47ffcc19f925",
           "v5_chars": 1175,
           "v6_chars": 2850,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4",
@@ -40,7 +42,8 @@
           "v6_sha256": "45986963f3a74fbca1f586bb689812088ee95679e7803ca2672a9c35354e3f20",
           "v5_chars": 765,
           "v6_chars": 737,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4AA",
@@ -50,7 +53,12 @@
           "v6_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
           "v5_chars": 1491,
           "v6_chars": 2905,
-          "affected_legacy_rule_ids": [
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": [
+            "governor_general_4aa_appropriation",
+            "governor_general_4aa_death_with_spouse",
+            "governor_general_4aa_death_without_spouse",
+            "governor_general_4aa_payment_fallback",
             "governor_general_section_4aa_1_scope"
           ]
         },
@@ -62,7 +70,8 @@
           "v6_sha256": "50f86be3be78071cda3e3fb1bb9f2d9535d443642ef191b70ef5b6ee9164f5ee",
           "v5_chars": 656,
           "v6_chars": 627,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4AD",
@@ -72,7 +81,8 @@
           "v6_sha256": "715fb3c610a406666164be5e7e16c4e2bd63d1e95f614671ddab254bc7f2f836",
           "v5_chars": 391,
           "v6_chars": 362,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4AG",
@@ -82,7 +92,8 @@
           "v6_sha256": "2ac944c41cb6066e9f4f53d61a1280cbfbb9a34f348beafc0ff62fa37d7ab6bf",
           "v5_chars": 211,
           "v6_chars": 182,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4B",
@@ -92,7 +103,8 @@
           "v6_sha256": "8f307970a560411cc45a6554a6dae43aab7b8f6408c5fe217600bce64feeb5ba",
           "v5_chars": 377,
           "v6_chars": 348,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4BA",
@@ -102,7 +114,8 @@
           "v6_sha256": "3dcfd783ba494b200ad42b229f789ea824286c5696faf12cb5da87cacde679ee",
           "v5_chars": 1599,
           "v6_chars": 4498,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4C",
@@ -112,7 +125,8 @@
           "v6_sha256": "2ae0d4d208409e54125640b26f34e12ec7a6f054ddda14941b9fa6bd28e5ef64",
           "v5_chars": 1377,
           "v6_chars": 1348,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "4E",
@@ -122,7 +136,8 @@
           "v6_sha256": "cf25a5aba9b09c1a3fd4c3356a80b7c4225b96b31c3616f4f5ae21a2177c88c2",
           "v5_chars": 451,
           "v6_chars": 3559,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "8",
@@ -132,7 +147,8 @@
           "v6_sha256": "2864d5f0b49e17cd36c301c8d2cdb3e87daaea7fa5663684c3fe60be9fa9257a",
           "v5_chars": 412,
           "v6_chars": 383,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         },
         {
           "provision": "20",
@@ -142,7 +158,8 @@
           "v6_sha256": "5af71e4a6116390ec21bf5dab4f98ec82a93b7aba54abf415ae312c36cd8488e",
           "v5_chars": 290,
           "v6_chars": 261,
-          "affected_legacy_rule_ids": []
+          "affected_legacy_rule_ids": [],
+          "recovered_rule_ids": []
         }
       ]
     },

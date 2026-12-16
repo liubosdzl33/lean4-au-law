@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T20:52:26.345605+00:00",
+  "source": {
+    "key": "governor-general-act-1974",
+    "title": "Governor-General Act 1974",
+    "version_id": "C2026C00257",
+    "url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+    "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
+  },
+  "provision": "4AA",
+  "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+  "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse",
+  "extractor_version": 6,
+  "provision_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+  "focus": "4",
+  "focus_span": {
+    "start": 2174,
+    "end": 2426,
+    "sha256": "f221048f9ea5635db972778eeb15e32a427c8f2e92bbe07eb56ae0a4a2832fa2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5b8002e05a6b7ce174de.",
+  "usage": {
+    "elapsed_ms": 1721.26,
+    "prompt_sha256": "70f54158a868714454ee03f17bbc254d1a9324076c609133637fa7f6ee7711b6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 130986033
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1721.26,
+        "prompt_sha256": "70f54158a868714454ee03f17bbc254d1a9324076c609133637fa7f6ee7711b6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 130986033
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_5b8002e05a6b7ce174de",
+    "meaning": "true means the benefit amount is payable to any individual or individuals determined by the Minister",
+    "inputs": [
+      "minister_determines"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_determines",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the condition that no personal representative can be found is unmodeled",
+      "the condition that an amount of benefit is payable under subsection (2) is unmodeled"
+    ]
+  },
+  "formula": {
+    "var": "minister_determines"
+  },
+  "evidence_span": {
+    "start": 2356,
+    "end": 2411,
+    "sha256": "26cb4b85be9ba55afa4650c2aad12407c10f3035cdf13b53cb17877d7f14818b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

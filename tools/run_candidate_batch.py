@@ -57,7 +57,7 @@ def verify_record(record: dict, source: dict, provision: dict, job: dict, model:
     expected = {
         "status": "unreviewed", "source": expected_source, "provision": provision["label"],
         "provision_key": provision["provision_key"], "locator": provision["locator"],
-        "extractor_version": 5, "provision_sha256": hash_text(text), "focus": job["focus"],
+        "extractor_version": job.get("extractor_version", 5), "provision_sha256": hash_text(text), "focus": job["focus"],
         "focus_span": {"start": start, "end": end, "sha256": hash_text(excerpt)},
         "model": model, "requested_gate": job["task"],
     }
@@ -104,7 +104,10 @@ def main() -> int:
         parser.error("jobs must be a nonempty list")
     names = set()
     for job in jobs:
-        if (set(job) != {"name", "source_key", "provision_key", "focus", "task"}
+        required = {"name", "source_key", "provision_key", "focus", "task"}
+        if (set(job) not in (required, required | {"extractor_version"})
+                or type(job.get("extractor_version", 5)) is not int
+                or job.get("extractor_version", 5) not in (5, 6)
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", job["name"])
                 or not re.fullmatch(r"v3:[0-9a-f]{64}", job["provision_key"])
                 or job["source_key"] not in sources or not isinstance(job["focus"], str)
@@ -148,12 +151,15 @@ def main() -> int:
             failure_report_written = False
             try:
                 key = job["source_key"]
-                if key not in cache:
+                version = job.get("extractor_version", 5)
+                if key not in payloads:
                     source = sources[key]
                     payload, _ = fetch_or_load_source(source, user_agent="lean-au-law-candidate/1")
                     payloads[key] = payload
-                    cache[key] = {p["provision_key"]: p for p in extract_provisions(source, payload, 5)}
-                provision = cache[key][job["provision_key"]]
+                if (key, version) not in cache:
+                    cache[key, version] = {p["provision_key"]: p for p in extract_provisions(
+                        sources[key], payloads[key], version)}
+                provision = cache[key, version][job["provision_key"]]
                 source = sources[key]
                 prior_result = prior_results.get(job["name"], {})
                 if "failure_report" in prior_result:
@@ -166,6 +172,8 @@ def main() -> int:
                     expected = {"status": "failed_validation", "model": args.model, "source_key": key,
                                 "source_sha256": source["sha256"], "provision_key": provision["provision_key"],
                                 "focus": job["focus"], "focus_sha256": hash_text(provision["text"][start:end])}
+                    if version == 6:
+                        expected["extractor_version"] = 6
                     if (sha256(raw).hexdigest() != prior_result["failure_report_sha256"]
                             or any(failure.get(k) != v for k, v in expected.items())):
                         raise ValueError("saved failure differs from current source or job")
@@ -190,6 +198,7 @@ def main() -> int:
                     command = [sys.executable, str(ROOT / "tools/propose_boolean_rule.py"),
                                "--manifest", str(args.manifest.resolve()), "--source-key", key,
                                "--provision", job["provision_key"], "--focus", job["focus"],
+                               "--extractor-version", str(version),
                                "--task", job["task"], "--model", args.model,
                                "--output", str(output.resolve()), "--check-lean",
                                "--failure-report", str(failure_report.resolve())]

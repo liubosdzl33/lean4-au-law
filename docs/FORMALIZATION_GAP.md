@@ -7,14 +7,15 @@ requires the provision key.
 
 The current manifest contains 16 Commonwealth sources and 21,601 extracted
 heading candidates. **860** have at least one matching rule and **20,741**
-have none. All **3,154** ledger rules match a heading. These counts describe
+have none. All **3,158** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
 
 The [PDF continuation audit](../reports/pdf_continuations.json) identifies
 blocks whose v5 extraction differs from v6. These counts retain the v5
-bindings, including the flagged legacy rule, pending source review.
+bindings and the recovered v6 section 4AA bindings. The audit matches each
+rule against its recorded extractor version.
 
 ```sh
 python3 tools/audit_formalization_gap.py

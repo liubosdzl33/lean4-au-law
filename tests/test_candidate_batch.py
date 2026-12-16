@@ -1,6 +1,6 @@
 import unittest
 
-from tools.propose_boolean_rule import focused_span, hash_text, validate_candidate
+from tools.propose_boolean_rule import evidence_schema, focused_span, hash_text, validate_candidate
 from tools.run_candidate_batch import verify_record
 
 
@@ -33,6 +33,22 @@ class CandidateBatchTests(unittest.TestCase):
     def test_reconstructs_lean(self):
         record, source, provision, job = self.fixture()
         self.assertIn("candidate_request_gate", verify_record(record, source, provision, job, "local"))
+
+    def test_extractor_version_is_bound(self):
+        record, source, provision, job = self.fixture()
+        job["extractor_version"] = 6
+        with self.assertRaises(ValueError):
+            verify_record(record, source, provision, job, "local")
+        record["extractor_version"] = 6
+        self.assertIn("candidate_request_gate", verify_record(record, source, provision, job, "local"))
+
+    def test_evidence_schema_only_offers_valid_source_lines(self):
+        text = "First condition applies.\nSecond condition applies.\nThird condition applies."
+        schema = evidence_schema(text)
+        self.assertIn("L1, L2", schema["properties"]["evidence"]["enum"])
+        self.assertNotIn("L4", schema["properties"]["evidence"]["enum"])
+        with self.assertRaises(ValueError):
+            evidence_schema("x")
 
     def test_rejects_changed_source_formula_and_status(self):
         for field, value in (("provision_sha256", "0" * 64), ("formula", {"var": "request_made"}),

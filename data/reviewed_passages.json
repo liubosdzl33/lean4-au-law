@@ -22296,6 +22296,53 @@
           "7.3(7)"
         ]
       }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "extractor_version": 6,
+      "provisions": {
+        "4AA": {
+          "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+          "text_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+          "passages": {
+            "4AA(1)": {
+              "start": 98,
+              "end": 786,
+              "sha256": "695e93daf99ebb25a8eee53e1314354c5c329c57957d531b7ee80336e0707d31"
+            },
+            "4AA(4)": {
+              "start": 2174,
+              "end": 2426,
+              "sha256": "f221048f9ea5635db972778eeb15e32a427c8f2e92bbe07eb56ae0a4a2832fa2"
+            },
+            "4AA(5)": {
+              "start": 2426,
+              "end": 2575,
+              "sha256": "efef0321f9b0dea8df60a4550e37a176ef1dec47db35298c4d16a5e34321e503"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "governor_general_section_4aa_1_scope": [
+          "4AA(1)"
+        ],
+        "governor_general_4aa_death_without_spouse": [
+          "4AA(1)"
+        ],
+        "governor_general_4aa_death_with_spouse": [
+          "4AA(1)"
+        ],
+        "governor_general_4aa_payment_fallback": [
+          "4AA(4)"
+        ],
+        "governor_general_4aa_appropriation": [
+          "4AA(5)"
+        ]
+      }
     }
   ]
 }

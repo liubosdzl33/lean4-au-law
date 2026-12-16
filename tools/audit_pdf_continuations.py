@@ -29,11 +29,15 @@ def compare(source: dict, payload: bytes, rules: list[dict] | None = None) -> di
                               and r.get("provision_key", a["provision_key"]) == a["provision_key"]
                               and r["provision"] == a["label"]
                               and r.get("excerpt_sha256") == hash_text(a["text"]))
+            recovered = sorted(r["id"] for r in (rules or []) if r["source_key"] == source["key"]
+                               and r.get("extractor_version") == 6
+                               and r.get("provision_key") == b["provision_key"]
+                               and r.get("excerpt_sha256") == hash_text(b["text"]))
             changes.append({"provision": a["label"], "provision_key": a["provision_key"],
                             "locator": a["locator"], "v5_sha256": hash_text(a["text"]),
                             "v6_sha256": hash_text(b["text"]),
                             "v5_chars": len(a["text"]), "v6_chars": len(b["text"]),
-                            "affected_legacy_rule_ids": affected})
+                            "affected_legacy_rule_ids": affected, "recovered_rule_ids": recovered})
     return {"source_key": source["key"], "version_id": source["version_id"],
             "source_sha256": source["sha256"], "headings": len(old), "changed": len(changes),
             "changes": changes}

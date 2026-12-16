@@ -1,0 +1,56 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "549B",
+  "provision_key": "v3:4ba35a606139077b8a99743b0df717e6a318fa0f2e49f64cb97c0f98c380cc3b",
+  "provision_sha256": "ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "549B(1)": {
+      "start": 56,
+      "end": 278,
+      "sha256": "b371f663b2429574001c57cf41ce6e33a37d481af0ef3de9364019ed959896bc"
+    },
+    "549B(2)": {
+      "start": 279,
+      "end": 439,
+      "sha256": "693c2d27e349ceec4096c453448f2da886e6d23425734838e9a60268853aad51"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_liquid_start_qualification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "temporary_incapacity_exemption"
+      ],
+      "formula": {
+        "not": {
+          "var": "temporary_incapacity_exemption"
+        }
+      },
+      "review_note": "Without a temporary incapacity exemption the period starts on qualification day.",
+      "passage_ids": [
+        "549B(1)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_start_incapacity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "temporary_incapacity_exemption"
+      ],
+      "formula": {
+        "var": "temporary_incapacity_exemption"
+      },
+      "review_note": "With a temporary incapacity exemption the period starts on the day incapacity began.",
+      "passage_ids": [
+        "549B(2)"
+      ]
+    }
+  ]
+}

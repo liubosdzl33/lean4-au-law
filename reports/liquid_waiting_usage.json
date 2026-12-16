@@ -1,0 +1,123 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/liquid_waiting_checkpoint.json",
+      "sha256": "dbbae01013feeab1e5dadefa5ed10a49cc761735e1b1d0981ea65e8ae110625a",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "liquid-549a-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1646.83,
+                "prompt_sha256": "425b4a1f8db24b6f3fcb084d2745ce13808ae6850de8312c5a477cf980a1f80e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 464,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 135283558
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "liquid-549a-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1659.3,
+                "prompt_sha256": "d439d8bbd4fd2bc2f616b8176f67fe1dc1e86687701ccd0354075197efb7db10",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 458,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 135186208
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "liquid-549a-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2368.59,
+                "prompt_sha256": "f59f4a2e6a374d8148fcaa6810edf80df9afbef22949aad35f4fc9c9a4b89c14",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 462,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 219,
+                "load_duration_ns": 133153657
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "liquid-549b-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1951.76,
+                "prompt_sha256": "75146ef6913076b8a2b2e329ea49f11b190914c701cd9b10cf5fc76b56587afd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 369,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 136,
+                "load_duration_ns": 136844883
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "liquid-549c-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2137.34,
+                "prompt_sha256": "e3d1f524717294d68af3292b4b850212c60dd0280c6367b231ef038165160b31",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 373,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 167,
+                "load_duration_ns": 131226188
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 5,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 2126,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 806,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 9763.82,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

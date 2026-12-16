@@ -1,0 +1,122 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "549C",
+  "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+  "provision_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "549C(1)": {
+      "start": 65,
+      "end": 367,
+      "sha256": "bed2af53d1e95e1ec401332fbe1c0e4eb020e40ec94d43228b6564430b315f51"
+    },
+    "549C(2)": {
+      "start": 368,
+      "end": 889,
+      "sha256": "959db306808e4d03bd23a9257ca958b0dc4948add634fee12fb65947eaac4c5d"
+    },
+    "549C(3)": {
+      "start": 890,
+      "end": 1091,
+      "sha256": "6fa2d6b81379faf25c0d6c7924d1719fdeae0d9897d779d5569fb295a85a04e6"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_liquid_max_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 13,
+      "unit": "weeks",
+      "review_note": "The number of whole weeks under subsection (2) is capped at 13.",
+      "passage_ids": [
+        "549C(1)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_small_divisor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "member_of_couple",
+        "dependent_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "not": {
+              "var": "dependent_child"
+            }
+          }
+        ]
+      },
+      "review_note": "The $500 divisor applies only when neither a couple member nor a person with a dependent child.",
+      "passage_ids": [
+        "549C(2)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_divisor_single",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 500,
+      "unit": "dollars",
+      "review_note": "Subsection (2)(a) of the divisor definition sets $500 for a person who is neither a couple member nor has a dependent child. The formula is an image pinned in data/epub_formula_evidence.json.",
+      "passage_ids": [
+        "549C(2)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_divisor_other",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 1000,
+      "unit": "dollars",
+      "review_note": "The divisor is $1,000 otherwise. The image formula is pinned in data/epub_formula_evidence.json.",
+      "passage_ids": [
+        "549C(2)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_count_week",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "whole_week",
+        "after_claim",
+        "qualified_during_week"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whole_week"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "after_claim"
+                }
+              },
+              {
+                "var": "qualified_during_week"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Disregard fractions and weeks after claim during which the person was not qualified. The caller supplies the statutory classification of each week.",
+      "passage_ids": [
+        "549C(3)"
+      ]
+    }
+  ]
+}

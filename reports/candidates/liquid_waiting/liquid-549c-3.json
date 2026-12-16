@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:48:43.016485+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549C",
+  "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+  "focus": "3",
+  "focus_span": {
+    "start": 890,
+    "end": 1091,
+    "sha256": "6fa2d6b81379faf25c0d6c7924d1719fdeae0d9897d779d5569fb295a85a04e6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify which weeks and fractions are disregarded in calculating the liquid assets test waiting period.",
+  "usage": {
+    "elapsed_ms": 2137.34,
+    "prompt_sha256": "e3d1f524717294d68af3292b4b850212c60dd0280c6367b231ef038165160b31",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 131226188
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2137.34,
+        "prompt_sha256": "e3d1f524717294d68af3292b4b850212c60dd0280c6367b231ef038165160b31",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 131226188
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "disregard_weeks_and_fractions",
+    "meaning": "true means the week or fraction of a week is excluded from the liquid assets test waiting period calculation",
+    "inputs": [
+      "week_not_qualified",
+      "fraction_of_week"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "week_not_qualified",
+          "value": true
+        },
+        {
+          "input": "fraction_of_week",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific duration of the waiting period",
+      "does not model the calculation of the liquid assets test",
+      "does not model the conditions for qualifying for youth allowance"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "week_not_qualified"
+      },
+      {
+        "var": "fraction_of_week"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 890,
+    "end": 1091,
+    "sha256": "6fa2d6b81379faf25c0d6c7924d1719fdeae0d9897d779d5569fb295a85a04e6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

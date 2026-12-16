@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-16T23:48:43.031158+00:00",
+  "jobs_sha256": "695aa7f2666549fb24aa847fde8cd27896f4b796b01d0e07a89bda3c0fb2aebf",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "liquid-549a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "648bcf366741fd0898603b32a4de4a4d946a9693feb0be8654d1a4abe7e78a95"
+    },
+    {
+      "name": "liquid-549a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "84f06b9238a7a91ed5063f7b5bbf998f57eb5392e5436848c039c03e9d1e3526"
+    },
+    {
+      "name": "liquid-549a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5675888f6265d78372fb1df4641dd077dd7e55cbcd33c06230fab601591a4dcd"
+    },
+    {
+      "name": "liquid-549b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b6231ff93499fa0e2415d6666e5de3cfb4592c8ed233db59d85a7c0ec015662d"
+    },
+    {
+      "name": "liquid-549c-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "61aa607d8da3fc9bb99740a0bccd9fdfad6fdc22045024c96fb3ecd134afd0f8"
+    }
+  ]
+}

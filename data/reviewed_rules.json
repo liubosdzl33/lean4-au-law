@@ -120520,6 +120520,334 @@
       "excerpt_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (4)"
+    },
+    {
+      "id": "ssa_liquid_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the section, assets must exceed the maximum reserve on the applicable qualification or claim day and the person must not be a transferee. Section 14A supplies the amounts.",
+      "boolean_inputs": [
+        "assets_exceed_reserve_on_relevant_day",
+        "transferee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assets_exceed_reserve_on_relevant_day"
+          },
+          {
+            "not": {
+              "var": "transferee"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (1)"
+    },
+    {
+      "id": "ssa_liquid_prior_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The earlier period must have started within the 12 months before the applicable qualification or claim day. A period under this Part must have ended, or a period under another Part must have been served.",
+      "boolean_inputs": [
+        "started_in_previous_twelve_months",
+        "same_part_period_ended",
+        "other_part_period_served"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "started_in_previous_twelve_months"
+          },
+          {
+            "or": [
+              {
+                "var": "same_part_period_ended"
+              },
+              {
+                "var": "other_part_period_served"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_liquid_waiver_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may waive all or part if satisfied that severe financial hardship resulted from unavoidable or reasonable expenditure while serving the period. The finding alone does not grant a waiver.",
+      "boolean_inputs": [
+        "secretary_satisfied_hardship_from_expenditure_while_serving"
+      ],
+      "formula": {
+        "var": "secretary_satisfied_hardship_from_expenditure_while_serving"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (3)"
+    },
+    {
+      "id": "ssa_liquid_transferee_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to a transferee claiming within 14 days of the transfer day. Subsection (1)(b) already excludes transferees.",
+      "boolean_inputs": [
+        "transferee",
+        "claimed_within_fourteen_days_of_transfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferee"
+          },
+          {
+            "var": "claimed_within_fourteen_days_of_transfer"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (4)"
+    },
+    {
+      "id": "ssa_liquid_activity_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The activity must be specified in an instrument under subsection (6) and the Secretary must have exempted the person.",
+      "boolean_inputs": [
+        "specified_activity",
+        "secretary_exempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_activity"
+          },
+          {
+            "var": "secretary_exempted"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (5)"
+    },
+    {
+      "id": "ssa_liquid_bereavement_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bereavement exception requires commencement and death conditions. A woman pregnant at death may claim through the later of 14 weeks from death or the end of pregnancy.",
+      "boolean_inputs": [
+        "claim_on_or_after_commencement",
+        "death_on_or_after_commencement",
+        "claim_after_partner_death",
+        "pregnant_at_partner_death",
+        "claim_in_fourteen_weeks",
+        "claim_by_pregnancy_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claim_on_or_after_commencement"
+          },
+          {
+            "var": "death_on_or_after_commencement"
+          },
+          {
+            "var": "claim_after_partner_death"
+          },
+          {
+            "or": [
+              {
+                "var": "claim_in_fourteen_weeks"
+              },
+              {
+                "and": [
+                  {
+                    "var": "pregnant_at_partner_death"
+                  },
+                  {
+                    "var": "claim_by_pregnancy_end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549A",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (7)"
+    },
+    {
+      "id": "ssa_liquid_start_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Without a temporary incapacity exemption the period starts on qualification day.",
+      "boolean_inputs": [
+        "temporary_incapacity_exemption"
+      ],
+      "formula": {
+        "not": {
+          "var": "temporary_incapacity_exemption"
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549B",
+      "provision_key": "v3:4ba35a606139077b8a99743b0df717e6a318fa0f2e49f64cb97c0f98c380cc3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549B Start of liquid assets test waiting period / subsection (1)"
+    },
+    {
+      "id": "ssa_liquid_start_incapacity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With a temporary incapacity exemption the period starts on the day incapacity began.",
+      "boolean_inputs": [
+        "temporary_incapacity_exemption"
+      ],
+      "formula": {
+        "var": "temporary_incapacity_exemption"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549B",
+      "provision_key": "v3:4ba35a606139077b8a99743b0df717e6a318fa0f2e49f64cb97c0f98c380cc3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549B Start of liquid assets test waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_liquid_max_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The number of whole weeks under subsection (2) is capped at 13.",
+      "unit": "weeks",
+      "value": 13,
+      "source_key": "social-security-act-1991",
+      "provision": "549C",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "extractor_version": 5,
+      "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (1)"
+    },
+    {
+      "id": "ssa_liquid_small_divisor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The $500 divisor applies only when neither a couple member nor a person with a dependent child.",
+      "boolean_inputs": [
+        "member_of_couple",
+        "dependent_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "member_of_couple"
+            }
+          },
+          {
+            "not": {
+              "var": "dependent_child"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549C",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "extractor_version": 5,
+      "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_liquid_divisor_single",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection (2)(a) of the divisor definition sets $500 for a person who is neither a couple member nor has a dependent child. The formula is an image pinned in data/epub_formula_evidence.json.",
+      "unit": "dollars",
+      "value": 500,
+      "source_key": "social-security-act-1991",
+      "provision": "549C",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "extractor_version": 5,
+      "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_liquid_divisor_other",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The divisor is $1,000 otherwise. The image formula is pinned in data/epub_formula_evidence.json.",
+      "unit": "dollars",
+      "value": 1000,
+      "source_key": "social-security-act-1991",
+      "provision": "549C",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "extractor_version": 5,
+      "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_liquid_count_week",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard fractions and weeks after claim during which the person was not qualified. The caller supplies the statutory classification of each week.",
+      "boolean_inputs": [
+        "whole_week",
+        "after_claim",
+        "qualified_during_week"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whole_week"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "after_claim"
+                }
+              },
+              {
+                "var": "qualified_during_week"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549C",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "extractor_version": 5,
+      "excerpt_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (3)"
     }
   ]
 }

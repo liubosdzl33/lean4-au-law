@@ -1,0 +1,213 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "549A",
+  "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+  "provision_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "549A(1)": {
+      "start": 104,
+      "end": 633,
+      "sha256": "02dc191b1ca7c4d6b5d0b3eeed61818cf14399f75baed583979d8c0786705d93"
+    },
+    "549A(2)": {
+      "start": 634,
+      "end": 1116,
+      "sha256": "f6b7333c9a0547c6e153b2adac60dd05cdc756c3f36fe6d086d3472056ee707c"
+    },
+    "549A(3)": {
+      "start": 1117,
+      "end": 1707,
+      "sha256": "c26bd5d77bd791b7bce24dbab30fbd6ce44befe879e0ca217898cda8535a0600"
+    },
+    "549A(4)": {
+      "start": 1708,
+      "end": 1940,
+      "sha256": "f98c7f8da1c93db1670a9b2526dc420a7ac6e7f097cb0d7163da6b0f3cedb67a"
+    },
+    "549A(5)": {
+      "start": 1941,
+      "end": 2159,
+      "sha256": "57313372c8d1a1a4d181a624763394dac00fcc750842121ab87fbabd2e4fbbaf"
+    },
+    "549A(6)": {
+      "start": 2160,
+      "end": 2301,
+      "sha256": "afb9a96103ce5a0cb457b574a2f9b95048bdcf932f4ef8a0340550cac13cabbe"
+    },
+    "549A(7)": {
+      "start": 2302,
+      "end": 3110,
+      "sha256": "4ff7f0cf04c2fa5af4fb374f2d2aa8c83705fe94f4d5a2a99dd51159f20bcaba"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_liquid_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "assets_exceed_reserve_on_relevant_day",
+        "transferee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assets_exceed_reserve_on_relevant_day"
+          },
+          {
+            "not": {
+              "var": "transferee"
+            }
+          }
+        ]
+      },
+      "review_note": "Subject to the section, assets must exceed the maximum reserve on the applicable qualification or claim day and the person must not be a transferee. Section 14A supplies the amounts.",
+      "passage_ids": [
+        "549A(1)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_prior_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "started_in_previous_twelve_months",
+        "same_part_period_ended",
+        "other_part_period_served"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "started_in_previous_twelve_months"
+          },
+          {
+            "or": [
+              {
+                "var": "same_part_period_ended"
+              },
+              {
+                "var": "other_part_period_served"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The earlier period must have started within the 12 months before the applicable qualification or claim day. A period under this Part must have ended, or a period under another Part must have been served.",
+      "passage_ids": [
+        "549A(2)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_waiver_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "secretary_satisfied_hardship_from_expenditure_while_serving"
+      ],
+      "formula": {
+        "var": "secretary_satisfied_hardship_from_expenditure_while_serving"
+      },
+      "review_note": "The Secretary may waive all or part if satisfied that severe financial hardship resulted from unavoidable or reasonable expenditure while serving the period. The finding alone does not grant a waiver.",
+      "passage_ids": [
+        "549A(3)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_transferee_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "transferee",
+        "claimed_within_fourteen_days_of_transfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferee"
+          },
+          {
+            "var": "claimed_within_fourteen_days_of_transfer"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not apply to a transferee claiming within 14 days of the transfer day. Subsection (1)(b) already excludes transferees.",
+      "passage_ids": [
+        "549A(4)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_activity_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "specified_activity",
+        "secretary_exempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_activity"
+          },
+          {
+            "var": "secretary_exempted"
+          }
+        ]
+      },
+      "review_note": "The activity must be specified in an instrument under subsection (6) and the Secretary must have exempted the person.",
+      "passage_ids": [
+        "549A(5)"
+      ]
+    },
+    {
+      "id": "ssa_liquid_bereavement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "claim_on_or_after_commencement",
+        "death_on_or_after_commencement",
+        "claim_after_partner_death",
+        "pregnant_at_partner_death",
+        "claim_in_fourteen_weeks",
+        "claim_by_pregnancy_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claim_on_or_after_commencement"
+          },
+          {
+            "var": "death_on_or_after_commencement"
+          },
+          {
+            "var": "claim_after_partner_death"
+          },
+          {
+            "or": [
+              {
+                "var": "claim_in_fourteen_weeks"
+              },
+              {
+                "and": [
+                  {
+                    "var": "pregnant_at_partner_death"
+                  },
+                  {
+                    "var": "claim_by_pregnancy_end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The bereavement exception requires commencement and death conditions. A woman pregnant at death may claim through the later of 14 weeks from death or the end of pregnancy.",
+      "passage_ids": [
+        "549A(7)"
+      ]
+    }
+  ]
+}

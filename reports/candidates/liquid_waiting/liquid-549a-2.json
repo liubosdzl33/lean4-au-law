@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:48:20.568544+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549A",
+  "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+  "focus": "2",
+  "focus_span": {
+    "start": 634,
+    "end": 1117,
+    "sha256": "ba1d17470edfd212ddca13b86711b72f5d291e858cdb7c1f3bd964f0f191b5c8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the prior waiting period exception, including the 12-month start and completion requirements.",
+  "usage": {
+    "elapsed_ms": 1659.3,
+    "prompt_sha256": "d439d8bbd4fd2bc2f616b8176f67fe1dc1e86687701ccd0354075197efb7db10",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 135186208
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1659.3,
+        "prompt_sha256": "d439d8bbd4fd2bc2f616b8176f67fe1dc1e86687701ccd0354075197efb7db10",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 135186208
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "prior_waiting_period_exception",
+    "meaning": "the 12-month period has started and completed, and the waiting period has ended or been served",
+    "inputs": [
+      "notice_given",
+      "waiting_period_ended",
+      "waiting_period_served"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "waiting_period_ended",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "waiting_period_served",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L7",
+    "limitations": [
+      "the exact start and completion dates of the 12-month period are not modeled",
+      "the hardship exception is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "waiting_period_ended"
+          }
+        ]
+      },
+      {
+        "var": "waiting_period_served"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 634,
+    "end": 1086,
+    "sha256": "a7f4da2aa361043a6da5a870c4c586ed3677980185223145a1f88dccbe322d8e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

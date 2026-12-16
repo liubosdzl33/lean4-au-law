@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:48:25.344438+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549A",
+  "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+  "focus": "3",
+  "focus_span": {
+    "start": 1117,
+    "end": 1708,
+    "sha256": "1399e3d0bffad43c115e1d4f0ada57d8db82c4a47ca0a2499549e98744f4b790"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the Secretary may waive all or part of the liquid assets waiting period.",
+  "usage": {
+    "elapsed_ms": 2368.59,
+    "prompt_sha256": "f59f4a2e6a374d8148fcaa6810edf80df9afbef22949aad35f4fc9c9a4b89c14",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 462,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 133153657
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2368.59,
+        "prompt_sha256": "f59f4a2e6a374d8148fcaa6810edf80df9afbef22949aad35f4fc9c9a4b89c14",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 462,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 133153657
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "waive_liquid_assets_waiting_period",
+    "meaning": "true means the Secretary may waive all or part of the liquid assets waiting period",
+    "inputs": [
+      "severe_financial_hardship",
+      "unavoidable_or_reasonable_expenditure",
+      "note_1_applies",
+      "note_2_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "severe_financial_hardship",
+          "value": true
+        },
+        {
+          "input": "unavoidable_or_reasonable_expenditure",
+          "value": true
+        },
+        {
+          "input": "note_1_applies",
+          "value": true
+        },
+        {
+          "input": "note_2_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of severe financial hardship",
+      "does not model the definition of unavoidable or reasonable expenditure",
+      "does not model the exception for certain transferees to youth allowance"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "severe_financial_hardship"
+      },
+      {
+        "var": "unavoidable_or_reasonable_expenditure"
+      },
+      {
+        "var": "note_1_applies"
+      },
+      {
+        "var": "note_2_applies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1117,
+    "end": 1431,
+    "sha256": "eed53956e76053dbbd127c9ca1a47545763b54dcf0e76efa3b1492877e83e862"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

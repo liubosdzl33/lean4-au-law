@@ -1,0 +1,88 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/liquid_waiting/liquid-549a-1.json",
+      "reviewed_rule": "ssa_liquid_trigger",
+      "variables": [
+        "exceeds",
+        "transferee"
+      ],
+      "candidate_bindings": {
+        "liquid_assets_exceed_max_reserve": {
+          "var": "exceeds"
+        },
+        "not_transferee": {
+          "not": {
+            "var": "transferee"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "assets_exceed_reserve_on_relevant_day": {
+          "var": "exceeds"
+        },
+        "transferee": {
+          "var": "transferee"
+        }
+      },
+      "assumptions": "The asset comparison is for the applicable statutory assessment day. This compares the subsection (1) trigger only."
+    },
+    {
+      "candidate": "reports/candidates/liquid_waiting/liquid-549a-2.json",
+      "reviewed_rule": "ssa_liquid_prior_exception",
+      "variables": [
+        "notice",
+        "started",
+        "ended",
+        "served"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "waiting_period_ended": {
+          "var": "ended"
+        },
+        "waiting_period_served": {
+          "var": "served"
+        }
+      },
+      "reviewed_bindings": {
+        "started_in_previous_twelve_months": {
+          "var": "started"
+        },
+        "same_part_period_ended": {
+          "var": "ended"
+        },
+        "other_part_period_served": {
+          "var": "served"
+        }
+      },
+      "assumptions": "The draft adds a notice requirement and omits an explicit 12-month start finding. Ended and served refer to the respective statutory Parts."
+    },
+    {
+      "candidate": "reports/candidates/liquid_waiting/liquid-549b-1.json",
+      "reviewed_rule": "ssa_liquid_start_qualification",
+      "variables": [
+        "qualified",
+        "temporary"
+      ],
+      "candidate_bindings": {
+        "qualification_for_youth_allowance": {
+          "var": "qualified"
+        },
+        "not_temporary_incapacity_exemption": {
+          "not": {
+            "var": "temporary"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "temporary_incapacity_exemption": {
+          "var": "temporary"
+        }
+      },
+      "assumptions": "The person is qualified and the output selects the qualification-day branch, not a calendar date."
+    }
+  ]
+}

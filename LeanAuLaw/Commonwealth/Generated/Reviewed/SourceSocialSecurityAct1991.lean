@@ -4354,6 +4354,222 @@ theorem ssa_youth_ordinary_transfer_depends_on_new_apprentice_route :
 theorem ssa_youth_ordinary_transfer_rejecting_assignment :
     ssa_youth_ordinary_transfer false false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subject to the section, assets must exceed the maximum reserve on the applicable qualification or claim day and the person must not be a transferee. Section 14A supplies the amounts.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_trigger (assets_exceed_reserve_on_relevant_day transferee : Bool) : Bool :=
+  (assets_exceed_reserve_on_relevant_day && (!transferee))
+theorem ssa_liquid_trigger_satisfying_assignment :
+    ssa_liquid_trigger true false = true := rfl
+theorem ssa_liquid_trigger_depends_on_assets_exceed_reserve_on_relevant_day :
+    (ssa_liquid_trigger false false = false) ∧
+      ssa_liquid_trigger true false = true := by constructor <;> rfl
+theorem ssa_liquid_trigger_depends_on_transferee :
+    (ssa_liquid_trigger true false = true) ∧
+      ssa_liquid_trigger true true = false := by constructor <;> rfl
+theorem ssa_liquid_trigger_rejecting_assignment :
+    ssa_liquid_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-17. The earlier period must have started within the 12 months before the applicable qualification or claim day. A period under this Part must have ended, or a period under another Part must have been served.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_prior_exception (started_in_previous_twelve_months same_part_period_ended other_part_period_served : Bool) : Bool :=
+  (started_in_previous_twelve_months && (same_part_period_ended || other_part_period_served))
+theorem ssa_liquid_prior_exception_satisfying_assignment :
+    ssa_liquid_prior_exception true false true = true := rfl
+theorem ssa_liquid_prior_exception_depends_on_started_in_previous_twelve_months :
+    (ssa_liquid_prior_exception false false true = false) ∧
+      ssa_liquid_prior_exception true false true = true := by constructor <;> rfl
+theorem ssa_liquid_prior_exception_depends_on_same_part_period_ended :
+    (ssa_liquid_prior_exception true false false = false) ∧
+      ssa_liquid_prior_exception true true false = true := by constructor <;> rfl
+theorem ssa_liquid_prior_exception_depends_on_other_part_period_served :
+    (ssa_liquid_prior_exception true false false = false) ∧
+      ssa_liquid_prior_exception true false true = true := by constructor <;> rfl
+theorem ssa_liquid_prior_exception_rejecting_assignment :
+    ssa_liquid_prior_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may waive all or part if satisfied that severe financial hardship resulted from unavoidable or reasonable expenditure while serving the period. The finding alone does not grant a waiver.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_waiver_power (secretary_satisfied_hardship_from_expenditure_while_serving : Bool) : Bool :=
+  secretary_satisfied_hardship_from_expenditure_while_serving
+theorem ssa_liquid_waiver_power_satisfying_assignment :
+    ssa_liquid_waiver_power true = true := rfl
+theorem ssa_liquid_waiver_power_depends_on_secretary_satisfied_hardship_from_expenditure_while_serving :
+    (ssa_liquid_waiver_power false = false) ∧
+      ssa_liquid_waiver_power true = true := by constructor <;> rfl
+theorem ssa_liquid_waiver_power_rejecting_assignment :
+    ssa_liquid_waiver_power false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not apply to a transferee claiming within 14 days of the transfer day. Subsection (1)(b) already excludes transferees.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_transferee_exception (transferee claimed_within_fourteen_days_of_transfer : Bool) : Bool :=
+  (transferee && claimed_within_fourteen_days_of_transfer)
+theorem ssa_liquid_transferee_exception_satisfying_assignment :
+    ssa_liquid_transferee_exception true true = true := rfl
+theorem ssa_liquid_transferee_exception_depends_on_transferee :
+    (ssa_liquid_transferee_exception false true = false) ∧
+      ssa_liquid_transferee_exception true true = true := by constructor <;> rfl
+theorem ssa_liquid_transferee_exception_depends_on_claimed_within_fourteen_days_of_transfer :
+    (ssa_liquid_transferee_exception true false = false) ∧
+      ssa_liquid_transferee_exception true true = true := by constructor <;> rfl
+theorem ssa_liquid_transferee_exception_rejecting_assignment :
+    ssa_liquid_transferee_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. The activity must be specified in an instrument under subsection (6) and the Secretary must have exempted the person.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_activity_exception (specified_activity secretary_exempted : Bool) : Bool :=
+  (specified_activity && secretary_exempted)
+theorem ssa_liquid_activity_exception_satisfying_assignment :
+    ssa_liquid_activity_exception true true = true := rfl
+theorem ssa_liquid_activity_exception_depends_on_specified_activity :
+    (ssa_liquid_activity_exception false true = false) ∧
+      ssa_liquid_activity_exception true true = true := by constructor <;> rfl
+theorem ssa_liquid_activity_exception_depends_on_secretary_exempted :
+    (ssa_liquid_activity_exception true false = false) ∧
+      ssa_liquid_activity_exception true true = true := by constructor <;> rfl
+theorem ssa_liquid_activity_exception_rejecting_assignment :
+    ssa_liquid_activity_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. The bereavement exception requires commencement and death conditions. A woman pregnant at death may claim through the later of 14 weeks from death or the end of pregnancy.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c. -/
+def ssa_liquid_bereavement_exception (claim_on_or_after_commencement death_on_or_after_commencement claim_after_partner_death pregnant_at_partner_death claim_in_fourteen_weeks claim_by_pregnancy_end : Bool) : Bool :=
+  (claim_on_or_after_commencement && death_on_or_after_commencement && claim_after_partner_death && (claim_in_fourteen_weeks || (pregnant_at_partner_death && claim_by_pregnancy_end)))
+theorem ssa_liquid_bereavement_exception_satisfying_assignment :
+    ssa_liquid_bereavement_exception true true true false true false = true := rfl
+theorem ssa_liquid_bereavement_exception_depends_on_claim_on_or_after_commencement :
+    (ssa_liquid_bereavement_exception false true true false true false = false) ∧
+      ssa_liquid_bereavement_exception true true true false true false = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_depends_on_death_on_or_after_commencement :
+    (ssa_liquid_bereavement_exception true false true false true false = false) ∧
+      ssa_liquid_bereavement_exception true true true false true false = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_depends_on_claim_after_partner_death :
+    (ssa_liquid_bereavement_exception true true false false true false = false) ∧
+      ssa_liquid_bereavement_exception true true true false true false = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_depends_on_pregnant_at_partner_death :
+    (ssa_liquid_bereavement_exception true true true false false true = false) ∧
+      ssa_liquid_bereavement_exception true true true true false true = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_depends_on_claim_in_fourteen_weeks :
+    (ssa_liquid_bereavement_exception true true true false false false = false) ∧
+      ssa_liquid_bereavement_exception true true true false true false = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_depends_on_claim_by_pregnancy_end :
+    (ssa_liquid_bereavement_exception true true true true false false = false) ∧
+      ssa_liquid_bereavement_exception true true true true false true = true := by constructor <;> rfl
+theorem ssa_liquid_bereavement_exception_rejecting_assignment :
+    ssa_liquid_bereavement_exception false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Without a temporary incapacity exemption the period starts on qualification day.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549B Start of liquid assets test waiting period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3. -/
+def ssa_liquid_start_qualification (temporary_incapacity_exemption : Bool) : Bool :=
+  (!temporary_incapacity_exemption)
+theorem ssa_liquid_start_qualification_satisfying_assignment :
+    ssa_liquid_start_qualification false = true := rfl
+theorem ssa_liquid_start_qualification_depends_on_temporary_incapacity_exemption :
+    (ssa_liquid_start_qualification false = true) ∧
+      ssa_liquid_start_qualification true = false := by constructor <;> rfl
+theorem ssa_liquid_start_qualification_rejecting_assignment :
+    ssa_liquid_start_qualification true = false := rfl
+
+/- Reviewed on 2026-12-17. With a temporary incapacity exemption the period starts on the day incapacity began.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549B Start of liquid assets test waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3. -/
+def ssa_liquid_start_incapacity (temporary_incapacity_exemption : Bool) : Bool :=
+  temporary_incapacity_exemption
+theorem ssa_liquid_start_incapacity_satisfying_assignment :
+    ssa_liquid_start_incapacity true = true := rfl
+theorem ssa_liquid_start_incapacity_depends_on_temporary_incapacity_exemption :
+    (ssa_liquid_start_incapacity false = false) ∧
+      ssa_liquid_start_incapacity true = true := by constructor <;> rfl
+theorem ssa_liquid_start_incapacity_rejecting_assignment :
+    ssa_liquid_start_incapacity false = false := rfl
+
+/- Reviewed on 2026-12-17. The number of whole weeks under subsection (2) is capped at 13.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08. -/
+/-- The source amount is expressed in weeks. -/
+def ssa_liquid_max_weeks : Nat := 13
+theorem ssa_liquid_max_weeks_equals_13 : ssa_liquid_max_weeks = 13 := rfl
+
+/- Reviewed on 2026-12-17. The $500 divisor applies only when neither a couple member nor a person with a dependent child.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08. -/
+def ssa_liquid_small_divisor (member_of_couple dependent_child : Bool) : Bool :=
+  ((!member_of_couple) && (!dependent_child))
+theorem ssa_liquid_small_divisor_satisfying_assignment :
+    ssa_liquid_small_divisor false false = true := rfl
+theorem ssa_liquid_small_divisor_depends_on_member_of_couple :
+    (ssa_liquid_small_divisor false false = true) ∧
+      ssa_liquid_small_divisor true false = false := by constructor <;> rfl
+theorem ssa_liquid_small_divisor_depends_on_dependent_child :
+    (ssa_liquid_small_divisor false false = true) ∧
+      ssa_liquid_small_divisor false true = false := by constructor <;> rfl
+theorem ssa_liquid_small_divisor_rejecting_assignment :
+    ssa_liquid_small_divisor false true = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) of the divisor definition sets $500 for a person who is neither a couple member nor has a dependent child. The formula is an image pinned in data/epub_formula_evidence.json.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08. -/
+/-- The source amount is expressed in dollars. -/
+def ssa_liquid_divisor_single : Nat := 500
+theorem ssa_liquid_divisor_single_equals_500 : ssa_liquid_divisor_single = 500 := rfl
+
+/- Reviewed on 2026-12-17. The divisor is $1,000 otherwise. The image formula is pinned in data/epub_formula_evidence.json.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08. -/
+/-- The source amount is expressed in dollars. -/
+def ssa_liquid_divisor_other : Nat := 1000
+theorem ssa_liquid_divisor_other_equals_1000 : ssa_liquid_divisor_other = 1000 := rfl
+
+/- Reviewed on 2026-12-17. Disregard fractions and weeks after claim during which the person was not qualified. The caller supplies the statutory classification of each week.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549C Length of liquid assets test waiting period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08. -/
+def ssa_liquid_count_week (whole_week after_claim qualified_during_week : Bool) : Bool :=
+  (whole_week && ((!after_claim) || qualified_during_week))
+theorem ssa_liquid_count_week_satisfying_assignment :
+    ssa_liquid_count_week true false false = true := rfl
+theorem ssa_liquid_count_week_depends_on_whole_week :
+    (ssa_liquid_count_week false false false = false) ∧
+      ssa_liquid_count_week true false false = true := by constructor <;> rfl
+theorem ssa_liquid_count_week_depends_on_after_claim :
+    (ssa_liquid_count_week true false false = true) ∧
+      ssa_liquid_count_week true true false = false := by constructor <;> rfl
+theorem ssa_liquid_count_week_depends_on_qualified_during_week :
+    (ssa_liquid_count_week true true false = false) ∧
+      ssa_liquid_count_week true true true = true := by constructor <;> rfl
+theorem ssa_liquid_count_week_rejecting_assignment :
+    ssa_liquid_count_week false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -6789,5 +7005,125 @@ theorem ssa_youth_ordinary_transfer_input_assignments_are_distinct : (booleanAss
 theorem ssa_youth_ordinary_transfer_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
 theorem ssa_youth_ordinary_transfer_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_transfer_truth_table = 1 := by decide
 theorem ssa_youth_ordinary_transfer_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_transfer_truth_table = 127 := by decide
+
+def ssa_liquid_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [assets_exceed_reserve_on_relevant_day, transferee] =>
+        ssa_liquid_trigger assets_exceed_reserve_on_relevant_day transferee
+    | _ => false)
+theorem ssa_liquid_trigger_truth_table_row_count : ssa_liquid_trigger_truth_table.length = 4 := by simp [ssa_liquid_trigger_truth_table, booleanAssignments_length]
+theorem ssa_liquid_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_liquid_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_liquid_trigger_truth_table_true_count : booleanTrueCount ssa_liquid_trigger_truth_table = 1 := by decide
+theorem ssa_liquid_trigger_truth_table_false_count : booleanFalseCount ssa_liquid_trigger_truth_table = 3 := by decide
+
+def ssa_liquid_prior_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [started_in_previous_twelve_months, same_part_period_ended, other_part_period_served] =>
+        ssa_liquid_prior_exception started_in_previous_twelve_months same_part_period_ended other_part_period_served
+    | _ => false)
+theorem ssa_liquid_prior_exception_truth_table_row_count : ssa_liquid_prior_exception_truth_table.length = 8 := by simp [ssa_liquid_prior_exception_truth_table, booleanAssignments_length]
+theorem ssa_liquid_prior_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_liquid_prior_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_liquid_prior_exception_truth_table_true_count : booleanTrueCount ssa_liquid_prior_exception_truth_table = 3 := by decide
+theorem ssa_liquid_prior_exception_truth_table_false_count : booleanFalseCount ssa_liquid_prior_exception_truth_table = 5 := by decide
+
+def ssa_liquid_waiver_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [secretary_satisfied_hardship_from_expenditure_while_serving] =>
+        ssa_liquid_waiver_power secretary_satisfied_hardship_from_expenditure_while_serving
+    | _ => false)
+theorem ssa_liquid_waiver_power_truth_table_row_count : ssa_liquid_waiver_power_truth_table.length = 2 := by simp [ssa_liquid_waiver_power_truth_table, booleanAssignments_length]
+theorem ssa_liquid_waiver_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_liquid_waiver_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_liquid_waiver_power_truth_table_true_count : booleanTrueCount ssa_liquid_waiver_power_truth_table = 1 := by decide
+theorem ssa_liquid_waiver_power_truth_table_false_count : booleanFalseCount ssa_liquid_waiver_power_truth_table = 1 := by decide
+
+def ssa_liquid_transferee_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transferee, claimed_within_fourteen_days_of_transfer] =>
+        ssa_liquid_transferee_exception transferee claimed_within_fourteen_days_of_transfer
+    | _ => false)
+theorem ssa_liquid_transferee_exception_truth_table_row_count : ssa_liquid_transferee_exception_truth_table.length = 4 := by simp [ssa_liquid_transferee_exception_truth_table, booleanAssignments_length]
+theorem ssa_liquid_transferee_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_liquid_transferee_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_liquid_transferee_exception_truth_table_true_count : booleanTrueCount ssa_liquid_transferee_exception_truth_table = 1 := by decide
+theorem ssa_liquid_transferee_exception_truth_table_false_count : booleanFalseCount ssa_liquid_transferee_exception_truth_table = 3 := by decide
+
+def ssa_liquid_activity_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified_activity, secretary_exempted] =>
+        ssa_liquid_activity_exception specified_activity secretary_exempted
+    | _ => false)
+theorem ssa_liquid_activity_exception_truth_table_row_count : ssa_liquid_activity_exception_truth_table.length = 4 := by simp [ssa_liquid_activity_exception_truth_table, booleanAssignments_length]
+theorem ssa_liquid_activity_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_liquid_activity_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_liquid_activity_exception_truth_table_true_count : booleanTrueCount ssa_liquid_activity_exception_truth_table = 1 := by decide
+theorem ssa_liquid_activity_exception_truth_table_false_count : booleanFalseCount ssa_liquid_activity_exception_truth_table = 3 := by decide
+
+def ssa_liquid_bereavement_exception_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [claim_on_or_after_commencement, death_on_or_after_commencement, claim_after_partner_death, pregnant_at_partner_death, claim_in_fourteen_weeks, claim_by_pregnancy_end] =>
+        ssa_liquid_bereavement_exception claim_on_or_after_commencement death_on_or_after_commencement claim_after_partner_death pregnant_at_partner_death claim_in_fourteen_weeks claim_by_pregnancy_end
+    | _ => false)
+theorem ssa_liquid_bereavement_exception_truth_table_row_count : ssa_liquid_bereavement_exception_truth_table.length = 64 := by simp [ssa_liquid_bereavement_exception_truth_table, booleanAssignments_length]
+theorem ssa_liquid_bereavement_exception_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_liquid_bereavement_exception_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_liquid_bereavement_exception_truth_table_true_count : booleanTrueCount ssa_liquid_bereavement_exception_truth_table = 5 := by decide
+theorem ssa_liquid_bereavement_exception_truth_table_false_count : booleanFalseCount ssa_liquid_bereavement_exception_truth_table = 59 := by decide
+
+def ssa_liquid_start_qualification_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [temporary_incapacity_exemption] =>
+        ssa_liquid_start_qualification temporary_incapacity_exemption
+    | _ => false)
+theorem ssa_liquid_start_qualification_truth_table_row_count : ssa_liquid_start_qualification_truth_table.length = 2 := by simp [ssa_liquid_start_qualification_truth_table, booleanAssignments_length]
+theorem ssa_liquid_start_qualification_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_liquid_start_qualification_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_liquid_start_qualification_truth_table_true_count : booleanTrueCount ssa_liquid_start_qualification_truth_table = 1 := by decide
+theorem ssa_liquid_start_qualification_truth_table_false_count : booleanFalseCount ssa_liquid_start_qualification_truth_table = 1 := by decide
+
+def ssa_liquid_start_incapacity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [temporary_incapacity_exemption] =>
+        ssa_liquid_start_incapacity temporary_incapacity_exemption
+    | _ => false)
+theorem ssa_liquid_start_incapacity_truth_table_row_count : ssa_liquid_start_incapacity_truth_table.length = 2 := by simp [ssa_liquid_start_incapacity_truth_table, booleanAssignments_length]
+theorem ssa_liquid_start_incapacity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_liquid_start_incapacity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_liquid_start_incapacity_truth_table_true_count : booleanTrueCount ssa_liquid_start_incapacity_truth_table = 1 := by decide
+theorem ssa_liquid_start_incapacity_truth_table_false_count : booleanFalseCount ssa_liquid_start_incapacity_truth_table = 1 := by decide
+
+def ssa_liquid_small_divisor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member_of_couple, dependent_child] =>
+        ssa_liquid_small_divisor member_of_couple dependent_child
+    | _ => false)
+theorem ssa_liquid_small_divisor_truth_table_row_count : ssa_liquid_small_divisor_truth_table.length = 4 := by simp [ssa_liquid_small_divisor_truth_table, booleanAssignments_length]
+theorem ssa_liquid_small_divisor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_liquid_small_divisor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_liquid_small_divisor_truth_table_true_count : booleanTrueCount ssa_liquid_small_divisor_truth_table = 1 := by decide
+theorem ssa_liquid_small_divisor_truth_table_false_count : booleanFalseCount ssa_liquid_small_divisor_truth_table = 3 := by decide
+
+def ssa_liquid_count_week_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [whole_week, after_claim, qualified_during_week] =>
+        ssa_liquid_count_week whole_week after_claim qualified_during_week
+    | _ => false)
+theorem ssa_liquid_count_week_truth_table_row_count : ssa_liquid_count_week_truth_table.length = 8 := by simp [ssa_liquid_count_week_truth_table, booleanAssignments_length]
+theorem ssa_liquid_count_week_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_liquid_count_week_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_liquid_count_week_truth_table_true_count : booleanTrueCount ssa_liquid_count_week_truth_table = 3 := by decide
+theorem ssa_liquid_count_week_truth_table_false_count : booleanFalseCount ssa_liquid_count_week_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:48:15.857529+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549A",
+  "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549A Liquid assets test waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+  "focus": "1",
+  "focus_span": {
+    "start": 104,
+    "end": 634,
+    "sha256": "f37fba89c3c418771c0248587660ce502b25ed8e88f0f8514441bcddb98048ab"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the liquid assets waiting period trigger, including relevant assessment day and transferee condition.",
+  "usage": {
+    "elapsed_ms": 1646.83,
+    "prompt_sha256": "425b4a1f8db24b6f3fcb084d2745ce13808ae6850de8312c5a477cf980a1f80e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 464,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 135283558
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1646.83,
+        "prompt_sha256": "425b4a1f8db24b6f3fcb084d2745ce13808ae6850de8312c5a477cf980a1f80e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 464,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 135283558
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "liquid_assets_waiting_period_trigger",
+    "meaning": "true means the waiting period applies when the person's liquid assets exceed the maximum reserve on the assessment day and the person is not a transferee.",
+    "inputs": [
+      "liquid_assets_exceed_max_reserve",
+      "not_transferee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "liquid_assets_exceed_max_reserve",
+          "value": true
+        },
+        {
+          "input": "not_transferee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "assessment_day_not_modelled",
+      "transferee_condition_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "liquid_assets_exceed_max_reserve"
+      },
+      {
+        "var": "not_transferee"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 104,
+    "end": 480,
+    "sha256": "05c733eb5e718bc668c31da0909f23aefa36c2ff92bfa826fd7228ab2a18be20"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

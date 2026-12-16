@@ -20443,6 +20443,84 @@
               "sha256": "0c6f947e282e573513db5ce94bb373310f3d1d440ea592854aef8e20e549bb67"
             }
           }
+        },
+        "549A": {
+          "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+          "text_sha256": "8ed5e39bfba7f7044e34d348fa3a1f1a6b5acb0d997890d474b1a25894b7d83c",
+          "passages": {
+            "549A(1)": {
+              "start": 104,
+              "end": 633,
+              "sha256": "02dc191b1ca7c4d6b5d0b3eeed61818cf14399f75baed583979d8c0786705d93"
+            },
+            "549A(2)": {
+              "start": 634,
+              "end": 1116,
+              "sha256": "f6b7333c9a0547c6e153b2adac60dd05cdc756c3f36fe6d086d3472056ee707c"
+            },
+            "549A(3)": {
+              "start": 1117,
+              "end": 1707,
+              "sha256": "c26bd5d77bd791b7bce24dbab30fbd6ce44befe879e0ca217898cda8535a0600"
+            },
+            "549A(4)": {
+              "start": 1708,
+              "end": 1940,
+              "sha256": "f98c7f8da1c93db1670a9b2526dc420a7ac6e7f097cb0d7163da6b0f3cedb67a"
+            },
+            "549A(5)": {
+              "start": 1941,
+              "end": 2159,
+              "sha256": "57313372c8d1a1a4d181a624763394dac00fcc750842121ab87fbabd2e4fbbaf"
+            },
+            "549A(6)": {
+              "start": 2160,
+              "end": 2301,
+              "sha256": "afb9a96103ce5a0cb457b574a2f9b95048bdcf932f4ef8a0340550cac13cabbe"
+            },
+            "549A(7)": {
+              "start": 2302,
+              "end": 3110,
+              "sha256": "4ff7f0cf04c2fa5af4fb374f2d2aa8c83705fe94f4d5a2a99dd51159f20bcaba"
+            }
+          }
+        },
+        "549B": {
+          "provision_key": "v3:4ba35a606139077b8a99743b0df717e6a318fa0f2e49f64cb97c0f98c380cc3b",
+          "text_sha256": "ec14b121c98f993bb3e10f21d85757eb346692eca55284cd748e969c11b33ec3",
+          "passages": {
+            "549B(1)": {
+              "start": 56,
+              "end": 278,
+              "sha256": "b371f663b2429574001c57cf41ce6e33a37d481af0ef3de9364019ed959896bc"
+            },
+            "549B(2)": {
+              "start": 279,
+              "end": 439,
+              "sha256": "693c2d27e349ceec4096c453448f2da886e6d23425734838e9a60268853aad51"
+            }
+          }
+        },
+        "549C": {
+          "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+          "text_sha256": "577e79932451f2d84610082ca07257bac581fb2cc9bda788d2bf6ccc768d0c08",
+          "passages": {
+            "549C(1)": {
+              "start": 65,
+              "end": 367,
+              "sha256": "bed2af53d1e95e1ec401332fbe1c0e4eb020e40ec94d43228b6564430b315f51"
+            },
+            "549C(2)": {
+              "start": 368,
+              "end": 889,
+              "sha256": "959db306808e4d03bd23a9257ca958b0dc4948add634fee12fb65947eaac4c5d"
+            },
+            "549C(3)": {
+              "start": 890,
+              "end": 1091,
+              "sha256": "6fa2d6b81379faf25c0d6c7924d1719fdeae0d9897d779d5569fb295a85a04e6"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -21106,6 +21184,45 @@
         ],
         "ssa_youth_ordinary_transfer": [
           "549CB(4)"
+        ],
+        "ssa_liquid_trigger": [
+          "549A(1)"
+        ],
+        "ssa_liquid_prior_exception": [
+          "549A(2)"
+        ],
+        "ssa_liquid_waiver_power": [
+          "549A(3)"
+        ],
+        "ssa_liquid_transferee_exception": [
+          "549A(4)"
+        ],
+        "ssa_liquid_activity_exception": [
+          "549A(5)"
+        ],
+        "ssa_liquid_bereavement_exception": [
+          "549A(7)"
+        ],
+        "ssa_liquid_start_qualification": [
+          "549B(1)"
+        ],
+        "ssa_liquid_start_incapacity": [
+          "549B(2)"
+        ],
+        "ssa_liquid_max_weeks": [
+          "549C(1)"
+        ],
+        "ssa_liquid_small_divisor": [
+          "549C(2)"
+        ],
+        "ssa_liquid_divisor_single": [
+          "549C(2)"
+        ],
+        "ssa_liquid_divisor_other": [
+          "549C(2)"
+        ],
+        "ssa_liquid_count_week": [
+          "549C(3)"
         ]
       }
     },

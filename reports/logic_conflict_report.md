@@ -3461,3 +3461,11 @@ and bereavement exemptions, the historical partial-period window, nil-rate
 income maintenance and transfer priority. All 383 configured checks meet
 their expectations. A transfer can overlap a potential delay, with 549CB(4)
 setting the start. These checks rely on supplied findings.
+
+## Liquid assets youth waiting periods
+
+Four [additional checks](../docs/LIQUID_YOUTH_WAITING.md) cover transferee,
+prior-period and activity exceptions, plus coexistence with ordinary waiting.
+The two waiting periods can coexist and the ordinary start may be deferred.
+All 387 configured checks meet their expectations. They use supplied findings
+and do not establish nationwide consistency.

@@ -1,0 +1,16 @@
+{
+  "formulas": [
+    {
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision": "549C(2)",
+      "html_member": "OEBPS/document_2/document_2.html",
+      "image_member": "OEBPS/document_2/image.002.png",
+      "image_sha256": "fedb90cef45074ba950346580666554359b287484d92d2fa984481d31d515783",
+      "image_alt": "Start formula start fraction Liquid assets minus Maximum reserve amount over Divisor end fraction end formula",
+      "interpretation": "(liquid assets minus maximum reserve amount) divided by divisor",
+      "section_label": "549C"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "jobs": [
+    {
+      "name": "liquid-549a-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "focus": "1",
+      "task": "Identify the liquid assets waiting period trigger, including relevant assessment day and transferee condition."
+    },
+    {
+      "name": "liquid-549a-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "focus": "2",
+      "task": "Identify the prior waiting period exception, including the 12-month start and completion requirements."
+    },
+    {
+      "name": "liquid-549a-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:afd7f0c347d8f224a8d5af5f505c1dddc57b2706b35f8c9d69ee0c012410f48d",
+      "focus": "3",
+      "task": "Identify when the Secretary may waive all or part of the liquid assets waiting period."
+    },
+    {
+      "name": "liquid-549b-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:4ba35a606139077b8a99743b0df717e6a318fa0f2e49f64cb97c0f98c380cc3b",
+      "focus": "1",
+      "task": "Identify the start day of the liquid assets waiting period for a person without a temporary incapacity exemption."
+    },
+    {
+      "name": "liquid-549c-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:d225ce127dceb221784c1ac4f8e9f41ee4178fa726be72bcf0f56bc218be779e",
+      "focus": "3",
+      "task": "Identify which weeks and fractions are disregarded in calculating the liquid assets test waiting period."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

@@ -16164,6 +16164,260 @@
       "expect": "overlap",
       "interpretation": "A transfer and a potential delay can coexist. Subsection 4 sets the initial day for the transferred period.",
       "domain": true
+    },
+    {
+      "id": "liquid-transferee-trigger",
+      "variables": [
+        "exceeds",
+        "transferee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_liquid_trigger",
+          "inputs": {
+            "assets_exceed_reserve_on_relevant_day": {
+              "var": "exceeds"
+            },
+            "transferee": {
+              "var": "transferee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "transferee"
+      },
+      "expect": "disjoint",
+      "interpretation": "The 549A(1) trigger excludes transferees.",
+      "domain": true
+    },
+    {
+      "id": "liquid-prior-overrides-trigger",
+      "variables": [
+        "exceeds",
+        "transferee",
+        "started",
+        "ended",
+        "served",
+        "activity",
+        "exempted"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_liquid_trigger",
+              "inputs": {
+                "assets_exceed_reserve_on_relevant_day": {
+                  "var": "exceeds"
+                },
+                "transferee": {
+                  "var": "transferee"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_prior_exception",
+                "inputs": {
+                  "started_in_previous_twelve_months": {
+                    "var": "started"
+                  },
+                  "same_part_period_ended": {
+                    "var": "ended"
+                  },
+                  "other_part_period_served": {
+                    "var": "served"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_activity_exception",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_liquid_prior_exception",
+          "inputs": {
+            "started_in_previous_twelve_months": {
+              "var": "started"
+            },
+            "same_part_period_ended": {
+              "var": "ended"
+            },
+            "other_part_period_served": {
+              "var": "served"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying previous period switches off the trigger.",
+      "domain": true
+    },
+    {
+      "id": "liquid-activity-overrides-trigger",
+      "variables": [
+        "exceeds",
+        "transferee",
+        "started",
+        "ended",
+        "served",
+        "activity",
+        "exempted"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_liquid_trigger",
+              "inputs": {
+                "assets_exceed_reserve_on_relevant_day": {
+                  "var": "exceeds"
+                },
+                "transferee": {
+                  "var": "transferee"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_prior_exception",
+                "inputs": {
+                  "started_in_previous_twelve_months": {
+                    "var": "started"
+                  },
+                  "same_part_period_ended": {
+                    "var": "ended"
+                  },
+                  "other_part_period_served": {
+                    "var": "served"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_activity_exception",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_liquid_activity_exception",
+          "inputs": {
+            "specified_activity": {
+              "var": "activity"
+            },
+            "secretary_exempted": {
+              "var": "exempted"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified activity and Secretary exemption switch off the trigger.",
+      "domain": true
+    },
+    {
+      "id": "liquid-and-ordinary-coexist",
+      "variables": [
+        "exceeds",
+        "transferee",
+        "started",
+        "ended",
+        "served",
+        "activity",
+        "exempted",
+        "ordinary"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_liquid_trigger",
+              "inputs": {
+                "assets_exceed_reserve_on_relevant_day": {
+                  "var": "exceeds"
+                },
+                "transferee": {
+                  "var": "transferee"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_prior_exception",
+                "inputs": {
+                  "started_in_previous_twelve_months": {
+                    "var": "started"
+                  },
+                  "same_part_period_ended": {
+                    "var": "ended"
+                  },
+                  "other_part_period_served": {
+                    "var": "served"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_liquid_activity_exception",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "ordinary"
+      },
+      "expect": "overlap",
+      "interpretation": "Liquid and ordinary waiting periods may both apply. Section 549CB(2) can defer the ordinary start.",
+      "domain": true
     }
   ]
 }

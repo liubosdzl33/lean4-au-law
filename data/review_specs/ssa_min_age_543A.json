@@ -1,0 +1,563 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "543A",
+  "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+  "provision_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "543A(1)": {
+      "start": 45,
+      "end": 263,
+      "sha256": "143e60903bcf9a32fe5cbe18676434db2a5038369e8eec48c1a39cef40a8ab8f"
+    },
+    "543A(2)": {
+      "start": 263,
+      "end": 729,
+      "sha256": "daad9abef04395633abb40209ab559e1e8b67a570c24523a3d44125ff5302685"
+    },
+    "543A(2AB)": {
+      "start": 1343,
+      "end": 1547,
+      "sha256": "c93dbf9ee20059f035c4e9be233158ed3a60374e959b52c7f8b3f1bbc3b724b4"
+    },
+    "543A(3)": {
+      "start": 5245,
+      "end": 5580,
+      "sha256": "d90bba5db6edd5c48d8bb491591e8a2e2d991867a786bc29cf28799e78aa50e6"
+    },
+    "543A(2AA)": {
+      "start": 729,
+      "end": 1343,
+      "sha256": "ad17491827f4f2dc53dd2c489659c0f4c2356b2d2d10bd22956491fb4b2a5d59"
+    },
+    "543A(2A)": {
+      "start": 1547,
+      "end": 3915,
+      "sha256": "5983bccec445b41d48a12c50879853650e7987ac6fe72f35dd07448cc090c9cc"
+    },
+    "543A(2B)": {
+      "start": 3915,
+      "end": 5245,
+      "sha256": "9079af171323f41ff58139f5ff3204ed3d07c1b6acee1a1d15548cbceaade136"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_min_age_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "age_at_least_16",
+        "age_15",
+        "independent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "age_at_least_16"
+          },
+          {
+            "and": [
+              {
+                "var": "age_15"
+              },
+              {
+                "var": "independent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) gives the 16-year route and the independent 15-year route, subject to the rest of the section.",
+      "passage_ids": [
+        "543A(1)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_under_18_options",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "completed_final_secondary_year_or_equivalent",
+        "full_time_study_accepted_under_2aa",
+        "entered_or_agreed_employment_pathway_plan",
+        "new_apprentice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "completed_final_secondary_year_or_equivalent"
+          },
+          {
+            "var": "full_time_study_accepted_under_2aa"
+          },
+          {
+            "var": "entered_or_agreed_employment_pathway_plan"
+          },
+          {
+            "var": "new_apprentice"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires one of the listed education, plan or apprenticeship conditions for a person under 18, subject to exceptions.",
+      "passage_ids": [
+        "543A(2)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_secondary_study_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AA",
+      "boolean_inputs": [
+        "age_16_or_17",
+        "full_time_secondary_course_at_school_or_tafe",
+        "independent",
+        "required_to_live_away_under_1067d",
+        "receiving_youth_allowance_immediately_before_course",
+        "secretary_determines_not_benefiting_from_parent_ftb"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "age_16_or_17"
+          },
+          {
+            "var": "full_time_secondary_course_at_school_or_tafe"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "independent"
+                },
+                {
+                  "var": "required_to_live_away_under_1067d"
+                },
+                {
+                  "var": "receiving_youth_allowance_immediately_before_course"
+                },
+                {
+                  "var": "secretary_determines_not_benefiting_from_parent_ftb"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2AA) disapplies the study option for the specified secondary students unless an exception applies.",
+      "passage_ids": [
+        "543A(2AA)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_secondary_course_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AB",
+      "boolean_inputs": [
+        "course_determined_secondary_under_student_assistance_5d"
+      ],
+      "formula": {
+        "var": "course_determined_secondary_under_student_assistance_5d"
+      },
+      "review_note": "Subsection (2AB) adopts the course determination under the Student Assistance Act.",
+      "passage_ids": [
+        "543A(2AB)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_illness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "illness_or_accident_temporary_or_likely_temporary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "illness_or_accident_temporary_or_likely_temporary"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(a) concerns temporary or likely temporary illness or accident incapacity.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_disability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "physical_psychiatric_intellectual_disability_or_learning_difficulty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "physical_psychiatric_intellectual_disability_or_learning_difficulty"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(b) covers the specified disability or learning difficulty.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_pregnancy_birth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "confinement_expected_within_six_weeks",
+        "gave_birth_within_previous_six_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "confinement_expected_within_six_weeks"
+              },
+              {
+                "var": "gave_birth_within_previous_six_weeks"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs (2A)(c) and (d) cover the six-week pregnancy and birth periods.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_enrolment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "refused_enrolment",
+        "no_other_place_within_reasonable_distance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "refused_enrolment"
+          },
+          {
+            "var": "no_other_place_within_reasonable_distance"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(f) requires refusal and no other reasonably close place.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_care",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "full_time_care_for_family_member_temporarily_incapacitated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "full_time_care_for_family_member_temporarily_incapacitated"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(g) covers required full-time care for a temporarily incapacitated family member.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_crisis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "personal_crisis",
+        "homeless_unable_to_obtain_stable_accommodation",
+        "major_home_disruption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "personal_crisis"
+              },
+              {
+                "var": "homeless_unable_to_obtain_stable_accommodation"
+              },
+              {
+                "var": "major_home_disruption"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs (2A)(h), (i) and (j) cover personal crisis, homelessness without stable accommodation, and major home disruption.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_substance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "alcohol_or_drug_abuse_causes_intermit_or_temporary_absences"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "alcohol_or_drug_abuse_causes_intermit_or_temporary_absences"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(k) requires sufficient effect on attendance.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_part_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "part_time_work_education_or_training_at_least_25_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "part_time_work_education_or_training_at_least_25_hours"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(l) requires at least 25 hours per week in the listed activities.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_refugee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "refugee",
+        "torture_imprisonment_or_trauma_reduces_capacity",
+        "insufficient_english_reduces_capacity",
+        "recent_arrival_and_unstable_accommodation_reduces_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "refugee"
+          },
+          {
+            "or": [
+              {
+                "var": "torture_imprisonment_or_trauma_reduces_capacity"
+              },
+              {
+                "var": "insufficient_english_reduces_capacity"
+              },
+              {
+                "var": "recent_arrival_and_unstable_accommodation_reduces_capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(m) requires refugee status and a listed cause reducing capacity.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "community_service_or_juvenile_justice_order_reduces_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "community_service_or_juvenile_justice_order_reduces_capacity"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(n) concerns the specified order reducing capacity.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_assistance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "receiving_approved_intensive_assistance_or_case_management",
+        "no_place_available",
+        "suitable_for_and_agrees_to_undertake_assistance_or_case_management"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "receiving_approved_intensive_assistance_or_case_management"
+              },
+              {
+                "and": [
+                  {
+                    "var": "no_place_available"
+                  },
+                  {
+                    "var": "suitable_for_and_agrees_to_undertake_assistance_or_case_management"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(p) covers approved assistance or suitability and agreement when no place is available.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_incapacity_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "secretary_considers_other_circumstances_make_full_time_unreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "secretary_considers_other_circumstances_make_full_time_unreasonable"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2A)(q) covers other circumstances in the Secretary’s opinion.",
+      "passage_ids": [
+        "543A(2A)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "otherwise_qualified_under_540_except_age",
+        "minimum_age_only_due_to_2a_grounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_qualified_under_540_except_age"
+          },
+          {
+            "var": "minimum_age_only_due_to_2a_grounds"
+          }
+        ]
+      },
+      "review_note": "Subsection (2B) caps qualification under section 540 when the 2A grounds alone remove the under-18 restriction.",
+      "passage_ids": [
+        "543A(2B)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_cap_longer_approved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "secretary_approves_longer_than_13_weeks"
+      ],
+      "formula": {
+        "var": "secretary_approves_longer_than_13_weeks"
+      },
+      "review_note": "Paragraph (2B)(g) permits a longer period in the residual case.",
+      "passage_ids": [
+        "543A(2B)"
+      ]
+    },
+    {
+      "id": "ssa_min_age_independence_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reached_state_or_territory_minimum_school_leaving_age",
+        "formal_school_attendance_exemption_by_education_authority"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reached_state_or_territory_minimum_school_leaving_age"
+          },
+          {
+            "var": "formal_school_attendance_exemption_by_education_authority"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) states a necessary condition for independence for this section, not a sufficient test.",
+      "passage_ids": [
+        "543A(3)"
+      ]
+    }
+  ]
+}

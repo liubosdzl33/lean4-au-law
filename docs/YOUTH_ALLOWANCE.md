@@ -15,8 +15,9 @@ indexed limit, which must be supplied for the relevant date.
 
 Section 540BA is confined to the specified 2021 period. The model takes
 residence, medical and other Secretary findings as inputs. It does not
-calculate a payment rate, establish the minimum age under section 543A,
-resolve all waiting periods or determine whether another exclusion applies.
+calculate a payment rate, resolve all waiting periods or determine whether
+another exclusion applies. The [minimum-age model](YOUTH_MINIMUM_AGE.md)
+covers section 543A and the full-time-study rules.
 The increment was modelled directly from the source. No new local model
 calls were made for these sections.
 

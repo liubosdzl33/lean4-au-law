@@ -118889,6 +118889,1109 @@
       "excerpt_sha256": "d70a4ffe494e2941b9607a886d954cd701c5db5cffe58e450dbc311ca6323f4c",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision A — Basic qualifications / section 540BA Qualification for youth allowance—coronavirus"
+    },
+    {
+      "id": "ssa_min_age_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) gives the 16-year route and the independent 15-year route, subject to the rest of the section.",
+      "boolean_inputs": [
+        "age_at_least_16",
+        "age_15",
+        "independent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "age_at_least_16"
+          },
+          {
+            "and": [
+              {
+                "var": "age_15"
+              },
+              {
+                "var": "independent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (1)"
+    },
+    {
+      "id": "ssa_min_age_under_18_options",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires one of the listed education, plan or apprenticeship conditions for a person under 18, subject to exceptions.",
+      "boolean_inputs": [
+        "completed_final_secondary_year_or_equivalent",
+        "full_time_study_accepted_under_2aa",
+        "entered_or_agreed_employment_pathway_plan",
+        "new_apprentice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "completed_final_secondary_year_or_equivalent"
+          },
+          {
+            "var": "full_time_study_accepted_under_2aa"
+          },
+          {
+            "var": "entered_or_agreed_employment_pathway_plan"
+          },
+          {
+            "var": "new_apprentice"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2)"
+    },
+    {
+      "id": "ssa_min_age_secondary_study_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2AA) disapplies the study option for the specified secondary students unless an exception applies.",
+      "boolean_inputs": [
+        "age_16_or_17",
+        "full_time_secondary_course_at_school_or_tafe",
+        "independent",
+        "required_to_live_away_under_1067d",
+        "receiving_youth_allowance_immediately_before_course",
+        "secretary_determines_not_benefiting_from_parent_ftb"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "age_16_or_17"
+          },
+          {
+            "var": "full_time_secondary_course_at_school_or_tafe"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "independent"
+                },
+                {
+                  "var": "required_to_live_away_under_1067d"
+                },
+                {
+                  "var": "receiving_youth_allowance_immediately_before_course"
+                },
+                {
+                  "var": "secretary_determines_not_benefiting_from_parent_ftb"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2AA)"
+    },
+    {
+      "id": "ssa_min_age_secondary_course_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2AB) adopts the course determination under the Student Assistance Act.",
+      "boolean_inputs": [
+        "course_determined_secondary_under_student_assistance_5d"
+      ],
+      "formula": {
+        "var": "course_determined_secondary_under_student_assistance_5d"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2AB)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_illness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(a) concerns temporary or likely temporary illness or accident incapacity.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "illness_or_accident_temporary_or_likely_temporary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "illness_or_accident_temporary_or_likely_temporary"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_disability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(b) covers the specified disability or learning difficulty.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "physical_psychiatric_intellectual_disability_or_learning_difficulty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "physical_psychiatric_intellectual_disability_or_learning_difficulty"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_pregnancy_birth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (2A)(c) and (d) cover the six-week pregnancy and birth periods.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "confinement_expected_within_six_weeks",
+        "gave_birth_within_previous_six_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "confinement_expected_within_six_weeks"
+              },
+              {
+                "var": "gave_birth_within_previous_six_weeks"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_enrolment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(f) requires refusal and no other reasonably close place.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "refused_enrolment",
+        "no_other_place_within_reasonable_distance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "refused_enrolment"
+          },
+          {
+            "var": "no_other_place_within_reasonable_distance"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_care",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(g) covers required full-time care for a temporarily incapacitated family member.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "full_time_care_for_family_member_temporarily_incapacitated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "full_time_care_for_family_member_temporarily_incapacitated"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_crisis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (2A)(h), (i) and (j) cover personal crisis, homelessness without stable accommodation, and major home disruption.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "personal_crisis",
+        "homeless_unable_to_obtain_stable_accommodation",
+        "major_home_disruption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "personal_crisis"
+              },
+              {
+                "var": "homeless_unable_to_obtain_stable_accommodation"
+              },
+              {
+                "var": "major_home_disruption"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_substance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(k) requires sufficient effect on attendance.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "alcohol_or_drug_abuse_causes_intermit_or_temporary_absences"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "alcohol_or_drug_abuse_causes_intermit_or_temporary_absences"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_part_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(l) requires at least 25 hours per week in the listed activities.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "part_time_work_education_or_training_at_least_25_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "part_time_work_education_or_training_at_least_25_hours"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_refugee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(m) requires refugee status and a listed cause reducing capacity.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "refugee",
+        "torture_imprisonment_or_trauma_reduces_capacity",
+        "insufficient_english_reduces_capacity",
+        "recent_arrival_and_unstable_accommodation_reduces_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "refugee"
+          },
+          {
+            "or": [
+              {
+                "var": "torture_imprisonment_or_trauma_reduces_capacity"
+              },
+              {
+                "var": "insufficient_english_reduces_capacity"
+              },
+              {
+                "var": "recent_arrival_and_unstable_accommodation_reduces_capacity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(n) concerns the specified order reducing capacity.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "community_service_or_juvenile_justice_order_reduces_capacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "community_service_or_juvenile_justice_order_reduces_capacity"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_assistance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(p) covers approved assistance or suitability and agreement when no place is available.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "receiving_approved_intensive_assistance_or_case_management",
+        "no_place_available",
+        "suitable_for_and_agrees_to_undertake_assistance_or_case_management"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "or": [
+              {
+                "var": "receiving_approved_intensive_assistance_or_case_management"
+              },
+              {
+                "and": [
+                  {
+                    "var": "no_place_available"
+                  },
+                  {
+                    "var": "suitable_for_and_agrees_to_undertake_assistance_or_case_management"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_incapacity_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2A)(q) covers other circumstances in the Secretary’s opinion.",
+      "boolean_inputs": [
+        "secretary_considers_no_full_time_study_or_training_capacity",
+        "secretary_considers_other_circumstances_make_full_time_unreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretary_considers_no_full_time_study_or_training_capacity"
+          },
+          {
+            "var": "secretary_considers_other_circumstances_make_full_time_unreasonable"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A)"
+    },
+    {
+      "id": "ssa_min_age_cap_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2B) caps qualification under section 540 when the 2A grounds alone remove the under-18 restriction.",
+      "boolean_inputs": [
+        "otherwise_qualified_under_540_except_age",
+        "minimum_age_only_due_to_2a_grounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_qualified_under_540_except_age"
+          },
+          {
+            "var": "minimum_age_only_due_to_2a_grounds"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2B)"
+    },
+    {
+      "id": "ssa_min_age_cap_longer_approved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2B)(g) permits a longer period in the residual case.",
+      "boolean_inputs": [
+        "secretary_approves_longer_than_13_weeks"
+      ],
+      "formula": {
+        "var": "secretary_approves_longer_than_13_weeks"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2B)"
+    },
+    {
+      "id": "ssa_min_age_independence_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) states a necessary condition for independence for this section, not a sufficient test.",
+      "boolean_inputs": [
+        "reached_state_or_territory_minimum_school_leaving_age",
+        "formal_school_attendance_exemption_by_education_authority"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reached_state_or_territory_minimum_school_leaving_age"
+          },
+          {
+            "var": "formal_school_attendance_exemption_by_education_authority"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "543A",
+      "provision_key": "v3:a02e43caab7c02f4e99b150b49a0b929508ca599412c0a8812ad97bde0adb5e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (3)"
+    },
+    {
+      "id": "ssa_study_enrolment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) provides current enrolment or the specified continuous-intention alternatives.",
+      "boolean_inputs": [
+        "currently_enrolled_in_course",
+        "previously_enrolled_in_course",
+        "secretary_satisfied_continuous_intention_to_reenrol_next_opening",
+        "secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currently_enrolled_in_course"
+          },
+          {
+            "and": [
+              {
+                "var": "previously_enrolled_in_course"
+              },
+              {
+                "var": "secretary_satisfied_continuous_intention_to_reenrol_next_opening"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "previously_enrolled_in_course"
+              },
+              {
+                "var": "secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b)(i)–(ii) addresses the current or next intended study period.",
+      "boolean_inputs": [
+        "undertaking_in_enrolled_study_period",
+        "intends_to_undertake_next_intended_enrolment_period"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undertaking_in_enrolled_study_period"
+          },
+          {
+            "var": "intends_to_undertake_next_intended_enrolment_period"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_load_standard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b)(iii) uses three-quarters of normal load absent subsection (1A).",
+      "boolean_inputs": [
+        "subsection_1a_applies",
+        "at_least_three_quarters_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "subsection_1a_applies"
+            }
+          },
+          {
+            "var": "at_least_three_quarters_normal_load"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_load_reduced",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b)(iv) uses two-thirds where subsection (1A) applies.",
+      "boolean_inputs": [
+        "subsection_1a_applies",
+        "at_least_two_thirds_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection_1a_applies"
+          },
+          {
+            "var": "at_least_two_thirds_normal_load"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_approved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) requires an approved course.",
+      "boolean_inputs": [
+        "course_approved_under_5"
+      ],
+      "formula": {
+        "var": "course_approved_under_5"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_accelerator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(ca) is unsatisfied for a relevant accelerator course without STARTUP-HELP entitlement.",
+      "boolean_inputs": [
+        "accelerator_or_combined_includes_accelerator",
+        "entitled_to_startup_help_for_accelerator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accelerator_or_combined_includes_accelerator"
+          },
+          {
+            "not": {
+              "var": "entitled_to_startup_help_for_accelerator"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_progress",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) requires satisfactory progress for combined or non-accelerator courses.",
+      "boolean_inputs": [
+        "combined_course",
+        "accelerator_course",
+        "secretary_satisfied_satisfactory_progress"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "combined_course"
+              },
+              {
+                "not": {
+                  "var": "accelerator_course"
+                }
+              }
+            ]
+          },
+          {
+            "var": "secretary_satisfied_satisfactory_progress"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1)"
+    },
+    {
+      "id": "ssa_study_reduced_load",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) specifies the institution and written direction or recommendation grounds. Paragraph (c) is limited to half the academic year.",
+      "boolean_inputs": [
+        "cannot_undertake_normal_load",
+        "usual_institution_requirements",
+        "specific_written_registrar_direction",
+        "written_registrar_recommendation",
+        "specified_academic_or_vocational_reasons",
+        "within_half_academic_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cannot_undertake_normal_load"
+          },
+          {
+            "or": [
+              {
+                "var": "usual_institution_requirements"
+              },
+              {
+                "var": "specific_written_registrar_direction"
+              },
+              {
+                "and": [
+                  {
+                    "var": "written_registrar_recommendation"
+                  },
+                  {
+                    "var": "specified_academic_or_vocational_reasons"
+                  },
+                  {
+                    "var": "within_half_academic_year"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1A)"
+    },
+    {
+      "id": "ssa_study_normal_he",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) uses the full-time student load for the specified course.",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "higher_education_support_act_course"
+          },
+          {
+            "var": "commonwealth_supported_students_enrolled"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2)"
+    },
+    {
+      "id": "ssa_study_normal_institution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) uses the institution definition when paragraph (a) does not apply.",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "higher_education_support_act_course"
+                },
+                {
+                  "var": "commonwealth_supported_students_enrolled"
+                }
+              ]
+            }
+          },
+          {
+            "var": "institution_defines_normal_load"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2)"
+    },
+    {
+      "id": "ssa_study_normal_average",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(c) uses the average load needed to finish in the minimum time.",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "higher_education_support_act_course"
+                },
+                {
+                  "var": "commonwealth_supported_students_enrolled"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "institution_defines_normal_load"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2)"
+    },
+    {
+      "id": "ssa_study_contact_hours",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) also permits the 20-contact-hour weekly average measure.",
+      "boolean_inputs": [
+        "average_20_contact_hours_per_week_over_enrolment"
+      ],
+      "formula": {
+        "var": "average_20_contact_hours_per_week_over_enrolment"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3)"
+    },
+    {
+      "id": "ssa_study_progress_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3A) requires regard to the guidelines when forming the opinion.",
+      "boolean_inputs": [
+        "forming_satisfactory_progress_opinion"
+      ],
+      "formula": {
+        "var": "forming_satisfactory_progress_opinion"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3A)"
+    },
+    {
+      "id": "ssa_study_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3B) provides for guidelines by legislative instrument.",
+      "boolean_inputs": [
+        "minister_makes_or_varies_progress_guidelines"
+      ],
+      "formula": {
+        "var": "minister_makes_or_varies_progress_guidelines"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3B)"
+    },
+    {
+      "id": "ssa_study_first_fortnight",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) deems the paragraph (1)(b) study requirement for the first fortnight in the stated circumstances.",
+      "boolean_inputs": [
+        "enrolled_in_course",
+        "undertakes_study_on_at_least_one_day_of_relevant_fortnight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enrolled_in_course"
+          },
+          {
+            "var": "undertakes_study_on_at_least_one_day_of_relevant_fortnight"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (4)"
+    },
+    {
+      "id": "ssa_study_approved_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) defines an approved course by the secondary or tertiary determination.",
+      "boolean_inputs": [
+        "determined_secondary_under_student_assistance_5d",
+        "determined_tertiary_under_student_assistance_5d"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "determined_secondary_under_student_assistance_5d"
+          },
+          {
+            "var": "determined_tertiary_under_student_assistance_5d"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541B",
+      "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (5)"
+    },
+    {
+      "id": "ssa_study_one_current_course",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires the specified 541B conditions to be determined for one course.",
+      "boolean_inputs": [
+        "one_course_satisfies_enrolment",
+        "same_course_satisfies_period_load",
+        "same_course_approved",
+        "same_course_progress_if_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "one_course_satisfies_enrolment"
+          },
+          {
+            "var": "same_course_satisfies_period_load"
+          },
+          {
+            "var": "same_course_approved"
+          },
+          {
+            "var": "same_course_progress_if_required"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541C",
+      "provision_key": "v3:64bde96e63fe9f8321a6b4e9ed9c5c092f4ad2ca8504a8ae9d03859c19055a34",
+      "extractor_version": 5,
+      "excerpt_sha256": "328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541C One course of education / subsection (1)"
+    },
+    {
+      "id": "ssa_study_one_intended_course",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires the intended-course finding and other specified conditions to relate to one course.",
+      "boolean_inputs": [
+        "one_course_intention_accepted_by_secretary",
+        "same_course_satisfies_period_load",
+        "same_course_approved",
+        "same_course_progress_if_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "one_course_intention_accepted_by_secretary"
+          },
+          {
+            "var": "same_course_satisfies_period_load"
+          },
+          {
+            "var": "same_course_approved"
+          },
+          {
+            "var": "same_course_progress_if_required"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "541C",
+      "provision_key": "v3:64bde96e63fe9f8321a6b4e9ed9c5c092f4ad2ca8504a8ae9d03859c19055a34",
+      "extractor_version": 5,
+      "excerpt_sha256": "328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541C One course of education / subsection (2)"
     }
   ]
 }

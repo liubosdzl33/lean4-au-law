@@ -1,0 +1,85 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "541C",
+  "provision_key": "v3:64bde96e63fe9f8321a6b4e9ed9c5c092f4ad2ca8504a8ae9d03859c19055a34",
+  "provision_sha256": "328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "541C(2)": {
+      "start": 218,
+      "end": 800,
+      "sha256": "07fbdd0463549c9236b706bdcd99d904da542214aefbb5e43e0fc9a5abcb390d"
+    },
+    "541C(1)": {
+      "start": 29,
+      "end": 218,
+      "sha256": "c8a44171acce59dd43350f820ef9f2a8066a9388bac483532916de7b7247d9ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_study_one_current_course",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "one_course_satisfies_enrolment",
+        "same_course_satisfies_period_load",
+        "same_course_approved",
+        "same_course_progress_if_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "one_course_satisfies_enrolment"
+          },
+          {
+            "var": "same_course_satisfies_period_load"
+          },
+          {
+            "var": "same_course_approved"
+          },
+          {
+            "var": "same_course_progress_if_required"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires the specified 541B conditions to be determined for one course.",
+      "passage_ids": [
+        "541C(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_one_intended_course",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "one_course_intention_accepted_by_secretary",
+        "same_course_satisfies_period_load",
+        "same_course_approved",
+        "same_course_progress_if_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "one_course_intention_accepted_by_secretary"
+          },
+          {
+            "var": "same_course_satisfies_period_load"
+          },
+          {
+            "var": "same_course_approved"
+          },
+          {
+            "var": "same_course_progress_if_required"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires the intended-course finding and other specified conditions to relate to one course.",
+      "passage_ids": [
+        "541C(2)"
+      ]
+    }
+  ]
+}

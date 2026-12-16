@@ -1,0 +1,468 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "541B",
+  "provision_key": "v3:4e24f73e61844cbcab55240ae1a3b61bb39be628374ebe8ebcce49c04e18b05a",
+  "provision_sha256": "a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "541B(2)": {
+      "start": 3014,
+      "end": 3898,
+      "sha256": "0fa1f0c364589daa52238f8a8caeddd0cfba9939de7eeaeff9683d93c38c3785"
+    },
+    "541B(1A)": {
+      "start": 2196,
+      "end": 3014,
+      "sha256": "35780fe6cbbfc4d5534570fbfbe2c579f981f5ec743adb57949929e82e284cf1"
+    },
+    "541B(4)": {
+      "start": 4598,
+      "end": 5078,
+      "sha256": "285a6f2951689e32a469e6027cdf1aaacf824a24d30a884397b8008ded638706"
+    },
+    "541B(1)": {
+      "start": 43,
+      "end": 2196,
+      "sha256": "8396af940918567a1d48019bff2273cc6b634c71cb40123213827564de51ea1c"
+    },
+    "541B(3B)": {
+      "start": 4385,
+      "end": 4598,
+      "sha256": "4a4dd58cabe9403f704930463e10c4b4d91ffb685d99023ab5355e5b3318b0e2"
+    },
+    "541B(3)": {
+      "start": 3898,
+      "end": 4215,
+      "sha256": "6347f866def01bbc6b69bbda029bde2dff0191e258b356a44d4ab4297504f320"
+    },
+    "541B(5)": {
+      "start": 5078,
+      "end": 5334,
+      "sha256": "69666f511b51ca819234a165b20658e8365bba73da74ed99329644f16183fd55"
+    },
+    "541B(3A)": {
+      "start": 4215,
+      "end": 4385,
+      "sha256": "734a13de8bbc15bbbc2cae141af26297845ff37bee422b9f7298e5a7ea07050b"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_study_enrolment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "currently_enrolled_in_course",
+        "previously_enrolled_in_course",
+        "secretary_satisfied_continuous_intention_to_reenrol_next_opening",
+        "secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currently_enrolled_in_course"
+          },
+          {
+            "and": [
+              {
+                "var": "previously_enrolled_in_course"
+              },
+              {
+                "var": "secretary_satisfied_continuous_intention_to_reenrol_next_opening"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "previously_enrolled_in_course"
+              },
+              {
+                "var": "secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) provides current enrolment or the specified continuous-intention alternatives.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "undertaking_in_enrolled_study_period",
+        "intends_to_undertake_next_intended_enrolment_period"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "undertaking_in_enrolled_study_period"
+          },
+          {
+            "var": "intends_to_undertake_next_intended_enrolment_period"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b)(i)–(ii) addresses the current or next intended study period.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_load_standard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subsection_1a_applies",
+        "at_least_three_quarters_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "subsection_1a_applies"
+            }
+          },
+          {
+            "var": "at_least_three_quarters_normal_load"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b)(iii) uses three-quarters of normal load absent subsection (1A).",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_load_reduced",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subsection_1a_applies",
+        "at_least_two_thirds_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection_1a_applies"
+          },
+          {
+            "var": "at_least_two_thirds_normal_load"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b)(iv) uses two-thirds where subsection (1A) applies.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_approved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "course_approved_under_5"
+      ],
+      "formula": {
+        "var": "course_approved_under_5"
+      },
+      "review_note": "Paragraph (1)(c) requires an approved course.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_accelerator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "accelerator_or_combined_includes_accelerator",
+        "entitled_to_startup_help_for_accelerator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "accelerator_or_combined_includes_accelerator"
+          },
+          {
+            "not": {
+              "var": "entitled_to_startup_help_for_accelerator"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(ca) is unsatisfied for a relevant accelerator course without STARTUP-HELP entitlement.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_progress",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "combined_course",
+        "accelerator_course",
+        "secretary_satisfied_satisfactory_progress"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "combined_course"
+              },
+              {
+                "not": {
+                  "var": "accelerator_course"
+                }
+              }
+            ]
+          },
+          {
+            "var": "secretary_satisfied_satisfactory_progress"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(d) requires satisfactory progress for combined or non-accelerator courses.",
+      "passage_ids": [
+        "541B(1)"
+      ]
+    },
+    {
+      "id": "ssa_study_reduced_load",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "cannot_undertake_normal_load",
+        "usual_institution_requirements",
+        "specific_written_registrar_direction",
+        "written_registrar_recommendation",
+        "specified_academic_or_vocational_reasons",
+        "within_half_academic_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cannot_undertake_normal_load"
+          },
+          {
+            "or": [
+              {
+                "var": "usual_institution_requirements"
+              },
+              {
+                "var": "specific_written_registrar_direction"
+              },
+              {
+                "and": [
+                  {
+                    "var": "written_registrar_recommendation"
+                  },
+                  {
+                    "var": "specified_academic_or_vocational_reasons"
+                  },
+                  {
+                    "var": "within_half_academic_year"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) specifies the institution and written direction or recommendation grounds. Paragraph (c) is limited to half the academic year.",
+      "passage_ids": [
+        "541B(1A)"
+      ]
+    },
+    {
+      "id": "ssa_study_normal_he",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "higher_education_support_act_course"
+          },
+          {
+            "var": "commonwealth_supported_students_enrolled"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(a) uses the full-time student load for the specified course.",
+      "passage_ids": [
+        "541B(2)"
+      ]
+    },
+    {
+      "id": "ssa_study_normal_institution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "higher_education_support_act_course"
+                },
+                {
+                  "var": "commonwealth_supported_students_enrolled"
+                }
+              ]
+            }
+          },
+          {
+            "var": "institution_defines_normal_load"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(b) uses the institution definition when paragraph (a) does not apply.",
+      "passage_ids": [
+        "541B(2)"
+      ]
+    },
+    {
+      "id": "ssa_study_normal_average",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "higher_education_support_act_course"
+                },
+                {
+                  "var": "commonwealth_supported_students_enrolled"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "institution_defines_normal_load"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(c) uses the average load needed to finish in the minimum time.",
+      "passage_ids": [
+        "541B(2)"
+      ]
+    },
+    {
+      "id": "ssa_study_contact_hours",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "average_20_contact_hours_per_week_over_enrolment"
+      ],
+      "formula": {
+        "var": "average_20_contact_hours_per_week_over_enrolment"
+      },
+      "review_note": "Subsection (3) also permits the 20-contact-hour weekly average measure.",
+      "passage_ids": [
+        "541B(3)"
+      ]
+    },
+    {
+      "id": "ssa_study_progress_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "forming_satisfactory_progress_opinion"
+      ],
+      "formula": {
+        "var": "forming_satisfactory_progress_opinion"
+      },
+      "review_note": "Subsection (3A) requires regard to the guidelines when forming the opinion.",
+      "passage_ids": [
+        "541B(3A)"
+      ]
+    },
+    {
+      "id": "ssa_study_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "minister_makes_or_varies_progress_guidelines"
+      ],
+      "formula": {
+        "var": "minister_makes_or_varies_progress_guidelines"
+      },
+      "review_note": "Subsection (3B) provides for guidelines by legislative instrument.",
+      "passage_ids": [
+        "541B(3B)"
+      ]
+    },
+    {
+      "id": "ssa_study_first_fortnight",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "enrolled_in_course",
+        "undertakes_study_on_at_least_one_day_of_relevant_fortnight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enrolled_in_course"
+          },
+          {
+            "var": "undertakes_study_on_at_least_one_day_of_relevant_fortnight"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) deems the paragraph (1)(b) study requirement for the first fortnight in the stated circumstances.",
+      "passage_ids": [
+        "541B(4)"
+      ]
+    },
+    {
+      "id": "ssa_study_approved_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "determined_secondary_under_student_assistance_5d",
+        "determined_tertiary_under_student_assistance_5d"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "determined_secondary_under_student_assistance_5d"
+          },
+          {
+            "var": "determined_tertiary_under_student_assistance_5d"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) defines an approved course by the secondary or tertiary determination.",
+      "passage_ids": [
+        "541B(5)"
+      ]
+    }
+  ]
+}

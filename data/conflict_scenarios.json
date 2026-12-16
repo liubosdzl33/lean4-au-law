@@ -15169,6 +15169,267 @@
       "expect": "disjoint",
       "interpretation": "Section 553(2) uses distinct study or apprenticeship routes for the same period.",
       "domain": true
+    },
+    {
+      "id": "minimum-age-secondary-study-exclusion",
+      "variables": [
+        "age_16_or_17",
+        "full_time_secondary_course_at_school_or_tafe",
+        "independent",
+        "required_to_live_away_under_1067d",
+        "receiving_youth_allowance_immediately_before_course",
+        "secretary_determines_not_benefiting_from_parent_ftb"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_min_age_secondary_study_exclusion",
+          "inputs": {
+            "age_16_or_17": {
+              "var": "age_16_or_17"
+            },
+            "full_time_secondary_course_at_school_or_tafe": {
+              "var": "full_time_secondary_course_at_school_or_tafe"
+            },
+            "independent": {
+              "var": "independent"
+            },
+            "required_to_live_away_under_1067d": {
+              "var": "required_to_live_away_under_1067d"
+            },
+            "receiving_youth_allowance_immediately_before_course": {
+              "var": "receiving_youth_allowance_immediately_before_course"
+            },
+            "secretary_determines_not_benefiting_from_parent_ftb": {
+              "var": "secretary_determines_not_benefiting_from_parent_ftb"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_min_age_under_18_options",
+          "inputs": {
+            "completed_final_secondary_year_or_equivalent": false,
+            "full_time_study_accepted_under_2aa": {
+              "not": {
+                "rule": {
+                  "id": "ssa_min_age_secondary_study_exclusion",
+                  "inputs": {
+                    "age_16_or_17": {
+                      "var": "age_16_or_17"
+                    },
+                    "full_time_secondary_course_at_school_or_tafe": {
+                      "var": "full_time_secondary_course_at_school_or_tafe"
+                    },
+                    "independent": {
+                      "var": "independent"
+                    },
+                    "required_to_live_away_under_1067d": {
+                      "var": "required_to_live_away_under_1067d"
+                    },
+                    "receiving_youth_allowance_immediately_before_course": {
+                      "var": "receiving_youth_allowance_immediately_before_course"
+                    },
+                    "secretary_determines_not_benefiting_from_parent_ftb": {
+                      "var": "secretary_determines_not_benefiting_from_parent_ftb"
+                    }
+                  }
+                }
+              }
+            },
+            "entered_or_agreed_employment_pathway_plan": false,
+            "new_apprentice": false
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "When 2AA excludes the study option, that option alone cannot satisfy subsection 2.",
+      "domain": true
+    },
+    {
+      "id": "minimum-age-independence-school-condition",
+      "variables": [
+        "reached_state_or_territory_minimum_school_leaving_age",
+        "formal_school_attendance_exemption_by_education_authority"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_min_age_independence_necessary",
+          "inputs": {
+            "reached_state_or_territory_minimum_school_leaving_age": {
+              "var": "reached_state_or_territory_minimum_school_leaving_age"
+            },
+            "formal_school_attendance_exemption_by_education_authority": {
+              "var": "formal_school_attendance_exemption_by_education_authority"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "reached_state_or_territory_minimum_school_leaving_age"
+            }
+          },
+          {
+            "not": {
+              "var": "formal_school_attendance_exemption_by_education_authority"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 543A(3) requires school-leaving age or formal exemption for independence.",
+      "domain": true
+    },
+    {
+      "id": "minimum-age-cap-trigger",
+      "variables": [
+        "otherwise_qualified_under_540_except_age",
+        "minimum_age_only_due_to_2a_grounds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_min_age_cap_applies",
+          "inputs": {
+            "otherwise_qualified_under_540_except_age": {
+              "var": "otherwise_qualified_under_540_except_age"
+            },
+            "minimum_age_only_due_to_2a_grounds": {
+              "var": "minimum_age_only_due_to_2a_grounds"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "minimum_age_only_due_to_2a_grounds"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The 2B cap requires that the 2A grounds alone displace the under-18 restriction.",
+      "domain": true
+    },
+    {
+      "id": "study-standard-and-reduced-load",
+      "variables": [
+        "subsection_1a_applies",
+        "at_least_three_quarters_normal_load",
+        "at_least_two_thirds_normal_load"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_study_load_standard",
+          "inputs": {
+            "subsection_1a_applies": {
+              "var": "subsection_1a_applies"
+            },
+            "at_least_three_quarters_normal_load": {
+              "var": "at_least_three_quarters_normal_load"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_study_load_reduced",
+          "inputs": {
+            "subsection_1a_applies": {
+              "var": "subsection_1a_applies"
+            },
+            "at_least_two_thirds_normal_load": {
+              "var": "at_least_two_thirds_normal_load"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The standard and reduced load branches depend on opposite 541B(1A) findings.",
+      "domain": true
+    },
+    {
+      "id": "study-normal-he-and-institution",
+      "variables": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_study_normal_he",
+          "inputs": {
+            "higher_education_support_act_course": {
+              "var": "higher_education_support_act_course"
+            },
+            "commonwealth_supported_students_enrolled": {
+              "var": "commonwealth_supported_students_enrolled"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_study_normal_institution",
+          "inputs": {
+            "higher_education_support_act_course": {
+              "var": "higher_education_support_act_course"
+            },
+            "commonwealth_supported_students_enrolled": {
+              "var": "commonwealth_supported_students_enrolled"
+            },
+            "institution_defines_normal_load": {
+              "var": "institution_defines_normal_load"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The institution-defined normal load applies only outside the higher-education supported-student branch.",
+      "domain": true
+    },
+    {
+      "id": "study-normal-institution-and-average",
+      "variables": [
+        "higher_education_support_act_course",
+        "commonwealth_supported_students_enrolled",
+        "institution_defines_normal_load"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_study_normal_institution",
+          "inputs": {
+            "higher_education_support_act_course": {
+              "var": "higher_education_support_act_course"
+            },
+            "commonwealth_supported_students_enrolled": {
+              "var": "commonwealth_supported_students_enrolled"
+            },
+            "institution_defines_normal_load": {
+              "var": "institution_defines_normal_load"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_study_normal_average",
+          "inputs": {
+            "higher_education_support_act_course": {
+              "var": "higher_education_support_act_course"
+            },
+            "commonwealth_supported_students_enrolled": {
+              "var": "commonwealth_supported_students_enrolled"
+            },
+            "institution_defines_normal_load": {
+              "var": "institution_defines_normal_load"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The average-load fallback requires no institution-defined normal load and no higher-education branch.",
+      "domain": true
     }
   ]
 }

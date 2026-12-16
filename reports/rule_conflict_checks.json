@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d8dcd3fae521e33842a7de542ad5599430dad7da62ece01e78e0b1fd8d8106c2",
+  "scenarios_sha256": "0ddbbbf843055411020d30585657ff75c2a8be4b42033f3d0c154f370dcdbe38",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -9088,6 +9088,144 @@
           "source_key": "social-security-act-1991",
           "provision": "553",
           "sha256": "a83a38ee9047abbc063888df7988ac61ce33a5c9d5dea924abcf23cec6366494"
+        }
+      ]
+    },
+    {
+      "id": "minimum-age-secondary-study-exclusion",
+      "interpretation": "When 2AA excludes the study option, that option alone cannot satisfy subsection 2.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 63,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_min_age_secondary_study_exclusion",
+          "source_key": "social-security-act-1991",
+          "provision": "543A",
+          "sha256": "67e3ac116eb800991b158f84c124ecd5a76acafb2d29d7d3d3bb355cd50edaf0"
+        },
+        {
+          "id": "ssa_min_age_under_18_options",
+          "source_key": "social-security-act-1991",
+          "provision": "543A",
+          "sha256": "6505a590d36d1d33e349e8b2a67160d52209828f28137ffeb915890199693205"
+        }
+      ]
+    },
+    {
+      "id": "minimum-age-independence-school-condition",
+      "interpretation": "Section 543A(3) requires school-leaving age or formal exemption for independence.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_min_age_independence_necessary",
+          "source_key": "social-security-act-1991",
+          "provision": "543A",
+          "sha256": "f9b2cbbd03ecd1b0c56fc93c261c012ff4dde98043d07a03d627c1e3999e88ff"
+        }
+      ]
+    },
+    {
+      "id": "minimum-age-cap-trigger",
+      "interpretation": "The 2B cap requires that the 2A grounds alone displace the under-18 restriction.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_min_age_cap_applies",
+          "source_key": "social-security-act-1991",
+          "provision": "543A",
+          "sha256": "e583fb6b0e13e59de22aebdb96ad94dedf28980a5431dff98923a28b1c3f143e"
+        }
+      ]
+    },
+    {
+      "id": "study-standard-and-reduced-load",
+      "interpretation": "The standard and reduced load branches depend on opposite 541B(1A) findings.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_study_load_reduced",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "8a883d25249aa989765058e29a735f7e923ea63fc45d6100dc3055d2f57046c1"
+        },
+        {
+          "id": "ssa_study_load_standard",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "6031d181da99e9bd133051f09ce7bfb35862a84aa435c749eedd914e677b4998"
+        }
+      ]
+    },
+    {
+      "id": "study-normal-he-and-institution",
+      "interpretation": "The institution-defined normal load applies only outside the higher-education supported-student branch.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_study_normal_he",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "50706072b31ada069c5acde7b1be453450d6f435233e5898fe714323c51a2fdd"
+        },
+        {
+          "id": "ssa_study_normal_institution",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "5d063e904bee2ee8bca94cc8aa26dc463d4727b0ac89564407e3ff6f5f37ae50"
+        }
+      ]
+    },
+    {
+      "id": "study-normal-institution-and-average",
+      "interpretation": "The average-load fallback requires no institution-defined normal load and no higher-education branch.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_study_normal_average",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "eaac3b1742a1aaabbffdd63cca7305c44dce1942e8a3340e8261ef1fb4380240"
+        },
+        {
+          "id": "ssa_study_normal_institution",
+          "source_key": "social-security-act-1991",
+          "provision": "541B",
+          "sha256": "5d063e904bee2ee8bca94cc8aa26dc463d4727b0ac89564407e3ff6f5f37ae50"
         }
       ]
     }

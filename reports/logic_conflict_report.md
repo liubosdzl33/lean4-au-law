@@ -3435,3 +3435,12 @@ Four [youth-allowance checks](../docs/YOUTH_ALLOWANCE.md) test the work-hours
 threshold, nil-rate exceptions, assets-test exclusion and employment routes.
 All 368 configured checks meet their stated expectations. The tests rely on
 supplied findings and cannot establish the absence of legal conflicts.
+
+
+## Youth minimum age and study
+
+Six additional checks cover the secondary-study restriction, school-leaving
+condition, conditional time cap, and the alternative study-load and normal-load
+branches. All 374 configured checks meet their expectations. The
+[minimum-age and study models](../docs/YOUTH_MINIMUM_AGE.md) use supplied
+findings for discretionary and factual questions.

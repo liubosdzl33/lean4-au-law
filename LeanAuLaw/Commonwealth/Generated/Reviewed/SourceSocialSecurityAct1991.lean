@@ -3268,6 +3268,741 @@ theorem ssa_youth_covid_leave_depends_on_leave_less_than_youth_allowance :
 theorem ssa_youth_covid_leave_rejecting_assignment :
     ssa_youth_covid_leave false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) gives the 16-year route and the independent 15-year route, subject to the rest of the section.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_base (age_at_least_16 age_15 independent : Bool) : Bool :=
+  (age_at_least_16 || (age_15 && independent))
+theorem ssa_min_age_base_satisfying_assignment :
+    ssa_min_age_base false true true = true := rfl
+theorem ssa_min_age_base_depends_on_age_at_least_16 :
+    (ssa_min_age_base false false false = false) ∧
+      ssa_min_age_base true false false = true := by constructor <;> rfl
+theorem ssa_min_age_base_depends_on_age_15 :
+    (ssa_min_age_base false false true = false) ∧
+      ssa_min_age_base false true true = true := by constructor <;> rfl
+theorem ssa_min_age_base_depends_on_independent :
+    (ssa_min_age_base false true false = false) ∧
+      ssa_min_age_base false true true = true := by constructor <;> rfl
+theorem ssa_min_age_base_rejecting_assignment :
+    ssa_min_age_base false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires one of the listed education, plan or apprenticeship conditions for a person under 18, subject to exceptions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_under_18_options (completed_final_secondary_year_or_equivalent full_time_study_accepted_under_2aa entered_or_agreed_employment_pathway_plan new_apprentice : Bool) : Bool :=
+  (completed_final_secondary_year_or_equivalent || full_time_study_accepted_under_2aa || entered_or_agreed_employment_pathway_plan || new_apprentice)
+theorem ssa_min_age_under_18_options_satisfying_assignment :
+    ssa_min_age_under_18_options false false false true = true := rfl
+theorem ssa_min_age_under_18_options_depends_on_completed_final_secondary_year_or_equivalent :
+    (ssa_min_age_under_18_options false false false false = false) ∧
+      ssa_min_age_under_18_options true false false false = true := by constructor <;> rfl
+theorem ssa_min_age_under_18_options_depends_on_full_time_study_accepted_under_2aa :
+    (ssa_min_age_under_18_options false false false false = false) ∧
+      ssa_min_age_under_18_options false true false false = true := by constructor <;> rfl
+theorem ssa_min_age_under_18_options_depends_on_entered_or_agreed_employment_pathway_plan :
+    (ssa_min_age_under_18_options false false false false = false) ∧
+      ssa_min_age_under_18_options false false true false = true := by constructor <;> rfl
+theorem ssa_min_age_under_18_options_depends_on_new_apprentice :
+    (ssa_min_age_under_18_options false false false false = false) ∧
+      ssa_min_age_under_18_options false false false true = true := by constructor <;> rfl
+theorem ssa_min_age_under_18_options_rejecting_assignment :
+    ssa_min_age_under_18_options false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2AA) disapplies the study option for the specified secondary students unless an exception applies.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2AA).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_secondary_study_exclusion (age_16_or_17 full_time_secondary_course_at_school_or_tafe independent required_to_live_away_under_1067d receiving_youth_allowance_immediately_before_course secretary_determines_not_benefiting_from_parent_ftb : Bool) : Bool :=
+  (age_16_or_17 && full_time_secondary_course_at_school_or_tafe && (!(independent || required_to_live_away_under_1067d || receiving_youth_allowance_immediately_before_course || secretary_determines_not_benefiting_from_parent_ftb)))
+theorem ssa_min_age_secondary_study_exclusion_satisfying_assignment :
+    ssa_min_age_secondary_study_exclusion true true false false false false = true := rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_age_16_or_17 :
+    (ssa_min_age_secondary_study_exclusion false true false false false false = false) ∧
+      ssa_min_age_secondary_study_exclusion true true false false false false = true := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_full_time_secondary_course_at_school_or_tafe :
+    (ssa_min_age_secondary_study_exclusion true false false false false false = false) ∧
+      ssa_min_age_secondary_study_exclusion true true false false false false = true := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_independent :
+    (ssa_min_age_secondary_study_exclusion true true false false false false = true) ∧
+      ssa_min_age_secondary_study_exclusion true true true false false false = false := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_required_to_live_away_under_1067d :
+    (ssa_min_age_secondary_study_exclusion true true false false false false = true) ∧
+      ssa_min_age_secondary_study_exclusion true true false true false false = false := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_receiving_youth_allowance_immediately_before_course :
+    (ssa_min_age_secondary_study_exclusion true true false false false false = true) ∧
+      ssa_min_age_secondary_study_exclusion true true false false true false = false := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_depends_on_secretary_determines_not_benefiting_from_parent_ftb :
+    (ssa_min_age_secondary_study_exclusion true true false false false false = true) ∧
+      ssa_min_age_secondary_study_exclusion true true false false false true = false := by constructor <;> rfl
+theorem ssa_min_age_secondary_study_exclusion_rejecting_assignment :
+    ssa_min_age_secondary_study_exclusion false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2AB) adopts the course determination under the Student Assistance Act.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2AB).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_secondary_course_definition (course_determined_secondary_under_student_assistance_5d : Bool) : Bool :=
+  course_determined_secondary_under_student_assistance_5d
+theorem ssa_min_age_secondary_course_definition_satisfying_assignment :
+    ssa_min_age_secondary_course_definition true = true := rfl
+theorem ssa_min_age_secondary_course_definition_depends_on_course_determined_secondary_under_student_assistance_5d :
+    (ssa_min_age_secondary_course_definition false = false) ∧
+      ssa_min_age_secondary_course_definition true = true := by constructor <;> rfl
+theorem ssa_min_age_secondary_course_definition_rejecting_assignment :
+    ssa_min_age_secondary_course_definition false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(a) concerns temporary or likely temporary illness or accident incapacity.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_illness (secretary_considers_no_full_time_study_or_training_capacity illness_or_accident_temporary_or_likely_temporary : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && illness_or_accident_temporary_or_likely_temporary)
+theorem ssa_min_age_incapacity_illness_satisfying_assignment :
+    ssa_min_age_incapacity_illness true true = true := rfl
+theorem ssa_min_age_incapacity_illness_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_illness false true = false) ∧
+      ssa_min_age_incapacity_illness true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_illness_depends_on_illness_or_accident_temporary_or_likely_temporary :
+    (ssa_min_age_incapacity_illness true false = false) ∧
+      ssa_min_age_incapacity_illness true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_illness_rejecting_assignment :
+    ssa_min_age_incapacity_illness false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(b) covers the specified disability or learning difficulty.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_disability (secretary_considers_no_full_time_study_or_training_capacity physical_psychiatric_intellectual_disability_or_learning_difficulty : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && physical_psychiatric_intellectual_disability_or_learning_difficulty)
+theorem ssa_min_age_incapacity_disability_satisfying_assignment :
+    ssa_min_age_incapacity_disability true true = true := rfl
+theorem ssa_min_age_incapacity_disability_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_disability false true = false) ∧
+      ssa_min_age_incapacity_disability true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_disability_depends_on_physical_psychiatric_intellectual_disability_or_learning_difficulty :
+    (ssa_min_age_incapacity_disability true false = false) ∧
+      ssa_min_age_incapacity_disability true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_disability_rejecting_assignment :
+    ssa_min_age_incapacity_disability false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraphs (2A)(c) and (d) cover the six-week pregnancy and birth periods.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_pregnancy_birth (secretary_considers_no_full_time_study_or_training_capacity confinement_expected_within_six_weeks gave_birth_within_previous_six_weeks : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && (confinement_expected_within_six_weeks || gave_birth_within_previous_six_weeks))
+theorem ssa_min_age_incapacity_pregnancy_birth_satisfying_assignment :
+    ssa_min_age_incapacity_pregnancy_birth true false true = true := rfl
+theorem ssa_min_age_incapacity_pregnancy_birth_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_pregnancy_birth false false true = false) ∧
+      ssa_min_age_incapacity_pregnancy_birth true false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_pregnancy_birth_depends_on_confinement_expected_within_six_weeks :
+    (ssa_min_age_incapacity_pregnancy_birth true false false = false) ∧
+      ssa_min_age_incapacity_pregnancy_birth true true false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_pregnancy_birth_depends_on_gave_birth_within_previous_six_weeks :
+    (ssa_min_age_incapacity_pregnancy_birth true false false = false) ∧
+      ssa_min_age_incapacity_pregnancy_birth true false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_pregnancy_birth_rejecting_assignment :
+    ssa_min_age_incapacity_pregnancy_birth false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(f) requires refusal and no other reasonably close place.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_enrolment (secretary_considers_no_full_time_study_or_training_capacity refused_enrolment no_other_place_within_reasonable_distance : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && refused_enrolment && no_other_place_within_reasonable_distance)
+theorem ssa_min_age_incapacity_enrolment_satisfying_assignment :
+    ssa_min_age_incapacity_enrolment true true true = true := rfl
+theorem ssa_min_age_incapacity_enrolment_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_enrolment false true true = false) ∧
+      ssa_min_age_incapacity_enrolment true true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_enrolment_depends_on_refused_enrolment :
+    (ssa_min_age_incapacity_enrolment true false true = false) ∧
+      ssa_min_age_incapacity_enrolment true true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_enrolment_depends_on_no_other_place_within_reasonable_distance :
+    (ssa_min_age_incapacity_enrolment true true false = false) ∧
+      ssa_min_age_incapacity_enrolment true true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_enrolment_rejecting_assignment :
+    ssa_min_age_incapacity_enrolment false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(g) covers required full-time care for a temporarily incapacitated family member.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_care (secretary_considers_no_full_time_study_or_training_capacity full_time_care_for_family_member_temporarily_incapacitated : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && full_time_care_for_family_member_temporarily_incapacitated)
+theorem ssa_min_age_incapacity_care_satisfying_assignment :
+    ssa_min_age_incapacity_care true true = true := rfl
+theorem ssa_min_age_incapacity_care_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_care false true = false) ∧
+      ssa_min_age_incapacity_care true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_care_depends_on_full_time_care_for_family_member_temporarily_incapacitated :
+    (ssa_min_age_incapacity_care true false = false) ∧
+      ssa_min_age_incapacity_care true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_care_rejecting_assignment :
+    ssa_min_age_incapacity_care false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraphs (2A)(h), (i) and (j) cover personal crisis, homelessness without stable accommodation, and major home disruption.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_crisis (secretary_considers_no_full_time_study_or_training_capacity personal_crisis homeless_unable_to_obtain_stable_accommodation major_home_disruption : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && (personal_crisis || homeless_unable_to_obtain_stable_accommodation || major_home_disruption))
+theorem ssa_min_age_incapacity_crisis_satisfying_assignment :
+    ssa_min_age_incapacity_crisis true false false true = true := rfl
+theorem ssa_min_age_incapacity_crisis_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_crisis false false false true = false) ∧
+      ssa_min_age_incapacity_crisis true false false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_crisis_depends_on_personal_crisis :
+    (ssa_min_age_incapacity_crisis true false false false = false) ∧
+      ssa_min_age_incapacity_crisis true true false false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_crisis_depends_on_homeless_unable_to_obtain_stable_accommodation :
+    (ssa_min_age_incapacity_crisis true false false false = false) ∧
+      ssa_min_age_incapacity_crisis true false true false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_crisis_depends_on_major_home_disruption :
+    (ssa_min_age_incapacity_crisis true false false false = false) ∧
+      ssa_min_age_incapacity_crisis true false false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_crisis_rejecting_assignment :
+    ssa_min_age_incapacity_crisis false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(k) requires sufficient effect on attendance.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_substance (secretary_considers_no_full_time_study_or_training_capacity alcohol_or_drug_abuse_causes_intermit_or_temporary_absences : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && alcohol_or_drug_abuse_causes_intermit_or_temporary_absences)
+theorem ssa_min_age_incapacity_substance_satisfying_assignment :
+    ssa_min_age_incapacity_substance true true = true := rfl
+theorem ssa_min_age_incapacity_substance_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_substance false true = false) ∧
+      ssa_min_age_incapacity_substance true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_substance_depends_on_alcohol_or_drug_abuse_causes_intermit_or_temporary_absences :
+    (ssa_min_age_incapacity_substance true false = false) ∧
+      ssa_min_age_incapacity_substance true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_substance_rejecting_assignment :
+    ssa_min_age_incapacity_substance false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(l) requires at least 25 hours per week in the listed activities.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_part_time (secretary_considers_no_full_time_study_or_training_capacity part_time_work_education_or_training_at_least_25_hours : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && part_time_work_education_or_training_at_least_25_hours)
+theorem ssa_min_age_incapacity_part_time_satisfying_assignment :
+    ssa_min_age_incapacity_part_time true true = true := rfl
+theorem ssa_min_age_incapacity_part_time_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_part_time false true = false) ∧
+      ssa_min_age_incapacity_part_time true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_part_time_depends_on_part_time_work_education_or_training_at_least_25_hours :
+    (ssa_min_age_incapacity_part_time true false = false) ∧
+      ssa_min_age_incapacity_part_time true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_part_time_rejecting_assignment :
+    ssa_min_age_incapacity_part_time false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(m) requires refugee status and a listed cause reducing capacity.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_refugee (secretary_considers_no_full_time_study_or_training_capacity refugee torture_imprisonment_or_trauma_reduces_capacity insufficient_english_reduces_capacity recent_arrival_and_unstable_accommodation_reduces_capacity : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && refugee && (torture_imprisonment_or_trauma_reduces_capacity || insufficient_english_reduces_capacity || recent_arrival_and_unstable_accommodation_reduces_capacity))
+theorem ssa_min_age_incapacity_refugee_satisfying_assignment :
+    ssa_min_age_incapacity_refugee true true false false true = true := rfl
+theorem ssa_min_age_incapacity_refugee_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_refugee false true false false true = false) ∧
+      ssa_min_age_incapacity_refugee true true false false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_refugee_depends_on_refugee :
+    (ssa_min_age_incapacity_refugee true false false false true = false) ∧
+      ssa_min_age_incapacity_refugee true true false false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_refugee_depends_on_torture_imprisonment_or_trauma_reduces_capacity :
+    (ssa_min_age_incapacity_refugee true true false false false = false) ∧
+      ssa_min_age_incapacity_refugee true true true false false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_refugee_depends_on_insufficient_english_reduces_capacity :
+    (ssa_min_age_incapacity_refugee true true false false false = false) ∧
+      ssa_min_age_incapacity_refugee true true false true false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_refugee_depends_on_recent_arrival_and_unstable_accommodation_reduces_capacity :
+    (ssa_min_age_incapacity_refugee true true false false false = false) ∧
+      ssa_min_age_incapacity_refugee true true false false true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_refugee_rejecting_assignment :
+    ssa_min_age_incapacity_refugee false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(n) concerns the specified order reducing capacity.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_order (secretary_considers_no_full_time_study_or_training_capacity community_service_or_juvenile_justice_order_reduces_capacity : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && community_service_or_juvenile_justice_order_reduces_capacity)
+theorem ssa_min_age_incapacity_order_satisfying_assignment :
+    ssa_min_age_incapacity_order true true = true := rfl
+theorem ssa_min_age_incapacity_order_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_order false true = false) ∧
+      ssa_min_age_incapacity_order true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_order_depends_on_community_service_or_juvenile_justice_order_reduces_capacity :
+    (ssa_min_age_incapacity_order true false = false) ∧
+      ssa_min_age_incapacity_order true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_order_rejecting_assignment :
+    ssa_min_age_incapacity_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(p) covers approved assistance or suitability and agreement when no place is available.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_assistance (secretary_considers_no_full_time_study_or_training_capacity receiving_approved_intensive_assistance_or_case_management no_place_available suitable_for_and_agrees_to_undertake_assistance_or_case_management : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && (receiving_approved_intensive_assistance_or_case_management || (no_place_available && suitable_for_and_agrees_to_undertake_assistance_or_case_management)))
+theorem ssa_min_age_incapacity_assistance_satisfying_assignment :
+    ssa_min_age_incapacity_assistance true false true true = true := rfl
+theorem ssa_min_age_incapacity_assistance_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_assistance false false true true = false) ∧
+      ssa_min_age_incapacity_assistance true false true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_assistance_depends_on_receiving_approved_intensive_assistance_or_case_management :
+    (ssa_min_age_incapacity_assistance true false false false = false) ∧
+      ssa_min_age_incapacity_assistance true true false false = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_assistance_depends_on_no_place_available :
+    (ssa_min_age_incapacity_assistance true false false true = false) ∧
+      ssa_min_age_incapacity_assistance true false true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_assistance_depends_on_suitable_for_and_agrees_to_undertake_assistance_or_case_management :
+    (ssa_min_age_incapacity_assistance true false true false = false) ∧
+      ssa_min_age_incapacity_assistance true false true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_assistance_rejecting_assignment :
+    ssa_min_age_incapacity_assistance false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2A)(q) covers other circumstances in the Secretary’s opinion.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_incapacity_other (secretary_considers_no_full_time_study_or_training_capacity secretary_considers_other_circumstances_make_full_time_unreasonable : Bool) : Bool :=
+  (secretary_considers_no_full_time_study_or_training_capacity && secretary_considers_other_circumstances_make_full_time_unreasonable)
+theorem ssa_min_age_incapacity_other_satisfying_assignment :
+    ssa_min_age_incapacity_other true true = true := rfl
+theorem ssa_min_age_incapacity_other_depends_on_secretary_considers_no_full_time_study_or_training_capacity :
+    (ssa_min_age_incapacity_other false true = false) ∧
+      ssa_min_age_incapacity_other true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_other_depends_on_secretary_considers_other_circumstances_make_full_time_unreasonable :
+    (ssa_min_age_incapacity_other true false = false) ∧
+      ssa_min_age_incapacity_other true true = true := by constructor <;> rfl
+theorem ssa_min_age_incapacity_other_rejecting_assignment :
+    ssa_min_age_incapacity_other false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2B) caps qualification under section 540 when the 2A grounds alone remove the under-18 restriction.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_cap_applies (otherwise_qualified_under_540_except_age minimum_age_only_due_to_2a_grounds : Bool) : Bool :=
+  (otherwise_qualified_under_540_except_age && minimum_age_only_due_to_2a_grounds)
+theorem ssa_min_age_cap_applies_satisfying_assignment :
+    ssa_min_age_cap_applies true true = true := rfl
+theorem ssa_min_age_cap_applies_depends_on_otherwise_qualified_under_540_except_age :
+    (ssa_min_age_cap_applies false true = false) ∧
+      ssa_min_age_cap_applies true true = true := by constructor <;> rfl
+theorem ssa_min_age_cap_applies_depends_on_minimum_age_only_due_to_2a_grounds :
+    (ssa_min_age_cap_applies true false = false) ∧
+      ssa_min_age_cap_applies true true = true := by constructor <;> rfl
+theorem ssa_min_age_cap_applies_rejecting_assignment :
+    ssa_min_age_cap_applies false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2B)(g) permits a longer period in the residual case.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_cap_longer_approved (secretary_approves_longer_than_13_weeks : Bool) : Bool :=
+  secretary_approves_longer_than_13_weeks
+theorem ssa_min_age_cap_longer_approved_satisfying_assignment :
+    ssa_min_age_cap_longer_approved true = true := rfl
+theorem ssa_min_age_cap_longer_approved_depends_on_secretary_approves_longer_than_13_weeks :
+    (ssa_min_age_cap_longer_approved false = false) ∧
+      ssa_min_age_cap_longer_approved true = true := by constructor <;> rfl
+theorem ssa_min_age_cap_longer_approved_rejecting_assignment :
+    ssa_min_age_cap_longer_approved false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) states a necessary condition for independence for this section, not a sufficient test.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision D — Youth allowance age / section 543A Minimum age for youth allowance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 51407863e22cc13a1c75daefc00d1bbb3e8ca838ffee00f9c256b11e54c02d8e. -/
+def ssa_min_age_independence_necessary (reached_state_or_territory_minimum_school_leaving_age formal_school_attendance_exemption_by_education_authority : Bool) : Bool :=
+  (reached_state_or_territory_minimum_school_leaving_age || formal_school_attendance_exemption_by_education_authority)
+theorem ssa_min_age_independence_necessary_satisfying_assignment :
+    ssa_min_age_independence_necessary false true = true := rfl
+theorem ssa_min_age_independence_necessary_depends_on_reached_state_or_territory_minimum_school_leaving_age :
+    (ssa_min_age_independence_necessary false false = false) ∧
+      ssa_min_age_independence_necessary true false = true := by constructor <;> rfl
+theorem ssa_min_age_independence_necessary_depends_on_formal_school_attendance_exemption_by_education_authority :
+    (ssa_min_age_independence_necessary false false = false) ∧
+      ssa_min_age_independence_necessary false true = true := by constructor <;> rfl
+theorem ssa_min_age_independence_necessary_rejecting_assignment :
+    ssa_min_age_independence_necessary false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(a) provides current enrolment or the specified continuous-intention alternatives.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_enrolment (currently_enrolled_in_course previously_enrolled_in_course secretary_satisfied_continuous_intention_to_reenrol_next_opening secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening : Bool) : Bool :=
+  (currently_enrolled_in_course || (previously_enrolled_in_course && secretary_satisfied_continuous_intention_to_reenrol_next_opening) || (previously_enrolled_in_course && secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening))
+theorem ssa_study_enrolment_satisfying_assignment :
+    ssa_study_enrolment false true false true = true := rfl
+theorem ssa_study_enrolment_depends_on_currently_enrolled_in_course :
+    (ssa_study_enrolment false false false false = false) ∧
+      ssa_study_enrolment true false false false = true := by constructor <;> rfl
+theorem ssa_study_enrolment_depends_on_previously_enrolled_in_course :
+    (ssa_study_enrolment false false false true = false) ∧
+      ssa_study_enrolment false true false true = true := by constructor <;> rfl
+theorem ssa_study_enrolment_depends_on_secretary_satisfied_continuous_intention_to_reenrol_next_opening :
+    (ssa_study_enrolment false true false false = false) ∧
+      ssa_study_enrolment false true true false = true := by constructor <;> rfl
+theorem ssa_study_enrolment_depends_on_secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening :
+    (ssa_study_enrolment false true false false = false) ∧
+      ssa_study_enrolment false true false true = true := by constructor <;> rfl
+theorem ssa_study_enrolment_rejecting_assignment :
+    ssa_study_enrolment false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(b)(i)–(ii) addresses the current or next intended study period.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_period (undertaking_in_enrolled_study_period intends_to_undertake_next_intended_enrolment_period : Bool) : Bool :=
+  (undertaking_in_enrolled_study_period || intends_to_undertake_next_intended_enrolment_period)
+theorem ssa_study_period_satisfying_assignment :
+    ssa_study_period false true = true := rfl
+theorem ssa_study_period_depends_on_undertaking_in_enrolled_study_period :
+    (ssa_study_period false false = false) ∧
+      ssa_study_period true false = true := by constructor <;> rfl
+theorem ssa_study_period_depends_on_intends_to_undertake_next_intended_enrolment_period :
+    (ssa_study_period false false = false) ∧
+      ssa_study_period false true = true := by constructor <;> rfl
+theorem ssa_study_period_rejecting_assignment :
+    ssa_study_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(b)(iii) uses three-quarters of normal load absent subsection (1A).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_load_standard (subsection_1a_applies at_least_three_quarters_normal_load : Bool) : Bool :=
+  ((!subsection_1a_applies) && at_least_three_quarters_normal_load)
+theorem ssa_study_load_standard_satisfying_assignment :
+    ssa_study_load_standard false true = true := rfl
+theorem ssa_study_load_standard_depends_on_subsection_1a_applies :
+    (ssa_study_load_standard false true = true) ∧
+      ssa_study_load_standard true true = false := by constructor <;> rfl
+theorem ssa_study_load_standard_depends_on_at_least_three_quarters_normal_load :
+    (ssa_study_load_standard false false = false) ∧
+      ssa_study_load_standard false true = true := by constructor <;> rfl
+theorem ssa_study_load_standard_rejecting_assignment :
+    ssa_study_load_standard false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(b)(iv) uses two-thirds where subsection (1A) applies.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_load_reduced (subsection_1a_applies at_least_two_thirds_normal_load : Bool) : Bool :=
+  (subsection_1a_applies && at_least_two_thirds_normal_load)
+theorem ssa_study_load_reduced_satisfying_assignment :
+    ssa_study_load_reduced true true = true := rfl
+theorem ssa_study_load_reduced_depends_on_subsection_1a_applies :
+    (ssa_study_load_reduced false true = false) ∧
+      ssa_study_load_reduced true true = true := by constructor <;> rfl
+theorem ssa_study_load_reduced_depends_on_at_least_two_thirds_normal_load :
+    (ssa_study_load_reduced true false = false) ∧
+      ssa_study_load_reduced true true = true := by constructor <;> rfl
+theorem ssa_study_load_reduced_rejecting_assignment :
+    ssa_study_load_reduced false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(c) requires an approved course.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_approved (course_approved_under_5 : Bool) : Bool :=
+  course_approved_under_5
+theorem ssa_study_approved_satisfying_assignment :
+    ssa_study_approved true = true := rfl
+theorem ssa_study_approved_depends_on_course_approved_under_5 :
+    (ssa_study_approved false = false) ∧
+      ssa_study_approved true = true := by constructor <;> rfl
+theorem ssa_study_approved_rejecting_assignment :
+    ssa_study_approved false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(ca) is unsatisfied for a relevant accelerator course without STARTUP-HELP entitlement.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_accelerator (accelerator_or_combined_includes_accelerator entitled_to_startup_help_for_accelerator : Bool) : Bool :=
+  (accelerator_or_combined_includes_accelerator && (!entitled_to_startup_help_for_accelerator))
+theorem ssa_study_accelerator_satisfying_assignment :
+    ssa_study_accelerator true false = true := rfl
+theorem ssa_study_accelerator_depends_on_accelerator_or_combined_includes_accelerator :
+    (ssa_study_accelerator false false = false) ∧
+      ssa_study_accelerator true false = true := by constructor <;> rfl
+theorem ssa_study_accelerator_depends_on_entitled_to_startup_help_for_accelerator :
+    (ssa_study_accelerator true false = true) ∧
+      ssa_study_accelerator true true = false := by constructor <;> rfl
+theorem ssa_study_accelerator_rejecting_assignment :
+    ssa_study_accelerator false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(d) requires satisfactory progress for combined or non-accelerator courses.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_progress (combined_course accelerator_course secretary_satisfied_satisfactory_progress : Bool) : Bool :=
+  ((combined_course || (!accelerator_course)) && secretary_satisfied_satisfactory_progress)
+theorem ssa_study_progress_satisfying_assignment :
+    ssa_study_progress false false true = true := rfl
+theorem ssa_study_progress_depends_on_combined_course :
+    (ssa_study_progress false true true = false) ∧
+      ssa_study_progress true true true = true := by constructor <;> rfl
+theorem ssa_study_progress_depends_on_accelerator_course :
+    (ssa_study_progress false false true = true) ∧
+      ssa_study_progress false true true = false := by constructor <;> rfl
+theorem ssa_study_progress_depends_on_secretary_satisfied_satisfactory_progress :
+    (ssa_study_progress false false false = false) ∧
+      ssa_study_progress false false true = true := by constructor <;> rfl
+theorem ssa_study_progress_rejecting_assignment :
+    ssa_study_progress false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1A) specifies the institution and written direction or recommendation grounds. Paragraph (c) is limited to half the academic year.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_reduced_load (cannot_undertake_normal_load usual_institution_requirements specific_written_registrar_direction written_registrar_recommendation specified_academic_or_vocational_reasons within_half_academic_year : Bool) : Bool :=
+  (cannot_undertake_normal_load && (usual_institution_requirements || specific_written_registrar_direction || (written_registrar_recommendation && specified_academic_or_vocational_reasons && within_half_academic_year)))
+theorem ssa_study_reduced_load_satisfying_assignment :
+    ssa_study_reduced_load true false false true true true = true := rfl
+theorem ssa_study_reduced_load_depends_on_cannot_undertake_normal_load :
+    (ssa_study_reduced_load false false false true true true = false) ∧
+      ssa_study_reduced_load true false false true true true = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_depends_on_usual_institution_requirements :
+    (ssa_study_reduced_load true false false false false false = false) ∧
+      ssa_study_reduced_load true true false false false false = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_depends_on_specific_written_registrar_direction :
+    (ssa_study_reduced_load true false false false false false = false) ∧
+      ssa_study_reduced_load true false true false false false = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_depends_on_written_registrar_recommendation :
+    (ssa_study_reduced_load true false false false true true = false) ∧
+      ssa_study_reduced_load true false false true true true = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_depends_on_specified_academic_or_vocational_reasons :
+    (ssa_study_reduced_load true false false true false true = false) ∧
+      ssa_study_reduced_load true false false true true true = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_depends_on_within_half_academic_year :
+    (ssa_study_reduced_load true false false true true false = false) ∧
+      ssa_study_reduced_load true false false true true true = true := by constructor <;> rfl
+theorem ssa_study_reduced_load_rejecting_assignment :
+    ssa_study_reduced_load false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(a) uses the full-time student load for the specified course.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_normal_he (higher_education_support_act_course commonwealth_supported_students_enrolled : Bool) : Bool :=
+  (higher_education_support_act_course && commonwealth_supported_students_enrolled)
+theorem ssa_study_normal_he_satisfying_assignment :
+    ssa_study_normal_he true true = true := rfl
+theorem ssa_study_normal_he_depends_on_higher_education_support_act_course :
+    (ssa_study_normal_he false true = false) ∧
+      ssa_study_normal_he true true = true := by constructor <;> rfl
+theorem ssa_study_normal_he_depends_on_commonwealth_supported_students_enrolled :
+    (ssa_study_normal_he true false = false) ∧
+      ssa_study_normal_he true true = true := by constructor <;> rfl
+theorem ssa_study_normal_he_rejecting_assignment :
+    ssa_study_normal_he false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(b) uses the institution definition when paragraph (a) does not apply.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_normal_institution (higher_education_support_act_course commonwealth_supported_students_enrolled institution_defines_normal_load : Bool) : Bool :=
+  ((!(higher_education_support_act_course && commonwealth_supported_students_enrolled)) && institution_defines_normal_load)
+theorem ssa_study_normal_institution_satisfying_assignment :
+    ssa_study_normal_institution false false true = true := rfl
+theorem ssa_study_normal_institution_depends_on_higher_education_support_act_course :
+    (ssa_study_normal_institution false true true = true) ∧
+      ssa_study_normal_institution true true true = false := by constructor <;> rfl
+theorem ssa_study_normal_institution_depends_on_commonwealth_supported_students_enrolled :
+    (ssa_study_normal_institution true false true = true) ∧
+      ssa_study_normal_institution true true true = false := by constructor <;> rfl
+theorem ssa_study_normal_institution_depends_on_institution_defines_normal_load :
+    (ssa_study_normal_institution false false false = false) ∧
+      ssa_study_normal_institution false false true = true := by constructor <;> rfl
+theorem ssa_study_normal_institution_rejecting_assignment :
+    ssa_study_normal_institution false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(c) uses the average load needed to finish in the minimum time.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_normal_average (higher_education_support_act_course commonwealth_supported_students_enrolled institution_defines_normal_load : Bool) : Bool :=
+  ((!(higher_education_support_act_course && commonwealth_supported_students_enrolled)) && (!institution_defines_normal_load))
+theorem ssa_study_normal_average_satisfying_assignment :
+    ssa_study_normal_average false false false = true := rfl
+theorem ssa_study_normal_average_depends_on_higher_education_support_act_course :
+    (ssa_study_normal_average false true false = true) ∧
+      ssa_study_normal_average true true false = false := by constructor <;> rfl
+theorem ssa_study_normal_average_depends_on_commonwealth_supported_students_enrolled :
+    (ssa_study_normal_average true false false = true) ∧
+      ssa_study_normal_average true true false = false := by constructor <;> rfl
+theorem ssa_study_normal_average_depends_on_institution_defines_normal_load :
+    (ssa_study_normal_average false false false = true) ∧
+      ssa_study_normal_average false false true = false := by constructor <;> rfl
+theorem ssa_study_normal_average_rejecting_assignment :
+    ssa_study_normal_average false false true = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) also permits the 20-contact-hour weekly average measure.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_contact_hours (average_20_contact_hours_per_week_over_enrolment : Bool) : Bool :=
+  average_20_contact_hours_per_week_over_enrolment
+theorem ssa_study_contact_hours_satisfying_assignment :
+    ssa_study_contact_hours true = true := rfl
+theorem ssa_study_contact_hours_depends_on_average_20_contact_hours_per_week_over_enrolment :
+    (ssa_study_contact_hours false = false) ∧
+      ssa_study_contact_hours true = true := by constructor <;> rfl
+theorem ssa_study_contact_hours_rejecting_assignment :
+    ssa_study_contact_hours false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3A) requires regard to the guidelines when forming the opinion.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_progress_guidelines (forming_satisfactory_progress_opinion : Bool) : Bool :=
+  forming_satisfactory_progress_opinion
+theorem ssa_study_progress_guidelines_satisfying_assignment :
+    ssa_study_progress_guidelines true = true := rfl
+theorem ssa_study_progress_guidelines_depends_on_forming_satisfactory_progress_opinion :
+    (ssa_study_progress_guidelines false = false) ∧
+      ssa_study_progress_guidelines true = true := by constructor <;> rfl
+theorem ssa_study_progress_guidelines_rejecting_assignment :
+    ssa_study_progress_guidelines false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3B) provides for guidelines by legislative instrument.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_guidelines (minister_makes_or_varies_progress_guidelines : Bool) : Bool :=
+  minister_makes_or_varies_progress_guidelines
+theorem ssa_study_guidelines_satisfying_assignment :
+    ssa_study_guidelines true = true := rfl
+theorem ssa_study_guidelines_depends_on_minister_makes_or_varies_progress_guidelines :
+    (ssa_study_guidelines false = false) ∧
+      ssa_study_guidelines true = true := by constructor <;> rfl
+theorem ssa_study_guidelines_rejecting_assignment :
+    ssa_study_guidelines false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) deems the paragraph (1)(b) study requirement for the first fortnight in the stated circumstances.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_first_fortnight (enrolled_in_course undertakes_study_on_at_least_one_day_of_relevant_fortnight : Bool) : Bool :=
+  (enrolled_in_course && undertakes_study_on_at_least_one_day_of_relevant_fortnight)
+theorem ssa_study_first_fortnight_satisfying_assignment :
+    ssa_study_first_fortnight true true = true := rfl
+theorem ssa_study_first_fortnight_depends_on_enrolled_in_course :
+    (ssa_study_first_fortnight false true = false) ∧
+      ssa_study_first_fortnight true true = true := by constructor <;> rfl
+theorem ssa_study_first_fortnight_depends_on_undertakes_study_on_at_least_one_day_of_relevant_fortnight :
+    (ssa_study_first_fortnight true false = false) ∧
+      ssa_study_first_fortnight true true = true := by constructor <;> rfl
+theorem ssa_study_first_fortnight_rejecting_assignment :
+    ssa_study_first_fortnight false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) defines an approved course by the secondary or tertiary determination.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541B Undertaking full ‑ time study / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a128fd9a22593d8b7f39db8055b7f0867d5f252a6b02cf60e782e23ac5605fe6. -/
+def ssa_study_approved_definition (determined_secondary_under_student_assistance_5d determined_tertiary_under_student_assistance_5d : Bool) : Bool :=
+  (determined_secondary_under_student_assistance_5d || determined_tertiary_under_student_assistance_5d)
+theorem ssa_study_approved_definition_satisfying_assignment :
+    ssa_study_approved_definition false true = true := rfl
+theorem ssa_study_approved_definition_depends_on_determined_secondary_under_student_assistance_5d :
+    (ssa_study_approved_definition false false = false) ∧
+      ssa_study_approved_definition true false = true := by constructor <;> rfl
+theorem ssa_study_approved_definition_depends_on_determined_tertiary_under_student_assistance_5d :
+    (ssa_study_approved_definition false false = false) ∧
+      ssa_study_approved_definition false true = true := by constructor <;> rfl
+theorem ssa_study_approved_definition_rejecting_assignment :
+    ssa_study_approved_definition false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires the specified 541B conditions to be determined for one course.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541C One course of education / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08. -/
+def ssa_study_one_current_course (one_course_satisfies_enrolment same_course_satisfies_period_load same_course_approved same_course_progress_if_required : Bool) : Bool :=
+  (one_course_satisfies_enrolment && same_course_satisfies_period_load && same_course_approved && same_course_progress_if_required)
+theorem ssa_study_one_current_course_satisfying_assignment :
+    ssa_study_one_current_course true true true true = true := rfl
+theorem ssa_study_one_current_course_depends_on_one_course_satisfies_enrolment :
+    (ssa_study_one_current_course false true true true = false) ∧
+      ssa_study_one_current_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_current_course_depends_on_same_course_satisfies_period_load :
+    (ssa_study_one_current_course true false true true = false) ∧
+      ssa_study_one_current_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_current_course_depends_on_same_course_approved :
+    (ssa_study_one_current_course true true false true = false) ∧
+      ssa_study_one_current_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_current_course_depends_on_same_course_progress_if_required :
+    (ssa_study_one_current_course true true true false = false) ∧
+      ssa_study_one_current_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_current_course_rejecting_assignment :
+    ssa_study_one_current_course false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires the intended-course finding and other specified conditions to relate to one course.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541C One course of education / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08. -/
+def ssa_study_one_intended_course (one_course_intention_accepted_by_secretary same_course_satisfies_period_load same_course_approved same_course_progress_if_required : Bool) : Bool :=
+  (one_course_intention_accepted_by_secretary && same_course_satisfies_period_load && same_course_approved && same_course_progress_if_required)
+theorem ssa_study_one_intended_course_satisfying_assignment :
+    ssa_study_one_intended_course true true true true = true := rfl
+theorem ssa_study_one_intended_course_depends_on_one_course_intention_accepted_by_secretary :
+    (ssa_study_one_intended_course false true true true = false) ∧
+      ssa_study_one_intended_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_intended_course_depends_on_same_course_satisfies_period_load :
+    (ssa_study_one_intended_course true false true true = false) ∧
+      ssa_study_one_intended_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_intended_course_depends_on_same_course_approved :
+    (ssa_study_one_intended_course true true false true = false) ∧
+      ssa_study_one_intended_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_intended_course_depends_on_same_course_progress_if_required :
+    (ssa_study_one_intended_course true true true false = false) ∧
+      ssa_study_one_intended_course true true true true = true := by constructor <;> rfl
+theorem ssa_study_one_intended_course_rejecting_assignment :
+    ssa_study_one_intended_course false false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -5079,5 +5814,449 @@ theorem ssa_youth_covid_leave_input_assignments_are_distinct : (booleanAssignmen
 theorem ssa_youth_covid_leave_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem ssa_youth_covid_leave_truth_table_true_count : booleanTrueCount ssa_youth_covid_leave_truth_table = 15 := by decide
 theorem ssa_youth_covid_leave_truth_table_false_count : booleanFalseCount ssa_youth_covid_leave_truth_table = 1 := by decide
+
+def ssa_min_age_base_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [age_at_least_16, age_15, independent] =>
+        ssa_min_age_base age_at_least_16 age_15 independent
+    | _ => false)
+theorem ssa_min_age_base_truth_table_row_count : ssa_min_age_base_truth_table.length = 8 := by simp [ssa_min_age_base_truth_table, booleanAssignments_length]
+theorem ssa_min_age_base_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_min_age_base_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_min_age_base_truth_table_true_count : booleanTrueCount ssa_min_age_base_truth_table = 5 := by decide
+theorem ssa_min_age_base_truth_table_false_count : booleanFalseCount ssa_min_age_base_truth_table = 3 := by decide
+
+def ssa_min_age_under_18_options_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [completed_final_secondary_year_or_equivalent, full_time_study_accepted_under_2aa, entered_or_agreed_employment_pathway_plan, new_apprentice] =>
+        ssa_min_age_under_18_options completed_final_secondary_year_or_equivalent full_time_study_accepted_under_2aa entered_or_agreed_employment_pathway_plan new_apprentice
+    | _ => false)
+theorem ssa_min_age_under_18_options_truth_table_row_count : ssa_min_age_under_18_options_truth_table.length = 16 := by simp [ssa_min_age_under_18_options_truth_table, booleanAssignments_length]
+theorem ssa_min_age_under_18_options_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_min_age_under_18_options_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_min_age_under_18_options_truth_table_true_count : booleanTrueCount ssa_min_age_under_18_options_truth_table = 15 := by decide
+theorem ssa_min_age_under_18_options_truth_table_false_count : booleanFalseCount ssa_min_age_under_18_options_truth_table = 1 := by decide
+
+def ssa_min_age_secondary_study_exclusion_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [age_16_or_17, full_time_secondary_course_at_school_or_tafe, independent, required_to_live_away_under_1067d, receiving_youth_allowance_immediately_before_course, secretary_determines_not_benefiting_from_parent_ftb] =>
+        ssa_min_age_secondary_study_exclusion age_16_or_17 full_time_secondary_course_at_school_or_tafe independent required_to_live_away_under_1067d receiving_youth_allowance_immediately_before_course secretary_determines_not_benefiting_from_parent_ftb
+    | _ => false)
+theorem ssa_min_age_secondary_study_exclusion_truth_table_row_count : ssa_min_age_secondary_study_exclusion_truth_table.length = 64 := by simp [ssa_min_age_secondary_study_exclusion_truth_table, booleanAssignments_length]
+theorem ssa_min_age_secondary_study_exclusion_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_min_age_secondary_study_exclusion_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_min_age_secondary_study_exclusion_truth_table_true_count : booleanTrueCount ssa_min_age_secondary_study_exclusion_truth_table = 1 := by decide
+theorem ssa_min_age_secondary_study_exclusion_truth_table_false_count : booleanFalseCount ssa_min_age_secondary_study_exclusion_truth_table = 63 := by decide
+
+def ssa_min_age_secondary_course_definition_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [course_determined_secondary_under_student_assistance_5d] =>
+        ssa_min_age_secondary_course_definition course_determined_secondary_under_student_assistance_5d
+    | _ => false)
+theorem ssa_min_age_secondary_course_definition_truth_table_row_count : ssa_min_age_secondary_course_definition_truth_table.length = 2 := by simp [ssa_min_age_secondary_course_definition_truth_table, booleanAssignments_length]
+theorem ssa_min_age_secondary_course_definition_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_min_age_secondary_course_definition_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_min_age_secondary_course_definition_truth_table_true_count : booleanTrueCount ssa_min_age_secondary_course_definition_truth_table = 1 := by decide
+theorem ssa_min_age_secondary_course_definition_truth_table_false_count : booleanFalseCount ssa_min_age_secondary_course_definition_truth_table = 1 := by decide
+
+def ssa_min_age_incapacity_illness_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, illness_or_accident_temporary_or_likely_temporary] =>
+        ssa_min_age_incapacity_illness secretary_considers_no_full_time_study_or_training_capacity illness_or_accident_temporary_or_likely_temporary
+    | _ => false)
+theorem ssa_min_age_incapacity_illness_truth_table_row_count : ssa_min_age_incapacity_illness_truth_table.length = 4 := by simp [ssa_min_age_incapacity_illness_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_illness_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_illness_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_illness_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_illness_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_illness_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_illness_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_disability_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, physical_psychiatric_intellectual_disability_or_learning_difficulty] =>
+        ssa_min_age_incapacity_disability secretary_considers_no_full_time_study_or_training_capacity physical_psychiatric_intellectual_disability_or_learning_difficulty
+    | _ => false)
+theorem ssa_min_age_incapacity_disability_truth_table_row_count : ssa_min_age_incapacity_disability_truth_table.length = 4 := by simp [ssa_min_age_incapacity_disability_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_disability_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_disability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_disability_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_disability_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_disability_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_disability_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_pregnancy_birth_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, confinement_expected_within_six_weeks, gave_birth_within_previous_six_weeks] =>
+        ssa_min_age_incapacity_pregnancy_birth secretary_considers_no_full_time_study_or_training_capacity confinement_expected_within_six_weeks gave_birth_within_previous_six_weeks
+    | _ => false)
+theorem ssa_min_age_incapacity_pregnancy_birth_truth_table_row_count : ssa_min_age_incapacity_pregnancy_birth_truth_table.length = 8 := by simp [ssa_min_age_incapacity_pregnancy_birth_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_pregnancy_birth_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_min_age_incapacity_pregnancy_birth_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_min_age_incapacity_pregnancy_birth_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_pregnancy_birth_truth_table = 3 := by decide
+theorem ssa_min_age_incapacity_pregnancy_birth_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_pregnancy_birth_truth_table = 5 := by decide
+
+def ssa_min_age_incapacity_enrolment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, refused_enrolment, no_other_place_within_reasonable_distance] =>
+        ssa_min_age_incapacity_enrolment secretary_considers_no_full_time_study_or_training_capacity refused_enrolment no_other_place_within_reasonable_distance
+    | _ => false)
+theorem ssa_min_age_incapacity_enrolment_truth_table_row_count : ssa_min_age_incapacity_enrolment_truth_table.length = 8 := by simp [ssa_min_age_incapacity_enrolment_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_enrolment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_min_age_incapacity_enrolment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_min_age_incapacity_enrolment_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_enrolment_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_enrolment_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_enrolment_truth_table = 7 := by decide
+
+def ssa_min_age_incapacity_care_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, full_time_care_for_family_member_temporarily_incapacitated] =>
+        ssa_min_age_incapacity_care secretary_considers_no_full_time_study_or_training_capacity full_time_care_for_family_member_temporarily_incapacitated
+    | _ => false)
+theorem ssa_min_age_incapacity_care_truth_table_row_count : ssa_min_age_incapacity_care_truth_table.length = 4 := by simp [ssa_min_age_incapacity_care_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_care_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_care_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_care_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_care_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_care_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_care_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_crisis_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, personal_crisis, homeless_unable_to_obtain_stable_accommodation, major_home_disruption] =>
+        ssa_min_age_incapacity_crisis secretary_considers_no_full_time_study_or_training_capacity personal_crisis homeless_unable_to_obtain_stable_accommodation major_home_disruption
+    | _ => false)
+theorem ssa_min_age_incapacity_crisis_truth_table_row_count : ssa_min_age_incapacity_crisis_truth_table.length = 16 := by simp [ssa_min_age_incapacity_crisis_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_crisis_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_min_age_incapacity_crisis_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_min_age_incapacity_crisis_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_crisis_truth_table = 7 := by decide
+theorem ssa_min_age_incapacity_crisis_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_crisis_truth_table = 9 := by decide
+
+def ssa_min_age_incapacity_substance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, alcohol_or_drug_abuse_causes_intermit_or_temporary_absences] =>
+        ssa_min_age_incapacity_substance secretary_considers_no_full_time_study_or_training_capacity alcohol_or_drug_abuse_causes_intermit_or_temporary_absences
+    | _ => false)
+theorem ssa_min_age_incapacity_substance_truth_table_row_count : ssa_min_age_incapacity_substance_truth_table.length = 4 := by simp [ssa_min_age_incapacity_substance_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_substance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_substance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_substance_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_substance_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_substance_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_substance_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_part_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, part_time_work_education_or_training_at_least_25_hours] =>
+        ssa_min_age_incapacity_part_time secretary_considers_no_full_time_study_or_training_capacity part_time_work_education_or_training_at_least_25_hours
+    | _ => false)
+theorem ssa_min_age_incapacity_part_time_truth_table_row_count : ssa_min_age_incapacity_part_time_truth_table.length = 4 := by simp [ssa_min_age_incapacity_part_time_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_part_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_part_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_part_time_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_part_time_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_part_time_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_part_time_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_refugee_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, refugee, torture_imprisonment_or_trauma_reduces_capacity, insufficient_english_reduces_capacity, recent_arrival_and_unstable_accommodation_reduces_capacity] =>
+        ssa_min_age_incapacity_refugee secretary_considers_no_full_time_study_or_training_capacity refugee torture_imprisonment_or_trauma_reduces_capacity insufficient_english_reduces_capacity recent_arrival_and_unstable_accommodation_reduces_capacity
+    | _ => false)
+theorem ssa_min_age_incapacity_refugee_truth_table_row_count : ssa_min_age_incapacity_refugee_truth_table.length = 32 := by simp [ssa_min_age_incapacity_refugee_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_refugee_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_min_age_incapacity_refugee_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_min_age_incapacity_refugee_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_refugee_truth_table = 7 := by decide
+theorem ssa_min_age_incapacity_refugee_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_refugee_truth_table = 25 := by decide
+
+def ssa_min_age_incapacity_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, community_service_or_juvenile_justice_order_reduces_capacity] =>
+        ssa_min_age_incapacity_order secretary_considers_no_full_time_study_or_training_capacity community_service_or_juvenile_justice_order_reduces_capacity
+    | _ => false)
+theorem ssa_min_age_incapacity_order_truth_table_row_count : ssa_min_age_incapacity_order_truth_table.length = 4 := by simp [ssa_min_age_incapacity_order_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_order_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_order_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_order_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_order_truth_table = 3 := by decide
+
+def ssa_min_age_incapacity_assistance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, receiving_approved_intensive_assistance_or_case_management, no_place_available, suitable_for_and_agrees_to_undertake_assistance_or_case_management] =>
+        ssa_min_age_incapacity_assistance secretary_considers_no_full_time_study_or_training_capacity receiving_approved_intensive_assistance_or_case_management no_place_available suitable_for_and_agrees_to_undertake_assistance_or_case_management
+    | _ => false)
+theorem ssa_min_age_incapacity_assistance_truth_table_row_count : ssa_min_age_incapacity_assistance_truth_table.length = 16 := by simp [ssa_min_age_incapacity_assistance_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_assistance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_min_age_incapacity_assistance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_min_age_incapacity_assistance_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_assistance_truth_table = 5 := by decide
+theorem ssa_min_age_incapacity_assistance_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_assistance_truth_table = 11 := by decide
+
+def ssa_min_age_incapacity_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secretary_considers_no_full_time_study_or_training_capacity, secretary_considers_other_circumstances_make_full_time_unreasonable] =>
+        ssa_min_age_incapacity_other secretary_considers_no_full_time_study_or_training_capacity secretary_considers_other_circumstances_make_full_time_unreasonable
+    | _ => false)
+theorem ssa_min_age_incapacity_other_truth_table_row_count : ssa_min_age_incapacity_other_truth_table.length = 4 := by simp [ssa_min_age_incapacity_other_truth_table, booleanAssignments_length]
+theorem ssa_min_age_incapacity_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_incapacity_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_incapacity_other_truth_table_true_count : booleanTrueCount ssa_min_age_incapacity_other_truth_table = 1 := by decide
+theorem ssa_min_age_incapacity_other_truth_table_false_count : booleanFalseCount ssa_min_age_incapacity_other_truth_table = 3 := by decide
+
+def ssa_min_age_cap_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherwise_qualified_under_540_except_age, minimum_age_only_due_to_2a_grounds] =>
+        ssa_min_age_cap_applies otherwise_qualified_under_540_except_age minimum_age_only_due_to_2a_grounds
+    | _ => false)
+theorem ssa_min_age_cap_applies_truth_table_row_count : ssa_min_age_cap_applies_truth_table.length = 4 := by simp [ssa_min_age_cap_applies_truth_table, booleanAssignments_length]
+theorem ssa_min_age_cap_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_cap_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_cap_applies_truth_table_true_count : booleanTrueCount ssa_min_age_cap_applies_truth_table = 1 := by decide
+theorem ssa_min_age_cap_applies_truth_table_false_count : booleanFalseCount ssa_min_age_cap_applies_truth_table = 3 := by decide
+
+def ssa_min_age_cap_longer_approved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [secretary_approves_longer_than_13_weeks] =>
+        ssa_min_age_cap_longer_approved secretary_approves_longer_than_13_weeks
+    | _ => false)
+theorem ssa_min_age_cap_longer_approved_truth_table_row_count : ssa_min_age_cap_longer_approved_truth_table.length = 2 := by simp [ssa_min_age_cap_longer_approved_truth_table, booleanAssignments_length]
+theorem ssa_min_age_cap_longer_approved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_min_age_cap_longer_approved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_min_age_cap_longer_approved_truth_table_true_count : booleanTrueCount ssa_min_age_cap_longer_approved_truth_table = 1 := by decide
+theorem ssa_min_age_cap_longer_approved_truth_table_false_count : booleanFalseCount ssa_min_age_cap_longer_approved_truth_table = 1 := by decide
+
+def ssa_min_age_independence_necessary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reached_state_or_territory_minimum_school_leaving_age, formal_school_attendance_exemption_by_education_authority] =>
+        ssa_min_age_independence_necessary reached_state_or_territory_minimum_school_leaving_age formal_school_attendance_exemption_by_education_authority
+    | _ => false)
+theorem ssa_min_age_independence_necessary_truth_table_row_count : ssa_min_age_independence_necessary_truth_table.length = 4 := by simp [ssa_min_age_independence_necessary_truth_table, booleanAssignments_length]
+theorem ssa_min_age_independence_necessary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_min_age_independence_necessary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_min_age_independence_necessary_truth_table_true_count : booleanTrueCount ssa_min_age_independence_necessary_truth_table = 3 := by decide
+theorem ssa_min_age_independence_necessary_truth_table_false_count : booleanFalseCount ssa_min_age_independence_necessary_truth_table = 1 := by decide
+
+def ssa_study_enrolment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [currently_enrolled_in_course, previously_enrolled_in_course, secretary_satisfied_continuous_intention_to_reenrol_next_opening, secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening] =>
+        ssa_study_enrolment currently_enrolled_in_course previously_enrolled_in_course secretary_satisfied_continuous_intention_to_reenrol_next_opening secretary_satisfied_continuous_intention_to_enrol_other_course_next_opening
+    | _ => false)
+theorem ssa_study_enrolment_truth_table_row_count : ssa_study_enrolment_truth_table.length = 16 := by simp [ssa_study_enrolment_truth_table, booleanAssignments_length]
+theorem ssa_study_enrolment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_study_enrolment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_study_enrolment_truth_table_true_count : booleanTrueCount ssa_study_enrolment_truth_table = 11 := by decide
+theorem ssa_study_enrolment_truth_table_false_count : booleanFalseCount ssa_study_enrolment_truth_table = 5 := by decide
+
+def ssa_study_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [undertaking_in_enrolled_study_period, intends_to_undertake_next_intended_enrolment_period] =>
+        ssa_study_period undertaking_in_enrolled_study_period intends_to_undertake_next_intended_enrolment_period
+    | _ => false)
+theorem ssa_study_period_truth_table_row_count : ssa_study_period_truth_table.length = 4 := by simp [ssa_study_period_truth_table, booleanAssignments_length]
+theorem ssa_study_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_period_truth_table_true_count : booleanTrueCount ssa_study_period_truth_table = 3 := by decide
+theorem ssa_study_period_truth_table_false_count : booleanFalseCount ssa_study_period_truth_table = 1 := by decide
+
+def ssa_study_load_standard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsection_1a_applies, at_least_three_quarters_normal_load] =>
+        ssa_study_load_standard subsection_1a_applies at_least_three_quarters_normal_load
+    | _ => false)
+theorem ssa_study_load_standard_truth_table_row_count : ssa_study_load_standard_truth_table.length = 4 := by simp [ssa_study_load_standard_truth_table, booleanAssignments_length]
+theorem ssa_study_load_standard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_load_standard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_load_standard_truth_table_true_count : booleanTrueCount ssa_study_load_standard_truth_table = 1 := by decide
+theorem ssa_study_load_standard_truth_table_false_count : booleanFalseCount ssa_study_load_standard_truth_table = 3 := by decide
+
+def ssa_study_load_reduced_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsection_1a_applies, at_least_two_thirds_normal_load] =>
+        ssa_study_load_reduced subsection_1a_applies at_least_two_thirds_normal_load
+    | _ => false)
+theorem ssa_study_load_reduced_truth_table_row_count : ssa_study_load_reduced_truth_table.length = 4 := by simp [ssa_study_load_reduced_truth_table, booleanAssignments_length]
+theorem ssa_study_load_reduced_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_load_reduced_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_load_reduced_truth_table_true_count : booleanTrueCount ssa_study_load_reduced_truth_table = 1 := by decide
+theorem ssa_study_load_reduced_truth_table_false_count : booleanFalseCount ssa_study_load_reduced_truth_table = 3 := by decide
+
+def ssa_study_approved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [course_approved_under_5] =>
+        ssa_study_approved course_approved_under_5
+    | _ => false)
+theorem ssa_study_approved_truth_table_row_count : ssa_study_approved_truth_table.length = 2 := by simp [ssa_study_approved_truth_table, booleanAssignments_length]
+theorem ssa_study_approved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_study_approved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_study_approved_truth_table_true_count : booleanTrueCount ssa_study_approved_truth_table = 1 := by decide
+theorem ssa_study_approved_truth_table_false_count : booleanFalseCount ssa_study_approved_truth_table = 1 := by decide
+
+def ssa_study_accelerator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [accelerator_or_combined_includes_accelerator, entitled_to_startup_help_for_accelerator] =>
+        ssa_study_accelerator accelerator_or_combined_includes_accelerator entitled_to_startup_help_for_accelerator
+    | _ => false)
+theorem ssa_study_accelerator_truth_table_row_count : ssa_study_accelerator_truth_table.length = 4 := by simp [ssa_study_accelerator_truth_table, booleanAssignments_length]
+theorem ssa_study_accelerator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_accelerator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_accelerator_truth_table_true_count : booleanTrueCount ssa_study_accelerator_truth_table = 1 := by decide
+theorem ssa_study_accelerator_truth_table_false_count : booleanFalseCount ssa_study_accelerator_truth_table = 3 := by decide
+
+def ssa_study_progress_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [combined_course, accelerator_course, secretary_satisfied_satisfactory_progress] =>
+        ssa_study_progress combined_course accelerator_course secretary_satisfied_satisfactory_progress
+    | _ => false)
+theorem ssa_study_progress_truth_table_row_count : ssa_study_progress_truth_table.length = 8 := by simp [ssa_study_progress_truth_table, booleanAssignments_length]
+theorem ssa_study_progress_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_study_progress_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_study_progress_truth_table_true_count : booleanTrueCount ssa_study_progress_truth_table = 3 := by decide
+theorem ssa_study_progress_truth_table_false_count : booleanFalseCount ssa_study_progress_truth_table = 5 := by decide
+
+def ssa_study_reduced_load_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [cannot_undertake_normal_load, usual_institution_requirements, specific_written_registrar_direction, written_registrar_recommendation, specified_academic_or_vocational_reasons, within_half_academic_year] =>
+        ssa_study_reduced_load cannot_undertake_normal_load usual_institution_requirements specific_written_registrar_direction written_registrar_recommendation specified_academic_or_vocational_reasons within_half_academic_year
+    | _ => false)
+theorem ssa_study_reduced_load_truth_table_row_count : ssa_study_reduced_load_truth_table.length = 64 := by simp [ssa_study_reduced_load_truth_table, booleanAssignments_length]
+theorem ssa_study_reduced_load_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_study_reduced_load_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_study_reduced_load_truth_table_true_count : booleanTrueCount ssa_study_reduced_load_truth_table = 25 := by decide
+theorem ssa_study_reduced_load_truth_table_false_count : booleanFalseCount ssa_study_reduced_load_truth_table = 39 := by decide
+
+def ssa_study_normal_he_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [higher_education_support_act_course, commonwealth_supported_students_enrolled] =>
+        ssa_study_normal_he higher_education_support_act_course commonwealth_supported_students_enrolled
+    | _ => false)
+theorem ssa_study_normal_he_truth_table_row_count : ssa_study_normal_he_truth_table.length = 4 := by simp [ssa_study_normal_he_truth_table, booleanAssignments_length]
+theorem ssa_study_normal_he_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_normal_he_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_normal_he_truth_table_true_count : booleanTrueCount ssa_study_normal_he_truth_table = 1 := by decide
+theorem ssa_study_normal_he_truth_table_false_count : booleanFalseCount ssa_study_normal_he_truth_table = 3 := by decide
+
+def ssa_study_normal_institution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [higher_education_support_act_course, commonwealth_supported_students_enrolled, institution_defines_normal_load] =>
+        ssa_study_normal_institution higher_education_support_act_course commonwealth_supported_students_enrolled institution_defines_normal_load
+    | _ => false)
+theorem ssa_study_normal_institution_truth_table_row_count : ssa_study_normal_institution_truth_table.length = 8 := by simp [ssa_study_normal_institution_truth_table, booleanAssignments_length]
+theorem ssa_study_normal_institution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_study_normal_institution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_study_normal_institution_truth_table_true_count : booleanTrueCount ssa_study_normal_institution_truth_table = 3 := by decide
+theorem ssa_study_normal_institution_truth_table_false_count : booleanFalseCount ssa_study_normal_institution_truth_table = 5 := by decide
+
+def ssa_study_normal_average_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [higher_education_support_act_course, commonwealth_supported_students_enrolled, institution_defines_normal_load] =>
+        ssa_study_normal_average higher_education_support_act_course commonwealth_supported_students_enrolled institution_defines_normal_load
+    | _ => false)
+theorem ssa_study_normal_average_truth_table_row_count : ssa_study_normal_average_truth_table.length = 8 := by simp [ssa_study_normal_average_truth_table, booleanAssignments_length]
+theorem ssa_study_normal_average_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_study_normal_average_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_study_normal_average_truth_table_true_count : booleanTrueCount ssa_study_normal_average_truth_table = 3 := by decide
+theorem ssa_study_normal_average_truth_table_false_count : booleanFalseCount ssa_study_normal_average_truth_table = 5 := by decide
+
+def ssa_study_contact_hours_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [average_20_contact_hours_per_week_over_enrolment] =>
+        ssa_study_contact_hours average_20_contact_hours_per_week_over_enrolment
+    | _ => false)
+theorem ssa_study_contact_hours_truth_table_row_count : ssa_study_contact_hours_truth_table.length = 2 := by simp [ssa_study_contact_hours_truth_table, booleanAssignments_length]
+theorem ssa_study_contact_hours_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_study_contact_hours_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_study_contact_hours_truth_table_true_count : booleanTrueCount ssa_study_contact_hours_truth_table = 1 := by decide
+theorem ssa_study_contact_hours_truth_table_false_count : booleanFalseCount ssa_study_contact_hours_truth_table = 1 := by decide
+
+def ssa_study_progress_guidelines_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [forming_satisfactory_progress_opinion] =>
+        ssa_study_progress_guidelines forming_satisfactory_progress_opinion
+    | _ => false)
+theorem ssa_study_progress_guidelines_truth_table_row_count : ssa_study_progress_guidelines_truth_table.length = 2 := by simp [ssa_study_progress_guidelines_truth_table, booleanAssignments_length]
+theorem ssa_study_progress_guidelines_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_study_progress_guidelines_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_study_progress_guidelines_truth_table_true_count : booleanTrueCount ssa_study_progress_guidelines_truth_table = 1 := by decide
+theorem ssa_study_progress_guidelines_truth_table_false_count : booleanFalseCount ssa_study_progress_guidelines_truth_table = 1 := by decide
+
+def ssa_study_guidelines_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [minister_makes_or_varies_progress_guidelines] =>
+        ssa_study_guidelines minister_makes_or_varies_progress_guidelines
+    | _ => false)
+theorem ssa_study_guidelines_truth_table_row_count : ssa_study_guidelines_truth_table.length = 2 := by simp [ssa_study_guidelines_truth_table, booleanAssignments_length]
+theorem ssa_study_guidelines_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_study_guidelines_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_study_guidelines_truth_table_true_count : booleanTrueCount ssa_study_guidelines_truth_table = 1 := by decide
+theorem ssa_study_guidelines_truth_table_false_count : booleanFalseCount ssa_study_guidelines_truth_table = 1 := by decide
+
+def ssa_study_first_fortnight_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enrolled_in_course, undertakes_study_on_at_least_one_day_of_relevant_fortnight] =>
+        ssa_study_first_fortnight enrolled_in_course undertakes_study_on_at_least_one_day_of_relevant_fortnight
+    | _ => false)
+theorem ssa_study_first_fortnight_truth_table_row_count : ssa_study_first_fortnight_truth_table.length = 4 := by simp [ssa_study_first_fortnight_truth_table, booleanAssignments_length]
+theorem ssa_study_first_fortnight_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_first_fortnight_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_first_fortnight_truth_table_true_count : booleanTrueCount ssa_study_first_fortnight_truth_table = 1 := by decide
+theorem ssa_study_first_fortnight_truth_table_false_count : booleanFalseCount ssa_study_first_fortnight_truth_table = 3 := by decide
+
+def ssa_study_approved_definition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determined_secondary_under_student_assistance_5d, determined_tertiary_under_student_assistance_5d] =>
+        ssa_study_approved_definition determined_secondary_under_student_assistance_5d determined_tertiary_under_student_assistance_5d
+    | _ => false)
+theorem ssa_study_approved_definition_truth_table_row_count : ssa_study_approved_definition_truth_table.length = 4 := by simp [ssa_study_approved_definition_truth_table, booleanAssignments_length]
+theorem ssa_study_approved_definition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_study_approved_definition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_study_approved_definition_truth_table_true_count : booleanTrueCount ssa_study_approved_definition_truth_table = 3 := by decide
+theorem ssa_study_approved_definition_truth_table_false_count : booleanFalseCount ssa_study_approved_definition_truth_table = 1 := by decide
+
+def ssa_study_one_current_course_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [one_course_satisfies_enrolment, same_course_satisfies_period_load, same_course_approved, same_course_progress_if_required] =>
+        ssa_study_one_current_course one_course_satisfies_enrolment same_course_satisfies_period_load same_course_approved same_course_progress_if_required
+    | _ => false)
+theorem ssa_study_one_current_course_truth_table_row_count : ssa_study_one_current_course_truth_table.length = 16 := by simp [ssa_study_one_current_course_truth_table, booleanAssignments_length]
+theorem ssa_study_one_current_course_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_study_one_current_course_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_study_one_current_course_truth_table_true_count : booleanTrueCount ssa_study_one_current_course_truth_table = 1 := by decide
+theorem ssa_study_one_current_course_truth_table_false_count : booleanFalseCount ssa_study_one_current_course_truth_table = 15 := by decide
+
+def ssa_study_one_intended_course_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [one_course_intention_accepted_by_secretary, same_course_satisfies_period_load, same_course_approved, same_course_progress_if_required] =>
+        ssa_study_one_intended_course one_course_intention_accepted_by_secretary same_course_satisfies_period_load same_course_approved same_course_progress_if_required
+    | _ => false)
+theorem ssa_study_one_intended_course_truth_table_row_count : ssa_study_one_intended_course_truth_table.length = 16 := by simp [ssa_study_one_intended_course_truth_table, booleanAssignments_length]
+theorem ssa_study_one_intended_course_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_study_one_intended_course_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_study_one_intended_course_truth_table_true_count : booleanTrueCount ssa_study_one_intended_course_truth_table = 1 := by decide
+theorem ssa_study_one_intended_course_truth_table_false_count : booleanFalseCount ssa_study_one_intended_course_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

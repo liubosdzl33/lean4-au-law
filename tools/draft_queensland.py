@@ -173,6 +173,15 @@ FIXTURE_JOBS = {
     "209B": "When may a safety, security or accessibility fixture be attached?",
     "209C": "When may a tenant apply to the tribunal about a refused fixture request?",
 }
+LOCK_REPAIR_JOBS = {
+    "210": "Which locks require a key for each of several named tenants?",
+    "211": "When may a tenant change a lock for protection from domestic violence under subsection 211(2)?",
+    "212": "When is failing to agree to a lock change prohibited?",
+    "213": "When may the tribunal make an order about a lock or key?",
+    "214": "When are repairs to comply with prescribed minimum housing standards emergency repairs?",
+    "215": "When are repairs routine repairs?",
+    "216": "When does the nominated repairer section not apply?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -217,6 +226,7 @@ def main() -> None:
     batch.add_argument("--standards", action="store_true", help="use the property standards batch")
     batch.add_argument("--entry", action="store_true", help="use the entry rules batch")
     batch.add_argument("--fixtures", action="store_true", help="use the entry orders and fixtures batch")
+    batch.add_argument("--locks-repairs", action="store_true", help="use the locks and emergency repairs batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -229,9 +239,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

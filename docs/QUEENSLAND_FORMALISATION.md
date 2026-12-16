@@ -166,3 +166,17 @@ Run `python3 tools/draft_queensland.py --source tenancies --fixtures` to
 generate missing local drafts. Run
 `python3 -m tools.compare_queensland_fixtures --check --verify-lean`
 to reproduce the recorded restricted comparisons.
+
+## Locks and emergency repairs
+
+[LocksAndEmergencyRepairs.lean](../LeanAuLaw/Queensland/LocksAndEmergencyRepairs.lean)
+covers selected rules in sections 210–216. It distinguishes shared-access
+locks from internal locks, the domestic-violence change route, tribunal
+orders, emergency repair categories and the nominated-repairer exception.
+The caller must supply the relevant findings, including applicable body
+corporate requirements and prescribed minimum housing standards.
+
+Run `python3 tools/draft_queensland.py --source tenancies --locks-repairs` to
+generate missing local drafts. Run
+`python3 -m tools.compare_queensland_locks_repairs --check --verify-lean`
+to reproduce the restricted comparisons.

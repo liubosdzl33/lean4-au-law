@@ -3320,3 +3320,14 @@ under those same rules cannot coexist. It also checks that the ordinary
 lessor and body corporate approval routes are disjoint. These are
 restricted checks of the encodings and do not establish corpus-wide
 absence of conflicts.
+
+
+## Queensland locks and emergency repairs
+
+The [locks and repairs comparisons](qld_locks_repairs_comparisons.json)
+found differences in sections 210 and 214. The Lean model distinguishes
+internal-only keys from shared-access keys and treats prescribed minimum
+standards as an independent emergency-repair route. It also proves that
+routine and emergency classifications are disjoint under the supplied
+findings. These are encoding checks, and the draft differences do not
+establish a conflict in the Act.

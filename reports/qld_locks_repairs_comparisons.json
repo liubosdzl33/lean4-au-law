@@ -1,0 +1,96 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "c6b869b92aadd0ce3b69eadadd7c51fa680d42e64753dee8fcac56a0cc7a7d74",
+  "lean_sha256": "cb99cd9f43289dc0c498346ee251bb45c8343e4d3c78f2427259e5917c98cd30",
+  "usage": {
+    "attempts": 7,
+    "missing_usage": 0,
+    "prompt_tokens": 4388,
+    "generated_tokens": 1229,
+    "model_elapsed_ms": 14540.48
+  },
+  "comparisons": [
+    {
+      "section": "210",
+      "status": "unreviewed",
+      "assumptions": "There are two named tenants. The lock is internal only if listed, so the non-designated tenant is not owed a key.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "more_than_one_tenant": true,
+            "lock_mentioned_in_subsection_2": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "211",
+      "status": "unreviewed",
+      "assumptions": "The actor is the tenant. Compare only the subsection 211(2) route.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "212",
+      "status": "unreviewed",
+      "assumptions": "The party is the lessor or tenant.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "213",
+      "status": "unreviewed",
+      "assumptions": "The application concerns a lock or key for the premises. The power is discretionary.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "214",
+      "status": "unreviewed",
+      "assumptions": "The work is a repair. Standards means work needed for prescribed minimum housing standards. Listed means any subsection (1) condition.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "repair_complies_with_prescribed_standards": false,
+            "condition_in_list": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "repair_complies_with_prescribed_standards": true,
+            "condition_in_list": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "215",
+      "status": "unreviewed",
+      "assumptions": "The work is a repair.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "216",
+      "status": "unreviewed",
+      "assumptions": "The number is the lessor's and the agreement requires the lessor to arrange emergency repairs.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

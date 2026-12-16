@@ -178,3 +178,5 @@ import LeanAuLaw.Queensland.PropertyStandards
 import LeanAuLaw.Queensland.EntryRules
 
 import LeanAuLaw.Queensland.FixturesAndEntryOrders
+
+import LeanAuLaw.Queensland.LocksAndEmergencyRepairs

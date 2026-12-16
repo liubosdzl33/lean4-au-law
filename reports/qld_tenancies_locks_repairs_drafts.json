@@ -1,0 +1,501 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "210": "Which locks require a key for each of several named tenants?",
+      "211": "When may a tenant change a lock for protection from domestic violence under subsection 211(2)?",
+      "212": "When is failing to agree to a lock change prohibited?",
+      "213": "When may the tribunal make an order about a lock or key?",
+      "214": "When are repairs to comply with prescribed minimum housing standards emergency repairs?",
+      "215": "When are repairs routine repairs?",
+      "216": "When does the nominated repairer section not apply?"
+    }
+  },
+  "drafts": {
+    "210": {
+      "binding": {
+        "section": "210",
+        "text_sha256": "98b4705a82f10bf6877d93a2b23024f5b2445a9bdcf33dfdacc1072ae20b2407"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2410.14,
+            "prompt_sha256": "18bc7f8ecd0f0ce7fe195ce23ab9231ce46753dcaae2e4ad3a99054e2e15851f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 778,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 129905283
+          }
+        }
+      ],
+      "candidate": {
+        "name": "locks_require_key_for_each_named_tenant",
+        "meaning": "true means that the lock must be provided with a key for each named tenant in the agreement",
+        "inputs": [
+          "more_than_one_tenant",
+          "lock_mentioned_in_subsection_2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "more_than_one_tenant",
+              "value": true
+            },
+            {
+              "input": "lock_mentioned_in_subsection_2",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L21, L23",
+        "limitations": [
+          "does not model the definition of 'tenant' in subsection (4)",
+          "does not model the specific types of locks mentioned in subsection (2)",
+          "does not model the distinction between locks in subsection (2)(a), (2)(b), and (2)(c)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "more_than_one_tenant"
+          },
+          {
+            "var": "lock_mentioned_in_subsection_2"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1212,
+        "end": 1463,
+        "sha256": "7ead3c0529660a7a9a0d96e63d694103e3edbe02c0257552a0dcb28487b945be",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L21",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_locks_require_key_for_each_named_tenant (arg_more_than_one_tenant arg_lock_mentioned_in_subsection_2 : Bool) : Bool :=\n  (arg_more_than_one_tenant && arg_lock_mentioned_in_subsection_2)\ntheorem candidate_locks_require_key_for_each_named_tenant_has_true_case : candidate_locks_require_key_for_each_named_tenant true true = true := by decide\ntheorem candidate_locks_require_key_for_each_named_tenant_has_false_case : candidate_locks_require_key_for_each_named_tenant false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "211": {
+      "binding": {
+        "section": "211",
+        "text_sha256": "0e56aa916dc589e10de16bb42aa81397efe08eb07a69afb970b9e0b4b91e5df8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2739.34,
+            "prompt_sha256": "26dfc5e6563059d5438e52d2642131f37abba980d3aaca0fbecb58979409e048",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 864,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 132101702
+          },
+          "original_name": "tenant_change_lock_for_protection_from_domestic_violence",
+          "name_normalized": true,
+          "input_renames": {
+            "believes_change_necessary_for_protection_from_domestic_violence": "believes_change_necessary_for_protectio_8eefe1e9"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_211",
+        "meaning": "true means the tenant believes the change is necessary to protect the tenant or another occupant of the premises from domestic violence, and engages a locksmith or other qualified tradesperson to change the lock",
+        "inputs": [
+          "believes_change_necessary_for_protectio_8eefe1e9",
+          "engages_locksmith_or_qualified_tradesperson"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "believes_change_necessary_for_protectio_8eefe1e9",
+              "value": true
+            },
+            {
+              "input": "engages_locksmith_or_qualified_tradesperson",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L17",
+        "limitations": [
+          "the tenant must also comply with subsection (3) and (4) regarding giving keys",
+          "the right to change the lock is subject to body corporate law or by-laws under subsection (5)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "believes_change_necessary_for_protectio_8eefe1e9"
+          },
+          {
+            "var": "engages_locksmith_or_qualified_tradesperson"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 696,
+        "end": 961,
+        "sha256": "d829b2be846cb67f19c50fd6dee531ede8cd2e48fad1d3e3f842a95afa2086a2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_211 (arg_believes_change_necessary_for_protectio_8eefe1e9 arg_engages_locksmith_or_qualified_tradesperson : Bool) : Bool :=\n  (arg_believes_change_necessary_for_protectio_8eefe1e9 && arg_engages_locksmith_or_qualified_tradesperson)\ntheorem candidate_qld_section_211_has_true_case : candidate_qld_section_211 true true = true := by decide\ntheorem candidate_qld_section_211_has_false_case : candidate_qld_section_211 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "212": {
+      "binding": {
+        "section": "212",
+        "text_sha256": "aaf6bc79d67c1369069c66e0745658405346dd4faddf1ba4d371041e2879a914"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2010.54,
+            "prompt_sha256": "89c5b0251583802555d2f4ce69d99612b00c67c19b6959f0a85199463b334b0e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 301,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 130853897
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_to_fail_to_agree_to_lock_change",
+        "meaning": "true means the lessor or tenant has acted unreasonably in failing to agree to the change of a lock.",
+        "inputs": [
+          "lessor_or_tenant_act_unreasonably",
+          "failing_to_agree_to_lock_change"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_or_tenant_act_unreasonably",
+              "value": true
+            },
+            {
+              "input": "failing_to_agree_to_lock_change",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "reasonableness is not quantified",
+          "context of 'unreasonable' is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_or_tenant_act_unreasonably"
+          },
+          {
+            "var": "failing_to_agree_to_lock_change"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 40,
+        "end": 159,
+        "sha256": "762eca075f34e73e9a26b124a4b19fff817247a52942bd8a9bb1585de05f18d8",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_to_fail_to_agree_to_lock_change (arg_lessor_or_tenant_act_unreasonably arg_failing_to_agree_to_lock_change : Bool) : Bool :=\n  (arg_lessor_or_tenant_act_unreasonably && arg_failing_to_agree_to_lock_change)\ntheorem candidate_prohibited_to_fail_to_agree_to_lock_change_has_true_case : candidate_prohibited_to_fail_to_agree_to_lock_change true true = true := by decide\ntheorem candidate_prohibited_to_fail_to_agree_to_lock_change_has_false_case : candidate_prohibited_to_fail_to_agree_to_lock_change false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "213": {
+      "binding": {
+        "section": "213",
+        "text_sha256": "cb6097cffda5e4af79c296f8e67ae2c37e433306c3de9bb67c1ad09263a90d0f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1811.07,
+            "prompt_sha256": "bc6d9089c9191954dd7429d242252848b2f0dfd5b41779d36ec63718cf52db57",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 789,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 132243501
+          }
+        }
+      ],
+      "candidate": {
+        "name": "order_may_be_made_about_lock_or_key",
+        "meaning": "true means the tribunal may make an order about a lock or key",
+        "inputs": [
+          "application_made_by_lessor_or_tenant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_by_lessor_or_tenant",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the tribunal must be asked to make an order",
+          "the order must be about a lock or key",
+          "the application must be made to the tribunal"
+        ]
+      },
+      "formula": {
+        "var": "application_made_by_lessor_or_tenant"
+      },
+      "evidence": {
+        "start": 28,
+        "end": 243,
+        "sha256": "70dae3f3657b0a378dcf3dfee1c8eddc2106af95f76e94d34a6c9fe53377ba49",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_order_may_be_made_about_lock_or_key (arg_application_made_by_lessor_or_tenant : Bool) : Bool :=\n  arg_application_made_by_lessor_or_tenant\ntheorem candidate_order_may_be_made_about_lock_or_key_has_true_case : candidate_order_may_be_made_about_lock_or_key true = true := by decide\ntheorem candidate_order_may_be_made_about_lock_or_key_has_false_case : candidate_order_may_be_made_about_lock_or_key false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "214": {
+      "binding": {
+        "section": "214",
+        "text_sha256": "27a8fd4b8856030c8d2496e88bca03ad16bcf0a8a57bbb486a835a8a0a25e5f3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2179.12,
+            "prompt_sha256": "17b53be021ff85847374d1fd19e8b2c433fcaa40fc7f9942f37ffb34bbaab0c8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 138991710
+          }
+        }
+      ],
+      "candidate": {
+        "name": "emergency_repair_required",
+        "meaning": "true means the repair is needed to comply with prescribed minimum housing standards and is one of the listed conditions",
+        "inputs": [
+          "repair_complies_with_prescribed_standards",
+          "condition_in_list"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repair_complies_with_prescribed_standards",
+              "value": true
+            },
+            {
+              "input": "condition_in_list",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23, L24",
+        "limitations": [
+          "the specific conditions in the list are not modeled as separate gates",
+          "the interpretation of 'prescribed minimum housing standards' is not modeled",
+          "the determination of 'undue inconvenience' or 'serious fault' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "repair_complies_with_prescribed_standards"
+          },
+          {
+            "var": "condition_in_list"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1351,
+        "end": 1446,
+        "sha256": "62cbfdb9cf0e304f4d4ef25914690750b8678b28f3a9d9205878ccc36685a9e0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L23",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_emergency_repair_required (arg_repair_complies_with_prescribed_standards arg_condition_in_list : Bool) : Bool :=\n  (arg_repair_complies_with_prescribed_standards && arg_condition_in_list)\ntheorem candidate_emergency_repair_required_has_true_case : candidate_emergency_repair_required true true = true := by decide\ntheorem candidate_emergency_repair_required_has_false_case : candidate_emergency_repair_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "215": {
+      "binding": {
+        "section": "215",
+        "text_sha256": "bf7da501a8656917fcac2cbcc654b4e0dcc8ca89c5e5fed009078fdeb651621b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1342.11,
+            "prompt_sha256": "924bc8159a42e1227bb0f79fb9e22752cdb736aa8338ce59fe017f8de6b8143e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 359,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 107,
+            "load_duration_ns": 131865282
+          }
+        }
+      ],
+      "candidate": {
+        "name": "repairs_routine",
+        "meaning": "repairs are not emergency repairs",
+        "inputs": [
+          "repairs_emergency"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repairs_emergency",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "definition of emergency repairs not modeled",
+          "context of what constitutes a repair not modeled"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "repairs_emergency"
+        }
+      },
+      "evidence": {
+        "start": 38,
+        "end": 113,
+        "sha256": "57b4c16b8e86303813ec5b0a40f87e8c36ac1d13fcbb020dfddfef7e36847bfa",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_repairs_routine (arg_repairs_emergency : Bool) : Bool :=\n  (!arg_repairs_emergency)\ntheorem candidate_repairs_routine_has_true_case : candidate_repairs_routine false = true := by decide\ntheorem candidate_repairs_routine_has_false_case : candidate_repairs_routine true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "216": {
+      "binding": {
+        "section": "216",
+        "text_sha256": "edb30ceffbef7f57cdef9f192d412c508562ba70b68661b5110d33cdbae217e9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2048.16,
+            "prompt_sha256": "aa8b9fb5177af3f7ecfa7450ca9a2bdb271627642c1d6312b25ab66c25072f6d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 672,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 126903729
+          }
+        }
+      ],
+      "candidate": {
+        "name": "nominated_repairer_does_not_apply",
+        "meaning": "true means the nominated repairer section does not apply",
+        "inputs": [
+          "lessor_gave_telephone_number",
+          "lessor_arranges_emergency_repairs"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_gave_telephone_number",
+              "value": true
+            },
+            {
+              "input": "lessor_arranges_emergency_repairs",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L25, L23",
+        "limitations": [
+          "the interpretation of 'arrange for emergency repairs' is not modeled",
+          "the definition of 'telephone number' is not modeled",
+          "the context of 'first point of contact' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_gave_telephone_number"
+          },
+          {
+            "var": "lessor_arranges_emergency_repairs"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1275,
+        "end": 1465,
+        "sha256": "4395c839e764ac28a270e69153e6c662f241ae9e4f9aeb5970d905164e074ce0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L23",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_nominated_repairer_does_not_apply (arg_lessor_gave_telephone_number arg_lessor_arranges_emergency_repairs : Bool) : Bool :=\n  (arg_lessor_gave_telephone_number && arg_lessor_arranges_emergency_repairs)\ntheorem candidate_nominated_repairer_does_not_apply_has_true_case : candidate_nominated_repairer_does_not_apply true true = true := by decide\ntheorem candidate_nominated_repairer_does_not_apply_has_false_case : candidate_nominated_repairer_does_not_apply false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

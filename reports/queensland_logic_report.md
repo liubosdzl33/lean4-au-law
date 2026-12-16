@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 171 pinned sections across two Acts. These are separate from the
+rules in 178 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -216,3 +216,19 @@ lack comparable timing or referral findings. Twenty attempts used 13,775
 prompt tokens, 3,932 generated tokens and 45.31 seconds of model-call time.
 Waiting and compilation are excluded. The Lean proofs establish properties
 of the encodings under supplied findings.
+
+
+## Locks and emergency repairs
+
+The [model](../LeanAuLaw/Queensland/LocksAndEmergencyRepairs.lean) adds
+selected rules in sections 210–216. It separates key distribution for
+multiple tenants, permitted lock changes, tribunal powers, emergency repair
+categories and the exception to the nominated-repairer requirement.
+
+The [comparisons](qld_locks_repairs_comparisons.json) cover seven local
+drafts on restricted domains. Section 210 differs for an internal-only
+lock and a non-designated tenant. Section 214 differs when either a listed
+emergency or minimum-standard work is needed. Seven attempts used 4,388
+prompt tokens, 1,229 generated tokens and 14.54 seconds of model-call time.
+Waiting and compilation are excluded. These comparisons do not establish
+complete legal fidelity.

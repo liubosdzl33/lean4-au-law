@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" role="img" aria-labelledby="title desc">
+  <title id="title">How to read a source-linked model</title>
+  <desc id="desc">Start with a documented provision, follow the reviewed rule and Lean definition, then inspect the theorem and its assumptions.</desc>
+  <rect width="1000" height="375" rx="20" fill="#10243a"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="38" y="52" font-size="29" font-weight="700" fill="#fff">How to read a model</text>
+    <text x="38" y="82" font-size="16" fill="#c5d6e5">Example · Evidence Act 1995, civil hearsay</text>
+    <g fill="#f1f6fa">
+      <rect x="38" y="114" width="290" height="178" rx="12"/>
+      <rect x="355" y="114" width="290" height="178" rx="12"/>
+      <rect x="672" y="114" width="290" height="178" rx="12"/>
+    </g>
+    <g fill="#146b69" font-size="15" font-weight="700">
+      <text x="55" y="143">01 · READ</text><text x="372" y="143">02 · TRACE</text><text x="689" y="143">03 · CHECK</text>
+    </g>
+    <g fill="#10243a" font-size="19" font-weight="700">
+      <text x="55" y="173">Start with the scope</text><text x="372" y="173">Find the definition</text><text x="689" y="173">Inspect the proof</text>
+    </g>
+    <g fill="#284358" font-size="15">
+      <text x="55" y="202">docs/CIVIL_HEARSAY.md</text><text x="55" y="223">Lists source and limits.</text>
+      <text x="372" y="202">CivilHearsay.lean</text><text x="372" y="223">Shows inputs and gates.</text>
+      <text x="689" y="202">Read theorem assumptions.</text><text x="689" y="223">Run the Lean build.</text>
+    </g>
+    <g fill="none" stroke="#79d4c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M331 202h19m-7-7 7 7-7 7"/><path d="M648 202h19m-7-7 7 7-7 7"/>
+    </g>
+    <text x="38" y="332" font-size="16" fill="#e1ebf2">Follow the linked review specification to the pinned official text when assessing legal fidelity.</text>
+  </g>
+</svg>

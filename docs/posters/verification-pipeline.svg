@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="title desc">
+  <title id="title">From legislation to a checked Lean model</title>
+  <desc id="desc">Four stages: pin the official source, draft and review rules, generate Lean, then check proofs and report limits. Source review remains separate from proof checking.</desc>
+  <rect width="1000" height="400" rx="20" fill="#10243a"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="38" y="52" font-size="29" font-weight="700" fill="#fff">From source to checked model</text>
+    <text x="38" y="82" font-size="16" fill="#c5d6e5">A source-linked workflow for Australian legislation</text>
+    <g fill="#f1f6fa">
+      <rect x="38" y="116" width="211" height="166" rx="12"/>
+      <rect x="276" y="116" width="211" height="166" rx="12"/>
+      <rect x="514" y="116" width="211" height="166" rx="12"/>
+      <rect x="752" y="116" width="210" height="166" rx="12"/>
+    </g>
+    <g fill="#146b69" font-size="15" font-weight="700">
+      <text x="55" y="143">01 · SOURCE</text><text x="293" y="143">02 · REVIEW</text>
+      <text x="531" y="143">03 · GENERATE</text><text x="769" y="143">04 · CHECK</text>
+    </g>
+    <g fill="#10243a" font-size="19" font-weight="700">
+      <text x="55" y="173">Pin the edition</text><text x="293" y="173">Review the rule</text>
+      <text x="531" y="173">Write Lean</text><text x="769" y="173">Check proofs</text>
+    </g>
+    <g fill="#284358" font-size="15">
+      <text x="55" y="202">Record version,</text><text x="55" y="222">source URL and hash.</text>
+      <text x="293" y="202">Compare drafts with</text><text x="293" y="222">the exact provision.</text>
+      <text x="531" y="202">Generate from the</text><text x="531" y="222">reviewed ledger.</text>
+      <text x="769" y="202">Build, audit axioms</text><text x="769" y="222">and record limits.</text>
+    </g>
+    <g fill="none" stroke="#79d4c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M252 199h19m-7-7 7 7-7 7"/><path d="M490 199h19m-7-7 7 7-7 7"/><path d="M728 199h19m-7-7 7 7-7 7"/>
+    </g>
+    <rect x="38" y="307" width="924" height="58" rx="10" fill="#1c3d51"/>
+    <text x="55" y="331" font-size="16" font-weight="700" fill="#79d4c8">Proof boundary</text>
+    <text x="55" y="352" font-size="15" fill="#e1ebf2">Lean checks the encoded claims. Source review assesses whether the model captures the law.</text>
+  </g>
+</svg>

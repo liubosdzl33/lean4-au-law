@@ -25263,6 +25263,246 @@ theorem ndis_act_s80_subsection_5_civil_penalty_contravention_rejecting_assignme
 def ndis_act_s80_subsection_5_civil_penalty_units : Nat := 60
 theorem ndis_act_s80_subsection_5_civil_penalty_units_equals_60 : ndis_act_s80_subsection_5_civil_penalty_units = 60 := rfl
 
+/- Reviewed on 2026-12-16. Models s 81(1) as an obligation/compliance gate: when the CEO has an in-scope notice for a participant who has a correspondence nominee, the notice must be given to that nominee. The underlying notice authority and nominee status remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74. -/
+def ndis_act_s81_subsection_1_notice_routing_gate (ceo_notice_authorised_or_required_by_act_to_participant participant_has_correspondence_nominee ceo_gives_notice_to_correspondence_nominee : Bool) : Bool :=
+  ((!ceo_notice_authorised_or_required_by_act_to_participant) || (!participant_has_correspondence_nominee) || ceo_gives_notice_to_correspondence_nominee)
+theorem ndis_act_s81_subsection_1_notice_routing_gate_satisfying_assignment :
+    ndis_act_s81_subsection_1_notice_routing_gate false false false = true := rfl
+theorem ndis_act_s81_subsection_1_notice_routing_gate_depends_on_ceo_notice_authorised_or_required_by_act_to_participant :
+    (ndis_act_s81_subsection_1_notice_routing_gate false true false = true) ∧
+      ndis_act_s81_subsection_1_notice_routing_gate true true false = false := by constructor <;> rfl
+theorem ndis_act_s81_subsection_1_notice_routing_gate_depends_on_participant_has_correspondence_nominee :
+    (ndis_act_s81_subsection_1_notice_routing_gate true false false = true) ∧
+      ndis_act_s81_subsection_1_notice_routing_gate true true false = false := by constructor <;> rfl
+theorem ndis_act_s81_subsection_1_notice_routing_gate_depends_on_ceo_gives_notice_to_correspondence_nominee :
+    (ndis_act_s81_subsection_1_notice_routing_gate true true false = false) ∧
+      ndis_act_s81_subsection_1_notice_routing_gate true true true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_1_notice_routing_gate_rejecting_assignment :
+    ndis_act_s81_subsection_1_notice_routing_gate true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 81(2): an s 81 notice must be in the same form and terms as if given to the participant, and may be given personally, by post, or by another means approved by the CEO. The method and form/terms classifications remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74. -/
+def ndis_act_s81_subsection_2_notice_form_terms_and_delivery (notice_is_given_under_s81 notice_is_in_same_form_as_if_given_to_participant notice_is_in_same_terms_as_if_given_to_participant notice_is_given_personally_to_correspondence_nominee notice_is_given_by_post_to_correspondence_nominee notice_is_given_by_other_means_approved_by_ceo : Bool) : Bool :=
+  ((!notice_is_given_under_s81) || (notice_is_in_same_form_as_if_given_to_participant && notice_is_in_same_terms_as_if_given_to_participant && (notice_is_given_personally_to_correspondence_nominee || notice_is_given_by_post_to_correspondence_nominee || notice_is_given_by_other_means_approved_by_ceo)))
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_satisfying_assignment :
+    ndis_act_s81_subsection_2_notice_form_terms_and_delivery false false false false false false = true := rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_given_under_s81 :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery false false false false false false = true) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_in_same_form_as_if_given_to_participant :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery true false true false false true = false) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_in_same_terms_as_if_given_to_participant :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true false false false true = false) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_given_personally_to_correspondence_nominee :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false false = false) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_given_by_post_to_correspondence_nominee :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false false = false) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_depends_on_notice_is_given_by_other_means_approved_by_ceo :
+    (ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false false = false) ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_rejecting_assignment :
+    ndis_act_s81_subsection_2_notice_form_terms_and_delivery true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models only the s 81(3) condition that turns off s 82's effect for the nominee notice: the nominee notice was given under s 81(1), a notice is or was also given to the participant under the same Act provision, and both notices make the same requirement. The scope and comparison of notices remain inputs; no broader conclusion about s 82 is encoded.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74. -/
+def ndis_act_s81_subsection_3_section_82_effect_switch_off (nominee_notice_given_under_s81_subsection_1 participant_notice_given_already_or_afterward both_notices_are_under_the_same_act_provision both_notices_make_the_same_requirement_of_participant : Bool) : Bool :=
+  (nominee_notice_given_under_s81_subsection_1 && participant_notice_given_already_or_afterward && both_notices_are_under_the_same_act_provision && both_notices_make_the_same_requirement_of_participant)
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_satisfying_assignment :
+    ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true := rfl
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_depends_on_nominee_notice_given_under_s81_subsection_1 :
+    (ndis_act_s81_subsection_3_section_82_effect_switch_off false true true true = false) ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_depends_on_participant_notice_given_already_or_afterward :
+    (ndis_act_s81_subsection_3_section_82_effect_switch_off true false true true = false) ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_depends_on_both_notices_are_under_the_same_act_provision :
+    (ndis_act_s81_subsection_3_section_82_effect_switch_off true true false true = false) ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_depends_on_both_notices_make_the_same_requirement_of_participant :
+    (ndis_act_s81_subsection_3_section_82_effect_switch_off true true true false = false) ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true := by constructor <;> rfl
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_rejecting_assignment :
+    ndis_act_s81_subsection_3_section_82_effect_switch_off false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Computes when the s 82(1)(a) notice-deeming effect applies: a notice was given under s 81, s 81(3) did not switch off s 82 for it, and the purpose is outside Part 5. The notice's deemed recipient and date consequences are modeled separately.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_1a_notice_deeming_effect_applies (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 purpose_is_outside_part5 : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && purpose_is_outside_part5)
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_satisfying_assignment :
+    ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false true = true := rfl
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_1a_notice_deeming_effect_applies false false true = false) ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false true = true) ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_depends_on_purpose_is_outside_part5 :
+    (ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false false = false) ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_rejecting_assignment :
+    ndis_act_s82_subsection_1a_notice_deeming_effect_applies false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Checks both consequences in s 82(1)(a): where the deeming effect applies, the notice must be taken to have been given to the participant and on the day it was given to the correspondence nominee. The notice, s 81(3) switch-off, purpose, deemed recipient, and date remain explicit inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 purpose_is_outside_part5 notice_is_taken_to_have_been_given_to_participant notice_is_taken_given_on_day_given_to_correspondence_nominee : Bool) : Bool :=
+  ((!notice_given_to_correspondence_nominee_under_s81) || s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 || (!purpose_is_outside_part5) || (notice_is_taken_to_have_been_given_to_participant && notice_is_taken_given_on_day_given_to_correspondence_nominee))
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_satisfying_assignment :
+    ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate false false false false false = true := rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate false false true false false = true) ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false false = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false false = false) ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_depends_on_purpose_is_outside_part5 :
+    (ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false false false false = true) ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false false = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_depends_on_notice_is_taken_to_have_been_given_to_participant :
+    (ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false true = false) ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_depends_on_notice_is_taken_given_on_day_given_to_correspondence_nominee :
+    (ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true true false = false) ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_rejecting_assignment :
+    ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 82(1)(b) scope in which a correspondence nominee may satisfy a participant requirement to inform the CEO, give information, or produce a document. It records the available route, not whether the nominee actually satisfies a particular requirement.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_1b_nominee_satisfaction_route (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && requirement_is_to_inform_ceo_or_give_information_or_produce_document)
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_satisfying_assignment :
+    ndis_act_s82_subsection_1b_nominee_satisfaction_route true false true = true := rfl
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_1b_nominee_satisfaction_route false false true = false) ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true false true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_1b_nominee_satisfaction_route true false true = true) ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_depends_on_requirement_is_to_inform_ceo_or_give_information_or_produce_document :
+    (ndis_act_s82_subsection_1b_nominee_satisfaction_route true false false = false) ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true false true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_rejecting_assignment :
+    ndis_act_s82_subsection_1b_nominee_satisfaction_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 82(1)(c) effect: when s 82 remains in effect for an s 81 notice and the correspondence nominee does an act to satisfy a listed requirement, that act has effect as if done by the participant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_1c_nominee_act_effect_as_participant (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_does_act_to_satisfy_requirement : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && requirement_is_to_inform_ceo_or_give_information_or_produce_document && correspondence_nominee_does_act_to_satisfy_requirement)
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_satisfying_assignment :
+    ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true := rfl
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_1c_nominee_act_effect_as_participant false false true true = false) ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true) ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true true true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_depends_on_requirement_is_to_inform_ceo_or_give_information_or_produce_document :
+    (ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false false true = false) ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_depends_on_correspondence_nominee_does_act_to_satisfy_requirement :
+    (ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true false = false) ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_rejecting_assignment :
+    ndis_act_s82_subsection_1c_nominee_act_effect_as_participant false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 82(1)(d) consequence for a listed participant requirement: while s 82 remains in effect for the s 81 notice, a correspondence nominee's failure to satisfy the requirement is attributed to the participant for purposes of the Act.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_1d_participant_failure_deemed (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_fails_to_satisfy_requirement : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && requirement_is_to_inform_ceo_or_give_information_or_produce_document && correspondence_nominee_fails_to_satisfy_requirement)
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_satisfying_assignment :
+    ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true := rfl
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_1d_participant_failure_deemed false false true true = false) ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true) ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true true true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_depends_on_requirement_is_to_inform_ceo_or_give_information_or_produce_document :
+    (ndis_act_s82_subsection_1d_participant_failure_deemed true false false true = false) ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_depends_on_correspondence_nominee_fails_to_satisfy_requirement :
+    (ndis_act_s82_subsection_1d_participant_failure_deemed true false true false = false) ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_rejecting_assignment :
+    ndis_act_s82_subsection_1d_participant_failure_deemed false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 82(2): for a listed information/document requirement that has a specified period, a correspondence nominee's satisfaction within that period results in the participant being taken to have complied, while s 82 remains in effect for the notice.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_2_participant_compliance_by_deadline (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_satisfies_requirement_within_specified_period : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document && correspondence_nominee_satisfies_requirement_within_specified_period)
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_satisfying_assignment :
+    ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true := rfl
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_2_participant_compliance_by_deadline false false true true = false) ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true) ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true true true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_depends_on_requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document :
+    (ndis_act_s82_subsection_2_participant_compliance_by_deadline true false false true = false) ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_depends_on_correspondence_nominee_satisfies_requirement_within_specified_period :
+    (ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true false = false) ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_rejecting_assignment :
+    ndis_act_s82_subsection_2_participant_compliance_by_deadline false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 82(3): for the same class of specified-period requirement, failure by the correspondence nominee to satisfy it within that period results in the participant being taken not to have complied, while s 82 remains in effect for the notice. The shared deadline input makes the subsection (2) and (3) outcomes mutually exclusive.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9. -/
+def ndis_act_s82_subsection_3_participant_noncompliance_by_deadline (notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_satisfies_requirement_within_specified_period : Bool) : Bool :=
+  (notice_given_to_correspondence_nominee_under_s81 && (!s82_effect_disabled_for_nominee_notice_by_s81_subsection_3) && requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document && (!correspondence_nominee_satisfies_requirement_within_specified_period))
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_satisfying_assignment :
+    ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true := rfl
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_depends_on_notice_given_to_correspondence_nominee_under_s81 :
+    (ndis_act_s82_subsection_3_participant_noncompliance_by_deadline false false true false = false) ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_depends_on_s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 :
+    (ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true) ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true true true false = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_depends_on_requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document :
+    (ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false false false = false) ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true := by constructor <;> rfl
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_depends_on_correspondence_nominee_satisfies_requirement_within_specified_period :
+    (ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true) ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true true = false := by constructor <;> rfl
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_rejecting_assignment :
+    ndis_act_s82_subsection_3_participant_noncompliance_by_deadline false false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -37666,6 +37906,126 @@ theorem ndis_act_s80_subsection_5_civil_penalty_contravention_input_assignments_
 theorem ndis_act_s80_subsection_5_civil_penalty_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table = 1 := by decide
 theorem ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table = 7 := by decide
+
+def ndis_act_s81_subsection_1_notice_routing_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_notice_authorised_or_required_by_act_to_participant, participant_has_correspondence_nominee, ceo_gives_notice_to_correspondence_nominee] =>
+        ndis_act_s81_subsection_1_notice_routing_gate ceo_notice_authorised_or_required_by_act_to_participant participant_has_correspondence_nominee ceo_gives_notice_to_correspondence_nominee
+    | _ => false)
+theorem ndis_act_s81_subsection_1_notice_routing_gate_truth_table_row_count : ndis_act_s81_subsection_1_notice_routing_gate_truth_table.length = 8 := by simp [ndis_act_s81_subsection_1_notice_routing_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s81_subsection_1_notice_routing_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s81_subsection_1_notice_routing_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s81_subsection_1_notice_routing_gate_truth_table_true_count : booleanTrueCount ndis_act_s81_subsection_1_notice_routing_gate_truth_table = 7 := by decide
+theorem ndis_act_s81_subsection_1_notice_routing_gate_truth_table_false_count : booleanFalseCount ndis_act_s81_subsection_1_notice_routing_gate_truth_table = 1 := by decide
+
+def ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [notice_is_given_under_s81, notice_is_in_same_form_as_if_given_to_participant, notice_is_in_same_terms_as_if_given_to_participant, notice_is_given_personally_to_correspondence_nominee, notice_is_given_by_post_to_correspondence_nominee, notice_is_given_by_other_means_approved_by_ceo] =>
+        ndis_act_s81_subsection_2_notice_form_terms_and_delivery notice_is_given_under_s81 notice_is_in_same_form_as_if_given_to_participant notice_is_in_same_terms_as_if_given_to_participant notice_is_given_personally_to_correspondence_nominee notice_is_given_by_post_to_correspondence_nominee notice_is_given_by_other_means_approved_by_ceo
+    | _ => false)
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table_row_count : ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table.length = 64 := by simp [ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table, booleanAssignments_length]
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table_true_count : booleanTrueCount ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table = 39 := by decide
+theorem ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table_false_count : booleanFalseCount ndis_act_s81_subsection_2_notice_form_terms_and_delivery_truth_table = 25 := by decide
+
+def ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nominee_notice_given_under_s81_subsection_1, participant_notice_given_already_or_afterward, both_notices_are_under_the_same_act_provision, both_notices_make_the_same_requirement_of_participant] =>
+        ndis_act_s81_subsection_3_section_82_effect_switch_off nominee_notice_given_under_s81_subsection_1 participant_notice_given_already_or_afterward both_notices_are_under_the_same_act_provision both_notices_make_the_same_requirement_of_participant
+    | _ => false)
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table_row_count : ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table.length = 16 := by simp [ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table, booleanAssignments_length]
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table_true_count : booleanTrueCount ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table = 1 := by decide
+theorem ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table_false_count : booleanFalseCount ndis_act_s81_subsection_3_section_82_effect_switch_off_truth_table = 15 := by decide
+
+def ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, purpose_is_outside_part5] =>
+        ndis_act_s82_subsection_1a_notice_deeming_effect_applies notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 purpose_is_outside_part5
+    | _ => false)
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table_row_count : ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table.length = 8 := by simp [ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_1a_notice_deeming_effect_applies_truth_table = 7 := by decide
+
+def ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, purpose_is_outside_part5, notice_is_taken_to_have_been_given_to_participant, notice_is_taken_given_on_day_given_to_correspondence_nominee] =>
+        ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 purpose_is_outside_part5 notice_is_taken_to_have_been_given_to_participant notice_is_taken_given_on_day_given_to_correspondence_nominee
+    | _ => false)
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table_row_count : ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table.length = 32 := by simp [ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table = 29 := by decide
+theorem ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate_truth_table = 3 := by decide
+
+def ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, requirement_is_to_inform_ceo_or_give_information_or_produce_document] =>
+        ndis_act_s82_subsection_1b_nominee_satisfaction_route notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document
+    | _ => false)
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table_row_count : ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table.length = 8 := by simp [ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_1b_nominee_satisfaction_route_truth_table = 7 := by decide
+
+def ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, requirement_is_to_inform_ceo_or_give_information_or_produce_document, correspondence_nominee_does_act_to_satisfy_requirement] =>
+        ndis_act_s82_subsection_1c_nominee_act_effect_as_participant notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_does_act_to_satisfy_requirement
+    | _ => false)
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table_row_count : ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table.length = 16 := by simp [ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_1c_nominee_act_effect_as_participant_truth_table = 15 := by decide
+
+def ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, requirement_is_to_inform_ceo_or_give_information_or_produce_document, correspondence_nominee_fails_to_satisfy_requirement] =>
+        ndis_act_s82_subsection_1d_participant_failure_deemed notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_fails_to_satisfy_requirement
+    | _ => false)
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table_row_count : ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table.length = 16 := by simp [ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_1d_participant_failure_deemed_truth_table = 15 := by decide
+
+def ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document, correspondence_nominee_satisfies_requirement_within_specified_period] =>
+        ndis_act_s82_subsection_2_participant_compliance_by_deadline notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_satisfies_requirement_within_specified_period
+    | _ => false)
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table_row_count : ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table.length = 16 := by simp [ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_2_participant_compliance_by_deadline_truth_table = 15 := by decide
+
+def ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_given_to_correspondence_nominee_under_s81, s82_effect_disabled_for_nominee_notice_by_s81_subsection_3, requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document, correspondence_nominee_satisfies_requirement_within_specified_period] =>
+        ndis_act_s82_subsection_3_participant_noncompliance_by_deadline notice_given_to_correspondence_nominee_under_s81 s82_effect_disabled_for_nominee_notice_by_s81_subsection_3 requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document correspondence_nominee_satisfies_requirement_within_specified_period
+    | _ => false)
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table_row_count : ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table.length = 16 := by simp [ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table, booleanAssignments_length]
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table = 1 := by decide
+theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table = 15 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

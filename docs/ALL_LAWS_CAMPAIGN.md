@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 16:22 AEDT
+## Live status: 16 December 2026; runtime sampled at 16:49 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -76,6 +76,30 @@ not establish law-wide consistency. At 16:22 the queue service was active
 with zero restarts and exit status 0; Qwen3 8B remained resident at 100% GPU
 placement, with 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage
 remains unavailable. See [`NDIS_ACT_80.md`](NDIS_ACT_80.md).
+
+At 16:49 AEDT, sections 81-82 added ten predicates over 200 assignments for
+correspondence-notice routing, form/terms and delivery, the duplicate-notice
+switch-off, deemed notice effect, nominee satisfaction and failure, and
+deadline outcomes. The complete 952- and 1,624-character sources are pinned to
+C2026C00517. Qwen3 8B used 530 prompt/164 generated tokens for section 81 in
+1.772 seconds (0.135 seconds reported model-load time), and 658/175 tokens for
+section 82 in 1.913 seconds (0.138 seconds model-load time); cached-token
+counts were unavailable. Source review restored section 81(3)'s same-provision
+and same-requirement gates, section 82(1)(a)'s Part 5 and receipt-date limits,
+and the section 81(3) switch-off. The model separately checks when notice
+deeming applies and whether the deemed recipient and date are correct. The
+generator rebuilt 1,119 records across 308 title-section pairs and checks
+1,044 Boolean tables over 102,726 assignments: 1,043 Lean tables cover
+69,958 rows; 32,768 Migration Act
+section 46 rows remain Python-enumerated. The 38-job Lean build passed, and
+the axiom audit checked 11,973 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axiom dependency. A composed witness
+found no contradiction between the modeled duplicate-notice switch-off and
+deadline outcomes. At 16:49 the queue service was active with zero restarts
+and exit status 0; Qwen3 8B remained resident at 100% GPU placement, with 0%
+utilization and 7,496 MiB of 10,240 MiB in use. Luna usage remains unavailable.
+See [`NDIS_ACT_81.md`](NDIS_ACT_81.md) and
+[`NDIS_ACT_82.md`](NDIS_ACT_82.md).
 
 At 16:05 AEDT, section 78 added five predicates over 116 assignments for
 listed plan and funding acts by nominees, the separate participant-request

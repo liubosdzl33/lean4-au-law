@@ -53544,6 +53544,382 @@
       "value": 60,
       "unit": "penalty_units",
       "review_note": "Records the civil penalty of 60 penalty units stated for a s 80(5) contravention. This does not convert penalty units to dollars or decide liability."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "81",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee",
+      "provision_key": "v3:4e8a0b496c149fb7c9a765b2a07ada06f82547815d88606bcc65b39511644735",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s81_subsection_1_notice_routing_gate",
+      "boolean_inputs": [
+        "ceo_notice_authorised_or_required_by_act_to_participant",
+        "participant_has_correspondence_nominee",
+        "ceo_gives_notice_to_correspondence_nominee"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_notice_authorised_or_required_by_act_to_participant"
+            }
+          },
+          {
+            "not": {
+              "var": "participant_has_correspondence_nominee"
+            }
+          },
+          {
+            "var": "ceo_gives_notice_to_correspondence_nominee"
+          }
+        ]
+      },
+      "review_note": "Models s 81(1) as an obligation/compliance gate: when the CEO has an in-scope notice for a participant who has a correspondence nominee, the notice must be given to that nominee. The underlying notice authority and nominee status remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "81",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee",
+      "provision_key": "v3:4e8a0b496c149fb7c9a765b2a07ada06f82547815d88606bcc65b39511644735",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s81_subsection_2_notice_form_terms_and_delivery",
+      "boolean_inputs": [
+        "notice_is_given_under_s81",
+        "notice_is_in_same_form_as_if_given_to_participant",
+        "notice_is_in_same_terms_as_if_given_to_participant",
+        "notice_is_given_personally_to_correspondence_nominee",
+        "notice_is_given_by_post_to_correspondence_nominee",
+        "notice_is_given_by_other_means_approved_by_ceo"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_is_given_under_s81"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "notice_is_in_same_form_as_if_given_to_participant"
+              },
+              {
+                "var": "notice_is_in_same_terms_as_if_given_to_participant"
+              },
+              {
+                "or": [
+                  {
+                    "var": "notice_is_given_personally_to_correspondence_nominee"
+                  },
+                  {
+                    "var": "notice_is_given_by_post_to_correspondence_nominee"
+                  },
+                  {
+                    "var": "notice_is_given_by_other_means_approved_by_ceo"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 81(2): an s 81 notice must be in the same form and terms as if given to the participant, and may be given personally, by post, or by another means approved by the CEO. The method and form/terms classifications remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "81",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 81 Giving of notices to correspondence nominee",
+      "provision_key": "v3:4e8a0b496c149fb7c9a765b2a07ada06f82547815d88606bcc65b39511644735",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s81_subsection_3_section_82_effect_switch_off",
+      "boolean_inputs": [
+        "nominee_notice_given_under_s81_subsection_1",
+        "participant_notice_given_already_or_afterward",
+        "both_notices_are_under_the_same_act_provision",
+        "both_notices_make_the_same_requirement_of_participant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_notice_given_under_s81_subsection_1"
+          },
+          {
+            "var": "participant_notice_given_already_or_afterward"
+          },
+          {
+            "var": "both_notices_are_under_the_same_act_provision"
+          },
+          {
+            "var": "both_notices_make_the_same_requirement_of_participant"
+          }
+        ]
+      },
+      "review_note": "Models only the s 81(3) condition that turns off s 82's effect for the nominee notice: the nominee notice was given under s 81(1), a notice is or was also given to the participant under the same Act provision, and both notices make the same requirement. The scope and comparison of notices remain inputs; no broader conclusion about s 82 is encoded."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_1a_notice_deeming_effect_applies",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "purpose_is_outside_part5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "purpose_is_outside_part5"
+          }
+        ]
+      },
+      "review_note": "Computes when the s 82(1)(a) notice-deeming effect applies: a notice was given under s 81, s 81(3) did not switch off s 82 for it, and the purpose is outside Part 5. The notice's deemed recipient and date consequences are modeled separately."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "purpose_is_outside_part5",
+        "notice_is_taken_to_have_been_given_to_participant",
+        "notice_is_taken_given_on_day_given_to_correspondence_nominee"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_given_to_correspondence_nominee_under_s81"
+            }
+          },
+          {
+            "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+          },
+          {
+            "not": {
+              "var": "purpose_is_outside_part5"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "notice_is_taken_to_have_been_given_to_participant"
+              },
+              {
+                "var": "notice_is_taken_given_on_day_given_to_correspondence_nominee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Checks both consequences in s 82(1)(a): where the deeming effect applies, the notice must be taken to have been given to the participant and on the day it was given to the correspondence nominee. The notice, s 81(3) switch-off, purpose, deemed recipient, and date remain explicit inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_1b_nominee_satisfaction_route",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "requirement_is_to_inform_ceo_or_give_information_or_produce_document"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "requirement_is_to_inform_ceo_or_give_information_or_produce_document"
+          }
+        ]
+      },
+      "review_note": "Models the s 82(1)(b) scope in which a correspondence nominee may satisfy a participant requirement to inform the CEO, give information, or produce a document. It records the available route, not whether the nominee actually satisfies a particular requirement."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_1c_nominee_act_effect_as_participant",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "requirement_is_to_inform_ceo_or_give_information_or_produce_document",
+        "correspondence_nominee_does_act_to_satisfy_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "requirement_is_to_inform_ceo_or_give_information_or_produce_document"
+          },
+          {
+            "var": "correspondence_nominee_does_act_to_satisfy_requirement"
+          }
+        ]
+      },
+      "review_note": "Models the s 82(1)(c) effect: when s 82 remains in effect for an s 81 notice and the correspondence nominee does an act to satisfy a listed requirement, that act has effect as if done by the participant."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_1d_participant_failure_deemed",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "requirement_is_to_inform_ceo_or_give_information_or_produce_document",
+        "correspondence_nominee_fails_to_satisfy_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "requirement_is_to_inform_ceo_or_give_information_or_produce_document"
+          },
+          {
+            "var": "correspondence_nominee_fails_to_satisfy_requirement"
+          }
+        ]
+      },
+      "review_note": "Models the s 82(1)(d) consequence for a listed participant requirement: while s 82 remains in effect for the s 81 notice, a correspondence nominee's failure to satisfy the requirement is attributed to the participant for purposes of the Act."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_2_participant_compliance_by_deadline",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document",
+        "correspondence_nominee_satisfies_requirement_within_specified_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document"
+          },
+          {
+            "var": "correspondence_nominee_satisfies_requirement_within_specified_period"
+          }
+        ]
+      },
+      "review_note": "Models s 82(2): for a listed information/document requirement that has a specified period, a correspondence nominee's satisfaction within that period results in the participant being taken to have complied, while s 82 remains in effect for the notice."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "82",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 82 Compliance by correspondence nominee",
+      "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s82_subsection_3_participant_noncompliance_by_deadline",
+      "boolean_inputs": [
+        "notice_given_to_correspondence_nominee_under_s81",
+        "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3",
+        "requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document",
+        "correspondence_nominee_satisfies_requirement_within_specified_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_to_correspondence_nominee_under_s81"
+          },
+          {
+            "not": {
+              "var": "s82_effect_disabled_for_nominee_notice_by_s81_subsection_3"
+            }
+          },
+          {
+            "var": "requirement_is_time_limited_duty_to_inform_ceo_or_give_information_or_produce_document"
+          },
+          {
+            "not": {
+              "var": "correspondence_nominee_satisfies_requirement_within_specified_period"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 82(3): for the same class of specified-period requirement, failure by the correspondence nominee to satisfy it within that period results in the participant being taken not to have complied, while s 82 remains in effect for the notice. The shared deadline input makes the subsection (2) and (3) outcomes mutually exclusive."
     }
   ]
 }

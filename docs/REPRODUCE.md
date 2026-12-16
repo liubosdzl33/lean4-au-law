@@ -37,6 +37,20 @@ python3 tools/generate_reviewed_rules.py --offline
 lake build
 ```
 
+For the section 81 and 82 passage bindings, place the pinned NDIS Act EPUB in
+the local source cache (or set `LEAN_AU_LAW_SOURCE_DIR` as below), then run:
+
+```sh
+python3 tools/verify_reviewed_passages.py
+python3 tools/verify_reviewed_passages.py --show
+```
+
+The first command verifies the source, section and clause hashes and their
+links to reviewed rules. The second also prints the verified passages and
+source attribution. Offsets refer to Unicode characters in extractor v5 output.
+The repository stores ranges and hashes in `data/reviewed_passages.json`;
+the original EPUB remains outside Git.
+
 The final two commands form the fully offline Lean regeneration/build path,
 using digests already recorded in the reviewed-rule file. They do not fetch
 official sources or independently revalidate their current bytes. Omit

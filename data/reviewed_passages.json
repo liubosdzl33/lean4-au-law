@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "extractor_version": 5,
+      "provisions": {
+        "81": {
+          "provision_key": "v3:4e8a0b496c149fb7c9a765b2a07ada06f82547815d88606bcc65b39511644735",
+          "text_sha256": "9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74",
+          "passages": {
+            "81(1)": {
+              "start": 47,
+              "end": 207,
+              "sha256": "4cec4ff15443edc6973bc630c033215c1178818676ff91d8737860604e282e1e"
+            },
+            "81(2)": {
+              "start": 208,
+              "end": 455,
+              "sha256": "c0170e12e54df600eaa8702512c3fc610193dca59f7bb9f41134b74ff7d4d2e6"
+            },
+            "81(3)": {
+              "start": 456,
+              "end": 952,
+              "sha256": "732393894812f9c746f161a3845db6a31c62dd5928a90f8ca66f062392db688a"
+            }
+          }
+        },
+        "82": {
+          "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+          "text_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+          "passages": {
+            "82(1)": {
+              "start": 40,
+              "end": 164,
+              "sha256": "5547a0ec665719f0777c432914b582afe3086402ca2a20876bdef7eafb3bfa5d"
+            },
+            "82(1)(a)": {
+              "start": 165,
+              "end": 378,
+              "sha256": "8dc50bf2560551001364c649535271d0a2201264ce945cde3c7cc9c56ad5b192"
+            },
+            "82(1)(b)": {
+              "start": 379,
+              "end": 577,
+              "sha256": "534e2063515bbb3a16afe56cbf4f3b95d17dae9989c759748e9b5ebe7a9029c6"
+            },
+            "82(1)(c)": {
+              "start": 578,
+              "end": 759,
+              "sha256": "0d6620694301b7b41dd7730554360f243ed8b610cf29d8ad99f352669e306262"
+            },
+            "82(1)(d)": {
+              "start": 760,
+              "end": 933,
+              "sha256": "d074c2941cc7eb97c3967cdcfb982d4902843a4afee2a6be1d956f7b09607bf0"
+            },
+            "82(2)": {
+              "start": 934,
+              "end": 1273,
+              "sha256": "d2b6a172cb2a1734e507b6dd0cf9d21543df97cbd1d2ae1858b5f5f40ca3d009"
+            },
+            "82(3)": {
+              "start": 1274,
+              "end": 1624,
+              "sha256": "5f3328de5fcaa2476e72e1f28a0defd5e711681d3c99965f602c9c67099940af"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "ndis_act_s81_subsection_1_notice_routing_gate": [
+          "81(1)"
+        ],
+        "ndis_act_s81_subsection_2_notice_form_terms_and_delivery": [
+          "81(2)"
+        ],
+        "ndis_act_s81_subsection_3_section_82_effect_switch_off": [
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_1a_notice_deeming_effect_applies": [
+          "82(1)",
+          "82(1)(a)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate": [
+          "82(1)",
+          "82(1)(a)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_1b_nominee_satisfaction_route": [
+          "82(1)",
+          "82(1)(b)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_1c_nominee_act_effect_as_participant": [
+          "82(1)",
+          "82(1)(b)",
+          "82(1)(c)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_1d_participant_failure_deemed": [
+          "82(1)",
+          "82(1)(b)",
+          "82(1)(d)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_2_participant_compliance_by_deadline": [
+          "82(1)",
+          "82(2)",
+          "81(3)"
+        ],
+        "ndis_act_s82_subsection_3_participant_noncompliance_by_deadline": [
+          "82(1)",
+          "82(3)",
+          "81(3)"
+        ]
+      }
+    }
+  ]
+}

@@ -2142,4 +2142,71 @@ theorem section_80_nominee_duties_and_penalty_gates :
       ndis_act_s80_subsection_5_civil_penalty_units = 60 := by
   decide
 
+/-- Section 81's notice route, delivery rules, and duplicate-notice switch-off stay distinct. -/
+theorem section_81_correspondence_notice_requirements :
+    ndis_act_s81_subsection_1_notice_routing_gate true true true = true ∧
+      ndis_act_s81_subsection_1_notice_routing_gate true true false = false ∧
+      ndis_act_s81_subsection_1_notice_routing_gate false true false = true ∧
+      ndis_act_s81_subsection_1_notice_routing_gate true false false = true ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true true false false = true ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false true false = true ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false true = true ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true false true true false false = false ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true false true false false = false ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery true true true false false false = false ∧
+      ndis_act_s81_subsection_2_notice_form_terms_and_delivery false false false false false false = true ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off false true true true = false ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true false true true = false ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true false true = false ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true false = false := by
+  decide
+
+/-- Sections 81 and 82 compose without duplicate-notice or deadline conflicts. -/
+theorem sections_81_82_correspondence_notice_compliance_compose :
+    ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false true = true ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true true true = false ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true false false = false ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true true true = true ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true false true = false ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false true true false = false ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true true true false false = true ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true false false false false = true ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true false true = true ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true true true = false ∧
+      ndis_act_s82_subsection_1b_nominee_satisfaction_route true false false = false ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true true = true ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true false true false = false ∧
+      ndis_act_s82_subsection_1c_nominee_act_effect_as_participant true true true true = false ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true false true true = true ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true false true false = false ∧
+      ndis_act_s82_subsection_1d_participant_failure_deemed true true true true = false ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true true = true ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true true = false ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true false = false ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true false = true ∧
+      ndis_act_s82_subsection_2_participant_compliance_by_deadline true true true true = false ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true true true false = false ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true = true ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true
+        (ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true) true = false ∧
+      ndis_act_s81_subsection_3_section_82_effect_switch_off true true true false = false ∧
+      ndis_act_s82_subsection_1a_notice_deeming_effect_applies true
+        (ndis_act_s81_subsection_3_section_82_effect_switch_off true true true false) true = true ∧
+      ndis_act_s82_subsection_1a_notice_and_receipt_date_deeming_gate true
+        (ndis_act_s81_subsection_3_section_82_effect_switch_off true true true true) true false false = true := by
+  decide
+
+/-- The deadline outcomes cannot both hold for the same notice and requirement. -/
+theorem section_82_deadline_outcomes_never_overlap (notice disabled timeLimited timely : Bool) :
+    (ndis_act_s82_subsection_2_participant_compliance_by_deadline notice disabled timeLimited timely &&
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline notice disabled timeLimited timely) = false := by
+  cases notice <;> cases disabled <;> cases timeLimited <;> cases timely <;> decide
+
+/-- For an active notice and a time-limited requirement the deadline branches are exhaustive. -/
+theorem section_82_deadline_outcomes_partition_when_active (timely : Bool) :
+    ndis_act_s82_subsection_2_participant_compliance_by_deadline true false true timely = timely ∧
+      ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true timely = !timely := by
+  cases timely <;> decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

@@ -1,6 +1,6 @@
 # Continuous local proposal queue
 
-**Snapshot:** 16 December 2026, 16:22 AEDT. The persistent queue uses one
+**Snapshot:** 16 December 2026, 16:49 AEDT. The persistent queue uses one
 installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
 intake and proposal worker; it does not approve legal interpretations or mark
 law as formally verified.
@@ -48,6 +48,18 @@ public theorems. The worker remained active with zero restarts and exit status
 0. Qwen3 8B remained resident indefinitely at 100% GPU placement; the RTX 3080
 showed 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage remains
 unavailable.
+
+At 16:49, the separate full-text proposals for sections 81 and 82 had used 530 prompt
+and 164 generated tokens in 1.772 seconds, then 658 prompt and 175 generated
+tokens in 1.913 seconds. Reported model-load times were 0.135 and 0.138
+seconds; cached-token counts were unavailable. Source review restored
+section 81(3)'s exact duplicate-notice conditions, section 82(1)(a)'s
+Part 5/receipt-date boundaries, and the switch-off from section 81(3). The
+model checks both the deemed recipient and date. The 38-job Lean build passed
+and the axiom audit checked 11,973 public theorems.
+The worker remained active with zero restarts and exit status 0. Qwen3 8B
+remained resident indefinitely at 100% GPU placement; the RTX 3080 showed 0%
+utilization and 7,496 MiB of 10,240 MiB in use. Luna usage remains unavailable.
 
 At 16:05, the separate full-text section 78 proposal used 707 prompt and 197
 generated tokens in 2.152 seconds; the reported model-load time was 0.143

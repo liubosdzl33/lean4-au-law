@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 16:22 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 80. The ledger covers 1,109
-Commonwealth rule records across 306 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 16:49 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act sections 81-82. The ledger covers 1,119
+Commonwealth rule records across 308 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,25 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 81-82 add ten predicates over 200 assignments for correspondence-
+notice routing and delivery, the duplicate-notice switch-off, notice deeming,
+nominee satisfaction and failure, and time-limited outcomes. The complete 952-
+and 1,624-character sources are pinned to C2026C00517. Qwen3 8B used 530
+prompt and 164 generated tokens in 1.772 seconds for section 81, and 658 prompt
+and 175 generated tokens in 1.913 seconds for section 82; reported load times
+were 0.135 and 0.138 seconds. Cached-token counts were unavailable. Source
+review restored the same-provision and same-requirement conditions in section
+81(3), section 82(1)(a)'s Part 5 and receipt-date boundaries, and the switch-off
+from section 81(3). The 38-job Lean build passed; the axiom audit checked
+11,973 public theorem declarations without `sorry`, `native_decide`, or
+unapproved project axioms. The generator checks 1,044 Boolean tables over
+102,726 assignments: 1,043 Lean tables cover 69,958 rows, with 32,768
+Migration Act section 46 rows enumerated in Python. The composed nominee-notice
+cases found no contradiction within these models, not a law-wide consistency
+result. GPU and Luna measurements are recorded in
+[`CONTINUOUS_QUEUE.md`](CONTINUOUS_QUEUE.md). See
+[`NDIS_ACT_81.md`](NDIS_ACT_81.md) and [`NDIS_ACT_82.md`](NDIS_ACT_82.md).
 
 Section 80 adds five predicates over 60 assignments and a 60-penalty-unit
 constant. The complete 1,688-character source is pinned to C2026C00517. The

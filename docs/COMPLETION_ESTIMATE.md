@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 15:43 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 75. The ledger covers 1,092
-Commonwealth rule records across 302 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 15:51 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 77. The ledger covers 1,094
+Commonwealth rule records across 303 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 77 adds two predicates over 20 assignments for the written-instrument
+and alternative-ground requirements for revoking an in-effect section 74(1)(b)
+determination, and the duty to give a copy to the person. The complete
+398-character source is pinned to C2026C00517. The Qwen3 8B proposal used 410
+prompt and 190 generated tokens in 1.967 seconds, with 0.138 seconds of
+reported model-load time. Source review restored the missing writing gates.
+The 38-job Lean build passed; the axiom audit checked 11,708 public theorem
+declarations without `sorry`, `native_decide`, or unapproved project axioms.
+The generator checks 1,020 Boolean tables over 102,290 assignments: 1,019
+Lean tables cover 69,522 rows, with 32,768 Migration Act section 46 rows
+enumerated in Python. A composed witness checks both section 77 grounds and
+the copy duty against section 74's child-authority route. The selected cases
+show no contradiction, not a law-wide consistency result. GPU usage and Luna
+unavailability are recorded in [`CONTINUOUS_QUEUE.md`](CONTINUOUS_QUEUE.md).
+See [`NDIS_ACT_77.md`](NDIS_ACT_77.md).
 
 Section 75 adds eight predicates over 116 assignments for the parental-
 responsibility definition, the guardian default and CEO replacement routes,

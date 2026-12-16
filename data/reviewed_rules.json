@@ -52976,6 +52976,72 @@
         ]
       },
       "review_note": "Models s 75(6): a determination under subsection (2) or (3) is not a legislative instrument."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "77",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 77 Revocation of determinations under section 74",
+      "provision_key": "v3:2d0fc115bc22a680d6c840acb1e91efdc81eb12c7bc66fe4bd96449d605b2144",
+      "extractor_version": 5,
+      "excerpt_sha256": "38908222e4285d818358e6221d22fc25ad42d04449c137c96eb6101903252545",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s77_subsection_1_revocation_authorization",
+      "boolean_inputs": [
+        "section_74_subsection_1b_determination_is_in_effect_for_person",
+        "revocation_is_by_written_instrument",
+        "person_requests_revocation_of_ceo_in_writing",
+        "ceo_is_satisfied_determination_is_no_longer_appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_74_subsection_1b_determination_is_in_effect_for_person"
+          },
+          {
+            "var": "revocation_is_by_written_instrument"
+          },
+          {
+            "or": [
+              {
+                "var": "person_requests_revocation_of_ceo_in_writing"
+              },
+              {
+                "var": "ceo_is_satisfied_determination_is_no_longer_appropriate"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the permission in s 77(1): the CEO may revoke an in-effect s 74(1)(b) determination in relation to a person by written instrument only if the person requests it in writing or the CEO is satisfied it is no longer appropriate. The formula captures preconditions for permission, not a duty to revoke."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "77",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 77 Revocation of determinations under section 74",
+      "provision_key": "v3:2d0fc115bc22a680d6c840acb1e91efdc81eb12c7bc66fe4bd96449d605b2144",
+      "extractor_version": 5,
+      "excerpt_sha256": "38908222e4285d818358e6221d22fc25ad42d04449c137c96eb6101903252545",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s77_subsection_2_copy_of_revocation_instrument",
+      "boolean_inputs": [
+        "revocation_instrument_is_issued_under_section_77_subsection_1",
+        "copy_of_revocation_instrument_is_given_to_person"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "revocation_instrument_is_issued_under_section_77_subsection_1"
+            }
+          },
+          {
+            "var": "copy_of_revocation_instrument_is_given_to_person"
+          }
+        ]
+      },
+      "review_note": "Models the s 77(2) duty: whenever the CEO issues a s 77(1) revocation instrument, the CEO must give the person a copy. The truth table represents compliance with that conditional duty."
     }
   ]
 }

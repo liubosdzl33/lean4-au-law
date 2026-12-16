@@ -24897,6 +24897,48 @@ theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_depen
 theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_rejecting_assignment :
     ndis_act_s75_subsection_6_determination_not_legislative_instrument true true = false := rfl
 
+/- Reviewed on 2026-12-16. Models the permission in s 77(1): the CEO may revoke an in-effect s 74(1)(b) determination in relation to a person by written instrument only if the person requests it in writing or the CEO is satisfied it is no longer appropriate. The formula captures preconditions for permission, not a duty to revoke.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 77 Revocation of determinations under section 74.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 38908222e4285d818358e6221d22fc25ad42d04449c137c96eb6101903252545. -/
+def ndis_act_s77_subsection_1_revocation_authorization (section_74_subsection_1b_determination_is_in_effect_for_person revocation_is_by_written_instrument person_requests_revocation_of_ceo_in_writing ceo_is_satisfied_determination_is_no_longer_appropriate : Bool) : Bool :=
+  (section_74_subsection_1b_determination_is_in_effect_for_person && revocation_is_by_written_instrument && (person_requests_revocation_of_ceo_in_writing || ceo_is_satisfied_determination_is_no_longer_appropriate))
+theorem ndis_act_s77_subsection_1_revocation_authorization_satisfying_assignment :
+    ndis_act_s77_subsection_1_revocation_authorization true true false true = true := rfl
+theorem ndis_act_s77_subsection_1_revocation_authorization_depends_on_section_74_subsection_1b_determination_is_in_effect_for_person :
+    (ndis_act_s77_subsection_1_revocation_authorization false true false true = false) ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true false true = true := by constructor <;> rfl
+theorem ndis_act_s77_subsection_1_revocation_authorization_depends_on_revocation_is_by_written_instrument :
+    (ndis_act_s77_subsection_1_revocation_authorization true false false true = false) ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true false true = true := by constructor <;> rfl
+theorem ndis_act_s77_subsection_1_revocation_authorization_depends_on_person_requests_revocation_of_ceo_in_writing :
+    (ndis_act_s77_subsection_1_revocation_authorization true true false false = false) ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true true false = true := by constructor <;> rfl
+theorem ndis_act_s77_subsection_1_revocation_authorization_depends_on_ceo_is_satisfied_determination_is_no_longer_appropriate :
+    (ndis_act_s77_subsection_1_revocation_authorization true true false false = false) ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true false true = true := by constructor <;> rfl
+theorem ndis_act_s77_subsection_1_revocation_authorization_rejecting_assignment :
+    ndis_act_s77_subsection_1_revocation_authorization false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 77(2) duty: whenever the CEO issues a s 77(1) revocation instrument, the CEO must give the person a copy. The truth table represents compliance with that conditional duty.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 77 Revocation of determinations under section 74.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 38908222e4285d818358e6221d22fc25ad42d04449c137c96eb6101903252545. -/
+def ndis_act_s77_subsection_2_copy_of_revocation_instrument (revocation_instrument_is_issued_under_section_77_subsection_1 copy_of_revocation_instrument_is_given_to_person : Bool) : Bool :=
+  ((!revocation_instrument_is_issued_under_section_77_subsection_1) || copy_of_revocation_instrument_is_given_to_person)
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_satisfying_assignment :
+    ndis_act_s77_subsection_2_copy_of_revocation_instrument false false = true := rfl
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_depends_on_revocation_instrument_is_issued_under_section_77_subsection_1 :
+    (ndis_act_s77_subsection_2_copy_of_revocation_instrument false false = true) ∧
+      ndis_act_s77_subsection_2_copy_of_revocation_instrument true false = false := by constructor <;> rfl
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_depends_on_copy_of_revocation_instrument_is_given_to_person :
+    (ndis_act_s77_subsection_2_copy_of_revocation_instrument true false = false) ∧
+      ndis_act_s77_subsection_2_copy_of_revocation_instrument true true = true := by constructor <;> rfl
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_rejecting_assignment :
+    ndis_act_s77_subsection_2_copy_of_revocation_instrument true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -37108,6 +37150,30 @@ theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_input
 theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table = 3 := by decide
 theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table = 1 := by decide
+
+def ndis_act_s77_subsection_1_revocation_authorization_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section_74_subsection_1b_determination_is_in_effect_for_person, revocation_is_by_written_instrument, person_requests_revocation_of_ceo_in_writing, ceo_is_satisfied_determination_is_no_longer_appropriate] =>
+        ndis_act_s77_subsection_1_revocation_authorization section_74_subsection_1b_determination_is_in_effect_for_person revocation_is_by_written_instrument person_requests_revocation_of_ceo_in_writing ceo_is_satisfied_determination_is_no_longer_appropriate
+    | _ => false)
+theorem ndis_act_s77_subsection_1_revocation_authorization_truth_table_row_count : ndis_act_s77_subsection_1_revocation_authorization_truth_table.length = 16 := by simp [ndis_act_s77_subsection_1_revocation_authorization_truth_table, booleanAssignments_length]
+theorem ndis_act_s77_subsection_1_revocation_authorization_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s77_subsection_1_revocation_authorization_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s77_subsection_1_revocation_authorization_truth_table_true_count : booleanTrueCount ndis_act_s77_subsection_1_revocation_authorization_truth_table = 3 := by decide
+theorem ndis_act_s77_subsection_1_revocation_authorization_truth_table_false_count : booleanFalseCount ndis_act_s77_subsection_1_revocation_authorization_truth_table = 13 := by decide
+
+def ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [revocation_instrument_is_issued_under_section_77_subsection_1, copy_of_revocation_instrument_is_given_to_person] =>
+        ndis_act_s77_subsection_2_copy_of_revocation_instrument revocation_instrument_is_issued_under_section_77_subsection_1 copy_of_revocation_instrument_is_given_to_person
+    | _ => false)
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table_row_count : ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table.length = 4 := by simp [ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table, booleanAssignments_length]
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table_true_count : booleanTrueCount ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table = 3 := by decide
+theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table_false_count : booleanFalseCount ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

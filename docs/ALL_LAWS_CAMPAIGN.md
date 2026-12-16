@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 15:43 AEDT
+## Live status: 16 December 2026; runtime sampled at 15:51 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -39,6 +39,24 @@ Selected cases found no contradiction. At 15:43 Qwen3 8B remained resident at
 100% GPU placement; the RTX 3080 showed 4% utilization and 7,504 MiB of
 10,240 MiB in use. Luna usage was unavailable. See
 [`NDIS_ACT_75.md`](NDIS_ACT_75.md).
+
+At 15:51 AEDT, section 77 added two predicates over 20 assignments for the
+written-instrument and alternative-ground preconditions for revoking an
+in-effect section 74(1)(b) determination, plus the duty to give the person a
+copy. Its complete 398-character source matches C2026C00517. The complete-text
+Qwen3 8B proposal used 410 prompt and 190 generated tokens in 1.967 seconds,
+including 0.138 seconds of reported model-load time. It omitted the writing
+gates; source review restored them. The generator rebuilt 1,094 records across
+303 title-section pairs and checks 1,020 Boolean tables over 102,290
+assignments: 1,019 Lean tables cover 69,522 rows, while the 32,768-row
+Migration Act section 46 table remains Python-enumerated. The 38-job Lean
+build passed, and the axiom audit checked 11,708 public theorem declarations
+with no `sorry`, `native_decide`, or unapproved project axiom dependency. A
+composed witness found no contradiction in the selected section 74/77 cases.
+At 15:51 the queue service was active with zero
+restarts and exit status 0; Qwen3 8B remained resident at 100% GPU placement,
+with 0% utilization and 7,494 MiB of 10,240 MiB in use. Luna usage was
+unavailable. See [`NDIS_ACT_77.md`](NDIS_ACT_77.md).
 
 At 15:16 AEDT, section 74 added 14 predicates over 332 assignments for
 children's statutory representatives, the conditional State/Territory

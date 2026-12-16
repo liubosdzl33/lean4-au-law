@@ -2078,4 +2078,18 @@ theorem encodedScreensTruthTable_has_one_passing_valuation :
 theorem encodedScreensTruthTable_has_2047_rejecting_valuations :
     LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanFalseCount encodedScreensTruthTable = 2047 := by decide
 
+/-- Section 77 revocation gates align with the still-available section 74 parental route. -/
+theorem section_77_revocation_gates_compose_with_section_74 :
+    ndis_act_s77_subsection_1_revocation_authorization true true true false = true ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true false true = true ∧
+      ndis_act_s77_subsection_1_revocation_authorization true true false false = false ∧
+      ndis_act_s77_subsection_1_revocation_authorization true false true false = false ∧
+      ndis_act_s77_subsection_2_copy_of_revocation_instrument false false = true ∧
+      ndis_act_s77_subsection_2_copy_of_revocation_instrument true true = true ∧
+      ndis_act_s77_subsection_2_copy_of_revocation_instrument true false = false ∧
+      ndis_act_s74_subsection_1_child_actor_authority true true false false = true ∧
+      ndis_act_s74_subsection_1_child_actor_authority true false true false = false ∧
+      ndis_act_s74_subsection_1_child_actor_authority true false true true = true := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

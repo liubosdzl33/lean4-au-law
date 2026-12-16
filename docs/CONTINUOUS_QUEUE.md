@@ -1,6 +1,6 @@
 # Continuous local proposal queue
 
-**Snapshot:** 16 December 2026, 15:43 AEDT. The persistent queue uses one
+**Snapshot:** 16 December 2026, 15:51 AEDT. The persistent queue uses one
 installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
 intake and proposal worker; it does not approve legal interpretations or mark
 law as formally verified.
@@ -28,6 +28,14 @@ section 75 proposal used 747 prompt and 247 generated tokens in 2.658 seconds,
 with 0.137 seconds of reported model-load time. Cached-token counts were
 unavailable. This was a direct source-review run, not a queued job; the 25
 completed queue jobs remain unchanged.
+
+At 15:51, a separate full-text section 77 proposal used 410 prompt and 190
+generated tokens in 1.967 seconds; the reported model-load time was 0.138
+seconds and cached-token counts were unavailable. Source review added the
+written-instrument and written-request conditions omitted by the draft. The
+queue service remained active with zero restarts and exit status 0. Qwen3 8B
+was resident indefinitely at 100% GPU placement; the RTX 3080 showed 0%
+utilization and 7,494 MiB of 10,240 MiB in use. Luna usage remains unavailable.
 
 At 15:35, the previous live check found the service active with zero restarts
 and exit status 0. The section 74 proposal was another direct source-review

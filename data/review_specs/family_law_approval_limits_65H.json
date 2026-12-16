@@ -1,0 +1,122 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65H",
+  "provision_key": "v3:c7e0612e5cef5a6d9e82faa8b42150244a7190d666a5545506d8ec46f5fb6c74",
+  "provision_sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65H": {
+      "start": 0,
+      "end": 752,
+      "sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1"
+    },
+    "65H(1)": {
+      "start": 86,
+      "end": 241,
+      "sha256": "fe22ad1c662ebf64d784eae34d4fa8d4e3c348c3dcfa126996f6364f99772c1e"
+    },
+    "65H(2)": {
+      "start": 241,
+      "end": 378,
+      "sha256": "77b3aee496c081615e2cafe3f7fb301484fd8749da122f7d8d87b5d37a449315"
+    },
+    "65H(3)": {
+      "start": 378,
+      "end": 531,
+      "sha256": "b5dfb85898743cc194b1e8fb42841c14d039ad6fae9ae75ae4be1af62163637f"
+    },
+    "65H(4)": {
+      "start": 531,
+      "end": 752,
+      "sha256": "92d3e38e6757512c10292309876bb420cfe15725822e1b92e2ee88413e23d083"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_age_marriage_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ageEighteenOrOver",
+        "isOrHasBeenMarried",
+        "inDeFactoRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ageEighteenOrOver"
+          },
+          {
+            "var": "isOrHasBeenMarried"
+          },
+          {
+            "var": "inDeFactoRelationship"
+          }
+        ]
+      },
+      "review_note": "A parenting order must not be made for a child meeting any listed condition.",
+      "passage_ids": [
+        "65H(1)"
+      ]
+    },
+    {
+      "id": "family_order_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "turnsEighteen",
+        "marries",
+        "entersDeFactoRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "turnsEighteen"
+          },
+          {
+            "var": "marries"
+          },
+          {
+            "var": "entersDeFactoRelationship"
+          }
+        ]
+      },
+      "review_note": "An existing parenting order ceases on any listed event.",
+      "passage_ids": [
+        "65H(2)"
+      ]
+    },
+    {
+      "id": "family_de_facto_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "courtHasJurisdiction"
+      ],
+      "formula": {
+        "var": "courtHasJurisdiction"
+      },
+      "review_note": "The court may declare a current or past de facto relationship.",
+      "passage_ids": [
+        "65H(3)"
+      ]
+    },
+    {
+      "id": "family_declaration_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "declarationUnderThree"
+      ],
+      "formula": {
+        "var": "declarationUnderThree"
+      },
+      "review_note": "The declaration has effect for this Act only.",
+      "passage_ids": [
+        "65H(4)"
+      ]
+    }
+  ]
+}

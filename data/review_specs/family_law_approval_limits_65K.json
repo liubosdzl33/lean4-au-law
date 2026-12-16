@@ -1,0 +1,114 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65K",
+  "provision_key": "v3:391168d72db769736e690c3d24ca841c0a7ef20665abbfa12122588f464d13b9",
+  "provision_sha256": "658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65K": {
+      "start": 0,
+      "end": 923,
+      "sha256": "658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a"
+    },
+    "65K(2)": {
+      "start": 406,
+      "end": 481,
+      "sha256": "d461447bd016792dbaa01992f46b3db980034b024f52c6ad2384cc6a8ae1e752"
+    },
+    "65K(3)": {
+      "start": 481,
+      "end": 653,
+      "sha256": "4df953169ccbdb0d4aa685f2cadb8af76893d1169f3df56d4d6941e9f787f5f6"
+    },
+    "65K(4)": {
+      "start": 653,
+      "end": 923,
+      "sha256": "bc15a3b23f26bb53c574e9a495e3557a4ec27b499ce410d63a27b600fc3b0fbd"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_survivor_cannot_require",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentDies",
+        "livesWithOrderInForce",
+        "noDeathProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDies"
+          },
+          {
+            "var": "livesWithOrderInForce"
+          },
+          {
+            "var": "noDeathProvision"
+          }
+        ]
+      },
+      "review_note": "The surviving parent cannot require the child to live with them in the specified circumstances.",
+      "passage_ids": [
+        "65K(2)"
+      ]
+    },
+    {
+      "id": "family_survivor_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parentDies",
+        "livesWithOrderInForce",
+        "noDeathProvision",
+        "applicantEligibleUnder65C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDies"
+          },
+          {
+            "var": "livesWithOrderInForce"
+          },
+          {
+            "var": "noDeathProvision"
+          },
+          {
+            "var": "applicantEligibleUnder65C"
+          }
+        ]
+      },
+      "review_note": "The surviving parent or another eligible person may apply for a living arrangements order.",
+      "passage_ids": [
+        "65K(3)"
+      ]
+    },
+    {
+      "id": "family_party_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "applicantNoParentalResponsibility",
+        "otherHasParentalResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantNoParentalResponsibility"
+          },
+          {
+            "var": "otherHasParentalResponsibility"
+          }
+        ]
+      },
+      "review_note": "In a subsection (3) application, a person with parental responsibility is entitled to be a party when the applicant has none.",
+      "passage_ids": [
+        "65K(4)"
+      ]
+    }
+  ]
+}

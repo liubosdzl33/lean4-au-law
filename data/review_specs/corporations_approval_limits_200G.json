@@ -1,0 +1,135 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200G",
+  "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+  "provision_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200G": {
+      "start": 0,
+      "end": 4007,
+      "sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1"
+    },
+    "200G(1)": {
+      "start": 46,
+      "end": 864,
+      "sha256": "e4f385080fd5888af3d2c801a4f6884477030f5f47d98bf0696a8242d2daaad4"
+    },
+    "200G(2)": {
+      "start": 864,
+      "end": 1299,
+      "sha256": "f78c9658fc0624d23385b515d248b317000cef02cb2933d16d4bdd3b36cc33fa"
+    },
+    "200G(3)": {
+      "start": 1299,
+      "end": 2883,
+      "sha256": "037888efc605da99a09e59df195eba92b5353d19609144770aaeb4620a1e8a0d"
+    },
+    "200G(4)": {
+      "start": 2883,
+      "end": 3564,
+      "sha256": "bd53c628cd62704f4447c4712755853c92463b43b49ce94d082bb4f3d10b7529"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_pension_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "retirementPayment",
+        "qualifyingPastServices",
+        "aggregateWithinApplicableCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retirementPayment"
+          },
+          {
+            "var": "qualifyingPastServices"
+          },
+          {
+            "var": "aggregateWithinApplicableCap"
+          }
+        ]
+      },
+      "review_note": "The pension or lump sum exemption requires qualifying past services and the applicable aggregate cap.",
+      "passage_ids": [
+        "200G(1)"
+      ]
+    },
+    {
+      "id": "corp_pension_disregard_200f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "benefitCoveredBy200f"
+      ],
+      "formula": {
+        "var": "benefitCoveredBy200f"
+      },
+      "review_note": "Benefits covered by section 200F are disregarded in the aggregate.",
+      "passage_ids": [
+        "200G(1)"
+      ]
+    },
+    {
+      "id": "corp_pension_short",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "var": "relevantPeriodUnderOneYear"
+      },
+      "review_note": "The estimated annual salary calculation applies to periods under one year.",
+      "passage_ids": [
+        "200G(2)"
+      ]
+    },
+    {
+      "id": "corp_pension_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "not": {
+          "var": "relevantPeriodUnderOneYear"
+        }
+      },
+      "review_note": "The applicable salary or average calculation applies for other periods.",
+      "passage_ids": [
+        "200G(3)"
+      ]
+    },
+    {
+      "id": "corp_pension_contribution_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "personContribution",
+        "qualifyingOutsideContribution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personContribution"
+          },
+          {
+            "var": "qualifyingOutsideContribution"
+          }
+        ]
+      },
+      "review_note": "Disregard the part attributable to the recipient or qualifying outside contributors.",
+      "passage_ids": [
+        "200G(4)"
+      ]
+    }
+  ]
+}

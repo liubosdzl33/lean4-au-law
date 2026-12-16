@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200D",
+  "provision_key": "v3:9ca63ebdef1ff6ac37c406729cf5791d1fd189d7c6a753b30d6984d9dd28742e",
+  "provision_sha256": "70950e3f964863eae96bf1e83eed7944b4238d0a6269d68d8c408f507d39d748",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200D": {
+      "start": 0,
+      "end": 701,
+      "sha256": "70950e3f964863eae96bf1e83eed7944b4238d0a6269d68d8c408f507d39d748"
+    },
+    "200D(1)": {
+      "start": 62,
+      "end": 560,
+      "sha256": "051cb4bc19f735140de0431f9c1da06ea98bf6dc7e684932ea83fa277ff09122"
+    },
+    "200D(2)": {
+      "start": 560,
+      "end": 701,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_receipt_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredRecipient",
+        "givingContravenes200BorC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "givingContravenes200BorC"
+          }
+        ]
+      },
+      "review_note": "Specified recipients must not receive a benefit whose giving contravenes section 200B or 200C.",
+      "passage_ids": [
+        "200D(1)"
+      ]
+    },
+    {
+      "id": "corp_receipt_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is of strict liability.",
+      "passage_ids": [
+        "200D(2)"
+      ]
+    }
+  ]
+}

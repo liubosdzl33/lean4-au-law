@@ -1,0 +1,43 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200H",
+  "provision_key": "v3:a3edf21bd400d00ce4619debe15c104892ebc56972a93eb3355b8c74f8b10bff",
+  "provision_sha256": "b660599c80b7fb9ac10e1a383214773dda64efd247e7033124f2d87bd0fa1a8c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200H": {
+      "start": 0,
+      "end": 269,
+      "sha256": "b660599c80b7fb9ac10e1a383214773dda64efd247e7033124f2d87bd0fa1a8c"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_required_by_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "failureWouldContraveneLaw",
+        "breachOnlyContractOrTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureWouldContraveneLaw"
+          },
+          {
+            "not": {
+              "var": "breachOnlyContractOrTrust"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 200B(1) does not apply where failure to give the benefit would contravene law, excluding breach of contract or trust.",
+      "passage_ids": [
+        "200H"
+      ]
+    }
+  ]
+}

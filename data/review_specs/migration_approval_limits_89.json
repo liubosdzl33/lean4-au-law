@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "89",
+  "provision_key": "v3:82c33017241ffcf06032f688ae137883c78e160e84c9826a2c58b50255eb7648",
+  "provision_sha256": "a5f84c6b2923e8551554f8a6655374bc1090dca805d3a4aa448bf2df4bbcd14e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 320,
+      "sha256": "a5f84c6b2923e8551554f8a6655374bc1090dca805d3a4aa448bf2df4bbcd14e"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_limit_no_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noGrantOrRefusal",
+        "determinationApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noGrantOrRefusal"
+          },
+          {
+            "var": "determinationApplies"
+          }
+        ]
+      },
+      "review_note": "The absence of grant or refusal for a covered class does not mean the Minister has failed to decide.",
+      "passage_ids": [
+        "89"
+      ]
+    }
+  ]
+}

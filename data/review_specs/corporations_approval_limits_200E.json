@@ -1,0 +1,313 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200E",
+  "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+  "provision_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200E": {
+      "start": 0,
+      "end": 3184,
+      "sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b"
+    },
+    "200E(1)": {
+      "start": 56,
+      "end": 337,
+      "sha256": "a1ccb29fdc980d4b9aab2f6f8de87ddad69373cfef2d3d4b190bee3b223f14ed"
+    },
+    "200E(1A)": {
+      "start": 337,
+      "end": 543,
+      "sha256": "9dd5f53a95718f127039a380ceba83047bf165978367a9fc822ca1a9de7cc7ca"
+    },
+    "200E(1B)": {
+      "start": 543,
+      "end": 977,
+      "sha256": "7d9658e70ead51cce1966f16813cfc43544d9b0b0069164d474ea021fc512d34"
+    },
+    "200E(2)": {
+      "start": 977,
+      "end": 1978,
+      "sha256": "5027b1c471ca7f9740bea6831cf86ad4d9d29fe291a0bd83f4bb580dcef30ba3"
+    },
+    "200E(2A)": {
+      "start": 1978,
+      "end": 2168,
+      "sha256": "74d960d5f0eb15fb7b999ed2fc80414ff3a34e3d3cdfc3b428545a24ceb40701"
+    },
+    "200E(2B)": {
+      "start": 2168,
+      "end": 2430,
+      "sha256": "c6fd8a535d0f1c02de1173c360715ab41668d055fdaa2bcb29628dcaafea445a"
+    },
+    "200E(2C)": {
+      "start": 2430,
+      "end": 2546,
+      "sha256": "20178a87313f447c4a7e72ebafcf8c534160b8c1c733b6129918e6514ebcbbc4"
+    },
+    "200E(3)": {
+      "start": 2546,
+      "end": 2912,
+      "sha256": "0b3db1f1178c482011422d235e422571e4fb3ee57ce146c81f12180f3ea71bd8"
+    },
+    "200E(4)": {
+      "start": 2912,
+      "end": 3184,
+      "sha256": "c5555a283f0637631fab3f417318deadd1b8406c5faf558835a7d5d63dd0b69d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_approval_200b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "meetingCondition",
+        "disclosureCondition",
+        "votingCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetingCondition"
+          },
+          {
+            "var": "disclosureCondition"
+          },
+          {
+            "var": "votingCondition"
+          }
+        ]
+      },
+      "review_note": "For section 200B all three conditions must be met. Conditions are evaluated under the following subsections.",
+      "passage_ids": [
+        "200E(1)"
+      ]
+    },
+    {
+      "id": "corp_approval_200c",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "meetingCondition",
+        "disclosureCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetingCondition"
+          },
+          {
+            "var": "disclosureCondition"
+          }
+        ]
+      },
+      "review_note": "For section 200C the first two conditions apply.",
+      "passage_ids": [
+        "200E(1A)"
+      ]
+    },
+    {
+      "id": "corp_approval_meetings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "companyResolution",
+        "listedDomesticSubsidiary",
+        "listedCorporationResolution",
+        "qualifyingHoldingCompany",
+        "holdingCompanyResolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyResolution"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "listedDomesticSubsidiary"
+                }
+              },
+              {
+                "var": "listedCorporationResolution"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "qualifyingHoldingCompany"
+                }
+              },
+              {
+                "var": "holdingCompanyResolution"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The company and any applicable listed corporation or qualifying holding company must approve at a general meeting.",
+      "passage_ids": [
+        "200E(1B)"
+      ]
+    },
+    {
+      "id": "corp_approval_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "detailsInOrWithNotice",
+        "amountOrValueKnown",
+        "amountOrValueDisclosed",
+        "calculationMethodDisclosed",
+        "likelyFactorsDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "detailsInOrWithNotice"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "amountOrValueKnown"
+                  },
+                  {
+                    "var": "amountOrValueDisclosed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "amountOrValueKnown"
+                    }
+                  },
+                  {
+                    "var": "calculationMethodDisclosed"
+                  },
+                  {
+                    "var": "likelyFactorsDisclosed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The notice must disclose the amount or money value, or the calculation method and relevant likely factors when not ascertainable.",
+      "passage_ids": [
+        "200E(2)"
+      ]
+    },
+    {
+      "id": "corp_approval_vote_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "voteByOrForRetireeOrAssociate"
+      ],
+      "formula": {
+        "var": "voteByOrForRetireeOrAssociate"
+      },
+      "review_note": "For section 200B the retiree and associates are excluded from voting, subject to subsections (2B) and (2C).",
+      "passage_ids": [
+        "200E(2A)"
+      ]
+    },
+    {
+      "id": "corp_approval_proxy_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "writtenDirectedProxy",
+        "onBehalfOfRetireeOrAssociate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDirectedProxy"
+          },
+          {
+            "not": {
+              "var": "onBehalfOfRetireeOrAssociate"
+            }
+          }
+        ]
+      },
+      "review_note": "A written directed proxy not cast on behalf of the retiree or associate is permitted.",
+      "passage_ids": [
+        "200E(2B)"
+      ]
+    },
+    {
+      "id": "corp_approval_vote_regulation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "prescribedCase"
+      ],
+      "formula": {
+        "var": "prescribedCase"
+      },
+      "review_note": "Regulations may disapply subsection (2A).",
+      "passage_ids": [
+        "200E(2C)"
+      ]
+    },
+    {
+      "id": "corp_approval_lesser",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherBenefitGivenInstead",
+        "otherBenefitLowerValue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherBenefitGivenInstead"
+          },
+          {
+            "var": "otherBenefitLowerValue"
+          }
+        ]
+      },
+      "review_note": "A lesser benefit may be approved in place of the proposed benefit.",
+      "passage_ids": [
+        "200E(3)"
+      ]
+    },
+    {
+      "id": "corp_approval_duties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "memberApproval",
+        "directorDutyConnected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberApproval"
+          },
+          {
+            "var": "directorDutyConnected"
+          }
+        ]
+      },
+      "review_note": "Member approval does not relieve directors of duties connected with giving the benefit.",
+      "passage_ids": [
+        "200E(4)"
+      ]
+    }
+  ]
+}

@@ -2324,6 +2324,174 @@ theorem migration_arrival_validity_depends_on_failureToTable :
 theorem migration_arrival_validity_rejecting_assignment :
     migration_arrival_validity false = false := rfl
 
+/- Reviewed on 2026-12-17. The Minister may determine a maximum by legislative instrument for specified classes and year, subject to subsection (2).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 85 Limit on visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6. -/
+def migration_limit_power (specifiedClasses specifiedFinancialYear excludedVisaClass : Bool) : Bool :=
+  (specifiedClasses && specifiedFinancialYear && (!excludedVisaClass))
+theorem migration_limit_power_satisfying_assignment :
+    migration_limit_power true true false = true := rfl
+theorem migration_limit_power_depends_on_specifiedClasses :
+    (migration_limit_power false true false = false) ∧
+      migration_limit_power true true false = true := by constructor <;> rfl
+theorem migration_limit_power_depends_on_specifiedFinancialYear :
+    (migration_limit_power true false false = false) ∧
+      migration_limit_power true true false = true := by constructor <;> rfl
+theorem migration_limit_power_depends_on_excludedVisaClass :
+    (migration_limit_power true true false = true) ∧
+      migration_limit_power true true true = false := by constructor <;> rfl
+theorem migration_limit_power_rejecting_assignment :
+    migration_limit_power false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 85(1) does not apply to these visas.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 85 Limit on visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6. -/
+def migration_limit_excluded (temporaryProtectionVisa safeHavenEnterpriseVisa : Bool) : Bool :=
+  (temporaryProtectionVisa || safeHavenEnterpriseVisa)
+theorem migration_limit_excluded_satisfying_assignment :
+    migration_limit_excluded false true = true := rfl
+theorem migration_limit_excluded_depends_on_temporaryProtectionVisa :
+    (migration_limit_excluded false false = false) ∧
+      migration_limit_excluded true false = true := by constructor <;> rfl
+theorem migration_limit_excluded_depends_on_safeHavenEnterpriseVisa :
+    (migration_limit_excluded false false = false) ∧
+      migration_limit_excluded false true = true := by constructor <;> rfl
+theorem migration_limit_excluded_rejecting_assignment :
+    migration_limit_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-17. Once the specified maximum is reached, no further visas of the class may be granted in that year.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 86 Effect of limit.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 472a3dc5050db86589b7ca130058b4820ea9dac66b5e939e5fd7177000eac67a. -/
+def migration_limit_bar (determinationForYear maximumReached : Bool) : Bool :=
+  (determinationForYear && maximumReached)
+theorem migration_limit_bar_satisfying_assignment :
+    migration_limit_bar true true = true := rfl
+theorem migration_limit_bar_depends_on_determinationForYear :
+    (migration_limit_bar false true = false) ∧
+      migration_limit_bar true true = true := by constructor <;> rfl
+theorem migration_limit_bar_depends_on_maximumReached :
+    (migration_limit_bar true false = false) ∧
+      migration_limit_bar true true = true := by constructor <;> rfl
+theorem migration_limit_bar_rejecting_assignment :
+    migration_limit_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 86 does not prevent grants on the specified family grounds.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87 Limit does not prevent visas for certain persons / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b. -/
+def migration_limit_family (appliedOnQualifyingFamilyGround qualifyingSponsor : Bool) : Bool :=
+  (appliedOnQualifyingFamilyGround && qualifyingSponsor)
+theorem migration_limit_family_satisfying_assignment :
+    migration_limit_family true true = true := rfl
+theorem migration_limit_family_depends_on_appliedOnQualifyingFamilyGround :
+    (migration_limit_family false true = false) ∧
+      migration_limit_family true true = true := by constructor <;> rfl
+theorem migration_limit_family_depends_on_qualifyingSponsor :
+    (migration_limit_family true false = false) ∧
+      migration_limit_family true true = true := by constructor <;> rfl
+theorem migration_limit_family_rejecting_assignment :
+    migration_limit_family false false = false := rfl
+
+/- Reviewed on 2026-12-17. The child must have no spouse or partner and meet the age and support requirements.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87 Limit does not prevent visas for certain persons / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b. -/
+def migration_limit_dependent_child (hasSpouseOrPartner underEighteen ageEighteenToTwenty financialAndPsychologicalSupport physicalSupport : Bool) : Bool :=
+  ((!hasSpouseOrPartner) && (underEighteen || (ageEighteenToTwenty && (financialAndPsychologicalSupport || physicalSupport))))
+theorem migration_limit_dependent_child_satisfying_assignment :
+    migration_limit_dependent_child false false true false true = true := rfl
+theorem migration_limit_dependent_child_depends_on_hasSpouseOrPartner :
+    (migration_limit_dependent_child false false true false true = true) ∧
+      migration_limit_dependent_child true false true false true = false := by constructor <;> rfl
+theorem migration_limit_dependent_child_depends_on_underEighteen :
+    (migration_limit_dependent_child false false false false false = false) ∧
+      migration_limit_dependent_child false true false false false = true := by constructor <;> rfl
+theorem migration_limit_dependent_child_depends_on_ageEighteenToTwenty :
+    (migration_limit_dependent_child false false false false true = false) ∧
+      migration_limit_dependent_child false false true false true = true := by constructor <;> rfl
+theorem migration_limit_dependent_child_depends_on_financialAndPsychologicalSupport :
+    (migration_limit_dependent_child false false true false false = false) ∧
+      migration_limit_dependent_child false false true true false = true := by constructor <;> rfl
+theorem migration_limit_dependent_child_depends_on_physicalSupport :
+    (migration_limit_dependent_child false false true false false = false) ∧
+      migration_limit_dependent_child false false true false true = true := by constructor <;> rfl
+theorem migration_limit_dependent_child_rejecting_assignment :
+    migration_limit_dependent_child false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 86 does not prevent grant if all specified timing, request and beyond-control conditions hold.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87A Limit does not prevent the grant of visas to certain people who are unable to meet health or character requirements before the limit applies because of circumstances beyond their control.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 51fe833b22f5fd1e38c96d72e36647c96fcf70e2dab5026e958401f8cbaefebf. -/
+def migration_limit_health_exception (applied earlierYearBlocked ministerRequestedHealthOrCharacterAfterBlock satisfiedInLaterYear laterGrantBlocked previouslyUnableWhenUnblocked ministerSatisfiedBeyondControl : Bool) : Bool :=
+  (applied && earlierYearBlocked && ministerRequestedHealthOrCharacterAfterBlock && satisfiedInLaterYear && laterGrantBlocked && previouslyUnableWhenUnblocked && ministerSatisfiedBeyondControl)
+theorem migration_limit_health_exception_satisfying_assignment :
+    migration_limit_health_exception true true true true true true true = true := rfl
+theorem migration_limit_health_exception_depends_on_applied :
+    (migration_limit_health_exception false true true true true true true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_earlierYearBlocked :
+    (migration_limit_health_exception true false true true true true true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_ministerRequestedHealthOrCharacterAfterBlock :
+    (migration_limit_health_exception true true false true true true true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_satisfiedInLaterYear :
+    (migration_limit_health_exception true true true false true true true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_laterGrantBlocked :
+    (migration_limit_health_exception true true true true false true true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_previouslyUnableWhenUnblocked :
+    (migration_limit_health_exception true true true true true false true = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_depends_on_ministerSatisfiedBeyondControl :
+    (migration_limit_health_exception true true true true true true false = false) ∧
+      migration_limit_health_exception true true true true true true true = true := by constructor <;> rfl
+theorem migration_limit_health_exception_rejecting_assignment :
+    migration_limit_health_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 86 does not prevent other actions related to the application.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 88 Limit does not affect processing of applications.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 938794f5657648b95c5b7e59c8449f781c0b47823b541e0646c8f28baa0d48ab. -/
+def migration_limit_processing (grantPreventedBy86 : Bool) : Bool :=
+  grantPreventedBy86
+theorem migration_limit_processing_satisfying_assignment :
+    migration_limit_processing true = true := rfl
+theorem migration_limit_processing_depends_on_grantPreventedBy86 :
+    (migration_limit_processing false = false) ∧
+      migration_limit_processing true = true := by constructor <;> rfl
+theorem migration_limit_processing_rejecting_assignment :
+    migration_limit_processing false = false := rfl
+
+/- Reviewed on 2026-12-17. The absence of grant or refusal for a covered class does not mean the Minister has failed to decide.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 89 Determination of limit not to mean failure to decide.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a5f84c6b2923e8551554f8a6655374bc1090dca805d3a4aa448bf2df4bbcd14e. -/
+def migration_limit_no_failure (noGrantOrRefusal determinationApplies : Bool) : Bool :=
+  (noGrantOrRefusal && determinationApplies)
+theorem migration_limit_no_failure_satisfying_assignment :
+    migration_limit_no_failure true true = true := rfl
+theorem migration_limit_no_failure_depends_on_noGrantOrRefusal :
+    (migration_limit_no_failure false true = false) ∧
+      migration_limit_no_failure true true = true := by constructor <;> rfl
+theorem migration_limit_no_failure_depends_on_determinationApplies :
+    (migration_limit_no_failure true false = false) ∧
+      migration_limit_no_failure true true = true := by constructor <;> rfl
+theorem migration_limit_no_failure_rejecting_assignment :
+    migration_limit_no_failure false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -3815,5 +3983,101 @@ theorem migration_arrival_validity_input_assignments_are_distinct : (booleanAssi
 theorem migration_arrival_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_arrival_validity_truth_table_true_count : booleanTrueCount migration_arrival_validity_truth_table = 1 := by decide
 theorem migration_arrival_validity_truth_table_false_count : booleanFalseCount migration_arrival_validity_truth_table = 1 := by decide
+
+def migration_limit_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedClasses, specifiedFinancialYear, excludedVisaClass] =>
+        migration_limit_power specifiedClasses specifiedFinancialYear excludedVisaClass
+    | _ => false)
+theorem migration_limit_power_truth_table_row_count : migration_limit_power_truth_table.length = 8 := by simp [migration_limit_power_truth_table, booleanAssignments_length]
+theorem migration_limit_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_limit_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_limit_power_truth_table_true_count : booleanTrueCount migration_limit_power_truth_table = 1 := by decide
+theorem migration_limit_power_truth_table_false_count : booleanFalseCount migration_limit_power_truth_table = 7 := by decide
+
+def migration_limit_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [temporaryProtectionVisa, safeHavenEnterpriseVisa] =>
+        migration_limit_excluded temporaryProtectionVisa safeHavenEnterpriseVisa
+    | _ => false)
+theorem migration_limit_excluded_truth_table_row_count : migration_limit_excluded_truth_table.length = 4 := by simp [migration_limit_excluded_truth_table, booleanAssignments_length]
+theorem migration_limit_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_limit_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_limit_excluded_truth_table_true_count : booleanTrueCount migration_limit_excluded_truth_table = 3 := by decide
+theorem migration_limit_excluded_truth_table_false_count : booleanFalseCount migration_limit_excluded_truth_table = 1 := by decide
+
+def migration_limit_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationForYear, maximumReached] =>
+        migration_limit_bar determinationForYear maximumReached
+    | _ => false)
+theorem migration_limit_bar_truth_table_row_count : migration_limit_bar_truth_table.length = 4 := by simp [migration_limit_bar_truth_table, booleanAssignments_length]
+theorem migration_limit_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_limit_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_limit_bar_truth_table_true_count : booleanTrueCount migration_limit_bar_truth_table = 1 := by decide
+theorem migration_limit_bar_truth_table_false_count : booleanFalseCount migration_limit_bar_truth_table = 3 := by decide
+
+def migration_limit_family_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appliedOnQualifyingFamilyGround, qualifyingSponsor] =>
+        migration_limit_family appliedOnQualifyingFamilyGround qualifyingSponsor
+    | _ => false)
+theorem migration_limit_family_truth_table_row_count : migration_limit_family_truth_table.length = 4 := by simp [migration_limit_family_truth_table, booleanAssignments_length]
+theorem migration_limit_family_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_limit_family_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_limit_family_truth_table_true_count : booleanTrueCount migration_limit_family_truth_table = 1 := by decide
+theorem migration_limit_family_truth_table_false_count : booleanFalseCount migration_limit_family_truth_table = 3 := by decide
+
+def migration_limit_dependent_child_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [hasSpouseOrPartner, underEighteen, ageEighteenToTwenty, financialAndPsychologicalSupport, physicalSupport] =>
+        migration_limit_dependent_child hasSpouseOrPartner underEighteen ageEighteenToTwenty financialAndPsychologicalSupport physicalSupport
+    | _ => false)
+theorem migration_limit_dependent_child_truth_table_row_count : migration_limit_dependent_child_truth_table.length = 32 := by simp [migration_limit_dependent_child_truth_table, booleanAssignments_length]
+theorem migration_limit_dependent_child_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_limit_dependent_child_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_limit_dependent_child_truth_table_true_count : booleanTrueCount migration_limit_dependent_child_truth_table = 11 := by decide
+theorem migration_limit_dependent_child_truth_table_false_count : booleanFalseCount migration_limit_dependent_child_truth_table = 21 := by decide
+
+def migration_limit_health_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [applied, earlierYearBlocked, ministerRequestedHealthOrCharacterAfterBlock, satisfiedInLaterYear, laterGrantBlocked, previouslyUnableWhenUnblocked, ministerSatisfiedBeyondControl] =>
+        migration_limit_health_exception applied earlierYearBlocked ministerRequestedHealthOrCharacterAfterBlock satisfiedInLaterYear laterGrantBlocked previouslyUnableWhenUnblocked ministerSatisfiedBeyondControl
+    | _ => false)
+theorem migration_limit_health_exception_truth_table_row_count : migration_limit_health_exception_truth_table.length = 128 := by simp [migration_limit_health_exception_truth_table, booleanAssignments_length]
+theorem migration_limit_health_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem migration_limit_health_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem migration_limit_health_exception_truth_table_true_count : booleanTrueCount migration_limit_health_exception_truth_table = 1 := by decide
+theorem migration_limit_health_exception_truth_table_false_count : booleanFalseCount migration_limit_health_exception_truth_table = 127 := by decide
+
+def migration_limit_processing_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantPreventedBy86] =>
+        migration_limit_processing grantPreventedBy86
+    | _ => false)
+theorem migration_limit_processing_truth_table_row_count : migration_limit_processing_truth_table.length = 2 := by simp [migration_limit_processing_truth_table, booleanAssignments_length]
+theorem migration_limit_processing_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_limit_processing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_limit_processing_truth_table_true_count : booleanTrueCount migration_limit_processing_truth_table = 1 := by decide
+theorem migration_limit_processing_truth_table_false_count : booleanFalseCount migration_limit_processing_truth_table = 1 := by decide
+
+def migration_limit_no_failure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noGrantOrRefusal, determinationApplies] =>
+        migration_limit_no_failure noGrantOrRefusal determinationApplies
+    | _ => false)
+theorem migration_limit_no_failure_truth_table_row_count : migration_limit_no_failure_truth_table.length = 4 := by simp [migration_limit_no_failure_truth_table, booleanAssignments_length]
+theorem migration_limit_no_failure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_limit_no_failure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_limit_no_failure_truth_table_true_count : booleanTrueCount migration_limit_no_failure_truth_table = 1 := by decide
+theorem migration_limit_no_failure_truth_table_false_count : booleanFalseCount migration_limit_no_failure_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

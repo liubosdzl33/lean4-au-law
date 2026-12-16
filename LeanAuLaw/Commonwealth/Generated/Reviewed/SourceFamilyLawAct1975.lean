@@ -1438,6 +1438,225 @@ theorem family_counselling_exception_depends_on_orderUntilFurtherOrder :
 theorem family_counselling_exception_rejecting_assignment :
     family_counselling_exception false false = false := rfl
 
+/- Reviewed on 2026-12-17. The special conditions apply to a consent order about living arrangements outside the listed relatives.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455. -/
+def family_nonrelative_lives (proposedLivesOrder noParentGrandparentOrRelativeLives allPartiesConsent : Bool) : Bool :=
+  (proposedLivesOrder && noParentGrandparentOrRelativeLives && allPartiesConsent)
+theorem family_nonrelative_lives_satisfying_assignment :
+    family_nonrelative_lives true true true = true := rfl
+theorem family_nonrelative_lives_depends_on_proposedLivesOrder :
+    (family_nonrelative_lives false true true = false) ∧
+      family_nonrelative_lives true true true = true := by constructor <;> rfl
+theorem family_nonrelative_lives_depends_on_noParentGrandparentOrRelativeLives :
+    (family_nonrelative_lives true false true = false) ∧
+      family_nonrelative_lives true true true = true := by constructor <;> rfl
+theorem family_nonrelative_lives_depends_on_allPartiesConsent :
+    (family_nonrelative_lives true true false = false) ∧
+      family_nonrelative_lives true true true = true := by constructor <;> rfl
+theorem family_nonrelative_lives_rejecting_assignment :
+    family_nonrelative_lives false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The special conditions also apply to consent allocation of responsibility outside the listed relatives.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455. -/
+def family_nonrelative_responsibility (proposedResponsibilityOrder noParentGrandparentOrRelativeResponsible allPartiesConsent : Bool) : Bool :=
+  (proposedResponsibilityOrder && noParentGrandparentOrRelativeResponsible && allPartiesConsent)
+theorem family_nonrelative_responsibility_satisfying_assignment :
+    family_nonrelative_responsibility true true true = true := rfl
+theorem family_nonrelative_responsibility_depends_on_proposedResponsibilityOrder :
+    (family_nonrelative_responsibility false true true = false) ∧
+      family_nonrelative_responsibility true true true = true := by constructor <;> rfl
+theorem family_nonrelative_responsibility_depends_on_noParentGrandparentOrRelativeResponsible :
+    (family_nonrelative_responsibility true false true = false) ∧
+      family_nonrelative_responsibility true true true = true := by constructor <;> rfl
+theorem family_nonrelative_responsibility_depends_on_allPartiesConsent :
+    (family_nonrelative_responsibility true true false = false) ∧
+      family_nonrelative_responsibility true true true = true := by constructor <;> rfl
+theorem family_nonrelative_responsibility_rejecting_assignment :
+    family_nonrelative_responsibility false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Where the section applies, a conference or the court’s satisfaction of appropriate circumstances is required.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455. -/
+def family_nonrelative_gate (conferenceAttended courtSatisfiedAppropriate : Bool) : Bool :=
+  (conferenceAttended || courtSatisfiedAppropriate)
+theorem family_nonrelative_gate_satisfying_assignment :
+    family_nonrelative_gate false true = true := rfl
+theorem family_nonrelative_gate_depends_on_conferenceAttended :
+    (family_nonrelative_gate false false = false) ∧
+      family_nonrelative_gate true false = true := by constructor <;> rfl
+theorem family_nonrelative_gate_depends_on_courtSatisfiedAppropriate :
+    (family_nonrelative_gate false false = false) ∧
+      family_nonrelative_gate false true = true := by constructor <;> rfl
+theorem family_nonrelative_gate_rejecting_assignment :
+    family_nonrelative_gate false false = false := rfl
+
+/- Reviewed on 2026-12-17. A parenting order must not be made for a child meeting any listed condition.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1. -/
+def family_age_marriage_bar (ageEighteenOrOver isOrHasBeenMarried inDeFactoRelationship : Bool) : Bool :=
+  (ageEighteenOrOver || isOrHasBeenMarried || inDeFactoRelationship)
+theorem family_age_marriage_bar_satisfying_assignment :
+    family_age_marriage_bar false false true = true := rfl
+theorem family_age_marriage_bar_depends_on_ageEighteenOrOver :
+    (family_age_marriage_bar false false false = false) ∧
+      family_age_marriage_bar true false false = true := by constructor <;> rfl
+theorem family_age_marriage_bar_depends_on_isOrHasBeenMarried :
+    (family_age_marriage_bar false false false = false) ∧
+      family_age_marriage_bar false true false = true := by constructor <;> rfl
+theorem family_age_marriage_bar_depends_on_inDeFactoRelationship :
+    (family_age_marriage_bar false false false = false) ∧
+      family_age_marriage_bar false false true = true := by constructor <;> rfl
+theorem family_age_marriage_bar_rejecting_assignment :
+    family_age_marriage_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An existing parenting order ceases on any listed event.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1. -/
+def family_order_ceases (turnsEighteen marries entersDeFactoRelationship : Bool) : Bool :=
+  (turnsEighteen || marries || entersDeFactoRelationship)
+theorem family_order_ceases_satisfying_assignment :
+    family_order_ceases false false true = true := rfl
+theorem family_order_ceases_depends_on_turnsEighteen :
+    (family_order_ceases false false false = false) ∧
+      family_order_ceases true false false = true := by constructor <;> rfl
+theorem family_order_ceases_depends_on_marries :
+    (family_order_ceases false false false = false) ∧
+      family_order_ceases false true false = true := by constructor <;> rfl
+theorem family_order_ceases_depends_on_entersDeFactoRelationship :
+    (family_order_ceases false false false = false) ∧
+      family_order_ceases false false true = true := by constructor <;> rfl
+theorem family_order_ceases_rejecting_assignment :
+    family_order_ceases false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may declare a current or past de facto relationship.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1. -/
+def family_de_facto_declaration (courtHasJurisdiction : Bool) : Bool :=
+  courtHasJurisdiction
+theorem family_de_facto_declaration_satisfying_assignment :
+    family_de_facto_declaration true = true := rfl
+theorem family_de_facto_declaration_depends_on_courtHasJurisdiction :
+    (family_de_facto_declaration false = false) ∧
+      family_de_facto_declaration true = true := by constructor <;> rfl
+theorem family_de_facto_declaration_rejecting_assignment :
+    family_de_facto_declaration false = false := rfl
+
+/- Reviewed on 2026-12-17. The declaration has effect for this Act only.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1. -/
+def family_declaration_scope (declarationUnderThree : Bool) : Bool :=
+  declarationUnderThree
+theorem family_declaration_scope_satisfying_assignment :
+    family_declaration_scope true = true := rfl
+theorem family_declaration_scope_depends_on_declarationUnderThree :
+    (family_declaration_scope false = false) ∧
+      family_declaration_scope true = true := by constructor <;> rfl
+theorem family_declaration_scope_rejecting_assignment :
+    family_declaration_scope false = false := rfl
+
+/- Reviewed on 2026-12-17. An order ceases on adoption unless the prescribed-parent and no-leave exception applies.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65J Effect of adoption on parenting order / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2f6bd22d77f5594da01df50c6213940cf8ca169fd793ba59d607570fa6aada56. -/
+def family_adoption_ceases (adopted orderInForceImmediatelyBefore prescribedAdoptingParent leaveUnder60G : Bool) : Bool :=
+  (adopted && orderInForceImmediatelyBefore && (!(prescribedAdoptingParent && (!leaveUnder60G))))
+theorem family_adoption_ceases_satisfying_assignment :
+    family_adoption_ceases true true false false = true := rfl
+theorem family_adoption_ceases_depends_on_adopted :
+    (family_adoption_ceases false true false false = false) ∧
+      family_adoption_ceases true true false false = true := by constructor <;> rfl
+theorem family_adoption_ceases_depends_on_orderInForceImmediatelyBefore :
+    (family_adoption_ceases true false false false = false) ∧
+      family_adoption_ceases true true false false = true := by constructor <;> rfl
+theorem family_adoption_ceases_depends_on_prescribedAdoptingParent :
+    (family_adoption_ceases true true false false = true) ∧
+      family_adoption_ceases true true true false = false := by constructor <;> rfl
+theorem family_adoption_ceases_depends_on_leaveUnder60G :
+    (family_adoption_ceases true true true false = false) ∧
+      family_adoption_ceases true true true true = true := by constructor <;> rfl
+theorem family_adoption_ceases_rejecting_assignment :
+    family_adoption_ceases false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The surviving parent cannot require the child to live with them in the specified circumstances.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a. -/
+def family_survivor_cannot_require (parentDies livesWithOrderInForce noDeathProvision : Bool) : Bool :=
+  (parentDies && livesWithOrderInForce && noDeathProvision)
+theorem family_survivor_cannot_require_satisfying_assignment :
+    family_survivor_cannot_require true true true = true := rfl
+theorem family_survivor_cannot_require_depends_on_parentDies :
+    (family_survivor_cannot_require false true true = false) ∧
+      family_survivor_cannot_require true true true = true := by constructor <;> rfl
+theorem family_survivor_cannot_require_depends_on_livesWithOrderInForce :
+    (family_survivor_cannot_require true false true = false) ∧
+      family_survivor_cannot_require true true true = true := by constructor <;> rfl
+theorem family_survivor_cannot_require_depends_on_noDeathProvision :
+    (family_survivor_cannot_require true true false = false) ∧
+      family_survivor_cannot_require true true true = true := by constructor <;> rfl
+theorem family_survivor_cannot_require_rejecting_assignment :
+    family_survivor_cannot_require false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The surviving parent or another eligible person may apply for a living arrangements order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a. -/
+def family_survivor_apply (parentDies livesWithOrderInForce noDeathProvision applicantEligibleUnder65C : Bool) : Bool :=
+  (parentDies && livesWithOrderInForce && noDeathProvision && applicantEligibleUnder65C)
+theorem family_survivor_apply_satisfying_assignment :
+    family_survivor_apply true true true true = true := rfl
+theorem family_survivor_apply_depends_on_parentDies :
+    (family_survivor_apply false true true true = false) ∧
+      family_survivor_apply true true true true = true := by constructor <;> rfl
+theorem family_survivor_apply_depends_on_livesWithOrderInForce :
+    (family_survivor_apply true false true true = false) ∧
+      family_survivor_apply true true true true = true := by constructor <;> rfl
+theorem family_survivor_apply_depends_on_noDeathProvision :
+    (family_survivor_apply true true false true = false) ∧
+      family_survivor_apply true true true true = true := by constructor <;> rfl
+theorem family_survivor_apply_depends_on_applicantEligibleUnder65C :
+    (family_survivor_apply true true true false = false) ∧
+      family_survivor_apply true true true true = true := by constructor <;> rfl
+theorem family_survivor_apply_rejecting_assignment :
+    family_survivor_apply false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. In a subsection (3) application, a person with parental responsibility is entitled to be a party when the applicant has none.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a. -/
+def family_party_entitlement (applicantNoParentalResponsibility otherHasParentalResponsibility : Bool) : Bool :=
+  (applicantNoParentalResponsibility && otherHasParentalResponsibility)
+theorem family_party_entitlement_satisfying_assignment :
+    family_party_entitlement true true = true := rfl
+theorem family_party_entitlement_depends_on_applicantNoParentalResponsibility :
+    (family_party_entitlement false true = false) ∧
+      family_party_entitlement true true = true := by constructor <;> rfl
+theorem family_party_entitlement_depends_on_otherHasParentalResponsibility :
+    (family_party_entitlement true false = false) ∧
+      family_party_entitlement true true = true := by constructor <;> rfl
+theorem family_party_entitlement_rejecting_assignment :
+    family_party_entitlement false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -2337,5 +2556,137 @@ theorem family_counselling_exception_input_assignments_are_distinct : (booleanAs
 theorem family_counselling_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem family_counselling_exception_truth_table_true_count : booleanTrueCount family_counselling_exception_truth_table = 3 := by decide
 theorem family_counselling_exception_truth_table_false_count : booleanFalseCount family_counselling_exception_truth_table = 1 := by decide
+
+def family_nonrelative_lives_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proposedLivesOrder, noParentGrandparentOrRelativeLives, allPartiesConsent] =>
+        family_nonrelative_lives proposedLivesOrder noParentGrandparentOrRelativeLives allPartiesConsent
+    | _ => false)
+theorem family_nonrelative_lives_truth_table_row_count : family_nonrelative_lives_truth_table.length = 8 := by simp [family_nonrelative_lives_truth_table, booleanAssignments_length]
+theorem family_nonrelative_lives_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_nonrelative_lives_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_nonrelative_lives_truth_table_true_count : booleanTrueCount family_nonrelative_lives_truth_table = 1 := by decide
+theorem family_nonrelative_lives_truth_table_false_count : booleanFalseCount family_nonrelative_lives_truth_table = 7 := by decide
+
+def family_nonrelative_responsibility_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proposedResponsibilityOrder, noParentGrandparentOrRelativeResponsible, allPartiesConsent] =>
+        family_nonrelative_responsibility proposedResponsibilityOrder noParentGrandparentOrRelativeResponsible allPartiesConsent
+    | _ => false)
+theorem family_nonrelative_responsibility_truth_table_row_count : family_nonrelative_responsibility_truth_table.length = 8 := by simp [family_nonrelative_responsibility_truth_table, booleanAssignments_length]
+theorem family_nonrelative_responsibility_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_nonrelative_responsibility_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_nonrelative_responsibility_truth_table_true_count : booleanTrueCount family_nonrelative_responsibility_truth_table = 1 := by decide
+theorem family_nonrelative_responsibility_truth_table_false_count : booleanFalseCount family_nonrelative_responsibility_truth_table = 7 := by decide
+
+def family_nonrelative_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conferenceAttended, courtSatisfiedAppropriate] =>
+        family_nonrelative_gate conferenceAttended courtSatisfiedAppropriate
+    | _ => false)
+theorem family_nonrelative_gate_truth_table_row_count : family_nonrelative_gate_truth_table.length = 4 := by simp [family_nonrelative_gate_truth_table, booleanAssignments_length]
+theorem family_nonrelative_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_nonrelative_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_nonrelative_gate_truth_table_true_count : booleanTrueCount family_nonrelative_gate_truth_table = 3 := by decide
+theorem family_nonrelative_gate_truth_table_false_count : booleanFalseCount family_nonrelative_gate_truth_table = 1 := by decide
+
+def family_age_marriage_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ageEighteenOrOver, isOrHasBeenMarried, inDeFactoRelationship] =>
+        family_age_marriage_bar ageEighteenOrOver isOrHasBeenMarried inDeFactoRelationship
+    | _ => false)
+theorem family_age_marriage_bar_truth_table_row_count : family_age_marriage_bar_truth_table.length = 8 := by simp [family_age_marriage_bar_truth_table, booleanAssignments_length]
+theorem family_age_marriage_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_age_marriage_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_age_marriage_bar_truth_table_true_count : booleanTrueCount family_age_marriage_bar_truth_table = 7 := by decide
+theorem family_age_marriage_bar_truth_table_false_count : booleanFalseCount family_age_marriage_bar_truth_table = 1 := by decide
+
+def family_order_ceases_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [turnsEighteen, marries, entersDeFactoRelationship] =>
+        family_order_ceases turnsEighteen marries entersDeFactoRelationship
+    | _ => false)
+theorem family_order_ceases_truth_table_row_count : family_order_ceases_truth_table.length = 8 := by simp [family_order_ceases_truth_table, booleanAssignments_length]
+theorem family_order_ceases_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_order_ceases_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_order_ceases_truth_table_true_count : booleanTrueCount family_order_ceases_truth_table = 7 := by decide
+theorem family_order_ceases_truth_table_false_count : booleanFalseCount family_order_ceases_truth_table = 1 := by decide
+
+def family_de_facto_declaration_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [courtHasJurisdiction] =>
+        family_de_facto_declaration courtHasJurisdiction
+    | _ => false)
+theorem family_de_facto_declaration_truth_table_row_count : family_de_facto_declaration_truth_table.length = 2 := by simp [family_de_facto_declaration_truth_table, booleanAssignments_length]
+theorem family_de_facto_declaration_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_de_facto_declaration_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_de_facto_declaration_truth_table_true_count : booleanTrueCount family_de_facto_declaration_truth_table = 1 := by decide
+theorem family_de_facto_declaration_truth_table_false_count : booleanFalseCount family_de_facto_declaration_truth_table = 1 := by decide
+
+def family_declaration_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [declarationUnderThree] =>
+        family_declaration_scope declarationUnderThree
+    | _ => false)
+theorem family_declaration_scope_truth_table_row_count : family_declaration_scope_truth_table.length = 2 := by simp [family_declaration_scope_truth_table, booleanAssignments_length]
+theorem family_declaration_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_declaration_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_declaration_scope_truth_table_true_count : booleanTrueCount family_declaration_scope_truth_table = 1 := by decide
+theorem family_declaration_scope_truth_table_false_count : booleanFalseCount family_declaration_scope_truth_table = 1 := by decide
+
+def family_adoption_ceases_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [adopted, orderInForceImmediatelyBefore, prescribedAdoptingParent, leaveUnder60G] =>
+        family_adoption_ceases adopted orderInForceImmediatelyBefore prescribedAdoptingParent leaveUnder60G
+    | _ => false)
+theorem family_adoption_ceases_truth_table_row_count : family_adoption_ceases_truth_table.length = 16 := by simp [family_adoption_ceases_truth_table, booleanAssignments_length]
+theorem family_adoption_ceases_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_adoption_ceases_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_adoption_ceases_truth_table_true_count : booleanTrueCount family_adoption_ceases_truth_table = 3 := by decide
+theorem family_adoption_ceases_truth_table_false_count : booleanFalseCount family_adoption_ceases_truth_table = 13 := by decide
+
+def family_survivor_cannot_require_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parentDies, livesWithOrderInForce, noDeathProvision] =>
+        family_survivor_cannot_require parentDies livesWithOrderInForce noDeathProvision
+    | _ => false)
+theorem family_survivor_cannot_require_truth_table_row_count : family_survivor_cannot_require_truth_table.length = 8 := by simp [family_survivor_cannot_require_truth_table, booleanAssignments_length]
+theorem family_survivor_cannot_require_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_survivor_cannot_require_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_survivor_cannot_require_truth_table_true_count : booleanTrueCount family_survivor_cannot_require_truth_table = 1 := by decide
+theorem family_survivor_cannot_require_truth_table_false_count : booleanFalseCount family_survivor_cannot_require_truth_table = 7 := by decide
+
+def family_survivor_apply_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [parentDies, livesWithOrderInForce, noDeathProvision, applicantEligibleUnder65C] =>
+        family_survivor_apply parentDies livesWithOrderInForce noDeathProvision applicantEligibleUnder65C
+    | _ => false)
+theorem family_survivor_apply_truth_table_row_count : family_survivor_apply_truth_table.length = 16 := by simp [family_survivor_apply_truth_table, booleanAssignments_length]
+theorem family_survivor_apply_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_survivor_apply_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_survivor_apply_truth_table_true_count : booleanTrueCount family_survivor_apply_truth_table = 1 := by decide
+theorem family_survivor_apply_truth_table_false_count : booleanFalseCount family_survivor_apply_truth_table = 15 := by decide
+
+def family_party_entitlement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicantNoParentalResponsibility, otherHasParentalResponsibility] =>
+        family_party_entitlement applicantNoParentalResponsibility otherHasParentalResponsibility
+    | _ => false)
+theorem family_party_entitlement_truth_table_row_count : family_party_entitlement_truth_table.length = 4 := by simp [family_party_entitlement_truth_table, booleanAssignments_length]
+theorem family_party_entitlement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_party_entitlement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_party_entitlement_truth_table_true_count : booleanTrueCount family_party_entitlement_truth_table = 1 := by decide
+theorem family_party_entitlement_truth_table_false_count : booleanFalseCount family_party_entitlement_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

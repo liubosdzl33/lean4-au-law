@@ -2,21 +2,25 @@
 
 ## Current measured pace — 17 December 2026
 
-The [arrival control and retirement increment](ARRIVAL_RETIREMENT_CONTROLS.md)
-brings the ledger to 2,619 rules and 677 matched headings out of 21,601
-in the 16 pinned Commonwealth sources. That leaves 20,924 unmatched. A matched
-heading may still be partly modeled.
+The [approval and visa-limit increment](APPROVAL_AND_LIMITS.md) brings the
+ledger to 2,662 rules and 693 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,908 unmatched. A matched heading may
+still be partly modeled.
 
-Between 23:07 and 01:43 AEDT, matched headings rose from 535 to 600 in
-about 2.60 hours, or 25 per hour. At that observed pace, the remaining
-20,924 headings take about 35 days of uninterrupted first-pass matching.
-At 24–28 per hour the range is about 31–36 days. This extrapolates source-linked
-work recorded in commits and includes review activity. It does not measure
-autonomous legal verification or cover all Australian law. The worker's
-proposal throughput is separate. No national completion date is established.
-At eight productive hours per day, 35 continuous days would require about
-105 working days. The estimate excludes independent legal review and future
-sources, and may change as provisions become more complex.
+From 23:07 to 03:09 AEDT, committed snapshots rose from 535 to 677 matched
+headings in 4.03 hours, about 35 per hour. At that rate the remaining
+20,908 headings would take about 25 days of uninterrupted first-pass
+matching. The latest 86-minute interval, from 600 to 677, averaged about
+54 per hour and implies about 16 days. The earlier slower rate of 24–28
+per hour implies about 31–36 days. At eight productive hours per day,
+25 continuous days corresponds to about 75 working days.
+
+These are source-heading matching scenarios for the pinned corpus. They
+include review and testing activity, and do not establish complete
+semantics for each heading. National coverage, historical versions and
+independent legal review remain outside this estimate. There is no
+supportable completion date for all Australian law. See the scale
+scenarios below for the assumptions behind a broader workload estimate.
 
 ## Earlier measured pace
 

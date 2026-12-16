@@ -1,0 +1,100 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "87",
+  "provision_key": "v3:d27d692a556d726f9d1b870d89285f9ea21a1e005ef934d757c80c5b871e083b",
+  "provision_sha256": "934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "87": {
+      "start": 0,
+      "end": 755,
+      "sha256": "934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b"
+    },
+    "87(1)": {
+      "start": 52,
+      "end": 456,
+      "sha256": "3755f5e93f53cf3c3b4ebe02889717bc567794ee95750b0e80ae64a72f0c9fd7"
+    },
+    "87(2)": {
+      "start": 456,
+      "end": 755,
+      "sha256": "6575fb8829a8c60b94a6a402597a590050856c11d7e67698ac2f2327d28c68e4"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_limit_family",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appliedOnQualifyingFamilyGround",
+        "qualifyingSponsor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appliedOnQualifyingFamilyGround"
+          },
+          {
+            "var": "qualifyingSponsor"
+          }
+        ]
+      },
+      "review_note": "Section 86 does not prevent grants on the specified family grounds.",
+      "passage_ids": [
+        "87(1)"
+      ]
+    },
+    {
+      "id": "migration_limit_dependent_child",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hasSpouseOrPartner",
+        "underEighteen",
+        "ageEighteenToTwenty",
+        "financialAndPsychologicalSupport",
+        "physicalSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "hasSpouseOrPartner"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "underEighteen"
+              },
+              {
+                "and": [
+                  {
+                    "var": "ageEighteenToTwenty"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "financialAndPsychologicalSupport"
+                      },
+                      {
+                        "var": "physicalSupport"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The child must have no spouse or partner and meet the age and support requirements.",
+      "passage_ids": [
+        "87(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65J",
+  "provision_key": "v3:07a8b270aa56306a7a72ef0b524bd090b7cb6e43a4135cd14feb182234433c16",
+  "provision_sha256": "2f6bd22d77f5594da01df50c6213940cf8ca169fd793ba59d607570fa6aada56",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65J": {
+      "start": 0,
+      "end": 412,
+      "sha256": "2f6bd22d77f5594da01df50c6213940cf8ca169fd793ba59d607570fa6aada56"
+    },
+    "65J(2)": {
+      "start": 193,
+      "end": 412,
+      "sha256": "65878b7e594bdc58b02bc207891a53f62daa866d69ca9760e346600a89212321"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_adoption_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "adopted",
+        "orderInForceImmediatelyBefore",
+        "prescribedAdoptingParent",
+        "leaveUnder60G"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adopted"
+          },
+          {
+            "var": "orderInForceImmediatelyBefore"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "prescribedAdoptingParent"
+                },
+                {
+                  "not": {
+                    "var": "leaveUnder60G"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An order ceases on adoption unless the prescribed-parent and no-leave exception applies.",
+      "passage_ids": [
+        "65J(2)"
+      ]
+    }
+  ]
+}

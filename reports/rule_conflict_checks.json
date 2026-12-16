@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "bc84855b53f958974dd2a605cda1dc2d149c7b926818fad9c6cb4cd2dd3449f6",
+  "scenarios_sha256": "d88f75861686bf55d4df619a2e29f59ba0873c0a652082c68624be595192e0db",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -3975,6 +3975,346 @@
           "source_key": "migration-act-1958",
           "provision": "84B",
           "sha256": "48188f718007b0906cd267403eee46f7883a86f6b8fbe2de4fdf042b7d8c0ffd"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-receipt-contravention",
+      "interpretation": "Receipt prohibition requires a contravention by the giver.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_receipt_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "200D",
+          "sha256": "1dde046d4c7a7bd4450540344c53df6e87170502b13938ac4494aaf46f515290"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-approval-voting-difference",
+      "interpretation": "Section 200C approval can hold without the voting condition required for section 200B.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 7,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "disclosureCondition": true,
+          "meetingCondition": true,
+          "votingCondition": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_approval_200b",
+          "source_key": "corporations-act-2001",
+          "provision": "200E",
+          "sha256": "30279f6c6761d8739d115517afa504b4261d31144ddb192cc7d8d38fc8ee7bb1"
+        },
+        {
+          "id": "corp_approval_200c",
+          "source_key": "corporations-act-2001",
+          "provision": "200E",
+          "sha256": "acc5e22a730f53816b2c45c2577713b4165647f7b601f9fef70fc0f4d12394c7"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-approval-proxy",
+      "interpretation": "The directed proxy exception excludes votes on behalf of the retiree or an associate.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_approval_proxy_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "200E",
+          "sha256": "46fa3cbaba1a92591fd79a49608dcb206b83b798078b07bb956da9f6dafe21fc"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-exempt-pension-contract",
+      "interpretation": "A benefit covered by section 200F is disregarded in the section 200G aggregate.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 16,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "aggregateWithinApplicableCap": true,
+          "benefitCoveredBy200f": true,
+          "genuineContractDamages": false,
+          "preOfficeAgreementConsideration": true,
+          "retirementConnected": true
+        },
+        {
+          "aggregateWithinApplicableCap": true,
+          "benefitCoveredBy200f": true,
+          "genuineContractDamages": true,
+          "preOfficeAgreementConsideration": false,
+          "retirementConnected": true
+        },
+        {
+          "aggregateWithinApplicableCap": true,
+          "benefitCoveredBy200f": true,
+          "genuineContractDamages": true,
+          "preOfficeAgreementConsideration": true,
+          "retirementConnected": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_exempt_contract",
+          "source_key": "corporations-act-2001",
+          "provision": "200F",
+          "sha256": "637b8d7454ed69049b2af538e2cb502d9086a47857a3bf3df50d8e47892d3f27"
+        },
+        {
+          "id": "corp_pension_disregard_200f",
+          "source_key": "corporations-act-2001",
+          "provision": "200G",
+          "sha256": "bb85b8421e13c36073b4e1d612cc7c9d1097b93e620f256f383b27bce01fe77b"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-law-contract-only",
+      "interpretation": "A contract or trust breach alone does not meet the statutory-law exception.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_required_by_law",
+          "source_key": "corporations-act-2001",
+          "provision": "200H",
+          "sha256": "0e4a3c9c4952b46d81b048634a814d15b9ee1e6cbe4679930fe7f11c93e08059"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-trust-debt",
+      "interpretation": "An amount held on trust under section 200J is also a recoverable debt.",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "giverContravenes200B": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_receipt_debt",
+          "source_key": "corporations-act-2001",
+          "provision": "200J",
+          "sha256": "7263a636efd0061e1243c73e8b01596382e685467ec3d70a7d1b8c4255493ffa"
+        },
+        {
+          "id": "corp_receipt_trust",
+          "source_key": "corporations-act-2001",
+          "provision": "200J",
+          "sha256": "14789e8a871f4567fa715dc0e6455cbfabd4a9785a060bfe7d2db1925cb4a6e2"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-family-nonrelative-gate",
+      "interpretation": "A proposed order can trigger the special conditions while the conference or court satisfaction is absent.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "allPartiesConsent": true,
+          "conferenceAttended": false,
+          "courtSatisfiedAppropriate": false,
+          "noParentGrandparentOrRelativeLives": true,
+          "proposedLivesOrder": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_nonrelative_gate",
+          "source_key": "family-law-act-1975",
+          "provision": "65G",
+          "sha256": "95ccf7be990be9b78c722c0a44e0b7bf275306eb0705036bca0c8ca97dc138c8"
+        },
+        {
+          "id": "family_nonrelative_lives",
+          "source_key": "family-law-act-1975",
+          "provision": "65G",
+          "sha256": "eb996a1a30394f9974e081fe12a2d3c8e58a21067555fda52b9ec3872fc89e10"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-family-adoption-exception",
+      "interpretation": "Adoption by a prescribed adopting parent without section 60G leave preserves the order.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_adoption_ceases",
+          "source_key": "family-law-act-1975",
+          "provision": "65J",
+          "sha256": "48cab190d68ec3d8f800bed75b011afce080bfd83ff0d4f87de0995d3b54f1f3"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-limit-family-exception",
+      "interpretation": "A reached limit can coexist with the family exception to the grant bar.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "appliedOnQualifyingFamilyGround": true,
+          "determinationForYear": true,
+          "maximumReached": true,
+          "qualifyingSponsor": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_limit_bar",
+          "source_key": "migration-act-1958",
+          "provision": "86",
+          "sha256": "124e09c2387c765a4cbcf329824a62ee02e1e1cc38839f29b431b6952113c1b6"
+        },
+        {
+          "id": "migration_limit_family",
+          "source_key": "migration-act-1958",
+          "provision": "87",
+          "sha256": "d5c554e03880b0fb6b4418702fcee5bb2974e572fd94b2f8fe9fade8bc99aa5d"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-limit-health-exception",
+      "interpretation": "A reached limit can coexist with the exception for delayed health or character requirements.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 128,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "applied": true,
+          "determinationForYear": true,
+          "earlierYearBlocked": true,
+          "laterGrantBlocked": true,
+          "maximumReached": true,
+          "ministerRequestedHealthOrCharacterAfterBlock": true,
+          "ministerSatisfiedBeyondControl": true,
+          "previouslyUnableWhenUnblocked": true,
+          "satisfiedInLaterYear": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_limit_bar",
+          "source_key": "migration-act-1958",
+          "provision": "86",
+          "sha256": "124e09c2387c765a4cbcf329824a62ee02e1e1cc38839f29b431b6952113c1b6"
+        },
+        {
+          "id": "migration_limit_health_exception",
+          "source_key": "migration-act-1958",
+          "provision": "87A",
+          "sha256": "469c6aec79ccfa729ec5f5a1939a7a2bd4b7ae8973e7c2c520c3c17f48e17a5a"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-limit-processing",
+      "interpretation": "The grant bar leaves other application processing available.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "determinationForYear": true,
+          "maximumReached": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_limit_bar",
+          "source_key": "migration-act-1958",
+          "provision": "86",
+          "sha256": "124e09c2387c765a4cbcf329824a62ee02e1e1cc38839f29b431b6952113c1b6"
+        },
+        {
+          "id": "migration_limit_processing",
+          "source_key": "migration-act-1958",
+          "provision": "88",
+          "sha256": "3ef74b0705182a3953f9a76392b95ce5ed1c879ef40283d41cee07c8c065d2b8"
+        }
+      ]
+    },
+    {
+      "id": "approval-limits-limit-excluded-power",
+      "interpretation": "An excluded visa class cannot be subject to the power.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 12,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_limit_excluded",
+          "source_key": "migration-act-1958",
+          "provision": "85",
+          "sha256": "71e57acbc662297ff27e358cefbae30748a210046b94b59cb3a415eba0a1fb26"
+        },
+        {
+          "id": "migration_limit_power",
+          "source_key": "migration-act-1958",
+          "provision": "85",
+          "sha256": "932f87102b320ac8eb78d3c57032aa19b0a19f2773b3103f61af649d5f2005b1"
         }
       ]
     }

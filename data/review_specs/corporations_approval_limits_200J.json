@@ -1,0 +1,78 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200J",
+  "provision_key": "v3:ba454e47f3ce111036610ff9070d42193f43c4cdfb407b16a6b29d0037a46c66",
+  "provision_sha256": "fe6d6e292a5ae05d01faf7432225497002255212d937fa741e49db653bc1b65e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200J": {
+      "start": 0,
+      "end": 771,
+      "sha256": "fe6d6e292a5ae05d01faf7432225497002255212d937fa741e49db653bc1b65e"
+    },
+    "200J(1)": {
+      "start": 45,
+      "end": 375,
+      "sha256": "ca87142010f470e8a695dc94ebf471b6adc2d4af05e34c0a62e1807eee288747"
+    },
+    "200J(1A)": {
+      "start": 375,
+      "end": 543,
+      "sha256": "4ead5debf7ba0ac0c33e43e0d2b4a4f997e5515cd8e06f12fdb50cde59edbe1a"
+    },
+    "200J(2)": {
+      "start": 543,
+      "end": 771,
+      "sha256": "40fa3068a9a0f9b3835c236a5f9dd0a99c53719c37bdb5ccef4b433407fb524d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_receipt_trust",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "giverContravenes200B"
+      ],
+      "formula": {
+        "var": "giverContravenes200B"
+      },
+      "review_note": "The recipient holds the amount or money value on trust for the giver and must immediately repay it.",
+      "passage_ids": [
+        "200J(1)"
+      ]
+    },
+    {
+      "id": "corp_receipt_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "amountRepayableUnderOne"
+      ],
+      "formula": {
+        "var": "amountRepayableUnderOne"
+      },
+      "review_note": "The repayable amount is a debt recoverable in a competent court.",
+      "passage_ids": [
+        "200J(1A)"
+      ]
+    },
+    {
+      "id": "corp_receipt_whole",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "giverContravenes200B"
+      ],
+      "formula": {
+        "var": "giverContravenes200B"
+      },
+      "review_note": "The whole amount or value is covered even if a smaller benefit would not contravene section 200B.",
+      "passage_ids": [
+        "200J(2)"
+      ]
+    }
+  ]
+}

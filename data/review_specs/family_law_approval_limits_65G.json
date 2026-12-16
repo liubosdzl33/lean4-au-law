@@ -1,0 +1,110 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65G",
+  "provision_key": "v3:9e1c83391059a8475bff69e443d2b7da0d9ef4c732a4029ff473ed035af7b132",
+  "provision_sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65G": {
+      "start": 0,
+      "end": 1264,
+      "sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455"
+    },
+    "65G(1)": {
+      "start": 162,
+      "end": 495,
+      "sha256": "8793f6dead1cc7bcbba49a1f799aa72187502bb52a9a9a60b238547549c175b5"
+    },
+    "65G(1A)": {
+      "start": 495,
+      "end": 887,
+      "sha256": "5893687b07179317342144f17f5aadf81f0248b05cf846b25fceb2b1fb2ce7d8"
+    },
+    "65G(2)": {
+      "start": 887,
+      "end": 1264,
+      "sha256": "183e9c7cc1bd52e191b996ab8850b89d6aefdcbaa619719450659e6910dec95e"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_nonrelative_lives",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proposedLivesOrder",
+        "noParentGrandparentOrRelativeLives",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proposedLivesOrder"
+          },
+          {
+            "var": "noParentGrandparentOrRelativeLives"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "review_note": "The special conditions apply to a consent order about living arrangements outside the listed relatives.",
+      "passage_ids": [
+        "65G(1)"
+      ]
+    },
+    {
+      "id": "family_nonrelative_responsibility",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "proposedResponsibilityOrder",
+        "noParentGrandparentOrRelativeResponsible",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proposedResponsibilityOrder"
+          },
+          {
+            "var": "noParentGrandparentOrRelativeResponsible"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "review_note": "The special conditions also apply to consent allocation of responsibility outside the listed relatives.",
+      "passage_ids": [
+        "65G(1A)"
+      ]
+    },
+    {
+      "id": "family_nonrelative_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conferenceAttended",
+        "courtSatisfiedAppropriate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conferenceAttended"
+          },
+          {
+            "var": "courtSatisfiedAppropriate"
+          }
+        ]
+      },
+      "review_note": "Where the section applies, a conference or the court’s satisfaction of appropriate circumstances is required.",
+      "passage_ids": [
+        "65G(2)"
+      ]
+    }
+  ]
+}

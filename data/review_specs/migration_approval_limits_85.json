@@ -1,0 +1,80 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "85",
+  "provision_key": "v3:cff7875170a469ea3514307286d98e257b593663e2df06a6fb9a877b7e1053a2",
+  "provision_sha256": "988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "85": {
+      "start": 0,
+      "end": 418,
+      "sha256": "988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6"
+    },
+    "85(1)": {
+      "start": 18,
+      "end": 311,
+      "sha256": "46a429422117d9a60eedb5c764bf7843157cffcae442329045e7deadd54e532d"
+    },
+    "85(2)": {
+      "start": 311,
+      "end": 418,
+      "sha256": "86b4f4941901ba4eabffcb899a3838b844d0310ec4aa10681a17ec4207b6cbcc"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_limit_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedClasses",
+        "specifiedFinancialYear",
+        "excludedVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedClasses"
+          },
+          {
+            "var": "specifiedFinancialYear"
+          },
+          {
+            "not": {
+              "var": "excludedVisaClass"
+            }
+          }
+        ]
+      },
+      "review_note": "The Minister may determine a maximum by legislative instrument for specified classes and year, subject to subsection (2).",
+      "passage_ids": [
+        "85(1)"
+      ]
+    },
+    {
+      "id": "migration_limit_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "temporaryProtectionVisa",
+        "safeHavenEnterpriseVisa"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryProtectionVisa"
+          },
+          {
+            "var": "safeHavenEnterpriseVisa"
+          }
+        ]
+      },
+      "review_note": "Section 85(1) does not apply to these visas.",
+      "passage_ids": [
+        "85(2)"
+      ]
+    }
+  ]
+}

@@ -6657,6 +6657,454 @@
       },
       "expect": "overlap",
       "interpretation": "Repeat making is permitted while concurrent determinations for the same class are constrained."
+    },
+    {
+      "id": "approval-limits-receipt-contravention",
+      "variables": [
+        "coveredRecipient",
+        "givingContravenes200BorC"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_receipt_bar",
+          "inputs": {
+            "coveredRecipient": {
+              "var": "coveredRecipient"
+            },
+            "givingContravenes200BorC": {
+              "var": "givingContravenes200BorC"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "givingContravenes200BorC"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Receipt prohibition requires a contravention by the giver."
+    },
+    {
+      "id": "approval-limits-approval-voting-difference",
+      "variables": [
+        "disclosureCondition",
+        "meetingCondition",
+        "votingCondition"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_approval_200c",
+          "inputs": {
+            "meetingCondition": {
+              "var": "meetingCondition"
+            },
+            "disclosureCondition": {
+              "var": "disclosureCondition"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "corp_approval_200b",
+            "inputs": {
+              "meetingCondition": {
+                "var": "meetingCondition"
+              },
+              "disclosureCondition": {
+                "var": "disclosureCondition"
+              },
+              "votingCondition": {
+                "var": "votingCondition"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 200C approval can hold without the voting condition required for section 200B."
+    },
+    {
+      "id": "approval-limits-approval-proxy",
+      "variables": [
+        "onBehalfOfRetireeOrAssociate",
+        "writtenDirectedProxy"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_approval_proxy_exception",
+          "inputs": {
+            "writtenDirectedProxy": {
+              "var": "writtenDirectedProxy"
+            },
+            "onBehalfOfRetireeOrAssociate": {
+              "var": "onBehalfOfRetireeOrAssociate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "onBehalfOfRetireeOrAssociate"
+      },
+      "expect": "disjoint",
+      "interpretation": "The directed proxy exception excludes votes on behalf of the retiree or an associate."
+    },
+    {
+      "id": "approval-limits-exempt-pension-contract",
+      "variables": [
+        "aggregateWithinApplicableCap",
+        "benefitCoveredBy200f",
+        "genuineContractDamages",
+        "preOfficeAgreementConsideration",
+        "retirementConnected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_pension_disregard_200f",
+          "inputs": {
+            "benefitCoveredBy200f": {
+              "var": "benefitCoveredBy200f"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_exempt_contract",
+          "inputs": {
+            "retirementConnected": {
+              "var": "retirementConnected"
+            },
+            "genuineContractDamages": {
+              "var": "genuineContractDamages"
+            },
+            "preOfficeAgreementConsideration": {
+              "var": "preOfficeAgreementConsideration"
+            },
+            "aggregateWithinApplicableCap": {
+              "var": "aggregateWithinApplicableCap"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A benefit covered by section 200F is disregarded in the section 200G aggregate."
+    },
+    {
+      "id": "approval-limits-law-contract-only",
+      "variables": [
+        "breachOnlyContractOrTrust",
+        "failureWouldContraveneLaw"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_required_by_law",
+          "inputs": {
+            "failureWouldContraveneLaw": {
+              "var": "failureWouldContraveneLaw"
+            },
+            "breachOnlyContractOrTrust": {
+              "var": "breachOnlyContractOrTrust"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "breachOnlyContractOrTrust"
+      },
+      "expect": "disjoint",
+      "interpretation": "A contract or trust breach alone does not meet the statutory-law exception."
+    },
+    {
+      "id": "approval-limits-trust-debt",
+      "variables": [
+        "giverContravenes200B"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_receipt_trust",
+          "inputs": {
+            "giverContravenes200B": {
+              "var": "giverContravenes200B"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_receipt_debt",
+          "inputs": {
+            "amountRepayableUnderOne": {
+              "var": "giverContravenes200B"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An amount held on trust under section 200J is also a recoverable debt."
+    },
+    {
+      "id": "approval-limits-family-nonrelative-gate",
+      "variables": [
+        "allPartiesConsent",
+        "conferenceAttended",
+        "courtSatisfiedAppropriate",
+        "noParentGrandparentOrRelativeLives",
+        "proposedLivesOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_nonrelative_lives",
+          "inputs": {
+            "proposedLivesOrder": {
+              "var": "proposedLivesOrder"
+            },
+            "noParentGrandparentOrRelativeLives": {
+              "var": "noParentGrandparentOrRelativeLives"
+            },
+            "allPartiesConsent": {
+              "var": "allPartiesConsent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_nonrelative_gate",
+            "inputs": {
+              "conferenceAttended": {
+                "var": "conferenceAttended"
+              },
+              "courtSatisfiedAppropriate": {
+                "var": "courtSatisfiedAppropriate"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A proposed order can trigger the special conditions while the conference or court satisfaction is absent."
+    },
+    {
+      "id": "approval-limits-family-adoption-exception",
+      "variables": [
+        "adopted",
+        "leaveUnder60G",
+        "orderInForceImmediatelyBefore",
+        "prescribedAdoptingParent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_adoption_ceases",
+          "inputs": {
+            "adopted": {
+              "var": "adopted"
+            },
+            "orderInForceImmediatelyBefore": {
+              "var": "orderInForceImmediatelyBefore"
+            },
+            "prescribedAdoptingParent": {
+              "var": "prescribedAdoptingParent"
+            },
+            "leaveUnder60G": {
+              "var": "leaveUnder60G"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "prescribedAdoptingParent"
+          },
+          {
+            "not": {
+              "var": "leaveUnder60G"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Adoption by a prescribed adopting parent without section 60G leave preserves the order."
+    },
+    {
+      "id": "approval-limits-limit-family-exception",
+      "variables": [
+        "appliedOnQualifyingFamilyGround",
+        "determinationForYear",
+        "maximumReached",
+        "qualifyingSponsor"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_limit_bar",
+          "inputs": {
+            "determinationForYear": {
+              "var": "determinationForYear"
+            },
+            "maximumReached": {
+              "var": "maximumReached"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_limit_family",
+          "inputs": {
+            "appliedOnQualifyingFamilyGround": {
+              "var": "appliedOnQualifyingFamilyGround"
+            },
+            "qualifyingSponsor": {
+              "var": "qualifyingSponsor"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A reached limit can coexist with the family exception to the grant bar."
+    },
+    {
+      "id": "approval-limits-limit-health-exception",
+      "variables": [
+        "applied",
+        "determinationForYear",
+        "earlierYearBlocked",
+        "laterGrantBlocked",
+        "maximumReached",
+        "ministerRequestedHealthOrCharacterAfterBlock",
+        "ministerSatisfiedBeyondControl",
+        "previouslyUnableWhenUnblocked",
+        "satisfiedInLaterYear"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_limit_bar",
+          "inputs": {
+            "determinationForYear": {
+              "var": "determinationForYear"
+            },
+            "maximumReached": {
+              "var": "maximumReached"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_limit_health_exception",
+          "inputs": {
+            "applied": {
+              "var": "applied"
+            },
+            "earlierYearBlocked": {
+              "var": "earlierYearBlocked"
+            },
+            "ministerRequestedHealthOrCharacterAfterBlock": {
+              "var": "ministerRequestedHealthOrCharacterAfterBlock"
+            },
+            "satisfiedInLaterYear": {
+              "var": "satisfiedInLaterYear"
+            },
+            "laterGrantBlocked": {
+              "var": "laterGrantBlocked"
+            },
+            "previouslyUnableWhenUnblocked": {
+              "var": "previouslyUnableWhenUnblocked"
+            },
+            "ministerSatisfiedBeyondControl": {
+              "var": "ministerSatisfiedBeyondControl"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A reached limit can coexist with the exception for delayed health or character requirements."
+    },
+    {
+      "id": "approval-limits-limit-processing",
+      "variables": [
+        "determinationForYear",
+        "maximumReached"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_limit_bar",
+          "inputs": {
+            "determinationForYear": {
+              "var": "determinationForYear"
+            },
+            "maximumReached": {
+              "var": "maximumReached"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_limit_processing",
+          "inputs": {
+            "grantPreventedBy86": {
+              "var": "maximumReached"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The grant bar leaves other application processing available."
+    },
+    {
+      "id": "approval-limits-limit-excluded-power",
+      "variables": [
+        "safeHavenEnterpriseVisa",
+        "specifiedClasses",
+        "specifiedFinancialYear",
+        "temporaryProtectionVisa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_limit_power",
+          "inputs": {
+            "specifiedClasses": {
+              "var": "specifiedClasses"
+            },
+            "specifiedFinancialYear": {
+              "var": "specifiedFinancialYear"
+            },
+            "excludedVisaClass": {
+              "rule": {
+                "id": "migration_limit_excluded",
+                "inputs": {
+                  "temporaryProtectionVisa": {
+                    "var": "temporaryProtectionVisa"
+                  },
+                  "safeHavenEnterpriseVisa": {
+                    "var": "safeHavenEnterpriseVisa"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_limit_excluded",
+          "inputs": {
+            "temporaryProtectionVisa": {
+              "var": "temporaryProtectionVisa"
+            },
+            "safeHavenEnterpriseVisa": {
+              "var": "safeHavenEnterpriseVisa"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An excluded visa class cannot be subject to the power."
     }
   ]
 }

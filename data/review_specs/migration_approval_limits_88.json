@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "88",
+  "provision_key": "v3:f599227790b048481cf53ebc0b7ca7f32d8dea931fb60808d73e2d00d49f9be1",
+  "provision_sha256": "938794f5657648b95c5b7e59c8449f781c0b47823b541e0646c8f28baa0d48ab",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "88": {
+      "start": 0,
+      "end": 167,
+      "sha256": "938794f5657648b95c5b7e59c8449f781c0b47823b541e0646c8f28baa0d48ab"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_limit_processing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "grantPreventedBy86"
+      ],
+      "formula": {
+        "var": "grantPreventedBy86"
+      },
+      "review_note": "Section 86 does not prevent other actions related to the application.",
+      "passage_ids": [
+        "88"
+      ]
+    }
+  ]
+}

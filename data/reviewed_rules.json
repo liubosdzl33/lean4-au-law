@@ -96156,6 +96156,1193 @@
       "excerpt_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (3)"
+    },
+    {
+      "id": "corp_receipt_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified recipients must not receive a benefit whose giving contravenes section 200B or 200C.",
+      "boolean_inputs": [
+        "coveredRecipient",
+        "givingContravenes200BorC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredRecipient"
+          },
+          {
+            "var": "givingContravenes200BorC"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200D",
+      "provision_key": "v3:9ca63ebdef1ff6ac37c406729cf5791d1fd189d7c6a753b30d6984d9dd28742e",
+      "extractor_version": 5,
+      "excerpt_sha256": "70950e3f964863eae96bf1e83eed7944b4238d0a6269d68d8c408f507d39d748",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200D Contravention to receive benefit without member approval / subsection (1)"
+    },
+    {
+      "id": "corp_receipt_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200D",
+      "provision_key": "v3:9ca63ebdef1ff6ac37c406729cf5791d1fd189d7c6a753b30d6984d9dd28742e",
+      "extractor_version": 5,
+      "excerpt_sha256": "70950e3f964863eae96bf1e83eed7944b4238d0a6269d68d8c408f507d39d748",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200D Contravention to receive benefit without member approval / subsection (2)"
+    },
+    {
+      "id": "corp_approval_200b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 200B all three conditions must be met. Conditions are evaluated under the following subsections.",
+      "boolean_inputs": [
+        "meetingCondition",
+        "disclosureCondition",
+        "votingCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetingCondition"
+          },
+          {
+            "var": "disclosureCondition"
+          },
+          {
+            "var": "votingCondition"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (1)"
+    },
+    {
+      "id": "corp_approval_200c",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 200C the first two conditions apply.",
+      "boolean_inputs": [
+        "meetingCondition",
+        "disclosureCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetingCondition"
+          },
+          {
+            "var": "disclosureCondition"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (1A)"
+    },
+    {
+      "id": "corp_approval_meetings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company and any applicable listed corporation or qualifying holding company must approve at a general meeting.",
+      "boolean_inputs": [
+        "companyResolution",
+        "listedDomesticSubsidiary",
+        "listedCorporationResolution",
+        "qualifyingHoldingCompany",
+        "holdingCompanyResolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyResolution"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "listedDomesticSubsidiary"
+                }
+              },
+              {
+                "var": "listedCorporationResolution"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "qualifyingHoldingCompany"
+                }
+              },
+              {
+                "var": "holdingCompanyResolution"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (1B)"
+    },
+    {
+      "id": "corp_approval_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must disclose the amount or money value, or the calculation method and relevant likely factors when not ascertainable.",
+      "boolean_inputs": [
+        "detailsInOrWithNotice",
+        "amountOrValueKnown",
+        "amountOrValueDisclosed",
+        "calculationMethodDisclosed",
+        "likelyFactorsDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "detailsInOrWithNotice"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "amountOrValueKnown"
+                  },
+                  {
+                    "var": "amountOrValueDisclosed"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "amountOrValueKnown"
+                    }
+                  },
+                  {
+                    "var": "calculationMethodDisclosed"
+                  },
+                  {
+                    "var": "likelyFactorsDisclosed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (2)"
+    },
+    {
+      "id": "corp_approval_vote_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 200B the retiree and associates are excluded from voting, subject to subsections (2B) and (2C).",
+      "boolean_inputs": [
+        "voteByOrForRetireeOrAssociate"
+      ],
+      "formula": {
+        "var": "voteByOrForRetireeOrAssociate"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (2A)"
+    },
+    {
+      "id": "corp_approval_proxy_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written directed proxy not cast on behalf of the retiree or associate is permitted.",
+      "boolean_inputs": [
+        "writtenDirectedProxy",
+        "onBehalfOfRetireeOrAssociate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDirectedProxy"
+          },
+          {
+            "not": {
+              "var": "onBehalfOfRetireeOrAssociate"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (2B)"
+    },
+    {
+      "id": "corp_approval_vote_regulation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may disapply subsection (2A).",
+      "boolean_inputs": [
+        "prescribedCase"
+      ],
+      "formula": {
+        "var": "prescribedCase"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (2C)"
+    },
+    {
+      "id": "corp_approval_lesser",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A lesser benefit may be approved in place of the proposed benefit.",
+      "boolean_inputs": [
+        "otherBenefitGivenInstead",
+        "otherBenefitLowerValue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherBenefitGivenInstead"
+          },
+          {
+            "var": "otherBenefitLowerValue"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (3)"
+    },
+    {
+      "id": "corp_approval_duties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Member approval does not relieve directors of duties connected with giving the benefit.",
+      "boolean_inputs": [
+        "memberApproval",
+        "directorDutyConnected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberApproval"
+          },
+          {
+            "var": "directorDutyConnected"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members / subsection (4)"
+    },
+    {
+      "id": "corp_exempt_leave_court",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 200B(1) does not apply to the listed benefits.",
+      "boolean_inputs": [
+        "industrialLeavePayment",
+        "courtOrderedBenefit",
+        "prescribedCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "industrialLeavePayment"
+          },
+          {
+            "var": "courtOrderedBenefit"
+          },
+          {
+            "var": "prescribedCircumstances"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200F",
+      "provision_key": "v3:c31cd20896b7f872a4356203cf01aed83d5dcc502fc1334b553abfe8b6a33ecd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7c2de858c5a368386af2bb1d1a1f9234236283cf060a227246e6989749d3b5a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200F Exempt benefits and benefits given in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "corp_exempt_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contractual or damages exemption requires the aggregate value to be within the applicable salary cap.",
+      "boolean_inputs": [
+        "retirementConnected",
+        "genuineContractDamages",
+        "preOfficeAgreementConsideration",
+        "aggregateWithinApplicableCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retirementConnected"
+          },
+          {
+            "or": [
+              {
+                "var": "genuineContractDamages"
+              },
+              {
+                "var": "preOfficeAgreementConsideration"
+              }
+            ]
+          },
+          {
+            "var": "aggregateWithinApplicableCap"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200F",
+      "provision_key": "v3:c31cd20896b7f872a4356203cf01aed83d5dcc502fc1334b553abfe8b6a33ecd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7c2de858c5a368386af2bb1d1a1f9234236283cf060a227246e6989749d3b5a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200F Exempt benefits and benefits given in certain circumstances / subsection (2)"
+    },
+    {
+      "id": "corp_salary_cap_short",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special estimated annual base salary calculation applies for periods under one year.",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "var": "relevantPeriodUnderOneYear"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200F",
+      "provision_key": "v3:c31cd20896b7f872a4356203cf01aed83d5dcc502fc1334b553abfe8b6a33ecd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7c2de858c5a368386af2bb1d1a1f9234236283cf060a227246e6989749d3b5a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200F Exempt benefits and benefits given in certain circumstances / subsection (3)"
+    },
+    {
+      "id": "corp_salary_cap_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other periods use the applicable base salary or average calculation.",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "not": {
+          "var": "relevantPeriodUnderOneYear"
+        }
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200F",
+      "provision_key": "v3:c31cd20896b7f872a4356203cf01aed83d5dcc502fc1334b553abfe8b6a33ecd",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7c2de858c5a368386af2bb1d1a1f9234236283cf060a227246e6989749d3b5a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200F Exempt benefits and benefits given in certain circumstances / subsection (4)"
+    },
+    {
+      "id": "corp_pension_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The pension or lump sum exemption requires qualifying past services and the applicable aggregate cap.",
+      "boolean_inputs": [
+        "retirementPayment",
+        "qualifyingPastServices",
+        "aggregateWithinApplicableCap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retirementPayment"
+          },
+          {
+            "var": "qualifyingPastServices"
+          },
+          {
+            "var": "aggregateWithinApplicableCap"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200G",
+      "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200G Genuine payments of pension and lump sum / subsection (1)"
+    },
+    {
+      "id": "corp_pension_disregard_200f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Benefits covered by section 200F are disregarded in the aggregate.",
+      "boolean_inputs": [
+        "benefitCoveredBy200f"
+      ],
+      "formula": {
+        "var": "benefitCoveredBy200f"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200G",
+      "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200G Genuine payments of pension and lump sum / subsection (1)"
+    },
+    {
+      "id": "corp_pension_short",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The estimated annual salary calculation applies to periods under one year.",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "var": "relevantPeriodUnderOneYear"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200G",
+      "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200G Genuine payments of pension and lump sum / subsection (2)"
+    },
+    {
+      "id": "corp_pension_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applicable salary or average calculation applies for other periods.",
+      "boolean_inputs": [
+        "relevantPeriodUnderOneYear"
+      ],
+      "formula": {
+        "not": {
+          "var": "relevantPeriodUnderOneYear"
+        }
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200G",
+      "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200G Genuine payments of pension and lump sum / subsection (3)"
+    },
+    {
+      "id": "corp_pension_contribution_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the part attributable to the recipient or qualifying outside contributors.",
+      "boolean_inputs": [
+        "personContribution",
+        "qualifyingOutsideContribution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personContribution"
+          },
+          {
+            "var": "qualifyingOutsideContribution"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200G",
+      "provision_key": "v3:6597e012dcf33f52765d0a3632289827dd2d771118e8712684b913356f8cc534",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dd7a56bf6e374a6c0d67bfa41e55b7d93764080eebbd60eb28d4c0502d831f1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200G Genuine payments of pension and lump sum / subsection (4)"
+    },
+    {
+      "id": "corp_required_by_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 200B(1) does not apply where failure to give the benefit would contravene law, excluding breach of contract or trust.",
+      "boolean_inputs": [
+        "failureWouldContraveneLaw",
+        "breachOnlyContractOrTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureWouldContraveneLaw"
+          },
+          {
+            "not": {
+              "var": "breachOnlyContractOrTrust"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200H",
+      "provision_key": "v3:a3edf21bd400d00ce4619debe15c104892ebc56972a93eb3355b8c74f8b10bff",
+      "extractor_version": 5,
+      "excerpt_sha256": "b660599c80b7fb9ac10e1a383214773dda64efd247e7033124f2d87bd0fa1a8c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200H Benefits required by law"
+    },
+    {
+      "id": "corp_receipt_trust",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient holds the amount or money value on trust for the giver and must immediately repay it.",
+      "boolean_inputs": [
+        "giverContravenes200B"
+      ],
+      "formula": {
+        "var": "giverContravenes200B"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200J",
+      "provision_key": "v3:ba454e47f3ce111036610ff9070d42193f43c4cdfb407b16a6b29d0037a46c66",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe6d6e292a5ae05d01faf7432225497002255212d937fa741e49db653bc1b65e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200J Benefits to be held on trust and repaid / subsection (1)"
+    },
+    {
+      "id": "corp_receipt_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The repayable amount is a debt recoverable in a competent court.",
+      "boolean_inputs": [
+        "amountRepayableUnderOne"
+      ],
+      "formula": {
+        "var": "amountRepayableUnderOne"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200J",
+      "provision_key": "v3:ba454e47f3ce111036610ff9070d42193f43c4cdfb407b16a6b29d0037a46c66",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe6d6e292a5ae05d01faf7432225497002255212d937fa741e49db653bc1b65e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200J Benefits to be held on trust and repaid / subsection (1A)"
+    },
+    {
+      "id": "corp_receipt_whole",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The whole amount or value is covered even if a smaller benefit would not contravene section 200B.",
+      "boolean_inputs": [
+        "giverContravenes200B"
+      ],
+      "formula": {
+        "var": "giverContravenes200B"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200J",
+      "provision_key": "v3:ba454e47f3ce111036610ff9070d42193f43c4cdfb407b16a6b29d0037a46c66",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe6d6e292a5ae05d01faf7432225497002255212d937fa741e49db653bc1b65e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200J Benefits to be held on trust and repaid / subsection (2)"
+    },
+    {
+      "id": "family_nonrelative_lives",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special conditions apply to a consent order about living arrangements outside the listed relatives.",
+      "boolean_inputs": [
+        "proposedLivesOrder",
+        "noParentGrandparentOrRelativeLives",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proposedLivesOrder"
+          },
+          {
+            "var": "noParentGrandparentOrRelativeLives"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65G",
+      "provision_key": "v3:9e1c83391059a8475bff69e443d2b7da0d9ef4c732a4029ff473ed035af7b132",
+      "extractor_version": 5,
+      "excerpt_sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (1)"
+    },
+    {
+      "id": "family_nonrelative_responsibility",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special conditions also apply to consent allocation of responsibility outside the listed relatives.",
+      "boolean_inputs": [
+        "proposedResponsibilityOrder",
+        "noParentGrandparentOrRelativeResponsible",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proposedResponsibilityOrder"
+          },
+          {
+            "var": "noParentGrandparentOrRelativeResponsible"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65G",
+      "provision_key": "v3:9e1c83391059a8475bff69e443d2b7da0d9ef4c732a4029ff473ed035af7b132",
+      "extractor_version": 5,
+      "excerpt_sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (1A)"
+    },
+    {
+      "id": "family_nonrelative_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the section applies, a conference or the court’s satisfaction of appropriate circumstances is required.",
+      "boolean_inputs": [
+        "conferenceAttended",
+        "courtSatisfiedAppropriate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conferenceAttended"
+          },
+          {
+            "var": "courtSatisfiedAppropriate"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65G",
+      "provision_key": "v3:9e1c83391059a8475bff69e443d2b7da0d9ef4c732a4029ff473ed035af7b132",
+      "extractor_version": 5,
+      "excerpt_sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent / subsection (2)"
+    },
+    {
+      "id": "family_age_marriage_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order must not be made for a child meeting any listed condition.",
+      "boolean_inputs": [
+        "ageEighteenOrOver",
+        "isOrHasBeenMarried",
+        "inDeFactoRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ageEighteenOrOver"
+          },
+          {
+            "var": "isOrHasBeenMarried"
+          },
+          {
+            "var": "inDeFactoRelationship"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65H",
+      "provision_key": "v3:c7e0612e5cef5a6d9e82faa8b42150244a7190d666a5545506d8ec46f5fb6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (1)"
+    },
+    {
+      "id": "family_order_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An existing parenting order ceases on any listed event.",
+      "boolean_inputs": [
+        "turnsEighteen",
+        "marries",
+        "entersDeFactoRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "turnsEighteen"
+          },
+          {
+            "var": "marries"
+          },
+          {
+            "var": "entersDeFactoRelationship"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65H",
+      "provision_key": "v3:c7e0612e5cef5a6d9e82faa8b42150244a7190d666a5545506d8ec46f5fb6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (2)"
+    },
+    {
+      "id": "family_de_facto_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may declare a current or past de facto relationship.",
+      "boolean_inputs": [
+        "courtHasJurisdiction"
+      ],
+      "formula": {
+        "var": "courtHasJurisdiction"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65H",
+      "provision_key": "v3:c7e0612e5cef5a6d9e82faa8b42150244a7190d666a5545506d8ec46f5fb6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (3)"
+    },
+    {
+      "id": "family_declaration_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The declaration has effect for this Act only.",
+      "boolean_inputs": [
+        "declarationUnderThree"
+      ],
+      "formula": {
+        "var": "declarationUnderThree"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65H",
+      "provision_key": "v3:c7e0612e5cef5a6d9e82faa8b42150244a7190d666a5545506d8ec46f5fb6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "488cb9c008a384f781743636ec32f1c1588ee30e81d25de190dd1f69d33e7ed1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65H Children who are 18 or over or who have married or entered de facto relationships / subsection (4)"
+    },
+    {
+      "id": "family_adoption_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order ceases on adoption unless the prescribed-parent and no-leave exception applies.",
+      "boolean_inputs": [
+        "adopted",
+        "orderInForceImmediatelyBefore",
+        "prescribedAdoptingParent",
+        "leaveUnder60G"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adopted"
+          },
+          {
+            "var": "orderInForceImmediatelyBefore"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "prescribedAdoptingParent"
+                },
+                {
+                  "not": {
+                    "var": "leaveUnder60G"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65J",
+      "provision_key": "v3:07a8b270aa56306a7a72ef0b524bd090b7cb6e43a4135cd14feb182234433c16",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f6bd22d77f5594da01df50c6213940cf8ca169fd793ba59d607570fa6aada56",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65J Effect of adoption on parenting order / subsection (2)"
+    },
+    {
+      "id": "family_survivor_cannot_require",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The surviving parent cannot require the child to live with them in the specified circumstances.",
+      "boolean_inputs": [
+        "parentDies",
+        "livesWithOrderInForce",
+        "noDeathProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDies"
+          },
+          {
+            "var": "livesWithOrderInForce"
+          },
+          {
+            "var": "noDeathProvision"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65K",
+      "provision_key": "v3:391168d72db769736e690c3d24ca841c0a7ef20665abbfa12122588f464d13b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (2)"
+    },
+    {
+      "id": "family_survivor_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The surviving parent or another eligible person may apply for a living arrangements order.",
+      "boolean_inputs": [
+        "parentDies",
+        "livesWithOrderInForce",
+        "noDeathProvision",
+        "applicantEligibleUnder65C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDies"
+          },
+          {
+            "var": "livesWithOrderInForce"
+          },
+          {
+            "var": "noDeathProvision"
+          },
+          {
+            "var": "applicantEligibleUnder65C"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65K",
+      "provision_key": "v3:391168d72db769736e690c3d24ca841c0a7ef20665abbfa12122588f464d13b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (3)"
+    },
+    {
+      "id": "family_party_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a subsection (3) application, a person with parental responsibility is entitled to be a party when the applicant has none.",
+      "boolean_inputs": [
+        "applicantNoParentalResponsibility",
+        "otherHasParentalResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantNoParentalResponsibility"
+          },
+          {
+            "var": "otherHasParentalResponsibility"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65K",
+      "provision_key": "v3:391168d72db769736e690c3d24ca841c0a7ef20665abbfa12122588f464d13b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "658202ccc2485eacc326422c9c569959da0ed6a0f76ef0d6cbed0319a6a7bd2a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65K What happens when parenting order that deals with whom a child lives with does not make provision in relation to death of parent with whom child lives / subsection (4)"
+    },
+    {
+      "id": "migration_limit_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may determine a maximum by legislative instrument for specified classes and year, subject to subsection (2).",
+      "boolean_inputs": [
+        "specifiedClasses",
+        "specifiedFinancialYear",
+        "excludedVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedClasses"
+          },
+          {
+            "var": "specifiedFinancialYear"
+          },
+          {
+            "not": {
+              "var": "excludedVisaClass"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "85",
+      "provision_key": "v3:cff7875170a469ea3514307286d98e257b593663e2df06a6fb9a877b7e1053a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 85 Limit on visas / subsection (1)"
+    },
+    {
+      "id": "migration_limit_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 85(1) does not apply to these visas.",
+      "boolean_inputs": [
+        "temporaryProtectionVisa",
+        "safeHavenEnterpriseVisa"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryProtectionVisa"
+          },
+          {
+            "var": "safeHavenEnterpriseVisa"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "85",
+      "provision_key": "v3:cff7875170a469ea3514307286d98e257b593663e2df06a6fb9a877b7e1053a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 85 Limit on visas / subsection (2)"
+    },
+    {
+      "id": "migration_limit_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Once the specified maximum is reached, no further visas of the class may be granted in that year.",
+      "boolean_inputs": [
+        "determinationForYear",
+        "maximumReached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationForYear"
+          },
+          {
+            "var": "maximumReached"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "86",
+      "provision_key": "v3:da2ca46fcf8640ac92f4faad187a859a548d37a8f62969772d14094c1984de5f",
+      "extractor_version": 5,
+      "excerpt_sha256": "472a3dc5050db86589b7ca130058b4820ea9dac66b5e939e5fd7177000eac67a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 86 Effect of limit"
+    },
+    {
+      "id": "migration_limit_family",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 86 does not prevent grants on the specified family grounds.",
+      "boolean_inputs": [
+        "appliedOnQualifyingFamilyGround",
+        "qualifyingSponsor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appliedOnQualifyingFamilyGround"
+          },
+          {
+            "var": "qualifyingSponsor"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "87",
+      "provision_key": "v3:d27d692a556d726f9d1b870d89285f9ea21a1e005ef934d757c80c5b871e083b",
+      "extractor_version": 5,
+      "excerpt_sha256": "934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87 Limit does not prevent visas for certain persons / subsection (1)"
+    },
+    {
+      "id": "migration_limit_dependent_child",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child must have no spouse or partner and meet the age and support requirements.",
+      "boolean_inputs": [
+        "hasSpouseOrPartner",
+        "underEighteen",
+        "ageEighteenToTwenty",
+        "financialAndPsychologicalSupport",
+        "physicalSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "hasSpouseOrPartner"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "underEighteen"
+              },
+              {
+                "and": [
+                  {
+                    "var": "ageEighteenToTwenty"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "financialAndPsychologicalSupport"
+                      },
+                      {
+                        "var": "physicalSupport"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "87",
+      "provision_key": "v3:d27d692a556d726f9d1b870d89285f9ea21a1e005ef934d757c80c5b871e083b",
+      "extractor_version": 5,
+      "excerpt_sha256": "934280e000b489c4d013a7cda60c0fb443cfb2f94d5362a85a3cf231d2eaac4b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87 Limit does not prevent visas for certain persons / subsection (2)"
+    },
+    {
+      "id": "migration_limit_health_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 86 does not prevent grant if all specified timing, request and beyond-control conditions hold.",
+      "boolean_inputs": [
+        "applied",
+        "earlierYearBlocked",
+        "ministerRequestedHealthOrCharacterAfterBlock",
+        "satisfiedInLaterYear",
+        "laterGrantBlocked",
+        "previouslyUnableWhenUnblocked",
+        "ministerSatisfiedBeyondControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applied"
+          },
+          {
+            "var": "earlierYearBlocked"
+          },
+          {
+            "var": "ministerRequestedHealthOrCharacterAfterBlock"
+          },
+          {
+            "var": "satisfiedInLaterYear"
+          },
+          {
+            "var": "laterGrantBlocked"
+          },
+          {
+            "var": "previouslyUnableWhenUnblocked"
+          },
+          {
+            "var": "ministerSatisfiedBeyondControl"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "87A",
+      "provision_key": "v3:b8beb638502bb33169425cff56c020bc5755ed555ec491cd9eab7c5784d0299b",
+      "extractor_version": 5,
+      "excerpt_sha256": "51fe833b22f5fd1e38c96d72e36647c96fcf70e2dab5026e958401f8cbaefebf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 87A Limit does not prevent the grant of visas to certain people who are unable to meet health or character requirements before the limit applies because of circumstances beyond their control"
+    },
+    {
+      "id": "migration_limit_processing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 86 does not prevent other actions related to the application.",
+      "boolean_inputs": [
+        "grantPreventedBy86"
+      ],
+      "formula": {
+        "var": "grantPreventedBy86"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "88",
+      "provision_key": "v3:f599227790b048481cf53ebc0b7ca7f32d8dea931fb60808d73e2d00d49f9be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "938794f5657648b95c5b7e59c8449f781c0b47823b541e0646c8f28baa0d48ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 88 Limit does not affect processing of applications"
+    },
+    {
+      "id": "migration_limit_no_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The absence of grant or refusal for a covered class does not mean the Minister has failed to decide.",
+      "boolean_inputs": [
+        "noGrantOrRefusal",
+        "determinationApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noGrantOrRefusal"
+          },
+          {
+            "var": "determinationApplies"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "89",
+      "provision_key": "v3:82c33017241ffcf06032f688ae137883c78e160e84c9826a2c58b50255eb7648",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5f84c6b2923e8551554f8a6655374bc1090dca805d3a4aa448bf2df4bbcd14e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 89 Determination of limit not to mean failure to decide"
     }
   ]
 }

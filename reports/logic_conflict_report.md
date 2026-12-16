@@ -5,6 +5,14 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Approval, adoption and visa limits
+
+The [new models](../docs/APPROVAL_AND_LIMITS.md) add twelve configured
+interaction scenarios. They check approval and proxy exceptions, adoption
+and order cessation, and the visa limit with family and health exceptions.
+The grant bar can coexist with continued processing. These are checks of
+selected modeled conditions and do not establish a contradiction in law.
+
 ## Arrival control, retirement benefits and parenting duties
 
 The [new models](../docs/ARRIVAL_RETIREMENT_CONTROLS.md) add thirteen

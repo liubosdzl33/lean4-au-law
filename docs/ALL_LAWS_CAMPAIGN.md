@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 11:15 AEDT
+## Live status: 16 December 2026, runtime and validation check at 11:59 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,43 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 11:59 AEDT, section 47B added 16 source-reviewed formulas over 288 Boolean
+assignments. Resident Qwen3 8B processed the complete 4,786-character source
+excerpt from the verified local cache with 1,406 prompt and 153 generated
+tokens in 2.014 seconds; Ollama reported 0.136 seconds of model-load time.
+Cached-token counts were unavailable. The proposal summarized the request and
+funding cap, but missed the staged decision paths, separate more-time notices,
+deemed decision, support-group exclusions, copy duty, and determination
+details. Source review encoded those conditions and added a numeric funding-cap
+check. The ledger now contains 895 source-reviewed rule records across 259
+title-section pairs. The 38-job Lean build passed; the axiom audit checked
+9,908 public declarations. The bounded Commonwealth logic inventory contains
+856 predicates over 96,176 assignments: 855 Lean tables check 63,408 rows,
+and the Migration Act section 46 table's 32,768 rows remain Python-enumerated.
+All predicates have satisfying and rejecting assignments; no contradiction
+was found in the selected witness examples. The whole corpus is not covered.
+Qwen3 remains at 100% GPU placement; the RTX 3080 sample showed 0% utilization
+and 7,506 MiB of 10,240 MiB in use. The queue service was active, scanning its
+25 pinned jobs.
+
+At 11:40 AEDT, sections 47 and 47A added 27 source-reviewed formulas over
+1,392 Boolean assignments. Resident Qwen3 8B processed both complete excerpts
+sequentially: section 47 used 548 prompt and 133 generated tokens in 1.492
+seconds; section 47A used 3,276 prompt and 165 generated tokens in 2.540
+seconds. The combined run took 4.032 seconds; cached-token counts were
+unavailable. The section 47A draft retained the high-level variation gateway
+but missed the detailed framework-specific routes and decision duties. Source
+review encoded those routes and the connection between participant goal
+updates under section 47 and the CEO's separate section 47A power. Source and
+full-provision hashes regenerated all 879 reviewed records across 258
+title-section pairs. The 38-job build passed, and the axiom audit checked
+9,737 public declarations. At that snapshot, the bounded Commonwealth inventory
+contained 840 predicates over 95,888 assignments: 839 Lean tables check 63,120 rows,
+and the Migration Act section 46 table's 32,768 rows remain Python-enumerated.
+A fresh runtime sample showed Qwen3 at 100% GPU placement and 0% GPU
+utilization, with 7,504 MiB in use; the queue remained active, scanning its 25
+existing pinned jobs while waiting for more manifests.
 
 A local snapshot at 10:45 AEDT on 16 December 2026 found the proposal
 service active with zero restarts. Qwen3 8B remained resident on the RTX 3080

@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot after NDIS Act sections 46A and 46B
+**Prepared:** 16 December 2026; current snapshot after NDIS Act section 47B
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 852 source-reviewed
-Commonwealth rule records across 256 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 895 source-reviewed
+Commonwealth rule records across 259 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 813 predicates, Lean's kernel checks 812 exhaustive truth tables over
-61,728 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 856 predicates, Lean's kernel checks 855 exhaustive truth tables over
+63,408 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 94,496 assignments. Each predicate has at least one
+Together the tables cover 96,176 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -94,10 +94,16 @@ section 46B's account bar, discretionary exception conditions, and composed
 bar after the exception. The two Qwen3 8B proposals used 870 prompt and 305
 generated tokens in 3.212 seconds total; source review made the Chapter 7
 qualification explicit and distinguished permission from obligation. Local
-source and full-provision hashes regenerated all 852 records; the 38-job build
-passed and the axiom audit checked 9,439 public theorem declarations. This is
-an individual-rule sanity
-check plus selected compatibility witnesses. The section 42 witness shows
+Sections 47 and 47A add 27 formulas over 1,392 assignments. Their complete
+Qwen3 8B proposals used 3,824 prompt and 298 generated tokens in 4.032 seconds.
+The draft summarized the section 47A gateway but omitted framework-specific
+routes, funding constraints, required considerations, and decision timelines;
+source review restored those routes. A Lean witness checks that section 47's
+participant-driven goals update remains available while section 47A's CEO
+variation gateway excludes the goals statement. Local source and full-provision
+hashes regenerated all 879 records; the 38-job build passed and the axiom
+audit checked 9,737 public theorem declarations. This is an individual-rule
+sanity check plus selected compatibility witnesses. The section 42 witness shows
 that managing Agency funding can coexist with specifying the Agency as manager
 for the plan. The section 43 witnesses check that an Agency request and its
 effect can coexist with section 42's management definition, and that a missing
@@ -107,7 +113,21 @@ plan remaining in effect. These do not prove pairwise consistency across all
 encoded provisions or find conflicts in laws that remain unmodeled.
 No proven logic conflict emerged from the individual predicates and selected
 witness combinations examined; an exhaustive cross-provision conflict search
-remains open.
+remains open. The section 47/47A witnesses add a selected compatibility check;
+they do not establish consistency of all NDIS variation rules or their
+cross-referenced criteria.
+
+Section 47B adds sixteen formulas over 288 assignments for the reduced-funding
+request route, high-support class definition, separate decision deadlines and
+notices, deemed-decision default, included and excluded support groups,
+aggregate funding cap, copy duty, and Ministerial determination scope. The
+complete Qwen3 8B proposal used 1,406 prompt and 153 generated tokens in 2.014
+seconds; source review corrected missing decision paths and detailed
+conditions. A Lean numerical witness accepts a total increase equal to the
+300-unit funding gap and rejects one unit above it. Source hashes regenerated
+all 895 records; the build passed in 38 jobs and the axiom audit checked 9,908
+public declarations. These selected-rule examples do not constitute an
+exhaustive cross-provision search.
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel
@@ -447,17 +467,15 @@ across Australian law or a proof that the models capture every legal condition.
 
 ## Checks performed
 
-After adding Evidence Act 1995 section 4 and sections 135-197 where extracted, including the reviewed
-subsection scopes documented below, Social Security Act 1991 sections 95, 96,
-98, and 103, and Criminal Code Act 1995 sections 5.5, 6.1-6.2, 7.1, 8.1-8.5, and
-9.1-9.5, 10.1-10.5, 11.1-11.5, 12.1-12.6, 13.1-13.6, 14.1, 15.1-15.4,
-16.1-16.4, 70.1-70.6, and 71.2-71.17, the
-`LeanAuLaw` target built successfully in 38 jobs, and the axiom audit checked
-5,766 public theorem declarations. Both pinned Western Australian official PDFs
-matched their recorded byte counts and SHA-256 digests. The audit found no
-`sorry`, `native_decide`, or unapproved project axiom dependencies. These checks establish that Lean accepts
-the encoded claims; they do not establish that every source provision has been
-translated completely.
+After adding NDIS Act sections 47 through 47B, the source and full-provision hash
+generator regenerated all 895 reviewed records. The `LeanAuLaw` target built
+successfully in 38 jobs, and the axiom audit checked 9,908 public theorem
+declarations. The current Boolean inventory covers 856 predicates and 96,176
+assignments; 855 tables are kernel-checked in Lean over 63,408 rows, while the 15-input
+Migration Act section 46 table is exhaustively enumerated in Python. The audit
+found no `sorry`, `native_decide`, or unapproved project axiom dependencies.
+These checks establish properties of the encoded claims; they do not establish
+complete source coverage or legal fidelity.
 
 1. **Governor-General Act 1974, sections 3 and 5.** Section 3 records an
    annual salary of AUD 709,017 payable from the Consolidated Revenue Fund.
@@ -1377,6 +1395,49 @@ theorems are Lean-checked.
 | NDIS Act section 46B(1) garnishee-order bar | 4 | 1 | 3 |
 | NDIS Act section 46B(2) discretionary exception conditions | 32 | 1 | 31 |
 | NDIS Act section 46B(1) bar after subsection (2) exception | 8 | 1 | 7 |
+| NDIS Act section 47(1) participant changed-goals submission route | 4 | 1 | 3 |
+| NDIS Act section 47(2) automatic plan inclusion | 8 | 7 | 1 |
+| NDIS Act section 47(3) seven-day plan-copy duty | 4 | 3 | 1 |
+| NDIS Act section 47A(1) CEO variation gateway | 32 | 3 | 29 |
+| NDIS Act section 47A(1) prepare variation with participant | 4 | 3 | 1 |
+| NDIS Act section 47A(1AB)(a)-(f),(i) new-budget routes | 128 | 127 | 1 |
+| NDIS Act section 47A(1AB)(g)-(h),(j) gated new-budget routes | 128 | 127 | 1 |
+| NDIS Act section 47A(1AB) combined budget routes | 4 | 3 | 1 |
+| NDIS Act section 47A(1AA) new-framework variation classes | 32 | 31 | 1 |
+| NDIS Act section 47A(1A)(d) qualifying old-plan variation | 32 | 15 | 17 |
+| NDIS Act section 47A(1A)(ac) no total-funding increase | 4 | 3 | 1 |
+| NDIS Act section 47A(1A) old-framework variation classes | 512 | 511 | 1 |
+| NDIS Act section 47A(1)(a)(i) framework-specific route | 16 | 7 | 9 |
+| NDIS Act section 47A(1B)(aa) default total-amount change | 4 | 1 | 3 |
+| NDIS Act section 47A(1B)(a) old-plan section 33 compliance | 4 | 3 | 1 |
+| NDIS Act section 47A(1B)(b) old-plan total amount only under (1A)(d) | 4 | 3 | 1 |
+| NDIS Act section 47A(1C) Rules can narrow variation kinds | 8 | 7 | 1 |
+| NDIS Act section 47A(2) participant/CEO initiation routes | 4 | 3 | 1 |
+| NDIS Act section 47A(2A) new-framework considerations | 128 | 65 | 63 |
+| NDIS Act section 47A(3) old-framework considerations | 256 | 129 | 127 |
+| NDIS Act section 47A(4) 21-day request responses | 32 | 23 | 9 |
+| NDIS Act section 47A(5) default decision not to vary | 4 | 3 | 1 |
+| NDIS Act section 47A(6) Rules-specified matters duty | 8 | 7 | 1 |
+| NDIS Act section 47A(8) decision after more-time notice | 16 | 12 | 4 |
+| NDIS Act section 47A(9) requested variation may differ | 8 | 1 | 7 |
+| NDIS Act section 47A(10) effective-date floor | 4 | 3 | 1 |
+| NDIS Act section 47A(11) seven-day plan-copy duty | 4 | 3 | 1 |
+| NDIS Act section 47B(1) reduced-funding high-support request route | 8 | 1 | 7 |
+| NDIS Act section 47B(2) high-support class-membership equivalence | 4 | 2 | 2 |
+| NDIS Act section 47B(1) approved-form compliance | 4 | 3 | 1 |
+| NDIS Act section 47B(3) 90-day request deadline or written extension | 16 | 9 | 7 |
+| NDIS Act section 47B(1),(3) valid request route | 8 | 1 | 7 |
+| NDIS Act section 47B(4) initial high-support decision within 21 days | 16 | 11 | 5 |
+| NDIS Act section 47B(5) variation decision, regard, or more-time notice | 128 | 89 | 39 |
+| NDIS Act section 47B(6) deemed decision not to vary | 4 | 3 | 1 |
+| NDIS Act section 47B(7) decision after more-time notice | 4 | 3 | 1 |
+| NDIS Act section 47B(9) covered and excluded support groups | 32 | 7 | 25 |
+| NDIS Act section 47B(8) discretionary funding-increase route and cap input | 16 | 1 | 15 |
+| NDIS Act section 47B(10) variation differs from request | 8 | 1 | 7 |
+| NDIS Act section 47B(11) seven-day varied-plan copy | 4 | 3 | 1 |
+| NDIS Act section 47B(12) Ministerial instrument scope | 16 | 7 | 9 |
+| NDIS Act section 47B(12)(b) decision-determination categories | 16 | 15 | 1 |
+| NDIS Act section 47B(13) high-support class reference basis | 4 | 3 | 1 |
 | NDIS Supports Rules section 5.1 exclusion predicate | 16 | 15 | 1 |
 | Corporations Act section 1041H scope | 32 | 1 | 31 |
 | Corporations Act section 530(a) liquidator authority | 8 | 1 | 7 |
@@ -2116,7 +2177,7 @@ The Western Australia source cache can be re-verified with
 `python3 tools/verify_western_australia_source.py`; source metadata, byte counts,
 and SHA-256 values are in `data/manifest_western_australia.json`. For a fully
 offline regeneration from already reviewed records, run
-`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 523
+`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 879
 records' stored full-provision digests without verifying current source bytes.
 To re-check source and provision hashes offline, set `LEAN_AU_LAW_SOURCE_DIR` to the local folder of
 hash-pinned documents and omit `--offline`; without that variable, the default
@@ -2125,8 +2186,9 @@ generator fetches from the Register. Then run
 the funding consistency theorem, the Family Law section 60I proof, generated
 scope proofs for sections 6-5, 6-10, 6-15, 8-1, 8-10, 25-10, and section
 530(a)-(b), NDIS screen
-compatibility checks, Migration Act sections 36, 36A, and 46-48 rules, the
-section 46-to-47 bridge, the Criminal Code sections 4.1, 5.1, and 5.2 rules,
+compatibility checks, NDIS sections 47 and 47A witnesses, Migration Act
+sections 36, 36A, and 46-48 rules, the section 46-to-47 bridge, the Criminal
+Code sections 4.1, 5.1, and 5.2 rules,
 the Social Security Act sections 95, 96, 98, and 103 screens and the section
 95/98 compatibility witness, Evidence Act section 4, Dictionary sections 4-11,
 and sections 135-197 where headings were extracted, including

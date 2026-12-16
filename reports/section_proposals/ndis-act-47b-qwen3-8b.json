@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T00:48:09.283638+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 4,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": false,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 10000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "47B",
+      "title": "Variation of participant’s plan when determination under section 34A takes effect",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611",
+      "excerpt_chars": 4786,
+      "source_section_chars": 4786,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:6c095e29beaa2ec22ffa685f6895bc1e930dd3e3d2cd75b43708d4d8dabef1c3",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2013.67,
+      "load_duration_ns": 136025303,
+      "total_duration_ns": 2013039353,
+      "prompt_tokens": 1406,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 287265000,
+      "generated_tokens": 153,
+      "eval_duration_ns": 1402304000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 47B\"],\n  \"conditions\": [\"determination under section 34A reduces funding for groups of supports\", \"participant is a high support needs participant\"],\n  \"consequence\": [\"participant may request variation of plan\", \"CEO must decide whether to vary the plan\"],\n  \"exceptions_or_limits\": [\"request must be made within 90 days\", \"variation cannot exceed the difference between funding amounts\"],\n  \"unresolved_terms\": [\"definition of high support needs participant is specified by Minister\"],\n  \"lean_model_sketch\": \"Section 47B allows plan variation when funding is reduced, subject to CEO decisions and limits on funding increases.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2013.67,
+          "prompt_tokens": 1406,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 287265000,
+          "generated_tokens": 153,
+          "eval_duration_ns": 1402304000,
+          "load_duration_ns": 136025303,
+          "total_duration_ns": 2013039353,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 47B\"],\n  \"conditions\": [\"determination under section 34A reduces funding for groups of supports\", \"participant is a high support needs participant\"],\n  \"consequence\": [\"participant may request variation of plan\", \"CEO must decide whether to vary the plan\"],\n  \"exceptions_or_limits\": [\"request must be made within 90 days\", \"variation cannot exceed the difference between funding amounts\"],\n  \"unresolved_terms\": [\"definition of high support needs participant is specified by Minister\"],\n  \"lean_model_sketch\": \"Section 47B allows plan variation when funding is reduced, subject to CEO decisions and limits on funding increases.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1406,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 153,
+    "prompt_eval_duration_ns_total": 287265000,
+    "eval_duration_ns_total": 1402304000,
+    "model_elapsed_ms_total": 2013.67,
+    "wall_elapsed_ms": 2013.76,
+    "wall_elapsed_ms_total": 2013.76
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

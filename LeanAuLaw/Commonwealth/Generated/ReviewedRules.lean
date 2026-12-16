@@ -19920,6 +19920,987 @@ theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_depends_
 theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_rejecting_assignment :
     ndis_act_section_46b_subsection_1_garnishee_bar_after_exception false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Models the section 47(1) route for a participant to give the CEO a changed statement of goals and aspirations at any time. The model adds no waiting-period input; participant status and delivery to the CEO are explicit facts.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47 Variation of participant’s plan—change of participant’s statement of goals and aspirations.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7a0d4d2ee6ca70b6acf8e19351902f29df5269b5ea73532d9b42f7ab7aeaeaee. -/
+def ndis_act_section_47_subsection_1_participant_changed_goals_submission (person_is_a_participant changed_goals_statement_is_given_to_ceo : Bool) : Bool :=
+  (person_is_a_participant && changed_goals_statement_is_given_to_ceo)
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_satisfying_assignment :
+    ndis_act_section_47_subsection_1_participant_changed_goals_submission true true = true := rfl
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_depends_on_person_is_a_participant :
+    (ndis_act_section_47_subsection_1_participant_changed_goals_submission false true = false) ∧
+      ndis_act_section_47_subsection_1_participant_changed_goals_submission true true = true := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_depends_on_changed_goals_statement_is_given_to_ceo :
+    (ndis_act_section_47_subsection_1_participant_changed_goals_submission true false = false) ∧
+      ndis_act_section_47_subsection_1_participant_changed_goals_submission true true = true := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_rejecting_assignment :
+    ndis_act_section_47_subsection_1_participant_changed_goals_submission false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the automatic effect in section 47(2): once a participant gives the CEO the changed statement, the plan is taken to have been varied to include it. This route does not require CEO exercise of the separate section 47A power.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47 Variation of participant’s plan—change of participant’s statement of goals and aspirations.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7a0d4d2ee6ca70b6acf8e19351902f29df5269b5ea73532d9b42f7ab7aeaeaee. -/
+def ndis_act_section_47_subsection_2_automatic_plan_inclusion (person_is_a_participant changed_goals_statement_is_given_to_ceo plan_is_taken_to_include_changed_statement : Bool) : Bool :=
+  ((!(person_is_a_participant && changed_goals_statement_is_given_to_ceo)) || plan_is_taken_to_include_changed_statement)
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_satisfying_assignment :
+    ndis_act_section_47_subsection_2_automatic_plan_inclusion false false false = true := rfl
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_depends_on_person_is_a_participant :
+    (ndis_act_section_47_subsection_2_automatic_plan_inclusion false true false = true) ∧
+      ndis_act_section_47_subsection_2_automatic_plan_inclusion true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_depends_on_changed_goals_statement_is_given_to_ceo :
+    (ndis_act_section_47_subsection_2_automatic_plan_inclusion true false false = true) ∧
+      ndis_act_section_47_subsection_2_automatic_plan_inclusion true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_depends_on_plan_is_taken_to_include_changed_statement :
+    (ndis_act_section_47_subsection_2_automatic_plan_inclusion true true false = false) ∧
+      ndis_act_section_47_subsection_2_automatic_plan_inclusion true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_rejecting_assignment :
+    ndis_act_section_47_subsection_2_automatic_plan_inclusion true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47(3): receipt of the changed statement triggers the Agency duty to provide a copy of the varied plan within 7 days. Date counting is an abstract input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47 Variation of participant’s plan—change of participant’s statement of goals and aspirations.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7a0d4d2ee6ca70b6acf8e19351902f29df5269b5ea73532d9b42f7ab7aeaeaee. -/
+def ndis_act_section_47_subsection_3_seven_day_copy_duty (changed_statement_received_by_ceo agency_provided_varied_plan_copy_within_seven_days : Bool) : Bool :=
+  ((!changed_statement_received_by_ceo) || agency_provided_varied_plan_copy_within_seven_days)
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_satisfying_assignment :
+    ndis_act_section_47_subsection_3_seven_day_copy_duty false false = true := rfl
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_depends_on_changed_statement_received_by_ceo :
+    (ndis_act_section_47_subsection_3_seven_day_copy_duty false false = true) ∧
+      ndis_act_section_47_subsection_3_seven_day_copy_duty true false = false := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_depends_on_agency_provided_varied_plan_copy_within_seven_days :
+    (ndis_act_section_47_subsection_3_seven_day_copy_duty true false = false) ∧
+      ndis_act_section_47_subsection_3_seven_day_copy_duty true true = true := by constructor <;> rfl
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_rejecting_assignment :
+    ndis_act_section_47_subsection_3_seven_day_copy_duty true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47A(1) eligibility for the CEO’s discretionary written variation power: the variation must be covered for the plan framework or correct a minor/technical error, all prescribed NDIS Rules conditions must be met, and the goals-and-aspirations statement is excluded. A true result identifies this statutory gateway; it does not compel the CEO to vary the plan.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1_ceo_variation_gateway (variation_is_covered_for_the_plan_framework variation_corrects_minor_or_technical_error prescribed_rules_conditions_are_satisfied variation_is_in_writing variation_excludes_goals_and_aspirations_statement : Bool) : Bool :=
+  ((variation_is_covered_for_the_plan_framework || variation_corrects_minor_or_technical_error) && prescribed_rules_conditions_are_satisfied && variation_is_in_writing && variation_excludes_goals_and_aspirations_statement)
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_satisfying_assignment :
+    ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true true = true := rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_depends_on_variation_is_covered_for_the_plan_framework :
+    (ndis_act_section_47a_subsection_1_ceo_variation_gateway false false true true true = false) ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway true false true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_depends_on_variation_corrects_minor_or_technical_error :
+    (ndis_act_section_47a_subsection_1_ceo_variation_gateway false false true true true = false) ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_depends_on_prescribed_rules_conditions_are_satisfied :
+    (ndis_act_section_47a_subsection_1_ceo_variation_gateway false true false true true = false) ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_depends_on_variation_is_in_writing :
+    (ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true false true = false) ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_depends_on_variation_excludes_goals_and_aspirations_statement :
+    (ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true false = false) ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway false true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_rejecting_assignment :
+    ndis_act_section_47a_subsection_1_ceo_variation_gateway false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the final sentence of section 47A(1): each variation actually made under subsection (1) must be prepared with the participant. This is an obligation, separate from the discretionary power gateway.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1_prepare_variation_with_participant (ceo_varies_plan_under_subsection_1 variation_was_prepared_with_participant : Bool) : Bool :=
+  ((!ceo_varies_plan_under_subsection_1) || variation_was_prepared_with_participant)
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_satisfying_assignment :
+    ndis_act_section_47a_subsection_1_prepare_variation_with_participant false false = true := rfl
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_depends_on_ceo_varies_plan_under_subsection_1 :
+    (ndis_act_section_47a_subsection_1_prepare_variation_with_participant false false = true) ∧
+      ndis_act_section_47a_subsection_1_prepare_variation_with_participant true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_depends_on_variation_was_prepared_with_participant :
+    (ndis_act_section_47a_subsection_1_prepare_variation_with_participant true false = false) ∧
+      ndis_act_section_47a_subsection_1_prepare_variation_with_participant true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_rejecting_assignment :
+    ndis_act_section_47a_subsection_1_prepare_variation_with_participant true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the enumerated new-framework budget routes in section 47A(1AB)(a)-(f) and (i): amount changes for a maximum-period change; providing a stated-support amount; changing funding-period count/duration or funding proportions; providing stated-support periods with proportions; varying a subsection 32F(6) restriction; and changing a subsection 32H(1) support-acquisition/provision requirement. Each input is true only when its complete source-defined route is met.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes (new_budget_amount_varied_for_maximum_period_change_s47a_1ab_a new_plan_provides_total_amount_for_stated_support_s47a_1ab_b new_plan_funding_period_count_or_duration_varied_s47a_1ab_c new_plan_funding_proportion_varied_s47a_1ab_d new_plan_provides_stated_support_periods_and_proportions_s47a_1ab_e new_plan_32f6_restriction_varied_s47a_1ab_f new_plan_32h1_support_requirement_varied_s47a_1ab_i : Bool) : Bool :=
+  (new_budget_amount_varied_for_maximum_period_change_s47a_1ab_a || new_plan_provides_total_amount_for_stated_support_s47a_1ab_b || new_plan_funding_period_count_or_duration_varied_s47a_1ab_c || new_plan_funding_proportion_varied_s47a_1ab_d || new_plan_provides_stated_support_periods_and_proportions_s47a_1ab_e || new_plan_32f6_restriction_varied_s47a_1ab_f || new_plan_32h1_support_requirement_varied_s47a_1ab_i)
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_satisfying_assignment :
+    ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false true = true := rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_budget_amount_varied_for_maximum_period_change_s47a_1ab_a :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes true false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_provides_total_amount_for_stated_support_s47a_1ab_b :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_funding_period_count_or_duration_varied_s47a_1ab_c :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_funding_proportion_varied_s47a_1ab_d :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_provides_stated_support_periods_and_proportions_s47a_1ab_e :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_32f6_restriction_varied_s47a_1ab_f :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_depends_on_new_plan_32h1_support_requirement_varied_s47a_1ab_i :
+    (ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_rejecting_assignment :
+    ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the gated new-framework budget routes in section 47A(1AB)(g)-(h) and (j)(i), (ia), (ib), (ii), and (iii). Inputs include the CEO-satisfaction conditions for adding/removing subsection 32F(6) restrictions, crisis/emergency need following a significant support-needs change, fraud/financial exploitation, life/health/safety threats, qualifying post-plan information requests with the subsection 50(2) CEO-initiative exclusion, and a prescribed Rules circumstance.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes (ceo_satisfied_s32f7_circumstance_and_variation_adds_32f6_restriction_s47a_1ab_g ceo_satisfied_no_s32f7_circumstance_and_variation_removes_32f6_restriction_s47a_1ab_h ceo_satisfied_crisis_or_emergency_from_significant_support_change_s47a_1ab_ji ceo_satisfied_funding_needed_after_fraud_or_financial_exploitation_s47a_1ab_jia variation_necessary_to_prevent_or_lessen_life_health_or_safety_threat_s47a_1ab_jib related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_s47a_1ab_jii rules_prescribed_s47a_1ab_jiii_circumstance_exists_for_participant : Bool) : Bool :=
+  (ceo_satisfied_s32f7_circumstance_and_variation_adds_32f6_restriction_s47a_1ab_g || ceo_satisfied_no_s32f7_circumstance_and_variation_removes_32f6_restriction_s47a_1ab_h || ceo_satisfied_crisis_or_emergency_from_significant_support_change_s47a_1ab_ji || ceo_satisfied_funding_needed_after_fraud_or_financial_exploitation_s47a_1ab_jia || variation_necessary_to_prevent_or_lessen_life_health_or_safety_threat_s47a_1ab_jib || related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_s47a_1ab_jii || rules_prescribed_s47a_1ab_jiii_circumstance_exists_for_participant)
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_satisfying_assignment :
+    ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false true = true := rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_ceo_satisfied_s32f7_circumstance_and_variation_adds_32f6_restriction_s47a_1ab_g :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes true false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_ceo_satisfied_no_s32f7_circumstance_and_variation_removes_32f6_restriction_s47a_1ab_h :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_ceo_satisfied_crisis_or_emergency_from_significant_support_change_s47a_1ab_ji :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_ceo_satisfied_funding_needed_after_fraud_or_financial_exploitation_s47a_1ab_jia :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_variation_necessary_to_prevent_or_lessen_life_health_or_safety_threat_s47a_1ab_jib :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_s47a_1ab_jii :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_depends_on_rules_prescribed_s47a_1ab_jiii_circumstance_exists_for_participant :
+    (ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_rejecting_assignment :
+    ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Composes the complete enumerated route groups modeled from section 47A(1AB)(a)-(j). The two input predicates are defined by the adjacent subsection-specific classifiers.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1ab_budget_variation_covered (a_basic_s47a_1ab_route_is_satisfied a_conditioned_s47a_1ab_route_is_satisfied : Bool) : Bool :=
+  (a_basic_s47a_1ab_route_is_satisfied || a_conditioned_s47a_1ab_route_is_satisfied)
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_satisfying_assignment :
+    ndis_act_section_47a_subsection_1ab_budget_variation_covered false true = true := rfl
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_depends_on_a_basic_s47a_1ab_route_is_satisfied :
+    (ndis_act_section_47a_subsection_1ab_budget_variation_covered false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_budget_variation_covered true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_depends_on_a_conditioned_s47a_1ab_route_is_satisfied :
+    (ndis_act_section_47a_subsection_1ab_budget_variation_covered false false = false) ∧
+      ndis_act_section_47a_subsection_1ab_budget_variation_covered false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_rejecting_assignment :
+    ndis_act_section_47a_subsection_1ab_budget_variation_covered false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models each class of covered new-framework plan variation in section 47A(1AA)(a)-(e): a subsection (1AB) budget variation, general supports, support-statement funding/other management, maximum period of effect, and reassessment circumstances. The nested budget classification is composed through the section 47A(1AB) route predicate.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1aa_new_framework_variation_routes (new_plan_budget_variation_covered_under_s47a_1ab new_plan_variation_relates_to_general_supports_s47a_1aa_b new_plan_support_statement_management_varied_s47a_1aa_c new_plan_maximum_period_varied_s47a_1aa_d new_plan_reassessment_circumstances_varied_s47a_1aa_e : Bool) : Bool :=
+  (new_plan_budget_variation_covered_under_s47a_1ab || new_plan_variation_relates_to_general_supports_s47a_1aa_b || new_plan_support_statement_management_varied_s47a_1aa_c || new_plan_maximum_period_varied_s47a_1aa_d || new_plan_reassessment_circumstances_varied_s47a_1aa_e)
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_satisfying_assignment :
+    ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false true = true := rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_depends_on_new_plan_budget_variation_covered_under_s47a_1ab :
+    (ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_depends_on_new_plan_variation_relates_to_general_supports_s47a_1aa_b :
+    (ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_depends_on_new_plan_support_statement_management_varied_s47a_1aa_c :
+    (ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_depends_on_new_plan_maximum_period_varied_s47a_1aa_d :
+    (ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_depends_on_new_plan_reassessment_circumstances_varied_s47a_1aa_e :
+    (ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_rejecting_assignment :
+    ndis_act_section_47a_subsection_1aa_new_framework_variation_routes false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47A(1A)(d): a variation of the old-plan support statement or support funding must meet at least one listed route—crisis/emergency need caused by a significant support-needs change; related information received after plan effect from a subsection 36(2) or 50(2) request other than a CEO-initiative subsection 50(2) request; a reassessment-date change; or a minor variation increasing support funding.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation (old_plan_statement_or_support_funding_varied ceo_satisfied_crisis_or_emergency_due_to_significant_support_needs_change related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_and_variation_relates variation_is_for_change_to_reassessment_date minor_variation_increases_support_funding : Bool) : Bool :=
+  (old_plan_statement_or_support_funding_varied && (ceo_satisfied_crisis_or_emergency_due_to_significant_support_needs_change || related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_and_variation_relates || variation_is_for_change_to_reassessment_date || minor_variation_increases_support_funding))
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_satisfying_assignment :
+    ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false true = true := rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_depends_on_old_plan_statement_or_support_funding_varied :
+    (ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation false false false false true = false) ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_depends_on_ceo_satisfied_crisis_or_emergency_due_to_significant_support_needs_change :
+    (ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_depends_on_related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_and_variation_relates :
+    (ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_depends_on_variation_is_for_change_to_reassessment_date :
+    (ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_depends_on_minor_variation_increases_support_funding :
+    (ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_rejecting_assignment :
+    ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the section 47A(1A)(ac) limit: component amounts may be varied for an (ab) categorisation change only if the change does not increase the plan’s total funding amount. The predicate checks this specific route and does not constrain other routes.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total (component_amounts_varied_for_1a_ab_categorization variation_would_increase_total_plan_funding : Bool) : Bool :=
+  ((!component_amounts_varied_for_1a_ab_categorization) || (!variation_would_increase_total_plan_funding))
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_satisfying_assignment :
+    ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total false false = true := rfl
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_depends_on_component_amounts_varied_for_1a_ab_categorization :
+    (ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total false true = true) ∧
+      ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total true true = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_depends_on_variation_would_increase_total_plan_funding :
+    (ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total true false = true) ∧
+      ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total true true = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_rejecting_assignment :
+    ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models the old-framework variation classes in section 47A(1A)(a), (ab)-(ae), (ag), and (b)-(d): reassessment timing/circumstances; support categorisation, component amounts, and whole-plan or group funding periods; general supports; support-statement management; provider/manner changes; and qualifying crisis, information, reassessment-date, or minor-increase routes. Inputs for (ab)-(ae) include their plan-content triggers; the (ac) no-total-increase condition is also stated separately.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1a_old_framework_variation_routes (old_plan_reassessment_date_or_circumstances_varied_s47a_1a_a old_plan_funding_components_specified_and_support_categories_changed_s47a_1a_ab old_plan_component_amounts_changed_for_ab_categorization_without_total_increase_s47a_1a_ac old_plan_all_supports_funding_period_schedule_changed_s47a_1a_ad old_plan_group_funding_period_schedule_changed_s47a_1a_ae old_plan_general_supports_varied_s47a_1a_ag old_plan_support_statement_management_varied_s47a_1a_b old_plan_specified_support_provider_or_manner_changed_s47a_1a_c old_plan_statement_or_funding_varied_under_qualifying_1a_d_route : Bool) : Bool :=
+  (old_plan_reassessment_date_or_circumstances_varied_s47a_1a_a || old_plan_funding_components_specified_and_support_categories_changed_s47a_1a_ab || old_plan_component_amounts_changed_for_ab_categorization_without_total_increase_s47a_1a_ac || old_plan_all_supports_funding_period_schedule_changed_s47a_1a_ad || old_plan_group_funding_period_schedule_changed_s47a_1a_ae || old_plan_general_supports_varied_s47a_1a_ag || old_plan_support_statement_management_varied_s47a_1a_b || old_plan_specified_support_provider_or_manner_changed_s47a_1a_c || old_plan_statement_or_funding_varied_under_qualifying_1a_d_route)
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_satisfying_assignment :
+    ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false true = true := rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_reassessment_date_or_circumstances_varied_s47a_1a_a :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes true false false false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_funding_components_specified_and_support_categories_changed_s47a_1a_ab :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false true false false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_component_amounts_changed_for_ab_categorization_without_total_increase_s47a_1a_ac :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false true false false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_all_supports_funding_period_schedule_changed_s47a_1a_ad :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_group_funding_period_schedule_changed_s47a_1a_ae :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_general_supports_varied_s47a_1a_ag :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_support_statement_management_varied_s47a_1a_b :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_specified_support_provider_or_manner_changed_s47a_1a_c :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_depends_on_old_plan_statement_or_funding_varied_under_qualifying_1a_d_route :
+    (ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false) ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_rejecting_assignment :
+    ndis_act_section_47a_subsection_1a_old_framework_variation_routes false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Selects the framework-specific route used by section 47A(1)(a)(i): subsection (1AA) for a new-framework plan or subsection (1A) for an old-framework plan. Plan classification and each route’s detailed statutory predicates remain explicit inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1_framework_specific_variation_route (plan_is_new_framework new_framework_route_is_covered_under_s47a_1aa plan_is_old_framework old_framework_route_is_covered_under_s47a_1a : Bool) : Bool :=
+  ((plan_is_new_framework && new_framework_route_is_covered_under_s47a_1aa) || (plan_is_old_framework && old_framework_route_is_covered_under_s47a_1a))
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_satisfying_assignment :
+    ndis_act_section_47a_subsection_1_framework_specific_variation_route false false true true = true := rfl
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_depends_on_plan_is_new_framework :
+    (ndis_act_section_47a_subsection_1_framework_specific_variation_route false true false false = false) ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_depends_on_new_framework_route_is_covered_under_s47a_1aa :
+    (ndis_act_section_47a_subsection_1_framework_specific_variation_route true false false false = false) ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_depends_on_plan_is_old_framework :
+    (ndis_act_section_47a_subsection_1_framework_specific_variation_route false false false true = false) ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_depends_on_old_framework_route_is_covered_under_s47a_1a :
+    (ndis_act_section_47a_subsection_1_framework_specific_variation_route false false true false = false) ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_rejecting_assignment :
+    ndis_act_section_47a_subsection_1_framework_specific_variation_route false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(1B)(aa): a total funding amount variation may increase or decrease unless the Act or applicable NDIS Rules expressly provide otherwise. This preserves the default direction-of-change rule but is not an independent variation route or sufficient authority to vary a plan.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission (total_funding_amount_is_changed_under_subsection_1 act_or_rules_expressly_prohibit_this_amount_change : Bool) : Bool :=
+  (total_funding_amount_is_changed_under_subsection_1 && (!act_or_rules_expressly_prohibit_this_amount_change))
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_satisfying_assignment :
+    ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission true false = true := rfl
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_depends_on_total_funding_amount_is_changed_under_subsection_1 :
+    (ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission false false = false) ∧
+      ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_depends_on_act_or_rules_expressly_prohibit_this_amount_change :
+    (ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission true false = true) ∧
+      ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission true true = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_rejecting_assignment :
+    ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(1B)(a): a variation covered by old-framework paragraphs (1A)(ab)-(ae) must comply with section 33(2A)-(2D) and any determination in force for subsection 33(2E). The cross-referenced requirements are an abstract compliance input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance (old_plan_variation_is_covered_by_s47a_1a_ab_to_ae variation_complies_with_s33_2a_to_2d_and_any_applicable_determination : Bool) : Bool :=
+  ((!old_plan_variation_is_covered_by_s47a_1a_ab_to_ae) || variation_complies_with_s33_2a_to_2d_and_any_applicable_determination)
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_satisfying_assignment :
+    ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance false false = true := rfl
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_depends_on_old_plan_variation_is_covered_by_s47a_1a_ab_to_ae :
+    (ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance false false = true) ∧
+      ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_depends_on_variation_complies_with_s33_2a_to_2d_and_any_applicable_determination :
+    (ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance true false = false) ∧
+      ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_rejecting_assignment :
+    ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(1B)(b): an old-framework plan total funding amount can be varied only by a variation covered by paragraph (1A)(d).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route (old_framework_total_funding_amount_is_varied variation_is_covered_by_old_framework_s47a_1a_d : Bool) : Bool :=
+  ((!old_framework_total_funding_amount_is_varied) || variation_is_covered_by_old_framework_s47a_1a_d)
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_satisfying_assignment :
+    ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route false false = true := rfl
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_depends_on_old_framework_total_funding_amount_is_varied :
+    (ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route false false = true) ∧
+      ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_depends_on_variation_is_covered_by_old_framework_s47a_1a_d :
+    (ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route true false = false) ∧
+      ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_rejecting_assignment :
+    ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(1C) with subsection (1)(b): inclusion in an enumerated variation class does not prevent NDIS Rules from prescribing conditions that narrow the kinds of variations available. The rule’s existence and satisfaction are input classifications.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds (variation_kind_is_covered_by_s47a_1aa_1ab_or_1a rules_prescribe_a_further_limiting_condition further_rule_condition_is_satisfied : Bool) : Bool :=
+  ((!(variation_kind_is_covered_by_s47a_1aa_1ab_or_1a && rules_prescribe_a_further_limiting_condition)) || further_rule_condition_is_satisfied)
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_satisfying_assignment :
+    ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds false false false = true := rfl
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_depends_on_variation_kind_is_covered_by_s47a_1aa_1ab_or_1a :
+    (ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds false true false = true) ∧
+      ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_depends_on_rules_prescribe_a_further_limiting_condition :
+    (ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true false false = true) ∧
+      ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_depends_on_further_rule_condition_is_satisfied :
+    (ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true true false = false) ∧
+      ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_rejecting_assignment :
+    ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(2) initiation routes: the CEO may vary on a participant request or on the CEO’s own initiative. This is a permissive route, not a duty to vary.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_2_variation_initiation_routes (participant_requests_variation ceo_acts_on_own_initiative : Bool) : Bool :=
+  (participant_requests_variation || ceo_acts_on_own_initiative)
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_satisfying_assignment :
+    ndis_act_section_47a_subsection_2_variation_initiation_routes false true = true := rfl
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_depends_on_participant_requests_variation :
+    (ndis_act_section_47a_subsection_2_variation_initiation_routes false false = false) ∧
+      ndis_act_section_47a_subsection_2_variation_initiation_routes true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_depends_on_ceo_acts_on_own_initiative :
+    (ndis_act_section_47a_subsection_2_variation_initiation_routes false false = false) ∧
+      ndis_act_section_47a_subsection_2_variation_initiation_routes false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_rejecting_assignment :
+    ndis_act_section_47a_subsection_2_variation_initiation_routes false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the six mandatory section 47A(2A)(a)-(f) matters when varying a new-framework plan’s statement of participant supports: goals; the subsection 32D(6)(b) satisfaction for general supports; participant management preference; operation/effectiveness of current and previous plans; section 46 acquittal compliance; and applicable Rules matters.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_2a_new_framework_statement_considerations (new_framework_support_statement_is_varied ceo_had_regard_to_participant_goals ceo_satisfied_s32d_6b_for_general_supports ceo_had_regard_to_participant_plan_management_preference ceo_had_regard_to_current_and_previous_plan_operation_and_effectiveness ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans ceo_satisfied_of_any_applicable_s47a_2a_f_rules_matters : Bool) : Bool :=
+  ((!new_framework_support_statement_is_varied) || (ceo_had_regard_to_participant_goals && ceo_satisfied_s32d_6b_for_general_supports && ceo_had_regard_to_participant_plan_management_preference && ceo_had_regard_to_current_and_previous_plan_operation_and_effectiveness && ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans && ceo_satisfied_of_any_applicable_s47a_2a_f_rules_matters))
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_satisfying_assignment :
+    ndis_act_section_47a_subsection_2a_new_framework_statement_considerations false false false false false false false = true := rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_new_framework_support_statement_is_varied :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations false false false false false false false = true) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_had_regard_to_participant_goals :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true false true true true true true = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_satisfied_s32d_6b_for_general_supports :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true false true true true true = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_had_regard_to_participant_plan_management_preference :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true false true true true = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_had_regard_to_current_and_previous_plan_operation_and_effectiveness :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true false true true = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true false true = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_depends_on_ceo_satisfied_of_any_applicable_s47a_2a_f_rules_matters :
+    (ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true false = false) ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_rejecting_assignment :
+    ndis_act_section_47a_subsection_2a_new_framework_statement_considerations true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the seven mandatory section 47A(3)(a)-(g) matters when varying an old-framework plan’s statement of participant supports: goals; relevant assessments; section 34 satisfaction; application of any section 35 Rules; participant management preference; previous-plan operation/effectiveness; and section 46 acquittal compliance.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_3_old_framework_statement_considerations (old_framework_support_statement_is_varied ceo_had_regard_to_participant_goals ceo_had_regard_to_relevant_assessments ceo_satisfied_s34_for_funded_supports_and_general_supports ceo_applied_any_s35_rules ceo_had_regard_to_participant_plan_management_preference ceo_had_regard_to_previous_plan_operation_and_effectiveness ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans : Bool) : Bool :=
+  ((!old_framework_support_statement_is_varied) || (ceo_had_regard_to_participant_goals && ceo_had_regard_to_relevant_assessments && ceo_satisfied_s34_for_funded_supports_and_general_supports && ceo_applied_any_s35_rules && ceo_had_regard_to_participant_plan_management_preference && ceo_had_regard_to_previous_plan_operation_and_effectiveness && ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans))
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_satisfying_assignment :
+    ndis_act_section_47a_subsection_3_old_framework_statement_considerations false false false false false false false false = true := rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_old_framework_support_statement_is_varied :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations false false false false false false false false = true) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_had_regard_to_participant_goals :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true false true true true true true true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_had_regard_to_relevant_assessments :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true false true true true true true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_satisfied_s34_for_funded_supports_and_general_supports :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true false true true true true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_applied_any_s35_rules :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true false true true true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_had_regard_to_participant_plan_management_preference :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true false true true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_had_regard_to_previous_plan_operation_and_effectiveness :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true false true = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_depends_on_ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans :
+    (ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true false = false) ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_rejecting_assignment :
+    ndis_act_section_47a_subsection_3_old_framework_statement_considerations true false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47A(4): for a participant request, within 21 days the CEO must decide to vary, decide not to vary, or inform the participant that more time is required. Whether a response falls within the statutory period is an abstract input; the three routes are alternatives, not encoded as mutually exclusive.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_4_request_response_within_21_days (participant_requested_variation response_occurs_within_21_day_period ceo_decides_to_vary ceo_decides_not_to_vary ceo_notifies_participant_more_time_is_required : Bool) : Bool :=
+  ((!participant_requested_variation) || (response_occurs_within_21_day_period && (ceo_decides_to_vary || ceo_decides_not_to_vary || ceo_notifies_participant_more_time_is_required)))
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_satisfying_assignment :
+    ndis_act_section_47a_subsection_4_request_response_within_21_days false false false false false = true := rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_depends_on_participant_requested_variation :
+    (ndis_act_section_47a_subsection_4_request_response_within_21_days false false false false false = true) ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_depends_on_response_occurs_within_21_day_period :
+    (ndis_act_section_47a_subsection_4_request_response_within_21_days true false false false true = false) ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days true true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_depends_on_ceo_decides_to_vary :
+    (ndis_act_section_47a_subsection_4_request_response_within_21_days true true false false false = false) ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days true true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_depends_on_ceo_decides_not_to_vary :
+    (ndis_act_section_47a_subsection_4_request_response_within_21_days true true false false false = false) ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days true true false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_depends_on_ceo_notifies_participant_more_time_is_required :
+    (ndis_act_section_47a_subsection_4_request_response_within_21_days true true false false false = false) ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days true true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_rejecting_assignment :
+    ndis_act_section_47a_subsection_4_request_response_within_21_days true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(5): if the CEO does none of the subsection (4) things within the 21-day period, the CEO is taken to have decided not to vary. The time-period determination is an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_5_default_decision_not_to_vary (ceo_did_not_do_a_subsection_4_thing_within_21_days ceo_is_taken_to_have_decided_not_to_vary : Bool) : Bool :=
+  ((!ceo_did_not_do_a_subsection_4_thing_within_21_days) || ceo_is_taken_to_have_decided_not_to_vary)
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_satisfying_assignment :
+    ndis_act_section_47a_subsection_5_default_decision_not_to_vary false false = true := rfl
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_depends_on_ceo_did_not_do_a_subsection_4_thing_within_21_days :
+    (ndis_act_section_47a_subsection_5_default_decision_not_to_vary false false = true) ∧
+      ndis_act_section_47a_subsection_5_default_decision_not_to_vary true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_depends_on_ceo_is_taken_to_have_decided_not_to_vary :
+    (ndis_act_section_47a_subsection_5_default_decision_not_to_vary true false = false) ∧
+      ndis_act_section_47a_subsection_5_default_decision_not_to_vary true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_rejecting_assignment :
+    ndis_act_section_47a_subsection_5_default_decision_not_to_vary true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the conditional regard duty in subsection 47A(6) when NDIS Rules specify matters for an own-initiative decision or a subsection (4) action. Whether the Rules prescribe such matters is an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_6_rules_specified_matters_consideration (rules_specify_matters_for_s47a_6 ceo_makes_own_initiative_decision_or_does_subsection_4_thing ceo_had_regard_to_specified_matters : Bool) : Bool :=
+  ((!(rules_specify_matters_for_s47a_6 && ceo_makes_own_initiative_decision_or_does_subsection_4_thing)) || ceo_had_regard_to_specified_matters)
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_satisfying_assignment :
+    ndis_act_section_47a_subsection_6_rules_specified_matters_consideration false false false = true := rfl
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_depends_on_rules_specify_matters_for_s47a_6 :
+    (ndis_act_section_47a_subsection_6_rules_specified_matters_consideration false true false = true) ∧
+      ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_depends_on_ceo_makes_own_initiative_decision_or_does_subsection_4_thing :
+    (ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true false false = true) ∧
+      ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_depends_on_ceo_had_regard_to_specified_matters :
+    (ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true true false = false) ∧
+      ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_rejecting_assignment :
+    ndis_act_section_47a_subsection_6_rules_specified_matters_consideration true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(8): after a subsection (4)(d) more-time notice, the CEO must decide within the period set by Rules, which may account for section 50; if no such Rules period exists, the decision must be as soon as reasonably practicable having regard to section 50. Time computations and reasonableness are abstract inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_8_decision_after_more_time_notice (ceo_notified_more_time_under_s47a_4d rules_prescribe_extended_decision_period decision_is_within_rules_period decision_is_as_soon_as_reasonably_practicable_having_regard_to_s50 : Bool) : Bool :=
+  ((!ceo_notified_more_time_under_s47a_4d) || (((!rules_prescribe_extended_decision_period) || decision_is_within_rules_period) && (rules_prescribe_extended_decision_period || decision_is_as_soon_as_reasonably_practicable_having_regard_to_s50)))
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_satisfying_assignment :
+    ndis_act_section_47a_subsection_8_decision_after_more_time_notice false false false false = true := rfl
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_depends_on_ceo_notified_more_time_under_s47a_4d :
+    (ndis_act_section_47a_subsection_8_decision_after_more_time_notice false false false false = true) ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_depends_on_rules_prescribe_extended_decision_period :
+    (ndis_act_section_47a_subsection_8_decision_after_more_time_notice true false false true = true) ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice true true false true = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_depends_on_decision_is_within_rules_period :
+    (ndis_act_section_47a_subsection_8_decision_after_more_time_notice true true false false = false) ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice true true true false = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_depends_on_decision_is_as_soon_as_reasonably_practicable_having_regard_to_s50 :
+    (ndis_act_section_47a_subsection_8_decision_after_more_time_notice true false false false = false) ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_rejecting_assignment :
+    ndis_act_section_47a_subsection_8_decision_after_more_time_notice true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(9) permission for a subsection (1) variation to differ from the participant’s requested variation. A true result is permissive and does not create a duty to make a different variation.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_9_requested_variation_may_differ (participant_requested_variation ceo_makes_variation_under_subsection_1 variation_differs_from_request : Bool) : Bool :=
+  (participant_requested_variation && ceo_makes_variation_under_subsection_1 && variation_differs_from_request)
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_satisfying_assignment :
+    ndis_act_section_47a_subsection_9_requested_variation_may_differ true true true = true := rfl
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_depends_on_participant_requested_variation :
+    (ndis_act_section_47a_subsection_9_requested_variation_may_differ false true true = false) ∧
+      ndis_act_section_47a_subsection_9_requested_variation_may_differ true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_depends_on_ceo_makes_variation_under_subsection_1 :
+    (ndis_act_section_47a_subsection_9_requested_variation_may_differ true false true = false) ∧
+      ndis_act_section_47a_subsection_9_requested_variation_may_differ true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_depends_on_variation_differs_from_request :
+    (ndis_act_section_47a_subsection_9_requested_variation_may_differ true true false = false) ∧
+      ndis_act_section_47a_subsection_9_requested_variation_may_differ true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_rejecting_assignment :
+    ndis_act_section_47a_subsection_9_requested_variation_may_differ false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(10): a subsection (1) variation takes effect on the day it specifies, which cannot precede the day the variation is made. Calendar comparison is abstracted to an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_10_effective_date_not_before_variation (ceo_makes_variation_under_subsection_1 specified_effective_day_is_not_before_day_variation_is_made : Bool) : Bool :=
+  ((!ceo_makes_variation_under_subsection_1) || specified_effective_day_is_not_before_day_variation_is_made)
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_satisfying_assignment :
+    ndis_act_section_47a_subsection_10_effective_date_not_before_variation false false = true := rfl
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_depends_on_ceo_makes_variation_under_subsection_1 :
+    (ndis_act_section_47a_subsection_10_effective_date_not_before_variation false false = true) ∧
+      ndis_act_section_47a_subsection_10_effective_date_not_before_variation true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_depends_on_specified_effective_day_is_not_before_day_variation_is_made :
+    (ndis_act_section_47a_subsection_10_effective_date_not_before_variation true false = false) ∧
+      ndis_act_section_47a_subsection_10_effective_date_not_before_variation true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_rejecting_assignment :
+    ndis_act_section_47a_subsection_10_effective_date_not_before_variation true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47A(11): when the plan is varied, the Agency must provide a copy within 7 days after the variation takes effect. The statutory day count is an abstract input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47A Variation of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8ce53e732ac54bec8431eae2a4662d915608a52dd146a2462d923b1f4ccc9841. -/
+def ndis_act_section_47a_subsection_11_agency_copy_within_seven_days (plan_variation_takes_effect agency_provides_varied_plan_copy_within_seven_days : Bool) : Bool :=
+  ((!plan_variation_takes_effect) || agency_provides_varied_plan_copy_within_seven_days)
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_satisfying_assignment :
+    ndis_act_section_47a_subsection_11_agency_copy_within_seven_days false false = true := rfl
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_depends_on_plan_variation_takes_effect :
+    (ndis_act_section_47a_subsection_11_agency_copy_within_seven_days false false = true) ∧
+      ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true false = false := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_depends_on_agency_provides_varied_plan_copy_within_seven_days :
+    (ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true false = false) ∧
+      ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true true = true := by constructor <;> rfl
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_rejecting_assignment :
+    ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47B(1)(a)-(c): the special request route is available only when the section 34A funding-reduction determination applies to the plan, its stated total is taken to be the reduced amount under paragraph 34A(2)(c), and the participant is a high support needs participant. The determination and participant-class facts are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route (section_34a_reduction_determination_applies_to_plan stated_total_is_taken_to_be_reduced_under_s34a_2c participant_is_high_support_needs : Bool) : Bool :=
+  (section_34a_reduction_determination_applies_to_plan && stated_total_is_taken_to_be_reduced_under_s34a_2c && participant_is_high_support_needs)
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_satisfying_assignment :
+    ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true true true = true := rfl
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_depends_on_section_34a_reduction_determination_applies_to_plan :
+    (ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route false true true = false) ∧
+      ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_depends_on_stated_total_is_taken_to_be_reduced_under_s34a_2c :
+    (ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true false true = false) ∧
+      ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_depends_on_participant_is_high_support_needs :
+    (ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true true false = false) ∧
+      ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_rejecting_assignment :
+    ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(2) as the definition of a high support needs participant: the participant is high support needs exactly when they are a member of the class specified by a determination under subsection (12)(a).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_2_high_support_classification (participant_is_member_of_class_in_s47b_12a_determination participant_is_high_support_needs : Bool) : Bool :=
+  (((!participant_is_member_of_class_in_s47b_12a_determination) || participant_is_high_support_needs) && ((!participant_is_high_support_needs) || participant_is_member_of_class_in_s47b_12a_determination))
+theorem ndis_act_section_47b_subsection_2_high_support_classification_satisfying_assignment :
+    ndis_act_section_47b_subsection_2_high_support_classification false false = true := rfl
+theorem ndis_act_section_47b_subsection_2_high_support_classification_depends_on_participant_is_member_of_class_in_s47b_12a_determination :
+    (ndis_act_section_47b_subsection_2_high_support_classification false false = true) ∧
+      ndis_act_section_47b_subsection_2_high_support_classification true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_2_high_support_classification_depends_on_participant_is_high_support_needs :
+    (ndis_act_section_47b_subsection_2_high_support_classification false false = true) ∧
+      ndis_act_section_47b_subsection_2_high_support_classification false true = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_2_high_support_classification_rejecting_assignment :
+    ndis_act_section_47b_subsection_2_high_support_classification false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47B(1) request form condition: an approved form must be used if one exists; the provision does not require a form when none is approved.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_1_approved_form_if_any (an_approved_form_exists_for_the_request request_uses_the_approved_form : Bool) : Bool :=
+  ((!an_approved_form_exists_for_the_request) || request_uses_the_approved_form)
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_satisfying_assignment :
+    ndis_act_section_47b_subsection_1_approved_form_if_any false false = true := rfl
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_depends_on_an_approved_form_exists_for_the_request :
+    (ndis_act_section_47b_subsection_1_approved_form_if_any false false = true) ∧
+      ndis_act_section_47b_subsection_1_approved_form_if_any true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_depends_on_request_uses_the_approved_form :
+    (ndis_act_section_47b_subsection_1_approved_form_if_any true false = false) ∧
+      ndis_act_section_47b_subsection_1_approved_form_if_any true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_rejecting_assignment :
+    ndis_act_section_47b_subsection_1_approved_form_if_any true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 47B(3): the request is timely within the 90-day default, or within an extended period where exceptional circumstances caused the CEO to extend by written notice. Date counting and the exceptional-circumstances finding are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_3_request_deadline_and_extension (request_is_made_within_90_days_of_s34a_determination exceptional_circumstances_justify_ceo_extension ceo_gave_written_extension_notice request_is_made_by_end_of_extended_period : Bool) : Bool :=
+  (request_is_made_within_90_days_of_s34a_determination || (exceptional_circumstances_justify_ceo_extension && ceo_gave_written_extension_notice && request_is_made_by_end_of_extended_period))
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_satisfying_assignment :
+    ndis_act_section_47b_subsection_3_request_deadline_and_extension false true true true = true := rfl
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_depends_on_request_is_made_within_90_days_of_s34a_determination :
+    (ndis_act_section_47b_subsection_3_request_deadline_and_extension false false false false = false) ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_depends_on_exceptional_circumstances_justify_ceo_extension :
+    (ndis_act_section_47b_subsection_3_request_deadline_and_extension false false true true = false) ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension false true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_depends_on_ceo_gave_written_extension_notice :
+    (ndis_act_section_47b_subsection_3_request_deadline_and_extension false true false true = false) ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension false true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_depends_on_request_is_made_by_end_of_extended_period :
+    (ndis_act_section_47b_subsection_3_request_deadline_and_extension false true true false = false) ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension false true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_rejecting_assignment :
+    ndis_act_section_47b_subsection_3_request_deadline_and_extension false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Composes the section 47B(1) eligibility route with its conditional approved-form requirement and subsection (3) deadline/extension rule. The three inputs are the adjacent reviewed predicates.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsections_1_and_3_valid_request_route (s47b_1_reduced_funding_high_support_route_is_satisfied request_complies_with_an_approved_form_if_any request_meets_the_s47b_3_deadline_or_extension : Bool) : Bool :=
+  (s47b_1_reduced_funding_high_support_route_is_satisfied && request_complies_with_an_approved_form_if_any && request_meets_the_s47b_3_deadline_or_extension)
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_satisfying_assignment :
+    ndis_act_section_47b_subsections_1_and_3_valid_request_route true true true = true := rfl
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_depends_on_s47b_1_reduced_funding_high_support_route_is_satisfied :
+    (ndis_act_section_47b_subsections_1_and_3_valid_request_route false true true = false) ∧
+      ndis_act_section_47b_subsections_1_and_3_valid_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_depends_on_request_complies_with_an_approved_form_if_any :
+    (ndis_act_section_47b_subsections_1_and_3_valid_request_route true false true = false) ∧
+      ndis_act_section_47b_subsections_1_and_3_valid_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_depends_on_request_meets_the_s47b_3_deadline_or_extension :
+    (ndis_act_section_47b_subsections_1_and_3_valid_request_route true true false = false) ∧
+      ndis_act_section_47b_subsections_1_and_3_valid_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_rejecting_assignment :
+    ndis_act_section_47b_subsections_1_and_3_valid_request_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(4): within 21 days of the request, the CEO must decide high support needs status or inform the participant that more time is required. Whether the response is within the statutory period is an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days (a_valid_s47b_request_was_made ceo_response_is_within_21_days_of_request ceo_decided_whether_participant_is_high_support_needs ceo_notified_participant_more_time_is_required : Bool) : Bool :=
+  ((!a_valid_s47b_request_was_made) || (ceo_response_is_within_21_days_of_request && (ceo_decided_whether_participant_is_high_support_needs || ceo_notified_participant_more_time_is_required)))
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_satisfying_assignment :
+    ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days false false false false = true := rfl
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_depends_on_a_valid_s47b_request_was_made :
+    (ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days false false false false = true) ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_depends_on_ceo_response_is_within_21_days_of_request :
+    (ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true false false true = false) ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true true false true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_depends_on_ceo_decided_whether_participant_is_high_support_needs :
+    (ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true true false false = false) ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true true true false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_depends_on_ceo_notified_participant_more_time_is_required :
+    (ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true true false false = false) ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true true false true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_rejecting_assignment :
+    ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(5): after deciding that the participant is high support needs, within 21 days the CEO must either inform the participant that more time is required, or make a vary/not-vary decision having regard to any subsection (12)(b) determination. The regard condition applies to paragraph (a) decisions, not the paragraph (b) notice.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days (ceo_decided_participant_is_high_support_needs ceo_response_is_within_21_days_of_that_decision ceo_varied_plan_under_subsection_8 ceo_decided_not_to_vary_plan ceo_notified_participant_more_time_to_decide_variation a_s47b_12b_determination_exists ceo_had_regard_to_s47b_12b_determination : Bool) : Bool :=
+  ((!ceo_decided_participant_is_high_support_needs) || (ceo_response_is_within_21_days_of_that_decision && (ceo_notified_participant_more_time_to_decide_variation || ((ceo_varied_plan_under_subsection_8 || ceo_decided_not_to_vary_plan) && ((!a_s47b_12b_determination_exists) || ceo_had_regard_to_s47b_12b_determination)))))
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_satisfying_assignment :
+    ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days false false false false false false false = true := rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_decided_participant_is_high_support_needs :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days false false false false false false false = true) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_response_is_within_21_days_of_that_decision :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true false false false true false false = false) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_varied_plan_under_subsection_8 :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false false false false false = false) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_decided_not_to_vary_plan :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false false false false false = false) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_notified_participant_more_time_to_decide_variation :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false false false false false = false) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_a_s47b_12b_determination_exists :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false true false false false = true) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false true false true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_depends_on_ceo_had_regard_to_s47b_12b_determination :
+    (ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false true false true false = false) ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true true false true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_rejecting_assignment :
+    ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(6): if the CEO does not do a thing referred to in subsection (4) or (5) within the applicable period, the CEO is taken to have decided not to vary the plan. The applicable stage and missed-period fact are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_6_default_decision_not_to_vary (ceo_did_not_do_an_applicable_subsection_4_or_5_thing_within_its_period ceo_is_taken_to_have_decided_not_to_vary : Bool) : Bool :=
+  ((!ceo_did_not_do_an_applicable_subsection_4_or_5_thing_within_its_period) || ceo_is_taken_to_have_decided_not_to_vary)
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_satisfying_assignment :
+    ndis_act_section_47b_subsection_6_default_decision_not_to_vary false false = true := rfl
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_depends_on_ceo_did_not_do_an_applicable_subsection_4_or_5_thing_within_its_period :
+    (ndis_act_section_47b_subsection_6_default_decision_not_to_vary false false = true) ∧
+      ndis_act_section_47b_subsection_6_default_decision_not_to_vary true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_depends_on_ceo_is_taken_to_have_decided_not_to_vary :
+    (ndis_act_section_47b_subsection_6_default_decision_not_to_vary true false = false) ∧
+      ndis_act_section_47b_subsection_6_default_decision_not_to_vary true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_rejecting_assignment :
+    ndis_act_section_47b_subsection_6_default_decision_not_to_vary true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(7): after a subsection (4)(b) or (5)(b) more-time notice, the CEO must make the relevant decision as soon as reasonably practicable. The reasonableness assessment is an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_7_decision_after_more_time_notice (ceo_notified_more_time_under_subsection_4b_or_5b ceo_makes_required_decision_as_soon_as_reasonably_practicable : Bool) : Bool :=
+  ((!ceo_notified_more_time_under_subsection_4b_or_5b) || ceo_makes_required_decision_as_soon_as_reasonably_practicable)
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_satisfying_assignment :
+    ndis_act_section_47b_subsection_7_decision_after_more_time_notice false false = true := rfl
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_depends_on_ceo_notified_more_time_under_subsection_4b_or_5b :
+    (ndis_act_section_47b_subsection_7_decision_after_more_time_notice false false = true) ∧
+      ndis_act_section_47b_subsection_7_decision_after_more_time_notice true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_depends_on_ceo_makes_required_decision_as_soon_as_reasonably_practicable :
+    (ndis_act_section_47b_subsection_7_decision_after_more_time_notice true false = false) ∧
+      ndis_act_section_47b_subsection_7_decision_after_more_time_notice true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_rejecting_assignment :
+    ndis_act_section_47b_subsection_7_decision_after_more_time_notice true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(9): assistance with daily living, home and living, and groups specified under subsection (12)(c) are covered; social/economic/community participation and improved daily living skills are expressly excluded. Group classification and any determination are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_9_funding_component_group_coverage (group_is_assistance_with_daily_living group_is_home_and_living group_is_specified_by_s47b_12c_determination group_is_assistance_with_social_economic_and_community_participation group_is_improved_daily_living_skills : Bool) : Bool :=
+  ((group_is_assistance_with_daily_living || group_is_home_and_living || group_is_specified_by_s47b_12c_determination) && (!(group_is_assistance_with_social_economic_and_community_participation || group_is_improved_daily_living_skills)))
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_satisfying_assignment :
+    ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true false false = true := rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_depends_on_group_is_assistance_with_daily_living :
+    (ndis_act_section_47b_subsection_9_funding_component_group_coverage false false false false false = false) ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_depends_on_group_is_home_and_living :
+    (ndis_act_section_47b_subsection_9_funding_component_group_coverage false false false false false = false) ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage false true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_depends_on_group_is_specified_by_s47b_12c_determination :
+    (ndis_act_section_47b_subsection_9_funding_component_group_coverage false false false false false = false) ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_depends_on_group_is_assistance_with_social_economic_and_community_participation :
+    (ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true false false = true) ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_depends_on_group_is_improved_daily_living_skills :
+    (ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true false false = true) ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage false false true false true = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_rejecting_assignment :
+    ndis_act_section_47b_subsection_9_funding_component_group_coverage false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the section 47B(8)-(9) discretionary increase route after a valid request and high-support decision, limited to a group covered by subsection (9) and an aggregate increase within the subsection (8) funding gap. This identifies permission; it does not require an increase. The numeric cap is checked separately in Lean.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_8_discretionary_funding_increase_route (valid_s47b_1_and_3_request_route ceo_decided_participant_is_high_support_needs funding_group_is_covered_by_s47b_9 aggregate_component_increase_is_within_s47b_8_gap : Bool) : Bool :=
+  (valid_s47b_1_and_3_request_route && ceo_decided_participant_is_high_support_needs && funding_group_is_covered_by_s47b_9 && aggregate_component_increase_is_within_s47b_8_gap)
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_satisfying_assignment :
+    ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true true = true := rfl
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_depends_on_valid_s47b_1_and_3_request_route :
+    (ndis_act_section_47b_subsection_8_discretionary_funding_increase_route false true true true = false) ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_depends_on_ceo_decided_participant_is_high_support_needs :
+    (ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true false true true = false) ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_depends_on_funding_group_is_covered_by_s47b_9 :
+    (ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true false true = false) ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_depends_on_aggregate_component_increase_is_within_s47b_8_gap :
+    (ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true false = false) ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_rejecting_assignment :
+    ndis_act_section_47b_subsection_8_discretionary_funding_increase_route false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(10): a subsection (8) variation may differ from the variation requested. This is permission, not a duty to make a different variation.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_10_variation_may_differ_from_request (participant_requested_s47b_variation ceo_makes_s47b_8_variation variation_differs_from_requested_variation : Bool) : Bool :=
+  (participant_requested_s47b_variation && ceo_makes_s47b_8_variation && variation_differs_from_requested_variation)
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_satisfying_assignment :
+    ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true true = true := rfl
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_depends_on_participant_requested_s47b_variation :
+    (ndis_act_section_47b_subsection_10_variation_may_differ_from_request false true true = false) ∧
+      ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_depends_on_ceo_makes_s47b_8_variation :
+    (ndis_act_section_47b_subsection_10_variation_may_differ_from_request true false true = false) ∧
+      ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_depends_on_variation_differs_from_requested_variation :
+    (ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true false = false) ∧
+      ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_rejecting_assignment :
+    ndis_act_section_47b_subsection_10_variation_may_differ_from_request false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(11): if the plan is varied, the Agency must provide a copy within 7 days after the variation takes effect. The statutory day count is an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_11_copy_within_seven_days (a_s47b_plan_variation_takes_effect agency_provided_varied_plan_copy_within_seven_days : Bool) : Bool :=
+  ((!a_s47b_plan_variation_takes_effect) || agency_provided_varied_plan_copy_within_seven_days)
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_satisfying_assignment :
+    ndis_act_section_47b_subsection_11_copy_within_seven_days false false = true := rfl
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_depends_on_a_s47b_plan_variation_takes_effect :
+    (ndis_act_section_47b_subsection_11_copy_within_seven_days false false = true) ∧
+      ndis_act_section_47b_subsection_11_copy_within_seven_days true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_depends_on_agency_provided_varied_plan_copy_within_seven_days :
+    (ndis_act_section_47b_subsection_11_copy_within_seven_days true false = false) ∧
+      ndis_act_section_47b_subsection_11_copy_within_seven_days true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_rejecting_assignment :
+    ndis_act_section_47b_subsection_11_copy_within_seven_days true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection 47B(12) authority to make a determination by legislative instrument specifying a high-support class, matters/methods/circumstances for the subsection (5)(a) decision, or an additional group of supports. The content and legal status of any instrument are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_12_ministerial_determination_scope (instrument_specifies_participant_class_under_12a instrument_specifies_decision_methods_matters_or_circumstances_under_12b instrument_specifies_covered_support_group_under_12c instrument_is_made_by_minister_as_legislative_instrument : Bool) : Bool :=
+  (instrument_is_made_by_minister_as_legislative_instrument && (instrument_specifies_participant_class_under_12a || instrument_specifies_decision_methods_matters_or_circumstances_under_12b || instrument_specifies_covered_support_group_under_12c))
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_satisfying_assignment :
+    ndis_act_section_47b_subsection_12_ministerial_determination_scope false false true true = true := rfl
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_depends_on_instrument_specifies_participant_class_under_12a :
+    (ndis_act_section_47b_subsection_12_ministerial_determination_scope false false false true = false) ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_depends_on_instrument_specifies_decision_methods_matters_or_circumstances_under_12b :
+    (ndis_act_section_47b_subsection_12_ministerial_determination_scope false false false true = false) ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_depends_on_instrument_specifies_covered_support_group_under_12c :
+    (ndis_act_section_47b_subsection_12_ministerial_determination_scope false false false true = false) ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_depends_on_instrument_is_made_by_minister_as_legislative_instrument :
+    (ndis_act_section_47b_subsection_12_ministerial_determination_scope false false true false = false) ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_rejecting_assignment :
+    ndis_act_section_47b_subsection_12_ministerial_determination_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the three decision-determination categories in subsection 47B(12)(b)(i)-(iii): methods/criteria, matters for consideration, and circumstances in which a matter is or is not taken to exist.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_12b_decision_determination_categories (a_s47b_12b_determination_applies determination_specifies_methods_or_criteria determination_specifies_matters_may_must_or_must_not_be_considered determination_specifies_when_a_matter_exists_or_does_not_exist : Bool) : Bool :=
+  ((!a_s47b_12b_determination_applies) || (determination_specifies_methods_or_criteria || determination_specifies_matters_may_must_or_must_not_be_considered || determination_specifies_when_a_matter_exists_or_does_not_exist))
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_satisfying_assignment :
+    ndis_act_section_47b_subsection_12b_decision_determination_categories false false false false = true := rfl
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_depends_on_a_s47b_12b_determination_applies :
+    (ndis_act_section_47b_subsection_12b_decision_determination_categories false false false false = true) ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_depends_on_determination_specifies_methods_or_criteria :
+    (ndis_act_section_47b_subsection_12b_decision_determination_categories true false false false = false) ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_depends_on_determination_specifies_matters_may_must_or_must_not_be_considered :
+    (ndis_act_section_47b_subsection_12b_decision_determination_categories true false false false = false) ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories true false true false = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_depends_on_determination_specifies_when_a_matter_exists_or_does_not_exist :
+    (ndis_act_section_47b_subsection_12b_decision_determination_categories true false false false = false) ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories true false false true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_rejecting_assignment :
+    ndis_act_section_47b_subsection_12b_decision_determination_categories true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 47B(13): a subsection (12)(a) participant class may be specified by reference to matters about participants’ plans, participants, or both, including information in Agency records. The particular class rule is not supplied.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 47B Variation of participant’s plan when determination under section 34A takes effect.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8b6791e7b7c5fd2cc730f3e3f2e22bea02f8d3e5c3576a1a525a48ea29392611. -/
+def ndis_act_section_47b_subsection_13_high_support_classification_basis (a_participant_class_is_specified_under_s47b_12a class_uses_participant_or_plan_matters_or_agency_records : Bool) : Bool :=
+  ((!a_participant_class_is_specified_under_s47b_12a) || class_uses_participant_or_plan_matters_or_agency_records)
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_satisfying_assignment :
+    ndis_act_section_47b_subsection_13_high_support_classification_basis false false = true := rfl
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_depends_on_a_participant_class_is_specified_under_s47b_12a :
+    (ndis_act_section_47b_subsection_13_high_support_classification_basis false false = true) ∧
+      ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_depends_on_class_uses_participant_or_plan_matters_or_agency_records :
+    (ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false) ∧
+      ndis_act_section_47b_subsection_13_high_support_classification_basis true true = true := by constructor <;> rfl
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_rejecting_assignment :
+    ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -29671,6 +30652,522 @@ theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_input_as
 theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table_true_count : booleanTrueCount ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table = 1 := by decide
 theorem ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table_false_count : booleanFalseCount ndis_act_section_46b_subsection_1_garnishee_bar_after_exception_truth_table = 7 := by decide
+
+def ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_is_a_participant, changed_goals_statement_is_given_to_ceo] =>
+        ndis_act_section_47_subsection_1_participant_changed_goals_submission person_is_a_participant changed_goals_statement_is_given_to_ceo
+    | _ => false)
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table_row_count : ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table.length = 4 := by simp [ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table_true_count : booleanTrueCount ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table = 1 := by decide
+theorem ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table_false_count : booleanFalseCount ndis_act_section_47_subsection_1_participant_changed_goals_submission_truth_table = 3 := by decide
+
+def ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_a_participant, changed_goals_statement_is_given_to_ceo, plan_is_taken_to_include_changed_statement] =>
+        ndis_act_section_47_subsection_2_automatic_plan_inclusion person_is_a_participant changed_goals_statement_is_given_to_ceo plan_is_taken_to_include_changed_statement
+    | _ => false)
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table_row_count : ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table.length = 8 := by simp [ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table_true_count : booleanTrueCount ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table = 7 := by decide
+theorem ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table_false_count : booleanFalseCount ndis_act_section_47_subsection_2_automatic_plan_inclusion_truth_table = 1 := by decide
+
+def ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [changed_statement_received_by_ceo, agency_provided_varied_plan_copy_within_seven_days] =>
+        ndis_act_section_47_subsection_3_seven_day_copy_duty changed_statement_received_by_ceo agency_provided_varied_plan_copy_within_seven_days
+    | _ => false)
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table_row_count : ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table.length = 4 := by simp [ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table_true_count : booleanTrueCount ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table = 3 := by decide
+theorem ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table_false_count : booleanFalseCount ndis_act_section_47_subsection_3_seven_day_copy_duty_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [variation_is_covered_for_the_plan_framework, variation_corrects_minor_or_technical_error, prescribed_rules_conditions_are_satisfied, variation_is_in_writing, variation_excludes_goals_and_aspirations_statement] =>
+        ndis_act_section_47a_subsection_1_ceo_variation_gateway variation_is_covered_for_the_plan_framework variation_corrects_minor_or_technical_error prescribed_rules_conditions_are_satisfied variation_is_in_writing variation_excludes_goals_and_aspirations_statement
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table_row_count : ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table.length = 32 := by simp [ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1_ceo_variation_gateway_truth_table = 29 := by decide
+
+def ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_varies_plan_under_subsection_1, variation_was_prepared_with_participant] =>
+        ndis_act_section_47a_subsection_1_prepare_variation_with_participant ceo_varies_plan_under_subsection_1 variation_was_prepared_with_participant
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table_row_count : ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1_prepare_variation_with_participant_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [new_budget_amount_varied_for_maximum_period_change_s47a_1ab_a, new_plan_provides_total_amount_for_stated_support_s47a_1ab_b, new_plan_funding_period_count_or_duration_varied_s47a_1ab_c, new_plan_funding_proportion_varied_s47a_1ab_d, new_plan_provides_stated_support_periods_and_proportions_s47a_1ab_e, new_plan_32f6_restriction_varied_s47a_1ab_f, new_plan_32h1_support_requirement_varied_s47a_1ab_i] =>
+        ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes new_budget_amount_varied_for_maximum_period_change_s47a_1ab_a new_plan_provides_total_amount_for_stated_support_s47a_1ab_b new_plan_funding_period_count_or_duration_varied_s47a_1ab_c new_plan_funding_proportion_varied_s47a_1ab_d new_plan_provides_stated_support_periods_and_proportions_s47a_1ab_e new_plan_32f6_restriction_varied_s47a_1ab_f new_plan_32h1_support_requirement_varied_s47a_1ab_i
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table_row_count : ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table.length = 128 := by simp [ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table = 127 := by decide
+theorem ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [ceo_satisfied_s32f7_circumstance_and_variation_adds_32f6_restriction_s47a_1ab_g, ceo_satisfied_no_s32f7_circumstance_and_variation_removes_32f6_restriction_s47a_1ab_h, ceo_satisfied_crisis_or_emergency_from_significant_support_change_s47a_1ab_ji, ceo_satisfied_funding_needed_after_fraud_or_financial_exploitation_s47a_1ab_jia, variation_necessary_to_prevent_or_lessen_life_health_or_safety_threat_s47a_1ab_jib, related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_s47a_1ab_jii, rules_prescribed_s47a_1ab_jiii_circumstance_exists_for_participant] =>
+        ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes ceo_satisfied_s32f7_circumstance_and_variation_adds_32f6_restriction_s47a_1ab_g ceo_satisfied_no_s32f7_circumstance_and_variation_removes_32f6_restriction_s47a_1ab_h ceo_satisfied_crisis_or_emergency_from_significant_support_change_s47a_1ab_ji ceo_satisfied_funding_needed_after_fraud_or_financial_exploitation_s47a_1ab_jia variation_necessary_to_prevent_or_lessen_life_health_or_safety_threat_s47a_1ab_jib related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_s47a_1ab_jii rules_prescribed_s47a_1ab_jiii_circumstance_exists_for_participant
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table_row_count : ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table.length = 128 := by simp [ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table = 127 := by decide
+theorem ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [a_basic_s47a_1ab_route_is_satisfied, a_conditioned_s47a_1ab_route_is_satisfied] =>
+        ndis_act_section_47a_subsection_1ab_budget_variation_covered a_basic_s47a_1ab_route_is_satisfied a_conditioned_s47a_1ab_route_is_satisfied
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table_row_count : ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1ab_budget_variation_covered_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [new_plan_budget_variation_covered_under_s47a_1ab, new_plan_variation_relates_to_general_supports_s47a_1aa_b, new_plan_support_statement_management_varied_s47a_1aa_c, new_plan_maximum_period_varied_s47a_1aa_d, new_plan_reassessment_circumstances_varied_s47a_1aa_e] =>
+        ndis_act_section_47a_subsection_1aa_new_framework_variation_routes new_plan_budget_variation_covered_under_s47a_1ab new_plan_variation_relates_to_general_supports_s47a_1aa_b new_plan_support_statement_management_varied_s47a_1aa_c new_plan_maximum_period_varied_s47a_1aa_d new_plan_reassessment_circumstances_varied_s47a_1aa_e
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table_row_count : ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table.length = 32 := by simp [ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table = 31 := by decide
+theorem ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1aa_new_framework_variation_routes_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [old_plan_statement_or_support_funding_varied, ceo_satisfied_crisis_or_emergency_due_to_significant_support_needs_change, related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_and_variation_relates, variation_is_for_change_to_reassessment_date, minor_variation_increases_support_funding] =>
+        ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation old_plan_statement_or_support_funding_varied ceo_satisfied_crisis_or_emergency_due_to_significant_support_needs_change related_post_effect_information_from_36_2_or_50_2_request_excluding_ceo_initiated_50_2_and_variation_relates variation_is_for_change_to_reassessment_date minor_variation_increases_support_funding
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table_row_count : ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table.length = 32 := by simp [ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table = 15 := by decide
+theorem ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation_truth_table = 17 := by decide
+
+def ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [component_amounts_varied_for_1a_ab_categorization, variation_would_increase_total_plan_funding] =>
+        ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total component_amounts_varied_for_1a_ab_categorization variation_would_increase_total_plan_funding
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table_row_count : ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [old_plan_reassessment_date_or_circumstances_varied_s47a_1a_a, old_plan_funding_components_specified_and_support_categories_changed_s47a_1a_ab, old_plan_component_amounts_changed_for_ab_categorization_without_total_increase_s47a_1a_ac, old_plan_all_supports_funding_period_schedule_changed_s47a_1a_ad, old_plan_group_funding_period_schedule_changed_s47a_1a_ae, old_plan_general_supports_varied_s47a_1a_ag, old_plan_support_statement_management_varied_s47a_1a_b, old_plan_specified_support_provider_or_manner_changed_s47a_1a_c, old_plan_statement_or_funding_varied_under_qualifying_1a_d_route] =>
+        ndis_act_section_47a_subsection_1a_old_framework_variation_routes old_plan_reassessment_date_or_circumstances_varied_s47a_1a_a old_plan_funding_components_specified_and_support_categories_changed_s47a_1a_ab old_plan_component_amounts_changed_for_ab_categorization_without_total_increase_s47a_1a_ac old_plan_all_supports_funding_period_schedule_changed_s47a_1a_ad old_plan_group_funding_period_schedule_changed_s47a_1a_ae old_plan_general_supports_varied_s47a_1a_ag old_plan_support_statement_management_varied_s47a_1a_b old_plan_specified_support_provider_or_manner_changed_s47a_1a_c old_plan_statement_or_funding_varied_under_qualifying_1a_d_route
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table_row_count : ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table.length = 512 := by simp [ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table = 511 := by decide
+theorem ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1a_old_framework_variation_routes_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [plan_is_new_framework, new_framework_route_is_covered_under_s47a_1aa, plan_is_old_framework, old_framework_route_is_covered_under_s47a_1a] =>
+        ndis_act_section_47a_subsection_1_framework_specific_variation_route plan_is_new_framework new_framework_route_is_covered_under_s47a_1aa plan_is_old_framework old_framework_route_is_covered_under_s47a_1a
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table_row_count : ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table.length = 16 := by simp [ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table = 7 := by decide
+theorem ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1_framework_specific_variation_route_truth_table = 9 := by decide
+
+def ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [total_funding_amount_is_changed_under_subsection_1, act_or_rules_expressly_prohibit_this_amount_change] =>
+        ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission total_funding_amount_is_changed_under_subsection_1 act_or_rules_expressly_prohibit_this_amount_change
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table_row_count : ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table = 1 := by decide
+theorem ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission_truth_table = 3 := by decide
+
+def ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [old_plan_variation_is_covered_by_s47a_1a_ab_to_ae, variation_complies_with_s33_2a_to_2d_and_any_applicable_determination] =>
+        ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance old_plan_variation_is_covered_by_s47a_1a_ab_to_ae variation_complies_with_s33_2a_to_2d_and_any_applicable_determination
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table_row_count : ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [old_framework_total_funding_amount_is_varied, variation_is_covered_by_old_framework_s47a_1a_d] =>
+        ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route old_framework_total_funding_amount_is_varied variation_is_covered_by_old_framework_s47a_1a_d
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table_row_count : ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [variation_kind_is_covered_by_s47a_1aa_1ab_or_1a, rules_prescribe_a_further_limiting_condition, further_rule_condition_is_satisfied] =>
+        ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds variation_kind_is_covered_by_s47a_1aa_1ab_or_1a rules_prescribe_a_further_limiting_condition further_rule_condition_is_satisfied
+    | _ => false)
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table_row_count : ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table.length = 8 := by simp [ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table = 7 := by decide
+theorem ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [participant_requests_variation, ceo_acts_on_own_initiative] =>
+        ndis_act_section_47a_subsection_2_variation_initiation_routes participant_requests_variation ceo_acts_on_own_initiative
+    | _ => false)
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table_row_count : ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_2_variation_initiation_routes_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [new_framework_support_statement_is_varied, ceo_had_regard_to_participant_goals, ceo_satisfied_s32d_6b_for_general_supports, ceo_had_regard_to_participant_plan_management_preference, ceo_had_regard_to_current_and_previous_plan_operation_and_effectiveness, ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans, ceo_satisfied_of_any_applicable_s47a_2a_f_rules_matters] =>
+        ndis_act_section_47a_subsection_2a_new_framework_statement_considerations new_framework_support_statement_is_varied ceo_had_regard_to_participant_goals ceo_satisfied_s32d_6b_for_general_supports ceo_had_regard_to_participant_plan_management_preference ceo_had_regard_to_current_and_previous_plan_operation_and_effectiveness ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans ceo_satisfied_of_any_applicable_s47a_2a_f_rules_matters
+    | _ => false)
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table_row_count : ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table.length = 128 := by simp [ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table = 65 := by decide
+theorem ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_2a_new_framework_statement_considerations_truth_table = 63 := by decide
+
+def ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [old_framework_support_statement_is_varied, ceo_had_regard_to_participant_goals, ceo_had_regard_to_relevant_assessments, ceo_satisfied_s34_for_funded_supports_and_general_supports, ceo_applied_any_s35_rules, ceo_had_regard_to_participant_plan_management_preference, ceo_had_regard_to_previous_plan_operation_and_effectiveness, ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans] =>
+        ndis_act_section_47a_subsection_3_old_framework_statement_considerations old_framework_support_statement_is_varied ceo_had_regard_to_participant_goals ceo_had_regard_to_relevant_assessments ceo_satisfied_s34_for_funded_supports_and_general_supports ceo_applied_any_s35_rules ceo_had_regard_to_participant_plan_management_preference ceo_had_regard_to_previous_plan_operation_and_effectiveness ceo_had_regard_to_s46_acquittal_compliance_for_current_and_previous_plans
+    | _ => false)
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table_row_count : ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table.length = 256 := by simp [ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table = 129 := by decide
+theorem ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_3_old_framework_statement_considerations_truth_table = 127 := by decide
+
+def ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [participant_requested_variation, response_occurs_within_21_day_period, ceo_decides_to_vary, ceo_decides_not_to_vary, ceo_notifies_participant_more_time_is_required] =>
+        ndis_act_section_47a_subsection_4_request_response_within_21_days participant_requested_variation response_occurs_within_21_day_period ceo_decides_to_vary ceo_decides_not_to_vary ceo_notifies_participant_more_time_is_required
+    | _ => false)
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table_row_count : ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table.length = 32 := by simp [ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table = 23 := by decide
+theorem ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_4_request_response_within_21_days_truth_table = 9 := by decide
+
+def ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_did_not_do_a_subsection_4_thing_within_21_days, ceo_is_taken_to_have_decided_not_to_vary] =>
+        ndis_act_section_47a_subsection_5_default_decision_not_to_vary ceo_did_not_do_a_subsection_4_thing_within_21_days ceo_is_taken_to_have_decided_not_to_vary
+    | _ => false)
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table_row_count : ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_5_default_decision_not_to_vary_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rules_specify_matters_for_s47a_6, ceo_makes_own_initiative_decision_or_does_subsection_4_thing, ceo_had_regard_to_specified_matters] =>
+        ndis_act_section_47a_subsection_6_rules_specified_matters_consideration rules_specify_matters_for_s47a_6 ceo_makes_own_initiative_decision_or_does_subsection_4_thing ceo_had_regard_to_specified_matters
+    | _ => false)
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table_row_count : ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table.length = 8 := by simp [ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table = 7 := by decide
+theorem ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_6_rules_specified_matters_consideration_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_notified_more_time_under_s47a_4d, rules_prescribe_extended_decision_period, decision_is_within_rules_period, decision_is_as_soon_as_reasonably_practicable_having_regard_to_s50] =>
+        ndis_act_section_47a_subsection_8_decision_after_more_time_notice ceo_notified_more_time_under_s47a_4d rules_prescribe_extended_decision_period decision_is_within_rules_period decision_is_as_soon_as_reasonably_practicable_having_regard_to_s50
+    | _ => false)
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table_row_count : ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table.length = 16 := by simp [ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table = 12 := by decide
+theorem ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_8_decision_after_more_time_notice_truth_table = 4 := by decide
+
+def ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [participant_requested_variation, ceo_makes_variation_under_subsection_1, variation_differs_from_request] =>
+        ndis_act_section_47a_subsection_9_requested_variation_may_differ participant_requested_variation ceo_makes_variation_under_subsection_1 variation_differs_from_request
+    | _ => false)
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table_row_count : ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table.length = 8 := by simp [ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table = 1 := by decide
+theorem ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_9_requested_variation_may_differ_truth_table = 7 := by decide
+
+def ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_variation_under_subsection_1, specified_effective_day_is_not_before_day_variation_is_made] =>
+        ndis_act_section_47a_subsection_10_effective_date_not_before_variation ceo_makes_variation_under_subsection_1 specified_effective_day_is_not_before_day_variation_is_made
+    | _ => false)
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table_row_count : ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_10_effective_date_not_before_variation_truth_table = 1 := by decide
+
+def ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [plan_variation_takes_effect, agency_provides_varied_plan_copy_within_seven_days] =>
+        ndis_act_section_47a_subsection_11_agency_copy_within_seven_days plan_variation_takes_effect agency_provides_varied_plan_copy_within_seven_days
+    | _ => false)
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table_row_count : ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table.length = 4 := by simp [ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table_true_count : booleanTrueCount ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table = 3 := by decide
+theorem ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table_false_count : booleanFalseCount ndis_act_section_47a_subsection_11_agency_copy_within_seven_days_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section_34a_reduction_determination_applies_to_plan, stated_total_is_taken_to_be_reduced_under_s34a_2c, participant_is_high_support_needs] =>
+        ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route section_34a_reduction_determination_applies_to_plan stated_total_is_taken_to_be_reduced_under_s34a_2c participant_is_high_support_needs
+    | _ => false)
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table_row_count : ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table.length = 8 := by simp [ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table = 1 := by decide
+theorem ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route_truth_table = 7 := by decide
+
+def ndis_act_section_47b_subsection_2_high_support_classification_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [participant_is_member_of_class_in_s47b_12a_determination, participant_is_high_support_needs] =>
+        ndis_act_section_47b_subsection_2_high_support_classification participant_is_member_of_class_in_s47b_12a_determination participant_is_high_support_needs
+    | _ => false)
+theorem ndis_act_section_47b_subsection_2_high_support_classification_truth_table_row_count : ndis_act_section_47b_subsection_2_high_support_classification_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_2_high_support_classification_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_2_high_support_classification_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_2_high_support_classification_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_2_high_support_classification_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_2_high_support_classification_truth_table = 2 := by decide
+theorem ndis_act_section_47b_subsection_2_high_support_classification_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_2_high_support_classification_truth_table = 2 := by decide
+
+def ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [an_approved_form_exists_for_the_request, request_uses_the_approved_form] =>
+        ndis_act_section_47b_subsection_1_approved_form_if_any an_approved_form_exists_for_the_request request_uses_the_approved_form
+    | _ => false)
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table_row_count : ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table = 3 := by decide
+theorem ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_1_approved_form_if_any_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [request_is_made_within_90_days_of_s34a_determination, exceptional_circumstances_justify_ceo_extension, ceo_gave_written_extension_notice, request_is_made_by_end_of_extended_period] =>
+        ndis_act_section_47b_subsection_3_request_deadline_and_extension request_is_made_within_90_days_of_s34a_determination exceptional_circumstances_justify_ceo_extension ceo_gave_written_extension_notice request_is_made_by_end_of_extended_period
+    | _ => false)
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table_row_count : ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table.length = 16 := by simp [ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table = 9 := by decide
+theorem ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_3_request_deadline_and_extension_truth_table = 7 := by decide
+
+def ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [s47b_1_reduced_funding_high_support_route_is_satisfied, request_complies_with_an_approved_form_if_any, request_meets_the_s47b_3_deadline_or_extension] =>
+        ndis_act_section_47b_subsections_1_and_3_valid_request_route s47b_1_reduced_funding_high_support_route_is_satisfied request_complies_with_an_approved_form_if_any request_meets_the_s47b_3_deadline_or_extension
+    | _ => false)
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table_row_count : ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table.length = 8 := by simp [ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table = 1 := by decide
+theorem ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsections_1_and_3_valid_request_route_truth_table = 7 := by decide
+
+def ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [a_valid_s47b_request_was_made, ceo_response_is_within_21_days_of_request, ceo_decided_whether_participant_is_high_support_needs, ceo_notified_participant_more_time_is_required] =>
+        ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days a_valid_s47b_request_was_made ceo_response_is_within_21_days_of_request ceo_decided_whether_participant_is_high_support_needs ceo_notified_participant_more_time_is_required
+    | _ => false)
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table_row_count : ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table.length = 16 := by simp [ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table = 11 := by decide
+theorem ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days_truth_table = 5 := by decide
+
+def ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [ceo_decided_participant_is_high_support_needs, ceo_response_is_within_21_days_of_that_decision, ceo_varied_plan_under_subsection_8, ceo_decided_not_to_vary_plan, ceo_notified_participant_more_time_to_decide_variation, a_s47b_12b_determination_exists, ceo_had_regard_to_s47b_12b_determination] =>
+        ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days ceo_decided_participant_is_high_support_needs ceo_response_is_within_21_days_of_that_decision ceo_varied_plan_under_subsection_8 ceo_decided_not_to_vary_plan ceo_notified_participant_more_time_to_decide_variation a_s47b_12b_determination_exists ceo_had_regard_to_s47b_12b_determination
+    | _ => false)
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table_row_count : ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table.length = 128 := by simp [ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table = 89 := by decide
+theorem ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days_truth_table = 39 := by decide
+
+def ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_did_not_do_an_applicable_subsection_4_or_5_thing_within_its_period, ceo_is_taken_to_have_decided_not_to_vary] =>
+        ndis_act_section_47b_subsection_6_default_decision_not_to_vary ceo_did_not_do_an_applicable_subsection_4_or_5_thing_within_its_period ceo_is_taken_to_have_decided_not_to_vary
+    | _ => false)
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table_row_count : ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table = 3 := by decide
+theorem ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_6_default_decision_not_to_vary_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_notified_more_time_under_subsection_4b_or_5b, ceo_makes_required_decision_as_soon_as_reasonably_practicable] =>
+        ndis_act_section_47b_subsection_7_decision_after_more_time_notice ceo_notified_more_time_under_subsection_4b_or_5b ceo_makes_required_decision_as_soon_as_reasonably_practicable
+    | _ => false)
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table_row_count : ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table = 3 := by decide
+theorem ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_7_decision_after_more_time_notice_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [group_is_assistance_with_daily_living, group_is_home_and_living, group_is_specified_by_s47b_12c_determination, group_is_assistance_with_social_economic_and_community_participation, group_is_improved_daily_living_skills] =>
+        ndis_act_section_47b_subsection_9_funding_component_group_coverage group_is_assistance_with_daily_living group_is_home_and_living group_is_specified_by_s47b_12c_determination group_is_assistance_with_social_economic_and_community_participation group_is_improved_daily_living_skills
+    | _ => false)
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table_row_count : ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table.length = 32 := by simp [ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table = 7 := by decide
+theorem ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_9_funding_component_group_coverage_truth_table = 25 := by decide
+
+def ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [valid_s47b_1_and_3_request_route, ceo_decided_participant_is_high_support_needs, funding_group_is_covered_by_s47b_9, aggregate_component_increase_is_within_s47b_8_gap] =>
+        ndis_act_section_47b_subsection_8_discretionary_funding_increase_route valid_s47b_1_and_3_request_route ceo_decided_participant_is_high_support_needs funding_group_is_covered_by_s47b_9 aggregate_component_increase_is_within_s47b_8_gap
+    | _ => false)
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table_row_count : ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table.length = 16 := by simp [ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table = 1 := by decide
+theorem ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_8_discretionary_funding_increase_route_truth_table = 15 := by decide
+
+def ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [participant_requested_s47b_variation, ceo_makes_s47b_8_variation, variation_differs_from_requested_variation] =>
+        ndis_act_section_47b_subsection_10_variation_may_differ_from_request participant_requested_s47b_variation ceo_makes_s47b_8_variation variation_differs_from_requested_variation
+    | _ => false)
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table_row_count : ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table.length = 8 := by simp [ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table = 1 := by decide
+theorem ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_10_variation_may_differ_from_request_truth_table = 7 := by decide
+
+def ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [a_s47b_plan_variation_takes_effect, agency_provided_varied_plan_copy_within_seven_days] =>
+        ndis_act_section_47b_subsection_11_copy_within_seven_days a_s47b_plan_variation_takes_effect agency_provided_varied_plan_copy_within_seven_days
+    | _ => false)
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table_row_count : ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table = 3 := by decide
+theorem ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_11_copy_within_seven_days_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [instrument_specifies_participant_class_under_12a, instrument_specifies_decision_methods_matters_or_circumstances_under_12b, instrument_specifies_covered_support_group_under_12c, instrument_is_made_by_minister_as_legislative_instrument] =>
+        ndis_act_section_47b_subsection_12_ministerial_determination_scope instrument_specifies_participant_class_under_12a instrument_specifies_decision_methods_matters_or_circumstances_under_12b instrument_specifies_covered_support_group_under_12c instrument_is_made_by_minister_as_legislative_instrument
+    | _ => false)
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table_row_count : ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table.length = 16 := by simp [ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table = 7 := by decide
+theorem ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_12_ministerial_determination_scope_truth_table = 9 := by decide
+
+def ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [a_s47b_12b_determination_applies, determination_specifies_methods_or_criteria, determination_specifies_matters_may_must_or_must_not_be_considered, determination_specifies_when_a_matter_exists_or_does_not_exist] =>
+        ndis_act_section_47b_subsection_12b_decision_determination_categories a_s47b_12b_determination_applies determination_specifies_methods_or_criteria determination_specifies_matters_may_must_or_must_not_be_considered determination_specifies_when_a_matter_exists_or_does_not_exist
+    | _ => false)
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table_row_count : ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table.length = 16 := by simp [ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table = 15 := by decide
+theorem ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_12b_decision_determination_categories_truth_table = 1 := by decide
+
+def ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [a_participant_class_is_specified_under_s47b_12a, class_uses_participant_or_plan_matters_or_agency_records] =>
+        ndis_act_section_47b_subsection_13_high_support_classification_basis a_participant_class_is_specified_under_s47b_12a class_uses_participant_or_plan_matters_or_agency_records
+    | _ => false)
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table_row_count : ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table.length = 4 := by simp [ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table, booleanAssignments_length]
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table = 3 := by decide
+theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

@@ -6,7 +6,7 @@ set_option maxRecDepth 10000
 # National Disability Insurance Scheme access and support criteria
 
 Source A: National Disability Insurance Scheme Act 2013, compilation
-C2026C00517, sections 24-34 and selected rules in sections 36-46B.
+C2026C00517, sections 24-34 and selected rules in sections 36-47B.
 
 Source B: National Disability Insurance Scheme (Supports for Participants)
 Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
@@ -879,6 +879,126 @@ theorem section_46a_46b_protection_and_exception_examples :
     ndis_act_section_46b_subsection_1_garnishee_bar_after_exception true true false = true := by
   decide
 
+theorem section_47_changed_goals_and_copy_duties :
+    ndis_act_section_47_subsection_1_participant_changed_goals_submission true true = true ∧
+      ndis_act_section_47_subsection_1_participant_changed_goals_submission false true = false ∧
+      ndis_act_section_47_subsection_2_automatic_plan_inclusion true true true = true ∧
+      ndis_act_section_47_subsection_2_automatic_plan_inclusion true true false = false ∧
+      ndis_act_section_47_subsection_3_seven_day_copy_duty true true = true ∧
+      ndis_act_section_47_subsection_3_seven_day_copy_duty true false = false := by
+  decide
+
+theorem section_47_and_47a_distinguish_participant_and_ceo_variations :
+    ndis_act_section_47_subsection_2_automatic_plan_inclusion true true true = true ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway true false true true false = false ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway true false true true true = true := by
+  decide
+
+theorem section_47a_framework_routes_and_statutory_gateway :
+    ndis_act_section_47a_subsection_1ab_basic_new_budget_variation_routes
+      false false false false false false true = true ∧
+      ndis_act_section_47a_subsection_1ab_conditioned_new_budget_variation_routes
+      false false false false false false true = true ∧
+      ndis_act_section_47a_subsection_1ab_budget_variation_covered true false = true ∧
+      ndis_act_section_47a_subsection_1aa_new_framework_variation_routes
+        true false false false false = true ∧
+      ndis_act_section_47a_subsection_1a_d_old_framework_qualifying_variation
+        true false true false false = true ∧
+      ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total
+        true false = true ∧
+      ndis_act_section_47a_subsection_1a_ac_component_amounts_do_not_increase_total
+        true true = false ∧
+      ndis_act_section_47a_subsection_1a_old_framework_variation_routes
+        false false false false false false false false true = true ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route
+        true true false true = true ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route
+        false false true true = true ∧
+      ndis_act_section_47a_subsection_1_framework_specific_variation_route
+        false false false false = false ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway
+        true false true true true = true ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway
+        false false true true true = false ∧
+      ndis_act_section_47a_subsection_1_ceo_variation_gateway
+        true false true true false = false ∧
+      ndis_act_section_47a_subsection_1_prepare_variation_with_participant
+        true true = true ∧
+      ndis_act_section_47a_subsection_1_prepare_variation_with_participant
+        true false = false := by
+  decide
+
+theorem section_47a_old_funding_limits_and_rule_conditions :
+    ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission
+      true false = true ∧
+      ndis_act_section_47a_subsection_1b_aa_default_total_amount_change_permission
+        true true = false ∧
+      ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance
+        true true = true ∧
+      ndis_act_section_47a_subsection_1b_a_old_framework_schedule_compliance
+        true false = false ∧
+      ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route
+        true true = true ∧
+      ndis_act_section_47a_subsection_1b_b_old_plan_total_amount_only_under_d_route
+        true false = false ∧
+      ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds
+        true true true = true ∧
+      ndis_act_section_47a_subsection_1c_rules_can_limit_enumerated_variation_kinds
+        true true false = false ∧
+      ndis_act_section_47a_subsection_2_variation_initiation_routes true false = true ∧
+      ndis_act_section_47a_subsection_2_variation_initiation_routes false true = true ∧
+      ndis_act_section_47a_subsection_2_variation_initiation_routes false false = false := by
+  decide
+
+theorem section_47a_plan_specific_consideration_duties :
+    ndis_act_section_47a_subsection_2a_new_framework_statement_considerations
+      true true true true true true true = true ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations
+        true true false true true true true = false ∧
+      ndis_act_section_47a_subsection_2a_new_framework_statement_considerations
+        false false false false false false false = true ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations
+        true true true true true true true true = true ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations
+        true true true true false true true true = false ∧
+      ndis_act_section_47a_subsection_3_old_framework_statement_considerations
+        false false false false false false false false = true := by
+  decide
+
+theorem section_47a_request_decisions_and_deadlines :
+    ndis_act_section_47a_subsection_4_request_response_within_21_days
+      true true true false false = true ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days
+        true true false true false = true ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days
+        true true false false true = true ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days
+        true false true false false = false ∧
+      ndis_act_section_47a_subsection_4_request_response_within_21_days
+        true true false false false = false ∧
+      ndis_act_section_47a_subsection_5_default_decision_not_to_vary true true = true ∧
+      ndis_act_section_47a_subsection_5_default_decision_not_to_vary true false = false ∧
+      ndis_act_section_47a_subsection_6_rules_specified_matters_consideration
+        true true true = true ∧
+      ndis_act_section_47a_subsection_6_rules_specified_matters_consideration
+        true true false = false ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice
+        true true true false = true ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice
+        true false false true = true ∧
+      ndis_act_section_47a_subsection_8_decision_after_more_time_notice
+        true false false false = false := by
+  decide
+
+theorem section_47a_variation_effect_and_copy :
+    ndis_act_section_47a_subsection_9_requested_variation_may_differ true true true = true ∧
+      ndis_act_section_47a_subsection_9_requested_variation_may_differ false true true = false ∧
+      ndis_act_section_47a_subsection_10_effective_date_not_before_variation true true = true ∧
+      ndis_act_section_47a_subsection_10_effective_date_not_before_variation true false = false ∧
+      ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true true = true ∧
+      ndis_act_section_47a_subsection_11_agency_copy_within_seven_days true false = false := by
+  decide
+
 theorem section_33_approval_timing_and_provider_requirements :
     ndis_act_section_33_subsection_4_approval_decision_timing
       true true true false = true ∧
@@ -907,6 +1027,91 @@ theorem sections_32_and_33_support_a_participant_prepared_plan :
         true true true true true true true true = true ∧
       ndis_act_section_33_subsection_2_participant_supports_statement
         true true true true true true true true true = true := by
+  decide
+
+/-- Section 47B(8): increases across component amounts cannot exceed the gap between the
+original plan total and the reduced total under section 34A(2)(c). -/
+def section47bFundingIncreaseWithinReductionGap
+    (originalAmount reducedAmount : Nat) (componentIncreases : List Nat) : Bool :=
+  decide (reducedAmount ≤ originalAmount ∧
+    componentIncreases.sum ≤ originalAmount - reducedAmount)
+
+theorem section_47b_high_support_definition_is_class_membership_iff :
+    ndis_act_section_47b_subsection_2_high_support_classification true true = true ∧
+      ndis_act_section_47b_subsection_2_high_support_classification true false = false ∧
+      ndis_act_section_47b_subsection_2_high_support_classification false true = false ∧
+      ndis_act_section_47b_subsection_2_high_support_classification false false = true := by
+  decide
+
+theorem section_47b_request_routes_and_decision_deadlines :
+    ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route
+      true true true = true ∧
+      ndis_act_section_47b_subsection_1_reduced_funding_high_support_request_route
+        true false true = false ∧
+      ndis_act_section_47b_subsection_1_approved_form_if_any false false = true ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension
+        false true true true = true ∧
+      ndis_act_section_47b_subsection_3_request_deadline_and_extension
+        false true false true = false ∧
+      ndis_act_section_47b_subsections_1_and_3_valid_request_route true true true = true ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days
+        true true true false = true ∧
+      ndis_act_section_47b_subsection_4_initial_high_support_decision_within_21_days
+        true false true false = false := by
+  decide
+
+theorem section_47b_second_decision_has_distinct_notice_and_regard_routes :
+    ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days
+      true true true false false true true = true ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days
+        true true true false false true false = false ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days
+        true true false true false true true = true ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days
+        true true false false true true false = true ∧
+      ndis_act_section_47b_subsection_5_plan_variation_decision_within_21_days
+        true false true false false false true = false := by
+  decide
+
+theorem section_47b_timeout_and_follow_up_duties :
+    ndis_act_section_47b_subsection_6_default_decision_not_to_vary true true = true ∧
+      ndis_act_section_47b_subsection_6_default_decision_not_to_vary true false = false ∧
+      ndis_act_section_47b_subsection_7_decision_after_more_time_notice true true = true ∧
+      ndis_act_section_47b_subsection_7_decision_after_more_time_notice true false = false ∧
+      ndis_act_section_47b_subsection_11_copy_within_seven_days true true = true ∧
+      ndis_act_section_47b_subsection_11_copy_within_seven_days true false = false := by
+  decide
+
+theorem section_47b_funding_groups_and_discretionary_variation_limits :
+    ndis_act_section_47b_subsection_9_funding_component_group_coverage
+      true false false false false = true ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage
+        false false false true false = false ∧
+      ndis_act_section_47b_subsection_9_funding_component_group_coverage
+        false false true false false = true ∧
+      section47bFundingIncreaseWithinReductionGap 1000 700 [100, 200] = true ∧
+      section47bFundingIncreaseWithinReductionGap 1000 700 [100, 201] = false ∧
+      section47bFundingIncreaseWithinReductionGap 700 1000 [] = false ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route
+        true true true (section47bFundingIncreaseWithinReductionGap 1000 700 [100, 200]) = true ∧
+      ndis_act_section_47b_subsection_8_discretionary_funding_increase_route
+        true true true (section47bFundingIncreaseWithinReductionGap 1000 700 [100, 201]) = false := by
+  decide
+
+theorem section_47b_determination_and_variation_flexibility_examples :
+    ndis_act_section_47b_subsection_10_variation_may_differ_from_request true true true = true ∧
+      ndis_act_section_47b_subsection_10_variation_may_differ_from_request
+        true true false = false ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope
+        true false false true = true ∧
+      ndis_act_section_47b_subsection_12_ministerial_determination_scope
+        false false false true = false ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories
+        true false true false = true ∧
+      ndis_act_section_47b_subsection_12b_decision_determination_categories
+        true false false false = false ∧
+      ndis_act_section_47b_subsection_13_high_support_classification_basis true true = true ∧
+      ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false := by
   decide
 
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/

@@ -1,10 +1,9 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after NDIS Act sections 46A and 46B. The ledger covers 852 Commonwealth
-rule records across 256 title-section pairs, including Criminal Code sections
-71.2-71.23, 72.2-72.19, and 72.22-72.45. Other
-provisions remain unmodeled.
+checks after NDIS Act section 47B. The ledger covers 895 Commonwealth
+rule records across 259 title-section pairs, including Criminal Code sections
+71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
@@ -12,19 +11,35 @@ date.
 
 ## Latest local section run
 
-Sections 46A and 46B used resident Qwen3 8B in one sequential local-model run.
-The 231-character section 46A proposal used 381 prompt and 135 generated
-tokens in 1.459 seconds; Ollama reported 0.133 seconds of model-load time.
-The 771-character section 46B proposal used 489 prompt and 170 generated
-tokens in 1.753 seconds; reported model-load time was 0.127 seconds. Neither
-excerpt was truncated, and both came from the hash-verified local cache.
-Cached-token counts were unavailable. At 11:15 AEDT the queue was active with
-zero restarts; Qwen3 remained resident at 100% GPU placement. The RTX 3080 was
-at 0% utilization with 7,504 MiB of 10,240 MiB in use. The proposals captured
-the high-level protection and account conditions but omitted the full
-Chapter 7 qualifier and the exception's precise actor conditions and
-discretionary effect. Source review restored those boundaries. This is a warm
-local inference run, not a cold-start or end-to-end law-review rate.
+Section 47B used resident Qwen3 8B on the RTX 3080. The complete 4,786-character
+excerpt used 1,406 prompt and 153 generated tokens in 2.014 seconds; Ollama
+reported 0.136 seconds of model-load time. Cached-token counts were unavailable.
+The model summary retained the broad request and funding cap but omitted the
+staged 21-day decisions, separate more-time notices, timeout default, support
+group exclusions, copy duty, and determination details. Source review added
+16 formulas over 288 assignments, including a Lean-checked numerical funding
+cap. At 11:59 AEDT the queue service was active, Qwen3 remained resident at
+100% GPU placement, and the RTX 3080 was at 0% utilization with 7,506 MiB of
+10,240 MiB in use. This is a warm local inference run, not a cold-start or
+end-to-end law-review rate. See [`NDIS_ACT_47B.md`](NDIS_ACT_47B.md).
+
+The preceding section 47 and 47A run is recorded below.
+
+Sections 47 and 47A used resident Qwen3 8B in one sequential local-model run.
+The complete 956-character section 47 proposal used 548 prompt and 133
+generated tokens in 1.492 seconds; Ollama reported 0.139 seconds of model-load
+time. The complete 13,865-character section 47A proposal used 3,276 prompt and
+165 generated tokens in 2.540 seconds; reported model-load time was 0.127
+seconds. Neither proposal was truncated, and both used the hash-verified local
+cache. Combined usage was 3,824 prompt and 298 generated tokens in 4.032
+seconds. Cached-token counts were unavailable. The draft identified section
+47A's broad gateway but omitted its new- and old-framework variation classes,
+cross-reference safeguards, and request-decision duties. Source review added
+27 formulas over 1,392 assignments while preserving the separate plan routes
+and mandatory duties. At 11:40 AEDT the campaign service was active and scanning
+25 pinned jobs; Qwen3 remained resident at 100% GPU placement. The RTX 3080 was
+at 0% utilization with 7,504 MiB of 10,240 MiB in use. This is a warm local
+inference run, not a cold-start or end-to-end law-review rate.
 
 The preceding section 46 run used 960 prompt and 154 generated tokens in 1.794
 seconds; Ollama reported 0.135 seconds of model-load time. See
@@ -61,10 +76,10 @@ generated tokens in 2.581 seconds; the section 33(2D)(b)-(e) proposal used
 and (7) proposal used 815 prompt and 190 generated tokens in 2.078 seconds;
 the complete section 36 proposal used 1,203 prompt and 194 generated tokens
 in 2.233 seconds.
-Local source and full-provision hashes regenerated all 852 records. The 38-job
-Lean build passed, and the axiom audit passed across 9,439 public declarations
+Local source and full-provision hashes regenerated all 895 records. The 38-job
+Lean build passed, and the axiom audit passed across 9,908 public declarations
 with only standard Lean dependencies. The bounded Commonwealth logic inventory
-contains 813 predicates and 94,496 assignments: 812 Lean tables cover 61,728
+contains 856 predicates and 96,176 assignments: 855 Lean tables cover 63,408
 rows, and the
 15-input Migration Act section 46
 table's 32,768 rows are enumerated in Python. Every predicate has both

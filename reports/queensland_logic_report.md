@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 178 pinned sections across two Acts. These are separate from the
+rules in 183 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -232,3 +232,18 @@ emergency or minimum-standard work is needed. Seven attempts used 4,388
 prompt tokens, 1,229 generated tokens and 14.54 seconds of model-call time.
 Waiting and compilation are excluded. These comparisons do not establish
 complete legal fidelity.
+
+
+## Emergency repair process
+
+The [model](../LeanAuLaw/Queensland/EmergencyRepairProcess.lean) adds selected
+rules in sections 217–220. It represents the domestic-violence notice exception,
+notice recipients, tenant and agent repair routes, the cost cap and the
+reimbursement application conditions.
+
+The [comparisons](qld_emergency_process_comparisons.json) cover five local
+draft jobs. Section 218 differed on two of eight restricted assignments.
+Sections 219A and 220 agreed on their restricted domains. Section 217 failed
+validation and section 219 lacked a meaningful amount comparison.
+Thirteen attempts used 11,444 prompt tokens, 3,454 generated tokens and
+40.80 seconds of model-call time. Waiting and compilation are excluded.

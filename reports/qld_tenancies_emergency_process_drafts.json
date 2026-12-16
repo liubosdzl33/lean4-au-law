@@ -1,0 +1,827 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "217": "When does a tenant have to give notice of damage to the nominated repairer?",
+      "218": "When may the tenant arrange emergency repairs under section 218?",
+      "219": "What is the maximum amount for emergency repairs arranged by the tenant?",
+      "219A": "When may the lessor's agent arrange emergency repairs?",
+      "220": "When may a tenant apply for an order about reimbursement under section 220?"
+    }
+  },
+  "drafts": {
+    "217": {
+      "binding": {
+        "section": "217",
+        "text_sha256": "930fb5353c47e1b304edf81525f14eb10ddb5ab4b7cb5d02efdd9a24d992d047"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3108.92,
+            "prompt_sha256": "2afc96c6684feb801d7ecf500e928fb2df096fde942697dd90cafae438f356ab",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 736,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 289,
+            "load_duration_ns": 128691267
+          },
+          "candidate": {
+            "name": "notice_given",
+            "meaning": "true means the tenant has given notice of damage to the appropriate party as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "damage_occurred",
+              "notice_given_to_lessor",
+              "notice_given_to_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_to_lessor",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_to_repairer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3819.28,
+            "prompt_sha256": "ca5cf4006e4bdf514b41d14aa1c69a8cdd9f5f4aa73f44d174feedfeb50373c7",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1039,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 295,
+            "load_duration_ns": 128728954
+          },
+          "candidate": {
+            "name": "notice_given_to_repairer",
+            "meaning": "true means the tenant has given notice of damage to the nominated repairer as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "damage_occurred",
+              "repairer_is_first_point_of_contact",
+              "tenant_unable_to_contact_repairer",
+              "nominated_repairer_exists"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "repairer_is_first_point_of_contact",
+                  "value": true
+                },
+                {
+                  "input": "tenant_unable_to_contact_repairer",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "nominated_repairer_exists",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3815.65,
+            "prompt_sha256": "786ef3feda23138b30d5890913c0de39d127d48ce1bb287067a458950323cad3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1076,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 330,
+            "load_duration_ns": 132574594
+          },
+          "candidate": {
+            "name": "notice_given_to_repairer",
+            "meaning": "true means the tenant has given notice of damage to the nominated repairer as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "repairer_is_first_point_of_contact",
+              "tenant_unable_to_contact_repairer",
+              "nominated_repairer_exists"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "repairer_is_first_point_of_contact",
+                  "value": true
+                },
+                {
+                  "input": "tenant_unable_to_contact_repairer",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "nominated_repairer_exists",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5013.09,
+            "prompt_sha256": "85f3cb6b29d28bf2bbb0b0ead4d466f97aeb856360413d5c3d733f11c35b322e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1095,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 363,
+            "load_duration_ns": 135756939
+          },
+          "candidate": {
+            "name": "notice_given_to_repairer",
+            "meaning": "true means the tenant has given notice of damage to the nominated repairer as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "repairer_is_first_point_of_contact",
+              "tenant_unable_to_contact_repairer",
+              "nominated_repairer_exists",
+              "repair_is_emergency"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "repairer_is_first_point_of_contact",
+                  "value": true
+                },
+                {
+                  "input": "tenant_unable_to_contact_repairer",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "nominated_repairer_exists",
+                  "value": true
+                },
+                {
+                  "input": "repair_is_emergency",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor",
+              "damage caused by an act of domestic violence"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3795.04,
+            "prompt_sha256": "0e795be1cb0e7cab6e5c24f98d785bcae507c38b8fe5660281e4a96fc9df7cee",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1101,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 348,
+            "load_duration_ns": 135968533
+          },
+          "candidate": {
+            "name": "notice_given_to_repairer",
+            "meaning": "true means the tenant has given notice of damage to the nominated repairer as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "repair_is_emergency",
+              "repairer_is_first_point_of_contact",
+              "tenant_unable_to_contact_repairer",
+              "nominated_repairer_exists"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "repair_is_emergency",
+                  "value": true
+                },
+                {
+                  "input": "repairer_is_first_point_of_contact",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "nominated_repairer_exists",
+                  "value": true
+                },
+                {
+                  "input": "tenant_unable_to_contact_repairer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor",
+              "damage caused by an act of domestic violence"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4652.97,
+            "prompt_sha256": "f659b49a654c6dce45440d23c4fb098e3739458e634d18aa505a8923d7c5987f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1101,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 363,
+            "load_duration_ns": 134001991
+          },
+          "candidate": {
+            "name": "notice_given_to_repairer",
+            "meaning": "true means the tenant has given notice of damage to the nominated repairer as required by the Act",
+            "inputs": [
+              "tenant_knows_damage",
+              "repair_is_emergency",
+              "repairer_is_first_point_of_contact",
+              "tenant_unable_to_contact_repairer",
+              "nominated_repairer_exists"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_knows_damage",
+                  "value": true
+                },
+                {
+                  "input": "damage_occurred",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "repair_is_emergency",
+                  "value": true
+                },
+                {
+                  "input": "repairer_is_first_point_of_contact",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "nominated_repairer_exists",
+                  "value": true
+                },
+                {
+                  "input": "tenant_unable_to_contact_repairer",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L10, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27",
+            "limitations": [
+              "the specific circumstances of the repair (routine vs emergency)",
+              "the existence of a nominated repairer",
+              "the tenant's first point of contact",
+              "the tenant's ability to contact the repairer or lessor",
+              "damage caused by an act of domestic violence"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "218": {
+      "binding": {
+        "section": "218",
+        "text_sha256": "69df5be2d0ffd201135ee9adf80afb669616a27a9325c404b27b4866ae553412"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3379.64,
+            "prompt_sha256": "058f2d33826b8c541fc98552358eae3530d3b676ef57d7b99b350f38561fce4f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 582,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 296,
+            "load_duration_ns": 133899251
+          },
+          "input_renames": {
+            "tenant_has_unable_notify_lessor_or_nominated_repairer": "tenant_has_unable_notify_lessor_or_nomi_e7f3ffe7"
+          },
+          "candidate": {
+            "name": "tenant_arrange_emergency_repairs",
+            "meaning": "true means the tenant is permitted to arrange for emergency repairs under section 218",
+            "inputs": [
+              "tenant_has_unable_notify_lessor_or_nomi_e7f3ffe7",
+              "repairs_not_made_within_reasonable_time",
+              "residential_tenancy_not_short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_has_unable_notify_lessor_or_nomi_e7f3ffe7",
+                  "value": true
+                },
+                {
+                  "input": "repairs_not_made_within_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "residential_tenancy_not_short_tenancy",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L18, L19, L20, L21",
+            "limitations": [
+              "reasonableness of time is not quantified",
+              "definition of 'emergency repairs' is not modeled",
+              "definition of 'short tenancy' is not modeled",
+              "definition of 'suitably qualified person' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2290.7,
+            "prompt_sha256": "6aee92bd9e314e3b2d9b98506a1e5c959314c96646df103e77dc22854eb56f4f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 880,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 128296498
+          },
+          "candidate": {
+            "name": "tenant_arrange_emergency_repairs",
+            "meaning": "true means the tenant is permitted to arrange for emergency repairs under section 218",
+            "inputs": [
+              "notice_given",
+              "repairs_not_made",
+              "tenancy_not_short"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": false
+                },
+                {
+                  "input": "repairs_not_made",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenancy_not_short",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "reasonableness of time is not quantified",
+              "definition of 'emergency repairs' is not modeled",
+              "definition of 'short tenancy' is not modeled",
+              "definition of 'suitably qualified person' is not modeled",
+              "definition of 'notice given' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2324.49,
+            "prompt_sha256": "e8c4bce11447037d37ed838babb14a4df14422dce17be37f7a3524417e6c7f6d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 827,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 129861826
+          },
+          "candidate": {
+            "name": "tenant_arrange_emergency_repairs",
+            "meaning": "true means the tenant is permitted to arrange for emergency repairs under section 218",
+            "inputs": [
+              "notice_given",
+              "repairs_not_made",
+              "tenancy_not_short"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": false
+                },
+                {
+                  "input": "repairs_not_made",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenancy_not_short",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "reasonableness of time is not quantified",
+              "definition of 'emergency repairs' is not modeled",
+              "definition of 'short tenancy' is not modeled",
+              "definition of 'suitably qualified person' is not modeled",
+              "definition of 'notice given' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1869.93,
+            "prompt_sha256": "e470eec14717a9af83b0fc8b2a8b54b09fe42ef2839c41c9e717a9ab78929303",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 851,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 128830805
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_arrange_emergency_repairs",
+        "meaning": "true means the tenant is permitted to arrange for emergency repairs under section 218",
+        "inputs": [
+          "notice_given",
+          "repairs_not_made",
+          "tenancy_not_short"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            },
+            {
+              "input": "repairs_not_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenancy_not_short",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L8, L10",
+        "limitations": [
+          "reasonableness of time is not quantified",
+          "definition of 'emergency repairs' is not modeled",
+          "definition of 'short tenancy' is not modeled",
+          "definition of 'suitably qualified person' is not modeled",
+          "definition of 'notice given' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "notice_given"
+                }
+              },
+              {
+                "var": "repairs_not_made"
+              }
+            ]
+          },
+          {
+            "var": "tenancy_not_short"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 197,
+        "end": 627,
+        "sha256": "82587cc66eba144fca6fae8a81554374fc5a3730d9d4c7a582bc2782b4ea8c2e",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L5",
+          "L8",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_arrange_emergency_repairs (arg_notice_given arg_repairs_not_made arg_tenancy_not_short : Bool) : Bool :=\n  (((!arg_notice_given) && arg_repairs_not_made) || arg_tenancy_not_short)\ntheorem candidate_tenant_arrange_emergency_repairs_has_true_case : candidate_tenant_arrange_emergency_repairs false false true = true := by decide\ntheorem candidate_tenant_arrange_emergency_repairs_has_false_case : candidate_tenant_arrange_emergency_repairs false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "219": {
+      "binding": {
+        "section": "219",
+        "text_sha256": "4582c4450bb5799b3671293317cfaea4bdd68672c1c19f20c2c29311b6f9751e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1874.8,
+            "prompt_sha256": "7893fb5f813b584ada5a12d45590546b0b8a1a0b9462e9b5f3ea4c51fa35864a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 572,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 133776013
+          }
+        }
+      ],
+      "candidate": {
+        "name": "max_emergency_repair_amount",
+        "meaning": "true means the maximum amount for emergency repairs arranged by the tenant is equal to the amount payable under the residential tenancy agreement for 4 weeks rent",
+        "inputs": [
+          "rent_amount"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_amount",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L5",
+        "limitations": [
+          "the condition does not model the requirement for written notice or supporting documents",
+          "the condition does not model the 7-day compliance period",
+          "the condition does not model the tribunal application process"
+        ]
+      },
+      "formula": {
+        "var": "rent_amount"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 297,
+        "sha256": "4b7cb1ca66963518f7346ce2526cffb2c492b05cdc7425b841eb2d05b648873d",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_max_emergency_repair_amount (arg_rent_amount : Bool) : Bool :=\n  arg_rent_amount\ntheorem candidate_max_emergency_repair_amount_has_true_case : candidate_max_emergency_repair_amount true = true := by decide\ntheorem candidate_max_emergency_repair_amount_has_false_case : candidate_max_emergency_repair_amount false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "219A": {
+      "binding": {
+        "section": "219A",
+        "text_sha256": "5a5a3de5b5caca0c61c07af1574d94dec40c89122896740bd2f22c002f9f6f56"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2413.3,
+            "prompt_sha256": "cddfdf43b3924d3ffe822e16e76ef5bcb6316de53439ef19e51810419b0e9786",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 619,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 129306789
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_agent_arrange_emergency_repairs",
+        "meaning": "true means the lessor's agent is permitted to arrange for emergency repairs under the conditions specified in the subsection.",
+        "inputs": [
+          "repairs_not_cost_more_than_limit",
+          "repairs_are_emergency"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repairs_not_cost_more_than_limit",
+              "value": true
+            },
+            {
+              "input": "repairs_are_emergency",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6",
+        "limitations": [
+          "the definition of emergency repairs is not modeled",
+          "the definition of 'suitably qualified person' is not modeled",
+          "the condition of 'not likely to cost more than the emergency repair limit' is not fully modeled as a Boolean condition",
+          "the obligation to inform the lessor is not modeled as a Boolean condition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "repairs_not_cost_more_than_limit"
+          },
+          {
+            "var": "repairs_are_emergency"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 355,
+        "sha256": "9084bc1811c3226a113454b50d25f92b35c4e2750dcd347f9cfe4d610ee18fcc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_agent_arrange_emergency_repairs (arg_repairs_not_cost_more_than_limit arg_repairs_are_emergency : Bool) : Bool :=\n  (arg_repairs_not_cost_more_than_limit && arg_repairs_are_emergency)\ntheorem candidate_may_agent_arrange_emergency_repairs_has_true_case : candidate_may_agent_arrange_emergency_repairs true true = true := by decide\ntheorem candidate_may_agent_arrange_emergency_repairs_has_false_case : candidate_may_agent_arrange_emergency_repairs false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "220": {
+      "binding": {
+        "section": "220",
+        "text_sha256": "f61897eeaaa481021e39d1c0b00ad127c378c85b1a0f88bff839f3eb420cb832"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2446.27,
+            "prompt_sha256": "f8cf6002682f84df69d2a8019741564f00b0f917dcb3c42af5e0adfecfaaae7f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 965,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 128671853
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_applies_for_order",
+        "meaning": "true means the tenant may apply for an order about reimbursement or payment",
+        "inputs": [
+          "lessor_does_not_comply",
+          "lessor_does_not_apply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_does_not_comply",
+              "value": true
+            },
+            {
+              "input": "lessor_does_not_apply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "the condition of the lessor objecting to the requirement is not modeled",
+          "the 7-day period is not modeled",
+          "the application under subsection (2) is not modeled",
+          "the registrar's conditions under subsection (5) are not modeled",
+          "the tribunal's discretion under subsection (6) is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_does_not_comply"
+          },
+          {
+            "var": "lessor_does_not_apply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 506,
+        "end": 733,
+        "sha256": "f95148cce7097236f0eb35c208f9ae4d83d3186c27e423193c85d5de971dd567",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_applies_for_order (arg_lessor_does_not_comply arg_lessor_does_not_apply : Bool) : Bool :=\n  (arg_lessor_does_not_comply && arg_lessor_does_not_apply)\ntheorem candidate_tenant_applies_for_order_has_true_case : candidate_tenant_applies_for_order true true = true := by decide\ntheorem candidate_tenant_applies_for_order_has_false_case : candidate_tenant_applies_for_order false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

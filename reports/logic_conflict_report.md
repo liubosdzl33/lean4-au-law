@@ -3331,3 +3331,13 @@ standards as an independent emergency-repair route. It also proves that
 routine and emergency classifications are disjoint under the supplied
 findings. These are encoding checks, and the draft differences do not
 establish a conflict in the Act.
+
+
+## Queensland emergency repair process
+
+The [emergency process comparisons](qld_emergency_process_comparisons.json)
+found a section 218 draft disagreement on two restricted assignments.
+The Lean model checks the short-tenancy exclusion, inclusive four-week
+cost cap and the conditions excluding a registrar or tenant application.
+These are properties of the encodings. The draft disagreement does not
+establish a conflict in the legislation.

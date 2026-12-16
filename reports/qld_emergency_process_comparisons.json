@@ -1,0 +1,67 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "f7c532aa2a9f169eb46d267d27dfe650502b4cf9a03eda5cf9cfe13c9ebfe922",
+  "lean_sha256": "0164d9ea1db6f917275fd2a86e98b3bf1488be1ea187c18b13cce53a562b2903",
+  "usage": {
+    "attempts": 13,
+    "missing_usage": 0,
+    "prompt_tokens": 11444,
+    "generated_tokens": 3454,
+    "model_elapsed_ms": 40804.08
+  },
+  "comparisons": [
+    {
+      "section": "217",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "218",
+      "status": "unreviewed",
+      "assumptions": "Emergency repairs are needed. No notice means inability to notify. If notified, unrepaired work is past a reasonable time.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "repairs_not_made": true,
+            "tenancy_not_short": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "repairs_not_made": false,
+            "tenancy_not_short": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "219",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "219A",
+      "status": "unreviewed",
+      "assumptions": "The cost finding concerns likely cost. A suitably qualified person is available.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "220",
+      "status": "unreviewed",
+      "assumptions": "A valid section 219 requirement was made. The seven-day period expired and the findings concern that period.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

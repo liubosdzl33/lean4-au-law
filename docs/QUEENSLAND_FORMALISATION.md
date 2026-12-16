@@ -180,3 +180,16 @@ Run `python3 tools/draft_queensland.py --source tenancies --locks-repairs` to
 generate missing local drafts. Run
 `python3 -m tools.compare_queensland_locks_repairs --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Emergency repair process
+
+[EmergencyRepairProcess.lean](../LeanAuLaw/Queensland/EmergencyRepairProcess.lean)
+adds selected rules in sections 217–220. It distinguishes notice recipients,
+the tenant's arrangement route, the four-week cost limit, agent deductions
+and the seven-day reimbursement application process. Reasonable efforts,
+reasonable time and proper incurrence are supplied findings.
+
+Run `python3 tools/draft_queensland.py --source tenancies --emergency-process`
+to generate missing local drafts. Run
+`python3 -m tools.compare_queensland_emergency_process --check --verify-lean`
+to reproduce the restricted comparisons.

@@ -152,6 +152,11 @@ PROFILES = {
             "213": "Orders of tribunal", "214": "Meaning of emergency repairs",
             "215": "Meaning of routine repairs", "216": "Nominated repairer for emergency repairs",
             "217": "Notice of damage",
+            "218": "Tenant may arrange for emergency repairs to be made or",
+            "219": "Costs of emergency repairs arranged by tenant",
+            "219A": "Lessor’s agent may arrange for emergency repairs to be",
+            "220": "Orders of tribunal about reimbursement or payment for",
+            "221": "Application for repair order",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -186,7 +191,8 @@ PROFILES = {
                   ("204","205"),("205","206"),("206","206A"),("206A","207"),("207","208"),
                   ("208","209"),("209","209A"),("209A","209B"),("209B","209C"),("209C","210"),
                   ("210","211"),("211","212"),("212","213"),("213","214"),
-                  ("214","215"),("215","216"),("216","217")],
+                  ("214","215"),("215","216"),("216","217"),("217","218"),("218","219"),
+                  ("219","219A"),("219A","220"),("220","221")],
     },
 }
 
@@ -241,7 +247,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
         wrapped = {"184G": "working dog", "195A": "notice to leave",
                    "196": "lessor and", "203": "photo or image", "204": "open house or",
                    "207": "make structural", "208": "and make", "209A": "change without",
-                   "209B": "changes for", "209C": "or making"}
+                   "209B": "changes for", "209C": "or making", "218": "made or",
+                   "219A": "repairs to be", "220": "payment for"}
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

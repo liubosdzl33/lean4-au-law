@@ -1,0 +1,51 @@
+{
+  "updated_at_utc": "2026-12-16T09:45:14.785325+00:00",
+  "jobs_sha256": "e141f760c947db83195c3c8cde70644bb592bf8dbf2f8de6681638b34ec05117",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-29-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a7fb1073e92f436482912aee4543d3cfc43f07d40d57f1244a65739a89bad656"
+    },
+    {
+      "name": "acl-29-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 301, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 268, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/false_representations/acl-29-1.failure.json",
+      "failure_report_sha256": "61153d367351aac8eb9796a6c8ae9ad245306832f37122363fbfdc7140854349"
+    },
+    {
+      "name": "acl-30-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0965487cbdf3a0f5d276f822ba9da23c210341d0ac81643a41203bf02e4637d8"
+    },
+    {
+      "name": "acl-32-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 301, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 268, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/false_representations/acl-32-3.failure.json",
+      "failure_report_sha256": "cf2d8e876147513643f3addd5b54ada51990e344ce8548f01be887aa6fcbeb95"
+    },
+    {
+      "name": "acl-32-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1b55c2a728cff7fb9eaac2b0ab5d7dfaad4c3f942782533d459ca39227edeb73"
+    },
+    {
+      "name": "acl-33",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c83a8caa8cd6cc3e3152d729d88cce9eb9eaebbbcba604b2aa1048d85ba7c6f"
+    },
+    {
+      "name": "acl-34",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7debdeb030235293028644230c06d89350fb931c6c5b73709be7ecabd697efba"
+    },
+    {
+      "name": "acl-35-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ee1357fec3984394b8bd1e3c1a237d3d235b89531639cb05f9c03aee86c806a4"
+    }
+  ]
+}

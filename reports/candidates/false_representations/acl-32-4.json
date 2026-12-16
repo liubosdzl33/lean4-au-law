@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:45:03.642205+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "32",
+  "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc.",
+  "extractor_version": 5,
+  "provision_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+  "focus": "4",
+  "focus_span": {
+    "start": 1628,
+    "end": 1926,
+    "sha256": "f22fda1f467c5c343308097f2c4cbdaccbbad06cf037a04c597b5504b6b4ee8f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does an agreed replacement exclude the duty?",
+  "usage": {
+    "elapsed_ms": 1770.96,
+    "prompt_tokens": 343,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 131894257
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1770.96,
+        "prompt_tokens": 343,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 131894257
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excludes_duty",
+    "meaning": "true means the agreed replacement excludes the duty under subsection (2) of section 32",
+    "inputs": [
+      "offers_replacement",
+      "agreement_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offers_replacement",
+          "value": true
+        },
+        {
+          "input": "agreement_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the replacement item",
+      "does not model the intent behind the offer",
+      "does not model the legal definition of 'duty' under subsection (2)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "offers_replacement"
+      },
+      {
+        "var": "agreement_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1628,
+    "end": 1717,
+    "sha256": "0aace6996ead7e328b7eb43f225138532504d2acfeacbcafa1bdb6d9f4184817"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,12 +1,12 @@
 {
-  "created_at_utc": "2026-12-16T09:35:44.301574+00:00",
-  "ledger_sha256": "c28c3d4ab90207c69117bf46b8cd040015bb888dc79698e667930f22dc0e370b",
+  "created_at_utc": "2026-12-16T09:46:38.298315+00:00",
+  "ledger_sha256": "e5dca34d78ca7e6814592c15908004b1d51936a3da2a9350299eea93f3fe27ff",
   "manifest_sha256": "ac8a754798684b572a53feaf7b881f949a375473b5bf9504c9a4395778cfa829",
   "checked_in_lean_sha256": "46805bf03a6972a28b9bf9bb64a62fd15261205af34d4edc1565bf02a752d1d3",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
-    "Reviewed/SourceCompetitionConsumerAct2010.lean": "1467ac021e13907c0789ac3afb1ad119ac38fcc15f6fe91bf0ac6c3122ab1327",
+    "Reviewed/SourceCompetitionConsumerAct2010.lean": "cd1c38df223cd2234badfa862f3ebdd090cd36e79867149c8b1285698cd463cc",
     "Reviewed/SourceCorporationsAct2001.lean": "234dbb29fe98431736dbaa1a0a3eab875e27868024884ac5d460b7aba93b4c58",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
@@ -22,8 +22,8 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "6326eb80a22dcd6646cf9582f893d22fe59a966eeb8657f12bcfd1d734ebe5f9",
     "ReviewedRules.lean": "46805bf03a6972a28b9bf9bb64a62fd15261205af34d4edc1565bf02a752d1d3"
   },
-  "rule_count": 1805,
-  "title_section_pairs": 467,
+  "rule_count": 1839,
+  "title_section_pairs": 473,
   "sources": [
     {
       "key": "competition-and-consumer-regulations-2010",
@@ -103,6 +103,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 35.718,
+  "elapsed_seconds": 36.61,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

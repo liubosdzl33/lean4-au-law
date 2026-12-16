@@ -1,0 +1,65 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "33",
+  "provision_key": "v3:52c74c543f0fb76b7c8c7d13d08bb36195940458eb1d031c89b55f4fa2b34993",
+  "provision_sha256": "22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "33": {
+      "start": 0,
+      "end": 356,
+      "sha256": "22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s33_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "in_trade",
+        "liable_to_mislead_public",
+        "nature",
+        "manufacturing_process",
+        "characteristics",
+        "suitability",
+        "quantity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "liable_to_mislead_public"
+          },
+          {
+            "or": [
+              {
+                "var": "nature"
+              },
+              {
+                "var": "manufacturing_process"
+              },
+              {
+                "var": "characteristics"
+              },
+              {
+                "var": "suitability"
+              },
+              {
+                "var": "quantity"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Conduct in trade liable to mislead the public about listed goods matters is prohibited.",
+      "passage_ids": [
+        "33"
+      ]
+    }
+  ]
+}

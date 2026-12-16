@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:44:33.662101+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "29",
+  "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+  "focus": "2",
+  "focus_span": {
+    "start": 2566,
+    "end": 2810,
+    "sha256": "7bf9a8a6680fd52a961d75057f5751efa41fdf0700d215194fc8c7a12d9d77e8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a testimonial representation taken to be misleading?",
+  "usage": {
+    "elapsed_ms": 1839.81,
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 137171894
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1839.81,
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 137171894
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "testimonial_representation_is_misleading",
+    "meaning": "true means the representation is taken to be misleading for the purposes of subsection (1) unless evidence is adduced to the contrary",
+    "inputs": [
+      "evidence_adduced"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_adduced",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the representation",
+      "does not model the context of the proceeding",
+      "does not model the definition of 'misleading' in subsection (1)",
+      "does not model the types of representations referred to in subsection (1)(e) or (f)"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "evidence_adduced"
+    }
+  },
+  "evidence_span": {
+    "start": 2566,
+    "end": 2809,
+    "sha256": "ccb7dc6eb1bc7c53cdd5dbd0204081a7585ce9f261ebb3439c922055717d128c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

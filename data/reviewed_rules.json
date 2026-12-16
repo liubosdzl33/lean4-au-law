@@ -685,24 +685,6 @@
       "review_note": "Source-reviewed Schedule 2 Australian Consumer Law section 18(1) as a narrow condition predicate: conduct occurs, the conduct is in trade or commerce, and it is misleading or deceptive or likely to mislead or deceive. Subsection 18(2) says Part 3-1 does not limit subsection (1) by implication. Classification of the inputs, other ACL provisions, remedies, and liability are outside this model."
     },
     {
-      "id": "competition_consumer_act_acl_section29_1a_scope",
-      "kind": "acl_s29_1a_scope",
-      "source_key": "competition-consumer-act-2010",
-      "provision": "29",
-      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services",
-      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
-      "extractor_version": 3,
-      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
-      "boolean_inputs": [
-        "personMakesRepresentation",
-        "inTradeOrCommerce",
-        "connectedToSupplyOrPromotion",
-        "representationIsFalseOrMisleading",
-        "aboutListedGoodsStandardQualityOrHistory"
-      ],
-      "review_note": "Source-reviewed Schedule 2 Australian Consumer Law section 29(1)(a) as a narrow conjunction: a person makes a false or misleading representation, in trade or commerce and in connection with supply or promotion, about a listed goods characteristic or particular history/previous use. Other paragraphs (b)-(n), the subsection (2) presumption for paragraphs (e) and (f), penalty consequences, and input classifications are outside this model; Note 1 states that a pecuniary penalty may be imposed for a subsection (1) contravention."
-    },
-    {
       "id": "income_tax_assessment_act_1997_section_25_10_repair_deduction_scope",
       "kind": "reviewed_boolean_formula",
       "source_key": "income-tax-assessment-act-1997",
@@ -72347,6 +72329,1094 @@
       "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (6)"
+    },
+    {
+      "id": "acl_s29_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The representation must be in trade or commerce and connected to supply, possible supply or promotion of supply or use of goods or services.",
+      "boolean_inputs": [
+        "in_trade",
+        "supply",
+        "possible_supply",
+        "promotion_of_supply",
+        "promotion_of_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "supply"
+              },
+              {
+                "var": "possible_supply"
+              },
+              {
+                "var": "promotion_of_supply"
+              },
+              {
+                "var": "promotion_of_use"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods standard, quality, value, grade, composition, style, model, history or previous use. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_standard_quality_value_grade_composition_style_model_history_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_standard_quality_value_grade_composition_style_model_history_use"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services standard, quality, value or grade. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "services_standard_quality_value_grade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "services_standard_quality_value_grade"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_c",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Whether goods are new. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_are_new"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_are_new"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_d",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A particular person agreeing to acquire goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "particular_person_agreed_to_acquire"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "particular_person_agreed_to_acquire"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A representation purporting to be a testimonial relating to goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "purported_testimonial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "purported_testimonial"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A representation concerning a testimonial or purported testimonial relating to goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "concerning_testimonial_or_purported_testimonial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "concerning_testimonial_or_purported_testimonial"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sponsorship, approval, performance characteristics, accessories, uses or benefits of goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_services_sponsorship_approval_performance_accessories_uses_benefits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_services_sponsorship_approval_performance_accessories_uses_benefits"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_h",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sponsorship, approval or affiliation of the person making the representation. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "maker_sponsorship_approval_affiliation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "maker_sponsorship_approval_affiliation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_i",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Price of goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "price_of_goods_services"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "price_of_goods_services"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Availability of goods repair facilities or spare parts. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "repair_facilities_or_spare_parts_availability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "repair_facilities_or_spare_parts_availability"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Place of origin of goods. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_place_of_origin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_place_of_origin"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Need for goods or services. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "need_for_goods_services"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "need_for_goods_services"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Existence, exclusion or effect of a condition, warranty, guarantee, right or remedy. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_n",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Requirement to pay for a contractual right equivalent wholly or partly to a condition, warranty, guarantee, right or remedy under written Commonwealth, State or Territory law. The representation must be false or misleading.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "requirement_to_pay_for_contractual_right",
+        "equivalent_to_condition_warranty_guarantee_right_remedy",
+        "right_under_written_australian_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "and": [
+              {
+                "var": "requirement_to_pay_for_contractual_right"
+              },
+              {
+                "var": "equivalent_to_condition_warranty_guarantee_right_remedy"
+              },
+              {
+                "var": "right_under_written_australian_law"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s29_testimonial_presumed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the specified proceeding, an e or f representation is taken to be misleading unless contrary evidence is adduced.",
+      "boolean_inputs": [
+        "in_proceeding",
+        "testimonial_kind_e_or_f",
+        "contrary_evidence_adduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_proceeding"
+          },
+          {
+            "var": "testimonial_kind_e_or_f"
+          },
+          {
+            "not": {
+              "var": "contrary_evidence_adduced"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (2)"
+    },
+    {
+      "id": "competition_consumer_act_acl_section29_1a_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 29(1)(a) requires a person making a false or misleading representation in trade or commerce connected to supply or promotion of goods or services, concerning a listed goods attribute or history or previous use. This preserves the original predicate while binding it to the full current extracted section.",
+      "boolean_inputs": [
+        "personMakesRepresentation",
+        "inTradeOrCommerce",
+        "connectedToSupplyOrPromotion",
+        "representationIsFalseOrMisleading",
+        "aboutListedGoodsStandardQualityOrHistory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personMakesRepresentation"
+          },
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "connectedToSupplyOrPromotion"
+          },
+          {
+            "var": "representationIsFalseOrMisleading"
+          },
+          {
+            "var": "aboutListedGoodsStandardQualityOrHistory"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "29",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s30_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The representation must be in trade or commerce and connected to sale, grant, possible sale or grant, or promotion of sale or grant of an interest in land.",
+      "boolean_inputs": [
+        "in_trade",
+        "sale",
+        "grant",
+        "possible_sale",
+        "possible_grant",
+        "promotion_of_sale_or_grant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "sale"
+              },
+              {
+                "var": "grant"
+              },
+              {
+                "var": "possible_sale"
+              },
+              {
+                "var": "possible_grant"
+              },
+              {
+                "var": "promotion_of_sale_or_grant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning maker sponsorship approval affiliation.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "maker_sponsorship_approval_affiliation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "maker_sponsorship_approval_affiliation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning nature of interest.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "nature_of_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "nature_of_interest"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_c",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning price payable.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "price_payable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "price_payable"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_d",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning location.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "location"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning characteristics.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "characteristics"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "characteristics"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning capable or lawful use.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "capable_or_lawful_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "capable_or_lawful_use"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s30_g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A false or misleading representation concerning existence or availability of facilities.",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "existence_or_availability_of_facilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "existence_or_availability_of_facilities"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "30",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1)"
+    },
+    {
+      "id": "acl_s31_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct liable to mislead jobseekers about employment offered or possibly offered by the person or another, including other employment matters.",
+      "boolean_inputs": [
+        "employment_offered_or_possible",
+        "conduct_liable_to_mislead_jobseekers",
+        "availability_nature_terms_conditions",
+        "other_employment_matter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_offered_or_possible"
+          },
+          {
+            "var": "conduct_liable_to_mislead_jobseekers"
+          },
+          {
+            "or": [
+              {
+                "var": "availability_nature_terms_conditions"
+              },
+              {
+                "var": "other_employment_matter"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "31",
+      "provision_key": "v3:f831f8b4a1d344c829d471abb18fbe1d84214c8a3c0074ae25517b22b72050a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b7489184cd8d6a9011dc979387b6165ad8f2b76e7216d68131ee36fcb45d537",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 31 Misleading conduct relating to employment"
+    },
+    {
+      "id": "acl_s32_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offer must be connected to a listed goods, services or land supply or promotion.",
+      "boolean_inputs": [
+        "supply_or_possible_goods_services",
+        "promotion_supply_or_use_goods_services",
+        "sale_or_grant_or_possible_land",
+        "promotion_sale_or_grant_land"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supply_or_possible_goods_services"
+          },
+          {
+            "var": "promotion_supply_or_use_goods_services"
+          },
+          {
+            "var": "sale_or_grant_or_possible_land"
+          },
+          {
+            "var": "promotion_sale_or_grant_land"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "32",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s32_intent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Offering a rebate, gift, prize or free item in trade with intent not to provide it or not as offered is prohibited when connected to a listed transaction.",
+      "boolean_inputs": [
+        "in_trade",
+        "offers_free_item",
+        "connected",
+        "intends_not_provide",
+        "intends_not_as_offered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "offers_free_item"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "or": [
+              {
+                "var": "intends_not_provide"
+              },
+              {
+                "var": "intends_not_as_offered"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "32",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s32_nonperformance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to provide as offered within the specified time or, if none, a reasonable time breaches subsection (2), subject to exceptions.",
+      "boolean_inputs": [
+        "offers_free_item",
+        "connected",
+        "provided_as_offered_within_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offers_free_item"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "not": {
+              "var": "provided_as_offered_within_time"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "32",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (2)"
+    },
+    {
+      "id": "acl_s32_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (2) exception requires external cause plus reasonable precautions and due diligence.",
+      "boolean_inputs": [
+        "failure_due_to_other_or_beyond_control",
+        "reasonable_precautions",
+        "due_diligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failure_due_to_other_or_beyond_control"
+          },
+          {
+            "var": "reasonable_precautions"
+          },
+          {
+            "var": "due_diligence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "32",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (3)"
+    },
+    {
+      "id": "acl_s32_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreed replacement excludes subsection (2) for the offer.",
+      "boolean_inputs": [
+        "different_item_offered_as_replacement",
+        "recipient_agrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_item_offered_as_replacement"
+          },
+          {
+            "var": "recipient_agrees"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "32",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (4)"
+    },
+    {
+      "id": "acl_s33_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct in trade liable to mislead the public about listed goods matters is prohibited.",
+      "boolean_inputs": [
+        "in_trade",
+        "liable_to_mislead_public",
+        "nature",
+        "manufacturing_process",
+        "characteristics",
+        "suitability",
+        "quantity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "liable_to_mislead_public"
+          },
+          {
+            "or": [
+              {
+                "var": "nature"
+              },
+              {
+                "var": "manufacturing_process"
+              },
+              {
+                "var": "characteristics"
+              },
+              {
+                "var": "suitability"
+              },
+              {
+                "var": "quantity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "33",
+      "provision_key": "v3:52c74c543f0fb76b7c8c7d13d08bb36195940458eb1d031c89b55f4fa2b34993",
+      "extractor_version": 5,
+      "excerpt_sha256": "22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 33 Misleading conduct as to the nature etc. of goods"
+    },
+    {
+      "id": "acl_s34_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct in trade liable to mislead the public about listed services matters is prohibited.",
+      "boolean_inputs": [
+        "in_trade",
+        "liable_to_mislead_public",
+        "nature",
+        "characteristics",
+        "suitability",
+        "quantity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "liable_to_mislead_public"
+          },
+          {
+            "or": [
+              {
+                "var": "nature"
+              },
+              {
+                "var": "characteristics"
+              },
+              {
+                "var": "suitability"
+              },
+              {
+                "var": "quantity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "34",
+      "provision_key": "v3:4ad87957b0d8446ca559d83c25202c911e64b9aa19cbb0948946fd1a956f6748",
+      "extractor_version": 5,
+      "excerpt_sha256": "e08aba559cefbd41ea02cc4f2480cfc566d02af6f162b2a639ae20289615d656",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 34 Misleading conduct as to the nature etc. of services"
+    },
+    {
+      "id": "acl_s35_intent_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified-price advertising is prohibited when reasonable grounds of inadequate availability exist and the advertiser knows or ought to know of them.",
+      "boolean_inputs": [
+        "in_trade",
+        "advertises_goods_services_at_specified_price",
+        "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities",
+        "aware",
+        "ought_reasonably_aware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "advertises_goods_services_at_specified_price"
+          },
+          {
+            "var": "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities"
+          },
+          {
+            "or": [
+              {
+                "var": "aware"
+              },
+              {
+                "var": "ought_reasonably_aware"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "35",
+      "provision_key": "v3:d7cd6b9bd6bc8d4b7e44c1cf2fef9fdf3ff32aacb53db5bac386de5e816e027a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising / subsection (1)"
+    },
+    {
+      "id": "acl_s35_offer_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to offer at the specified price for reasonable time and quantities breaches subsection (2), considering market and advertisement.",
+      "boolean_inputs": [
+        "in_trade",
+        "advertises_goods_services_at_specified_price",
+        "offers_at_price_for_reasonable_period_and_quantities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "advertises_goods_services_at_specified_price"
+          },
+          {
+            "not": {
+              "var": "offers_at_price_for_reasonable_period_and_quantities"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "35",
+      "provision_key": "v3:d7cd6b9bd6bc8d4b7e44c1cf2fef9fdf3ff32aacb53db5bac386de5e816e027a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising / subsection (2)"
     }
   ]
 }

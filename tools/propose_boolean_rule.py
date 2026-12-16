@@ -58,14 +58,39 @@ def hash_text(text: str) -> str:
 def focused_span(text: str, focus: str) -> tuple[int, int]:
     if not focus:
         return 0, len(text)
-    if not re.fullmatch(r"[0-9]+[A-Z]?", focus):
-        raise ValueError("focus must be a top-level subsection number")
+    match = re.fullmatch(r"([0-9]+[A-Z]?)(?:\(([a-z])\))?", focus)
+    if not match:
+        raise ValueError("focus must be a subsection number, optionally followed by a paragraph")
     headings = list(re.finditer(r"^\(([0-9]+[A-Z]?)\) ", text, re.MULTILINE))
-    matches = [i for i, m in enumerate(headings) if m.group(1) == focus]
+    matches = [i for i, m in enumerate(headings) if m.group(1) == match[1]]
     if len(matches) != 1:
         raise ValueError(f"subsection {focus} is not unique")
     i = matches[0]
-    return headings[i].start(), headings[i + 1].start() if i + 1 < len(headings) else len(text)
+    start = headings[i].start()
+    end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+    if not match[2]:
+        return start, end
+    # Flattened extraction cannot distinguish these letters from single
+    # Roman numerals without additional structural evidence.
+    if match[2] in {"i", "v", "x"} or chr(ord(match[2]) + 1) in {"i", "v", "x"}:
+        raise ValueError(f"paragraph {focus} has an ambiguous Roman numeral boundary")
+    paragraphs = list(re.finditer(r"^\(([a-z])\) ", text[start:end], re.MULTILINE))
+    selected = [p for p in paragraphs if p[1] == match[2]]
+    if len(selected) != 1:
+        raise ValueError(f"paragraph {focus} is not unique")
+    paragraph = selected[0]
+    cursor = -1
+    for code in range(ord("a"), ord(match[2])):
+        preceding = [p for p in paragraphs if p[1] == chr(code) and cursor < p.start() < paragraph.start()]
+        if not preceding:
+            raise ValueError(f"paragraph {focus} has an ambiguous nesting level")
+        cursor = preceding[0].start()
+    later = [p for p in paragraphs if p.start() > paragraph.start() and p[1] > match[2]]
+    next_letter = chr(ord(match[2]) + 1)
+    next_matches = [p for p in later if p[1] == next_letter]
+    if len(next_matches) > 1 or (later and not next_matches):
+        raise ValueError(f"paragraph boundary after {focus} is ambiguous")
+    return start + paragraph.start(), start + next_matches[0].start() if next_matches else end
 
 
 def focus_lines(text: str) -> dict[str, tuple[int, int]]:
@@ -212,7 +237,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-key", required=True)
     parser.add_argument("--provision", required=True, help="unique label or stable provision key")
-    parser.add_argument("--focus", default="", help="top-level subsection number")
+    parser.add_argument("--focus", default="", help="subsection number or paragraph such as 1(n)")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--task", required=True, help="precise gate to propose for review")

@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:44:50.570691+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "30",
+  "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land",
+  "extractor_version": 5,
+  "provision_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+  "focus": "1",
+  "focus_span": {
+    "start": 63,
+    "end": 1142,
+    "sha256": "c6fb83bbf19e063e106c0733956aff71e90817b08ffc069762b7e86ed0c015ec"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a land representation prohibited?",
+  "usage": {
+    "elapsed_ms": 2582.14,
+    "prompt_tokens": 514,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 238,
+    "load_duration_ns": 135455679
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2582.14,
+        "prompt_tokens": 514,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 238,
+        "load_duration_ns": 135455679
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "land_representation_prohibited",
+    "meaning": "true means a false or misleading representation is made in trade or commerce concerning the sale or grant of an interest in land, or the promotion of such sale or grant",
+    "inputs": [
+      "representation_made",
+      "in_trade_or_commerce",
+      "concerning_sale_or_grant",
+      "false_or_misleading",
+      "interest_in_land",
+      "promotion_of_sale_or_grant"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_made",
+          "value": true
+        },
+        {
+          "input": "in_trade_or_commerce",
+          "value": true
+        },
+        {
+          "input": "concerning_sale_or_grant",
+          "value": true
+        },
+        {
+          "input": "false_or_misleading",
+          "value": true
+        },
+        {
+          "input": "interest_in_land",
+          "value": true
+        },
+        {
+          "input": "promotion_of_sale_or_grant",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "specific types of representations are listed in subsection (a) to (g) but not modeled here",
+      "the note about pecuniary penalties is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "representation_made"
+      },
+      {
+        "var": "in_trade_or_commerce"
+      },
+      {
+        "var": "concerning_sale_or_grant"
+      },
+      {
+        "var": "false_or_misleading"
+      },
+      {
+        "var": "interest_in_land"
+      },
+      {
+        "var": "promotion_of_sale_or_grant"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 63,
+    "end": 293,
+    "sha256": "a7537734993ca45fd9633137882b9630bd211c64d802e9433fd951b1e3702ed6"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

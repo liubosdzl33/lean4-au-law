@@ -1,0 +1,96 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "35",
+  "provision_key": "v3:d7cd6b9bd6bc8d4b7e44c1cf2fef9fdf3ff32aacb53db5bac386de5e816e027a",
+  "provision_sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "35": {
+      "start": 0,
+      "end": 1048,
+      "sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711"
+    },
+    "35(1)": {
+      "start": 20,
+      "end": 617,
+      "sha256": "5f1c24400b31d86e29f820ec9efbe7e6539877e6ef1be147c4d12c144de8edfd"
+    },
+    "35(2)": {
+      "start": 618,
+      "end": 1048,
+      "sha256": "0fae681c4db7d60ab4679b2210f606e8f36f9bd9ba6827476d2d111eb3c23e04"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s35_intent_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "advertises_goods_services_at_specified_price",
+        "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities",
+        "aware",
+        "ought_reasonably_aware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "advertises_goods_services_at_specified_price"
+          },
+          {
+            "var": "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities"
+          },
+          {
+            "or": [
+              {
+                "var": "aware"
+              },
+              {
+                "var": "ought_reasonably_aware"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Specified-price advertising is prohibited when reasonable grounds of inadequate availability exist and the advertiser knows or ought to know of them.",
+      "passage_ids": [
+        "35(1)"
+      ]
+    },
+    {
+      "id": "acl_s35_offer_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "in_trade",
+        "advertises_goods_services_at_specified_price",
+        "offers_at_price_for_reasonable_period_and_quantities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "advertises_goods_services_at_specified_price"
+          },
+          {
+            "not": {
+              "var": "offers_at_price_for_reasonable_period_and_quantities"
+            }
+          }
+        ]
+      },
+      "review_note": "Failure to offer at the specified price for reasonable time and quantities breaches subsection (2), considering market and advertisement.",
+      "passage_ids": [
+        "35(2)"
+      ]
+    }
+  ]
+}

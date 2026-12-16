@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T09:47:51.187491+00:00",
+  "jobs_sha256": "5de0d8df30ceeb5464e6659177eb5fdd4a8237da089373aa0f14e001096587fc",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-29-1-n",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "938739ae34eda9b578462ec44f2abaa4f08903b0c6d30d764a5fc0f9fbc5b3d2"
+    }
+  ]
+}

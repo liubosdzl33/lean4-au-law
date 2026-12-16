@@ -91,6 +91,17 @@ class BooleanCandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             focused_span(TEXT, "3")
 
+    def test_paragraph_focus_preserves_offsets_and_rejects_ambiguity(self):
+        text = "(1) Scope:\n(a) First.\n(b) Second:\n(i) One.\n(ii) Two.\n(c) Third.\n(2) Next.\n"
+        start, end = focused_span(text, "1(b)")
+        self.assertEqual(text[start:end], "(b) Second:\n(i) One.\n(ii) Two.\n")
+        start, end = focused_span(text, "1(c)")
+        self.assertEqual(text[start:end], "(c) Third.\n")
+        with self.assertRaises(ValueError):
+            focused_span(text, "1(i)")
+        with self.assertRaises(ValueError):
+            focused_span("(1) Scope:\n(a) One.\n(c) Three.\n", "1(a)")
+
 
 if __name__ == "__main__":
     unittest.main()

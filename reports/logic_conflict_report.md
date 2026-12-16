@@ -1,24 +1,31 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the unfair-terms review
+**Prepared:** 16 December 2026, after the false-representations review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,805 source-reviewed
-Commonwealth rule records across 467 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,839 source-reviewed
+Commonwealth rule records across 473 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,667 Boolean truth tables. Lean's kernel checks 1,666
-exhaustive tables over 76,314 rows. The 15-input Migration Act section 46
+The generator checks 1,701 Boolean truth tables. Lean's kernel checks 1,700
+exhaustive tables over 76,830 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 18,079 public theorem declarations were audited.
-Together the tables cover 109,082 assignments. Each table has at least one
+The build passed and 18,429 public theorem declarations were audited.
+Together the tables cover 109,598 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The false-representation proofs distinguish testimonial presumptions from
+independent findings, preserve the earlier goods-scope predicate, and test
+the offer, replacement and advertising boundaries. The
+[draft comparisons](false_representations_comparisons.json) record omitted
+conditions and incorrect alternatives. Two other drafts could not be
+mapped to the statutory test.
+
 The unfair-terms proofs check the necessity burden, term-level exclusions,
 employee and turnover boundaries, and the distinction between illustrative
 terms and unfairness. No conflict was found in the tested combinations.

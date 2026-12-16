@@ -1,0 +1,19 @@
+{
+  "updated_at_utc": "2026-12-16T09:46:28.069361+00:00",
+  "jobs_sha256": "a4ca8e4951ef20a0a9f3801a2616b0b7c8f5fa52cee8e6f47f05c2351c67cc9a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-29-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 301, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 268, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/false_representations_retry/acl-29-1.failure.json",
+      "failure_report_sha256": "3dd4ec1c12278a6c229aace31db938649d66612b5919ab827c0f48e7fa0c1512"
+    },
+    {
+      "name": "acl-32-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e711d99a9988616b3ef22d026774734bfff9d6ab69cf1fcfadbdc041019c9db6"
+    }
+  ]
+}

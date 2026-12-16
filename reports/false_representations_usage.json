@@ -1,0 +1,309 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/false_representations_batch.json",
+      "sha256": "4bba3f3a5b71163fb54f35ae5da2872734cacf0f2921b9657538e14b83b7690e",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "acl-29-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1839.81,
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 137171894
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-29-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3537.73,
+                "prompt_tokens": 885,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 336,
+                "load_duration_ns": 135513561
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3393.61,
+                "prompt_tokens": 902,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 344,
+                "load_duration_ns": 130212802
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4329.22,
+                "prompt_tokens": 904,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 432,
+                "load_duration_ns": 138056162
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-30-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2582.14,
+                "prompt_tokens": 514,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 238,
+                "load_duration_ns": 135455679
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-32-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2324.51,
+                "prompt_tokens": 349,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 221,
+                "load_duration_ns": 138611646
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2982.46,
+                "prompt_tokens": 368,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 305,
+                "load_duration_ns": 129654917
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2965.52,
+                "prompt_tokens": 368,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 306,
+                "load_duration_ns": 129468796
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-32-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1770.96,
+                "prompt_tokens": 343,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 164,
+                "load_duration_ns": 131894257
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-33",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2239.53,
+                "prompt_tokens": 352,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 216,
+                "load_duration_ns": 128780586
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-34",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1612.65,
+                "prompt_tokens": 348,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 147,
+                "load_duration_ns": 125175660
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-35-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2447.81,
+                "prompt_tokens": 409,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 236,
+                "load_duration_ns": 128154653
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/false_representations_retry_batch.json",
+      "sha256": "8ce72ac2376a52405a89b06f93ea55e7958d42463a3abdb36173892828f9b3dc",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "acl-29-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3537.68,
+                "prompt_tokens": 894,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 341,
+                "load_duration_ns": 131023937
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2793.5,
+                "prompt_tokens": 911,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 280,
+                "load_duration_ns": 126813272
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3169.15,
+                "prompt_tokens": 911,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 322,
+                "load_duration_ns": 130088498
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-32-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2371.95,
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 224,
+                "load_duration_ns": 132653855
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2315.7,
+                "prompt_tokens": 381,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 230,
+                "load_duration_ns": 128818797
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/false_representations_paragraph_batch.json",
+      "sha256": "6fd7c78f4e4ef763cfa2ba140ed47c9c7262ec88de45345caf1b7a90c752c832",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "acl-29-1-n",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2804.41,
+                "prompt_tokens": 421,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 275,
+                "load_duration_ns": 124928733
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1528.06,
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 124836948
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 19,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 10380,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 4925,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 50546.4,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

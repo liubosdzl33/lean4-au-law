@@ -1,0 +1,267 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "30",
+  "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+  "provision_sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "30": {
+      "start": 0,
+      "end": 1343,
+      "sha256": "cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1"
+    },
+    "30(1)": {
+      "start": 63,
+      "end": 1141,
+      "sha256": "30f54321c1ec567508221b81be059aff3005e53b925e49148b580480bc53de6a"
+    },
+    "30(1)(a)": {
+      "start": 294,
+      "end": 428,
+      "sha256": "dc7beb2159152022d886e843ebea6772faba8b023e64fae181c8c5ae3fe1275c"
+    },
+    "30(1)(b)": {
+      "start": 429,
+      "end": 528,
+      "sha256": "df4a57ba0d9f894c541cd15c7af35fc0e974f3b14a38af753e8dc4528dbffdd7"
+    },
+    "30(1)(c)": {
+      "start": 529,
+      "end": 620,
+      "sha256": "afe9cf71fd4951ddf6cadc1281cc06be6f9821dba31839a9ad429d4842418cd7"
+    },
+    "30(1)(d)": {
+      "start": 621,
+      "end": 706,
+      "sha256": "fc0de5bb2395aa59772925813aedd79ae14d29b1cdcdbd35289510cdad5b49ef"
+    },
+    "30(1)(e)": {
+      "start": 707,
+      "end": 799,
+      "sha256": "8d7315e28083101f722d813c4755d742c4549e9eed42975228b6fc0c467bea91"
+    },
+    "30(1)(f)": {
+      "start": 800,
+      "end": 933,
+      "sha256": "3bcbdf0c921c6c71a9f7deae6265a42e0d4cfccc6c4848fd57ca09c014981cf5"
+    },
+    "30(1)(g)": {
+      "start": 934,
+      "end": 1141,
+      "sha256": "d09147a3c38cf7f0e0e7dc39b5febf5707a38eb671867c619619c32f6eac104f"
+    },
+    "30(2)": {
+      "start": 1142,
+      "end": 1343,
+      "sha256": "71abe2390bb908b02fa35fcc5820954b51e4c387d5d527baa9fa96fe66d9c8b8"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s30_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "sale",
+        "grant",
+        "possible_sale",
+        "possible_grant",
+        "promotion_of_sale_or_grant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "sale"
+              },
+              {
+                "var": "grant"
+              },
+              {
+                "var": "possible_sale"
+              },
+              {
+                "var": "possible_grant"
+              },
+              {
+                "var": "promotion_of_sale_or_grant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The representation must be in trade or commerce and connected to sale, grant, possible sale or grant, or promotion of sale or grant of an interest in land.",
+      "passage_ids": [
+        "30(1)"
+      ]
+    },
+    {
+      "id": "acl_s30_a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "maker_sponsorship_approval_affiliation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "maker_sponsorship_approval_affiliation"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning maker sponsorship approval affiliation.",
+      "passage_ids": [
+        "30(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_s30_b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "nature_of_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "nature_of_interest"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning nature of interest.",
+      "passage_ids": [
+        "30(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_s30_c",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "price_payable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "price_payable"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning price payable.",
+      "passage_ids": [
+        "30(1)(c)"
+      ]
+    },
+    {
+      "id": "acl_s30_d",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "location"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning location.",
+      "passage_ids": [
+        "30(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_s30_e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "characteristics"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "characteristics"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning characteristics.",
+      "passage_ids": [
+        "30(1)(e)"
+      ]
+    },
+    {
+      "id": "acl_s30_f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "capable_or_lawful_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "capable_or_lawful_use"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning capable or lawful use.",
+      "passage_ids": [
+        "30(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_s30_g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "existence_or_availability_of_facilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "existence_or_availability_of_facilities"
+          }
+        ]
+      },
+      "review_note": "A false or misleading representation concerning existence or availability of facilities.",
+      "passage_ids": [
+        "30(1)(g)"
+      ]
+    }
+  ]
+}

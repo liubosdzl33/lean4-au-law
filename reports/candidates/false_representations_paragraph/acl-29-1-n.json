@@ -1,0 +1,100 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:47:51.173392+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "29",
+  "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+  "focus": "1(n)",
+  "focus_span": {
+    "start": 2020,
+    "end": 2566,
+    "sha256": "8c99091b8d95a87b85110ce4f248803bd0803cf69dce1410867e725162dee1d1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a false or misleading claim about paying for a contractual right fall within paragraph (n)?",
+  "usage": {
+    "elapsed_ms": 1528.06,
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 124836948
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2804.41,
+        "prompt_tokens": 421,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 275,
+        "load_duration_ns": 124928733
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1528.06,
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 124836948
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "representation_equivalent_to_condition",
+    "meaning": "true means the claim is wholly or partly equivalent to a condition, warranty, guarantee, right or remedy (including a guarantee under Division 1 of Part 3 ‑ 2)",
+    "inputs": [
+      "representation_equivalent_to_condition",
+      "equivalent_to_condition"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_equivalent_to_condition",
+          "value": true
+        },
+        {
+          "input": "equivalent_to_condition",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "representation type not modeled",
+      "legal context not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "representation_equivalent_to_condition"
+      },
+      {
+        "var": "equivalent_to_condition"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2128,
+    "end": 2277,
+    "sha256": "a99ed5fd06d88492c7f061dacb7c6c9b59c7297765ffcd7a812e9c538163c505"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

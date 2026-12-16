@@ -20,26 +20,6 @@ theorem competition_consumer_act_acl_section18_scope_no_misleading_quality_is_ou
 theorem competition_consumer_act_acl_section18_scope_no_conduct_is_outside_scope :
     competition_consumer_act_acl_section18_scope false true true = false := rfl
 
-/- Reviewed on 2026-12-16. Source-reviewed Schedule 2 Australian Consumer Law section 29(1)(a) as a narrow conjunction: a person makes a false or misleading representation, in trade or commerce and in connection with supply or promotion, about a listed goods characteristic or particular history/previous use. Other paragraphs (b)-(n), the subsection (2) presumption for paragraphs (e) and (f), penalty consequences, and input classifications are outside this model; Note 1 states that a pecuniary penalty may be imposed for a subsection (1) contravention.
-   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services.
-   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
-   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
-   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
-def competition_consumer_act_acl_section29_1a_scope (personMakesRepresentation inTradeOrCommerce connectedToSupplyOrPromotion representationIsFalseOrMisleading aboutListedGoodsStandardQualityOrHistory : Bool) : Bool :=
-  personMakesRepresentation && inTradeOrCommerce && connectedToSupplyOrPromotion && representationIsFalseOrMisleading && aboutListedGoodsStandardQualityOrHistory
-theorem competition_consumer_act_acl_section29_1a_scope_all_paragraph_1a_conditions_apply :
-    competition_consumer_act_acl_section29_1a_scope true true true true true = true := rfl
-theorem competition_consumer_act_acl_section29_1a_scope_requires_a_person_making_a_representation :
-    competition_consumer_act_acl_section29_1a_scope false true true true true = false := rfl
-theorem competition_consumer_act_acl_section29_1a_scope_requires_trade_or_commerce :
-    competition_consumer_act_acl_section29_1a_scope true false true true true = false := rfl
-theorem competition_consumer_act_acl_section29_1a_scope_requires_supply_or_promotion_connection :
-    competition_consumer_act_acl_section29_1a_scope true true false true true = false := rfl
-theorem competition_consumer_act_acl_section29_1a_scope_requires_a_false_or_misleading_representation :
-    competition_consumer_act_acl_section29_1a_scope true true true false true = false := rfl
-theorem competition_consumer_act_acl_section29_1a_scope_requires_a_paragraph_1a_subject :
-    competition_consumer_act_acl_section29_1a_scope true true true true false = false := rfl
-
 /- Reviewed on 2026-12-16. Goods qualify by price, ordinary household kind, or a vehicle or trailer principally for road transport of goods, subject to subsection (2).
    Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1).
    Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
@@ -1885,6 +1865,741 @@ theorem acl_s23_not_consideration_exclusion_depends_on_not_taxable_section_72_5 
 theorem acl_s23_not_consideration_exclusion_rejecting_assignment :
     acl_s23_not_consideration_exclusion false false = false := rfl
 
+/- Reviewed on 2026-12-16. The representation must be in trade or commerce and connected to supply, possible supply or promotion of supply or use of goods or services.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_scope (in_trade supply possible_supply promotion_of_supply promotion_of_use : Bool) : Bool :=
+  (in_trade && (supply || possible_supply || promotion_of_supply || promotion_of_use))
+theorem acl_s29_scope_satisfying_assignment :
+    acl_s29_scope true false false false true = true := rfl
+theorem acl_s29_scope_depends_on_in_trade :
+    (acl_s29_scope false false false false true = false) ∧
+      acl_s29_scope true false false false true = true := by constructor <;> rfl
+theorem acl_s29_scope_depends_on_supply :
+    (acl_s29_scope true false false false false = false) ∧
+      acl_s29_scope true true false false false = true := by constructor <;> rfl
+theorem acl_s29_scope_depends_on_possible_supply :
+    (acl_s29_scope true false false false false = false) ∧
+      acl_s29_scope true false true false false = true := by constructor <;> rfl
+theorem acl_s29_scope_depends_on_promotion_of_supply :
+    (acl_s29_scope true false false false false = false) ∧
+      acl_s29_scope true false false true false = true := by constructor <;> rfl
+theorem acl_s29_scope_depends_on_promotion_of_use :
+    (acl_s29_scope true false false false false = false) ∧
+      acl_s29_scope true false false false true = true := by constructor <;> rfl
+theorem acl_s29_scope_rejecting_assignment :
+    acl_s29_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Goods standard, quality, value, grade, composition, style, model, history or previous use. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_a (false_or_misleading goods_standard_quality_value_grade_composition_style_model_history_use : Bool) : Bool :=
+  (false_or_misleading && goods_standard_quality_value_grade_composition_style_model_history_use)
+theorem acl_s29_a_satisfying_assignment :
+    acl_s29_a true true = true := rfl
+theorem acl_s29_a_depends_on_false_or_misleading :
+    (acl_s29_a false true = false) ∧
+      acl_s29_a true true = true := by constructor <;> rfl
+theorem acl_s29_a_depends_on_goods_standard_quality_value_grade_composition_style_model_history_use :
+    (acl_s29_a true false = false) ∧
+      acl_s29_a true true = true := by constructor <;> rfl
+theorem acl_s29_a_rejecting_assignment :
+    acl_s29_a false false = false := rfl
+
+/- Reviewed on 2026-12-16. Services standard, quality, value or grade. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_b (false_or_misleading services_standard_quality_value_grade : Bool) : Bool :=
+  (false_or_misleading && services_standard_quality_value_grade)
+theorem acl_s29_b_satisfying_assignment :
+    acl_s29_b true true = true := rfl
+theorem acl_s29_b_depends_on_false_or_misleading :
+    (acl_s29_b false true = false) ∧
+      acl_s29_b true true = true := by constructor <;> rfl
+theorem acl_s29_b_depends_on_services_standard_quality_value_grade :
+    (acl_s29_b true false = false) ∧
+      acl_s29_b true true = true := by constructor <;> rfl
+theorem acl_s29_b_rejecting_assignment :
+    acl_s29_b false false = false := rfl
+
+/- Reviewed on 2026-12-16. Whether goods are new. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_c (false_or_misleading goods_are_new : Bool) : Bool :=
+  (false_or_misleading && goods_are_new)
+theorem acl_s29_c_satisfying_assignment :
+    acl_s29_c true true = true := rfl
+theorem acl_s29_c_depends_on_false_or_misleading :
+    (acl_s29_c false true = false) ∧
+      acl_s29_c true true = true := by constructor <;> rfl
+theorem acl_s29_c_depends_on_goods_are_new :
+    (acl_s29_c true false = false) ∧
+      acl_s29_c true true = true := by constructor <;> rfl
+theorem acl_s29_c_rejecting_assignment :
+    acl_s29_c false false = false := rfl
+
+/- Reviewed on 2026-12-16. A particular person agreeing to acquire goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_d (false_or_misleading particular_person_agreed_to_acquire : Bool) : Bool :=
+  (false_or_misleading && particular_person_agreed_to_acquire)
+theorem acl_s29_d_satisfying_assignment :
+    acl_s29_d true true = true := rfl
+theorem acl_s29_d_depends_on_false_or_misleading :
+    (acl_s29_d false true = false) ∧
+      acl_s29_d true true = true := by constructor <;> rfl
+theorem acl_s29_d_depends_on_particular_person_agreed_to_acquire :
+    (acl_s29_d true false = false) ∧
+      acl_s29_d true true = true := by constructor <;> rfl
+theorem acl_s29_d_rejecting_assignment :
+    acl_s29_d false false = false := rfl
+
+/- Reviewed on 2026-12-16. A representation purporting to be a testimonial relating to goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_e (false_or_misleading purported_testimonial : Bool) : Bool :=
+  (false_or_misleading && purported_testimonial)
+theorem acl_s29_e_satisfying_assignment :
+    acl_s29_e true true = true := rfl
+theorem acl_s29_e_depends_on_false_or_misleading :
+    (acl_s29_e false true = false) ∧
+      acl_s29_e true true = true := by constructor <;> rfl
+theorem acl_s29_e_depends_on_purported_testimonial :
+    (acl_s29_e true false = false) ∧
+      acl_s29_e true true = true := by constructor <;> rfl
+theorem acl_s29_e_rejecting_assignment :
+    acl_s29_e false false = false := rfl
+
+/- Reviewed on 2026-12-16. A representation concerning a testimonial or purported testimonial relating to goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_f (false_or_misleading concerning_testimonial_or_purported_testimonial : Bool) : Bool :=
+  (false_or_misleading && concerning_testimonial_or_purported_testimonial)
+theorem acl_s29_f_satisfying_assignment :
+    acl_s29_f true true = true := rfl
+theorem acl_s29_f_depends_on_false_or_misleading :
+    (acl_s29_f false true = false) ∧
+      acl_s29_f true true = true := by constructor <;> rfl
+theorem acl_s29_f_depends_on_concerning_testimonial_or_purported_testimonial :
+    (acl_s29_f true false = false) ∧
+      acl_s29_f true true = true := by constructor <;> rfl
+theorem acl_s29_f_rejecting_assignment :
+    acl_s29_f false false = false := rfl
+
+/- Reviewed on 2026-12-16. Sponsorship, approval, performance characteristics, accessories, uses or benefits of goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_g (false_or_misleading goods_services_sponsorship_approval_performance_accessories_uses_benefits : Bool) : Bool :=
+  (false_or_misleading && goods_services_sponsorship_approval_performance_accessories_uses_benefits)
+theorem acl_s29_g_satisfying_assignment :
+    acl_s29_g true true = true := rfl
+theorem acl_s29_g_depends_on_false_or_misleading :
+    (acl_s29_g false true = false) ∧
+      acl_s29_g true true = true := by constructor <;> rfl
+theorem acl_s29_g_depends_on_goods_services_sponsorship_approval_performance_accessories_uses_benefits :
+    (acl_s29_g true false = false) ∧
+      acl_s29_g true true = true := by constructor <;> rfl
+theorem acl_s29_g_rejecting_assignment :
+    acl_s29_g false false = false := rfl
+
+/- Reviewed on 2026-12-16. Sponsorship, approval or affiliation of the person making the representation. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_h (false_or_misleading maker_sponsorship_approval_affiliation : Bool) : Bool :=
+  (false_or_misleading && maker_sponsorship_approval_affiliation)
+theorem acl_s29_h_satisfying_assignment :
+    acl_s29_h true true = true := rfl
+theorem acl_s29_h_depends_on_false_or_misleading :
+    (acl_s29_h false true = false) ∧
+      acl_s29_h true true = true := by constructor <;> rfl
+theorem acl_s29_h_depends_on_maker_sponsorship_approval_affiliation :
+    (acl_s29_h true false = false) ∧
+      acl_s29_h true true = true := by constructor <;> rfl
+theorem acl_s29_h_rejecting_assignment :
+    acl_s29_h false false = false := rfl
+
+/- Reviewed on 2026-12-16. Price of goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_i (false_or_misleading price_of_goods_services : Bool) : Bool :=
+  (false_or_misleading && price_of_goods_services)
+theorem acl_s29_i_satisfying_assignment :
+    acl_s29_i true true = true := rfl
+theorem acl_s29_i_depends_on_false_or_misleading :
+    (acl_s29_i false true = false) ∧
+      acl_s29_i true true = true := by constructor <;> rfl
+theorem acl_s29_i_depends_on_price_of_goods_services :
+    (acl_s29_i true false = false) ∧
+      acl_s29_i true true = true := by constructor <;> rfl
+theorem acl_s29_i_rejecting_assignment :
+    acl_s29_i false false = false := rfl
+
+/- Reviewed on 2026-12-16. Availability of goods repair facilities or spare parts. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_j (false_or_misleading repair_facilities_or_spare_parts_availability : Bool) : Bool :=
+  (false_or_misleading && repair_facilities_or_spare_parts_availability)
+theorem acl_s29_j_satisfying_assignment :
+    acl_s29_j true true = true := rfl
+theorem acl_s29_j_depends_on_false_or_misleading :
+    (acl_s29_j false true = false) ∧
+      acl_s29_j true true = true := by constructor <;> rfl
+theorem acl_s29_j_depends_on_repair_facilities_or_spare_parts_availability :
+    (acl_s29_j true false = false) ∧
+      acl_s29_j true true = true := by constructor <;> rfl
+theorem acl_s29_j_rejecting_assignment :
+    acl_s29_j false false = false := rfl
+
+/- Reviewed on 2026-12-16. Place of origin of goods. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_k (false_or_misleading goods_place_of_origin : Bool) : Bool :=
+  (false_or_misleading && goods_place_of_origin)
+theorem acl_s29_k_satisfying_assignment :
+    acl_s29_k true true = true := rfl
+theorem acl_s29_k_depends_on_false_or_misleading :
+    (acl_s29_k false true = false) ∧
+      acl_s29_k true true = true := by constructor <;> rfl
+theorem acl_s29_k_depends_on_goods_place_of_origin :
+    (acl_s29_k true false = false) ∧
+      acl_s29_k true true = true := by constructor <;> rfl
+theorem acl_s29_k_rejecting_assignment :
+    acl_s29_k false false = false := rfl
+
+/- Reviewed on 2026-12-16. Need for goods or services. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_l (false_or_misleading need_for_goods_services : Bool) : Bool :=
+  (false_or_misleading && need_for_goods_services)
+theorem acl_s29_l_satisfying_assignment :
+    acl_s29_l true true = true := rfl
+theorem acl_s29_l_depends_on_false_or_misleading :
+    (acl_s29_l false true = false) ∧
+      acl_s29_l true true = true := by constructor <;> rfl
+theorem acl_s29_l_depends_on_need_for_goods_services :
+    (acl_s29_l true false = false) ∧
+      acl_s29_l true true = true := by constructor <;> rfl
+theorem acl_s29_l_rejecting_assignment :
+    acl_s29_l false false = false := rfl
+
+/- Reviewed on 2026-12-16. Existence, exclusion or effect of a condition, warranty, guarantee, right or remedy. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_m (false_or_misleading existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy : Bool) : Bool :=
+  (false_or_misleading && existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy)
+theorem acl_s29_m_satisfying_assignment :
+    acl_s29_m true true = true := rfl
+theorem acl_s29_m_depends_on_false_or_misleading :
+    (acl_s29_m false true = false) ∧
+      acl_s29_m true true = true := by constructor <;> rfl
+theorem acl_s29_m_depends_on_existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy :
+    (acl_s29_m true false = false) ∧
+      acl_s29_m true true = true := by constructor <;> rfl
+theorem acl_s29_m_rejecting_assignment :
+    acl_s29_m false false = false := rfl
+
+/- Reviewed on 2026-12-16. Requirement to pay for a contractual right equivalent wholly or partly to a condition, warranty, guarantee, right or remedy under written Commonwealth, State or Territory law. The representation must be false or misleading.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_n (false_or_misleading requirement_to_pay_for_contractual_right equivalent_to_condition_warranty_guarantee_right_remedy right_under_written_australian_law : Bool) : Bool :=
+  (false_or_misleading && (requirement_to_pay_for_contractual_right && equivalent_to_condition_warranty_guarantee_right_remedy && right_under_written_australian_law))
+theorem acl_s29_n_satisfying_assignment :
+    acl_s29_n true true true true = true := rfl
+theorem acl_s29_n_depends_on_false_or_misleading :
+    (acl_s29_n false true true true = false) ∧
+      acl_s29_n true true true true = true := by constructor <;> rfl
+theorem acl_s29_n_depends_on_requirement_to_pay_for_contractual_right :
+    (acl_s29_n true false true true = false) ∧
+      acl_s29_n true true true true = true := by constructor <;> rfl
+theorem acl_s29_n_depends_on_equivalent_to_condition_warranty_guarantee_right_remedy :
+    (acl_s29_n true true false true = false) ∧
+      acl_s29_n true true true true = true := by constructor <;> rfl
+theorem acl_s29_n_depends_on_right_under_written_australian_law :
+    (acl_s29_n true true true false = false) ∧
+      acl_s29_n true true true true = true := by constructor <;> rfl
+theorem acl_s29_n_rejecting_assignment :
+    acl_s29_n false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In the specified proceeding, an e or f representation is taken to be misleading unless contrary evidence is adduced.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def acl_s29_testimonial_presumed (in_proceeding testimonial_kind_e_or_f contrary_evidence_adduced : Bool) : Bool :=
+  (in_proceeding && testimonial_kind_e_or_f && (!contrary_evidence_adduced))
+theorem acl_s29_testimonial_presumed_satisfying_assignment :
+    acl_s29_testimonial_presumed true true false = true := rfl
+theorem acl_s29_testimonial_presumed_depends_on_in_proceeding :
+    (acl_s29_testimonial_presumed false true false = false) ∧
+      acl_s29_testimonial_presumed true true false = true := by constructor <;> rfl
+theorem acl_s29_testimonial_presumed_depends_on_testimonial_kind_e_or_f :
+    (acl_s29_testimonial_presumed true false false = false) ∧
+      acl_s29_testimonial_presumed true true false = true := by constructor <;> rfl
+theorem acl_s29_testimonial_presumed_depends_on_contrary_evidence_adduced :
+    (acl_s29_testimonial_presumed true true false = true) ∧
+      acl_s29_testimonial_presumed true true true = false := by constructor <;> rfl
+theorem acl_s29_testimonial_presumed_rejecting_assignment :
+    acl_s29_testimonial_presumed false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraph 29(1)(a) requires a person making a false or misleading representation in trade or commerce connected to supply or promotion of goods or services, concerning a listed goods attribute or history or previous use. This preserves the original predicate while binding it to the full current extracted section.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 29 False or misleading representations about goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6. -/
+def competition_consumer_act_acl_section29_1a_scope (personMakesRepresentation inTradeOrCommerce connectedToSupplyOrPromotion representationIsFalseOrMisleading aboutListedGoodsStandardQualityOrHistory : Bool) : Bool :=
+  (personMakesRepresentation && inTradeOrCommerce && connectedToSupplyOrPromotion && representationIsFalseOrMisleading && aboutListedGoodsStandardQualityOrHistory)
+theorem competition_consumer_act_acl_section29_1a_scope_satisfying_assignment :
+    competition_consumer_act_acl_section29_1a_scope true true true true true = true := rfl
+theorem competition_consumer_act_acl_section29_1a_scope_depends_on_personMakesRepresentation :
+    (competition_consumer_act_acl_section29_1a_scope false true true true true = false) ∧
+      competition_consumer_act_acl_section29_1a_scope true true true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section29_1a_scope_depends_on_inTradeOrCommerce :
+    (competition_consumer_act_acl_section29_1a_scope true false true true true = false) ∧
+      competition_consumer_act_acl_section29_1a_scope true true true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section29_1a_scope_depends_on_connectedToSupplyOrPromotion :
+    (competition_consumer_act_acl_section29_1a_scope true true false true true = false) ∧
+      competition_consumer_act_acl_section29_1a_scope true true true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section29_1a_scope_depends_on_representationIsFalseOrMisleading :
+    (competition_consumer_act_acl_section29_1a_scope true true true false true = false) ∧
+      competition_consumer_act_acl_section29_1a_scope true true true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section29_1a_scope_depends_on_aboutListedGoodsStandardQualityOrHistory :
+    (competition_consumer_act_acl_section29_1a_scope true true true true false = false) ∧
+      competition_consumer_act_acl_section29_1a_scope true true true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section29_1a_scope_rejecting_assignment :
+    competition_consumer_act_acl_section29_1a_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The representation must be in trade or commerce and connected to sale, grant, possible sale or grant, or promotion of sale or grant of an interest in land.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_scope (in_trade sale grant possible_sale possible_grant promotion_of_sale_or_grant : Bool) : Bool :=
+  (in_trade && (sale || grant || possible_sale || possible_grant || promotion_of_sale_or_grant))
+theorem acl_s30_scope_satisfying_assignment :
+    acl_s30_scope true false false false false true = true := rfl
+theorem acl_s30_scope_depends_on_in_trade :
+    (acl_s30_scope false false false false false true = false) ∧
+      acl_s30_scope true false false false false true = true := by constructor <;> rfl
+theorem acl_s30_scope_depends_on_sale :
+    (acl_s30_scope true false false false false false = false) ∧
+      acl_s30_scope true true false false false false = true := by constructor <;> rfl
+theorem acl_s30_scope_depends_on_grant :
+    (acl_s30_scope true false false false false false = false) ∧
+      acl_s30_scope true false true false false false = true := by constructor <;> rfl
+theorem acl_s30_scope_depends_on_possible_sale :
+    (acl_s30_scope true false false false false false = false) ∧
+      acl_s30_scope true false false true false false = true := by constructor <;> rfl
+theorem acl_s30_scope_depends_on_possible_grant :
+    (acl_s30_scope true false false false false false = false) ∧
+      acl_s30_scope true false false false true false = true := by constructor <;> rfl
+theorem acl_s30_scope_depends_on_promotion_of_sale_or_grant :
+    (acl_s30_scope true false false false false false = false) ∧
+      acl_s30_scope true false false false false true = true := by constructor <;> rfl
+theorem acl_s30_scope_rejecting_assignment :
+    acl_s30_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning maker sponsorship approval affiliation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_a (false_or_misleading maker_sponsorship_approval_affiliation : Bool) : Bool :=
+  (false_or_misleading && maker_sponsorship_approval_affiliation)
+theorem acl_s30_a_satisfying_assignment :
+    acl_s30_a true true = true := rfl
+theorem acl_s30_a_depends_on_false_or_misleading :
+    (acl_s30_a false true = false) ∧
+      acl_s30_a true true = true := by constructor <;> rfl
+theorem acl_s30_a_depends_on_maker_sponsorship_approval_affiliation :
+    (acl_s30_a true false = false) ∧
+      acl_s30_a true true = true := by constructor <;> rfl
+theorem acl_s30_a_rejecting_assignment :
+    acl_s30_a false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning nature of interest.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_b (false_or_misleading nature_of_interest : Bool) : Bool :=
+  (false_or_misleading && nature_of_interest)
+theorem acl_s30_b_satisfying_assignment :
+    acl_s30_b true true = true := rfl
+theorem acl_s30_b_depends_on_false_or_misleading :
+    (acl_s30_b false true = false) ∧
+      acl_s30_b true true = true := by constructor <;> rfl
+theorem acl_s30_b_depends_on_nature_of_interest :
+    (acl_s30_b true false = false) ∧
+      acl_s30_b true true = true := by constructor <;> rfl
+theorem acl_s30_b_rejecting_assignment :
+    acl_s30_b false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning price payable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_c (false_or_misleading price_payable : Bool) : Bool :=
+  (false_or_misleading && price_payable)
+theorem acl_s30_c_satisfying_assignment :
+    acl_s30_c true true = true := rfl
+theorem acl_s30_c_depends_on_false_or_misleading :
+    (acl_s30_c false true = false) ∧
+      acl_s30_c true true = true := by constructor <;> rfl
+theorem acl_s30_c_depends_on_price_payable :
+    (acl_s30_c true false = false) ∧
+      acl_s30_c true true = true := by constructor <;> rfl
+theorem acl_s30_c_rejecting_assignment :
+    acl_s30_c false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning location.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_d (false_or_misleading location : Bool) : Bool :=
+  (false_or_misleading && location)
+theorem acl_s30_d_satisfying_assignment :
+    acl_s30_d true true = true := rfl
+theorem acl_s30_d_depends_on_false_or_misleading :
+    (acl_s30_d false true = false) ∧
+      acl_s30_d true true = true := by constructor <;> rfl
+theorem acl_s30_d_depends_on_location :
+    (acl_s30_d true false = false) ∧
+      acl_s30_d true true = true := by constructor <;> rfl
+theorem acl_s30_d_rejecting_assignment :
+    acl_s30_d false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning characteristics.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_e (false_or_misleading characteristics : Bool) : Bool :=
+  (false_or_misleading && characteristics)
+theorem acl_s30_e_satisfying_assignment :
+    acl_s30_e true true = true := rfl
+theorem acl_s30_e_depends_on_false_or_misleading :
+    (acl_s30_e false true = false) ∧
+      acl_s30_e true true = true := by constructor <;> rfl
+theorem acl_s30_e_depends_on_characteristics :
+    (acl_s30_e true false = false) ∧
+      acl_s30_e true true = true := by constructor <;> rfl
+theorem acl_s30_e_rejecting_assignment :
+    acl_s30_e false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning capable or lawful use.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_f (false_or_misleading capable_or_lawful_use : Bool) : Bool :=
+  (false_or_misleading && capable_or_lawful_use)
+theorem acl_s30_f_satisfying_assignment :
+    acl_s30_f true true = true := rfl
+theorem acl_s30_f_depends_on_false_or_misleading :
+    (acl_s30_f false true = false) ∧
+      acl_s30_f true true = true := by constructor <;> rfl
+theorem acl_s30_f_depends_on_capable_or_lawful_use :
+    (acl_s30_f true false = false) ∧
+      acl_s30_f true true = true := by constructor <;> rfl
+theorem acl_s30_f_rejecting_assignment :
+    acl_s30_f false false = false := rfl
+
+/- Reviewed on 2026-12-16. A false or misleading representation concerning existence or availability of facilities.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 30 False or misleading representations about sale etc. of land / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: cea100b3ff517ec5d0063a7fd9ab168562a0d3ec1233d21ec707b1af2a464fa1. -/
+def acl_s30_g (false_or_misleading existence_or_availability_of_facilities : Bool) : Bool :=
+  (false_or_misleading && existence_or_availability_of_facilities)
+theorem acl_s30_g_satisfying_assignment :
+    acl_s30_g true true = true := rfl
+theorem acl_s30_g_depends_on_false_or_misleading :
+    (acl_s30_g false true = false) ∧
+      acl_s30_g true true = true := by constructor <;> rfl
+theorem acl_s30_g_depends_on_existence_or_availability_of_facilities :
+    (acl_s30_g true false = false) ∧
+      acl_s30_g true true = true := by constructor <;> rfl
+theorem acl_s30_g_rejecting_assignment :
+    acl_s30_g false false = false := rfl
+
+/- Reviewed on 2026-12-16. Conduct liable to mislead jobseekers about employment offered or possibly offered by the person or another, including other employment matters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 31 Misleading conduct relating to employment.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6b7489184cd8d6a9011dc979387b6165ad8f2b76e7216d68131ee36fcb45d537. -/
+def acl_s31_scope (employment_offered_or_possible conduct_liable_to_mislead_jobseekers availability_nature_terms_conditions other_employment_matter : Bool) : Bool :=
+  (employment_offered_or_possible && conduct_liable_to_mislead_jobseekers && (availability_nature_terms_conditions || other_employment_matter))
+theorem acl_s31_scope_satisfying_assignment :
+    acl_s31_scope true true false true = true := rfl
+theorem acl_s31_scope_depends_on_employment_offered_or_possible :
+    (acl_s31_scope false true false true = false) ∧
+      acl_s31_scope true true false true = true := by constructor <;> rfl
+theorem acl_s31_scope_depends_on_conduct_liable_to_mislead_jobseekers :
+    (acl_s31_scope true false false true = false) ∧
+      acl_s31_scope true true false true = true := by constructor <;> rfl
+theorem acl_s31_scope_depends_on_availability_nature_terms_conditions :
+    (acl_s31_scope true true false false = false) ∧
+      acl_s31_scope true true true false = true := by constructor <;> rfl
+theorem acl_s31_scope_depends_on_other_employment_matter :
+    (acl_s31_scope true true false false = false) ∧
+      acl_s31_scope true true false true = true := by constructor <;> rfl
+theorem acl_s31_scope_rejecting_assignment :
+    acl_s31_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The offer must be connected to a listed goods, services or land supply or promotion.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5. -/
+def acl_s32_connection (supply_or_possible_goods_services promotion_supply_or_use_goods_services sale_or_grant_or_possible_land promotion_sale_or_grant_land : Bool) : Bool :=
+  (supply_or_possible_goods_services || promotion_supply_or_use_goods_services || sale_or_grant_or_possible_land || promotion_sale_or_grant_land)
+theorem acl_s32_connection_satisfying_assignment :
+    acl_s32_connection false false false true = true := rfl
+theorem acl_s32_connection_depends_on_supply_or_possible_goods_services :
+    (acl_s32_connection false false false false = false) ∧
+      acl_s32_connection true false false false = true := by constructor <;> rfl
+theorem acl_s32_connection_depends_on_promotion_supply_or_use_goods_services :
+    (acl_s32_connection false false false false = false) ∧
+      acl_s32_connection false true false false = true := by constructor <;> rfl
+theorem acl_s32_connection_depends_on_sale_or_grant_or_possible_land :
+    (acl_s32_connection false false false false = false) ∧
+      acl_s32_connection false false true false = true := by constructor <;> rfl
+theorem acl_s32_connection_depends_on_promotion_sale_or_grant_land :
+    (acl_s32_connection false false false false = false) ∧
+      acl_s32_connection false false false true = true := by constructor <;> rfl
+theorem acl_s32_connection_rejecting_assignment :
+    acl_s32_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Offering a rebate, gift, prize or free item in trade with intent not to provide it or not as offered is prohibited when connected to a listed transaction.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5. -/
+def acl_s32_intent (in_trade offers_free_item connected intends_not_provide intends_not_as_offered : Bool) : Bool :=
+  (in_trade && offers_free_item && connected && (intends_not_provide || intends_not_as_offered))
+theorem acl_s32_intent_satisfying_assignment :
+    acl_s32_intent true true true false true = true := rfl
+theorem acl_s32_intent_depends_on_in_trade :
+    (acl_s32_intent false true true false true = false) ∧
+      acl_s32_intent true true true false true = true := by constructor <;> rfl
+theorem acl_s32_intent_depends_on_offers_free_item :
+    (acl_s32_intent true false true false true = false) ∧
+      acl_s32_intent true true true false true = true := by constructor <;> rfl
+theorem acl_s32_intent_depends_on_connected :
+    (acl_s32_intent true true false false true = false) ∧
+      acl_s32_intent true true true false true = true := by constructor <;> rfl
+theorem acl_s32_intent_depends_on_intends_not_provide :
+    (acl_s32_intent true true true false false = false) ∧
+      acl_s32_intent true true true true false = true := by constructor <;> rfl
+theorem acl_s32_intent_depends_on_intends_not_as_offered :
+    (acl_s32_intent true true true false false = false) ∧
+      acl_s32_intent true true true false true = true := by constructor <;> rfl
+theorem acl_s32_intent_rejecting_assignment :
+    acl_s32_intent false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Failure to provide as offered within the specified time or, if none, a reasonable time breaches subsection (2), subject to exceptions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5. -/
+def acl_s32_nonperformance (offers_free_item connected provided_as_offered_within_time : Bool) : Bool :=
+  (offers_free_item && connected && (!provided_as_offered_within_time))
+theorem acl_s32_nonperformance_satisfying_assignment :
+    acl_s32_nonperformance true true false = true := rfl
+theorem acl_s32_nonperformance_depends_on_offers_free_item :
+    (acl_s32_nonperformance false true false = false) ∧
+      acl_s32_nonperformance true true false = true := by constructor <;> rfl
+theorem acl_s32_nonperformance_depends_on_connected :
+    (acl_s32_nonperformance true false false = false) ∧
+      acl_s32_nonperformance true true false = true := by constructor <;> rfl
+theorem acl_s32_nonperformance_depends_on_provided_as_offered_within_time :
+    (acl_s32_nonperformance true true false = true) ∧
+      acl_s32_nonperformance true true true = false := by constructor <;> rfl
+theorem acl_s32_nonperformance_rejecting_assignment :
+    acl_s32_nonperformance false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The subsection (2) exception requires external cause plus reasonable precautions and due diligence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5. -/
+def acl_s32_external_exception (failure_due_to_other_or_beyond_control reasonable_precautions due_diligence : Bool) : Bool :=
+  (failure_due_to_other_or_beyond_control && reasonable_precautions && due_diligence)
+theorem acl_s32_external_exception_satisfying_assignment :
+    acl_s32_external_exception true true true = true := rfl
+theorem acl_s32_external_exception_depends_on_failure_due_to_other_or_beyond_control :
+    (acl_s32_external_exception false true true = false) ∧
+      acl_s32_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s32_external_exception_depends_on_reasonable_precautions :
+    (acl_s32_external_exception true false true = false) ∧
+      acl_s32_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s32_external_exception_depends_on_due_diligence :
+    (acl_s32_external_exception true true false = false) ∧
+      acl_s32_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s32_external_exception_rejecting_assignment :
+    acl_s32_external_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An agreed replacement excludes subsection (2) for the offer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 32 Offering rebates, gifts, prizes etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5. -/
+def acl_s32_replacement (different_item_offered_as_replacement recipient_agrees : Bool) : Bool :=
+  (different_item_offered_as_replacement && recipient_agrees)
+theorem acl_s32_replacement_satisfying_assignment :
+    acl_s32_replacement true true = true := rfl
+theorem acl_s32_replacement_depends_on_different_item_offered_as_replacement :
+    (acl_s32_replacement false true = false) ∧
+      acl_s32_replacement true true = true := by constructor <;> rfl
+theorem acl_s32_replacement_depends_on_recipient_agrees :
+    (acl_s32_replacement true false = false) ∧
+      acl_s32_replacement true true = true := by constructor <;> rfl
+theorem acl_s32_replacement_rejecting_assignment :
+    acl_s32_replacement false false = false := rfl
+
+/- Reviewed on 2026-12-16. Conduct in trade liable to mislead the public about listed goods matters is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 33 Misleading conduct as to the nature etc. of goods.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab. -/
+def acl_s33_scope (in_trade liable_to_mislead_public nature manufacturing_process characteristics suitability quantity : Bool) : Bool :=
+  (in_trade && liable_to_mislead_public && (nature || manufacturing_process || characteristics || suitability || quantity))
+theorem acl_s33_scope_satisfying_assignment :
+    acl_s33_scope true true false false false false true = true := rfl
+theorem acl_s33_scope_depends_on_in_trade :
+    (acl_s33_scope false true false false false false true = false) ∧
+      acl_s33_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_liable_to_mislead_public :
+    (acl_s33_scope true false false false false false true = false) ∧
+      acl_s33_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_nature :
+    (acl_s33_scope true true false false false false false = false) ∧
+      acl_s33_scope true true true false false false false = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_manufacturing_process :
+    (acl_s33_scope true true false false false false false = false) ∧
+      acl_s33_scope true true false true false false false = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_characteristics :
+    (acl_s33_scope true true false false false false false = false) ∧
+      acl_s33_scope true true false false true false false = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_suitability :
+    (acl_s33_scope true true false false false false false = false) ∧
+      acl_s33_scope true true false false false true false = true := by constructor <;> rfl
+theorem acl_s33_scope_depends_on_quantity :
+    (acl_s33_scope true true false false false false false = false) ∧
+      acl_s33_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_s33_scope_rejecting_assignment :
+    acl_s33_scope false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Conduct in trade liable to mislead the public about listed services matters is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 34 Misleading conduct as to the nature etc. of services.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e08aba559cefbd41ea02cc4f2480cfc566d02af6f162b2a639ae20289615d656. -/
+def acl_s34_scope (in_trade liable_to_mislead_public nature characteristics suitability quantity : Bool) : Bool :=
+  (in_trade && liable_to_mislead_public && (nature || characteristics || suitability || quantity))
+theorem acl_s34_scope_satisfying_assignment :
+    acl_s34_scope true true false false false true = true := rfl
+theorem acl_s34_scope_depends_on_in_trade :
+    (acl_s34_scope false true false false false true = false) ∧
+      acl_s34_scope true true false false false true = true := by constructor <;> rfl
+theorem acl_s34_scope_depends_on_liable_to_mislead_public :
+    (acl_s34_scope true false false false false true = false) ∧
+      acl_s34_scope true true false false false true = true := by constructor <;> rfl
+theorem acl_s34_scope_depends_on_nature :
+    (acl_s34_scope true true false false false false = false) ∧
+      acl_s34_scope true true true false false false = true := by constructor <;> rfl
+theorem acl_s34_scope_depends_on_characteristics :
+    (acl_s34_scope true true false false false false = false) ∧
+      acl_s34_scope true true false true false false = true := by constructor <;> rfl
+theorem acl_s34_scope_depends_on_suitability :
+    (acl_s34_scope true true false false false false = false) ∧
+      acl_s34_scope true true false false true false = true := by constructor <;> rfl
+theorem acl_s34_scope_depends_on_quantity :
+    (acl_s34_scope true true false false false false = false) ∧
+      acl_s34_scope true true false false false true = true := by constructor <;> rfl
+theorem acl_s34_scope_rejecting_assignment :
+    acl_s34_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Specified-price advertising is prohibited when reasonable grounds of inadequate availability exist and the advertiser knows or ought to know of them.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711. -/
+def acl_s35_intent_scope (in_trade advertises_goods_services_at_specified_price reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities aware ought_reasonably_aware : Bool) : Bool :=
+  (in_trade && advertises_goods_services_at_specified_price && reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities && (aware || ought_reasonably_aware))
+theorem acl_s35_intent_scope_satisfying_assignment :
+    acl_s35_intent_scope true true true false true = true := rfl
+theorem acl_s35_intent_scope_depends_on_in_trade :
+    (acl_s35_intent_scope false true true false true = false) ∧
+      acl_s35_intent_scope true true true false true = true := by constructor <;> rfl
+theorem acl_s35_intent_scope_depends_on_advertises_goods_services_at_specified_price :
+    (acl_s35_intent_scope true false true false true = false) ∧
+      acl_s35_intent_scope true true true false true = true := by constructor <;> rfl
+theorem acl_s35_intent_scope_depends_on_reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities :
+    (acl_s35_intent_scope true true false false true = false) ∧
+      acl_s35_intent_scope true true true false true = true := by constructor <;> rfl
+theorem acl_s35_intent_scope_depends_on_aware :
+    (acl_s35_intent_scope true true true false false = false) ∧
+      acl_s35_intent_scope true true true true false = true := by constructor <;> rfl
+theorem acl_s35_intent_scope_depends_on_ought_reasonably_aware :
+    (acl_s35_intent_scope true true true false false = false) ∧
+      acl_s35_intent_scope true true true false true = true := by constructor <;> rfl
+theorem acl_s35_intent_scope_rejecting_assignment :
+    acl_s35_intent_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Failure to offer at the specified price for reasonable time and quantities breaches subsection (2), considering market and advertisement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711. -/
+def acl_s35_offer_failure (in_trade advertises_goods_services_at_specified_price offers_at_price_for_reasonable_period_and_quantities : Bool) : Bool :=
+  (in_trade && advertises_goods_services_at_specified_price && (!offers_at_price_for_reasonable_period_and_quantities))
+theorem acl_s35_offer_failure_satisfying_assignment :
+    acl_s35_offer_failure true true false = true := rfl
+theorem acl_s35_offer_failure_depends_on_in_trade :
+    (acl_s35_offer_failure false true false = false) ∧
+      acl_s35_offer_failure true true false = true := by constructor <;> rfl
+theorem acl_s35_offer_failure_depends_on_advertises_goods_services_at_specified_price :
+    (acl_s35_offer_failure true false false = false) ∧
+      acl_s35_offer_failure true true false = true := by constructor <;> rfl
+theorem acl_s35_offer_failure_depends_on_offers_at_price_for_reasonable_period_and_quantities :
+    (acl_s35_offer_failure true true false = true) ∧
+      acl_s35_offer_failure true true true = false := by constructor <;> rfl
+theorem acl_s35_offer_failure_rejecting_assignment :
+    acl_s35_offer_failure false false false = false := rfl
+
 def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1896,18 +2611,6 @@ theorem competition_consumer_act_acl_section18_scope_input_assignments_are_disti
 theorem competition_consumer_act_acl_section18_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem competition_consumer_act_acl_section18_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section18_scope_truth_table = 1 := by decide
 theorem competition_consumer_act_acl_section18_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section18_scope_truth_table = 7 := by decide
-
-def competition_consumer_act_acl_section29_1a_scope_truth_table : List Bool :=
-  (booleanAssignments 5).map (fun inputs =>
-    match inputs with
-    | [personMakesRepresentation, inTradeOrCommerce, connectedToSupplyOrPromotion, representationIsFalseOrMisleading, aboutListedGoodsStandardQualityOrHistory] =>
-        competition_consumer_act_acl_section29_1a_scope personMakesRepresentation inTradeOrCommerce connectedToSupplyOrPromotion representationIsFalseOrMisleading aboutListedGoodsStandardQualityOrHistory
-    | _ => false)
-theorem competition_consumer_act_acl_section29_1a_scope_truth_table_row_count : competition_consumer_act_acl_section29_1a_scope_truth_table.length = 32 := by simp [competition_consumer_act_acl_section29_1a_scope_truth_table, booleanAssignments_length]
-theorem competition_consumer_act_acl_section29_1a_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
-theorem competition_consumer_act_acl_section29_1a_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
-theorem competition_consumer_act_acl_section29_1a_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section29_1a_scope_truth_table = 1 := by decide
-theorem competition_consumer_act_acl_section29_1a_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section29_1a_scope_truth_table = 31 := by decide
 
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
@@ -3084,5 +3787,425 @@ theorem acl_s23_not_consideration_exclusion_input_assignments_are_distinct : (bo
 theorem acl_s23_not_consideration_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem acl_s23_not_consideration_exclusion_truth_table_true_count : booleanTrueCount acl_s23_not_consideration_exclusion_truth_table = 1 := by decide
 theorem acl_s23_not_consideration_exclusion_truth_table_false_count : booleanFalseCount acl_s23_not_consideration_exclusion_truth_table = 3 := by decide
+
+def acl_s29_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, supply, possible_supply, promotion_of_supply, promotion_of_use] =>
+        acl_s29_scope in_trade supply possible_supply promotion_of_supply promotion_of_use
+    | _ => false)
+theorem acl_s29_scope_truth_table_row_count : acl_s29_scope_truth_table.length = 32 := by simp [acl_s29_scope_truth_table, booleanAssignments_length]
+theorem acl_s29_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s29_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s29_scope_truth_table_true_count : booleanTrueCount acl_s29_scope_truth_table = 15 := by decide
+theorem acl_s29_scope_truth_table_false_count : booleanFalseCount acl_s29_scope_truth_table = 17 := by decide
+
+def acl_s29_a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, goods_standard_quality_value_grade_composition_style_model_history_use] =>
+        acl_s29_a false_or_misleading goods_standard_quality_value_grade_composition_style_model_history_use
+    | _ => false)
+theorem acl_s29_a_truth_table_row_count : acl_s29_a_truth_table.length = 4 := by simp [acl_s29_a_truth_table, booleanAssignments_length]
+theorem acl_s29_a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_a_truth_table_true_count : booleanTrueCount acl_s29_a_truth_table = 1 := by decide
+theorem acl_s29_a_truth_table_false_count : booleanFalseCount acl_s29_a_truth_table = 3 := by decide
+
+def acl_s29_b_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, services_standard_quality_value_grade] =>
+        acl_s29_b false_or_misleading services_standard_quality_value_grade
+    | _ => false)
+theorem acl_s29_b_truth_table_row_count : acl_s29_b_truth_table.length = 4 := by simp [acl_s29_b_truth_table, booleanAssignments_length]
+theorem acl_s29_b_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_b_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_b_truth_table_true_count : booleanTrueCount acl_s29_b_truth_table = 1 := by decide
+theorem acl_s29_b_truth_table_false_count : booleanFalseCount acl_s29_b_truth_table = 3 := by decide
+
+def acl_s29_c_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, goods_are_new] =>
+        acl_s29_c false_or_misleading goods_are_new
+    | _ => false)
+theorem acl_s29_c_truth_table_row_count : acl_s29_c_truth_table.length = 4 := by simp [acl_s29_c_truth_table, booleanAssignments_length]
+theorem acl_s29_c_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_c_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_c_truth_table_true_count : booleanTrueCount acl_s29_c_truth_table = 1 := by decide
+theorem acl_s29_c_truth_table_false_count : booleanFalseCount acl_s29_c_truth_table = 3 := by decide
+
+def acl_s29_d_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, particular_person_agreed_to_acquire] =>
+        acl_s29_d false_or_misleading particular_person_agreed_to_acquire
+    | _ => false)
+theorem acl_s29_d_truth_table_row_count : acl_s29_d_truth_table.length = 4 := by simp [acl_s29_d_truth_table, booleanAssignments_length]
+theorem acl_s29_d_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_d_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_d_truth_table_true_count : booleanTrueCount acl_s29_d_truth_table = 1 := by decide
+theorem acl_s29_d_truth_table_false_count : booleanFalseCount acl_s29_d_truth_table = 3 := by decide
+
+def acl_s29_e_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, purported_testimonial] =>
+        acl_s29_e false_or_misleading purported_testimonial
+    | _ => false)
+theorem acl_s29_e_truth_table_row_count : acl_s29_e_truth_table.length = 4 := by simp [acl_s29_e_truth_table, booleanAssignments_length]
+theorem acl_s29_e_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_e_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_e_truth_table_true_count : booleanTrueCount acl_s29_e_truth_table = 1 := by decide
+theorem acl_s29_e_truth_table_false_count : booleanFalseCount acl_s29_e_truth_table = 3 := by decide
+
+def acl_s29_f_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, concerning_testimonial_or_purported_testimonial] =>
+        acl_s29_f false_or_misleading concerning_testimonial_or_purported_testimonial
+    | _ => false)
+theorem acl_s29_f_truth_table_row_count : acl_s29_f_truth_table.length = 4 := by simp [acl_s29_f_truth_table, booleanAssignments_length]
+theorem acl_s29_f_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_f_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_f_truth_table_true_count : booleanTrueCount acl_s29_f_truth_table = 1 := by decide
+theorem acl_s29_f_truth_table_false_count : booleanFalseCount acl_s29_f_truth_table = 3 := by decide
+
+def acl_s29_g_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, goods_services_sponsorship_approval_performance_accessories_uses_benefits] =>
+        acl_s29_g false_or_misleading goods_services_sponsorship_approval_performance_accessories_uses_benefits
+    | _ => false)
+theorem acl_s29_g_truth_table_row_count : acl_s29_g_truth_table.length = 4 := by simp [acl_s29_g_truth_table, booleanAssignments_length]
+theorem acl_s29_g_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_g_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_g_truth_table_true_count : booleanTrueCount acl_s29_g_truth_table = 1 := by decide
+theorem acl_s29_g_truth_table_false_count : booleanFalseCount acl_s29_g_truth_table = 3 := by decide
+
+def acl_s29_h_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, maker_sponsorship_approval_affiliation] =>
+        acl_s29_h false_or_misleading maker_sponsorship_approval_affiliation
+    | _ => false)
+theorem acl_s29_h_truth_table_row_count : acl_s29_h_truth_table.length = 4 := by simp [acl_s29_h_truth_table, booleanAssignments_length]
+theorem acl_s29_h_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_h_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_h_truth_table_true_count : booleanTrueCount acl_s29_h_truth_table = 1 := by decide
+theorem acl_s29_h_truth_table_false_count : booleanFalseCount acl_s29_h_truth_table = 3 := by decide
+
+def acl_s29_i_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, price_of_goods_services] =>
+        acl_s29_i false_or_misleading price_of_goods_services
+    | _ => false)
+theorem acl_s29_i_truth_table_row_count : acl_s29_i_truth_table.length = 4 := by simp [acl_s29_i_truth_table, booleanAssignments_length]
+theorem acl_s29_i_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_i_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_i_truth_table_true_count : booleanTrueCount acl_s29_i_truth_table = 1 := by decide
+theorem acl_s29_i_truth_table_false_count : booleanFalseCount acl_s29_i_truth_table = 3 := by decide
+
+def acl_s29_j_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, repair_facilities_or_spare_parts_availability] =>
+        acl_s29_j false_or_misleading repair_facilities_or_spare_parts_availability
+    | _ => false)
+theorem acl_s29_j_truth_table_row_count : acl_s29_j_truth_table.length = 4 := by simp [acl_s29_j_truth_table, booleanAssignments_length]
+theorem acl_s29_j_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_j_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_j_truth_table_true_count : booleanTrueCount acl_s29_j_truth_table = 1 := by decide
+theorem acl_s29_j_truth_table_false_count : booleanFalseCount acl_s29_j_truth_table = 3 := by decide
+
+def acl_s29_k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, goods_place_of_origin] =>
+        acl_s29_k false_or_misleading goods_place_of_origin
+    | _ => false)
+theorem acl_s29_k_truth_table_row_count : acl_s29_k_truth_table.length = 4 := by simp [acl_s29_k_truth_table, booleanAssignments_length]
+theorem acl_s29_k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_k_truth_table_true_count : booleanTrueCount acl_s29_k_truth_table = 1 := by decide
+theorem acl_s29_k_truth_table_false_count : booleanFalseCount acl_s29_k_truth_table = 3 := by decide
+
+def acl_s29_l_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, need_for_goods_services] =>
+        acl_s29_l false_or_misleading need_for_goods_services
+    | _ => false)
+theorem acl_s29_l_truth_table_row_count : acl_s29_l_truth_table.length = 4 := by simp [acl_s29_l_truth_table, booleanAssignments_length]
+theorem acl_s29_l_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_l_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_l_truth_table_true_count : booleanTrueCount acl_s29_l_truth_table = 1 := by decide
+theorem acl_s29_l_truth_table_false_count : booleanFalseCount acl_s29_l_truth_table = 3 := by decide
+
+def acl_s29_m_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy] =>
+        acl_s29_m false_or_misleading existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy
+    | _ => false)
+theorem acl_s29_m_truth_table_row_count : acl_s29_m_truth_table.length = 4 := by simp [acl_s29_m_truth_table, booleanAssignments_length]
+theorem acl_s29_m_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s29_m_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s29_m_truth_table_true_count : booleanTrueCount acl_s29_m_truth_table = 1 := by decide
+theorem acl_s29_m_truth_table_false_count : booleanFalseCount acl_s29_m_truth_table = 3 := by decide
+
+def acl_s29_n_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, requirement_to_pay_for_contractual_right, equivalent_to_condition_warranty_guarantee_right_remedy, right_under_written_australian_law] =>
+        acl_s29_n false_or_misleading requirement_to_pay_for_contractual_right equivalent_to_condition_warranty_guarantee_right_remedy right_under_written_australian_law
+    | _ => false)
+theorem acl_s29_n_truth_table_row_count : acl_s29_n_truth_table.length = 16 := by simp [acl_s29_n_truth_table, booleanAssignments_length]
+theorem acl_s29_n_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s29_n_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s29_n_truth_table_true_count : booleanTrueCount acl_s29_n_truth_table = 1 := by decide
+theorem acl_s29_n_truth_table_false_count : booleanFalseCount acl_s29_n_truth_table = 15 := by decide
+
+def acl_s29_testimonial_presumed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [in_proceeding, testimonial_kind_e_or_f, contrary_evidence_adduced] =>
+        acl_s29_testimonial_presumed in_proceeding testimonial_kind_e_or_f contrary_evidence_adduced
+    | _ => false)
+theorem acl_s29_testimonial_presumed_truth_table_row_count : acl_s29_testimonial_presumed_truth_table.length = 8 := by simp [acl_s29_testimonial_presumed_truth_table, booleanAssignments_length]
+theorem acl_s29_testimonial_presumed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s29_testimonial_presumed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s29_testimonial_presumed_truth_table_true_count : booleanTrueCount acl_s29_testimonial_presumed_truth_table = 1 := by decide
+theorem acl_s29_testimonial_presumed_truth_table_false_count : booleanFalseCount acl_s29_testimonial_presumed_truth_table = 7 := by decide
+
+def competition_consumer_act_acl_section29_1a_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [personMakesRepresentation, inTradeOrCommerce, connectedToSupplyOrPromotion, representationIsFalseOrMisleading, aboutListedGoodsStandardQualityOrHistory] =>
+        competition_consumer_act_acl_section29_1a_scope personMakesRepresentation inTradeOrCommerce connectedToSupplyOrPromotion representationIsFalseOrMisleading aboutListedGoodsStandardQualityOrHistory
+    | _ => false)
+theorem competition_consumer_act_acl_section29_1a_scope_truth_table_row_count : competition_consumer_act_acl_section29_1a_scope_truth_table.length = 32 := by simp [competition_consumer_act_acl_section29_1a_scope_truth_table, booleanAssignments_length]
+theorem competition_consumer_act_acl_section29_1a_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem competition_consumer_act_acl_section29_1a_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem competition_consumer_act_acl_section29_1a_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section29_1a_scope_truth_table = 1 := by decide
+theorem competition_consumer_act_acl_section29_1a_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section29_1a_scope_truth_table = 31 := by decide
+
+def acl_s30_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [in_trade, sale, grant, possible_sale, possible_grant, promotion_of_sale_or_grant] =>
+        acl_s30_scope in_trade sale grant possible_sale possible_grant promotion_of_sale_or_grant
+    | _ => false)
+theorem acl_s30_scope_truth_table_row_count : acl_s30_scope_truth_table.length = 64 := by simp [acl_s30_scope_truth_table, booleanAssignments_length]
+theorem acl_s30_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s30_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s30_scope_truth_table_true_count : booleanTrueCount acl_s30_scope_truth_table = 31 := by decide
+theorem acl_s30_scope_truth_table_false_count : booleanFalseCount acl_s30_scope_truth_table = 33 := by decide
+
+def acl_s30_a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, maker_sponsorship_approval_affiliation] =>
+        acl_s30_a false_or_misleading maker_sponsorship_approval_affiliation
+    | _ => false)
+theorem acl_s30_a_truth_table_row_count : acl_s30_a_truth_table.length = 4 := by simp [acl_s30_a_truth_table, booleanAssignments_length]
+theorem acl_s30_a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_a_truth_table_true_count : booleanTrueCount acl_s30_a_truth_table = 1 := by decide
+theorem acl_s30_a_truth_table_false_count : booleanFalseCount acl_s30_a_truth_table = 3 := by decide
+
+def acl_s30_b_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, nature_of_interest] =>
+        acl_s30_b false_or_misleading nature_of_interest
+    | _ => false)
+theorem acl_s30_b_truth_table_row_count : acl_s30_b_truth_table.length = 4 := by simp [acl_s30_b_truth_table, booleanAssignments_length]
+theorem acl_s30_b_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_b_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_b_truth_table_true_count : booleanTrueCount acl_s30_b_truth_table = 1 := by decide
+theorem acl_s30_b_truth_table_false_count : booleanFalseCount acl_s30_b_truth_table = 3 := by decide
+
+def acl_s30_c_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, price_payable] =>
+        acl_s30_c false_or_misleading price_payable
+    | _ => false)
+theorem acl_s30_c_truth_table_row_count : acl_s30_c_truth_table.length = 4 := by simp [acl_s30_c_truth_table, booleanAssignments_length]
+theorem acl_s30_c_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_c_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_c_truth_table_true_count : booleanTrueCount acl_s30_c_truth_table = 1 := by decide
+theorem acl_s30_c_truth_table_false_count : booleanFalseCount acl_s30_c_truth_table = 3 := by decide
+
+def acl_s30_d_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, location] =>
+        acl_s30_d false_or_misleading location
+    | _ => false)
+theorem acl_s30_d_truth_table_row_count : acl_s30_d_truth_table.length = 4 := by simp [acl_s30_d_truth_table, booleanAssignments_length]
+theorem acl_s30_d_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_d_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_d_truth_table_true_count : booleanTrueCount acl_s30_d_truth_table = 1 := by decide
+theorem acl_s30_d_truth_table_false_count : booleanFalseCount acl_s30_d_truth_table = 3 := by decide
+
+def acl_s30_e_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, characteristics] =>
+        acl_s30_e false_or_misleading characteristics
+    | _ => false)
+theorem acl_s30_e_truth_table_row_count : acl_s30_e_truth_table.length = 4 := by simp [acl_s30_e_truth_table, booleanAssignments_length]
+theorem acl_s30_e_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_e_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_e_truth_table_true_count : booleanTrueCount acl_s30_e_truth_table = 1 := by decide
+theorem acl_s30_e_truth_table_false_count : booleanFalseCount acl_s30_e_truth_table = 3 := by decide
+
+def acl_s30_f_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, capable_or_lawful_use] =>
+        acl_s30_f false_or_misleading capable_or_lawful_use
+    | _ => false)
+theorem acl_s30_f_truth_table_row_count : acl_s30_f_truth_table.length = 4 := by simp [acl_s30_f_truth_table, booleanAssignments_length]
+theorem acl_s30_f_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_f_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_f_truth_table_true_count : booleanTrueCount acl_s30_f_truth_table = 1 := by decide
+theorem acl_s30_f_truth_table_false_count : booleanFalseCount acl_s30_f_truth_table = 3 := by decide
+
+def acl_s30_g_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [false_or_misleading, existence_or_availability_of_facilities] =>
+        acl_s30_g false_or_misleading existence_or_availability_of_facilities
+    | _ => false)
+theorem acl_s30_g_truth_table_row_count : acl_s30_g_truth_table.length = 4 := by simp [acl_s30_g_truth_table, booleanAssignments_length]
+theorem acl_s30_g_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s30_g_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s30_g_truth_table_true_count : booleanTrueCount acl_s30_g_truth_table = 1 := by decide
+theorem acl_s30_g_truth_table_false_count : booleanFalseCount acl_s30_g_truth_table = 3 := by decide
+
+def acl_s31_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employment_offered_or_possible, conduct_liable_to_mislead_jobseekers, availability_nature_terms_conditions, other_employment_matter] =>
+        acl_s31_scope employment_offered_or_possible conduct_liable_to_mislead_jobseekers availability_nature_terms_conditions other_employment_matter
+    | _ => false)
+theorem acl_s31_scope_truth_table_row_count : acl_s31_scope_truth_table.length = 16 := by simp [acl_s31_scope_truth_table, booleanAssignments_length]
+theorem acl_s31_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s31_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s31_scope_truth_table_true_count : booleanTrueCount acl_s31_scope_truth_table = 3 := by decide
+theorem acl_s31_scope_truth_table_false_count : booleanFalseCount acl_s31_scope_truth_table = 13 := by decide
+
+def acl_s32_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supply_or_possible_goods_services, promotion_supply_or_use_goods_services, sale_or_grant_or_possible_land, promotion_sale_or_grant_land] =>
+        acl_s32_connection supply_or_possible_goods_services promotion_supply_or_use_goods_services sale_or_grant_or_possible_land promotion_sale_or_grant_land
+    | _ => false)
+theorem acl_s32_connection_truth_table_row_count : acl_s32_connection_truth_table.length = 16 := by simp [acl_s32_connection_truth_table, booleanAssignments_length]
+theorem acl_s32_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s32_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s32_connection_truth_table_true_count : booleanTrueCount acl_s32_connection_truth_table = 15 := by decide
+theorem acl_s32_connection_truth_table_false_count : booleanFalseCount acl_s32_connection_truth_table = 1 := by decide
+
+def acl_s32_intent_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, offers_free_item, connected, intends_not_provide, intends_not_as_offered] =>
+        acl_s32_intent in_trade offers_free_item connected intends_not_provide intends_not_as_offered
+    | _ => false)
+theorem acl_s32_intent_truth_table_row_count : acl_s32_intent_truth_table.length = 32 := by simp [acl_s32_intent_truth_table, booleanAssignments_length]
+theorem acl_s32_intent_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s32_intent_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s32_intent_truth_table_true_count : booleanTrueCount acl_s32_intent_truth_table = 3 := by decide
+theorem acl_s32_intent_truth_table_false_count : booleanFalseCount acl_s32_intent_truth_table = 29 := by decide
+
+def acl_s32_nonperformance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [offers_free_item, connected, provided_as_offered_within_time] =>
+        acl_s32_nonperformance offers_free_item connected provided_as_offered_within_time
+    | _ => false)
+theorem acl_s32_nonperformance_truth_table_row_count : acl_s32_nonperformance_truth_table.length = 8 := by simp [acl_s32_nonperformance_truth_table, booleanAssignments_length]
+theorem acl_s32_nonperformance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s32_nonperformance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s32_nonperformance_truth_table_true_count : booleanTrueCount acl_s32_nonperformance_truth_table = 1 := by decide
+theorem acl_s32_nonperformance_truth_table_false_count : booleanFalseCount acl_s32_nonperformance_truth_table = 7 := by decide
+
+def acl_s32_external_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [failure_due_to_other_or_beyond_control, reasonable_precautions, due_diligence] =>
+        acl_s32_external_exception failure_due_to_other_or_beyond_control reasonable_precautions due_diligence
+    | _ => false)
+theorem acl_s32_external_exception_truth_table_row_count : acl_s32_external_exception_truth_table.length = 8 := by simp [acl_s32_external_exception_truth_table, booleanAssignments_length]
+theorem acl_s32_external_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s32_external_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s32_external_exception_truth_table_true_count : booleanTrueCount acl_s32_external_exception_truth_table = 1 := by decide
+theorem acl_s32_external_exception_truth_table_false_count : booleanFalseCount acl_s32_external_exception_truth_table = 7 := by decide
+
+def acl_s32_replacement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [different_item_offered_as_replacement, recipient_agrees] =>
+        acl_s32_replacement different_item_offered_as_replacement recipient_agrees
+    | _ => false)
+theorem acl_s32_replacement_truth_table_row_count : acl_s32_replacement_truth_table.length = 4 := by simp [acl_s32_replacement_truth_table, booleanAssignments_length]
+theorem acl_s32_replacement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s32_replacement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s32_replacement_truth_table_true_count : booleanTrueCount acl_s32_replacement_truth_table = 1 := by decide
+theorem acl_s32_replacement_truth_table_false_count : booleanFalseCount acl_s32_replacement_truth_table = 3 := by decide
+
+def acl_s33_scope_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [in_trade, liable_to_mislead_public, nature, manufacturing_process, characteristics, suitability, quantity] =>
+        acl_s33_scope in_trade liable_to_mislead_public nature manufacturing_process characteristics suitability quantity
+    | _ => false)
+theorem acl_s33_scope_truth_table_row_count : acl_s33_scope_truth_table.length = 128 := by simp [acl_s33_scope_truth_table, booleanAssignments_length]
+theorem acl_s33_scope_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_s33_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_s33_scope_truth_table_true_count : booleanTrueCount acl_s33_scope_truth_table = 31 := by decide
+theorem acl_s33_scope_truth_table_false_count : booleanFalseCount acl_s33_scope_truth_table = 97 := by decide
+
+def acl_s34_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [in_trade, liable_to_mislead_public, nature, characteristics, suitability, quantity] =>
+        acl_s34_scope in_trade liable_to_mislead_public nature characteristics suitability quantity
+    | _ => false)
+theorem acl_s34_scope_truth_table_row_count : acl_s34_scope_truth_table.length = 64 := by simp [acl_s34_scope_truth_table, booleanAssignments_length]
+theorem acl_s34_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s34_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s34_scope_truth_table_true_count : booleanTrueCount acl_s34_scope_truth_table = 15 := by decide
+theorem acl_s34_scope_truth_table_false_count : booleanFalseCount acl_s34_scope_truth_table = 49 := by decide
+
+def acl_s35_intent_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, advertises_goods_services_at_specified_price, reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities, aware, ought_reasonably_aware] =>
+        acl_s35_intent_scope in_trade advertises_goods_services_at_specified_price reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities aware ought_reasonably_aware
+    | _ => false)
+theorem acl_s35_intent_scope_truth_table_row_count : acl_s35_intent_scope_truth_table.length = 32 := by simp [acl_s35_intent_scope_truth_table, booleanAssignments_length]
+theorem acl_s35_intent_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s35_intent_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s35_intent_scope_truth_table_true_count : booleanTrueCount acl_s35_intent_scope_truth_table = 3 := by decide
+theorem acl_s35_intent_scope_truth_table_false_count : booleanFalseCount acl_s35_intent_scope_truth_table = 29 := by decide
+
+def acl_s35_offer_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [in_trade, advertises_goods_services_at_specified_price, offers_at_price_for_reasonable_period_and_quantities] =>
+        acl_s35_offer_failure in_trade advertises_goods_services_at_specified_price offers_at_price_for_reasonable_period_and_quantities
+    | _ => false)
+theorem acl_s35_offer_failure_truth_table_row_count : acl_s35_offer_failure_truth_table.length = 8 := by simp [acl_s35_offer_failure_truth_table, booleanAssignments_length]
+theorem acl_s35_offer_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s35_offer_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s35_offer_failure_truth_table_true_count : booleanTrueCount acl_s35_offer_failure_truth_table = 1 := by decide
+theorem acl_s35_offer_failure_truth_table_false_count : booleanFalseCount acl_s35_offer_failure_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

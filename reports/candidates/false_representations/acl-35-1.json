@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:45:14.771836+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "35",
+  "provision_key": "v3:d7cd6b9bd6bc8d4b7e44c1cf2fef9fdf3ff32aacb53db5bac386de5e816e027a",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising",
+  "extractor_version": 5,
+  "provision_sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711",
+  "focus": "1",
+  "focus_span": {
+    "start": 20,
+    "end": 618,
+    "sha256": "bf08b540bf8c7ce32f674033c238859f4d34137206e23a3378c8b5b301a24b84"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is specified price advertising prohibited?",
+  "usage": {
+    "elapsed_ms": 2447.81,
+    "prompt_tokens": 409,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 236,
+    "load_duration_ns": 128154653
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2447.81,
+        "prompt_tokens": 409,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 128154653
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "specified_price_advertising_prohibited",
+    "meaning": "true means the specified price advertising is prohibited under subsection (1) of section 35",
+    "inputs": [
+      "reasonable_grounds_for_belief",
+      "unable_to_offer_at_price",
+      "reasonable_period_and_quantities",
+      "aware_or_ought_aware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_grounds_for_belief",
+          "value": true
+        },
+        {
+          "input": "unable_to_offer_at_price",
+          "value": true
+        },
+        {
+          "input": "reasonable_period_and_quantities",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "aware_or_ought_aware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the nature of the market is not modeled",
+      "the nature of the advertisement is not modeled",
+      "the definition of 'pecuniary penalty' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reasonable_grounds_for_belief"
+          },
+          {
+            "var": "unable_to_offer_at_price"
+          },
+          {
+            "var": "reasonable_period_and_quantities"
+          }
+        ]
+      },
+      {
+        "var": "aware_or_ought_aware"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 20,
+    "end": 128,
+    "sha256": "434af45ca113a4b74f931f3e94166862a21d4f048d3a2cfe9a0a31351f5142e1"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

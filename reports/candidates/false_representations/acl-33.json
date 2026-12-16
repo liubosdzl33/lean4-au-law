@@ -1,0 +1,125 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:45:07.483186+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "33",
+  "provision_key": "v3:52c74c543f0fb76b7c8c7d13d08bb36195940458eb1d031c89b55f4fa2b34993",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 33 Misleading conduct as to the nature etc. of goods",
+  "extractor_version": 5,
+  "provision_sha256": "22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 356,
+    "sha256": "22c200825ff55ef47d19aa337478829505c807c0dd1c9575c9345690954268ab"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is conduct about goods prohibited?",
+  "usage": {
+    "elapsed_ms": 2239.53,
+    "prompt_tokens": 352,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 216,
+    "load_duration_ns": 128780586
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2239.53,
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 216,
+        "load_duration_ns": 128780586
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "conduct_prohibited",
+    "meaning": "true means the conduct is liable to mislead the public as to the nature, manufacturing process, characteristics, suitability for their purpose or quantity of any goods",
+    "inputs": [
+      "nature_known",
+      "manufacturing_process_known",
+      "characteristics_known",
+      "suitability_known",
+      "quantity_known"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "nature_known",
+          "value": false
+        },
+        {
+          "input": "manufacturing_process_known",
+          "value": false
+        },
+        {
+          "input": "characteristics_known",
+          "value": false
+        },
+        {
+          "input": "suitability_known",
+          "value": false
+        },
+        {
+          "input": "quantity_known",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the intent to mislead",
+      "does not model the context of trade or commerce",
+      "does not model the legal consequences beyond the penalty"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "nature_known"
+        }
+      },
+      {
+        "not": {
+          "var": "manufacturing_process_known"
+        }
+      },
+      {
+        "not": {
+          "var": "characteristics_known"
+        }
+      },
+      {
+        "not": {
+          "var": "suitability_known"
+        }
+      },
+      {
+        "not": {
+          "var": "quantity_known"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 278,
+    "sha256": "8495fce94787c4a68d918801fb0a453b56627bfc78b21f42f4fbe932664909d2"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

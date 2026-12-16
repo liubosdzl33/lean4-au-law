@@ -1,0 +1,540 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "29",
+  "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+  "provision_sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "29": {
+      "start": 0,
+      "end": 3085,
+      "sha256": "2b0c29cf6766e54031378617e89d35552d5519da278cadd15b94a9e435e99fb6"
+    },
+    "29(1)": {
+      "start": 63,
+      "end": 2565,
+      "sha256": "7ba4ed510503a74e8ff13c52c3d705470d506db8b6310219a5eadefb31332acd"
+    },
+    "29(1)(a)": {
+      "start": 270,
+      "end": 471,
+      "sha256": "4a0d35621ffdc34ae44da78fefd78208b8d973790e827227a02e6209ae1a1b48"
+    },
+    "29(1)(b)": {
+      "start": 472,
+      "end": 589,
+      "sha256": "6a8bb0c6e60e66e9d19b45e0c1e062ea7896e8f8b6d55af5ecca3010fc08a892"
+    },
+    "29(1)(c)": {
+      "start": 590,
+      "end": 658,
+      "sha256": "9bdf10bc9e9066f07bc7c877ed251489080a4849e84eddbaea54dc879814c832"
+    },
+    "29(1)(d)": {
+      "start": 659,
+      "end": 773,
+      "sha256": "ae2396da8f52dd979ef555b3de05db8613488a23930cd31bb497e26c9f1d655f"
+    },
+    "29(1)(e)": {
+      "start": 774,
+      "end": 901,
+      "sha256": "017aa44e13e419c12fe2293259f9241a7dd28aa7cf9ad31706e64a90114b30ca"
+    },
+    "29(1)(f)": {
+      "start": 902,
+      "end": 1091,
+      "sha256": "e528a014bf93aec39ffeb38810535e91b245163209b1751d5666a1bf5638b139"
+    },
+    "29(1)(g)": {
+      "start": 1092,
+      "end": 1251,
+      "sha256": "46f3c32bbea3ebea585bed7b6b1bb3b3110a20bb72c6eb1e5a4a60ef508736ac"
+    },
+    "29(1)(h)": {
+      "start": 1252,
+      "end": 1386,
+      "sha256": "eabe54bdce3ebb96b1844909590af81fa010f4d883d54386ee6743a9938ada8a"
+    },
+    "29(1)(i)": {
+      "start": 1387,
+      "end": 1483,
+      "sha256": "89bc79bcbe1e9dab02e4a4357e44ddb7f34ba31d127cf446d9f8b4f76317e4bf"
+    },
+    "29(1)(j)": {
+      "start": 1484,
+      "end": 1627,
+      "sha256": "b0d9cced1c470f4222921b42e8d99b6459f1d1492c2145f8c7336141c6e3fdfb"
+    },
+    "29(1)(k)": {
+      "start": 1628,
+      "end": 1717,
+      "sha256": "ca0a299be53d1afdcbadd026f3b227e5d5c1b65d761c324b5944744a5659d2f7"
+    },
+    "29(1)(l)": {
+      "start": 1718,
+      "end": 1813,
+      "sha256": "14b272f9def62163f7d1b5564eb9661cc13f2bd007710cfa95c012941a21f0ba"
+    },
+    "29(1)(m)": {
+      "start": 1814,
+      "end": 2019,
+      "sha256": "cc5218acf127a5b5a2ef934bd1e8d095e10f18e0dd1d0f5bac7dbafdd7fc0ade"
+    },
+    "29(1)(n)": {
+      "start": 2020,
+      "end": 2565,
+      "sha256": "c6875c612a6e3dbb787bff1a6248575d7242a05226a1dfa86654b06baf15c08b"
+    },
+    "29(2)": {
+      "start": 2566,
+      "end": 2809,
+      "sha256": "ccb7dc6eb1bc7c53cdd5dbd0204081a7585ce9f261ebb3439c922055717d128c"
+    },
+    "29(3)": {
+      "start": 2810,
+      "end": 3085,
+      "sha256": "be5c382dc82bafde6ec81d3e297d128b24020333a4384926432c8e4ae8fedc8a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s29_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "supply",
+        "possible_supply",
+        "promotion_of_supply",
+        "promotion_of_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "or": [
+              {
+                "var": "supply"
+              },
+              {
+                "var": "possible_supply"
+              },
+              {
+                "var": "promotion_of_supply"
+              },
+              {
+                "var": "promotion_of_use"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The representation must be in trade or commerce and connected to supply, possible supply or promotion of supply or use of goods or services.",
+      "passage_ids": [
+        "29(1)"
+      ]
+    },
+    {
+      "id": "acl_s29_a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_standard_quality_value_grade_composition_style_model_history_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_standard_quality_value_grade_composition_style_model_history_use"
+          }
+        ]
+      },
+      "review_note": "Goods standard, quality, value, grade, composition, style, model, history or previous use. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(a)"
+      ]
+    },
+    {
+      "id": "acl_s29_b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "services_standard_quality_value_grade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "services_standard_quality_value_grade"
+          }
+        ]
+      },
+      "review_note": "Services standard, quality, value or grade. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(b)"
+      ]
+    },
+    {
+      "id": "acl_s29_c",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_are_new"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_are_new"
+          }
+        ]
+      },
+      "review_note": "Whether goods are new. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(c)"
+      ]
+    },
+    {
+      "id": "acl_s29_d",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "particular_person_agreed_to_acquire"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "particular_person_agreed_to_acquire"
+          }
+        ]
+      },
+      "review_note": "A particular person agreeing to acquire goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(d)"
+      ]
+    },
+    {
+      "id": "acl_s29_e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "purported_testimonial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "purported_testimonial"
+          }
+        ]
+      },
+      "review_note": "A representation purporting to be a testimonial relating to goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(e)"
+      ]
+    },
+    {
+      "id": "acl_s29_f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "concerning_testimonial_or_purported_testimonial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "concerning_testimonial_or_purported_testimonial"
+          }
+        ]
+      },
+      "review_note": "A representation concerning a testimonial or purported testimonial relating to goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(f)"
+      ]
+    },
+    {
+      "id": "acl_s29_g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_services_sponsorship_approval_performance_accessories_uses_benefits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_services_sponsorship_approval_performance_accessories_uses_benefits"
+          }
+        ]
+      },
+      "review_note": "Sponsorship, approval, performance characteristics, accessories, uses or benefits of goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(g)"
+      ]
+    },
+    {
+      "id": "acl_s29_h",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "maker_sponsorship_approval_affiliation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "maker_sponsorship_approval_affiliation"
+          }
+        ]
+      },
+      "review_note": "Sponsorship, approval or affiliation of the person making the representation. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(h)"
+      ]
+    },
+    {
+      "id": "acl_s29_i",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "price_of_goods_services"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "price_of_goods_services"
+          }
+        ]
+      },
+      "review_note": "Price of goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(i)"
+      ]
+    },
+    {
+      "id": "acl_s29_j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "repair_facilities_or_spare_parts_availability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "repair_facilities_or_spare_parts_availability"
+          }
+        ]
+      },
+      "review_note": "Availability of goods repair facilities or spare parts. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(j)"
+      ]
+    },
+    {
+      "id": "acl_s29_k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "goods_place_of_origin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "goods_place_of_origin"
+          }
+        ]
+      },
+      "review_note": "Place of origin of goods. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(k)"
+      ]
+    },
+    {
+      "id": "acl_s29_l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "need_for_goods_services"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "need_for_goods_services"
+          }
+        ]
+      },
+      "review_note": "Need for goods or services. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(l)"
+      ]
+    },
+    {
+      "id": "acl_s29_m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "var": "existence_exclusion_effect_of_condition_warranty_guarantee_right_remedy"
+          }
+        ]
+      },
+      "review_note": "Existence, exclusion or effect of a condition, warranty, guarantee, right or remedy. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(m)"
+      ]
+    },
+    {
+      "id": "acl_s29_n",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "false_or_misleading",
+        "requirement_to_pay_for_contractual_right",
+        "equivalent_to_condition_warranty_guarantee_right_remedy",
+        "right_under_written_australian_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "false_or_misleading"
+          },
+          {
+            "and": [
+              {
+                "var": "requirement_to_pay_for_contractual_right"
+              },
+              {
+                "var": "equivalent_to_condition_warranty_guarantee_right_remedy"
+              },
+              {
+                "var": "right_under_written_australian_law"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Requirement to pay for a contractual right equivalent wholly or partly to a condition, warranty, guarantee, right or remedy under written Commonwealth, State or Territory law. The representation must be false or misleading.",
+      "passage_ids": [
+        "29(1)(n)"
+      ]
+    },
+    {
+      "id": "acl_s29_testimonial_presumed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "in_proceeding",
+        "testimonial_kind_e_or_f",
+        "contrary_evidence_adduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_proceeding"
+          },
+          {
+            "var": "testimonial_kind_e_or_f"
+          },
+          {
+            "not": {
+              "var": "contrary_evidence_adduced"
+            }
+          }
+        ]
+      },
+      "review_note": "In the specified proceeding, an e or f representation is taken to be misleading unless contrary evidence is adduced.",
+      "passage_ids": [
+        "29(2)"
+      ]
+    },
+    {
+      "id": "competition_consumer_act_acl_section29_1a_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "personMakesRepresentation",
+        "inTradeOrCommerce",
+        "connectedToSupplyOrPromotion",
+        "representationIsFalseOrMisleading",
+        "aboutListedGoodsStandardQualityOrHistory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personMakesRepresentation"
+          },
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "connectedToSupplyOrPromotion"
+          },
+          {
+            "var": "representationIsFalseOrMisleading"
+          },
+          {
+            "var": "aboutListedGoodsStandardQualityOrHistory"
+          }
+        ]
+      },
+      "review_note": "Paragraph 29(1)(a) requires a person making a false or misleading representation in trade or commerce connected to supply or promotion of goods or services, concerning a listed goods attribute or history or previous use. This preserves the original predicate while binding it to the full current extracted section.",
+      "passage_ids": [
+        "29(1)(a)"
+      ]
+    }
+  ]
+}

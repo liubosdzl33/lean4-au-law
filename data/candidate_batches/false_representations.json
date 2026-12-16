@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "acl-29-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "focus": "2",
+      "task": "When is a testimonial representation taken to be misleading?"
+    },
+    {
+      "name": "acl-29-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:1e81c9216438af6fda604c861b7082da793fc5585b75a0a991e62e334d5d2fd2",
+      "focus": "1",
+      "task": "When does the paid contractual right provision apply?"
+    },
+    {
+      "name": "acl-30-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:04ac885719927bd73cbc0345dbe39123e3aea8633bb00f5d593393d00c40f32f",
+      "focus": "1",
+      "task": "When is a land representation prohibited?"
+    },
+    {
+      "name": "acl-32-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "focus": "3",
+      "task": "When does the external cause exception apply?"
+    },
+    {
+      "name": "acl-32-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+      "focus": "4",
+      "task": "When does an agreed replacement exclude the duty?"
+    },
+    {
+      "name": "acl-33",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:52c74c543f0fb76b7c8c7d13d08bb36195940458eb1d031c89b55f4fa2b34993",
+      "focus": "",
+      "task": "When is conduct about goods prohibited?"
+    },
+    {
+      "name": "acl-34",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:4ad87957b0d8446ca559d83c25202c911e64b9aa19cbb0948946fd1a956f6748",
+      "focus": "",
+      "task": "When is conduct about services prohibited?"
+    },
+    {
+      "name": "acl-35-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d7cd6b9bd6bc8d4b7e44c1cf2fef9fdf3ff32aacb53db5bac386de5e816e027a",
+      "focus": "1",
+      "task": "When is specified price advertising prohibited?"
+    }
+  ]
+}

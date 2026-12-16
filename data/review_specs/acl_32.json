@@ -1,0 +1,192 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "32",
+  "provision_key": "v3:030974b77d89b4b2187b3c5ad0659021a064834b7599e3cb0e2557908057149b",
+  "provision_sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "32": {
+      "start": 0,
+      "end": 2127,
+      "sha256": "a5bcf9aadc5b1257b951c01993a816aa4422ff1875d364b187900f1e5f57afc5"
+    },
+    "32(1)": {
+      "start": 40,
+      "end": 602,
+      "sha256": "2a17046aca948fc3de9c8b1106119878f55c963666363e773cd3b97f2f7cf236"
+    },
+    "32(2)": {
+      "start": 603,
+      "end": 1282,
+      "sha256": "8d28a08d4485fa2e73575ca5cec4ee7edb4f999c89b61ec414e12d600021c729"
+    },
+    "32(3)": {
+      "start": 1283,
+      "end": 1627,
+      "sha256": "322fc455bbfefb49fd12f809c305a5f131b7fad62e286117e0b438e6b4ef6741"
+    },
+    "32(4)": {
+      "start": 1628,
+      "end": 1925,
+      "sha256": "214de7acbb14fdd5650f9c2bea73ceae78f48a352c1148225e536ffdfb1ceeb4"
+    },
+    "32(5)": {
+      "start": 1926,
+      "end": 2127,
+      "sha256": "763fe10302eafe2600c12dd6d9af8b7483cecf1ddb3edd5b5529f7439e4e836a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s32_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supply_or_possible_goods_services",
+        "promotion_supply_or_use_goods_services",
+        "sale_or_grant_or_possible_land",
+        "promotion_sale_or_grant_land"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supply_or_possible_goods_services"
+          },
+          {
+            "var": "promotion_supply_or_use_goods_services"
+          },
+          {
+            "var": "sale_or_grant_or_possible_land"
+          },
+          {
+            "var": "promotion_sale_or_grant_land"
+          }
+        ]
+      },
+      "review_note": "The offer must be connected to a listed goods, services or land supply or promotion.",
+      "passage_ids": [
+        "32(1)"
+      ]
+    },
+    {
+      "id": "acl_s32_intent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "offers_free_item",
+        "connected",
+        "intends_not_provide",
+        "intends_not_as_offered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "offers_free_item"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "or": [
+              {
+                "var": "intends_not_provide"
+              },
+              {
+                "var": "intends_not_as_offered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Offering a rebate, gift, prize or free item in trade with intent not to provide it or not as offered is prohibited when connected to a listed transaction.",
+      "passage_ids": [
+        "32(1)"
+      ]
+    },
+    {
+      "id": "acl_s32_nonperformance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offers_free_item",
+        "connected",
+        "provided_as_offered_within_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offers_free_item"
+          },
+          {
+            "var": "connected"
+          },
+          {
+            "not": {
+              "var": "provided_as_offered_within_time"
+            }
+          }
+        ]
+      },
+      "review_note": "Failure to provide as offered within the specified time or, if none, a reasonable time breaches subsection (2), subject to exceptions.",
+      "passage_ids": [
+        "32(2)"
+      ]
+    },
+    {
+      "id": "acl_s32_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failure_due_to_other_or_beyond_control",
+        "reasonable_precautions",
+        "due_diligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failure_due_to_other_or_beyond_control"
+          },
+          {
+            "var": "reasonable_precautions"
+          },
+          {
+            "var": "due_diligence"
+          }
+        ]
+      },
+      "review_note": "The subsection (2) exception requires external cause plus reasonable precautions and due diligence.",
+      "passage_ids": [
+        "32(3)"
+      ]
+    },
+    {
+      "id": "acl_s32_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "different_item_offered_as_replacement",
+        "recipient_agrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_item_offered_as_replacement"
+          },
+          {
+            "var": "recipient_agrees"
+          }
+        ]
+      },
+      "review_note": "An agreed replacement excludes subsection (2) for the offer.",
+      "passage_ids": [
+        "32(4)"
+      ]
+    }
+  ]
+}

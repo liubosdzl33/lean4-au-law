@@ -1,0 +1,420 @@
+{
+  "method": "Selected source-bound cases with explicit input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/false_representations/acl-29-2.json",
+      "candidate_sha256": "a7fb1073e92f436482912aee4543d3cfc43f07d40d57f1244a65739a89bad656",
+      "reviewed_rule": "acl_s29_testimonial_presumed",
+      "reviewed_formula_sha256": "3b220c69d97da7a25ab37a53f2e3471100e3f4a8d65fa7a47ffb05e8bac4ca9b",
+      "findings": "Matches when the representation is of the specified kind in a proceeding.",
+      "assumptions": "Evidence means evidence to the contrary. This checks the presumption, not the final finding.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "evidence_adduced": false
+          },
+          "reviewed_inputs": {
+            "in_proceeding": true,
+            "testimonial_kind_e_or_f": true,
+            "contrary_evidence_adduced": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "evidence_adduced": true
+          },
+          "reviewed_inputs": {
+            "in_proceeding": true,
+            "testimonial_kind_e_or_f": true,
+            "contrary_evidence_adduced": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/false_representations_paragraph/acl-29-1-n.json",
+      "candidate_sha256": "938739ae34eda9b578462ec44f2abaa4f08903b0c6d30d764a5fc0f9fbc5b3d2",
+      "reviewed_rule": "acl_s29_n",
+      "reviewed_formula_sha256": "a0dbb75ec0d8afd893b6a4f101f061d0358bde8a5f5e68f77cae1015957f6768",
+      "findings": "The draft repeats equivalence and omits payment and the written-law condition.",
+      "assumptions": "Both draft inputs are interpreted as equivalence. Falsity and the surrounding scope are assumed.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "representation_equivalent_to_condition": true,
+            "equivalent_to_condition": true
+          },
+          "reviewed_inputs": {
+            "false_or_misleading": true,
+            "requirement_to_pay_for_contractual_right": false,
+            "equivalent_to_condition_warranty_guarantee_right_remedy": true,
+            "right_under_written_australian_law": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "representation_equivalent_to_condition": true,
+            "equivalent_to_condition": true
+          },
+          "reviewed_inputs": {
+            "false_or_misleading": true,
+            "requirement_to_pay_for_contractual_right": true,
+            "equivalent_to_condition_warranty_guarantee_right_remedy": true,
+            "right_under_written_australian_law": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "representation_equivalent_to_condition": true,
+            "equivalent_to_condition": true
+          },
+          "reviewed_inputs": {
+            "false_or_misleading": true,
+            "requirement_to_pay_for_contractual_right": true,
+            "equivalent_to_condition_warranty_guarantee_right_remedy": true,
+            "right_under_written_australian_law": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "representation_equivalent_to_condition": false,
+            "equivalent_to_condition": false
+          },
+          "reviewed_inputs": {
+            "false_or_misleading": true,
+            "requirement_to_pay_for_contractual_right": true,
+            "equivalent_to_condition_warranty_guarantee_right_remedy": false,
+            "right_under_written_australian_law": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/false_representations/acl-30-1.json",
+      "candidate_sha256": "0965487cbdf3a0f5d276f822ba9da23c210341d0ac81643a41203bf02e4637d8",
+      "reviewed_rule": "acl_s30_scope",
+      "reviewed_formula_sha256": "12b6c2c46122c72c3c1f1a8444a2298739e3e63aa0e2d75c04af58540549173e",
+      "findings": "The draft requires both sale or grant and promotion.",
+      "assumptions": "The representation is false or misleading and concerns a listed land topic. Grant routes are represented by sale.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "representation_made": true,
+            "in_trade_or_commerce": true,
+            "concerning_sale_or_grant": true,
+            "false_or_misleading": true,
+            "interest_in_land": true,
+            "promotion_of_sale_or_grant": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sale": true,
+            "grant": false,
+            "possible_sale": false,
+            "possible_grant": false,
+            "promotion_of_sale_or_grant": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "representation_made": true,
+            "in_trade_or_commerce": true,
+            "concerning_sale_or_grant": true,
+            "false_or_misleading": true,
+            "interest_in_land": true,
+            "promotion_of_sale_or_grant": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sale": false,
+            "grant": false,
+            "possible_sale": true,
+            "possible_grant": false,
+            "promotion_of_sale_or_grant": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "representation_made": true,
+            "in_trade_or_commerce": true,
+            "concerning_sale_or_grant": false,
+            "false_or_misleading": true,
+            "interest_in_land": true,
+            "promotion_of_sale_or_grant": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sale": false,
+            "grant": false,
+            "possible_sale": false,
+            "possible_grant": false,
+            "promotion_of_sale_or_grant": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "representation_made": true,
+            "in_trade_or_commerce": true,
+            "concerning_sale_or_grant": true,
+            "false_or_misleading": true,
+            "interest_in_land": true,
+            "promotion_of_sale_or_grant": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sale": true,
+            "grant": false,
+            "possible_sale": false,
+            "possible_grant": false,
+            "promotion_of_sale_or_grant": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "representation_made": true,
+            "in_trade_or_commerce": true,
+            "concerning_sale_or_grant": false,
+            "false_or_misleading": true,
+            "interest_in_land": true,
+            "promotion_of_sale_or_grant": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sale": false,
+            "grant": false,
+            "possible_sale": false,
+            "possible_grant": false,
+            "promotion_of_sale_or_grant": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/false_representations_retry/acl-32-3.json",
+      "candidate_sha256": "e711d99a9988616b3ef22d026774734bfff9d6ab69cf1fcfadbdc041019c9db6",
+      "reviewed_rule": "acl_s32_external_exception",
+      "reviewed_formula_sha256": "36da007f5402f5e56a56e6fa6e2f0aeaff74fb65d5cc530e3efab48a3efae079",
+      "findings": "The conjunction matches under the stated meanings.",
+      "assumptions": "Precautions and diligence mean reasonable precautions and due diligence to avoid failure.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "external_cause": true,
+            "precautions_taken": false,
+            "diligence_exercised": false
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": true,
+            "reasonable_precautions": false,
+            "due_diligence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "external_cause": true,
+            "precautions_taken": true,
+            "diligence_exercised": false
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": true,
+            "reasonable_precautions": true,
+            "due_diligence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "external_cause": true,
+            "precautions_taken": true,
+            "diligence_exercised": true
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": true,
+            "reasonable_precautions": true,
+            "due_diligence": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/false_representations/acl-32-4.json",
+      "candidate_sha256": "1b55c2a728cff7fb9eaac2b0ab5d7dfaad4c3f942782533d459ca39227edeb73",
+      "reviewed_rule": "acl_s32_replacement",
+      "reviewed_formula_sha256": "4125f608fb74609fc6a9f32fed773f61349c49bea2d31db760b72849f4b85994",
+      "findings": "The conjunction matches for an agreed different replacement.",
+      "assumptions": "Replacement means a different item offered to the recipient.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "offers_replacement": true,
+            "agreement_received": false
+          },
+          "reviewed_inputs": {
+            "different_item_offered_as_replacement": true,
+            "recipient_agrees": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "offers_replacement": false,
+            "agreement_received": true
+          },
+          "reviewed_inputs": {
+            "different_item_offered_as_replacement": false,
+            "recipient_agrees": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "offers_replacement": true,
+            "agreement_received": true
+          },
+          "reviewed_inputs": {
+            "different_item_offered_as_replacement": true,
+            "recipient_agrees": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/false_representations/acl-35-1.json",
+      "candidate_sha256": "ee1357fec3984394b8bd1e3c1a237d3d235b89531639cb05f9c03aee86c806a4",
+      "reviewed_rule": "acl_s35_intent_scope",
+      "reviewed_formula_sha256": "b54ba16a2bf4e51a9dce1bf299cbbefa2588e426f3560837e180f09937b4c4ce",
+      "findings": "The draft permits awareness alone or grounds alone.",
+      "assumptions": "Trade and specified-price advertising are assumed. Grounds mean reasonable grounds of inadequate availability.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_for_belief": false,
+            "unable_to_offer_at_price": false,
+            "reasonable_period_and_quantities": false,
+            "aware_or_ought_aware": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "advertises_goods_services_at_specified_price": true,
+            "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities": false,
+            "aware": true,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_for_belief": true,
+            "unable_to_offer_at_price": true,
+            "reasonable_period_and_quantities": true,
+            "aware_or_ought_aware": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "advertises_goods_services_at_specified_price": true,
+            "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities": true,
+            "aware": false,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_for_belief": true,
+            "unable_to_offer_at_price": true,
+            "reasonable_period_and_quantities": true,
+            "aware_or_ought_aware": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "advertises_goods_services_at_specified_price": true,
+            "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities": true,
+            "aware": true,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_for_belief": true,
+            "unable_to_offer_at_price": true,
+            "reasonable_period_and_quantities": true,
+            "aware_or_ought_aware": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "advertises_goods_services_at_specified_price": true,
+            "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities": true,
+            "aware": false,
+            "ought_reasonably_aware": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_for_belief": false,
+            "unable_to_offer_at_price": false,
+            "reasonable_period_and_quantities": false,
+            "aware_or_ought_aware": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "advertises_goods_services_at_specified_price": true,
+            "reasonable_grounds_cannot_offer_at_price_for_reasonable_period_and_quantities": false,
+            "aware": false,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ],
+  "unmapped": [
+    {
+      "candidate": "reports/candidates/false_representations/acl-33.json",
+      "reason": "Knowledge of product attributes is not the statutory test of conduct liable to mislead the public.",
+      "candidate_sha256": "1c83a8caa8cd6cc3e3152d729d88cce9eb9eaebbbcba604b2aa1048d85ba7c6f"
+    },
+    {
+      "candidate": "reports/candidates/false_representations/acl-34.json",
+      "reason": "Notice given has no defined relationship to the statutory test.",
+      "candidate_sha256": "7debdeb030235293028644230c06d89350fb931c6c5b73709be7ecabd697efba"
+    }
+  ]
+}

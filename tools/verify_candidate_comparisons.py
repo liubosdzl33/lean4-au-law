@@ -22,7 +22,14 @@ def formula_digest(formula: dict) -> str:
 
 def verify(report: Path) -> tuple[int, int]:
     rules = {r["id"]: r for r in json.loads((ROOT / "data/reviewed_rules.json").read_text())["rules"]}
-    comparisons = json.loads(report.read_text())["comparisons"]
+    document = json.loads(report.read_text())
+    comparisons = document["comparisons"]
+    for item in document.get("unmapped", []):
+        path = (ROOT / item["candidate"]).resolve()
+        if not path.is_relative_to(ROOT) or digest(path.read_bytes()) != item["candidate_sha256"]:
+            raise ValueError("unmapped candidate hash changed")
+        if not isinstance(item.get("reason"), str) or not item["reason"].strip():
+            raise ValueError("unmapped candidate needs a reason")
     count = 0
     for comparison in comparisons:
         path = (ROOT / comparison["candidate"]).resolve()

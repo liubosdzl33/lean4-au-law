@@ -75966,6 +75966,1118 @@
       "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (3)"
+    },
+    {
+      "id": "acl_intro_s4_misleading",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A future representation without reasonable grounds is taken to be misleading.",
+      "boolean_inputs": [
+        "futureRepresentation",
+        "reasonableGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "not": {
+              "var": "reasonableGrounds"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "extractor_version": 5,
+      "excerpt_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 4 Misleading representations with respect to future matters / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s4_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the specified proceeding, absence of contrary evidence triggers the presumption of no reasonable grounds.",
+      "boolean_inputs": [
+        "proceeding",
+        "futureRepresentation",
+        "contraryEvidenceAdduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceeding"
+          },
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "not": {
+              "var": "contraryEvidenceAdduced"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "extractor_version": 5,
+      "excerpt_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 4 Misleading representations with respect to future matters / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s4_grounds_not_safe_harbour",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonable grounds alone do not prevent a future representation from otherwise being misleading.",
+      "boolean_inputs": [
+        "futureRepresentation",
+        "reasonableGrounds",
+        "otherwiseMisleading"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "otherwiseMisleading"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "extractor_version": 5,
+      "excerpt_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 4 Misleading representations with respect to future matters / subsection (4)"
+    },
+    {
+      "id": "acl_intro_s5_ordinary_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Outside the listed Parts a donation is not treated as supply or acquisition unless promotional.",
+      "boolean_inputs": [
+        "donationOfGoodsOrServices",
+        "excludedPart",
+        "promotionalPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "donationOfGoodsOrServices"
+          },
+          {
+            "not": {
+              "var": "excludedPart"
+            }
+          },
+          {
+            "not": {
+              "var": "promotionalPurpose"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "5",
+      "provision_key": "v3:98eb499db0fb9ab3366ff3763bcc6fa09eed51d12454fa6b6b88adc8934157cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bb95a064e2b18f8770b1ddc609e8d1b0d3fa4c4a6359c2c046912d51332cc63",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 5 When donations are treated as supplies or acquisitions / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s5_special_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the listed Parts donations and receipts are treated as supply and acquisition.",
+      "boolean_inputs": [
+        "donationOfGoodsOrServices",
+        "excludedPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "donationOfGoodsOrServices"
+          },
+          {
+            "var": "excludedPart"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "5",
+      "provision_key": "v3:98eb499db0fb9ab3366ff3763bcc6fa09eed51d12454fa6b6b88adc8934157cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bb95a064e2b18f8770b1ddc609e8d1b0d3fa4c4a6359c2c046912d51332cc63",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 5 When donations are treated as supplies or acquisitions / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s6_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Bodies deemed related under section 4A(5) of the Act are taken to be related.",
+      "boolean_inputs": [
+        "deemedRelatedUnderAct4A5"
+      ],
+      "formula": {
+        "var": "deemedRelatedUnderAct4A5"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "6",
+      "provision_key": "v3:515d3c6ef38ac51877b2c8725d6ce0bca70faa956a40fabec06e99969b45d5d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "97b4bfbc1b053a827dc5cac7690a3d3711c9a484ca9385440f244d744596f631",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 6 Related bodies corporate / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s6_not_related_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In Schedule proceedings non-relationship is presumed unless the contrary is established.",
+      "boolean_inputs": [
+        "scheduleProceeding",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scheduleProceeding"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "6",
+      "provision_key": "v3:515d3c6ef38ac51877b2c8725d6ce0bca70faa956a40fabec06e99969b45d5d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "97b4bfbc1b053a827dc5cac7690a3d3711c9a484ca9385440f244d744596f631",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 6 Related bodies corporate / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s7_production",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person performing one of the listed production activities is included.",
+      "boolean_inputs": [
+        "growsExtractsProducesProcessesOrAssembles"
+      ],
+      "formula": {
+        "var": "growsExtractsProducesProcessesOrAssembles"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s7_holding_out",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Publicly holding oneself out as manufacturer is included.",
+      "boolean_inputs": [
+        "holdsOutToPublicAsManufacturer"
+      ],
+      "formula": {
+        "var": "holdsOutToPublicAsManufacturer"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s7_mark",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Causing or permitting the person’s name, business name, brand or mark to be applied to goods supplied by that person is included.",
+      "boolean_inputs": [
+        "causedOrPermittedMarkApplied",
+        "goodsSuppliedByPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "causedOrPermittedMarkApplied"
+          },
+          {
+            "var": "goodsSuppliedByPerson"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s7_other_holding_out",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Permitting another to hold the first person out as manufacturer in the specified supply or promotion connection is included.",
+      "boolean_inputs": [
+        "causedOrPermittedOtherHoldingOut",
+        "supplyOrPromotionConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "causedOrPermittedOtherHoldingOut"
+          },
+          {
+            "var": "supplyOrPromotionConnection"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s7_importer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The importer is included if not the manufacturer and the manufacturer lacks an Australian place of business at importation.",
+      "boolean_inputs": [
+        "importsIntoAustralia",
+        "actualManufacturer",
+        "manufacturerHasAustralianBusinessAtImport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "importsIntoAustralia"
+          },
+          {
+            "not": {
+              "var": "actualManufacturer"
+            }
+          },
+          {
+            "not": {
+              "var": "manufacturerHasAustralianBusinessAtImport"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s7_mark_applied",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying mark applied to goods or their covering, label, reel or accompanying thing is taken to be applied.",
+      "boolean_inputs": [
+        "markOnGoods",
+        "markOnCoveringLabelReelOrThing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "markOnGoods"
+          },
+          {
+            "var": "markOnCoveringLabelReelOrThing"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s7_mark_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person is presumed to have caused or permitted application of the mark unless the contrary is established.",
+      "boolean_inputs": [
+        "qualifyingMarkApplied",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingMarkApplied"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s7_import_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Importation on a person’s behalf counts as importation by that person for paragraph (1)(e).",
+      "boolean_inputs": [
+        "importedIntoAustraliaOnPersonsBehalf"
+      ],
+      "formula": {
+        "var": "importedIntoAustraliaOnPersonsBehalf"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "7",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer / subsection (3)"
+    },
+    {
+      "id": "acl_intro_s8_affixed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Affixing goods to land or premises at supply does not prevent supply to a consumer.",
+      "boolean_inputs": [
+        "otherwiseSuppliedToConsumer",
+        "affixedAtSupply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseSuppliedToConsumer"
+          },
+          {
+            "var": "affixedAtSupply"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "8",
+      "provision_key": "v3:9fd76eb8ae67787ba727c69fa59f2802e8e97cb53ab1e4d124eb85c41c44171b",
+      "extractor_version": 5,
+      "excerpt_sha256": "973c6bc66fa0beae4f603b448d5e628b70adfaf4fdd3e431e37d265a7f07555c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 8 Goods affixed to land or premises"
+    },
+    {
+      "id": "acl_intro_s9_defect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A safety defect exists if safety is below what persons generally are entitled to expect.",
+      "boolean_inputs": [
+        "safetyBelowGenerallyEntitledExpectation"
+      ],
+      "formula": {
+        "var": "safetyBelowGenerallyEntitledExpectation"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "9",
+      "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 9 Meaning of safety defect in relation to goods / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s9_later_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Later supply of safer goods of the same kind alone cannot support the specified inference.",
+      "boolean_inputs": [
+        "soleReasonIsLaterSupplyOfSaferSameKind"
+      ],
+      "formula": {
+        "var": "soleReasonIsLaterSupplyOfSaferSameKind"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "9",
+      "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 9 Meaning of safety defect in relation to goods / subsection (3)"
+    },
+    {
+      "id": "acl_intro_s9_standard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance with a mandatory Commonwealth standard that was not the safest possible at supply alone cannot support the inference.",
+      "boolean_inputs": [
+        "soleReasonIsComplianceWithMandatoryCommonwealthStandardNotSafestAtSupply"
+      ],
+      "formula": {
+        "var": "soleReasonIsComplianceWithMandatoryCommonwealthStandardNotSafestAtSupply"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "9",
+      "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 9 Meaning of safety defect in relation to goods / subsection (4)"
+    },
+    {
+      "id": "acl_intro_s10_demand",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A demand or assertion of a present or prospective payment right counts.",
+      "boolean_inputs": [
+        "demandsPayment",
+        "assertsPresentOrProspectiveRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "demandsPayment"
+          },
+          {
+            "var": "assertsPresentOrProspectiveRight"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s10_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Threatened proceedings with a view to payment count.",
+      "boolean_inputs": [
+        "threatensProceedings",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threatensProceedings"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s10_listing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Listing a debtor or defaulter, causing listing or threatening it with a view to payment counts.",
+      "boolean_inputs": [
+        "listsOrCausesListingOrThreatens",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listsOrCausesListingOrThreatens"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s10_collection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other collection procedures, or threats to invoke them, with a view to payment count.",
+      "boolean_inputs": [
+        "invokesOrCausesCollectionOrThreatens",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invokesOrCausesCollectionOrThreatens"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s10_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A document stating a listed amount counts absent the prescribed non-assertion statement.",
+      "boolean_inputs": [
+        "sendsDocument",
+        "statesPaymentAmount",
+        "setsUnsolicitedPrice",
+        "setsPublicationEntryOrAdvertisementCharge",
+        "compliantNonAssertionStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "or": [
+              {
+                "var": "statesPaymentAmount"
+              },
+              {
+                "var": "setsUnsolicitedPrice"
+              },
+              {
+                "var": "setsPublicationEntryOrAdvertisementCharge"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "compliantNonAssertionStatement"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s10_sender_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A document purporting to be sent by or for a person is taken to have been sent by that person unless rebutted.",
+      "boolean_inputs": [
+        "purportsSentByOrOnBehalf",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsSentByOrOnBehalf"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "10",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "extractor_version": 5,
+      "excerpt_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s11_acquisition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acquisition of goods includes property or rights in relation to them pursuant to supply.",
+      "boolean_inputs": [
+        "acquiredPropertyOrRightsPursuantToSupply"
+      ],
+      "formula": {
+        "var": "acquiredPropertyOrRightsPursuantToSupply"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s11_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to supply or acquisition include agreement to supply or acquire.",
+      "boolean_inputs": [
+        "agreesToSupplyOrAcquire"
+      ],
+      "formula": {
+        "var": "agreesToSupplyOrAcquire"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s11_goods_bundle",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Goods references include goods bundled with other property or services.",
+      "boolean_inputs": [
+        "goodsWithOtherPropertyOrServices"
+      ],
+      "formula": {
+        "var": "goodsWithOtherPropertyOrServices"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s11_services_bundle",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Services references include services bundled with property or other services.",
+      "boolean_inputs": [
+        "servicesWithPropertyOrOtherServices"
+      ],
+      "formula": {
+        "var": "servicesWithPropertyOrOtherServices"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s11_goods_resupply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Resupply includes altered goods and goods incorporating the acquired goods supplied to another.",
+      "boolean_inputs": [
+        "goodsAcquiredFromPerson",
+        "suppliedToAnother",
+        "alteredFormOrCondition",
+        "incorporatedInOtherGoods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsAcquiredFromPerson"
+          },
+          {
+            "var": "suppliedToAnother"
+          },
+          {
+            "or": [
+              {
+                "var": "alteredFormOrCondition"
+              },
+              {
+                "var": "incorporatedInOtherGoods"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s11_services_resupply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Resupply includes altered original services or substantially similar services dependent on the original acquisition.",
+      "boolean_inputs": [
+        "servicesAcquiredFromOriginalSupplier",
+        "suppliedToAnother",
+        "originalServicesAltered",
+        "substantiallySimilar",
+        "couldNotSupplyWithoutOriginalServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "servicesAcquiredFromOriginalSupplier"
+          },
+          {
+            "var": "suppliedToAnother"
+          },
+          {
+            "or": [
+              {
+                "var": "originalServicesAltered"
+              },
+              {
+                "and": [
+                  {
+                    "var": "substantiallySimilar"
+                  },
+                  {
+                    "var": "couldNotSupplyWithoutOriginalServices"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "11",
+      "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 11 References to acquisition, supply and re ‑ supply"
+    },
+    {
+      "id": "acl_intro_s12_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contract includes the specified lease or licence.",
+      "boolean_inputs": [
+        "leaseOrLicenceOfLandOrBuilding"
+      ],
+      "formula": {
+        "var": "leaseOrLicenceOfLandOrBuilding"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "12",
+      "provision_key": "v3:0e74debb86e3c5b2fe39f8b069ef75edba0b1671dc049bab9d05da1a6b73457e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c929ef80fbcdd3bf11bf3ff87842374c22c185ed876bb53360c4a697141900b7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 12 Application of Schedule in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "acl_intro_s12_entering",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Making or entering a contract includes granting or taking the relevant lease or licence.",
+      "boolean_inputs": [
+        "grantingOrTakingRelevantLeaseOrLicence"
+      ],
+      "formula": {
+        "var": "grantingOrTakingRelevantLeaseOrLicence"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "12",
+      "provision_key": "v3:0e74debb86e3c5b2fe39f8b069ef75edba0b1671dc049bab9d05da1a6b73457e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c929ef80fbcdd3bf11bf3ff87842374c22c185ed876bb53360c4a697141900b7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 12 Application of Schedule in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "acl_intro_s12_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party includes a person bound by or entitled to the benefit of a provision of the relevant lease or licence.",
+      "boolean_inputs": [
+        "boundByOrEntitledToBenefitOfRelevantLeaseOrLicenceProvision"
+      ],
+      "formula": {
+        "var": "boundByOrEntitledToBenefitOfRelevantLeaseOrLicenceProvision"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "12",
+      "provision_key": "v3:0e74debb86e3c5b2fe39f8b069ef75edba0b1671dc049bab9d05da1a6b73457e",
+      "extractor_version": 5,
+      "excerpt_sha256": "c929ef80fbcdd3bf11bf3ff87842374c22c185ed876bb53360c4a697141900b7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 12 Application of Schedule in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "acl_intro_s13_injury",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to loss or damage other than its amount includes injury.",
+      "boolean_inputs": [
+        "referenceToLossOrDamage",
+        "referenceToAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToLossOrDamage"
+          },
+          {
+            "not": {
+              "var": "referenceToAmount"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "13",
+      "provision_key": "v3:00c9d44c7ba68381bad7398f0c661b394fb70ae684425351fa481ed5b1950bf3",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f9f5f9f7f822a18962e1f69637d0cf6d4d32a693bd60c43c55860e030da57c7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 13 Loss or damage to include injury"
+    },
+    {
+      "id": "acl_intro_s13_amount",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An amount of loss or damage includes damages in respect of injury.",
+      "boolean_inputs": [
+        "referenceToAmountOfLossOrDamage"
+      ],
+      "formula": {
+        "var": "referenceToAmountOfLossOrDamage"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "13",
+      "provision_key": "v3:00c9d44c7ba68381bad7398f0c661b394fb70ae684425351fa481ed5b1950bf3",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f9f5f9f7f822a18962e1f69637d0cf6d4d32a693bd60c43c55860e030da57c7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 13 Loss or damage to include injury"
+    },
+    {
+      "id": "acl_intro_s14_continuing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The agreement or dealing is a continuing credit contract where the business credit, subject matter and account conditions are met.",
+      "boolean_inputs": [
+        "creditorActsInBusiness",
+        "agreesWithConsumerToProvideCredit",
+        "goodsOrServicesPayment",
+        "cashFromCreditorFromTimeToTime",
+        "thirdPartySupplyPaymentsFromTimeToTime",
+        "creditAgreement",
+        "creditCourseOfDealing",
+        "accountsEnterAllAmountsOwing",
+        "accountsEnterAllPayments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "creditorActsInBusiness"
+          },
+          {
+            "var": "agreesWithConsumerToProvideCredit"
+          },
+          {
+            "or": [
+              {
+                "var": "goodsOrServicesPayment"
+              },
+              {
+                "var": "cashFromCreditorFromTimeToTime"
+              },
+              {
+                "var": "thirdPartySupplyPaymentsFromTimeToTime"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "creditAgreement"
+              },
+              {
+                "var": "creditCourseOfDealing"
+              }
+            ]
+          },
+          {
+            "var": "accountsEnterAllAmountsOwing"
+          },
+          {
+            "var": "accountsEnterAllPayments"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "14",
+      "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+      "extractor_version": 5,
+      "excerpt_sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 14 Meaning of continuing credit contract / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s14_third_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For paragraph (1)(a)(iii), credit extends to payments made or to be made to the third party.",
+      "boolean_inputs": [
+        "thirdPartySupplyPaymentsFromTimeToTime",
+        "creditorPaymentsMadeOrToBeMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "thirdPartySupplyPaymentsFromTimeToTime"
+          },
+          {
+            "var": "creditorPaymentsMadeOrToBeMade"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "14",
+      "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+      "extractor_version": 5,
+      "excerpt_sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 14 Meaning of continuing credit contract / subsection (2)"
+    },
+    {
+      "id": "acl_intro_s15_sole_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed provisions alone do not constitute contravention for Schedule purposes.",
+      "boolean_inputs": [
+        "solelySection23Sub1",
+        "solelyDivision1Part32Except66Sub2",
+        "solelyPart35"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "solelySection23Sub1"
+          },
+          {
+            "var": "solelyDivision1Part32Except66Sub2"
+          },
+          {
+            "var": "solelyPart35"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "15",
+      "provision_key": "v3:7cd4df63fe1cb5dfbdf9ee4d171f0d1cb3e22c3a6c8abb0b948637083ffee65e",
+      "extractor_version": 5,
+      "excerpt_sha256": "f462a3cadef1988e841e3c39fb3d15a6404cb035cf9be6f8470e7bc25e37c95f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 15 Contraventions of this Schedule"
+    },
+    {
+      "id": "acl_intro_s16_severability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The remainder is preserved to the extent severable, subject to orders under the specified Division.",
+      "boolean_inputs": [
+        "contractMadeAfterCommencement",
+        "contravenesBecauseOfParticularProvision",
+        "provisionSeverable",
+        "inconsistentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractMadeAfterCommencement"
+          },
+          {
+            "var": "contravenesBecauseOfParticularProvision"
+          },
+          {
+            "var": "provisionSeverable"
+          },
+          {
+            "not": {
+              "var": "inconsistentOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "16",
+      "provision_key": "v3:52a41762f4ed134bdd2b705f082ca9d47958039131387e6ee8ca16c20b097bc2",
+      "extractor_version": 5,
+      "excerpt_sha256": "455d83c422536b32cd682f20aa53cefa1d11fd9d4a9afa281754aa06508bed12",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 16 Severability / subsection (1)"
+    },
+    {
+      "id": "acl_intro_s17_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to a provision means a Schedule provision unless a contrary intention appears.",
+      "boolean_inputs": [
+        "referenceToProvision",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToProvision"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "17",
+      "provision_key": "v3:f5d6fe7c0ae317ea36ab0a9fd2f25f1b3b8ea626f7d32c1d02313994f610b827",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2a6d42536e9fe5e2b1cc1d43238ed78057246933fce1328274647bb72157442",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 17 References to provisions in this Schedule"
+    },
+    {
+      "id": "acl_intro_s9_relevant_considered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 9(2) requires regard to all relevant circumstances, including the listed examples. Apply this condition to each circumstance.",
+      "boolean_inputs": [
+        "circumstanceRelevant",
+        "circumstanceConsidered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "circumstanceRelevant"
+            }
+          },
+          {
+            "var": "circumstanceConsidered"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "9",
+      "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 9 Meaning of safety defect in relation to goods / subsection (2)"
     }
   ]
 }

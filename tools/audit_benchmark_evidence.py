@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.benchmark_local import extract_sample  # noqa: E402
+from tools.benchmark_luna import FIELDS as LUNA_FIELDS, make_prompt as luna_prompt  # noqa: E402
 from tools.parse_commonwealth import analyze_payload, validate_manifest  # noqa: E402
 from tools.source_files import (  # noqa: E402
     configured_source_dir, default_source_cache_dir, load_local_source,
@@ -55,6 +56,16 @@ def main() -> int:
     generated_dir = ROOT / "LeanAuLaw/Commonwealth/Generated"
     generated = "\n".join(p.read_text() for p in sorted((generated_dir / "Reviewed").glob("*.lean")))
     generated_ids = set(re.findall(r"^def ([A-Za-z_][A-Za-z0-9_']*)\b", generated, re.MULTILINE))
+    luna_path = ROOT / "reports/luna_benchmark.json"
+    luna_report = json.loads(luna_path.read_text()) if luna_path.is_file() else None
+    luna_rows = {}
+    if luna_report is not None:
+        for row in luna_report["results"]:
+            if row["key"] in luna_rows or row["key"] not in pins:
+                raise ValueError("duplicate or unknown Luna benchmark source")
+            luna_rows[row["key"]] = row
+        if not isinstance(luna_report.get("requested_model"), str) or not luna_report["requested_model"]:
+            raise ValueError("Luna benchmark lacks requested model")
     pilot = read("reports/gga_lean_proposals.json")
     pilot_lean = (ROOT / "LeanAuLaw/Commonwealth/GovernorGeneral.lean").read_text()
     sources = []
@@ -83,6 +94,35 @@ def main() -> int:
                             "heading_candidates": analysis["structure"]["provision_heading_candidates"],
                             "reference_candidates": analysis["reference_candidates"],
                             "sample_hash_matches": True}
+        luna = {"run": None, "usage_before": None, "usage_after": None}
+        if key in luna_rows:
+            row = luna_rows[key]
+            if (row["version_id"], row["source_sha256"], row["excerpt_sha256"], row["provision"]) != (
+                    sample["version_id"], sample["source_sha256"], sample["excerpt_sha256"], sample["provision"]):
+                raise ValueError(f"Luna sample differs from the local baseline for {key}")
+            if args.verify_sources:
+                expected_prompt = sha256(luna_prompt(pin, extracted).encode()).hexdigest()
+                if row["prompt_sha256"] != expected_prompt:
+                    raise ValueError(f"Luna prompt differs from the pinned sample for {key}")
+            if row["status"] == "completed":
+                usage = row.get("usage", {})
+                response = row.get("response", {})
+                if (not all(type(usage.get(k)) is int and usage[k] >= 0 for k in ("input_tokens", "output_tokens"))
+                        or set(response) != set(LUNA_FIELDS)):
+                    raise ValueError(f"Luna result lacks valid usage or response for {key}")
+                for field in LUNA_FIELDS:
+                    value = response[field]
+                    if field == "lean_model_sketch":
+                        valid = isinstance(value, str)
+                    else:
+                        valid = isinstance(value, list) and all(isinstance(x, str) for x in value)
+                    if not valid:
+                        raise ValueError(f"Luna response field is invalid for {key}")
+                luna["run"] = {"requested_model": luna_report["requested_model"],
+                               "status": "completed", "usage": usage, "elapsed_ms": row["elapsed_ms"],
+                               "events_sha256": row["events_sha256"]}
+            else:
+                luna["run"] = {"requested_model": luna_report["requested_model"], "status": row["status"]}
         cp = campaign_pins.get(key)
         same_pin = bool(cp and (cp["version_id"], cp["sha256"]) ==
                         (sample["version_id"], sample["source_sha256"]))
@@ -150,7 +190,7 @@ def main() -> int:
                         "boundary_normalized_match": boundary_match,
                         "related_rules_in_same_section": related,
                         "missing_generated_definitions": missing_defs, "pilot_theorems": pilot_checks,
-                        "local_models": models, "luna": {"run": None, "usage_before": None, "usage_after": None}})
+                        "local_models": models, "luna": luna})
     checks = {}
     if args.verify_build:
         env = dict(os.environ)
@@ -161,13 +201,22 @@ def main() -> int:
         checks["lean_build"] = run_check([lake, "build"], env)
         if checks["lean_build"]["exit_code"] == 0:
             checks["axiom_audit"] = run_check(["python3", "tools/audit_lean_axioms.py"], env)
+    quota_path = ROOT / "reports/luna_usage_observation.json"
+    quota_observation = None
+    if quota_path.is_file():
+        quota_observation = {"path": str(quota_path.relative_to(ROOT)),
+                             "sha256": sha256(quota_path.read_bytes()).hexdigest(),
+                             "scope": "shared account window, not Luna-specific"}
     report = {"created_at_utc": datetime.now(timezone.utc).isoformat(),
               "matrix_sha256": sha256((ROOT / "reports/local_model_matrix.json").read_bytes()).hexdigest(),
               "ledger_sha256": sha256((ROOT / "data/reviewed_rules.json").read_bytes()).hexdigest(),
+              "luna_report_sha256": sha256(luna_path.read_bytes()).hexdigest() if luna_report else None,
+              "shared_account_quota_observation": quota_observation,
               "sources": sources, "checks": checks,
               "limits": ["Matching an excerpt hash links text to reviewed rules. It does not validate a model response.",
                          "Related rules and pilot theorems cover selected abstractions. They do not establish model response fidelity.",
-                         "No Luna run or Luna usage readings are recorded."]}
+                         "Luna token counts are CLI turn usage when available. Shared account quota readings cannot be attributed to a run.",
+                         "The CLI records the requested model name without backend revision attestation."]}
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(sources)} source records to {args.output}")
     return int(any(c["exit_code"] != 0 for c in checks.values()) or any(s["missing_generated_definitions"] for s in sources))

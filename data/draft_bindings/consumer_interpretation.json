@@ -1,0 +1,141 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-4-1.json",
+      "reviewed_rule": "acl_intro_s4_misleading",
+      "variables": [
+        "future",
+        "noGrounds"
+      ],
+      "assumptions": "The candidate\u2019s absence of reasonable grounds is the negation of the supplied reasonable-grounds finding.",
+      "candidate_bindings": {
+        "representation_with_respect_to_future_matter": {
+          "var": "future"
+        },
+        "no_reasonable_grounds_for_representation": {
+          "var": "noGrounds"
+        }
+      },
+      "reviewed_bindings": {
+        "futureRepresentation": {
+          "var": "future"
+        },
+        "reasonableGrounds": {
+          "not": {
+            "var": "noGrounds"
+          }
+        }
+      }
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-4-2.json",
+      "reviewed_rule": "acl_intro_s4_presumption",
+      "variables": [
+        "contrary"
+      ],
+      "assumptions": "A relevant proceeding and a future representation are assumed. Evidence means evidence to the contrary.",
+      "candidate_bindings": {
+        "evidence_adduced": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "proceeding": true,
+        "futureRepresentation": true,
+        "contraryEvidenceAdduced": {
+          "var": "contrary"
+        }
+      }
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-7-1.json",
+      "reviewed_rule": "acl_intro_s7_importer",
+      "variables": [
+        "imports",
+        "notManufacturer",
+        "noBusiness"
+      ],
+      "assumptions": "Importation includes importation on behalf of the person. Manufacturer status and Australian place of business are supplied findings at importation.",
+      "candidate_bindings": {
+        "importer_imports_goods": {
+          "var": "imports"
+        },
+        "importer_not_manufacturer": {
+          "var": "notManufacturer"
+        },
+        "manufacturer_no_australian_place_of_business": {
+          "var": "noBusiness"
+        }
+      },
+      "reviewed_bindings": {
+        "importsIntoAustralia": {
+          "var": "imports"
+        },
+        "actualManufacturer": {
+          "not": {
+            "var": "notManufacturer"
+          }
+        },
+        "manufacturerHasAustralianBusinessAtImport": {
+          "not": {
+            "var": "noBusiness"
+          }
+        }
+      }
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-14-1.json",
+      "reviewed_rule": "acl_intro_s14_continuing",
+      "variables": [
+        "business",
+        "subject",
+        "agreement",
+        "course",
+        "amounts",
+        "payments"
+      ],
+      "assumptions": "A creditor agreement to provide credit to the consumer is assumed. The subject is payment for goods or services. The candidate account condition is interpreted as including both amounts and payments.",
+      "candidate_bindings": {
+        "agreement_with_consumer": {
+          "var": "agreement"
+        },
+        "course_of_dealing_with_consumer": {
+          "var": "course"
+        },
+        "amounts_owed_calculated_on_account_basis": {
+          "and": [
+            {
+              "var": "amounts"
+            },
+            {
+              "var": "payments"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "creditorActsInBusiness": {
+          "var": "business"
+        },
+        "agreesWithConsumerToProvideCredit": true,
+        "goodsOrServicesPayment": {
+          "var": "subject"
+        },
+        "cashFromCreditorFromTimeToTime": false,
+        "thirdPartySupplyPaymentsFromTimeToTime": false,
+        "creditAgreement": {
+          "var": "agreement"
+        },
+        "creditCourseOfDealing": {
+          "var": "course"
+        },
+        "accountsEnterAllAmountsOwing": {
+          "var": "amounts"
+        },
+        "accountsEnterAllPayments": {
+          "var": "payments"
+        }
+      }
+    }
+  ]
+}

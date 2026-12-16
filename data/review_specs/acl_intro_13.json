@@ -1,0 +1,68 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "13",
+  "provision_key": "v3:00c9d44c7ba68381bad7398f0c661b394fb70ae684425351fa481ed5b1950bf3",
+  "provision_sha256": "5f9f5f9f7f822a18962e1f69637d0cf6d4d32a693bd60c43c55860e030da57c7",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "13": {
+      "start": 0,
+      "end": 293,
+      "sha256": "5f9f5f9f7f822a18962e1f69637d0cf6d4d32a693bd60c43c55860e030da57c7"
+    },
+    "13(a)": {
+      "start": 54,
+      "end": 184,
+      "sha256": "ed0a9c5deb1d3524fb474bbbce1e717d95dce7428865d72882285005fdee0f32"
+    },
+    "13(b)": {
+      "start": 185,
+      "end": 293,
+      "sha256": "fca73bfa1e8ec2e65464360319d87ab5678b699ef08bb81aa9b94854671e469c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s13_injury",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "referenceToLossOrDamage",
+        "referenceToAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToLossOrDamage"
+          },
+          {
+            "not": {
+              "var": "referenceToAmount"
+            }
+          }
+        ]
+      },
+      "review_note": "A reference to loss or damage other than its amount includes injury.",
+      "passage_ids": [
+        "13(a)"
+      ]
+    },
+    {
+      "id": "acl_intro_s13_amount",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "referenceToAmountOfLossOrDamage"
+      ],
+      "formula": {
+        "var": "referenceToAmountOfLossOrDamage"
+      },
+      "review_note": "An amount of loss or damage includes damages in respect of injury.",
+      "passage_ids": [
+        "13(b)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-4-1.json",
+      "candidate_sha256": "28f97e53b386067260d18dd5ec65e28493c67e189c8e832e7f44c14249f9ed62",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "reviewed_rule": "acl_intro_s4_misleading",
+      "reviewed_formula_sha256": "42b4977b2a38047a179da8bd4cc182c7bee94da6d2a5221cdb437eba793f43a9",
+      "assumptions": "The candidate’s absence of reasonable grounds is the negation of the supplied reasonable-grounds finding.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-4-2.json",
+      "candidate_sha256": "70b3d5103f12397b9c3e6fe9b1b880a06781983bcaebea7658c113d63dcfeacc",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "reviewed_rule": "acl_intro_s4_presumption",
+      "reviewed_formula_sha256": "757ebf6ea9aaf6cc77634d574f672ec41b0f0d6fe700c4ca5d7b28bcb7d47138",
+      "assumptions": "A relevant proceeding and a future representation are assumed. Evidence means evidence to the contrary.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-7-1.json",
+      "candidate_sha256": "8329c5c27dade78b84c49dcc0650c8d2a30feb5e9cd89038890319d0bc76c23c",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "reviewed_rule": "acl_intro_s7_importer",
+      "reviewed_formula_sha256": "781f13f95e9225b47ec5187967ac7318500db61646375389ea85f43d3bd2704e",
+      "assumptions": "Importation includes importation on behalf of the person. Manufacturer status and Australian place of business are supplied findings at importation.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_interpretation/acl-intro-14-1.json",
+      "candidate_sha256": "f845be8ca110882ad6fdd1059edc2301f7fe6be934067be18967a25db27e6fa3",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+      "reviewed_rule": "acl_intro_s14_continuing",
+      "reviewed_formula_sha256": "f9a585add4b9b3fe5b3a2966fe4e6486c2f8304e4acc487cf7c9134672fafe1e",
+      "assumptions": "A creditor agreement to provide credit to the consumer is assumed. The subject is payment for goods or services. The candidate account condition is interpreted as including both amounts and payments.",
+      "assignments": 64,
+      "differences": 25,
+      "counterexamples": [
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": false,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": false,
+            "course": true,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": true,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": true,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": false,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": false,
+            "course": true,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": true,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": true,
+            "course": true,
+            "amounts": true,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": false,
+            "subject": true,
+            "agreement": true,
+            "course": true,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": false,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": true,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": false,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": false,
+            "course": true,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": false,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": false,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": true,
+            "course": false,
+            "amounts": true,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": false,
+            "amounts_owed_calculated_on_account_basis": true
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": false,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": false,
+            "payments": true
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": false,
+            "accountsEnterAllPayments": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "business": true,
+            "subject": false,
+            "agreement": true,
+            "course": true,
+            "amounts": true,
+            "payments": false
+          },
+          "candidate_inputs": {
+            "agreement_with_consumer": true,
+            "course_of_dealing_with_consumer": true,
+            "amounts_owed_calculated_on_account_basis": false
+          },
+          "reviewed_inputs": {
+            "creditorActsInBusiness": true,
+            "agreesWithConsumerToProvideCredit": true,
+            "goodsOrServicesPayment": false,
+            "cashFromCreditorFromTimeToTime": false,
+            "thirdPartySupplyPaymentsFromTimeToTime": false,
+            "creditAgreement": true,
+            "creditCourseOfDealing": true,
+            "accountsEnterAllAmountsOwing": true,
+            "accountsEnterAllPayments": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "13e2530963cc146eca97aa95691dec4867b49c37c6df92549520a92e93c3d74f"
+}

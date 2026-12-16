@@ -1,0 +1,53 @@
+{
+  "updated_at_utc": "2026-12-16T10:44:24.092497+00:00",
+  "jobs_sha256": "5038de3c89b9366d61c0dc4d442c825c208c12142136ad9d2cce9c5206a15d88",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-intro-4-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "28f97e53b386067260d18dd5ec65e28493c67e189c8e832e7f44c14249f9ed62"
+    },
+    {
+      "name": "acl-intro-4-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "70b3d5103f12397b9c3e6fe9b1b880a06781983bcaebea7658c113d63dcfeacc"
+    },
+    {
+      "name": "acl-intro-5-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/consumer_interpretation/acl-intro-5-1.failure.json",
+      "failure_report_sha256": "3f4e6490df367e6a0807da30c7735ddc5424140c941abbbce9974b5bbafb41f1"
+    },
+    {
+      "name": "acl-intro-7-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8329c5c27dade78b84c49dcc0650c8d2a30feb5e9cd89038890319d0bc76c23c"
+    },
+    {
+      "name": "acl-intro-9-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/consumer_interpretation/acl-intro-9-3.failure.json",
+      "failure_report_sha256": "093bf3c535bfc1f498a8b1efa9a35bdebeb199579a86b9c02976cb317c360114"
+    },
+    {
+      "name": "acl-intro-10-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/consumer_interpretation/acl-intro-10-1.failure.json",
+      "failure_report_sha256": "77f967ec034046a709bf6f296d38d03eb2e711d5057f33cce2a0c6e3b9edb1a6"
+    },
+    {
+      "name": "acl-intro-14-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f845be8ca110882ad6fdd1059edc2301f7fe6be934067be18967a25db27e6fa3"
+    },
+    {
+      "name": "acl-intro-16-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "feb04b30071af4f74b3cb491bbabe80cc9d2f710275cfddfea3fa3c426abe88c"
+    }
+  ]
+}

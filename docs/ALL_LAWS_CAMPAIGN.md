@@ -1,5 +1,13 @@
 # Australia-wide legislation campaign
 
+## Consumer interpretation — 16 December 2026
+
+ACL sections 4–17 add 42 records. The ledger contains 1,962 records across
+508 title-section pairs. The generator checks 1,824 Boolean tables over
+111,708 assignments, including 78,940 Lean rows. Passage checks verified
+945 links across 1,036 passages. The [increment](CONSUMER_INTERPRETATION.md)
+adds reusable exhaustive draft comparisons with explicit input bindings.
+
 ## General protections — 16 December 2026
 
 ACL sections 18–22A add 18 net records, including the migrated section 18

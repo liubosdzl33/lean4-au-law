@@ -46,6 +46,8 @@ The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
 Western Australian subsidiary legislation is documented in
 [`docs/WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md`](docs/WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md).
+Consumer interpretation is documented in
+[`docs/CONSUMER_INTERPRETATION.md`](docs/CONSUMER_INTERPRETATION.md).
 General protections are documented in
 [`docs/GENERAL_PROTECTIONS.md`](docs/GENERAL_PROTECTIONS.md).
 Authorisation, pyramid schemes and pricing are documented in

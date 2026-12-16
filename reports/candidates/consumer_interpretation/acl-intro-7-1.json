@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:43:55.613173+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "7",
+  "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer",
+  "extractor_version": 5,
+  "provision_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 961,
+    "sha256": "6005bd69c429e9a87575087fafe0ba2cc822e9072e610fe0b1033e6ab862d29b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which importers are included as manufacturers?",
+  "usage": {
+    "elapsed_ms": 2004.62,
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 130616464
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2271.38,
+        "prompt_tokens": 482,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 130527162
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2004.62,
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 130616464
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "importer_included_as_manufacturer",
+    "meaning": "true means the importer is included as a manufacturer under subsection (1)(e) of section 7",
+    "inputs": [
+      "importer_imports_goods",
+      "importer_not_manufacturer",
+      "manufacturer_no_australian_place_of_business"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "importer_imports_goods",
+          "value": true
+        },
+        {
+          "input": "importer_not_manufacturer",
+          "value": true
+        },
+        {
+          "input": "manufacturer_no_australian_place_of_business",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "the legal interpretation of 'manufacturer' is not fully modeled",
+      "the relationship between the importer and the manufacturer is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "importer_imports_goods"
+      },
+      {
+        "var": "importer_not_manufacturer"
+      },
+      {
+        "var": "manufacturer_no_australian_place_of_business"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 739,
+    "end": 788,
+    "sha256": "f2429a3a8c09ee90f15df5e144d2c4fc418e6cccf01debefd77d5ed0eb489053"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

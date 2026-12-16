@@ -1,0 +1,43 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "17",
+  "provision_key": "v3:f5d6fe7c0ae317ea36ab0a9fd2f25f1b3b8ea626f7d32c1d02313994f610b827",
+  "provision_sha256": "d2a6d42536e9fe5e2b1cc1d43238ed78057246933fce1328274647bb72157442",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "17": {
+      "start": 0,
+      "end": 176,
+      "sha256": "d2a6d42536e9fe5e2b1cc1d43238ed78057246933fce1328274647bb72157442"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s17_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "referenceToProvision",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceToProvision"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "review_note": "A reference to a provision means a Schedule provision unless a contrary intention appears.",
+      "passage_ids": [
+        "17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "15",
+  "provision_key": "v3:7cd4df63fe1cb5dfbdf9ee4d171f0d1cb3e22c3a6c8abb0b948637083ffee65e",
+  "provision_sha256": "f462a3cadef1988e841e3c39fb3d15a6404cb035cf9be6f8470e7bc25e37c95f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 300,
+      "sha256": "f462a3cadef1988e841e3c39fb3d15a6404cb035cf9be6f8470e7bc25e37c95f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s15_sole_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "solelySection23Sub1",
+        "solelyDivision1Part32Except66Sub2",
+        "solelyPart35"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "solelySection23Sub1"
+          },
+          {
+            "var": "solelyDivision1Part32Except66Sub2"
+          },
+          {
+            "var": "solelyPart35"
+          }
+        ]
+      },
+      "review_note": "The listed provisions alone do not constitute contravention for Schedule purposes.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

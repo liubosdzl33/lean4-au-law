@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the general-protections review
+**Prepared:** 16 December 2026, after the consumer-interpretation review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
@@ -15,6 +15,30 @@ and parliamentary counts are supplied findings. The
 counterexamples across eleven cases; two drafts failed validation.
 
 ## Current check
+
+The ledger contains 1,962 source-bound records across 508 title-section
+pairs. The generator checks 1,824 Boolean tables over 111,708 assignments.
+Lean checks 1,823 tables over 78,940 rows. The build and axiom audit passed
+for 19,657 public theorem declarations. The 32,768-row Migration Act
+section 46 table is checked in Python with Lean precedence examples.
+
+The ACL interpretation model connects future representations to section 18
+while retaining the trade requirement. It distinguishes the section 4
+presumption from an actual finding of reasonable grounds and checks that
+relevant safety circumstances are considered. The
+[reusable binding comparison](consumer_interpretation_bindings.json) found
+25 differing assignments in the section 14 draft under its stated assumptions.
+Three other drafts agreed on their tested domains. Three jobs failed
+validation and one compiled draft could not be mapped faithfully.
+
+These differences concern draft interpretations. No contradiction in the
+legislation was established by the tested models. The models do not decide
+all factual or legal questions.
+
+See [consumer interpretation](../docs/CONSUMER_INTERPRETATION.md) for scope
+and reproduction commands.
+
+## Previous snapshot — general protections
 
 The ledger contains 1,920 source-bound records across 494 title-section
 pairs. The generator checks 1,782 Boolean tables over 110,962 assignments.

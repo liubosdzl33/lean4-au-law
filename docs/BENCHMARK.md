@@ -147,7 +147,7 @@ The Governor-General Act and section 15AA of the Acts Interpretation Act
 also have separate Lean pilot theorems. The NDIS Supports Rules sample has
 related rules. See [the follow-up](BENCHMARK_ROUND2.md) and
 [earlier samples](BENCHMARK_SAMPLES.md). Matching hashes and related rules
-do not establish legal fidelity. Luna runs and usage readings remain absent.
+do not establish legal fidelity. The Luna CLI comparison follows below.
 
 Reproduce the audit with the pinned source files cached locally.
 
@@ -192,13 +192,55 @@ outside these totals.
 python3 tools/summarize_local_matrix.py --check
 ```
 
-## Luna and estimate limits
+## Luna CLI comparison
 
-No Luna usage readings or Luna model results are available. The last browser
-inventory found no Luna Usage page or session. To finish that comparison,
-record visible usage before and after the same ten-source run. The Codex
-shared-account [observation](../reports/codex_usage_observation_20261216.json)
-cannot attribute usage to Luna or this benchmark.
+The ten pinned excerpts were also run through the logged-in Codex CLI with
+`gpt-6-luna` requested. All ten returned schema-valid JSON and per-turn token
+usage. The [raw results](../reports/luna_benchmark.json) and
+[comparison](../reports/luna_local_comparison.json) retain the source and
+excerpt hashes, requested model, CLI version, timings and usage. The
+[ten-source evidence](../reports/ten_source_evidence.json) joins these results
+to the local model matrix and Lean checks.
 
-The deterministic source pass took 13.83 seconds. These timings cover bounded
-samples and cannot estimate full statutory formalization or nationwide review.
+| Source key | Qwen3 8B seconds | Qwen prompt / output | Luna CLI seconds | Luna input / output |
+| --- | ---: | ---: | ---: | ---: |
+| governor-general-act-1974 | 1.94 | 486 / 183 | 10.45 | 19735 / 254 |
+| acts-interpretation-act-1901 | 4.65 | 350 / 132 | 9.35 | 19605 / 187 |
+| ndis-supports-for-participants-rules-2013 | 1.80 | 402 / 176 | 10.58 | 19661 / 269 |
+| national-disability-insurance-scheme-act-2013 | 1.56 | 1034 / 128 | 9.61 | 20269 / 224 |
+| migration-act-1958 | 1.87 | 666 / 171 | 10.67 | 19921 / 260 |
+| migration-regulations-1994 | 1.83 | 645 / 168 | 13.10 | 19892 / 302 |
+| corporations-act-2001 | 1.92 | 496 / 185 | 11.92 | 19759 / 327 |
+| corporations-regulations-2001 | 1.55 | 448 / 145 | 11.08 | 19703 / 254 |
+| fair-work-act-2009 | 1.59 | 669 / 143 | 11.00 | 19922 / 255 |
+| income-tax-assessment-act-1997 | 1.60 | 512 / 148 | 10.98 | 19768 / 303 |
+
+Qwen3 8B used 5,708 prompt and 1,579 generated tokens in 20.315 seconds.
+The Luna CLI used 198,235 input and 2,635 output tokens in 108.737 seconds.
+CLI input includes agent overhead and elapsed time includes startup. These
+figures are not directly comparable to Ollama request timings or tokenization.
+Reasoning tokens are included in the CLI output count. The requested model
+name is recorded, but the CLI does not attest a backend revision. Shared
+account quota percentages cannot be attributed to this benchmark. The
+[shared quota observations](../reports/luna_usage_observation.json) were 36%
+before and after, with rounded account-wide values.
+
+The Luna responses cite the compilation ID in all ten samples. This checks
+citation presence and schema, not legal fidelity. For example the Governor-General
+sketch places the last-day qualification outside the two death paths. Its
+abstract inputs still need factual definitions. The local matrix contains
+separate counterexamples and review findings.
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+python3 tools/benchmark_luna.py --output reports/luna_benchmark.json
+python3 tools/summarize_luna_benchmark.py --check
+python3 tools/audit_benchmark_evidence.py --verify-sources --verify-build
+```
+
+The benchmark resumes completed source pins. Re-run into a fresh output path
+for a new measurement. It uses the existing ChatGPT login and requests
+read-only, tool-free responses. No separate Luna Usage screen is required for
+the per-turn token counts.
+
+The 13.83-second deterministic source pass covers bounded samples. It cannot estimate nationwide formalization or review time.

@@ -1,0 +1,110 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "14",
+  "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+  "provision_sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "14": {
+      "start": 0,
+      "end": 1567,
+      "sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28"
+    },
+    "14(1)": {
+      "start": 41,
+      "end": 1252,
+      "sha256": "9829413c0bed31153e6f9690c812502e35344b49ecf1cf64b3decdbea9876ef7"
+    },
+    "14(2)": {
+      "start": 1253,
+      "end": 1567,
+      "sha256": "03c65c17b9d012487d8ba9d129cc5eec879268e37c4da0dd5697385235f3d54d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s14_continuing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "creditorActsInBusiness",
+        "agreesWithConsumerToProvideCredit",
+        "goodsOrServicesPayment",
+        "cashFromCreditorFromTimeToTime",
+        "thirdPartySupplyPaymentsFromTimeToTime",
+        "creditAgreement",
+        "creditCourseOfDealing",
+        "accountsEnterAllAmountsOwing",
+        "accountsEnterAllPayments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "creditorActsInBusiness"
+          },
+          {
+            "var": "agreesWithConsumerToProvideCredit"
+          },
+          {
+            "or": [
+              {
+                "var": "goodsOrServicesPayment"
+              },
+              {
+                "var": "cashFromCreditorFromTimeToTime"
+              },
+              {
+                "var": "thirdPartySupplyPaymentsFromTimeToTime"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "creditAgreement"
+              },
+              {
+                "var": "creditCourseOfDealing"
+              }
+            ]
+          },
+          {
+            "var": "accountsEnterAllAmountsOwing"
+          },
+          {
+            "var": "accountsEnterAllPayments"
+          }
+        ]
+      },
+      "review_note": "The agreement or dealing is a continuing credit contract where the business credit, subject matter and account conditions are met.",
+      "passage_ids": [
+        "14(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s14_third_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "thirdPartySupplyPaymentsFromTimeToTime",
+        "creditorPaymentsMadeOrToBeMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "thirdPartySupplyPaymentsFromTimeToTime"
+          },
+          {
+            "var": "creditorPaymentsMadeOrToBeMade"
+          }
+        ]
+      },
+      "review_note": "For paragraph (1)(a)(iii), credit extends to payments made or to be made to the third party.",
+      "passage_ids": [
+        "14(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+  "focus": "3",
+  "focus_sha256": "81cbe9fe64b873ba02306a14d3a82a8bc4f7e0cf387d516745842d1026bba75b",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1693.05,
+        "prompt_tokens": 283,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 130722588
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1858.11,
+        "prompt_tokens": 300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 126,
+        "load_duration_ns": 131420190
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1435.2,
+        "prompt_tokens": 300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 131,
+        "load_duration_ns": 129421471
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    }
+  ]
+}

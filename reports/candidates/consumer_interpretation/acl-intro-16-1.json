@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:44:24.076769+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "16",
+  "provision_key": "v3:52a41762f4ed134bdd2b705f082ca9d47958039131387e6ee8ca16c20b097bc2",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 16 Severability",
+  "extractor_version": 5,
+  "provision_sha256": "455d83c422536b32cd682f20aa53cefa1d11fd9d4a9afa281754aa06508bed12",
+  "focus": "1",
+  "focus_span": {
+    "start": 16,
+    "end": 332,
+    "sha256": "e235a507c4d4be0ddb77d3247dff3b233abac9255e7858530c6ac9dacef36466"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the remainder of a contract preserved by severability?",
+  "usage": {
+    "elapsed_ms": 1874.64,
+    "prompt_tokens": 297,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 134542078
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1874.64,
+        "prompt_tokens": 297,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 134542078
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "severable_provision",
+    "meaning": "true means the provision is not essential to the contract's purpose and can be removed without affecting the core obligations",
+    "inputs": [
+      "provision_severable",
+      "contract_validity_unaffected"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provision_severable",
+          "value": true
+        },
+        {
+          "input": "contract_validity_unaffected",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific provision that is alleged to contravene the Act",
+      "does not model the legal test for severability",
+      "does not model the context of the contract or its purpose"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "provision_severable"
+      },
+      {
+        "var": "contract_validity_unaffected"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 331,
+    "sha256": "6c577c17cebf1c718cfeec5697421c2e5c57dd064e2e23207b6ac1b7b46e3753"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

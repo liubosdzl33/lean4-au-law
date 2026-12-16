@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:98eb499db0fb9ab3366ff3763bcc6fa09eed51d12454fa6b6b88adc8934157cd",
+  "focus": "1",
+  "focus_sha256": "5bc13567f9421f4dd6dbd9d3170e6701dab7e8f0e5445bcc522dfa7a0db6a111",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2265.81,
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 126962715
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2074.93,
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 128255528
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2175.16,
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 130909462
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    }
+  ]
+}

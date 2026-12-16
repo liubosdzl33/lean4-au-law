@@ -1,0 +1,82 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "5",
+  "provision_key": "v3:98eb499db0fb9ab3366ff3763bcc6fa09eed51d12454fa6b6b88adc8934157cd",
+  "provision_sha256": "6bb95a064e2b18f8770b1ddc609e8d1b0d3fa4c4a6359c2c046912d51332cc63",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "5": {
+      "start": 0,
+      "end": 694,
+      "sha256": "6bb95a064e2b18f8770b1ddc609e8d1b0d3fa4c4a6359c2c046912d51332cc63"
+    },
+    "5(1)": {
+      "start": 57,
+      "end": 438,
+      "sha256": "ca5764a6cab515737b28f1901ceb4938dff9717d18fcfd81a00c0225a5ceac6d"
+    },
+    "5(2)": {
+      "start": 439,
+      "end": 694,
+      "sha256": "67974c0140acfeb1be64cdb811159012d41af3eb4f12926b881abdaf62fa7cc6"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s5_ordinary_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "donationOfGoodsOrServices",
+        "excludedPart",
+        "promotionalPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "donationOfGoodsOrServices"
+          },
+          {
+            "not": {
+              "var": "excludedPart"
+            }
+          },
+          {
+            "not": {
+              "var": "promotionalPurpose"
+            }
+          }
+        ]
+      },
+      "review_note": "Outside the listed Parts a donation is not treated as supply or acquisition unless promotional.",
+      "passage_ids": [
+        "5(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s5_special_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "donationOfGoodsOrServices",
+        "excludedPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "donationOfGoodsOrServices"
+          },
+          {
+            "var": "excludedPart"
+          }
+        ]
+      },
+      "review_note": "For the listed Parts donations and receipts are treated as supply and acquisition.",
+      "passage_ids": [
+        "5(2)"
+      ]
+    }
+  ]
+}

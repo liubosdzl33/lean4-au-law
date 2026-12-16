@@ -1,0 +1,18 @@
+{
+  "source": "Codex app get_usage_limits, shared account window",
+  "before": {
+    "observed_at_utc": null,
+    "when": "Before the Luna CLI pilot and ten-source run",
+    "limit_id": "codex",
+    "window_minutes": 10080,
+    "used_percent": 36
+  },
+  "after": {
+    "observed_at_utc": "2026-12-16T10:53:40Z",
+    "when": "After the ten-source run",
+    "limit_id": "codex",
+    "window_minutes": 10080,
+    "used_percent": 36
+  },
+  "limits": "The account window is shared and percentages are rounded. The observations cannot attribute quota consumption to Luna. Per-turn token usage is recorded separately in luna_benchmark.json."
+}

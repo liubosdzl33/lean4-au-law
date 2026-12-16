@@ -1,0 +1,78 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "12",
+  "provision_key": "v3:0e74debb86e3c5b2fe39f8b069ef75edba0b1671dc049bab9d05da1a6b73457e",
+  "provision_sha256": "c929ef80fbcdd3bf11bf3ff87842374c22c185ed876bb53360c4a697141900b7",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "12": {
+      "start": 0,
+      "end": 683,
+      "sha256": "c929ef80fbcdd3bf11bf3ff87842374c22c185ed876bb53360c4a697141900b7"
+    },
+    "12(a)": {
+      "start": 102,
+      "end": 318,
+      "sha256": "7d3676b3c8e650b06b4ca7a1620dc88c7bed58b7b1e55d5f8cc5f480a0544e64"
+    },
+    "12(b)": {
+      "start": 319,
+      "end": 476,
+      "sha256": "bfb0cfcf9510e0805f2929b7a38612c9c78b27c3f3574ee9983c04fcc93a763a"
+    },
+    "12(c)": {
+      "start": 477,
+      "end": 683,
+      "sha256": "33098b8c18930a9548a5eeadf193acd4532fff4284fc93776ab2e05156c5f4bc"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s12_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "leaseOrLicenceOfLandOrBuilding"
+      ],
+      "formula": {
+        "var": "leaseOrLicenceOfLandOrBuilding"
+      },
+      "review_note": "Contract includes the specified lease or licence.",
+      "passage_ids": [
+        "12(a)"
+      ]
+    },
+    {
+      "id": "acl_intro_s12_entering",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "grantingOrTakingRelevantLeaseOrLicence"
+      ],
+      "formula": {
+        "var": "grantingOrTakingRelevantLeaseOrLicence"
+      },
+      "review_note": "Making or entering a contract includes granting or taking the relevant lease or licence.",
+      "passage_ids": [
+        "12(b)"
+      ]
+    },
+    {
+      "id": "acl_intro_s12_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "boundByOrEntitledToBenefitOfRelevantLeaseOrLicenceProvision"
+      ],
+      "formula": {
+        "var": "boundByOrEntitledToBenefitOfRelevantLeaseOrLicenceProvision"
+      },
+      "review_note": "A party includes a person bound by or entitled to the benefit of a provision of the relevant lease or licence.",
+      "passage_ids": [
+        "12(c)"
+      ]
+    }
+  ]
+}

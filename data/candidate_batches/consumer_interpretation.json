@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "acl-intro-4-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "focus": "1",
+      "task": "When is a future representation taken to be misleading?"
+    },
+    {
+      "name": "acl-intro-4-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+      "focus": "2",
+      "task": "When is lack of reasonable grounds presumed in a proceeding?"
+    },
+    {
+      "name": "acl-intro-5-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:98eb499db0fb9ab3366ff3763bcc6fa09eed51d12454fa6b6b88adc8934157cd",
+      "focus": "1",
+      "task": "When is a donation excluded from treatment as supply or acquisition?"
+    },
+    {
+      "name": "acl-intro-7-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+      "focus": "1",
+      "task": "Which importers are included as manufacturers?"
+    },
+    {
+      "name": "acl-intro-9-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+      "focus": "3",
+      "task": "Can later safer goods alone support an inference of safety defect?"
+    },
+    {
+      "name": "acl-intro-10-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+      "focus": "1",
+      "task": "When is a document an assertion of a right to payment?"
+    },
+    {
+      "name": "acl-intro-14-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+      "focus": "1",
+      "task": "When is a credit agreement or dealing a continuing credit contract?"
+    },
+    {
+      "name": "acl-intro-16-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:52a41762f4ed134bdd2b705f082ca9d47958039131387e6ee8ca16c20b097bc2",
+      "focus": "1",
+      "task": "When is the remainder of a contract preserved by severability?"
+    }
+  ]
+}

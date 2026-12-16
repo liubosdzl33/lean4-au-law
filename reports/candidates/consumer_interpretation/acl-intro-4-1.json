@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:43:26.850733+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "4",
+  "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 4 Misleading representations with respect to future matters",
+  "extractor_version": 5,
+  "provision_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+  "focus": "1",
+  "focus_span": {
+    "start": 60,
+    "end": 361,
+    "sha256": "8c7e9d6972f53a264adf1464ce3e615b748371984a9fd9bbb2b4223b21deb62c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a future representation taken to be misleading?",
+  "usage": {
+    "elapsed_ms": 1892.6,
+    "prompt_tokens": 317,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 136879933
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1892.6,
+        "prompt_tokens": 317,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 136879933
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "misleading_future_representation",
+    "meaning": "true means the representation is taken to be misleading for the purposes of this Schedule",
+    "inputs": [
+      "representation_with_respect_to_future_matter",
+      "no_reasonable_grounds_for_representation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_with_respect_to_future_matter",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_grounds_for_representation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the definition of 'future matter'",
+      "does not model the definition of 'reasonable grounds'",
+      "does not model the context of the representation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "representation_with_respect_to_future_matter"
+      },
+      {
+        "var": "no_reasonable_grounds_for_representation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 279,
+    "end": 360,
+    "sha256": "a3b78e34a918d42370a5e08b597b2ec48c9e736307652c2efbec92866d4c7d8c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

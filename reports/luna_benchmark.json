@@ -1,0 +1,404 @@
+{
+  "requested_model": "gpt-6-luna",
+  "cli_version": "codex-cli 0.173.0-alpha.4.1",
+  "results": [
+    {
+      "key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "excerpt_sha256": "c1d6809fa359dc23738847b0f2b7ec6c9733a8cf5bb90e4922f44d15360e98da",
+      "prompt_sha256": "cdda723e54465cd149ec844edb31a42ffd1e3612fd1d49b2ecf1f1e2a06252dc",
+      "provision": "4AA(1)",
+      "started_at_utc": "2026-12-16T10:50:32.163316+00:00",
+      "response": {
+        "citation": [
+          "Governor-General Act 1974, C2026C00257, s 4AA(1)"
+        ],
+        "conditions": [
+          "Current or former Governor-General dies on or after 1 July 2006 without leaving a spouse, or has died leaving spouse(s) whose last survivor dies on or after that date.",
+          "Person was not a qualified employee on their last day in office."
+        ],
+        "consequence": [
+          "Section 4AA applies."
+        ],
+        "exceptions_or_limits": [
+          "Qualified employee status uses the meaning in the Superannuation (Productivity Benefit) Act 1988."
+        ],
+        "unresolved_terms": [
+          "Qualified employee definition is not supplied.",
+          "Substantive benefit consequences are not established by the excerpt."
+        ],
+        "lean_model_sketch": "def applies (officeHolder noSpouseDeath spouseDeath qualifiedLastDay : Prop) : Prop :=\n  officeHolder ∧ (noSpouseDeath ∨ spouseDeath) ∧ ¬ qualifiedLastDay"
+      },
+      "usage": {
+        "input_tokens": 19735,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 50
+      },
+      "events_sha256": "c24ac51bd5dc770c010007bf732bd08188437f65af854744a0c94bac18295812",
+      "status": "completed",
+      "elapsed_ms": 10451.17
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
+      "excerpt_sha256": "b8e94e2cc2eb96fe022300979676e8a2bc5e94d59b48c626a6cf918a5e3f5f8c",
+      "prompt_sha256": "4aec8effd15846ec2db3ba36ed24783259d984a98bf8de7c9c97e11944afa5a8",
+      "provision": "15AA",
+      "started_at_utc": "2026-12-16T10:50:42.701084+00:00",
+      "response": {
+        "citation": [
+          "Acts Interpretation Act 1901, C2026C00117, s 15AA"
+        ],
+        "conditions": [
+          "A provision of an Act is being interpreted.",
+          "An interpretation best achieves the Act’s purpose or object."
+        ],
+        "consequence": [
+          "That interpretation is to be preferred to each other interpretation."
+        ],
+        "exceptions_or_limits": [
+          "The purpose or object need not be expressly stated.",
+          "No exception or tie-breaking rule is established."
+        ],
+        "unresolved_terms": [
+          "How purpose or object is determined is unspecified.",
+          "How best achievement is assessed is unspecified."
+        ],
+        "lean_model_sketch": "def preference (best other : Interpretation) : Prop :=\n  BestAchievesActPurpose best ∧ other ≠ best → Prefers best other"
+      },
+      "usage": {
+        "input_tokens": 19605,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 28
+      },
+      "events_sha256": "3f24007f0e847fe6c6a6ed5c8345c038743198e13da940597c6b0813bc5af42b",
+      "status": "completed",
+      "elapsed_ms": 9354.2
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "excerpt_sha256": "18cdd6f86024ead764ca501d4c55ff14772e1fd18bbb2c5aa1f8008da6861edb",
+      "prompt_sha256": "9847d8228e62bb29d684a7c535df64d23213a40cbaaf055aaa5f8687b3efd301",
+      "provision": "5.1",
+      "started_at_utc": "2026-12-16T10:50:52.083147+00:00",
+      "response": {
+        "citation": [
+          "National Disability Insurance Scheme (Supports for Participants) Rules 2013, F2025C00323, s 5.1"
+        ],
+        "conditions": [
+          "Any of (a) likely harm to participant or risk to others, (b) unrelated to participant’s disability.",
+          "Alternatively, (c) duplication of supports delivered under alternative NDIS funding, (d) day-to-day living costs not attributable to disability support needs."
+        ],
+        "consequence": [
+          "Support will not be provided or funded under the NDIS if any condition holds."
+        ],
+        "exceptions_or_limits": [
+          "No express exceptions stated.",
+          "Absence of these conditions does not establish entitlement."
+        ],
+        "unresolved_terms": [
+          "Likely harm, risk, relatedness and duplication thresholds are unspecified.",
+          "Attribution to disability support needs is undefined here."
+        ],
+        "lean_model_sketch": "def Excluded (harm risk unrelated duplicate livingCost unattributable : Prop) : Prop := harm ∨ risk ∨ unrelated ∨ duplicate ∨ (livingCost ∧ unattributable)\n-- Model rule: Excluded … → (¬ Provided ∧ ¬ Funded)."
+      },
+      "usage": {
+        "input_tokens": 19661,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 33
+      },
+      "events_sha256": "804c8cfe5f2641f95b868da3acd9f0b325eb4522e582c0b81a2a736ea038f0bf",
+      "status": "completed",
+      "elapsed_ms": 10577.12
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "6f62e426b181c19c53e099f545d927143e8671a7060b5f1826946e35c81f4a92",
+      "prompt_sha256": "913fa72150ff191a2d2ae7ec2c13b2e8cf1a2458e96ff5e3b40494a225bf4515",
+      "provision": "4",
+      "started_at_utc": "2026-12-16T10:51:02.914669+00:00",
+      "response": {
+        "citation": [
+          "National Disability Insurance Scheme Act 2013, C2026C00517, s 4"
+        ],
+        "conditions": [
+          "Persons and bodies exercising functions or powers under the Act are within the scope of s 4(17)."
+        ],
+        "consequence": [
+          "Parliament intends functions and powers to be exercised consistently with the principles, having regard to Scheme financial sustainability."
+        ],
+        "exceptions_or_limits": [
+          "Section 4(17) requires regard to financial sustainability.",
+          "The excerpt establishes no specific sanctions or enforcement mechanism."
+        ],
+        "unresolved_terms": [
+          "The excerpt does not define reasonable risks or reasonable and necessary supports.",
+          "The excerpt does not specify how competing principles and financial sustainability are balanced."
+        ],
+        "lean_model_sketch": "abstractly model `Principle : Type` and `accords : Action → Principle → Prop`. Represent s 4(17) as an intended constraint on actions under the Act, with a separate predicate for considering financial sustainability. Leave balancing and enforcement unspecified."
+      },
+      "usage": {
+        "input_tokens": 20269,
+        "cached_input_tokens": 18560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 224,
+        "reasoning_output_tokens": 18
+      },
+      "events_sha256": "62cf32baf20f446db5db32bb7ec19686e720e94bb54403d01f1145d1259f1bce",
+      "status": "completed",
+      "elapsed_ms": 9613.78
+    },
+    {
+      "key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "excerpt_sha256": "fc22673c5b35e05360eb15de5b8c972efcf938674700c36e40ba964f90fc1b5a",
+      "prompt_sha256": "9f46dd658fefddfb72ef1bae7afd761a00f5d7220796d45c29ef0d9ec4e62636",
+      "provision": "3A",
+      "started_at_utc": "2026-12-16T10:51:13.275740+00:00",
+      "response": {
+        "citation": [
+          "Migration Act 1958, C2026C00522, s 3A(1)–(5)"
+        ],
+        "conditions": [
+          "Provision would have an invalid application and at least one valid application.",
+          "No contrary intention appears for subsection (1)."
+        ],
+        "consequence": [
+          "Exclude invalid applications and retain every valid application, subject to subsections (2) and (3)."
+        ],
+        "exceptions_or_limits": [
+          "Exclude a valid application where the specified clear conditional intention or substantial operational difference exists.",
+          "Subsection (2) does not exhaust contrary intentions. Section applies regardless of enactment date relative to commencement."
+        ],
+        "unresolved_terms": [
+          "Excerpt does not establish which concrete applications exceed legislative power.",
+          "Context, purpose, clear intention and substantial difference require assessment beyond the excerpt."
+        ],
+        "lean_model_sketch": "For each provision, given valid and invalid application predicates, if both sets are nonempty and no contrary intention appears, retain valid applications and exclude invalid ones. Independently exclude valid applications satisfying either subsection (2) test. Treat constitutional validity and interpretive tests as parameters."
+      },
+      "usage": {
+        "input_tokens": 19921,
+        "cached_input_tokens": 18560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 260,
+        "reasoning_output_tokens": 31
+      },
+      "events_sha256": "157eedb832531088392a4138be25b4400b019ea3a93a0bdc35a11fe655419c6d",
+      "status": "completed",
+      "elapsed_ms": 10666.38
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "prompt_sha256": "f0805f06fbe0ff52fe03d23adf02ce09a2343abd03bde3683c775636d22e17c4",
+      "provision": "1.04",
+      "started_at_utc": "2026-12-16T10:51:25.689155+00:00",
+      "response": {
+        "citation": [
+          "Migration Regulations 1994, F2026C01289, s 1.04(1)–(2)"
+        ],
+        "conditions": [
+          "Parental role assumed before adoptee turned 18 under qualifying Australian or foreign formal arrangements.",
+          "Alternatively, overseas arrangements satisfying cultural practice, significantly closer relationship, and Ministerial satisfaction requirements."
+        ],
+        "consequence": [
+          "Adoptee is taken to have been adopted by the adopter."
+        ],
+        "exceptions_or_limits": [
+          "Foreign formal adoption requires replacement of legally recognised parents by adopter.",
+          "Other arrangements require formal adoption unavailable or not reasonably practicable, and no contrivance to circumvent migration requirements."
+        ],
+        "unresolved_terms": [
+          "Parental role, recognised custom, and significantly closer require factual assessment.",
+          "Excerpt does not establish evidentiary procedures, sanctions, or downstream visa outcomes."
+        ],
+        "lean_model_sketch": "adopted a b := ∃ r, parentalRoleBefore18 a b r ∧ (australianFormal r ∨ foreignFormalWithParentReplacement r ∨ (overseas r ∧ cultural r ∧ significantlyCloser r ∧ ministerSatisfiedUnavailableOrImpracticable r ∧ ministerSatisfiedNoCircumvention r))"
+      },
+      "usage": {
+        "input_tokens": 19892,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 51
+      },
+      "events_sha256": "69daadb7bb40018ccfdb771db52284b390b6a8abac3b7c9e2d76839198649520",
+      "status": "completed",
+      "elapsed_ms": 13095.2
+    },
+    {
+      "key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "prompt_sha256": "aece0ebf11cf83db49f5da61ca1dbb1d9bce7277dd99e6e591fd1c109c89b8be",
+      "provision": "5A",
+      "started_at_utc": "2026-12-16T10:51:41.424420+00:00",
+      "response": {
+        "citation": [
+          "Corporations Act 2001, C2026C00545, s 5A(1)–(5)"
+        ],
+        "conditions": [
+          "Chapter, Crown right and capacity determine binding scope.",
+          "For Chapters 5D, 6CA and 7, binding requires circumstances specified in regulations."
+        ],
+        "consequence": [
+          "Chapter 5 except Part 5.8 binds Commonwealth, State and Territory Crowns specified.",
+          "Chapters 6, 6A, 6B, 6C and 6D bind only the Commonwealth among those Crowns."
+        ],
+        "exceptions_or_limits": [
+          "Crown references include agencies and instrumentalities of the same right, incorporated or otherwise.",
+          "The Act does not make the Crown in any right liable to pecuniary penalties or prosecution for offences."
+        ],
+        "unresolved_terms": [
+          "Regulatory circumstances and particular capacities are unspecified.",
+          "The excerpt does not establish definitions of agency or instrumentality, or other remedies."
+        ],
+        "lean_model_sketch": "Model binds : Provision → CrownRight → Capacity → Prop. Constrain binding by chapter and right, with regulatory circumstances necessary for 5D, 6CA and 7. Represent agency inclusion and exclusions from Crown penalty liability and prosecution separately."
+      },
+      "usage": {
+        "input_tokens": 19759,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 327,
+        "reasoning_output_tokens": 69
+      },
+      "events_sha256": "0c0660185b8368bda2f6af6ebe6d3782b807d339755389799e73da4ef804e043",
+      "status": "completed",
+      "elapsed_ms": 11915.09
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "prompt_sha256": "48d0a7cb9bf8dea2bc4538808c190c6b0f29c416c1ce71d2cc9b00aac565d167",
+      "provision": "1.0.02AA",
+      "started_at_utc": "2026-12-16T10:51:54.351118+00:00",
+      "response": {
+        "citation": [
+          "Corporations Regulations 2001, F2026C00854, s 1.0.02AA"
+        ],
+        "conditions": [
+          "ADI entitled under the Banking Act 1959 to use credit union, credit society, credit co-operative or building society for its financial business."
+        ],
+        "consequence": [
+          "For s 9 definition (d)(ii), the prior notice period is at most 7 days before withdrawal or transfer from an ADI-provided facility."
+        ],
+        "exceptions_or_limits": [
+          "Applies to the specified ADI class; no further exceptions or sanctions are established."
+        ],
+        "unresolved_terms": [
+          "The excerpt does not define ADI, facility or entitlement, or establish treatment of other ADIs."
+        ],
+        "lean_model_sketch": "def eligible (a : ADI) : Prop := ∃ s ∈ allowedExpressions, entitled a s\naxiom noticeBound : ∀ a, eligible a → ∀ d : ℕ, prescribedDays a d → d ≤ 7"
+      },
+      "usage": {
+        "input_tokens": 19703,
+        "cached_input_tokens": 18560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 41
+      },
+      "events_sha256": "52f5d676865fb997ec00a41092c1e23e926dce6114032803feb94283a1ee7a39",
+      "status": "completed",
+      "elapsed_ms": 11084.76
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "excerpt_sha256": "4725f4f3b0150abd850ba5596fbac263a13b45e243f43bab62df803249829895",
+      "prompt_sha256": "59ccc9053ba5e981403bb267050df92eb58c8012565f46cc9945a868556fb144",
+      "provision": "3",
+      "started_at_utc": "2026-12-16T10:52:06.287491+00:00",
+      "response": {
+        "citation": [
+          "Fair Work Act 2009, C2026C00355, s 3"
+        ],
+        "conditions": [
+          "Section 3 states the Act’s object through paragraphs (a)–(g), including (ca), (caa) and (cb).",
+          "No case-specific triggering conditions are established."
+        ],
+        "consequence": [
+          "The Act aims to provide a balanced framework for cooperative and productive workplace relations promoting prosperity and social inclusion."
+        ],
+        "exceptions_or_limits": [
+          "The object acknowledges small and medium-sized businesses’ special circumstances.",
+          "No operative exceptions or sanctions are specified."
+        ],
+        "unresolved_terms": [
+          "Balanced, fair, relevant and appropriate lack precise definitions here.",
+          "The excerpt does not establish enforcement procedures or individual entitlements."
+        ],
+        "lean_model_sketch": "inductive ObjectClause where\n  | a | b | c | ca | caa | cb | d | e | f | g\n\ndef promotesFramework (clause : ObjectClause) : Prop :=\n  match clause with\n  | _ => True\n\n-- Represents inclusion in the stated object only."
+      },
+      "usage": {
+        "input_tokens": 19922,
+        "cached_input_tokens": 18560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 27
+      },
+      "events_sha256": "b112e347e5ef071faa3b2fa0252ceeaaa8740f34d26a26cdc858ff641e7db333",
+      "status": "completed",
+      "elapsed_ms": 11001.25
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "excerpt_sha256": "752ccf4abc23767d266cd6520d6b66789bf19272b8db00e1b21cc6a3ca8056bd",
+      "prompt_sha256": "95a6d1e15f7a5f84ccbc914b5bc91678a9ab772901168870a3bf5a97eea61784",
+      "provision": "6-5",
+      "started_at_utc": "2026-12-16T10:52:21.518731+00:00",
+      "response": {
+        "citation": [
+          "Income Tax Assessment Act 1997, C2026C00471, s 6-5(1)–(4)"
+        ],
+        "conditions": [
+          "Australian resident: ordinary income derived directly or indirectly from any source during the income year.",
+          "Foreign resident: ordinary income derived directly or indirectly from Australian sources during the income year, or other ordinary income included by a provision on another basis."
+        ],
+        "consequence": [
+          "Qualifying ordinary income is included in assessable income.",
+          "For derivation and timing, receipt is deemed when the amount is applied or dealt with on the person's behalf or as directed."
+        ],
+        "exceptions_or_limits": [
+          "Section 10-5 provisions may affect treatment.",
+          "The excerpt does not establish specific exceptions or sanctions."
+        ],
+        "unresolved_terms": [
+          "Ordinary concepts, derivation and Australian sources are not defined here.",
+          "Other inclusion provisions and their bases are unspecified."
+        ],
+        "lean_model_sketch": "def includeOrdinary (resident foreign derived australianSource otherProvision : Prop) : Prop :=\n  (resident ∧ derived) ∨ (foreign ∧ ((derived ∧ australianSource) ∨ otherProvision))\n-- derived and otherProvision are income-year specific; model deemed receipt separately."
+      },
+      "usage": {
+        "input_tokens": 19768,
+        "cached_input_tokens": 18560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 44
+      },
+      "events_sha256": "ddb24475882934532074b1b9c3f524478fcdd1a2b22b7319c8068bf1e78c8ea6",
+      "status": "completed",
+      "elapsed_ms": 10978.36
+    }
+  ],
+  "limits": "Model name is the CLI request. Token counts are per completed turn. Backend revision is not attested. CLI overhead and settings differ from Ollama."
+}

@@ -1,0 +1,203 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "7",
+  "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+  "provision_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "7": {
+      "start": 0,
+      "end": 1682,
+      "sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e"
+    },
+    "7(1)": {
+      "start": 26,
+      "end": 960,
+      "sha256": "29efabdab47c94ac4a46e21aa1b2385306464e78c091e82fd39597e42687ea19"
+    },
+    "7(2)": {
+      "start": 961,
+      "end": 1516,
+      "sha256": "cdafdc8da2dc701b363ba98e960a44b422c9237cf8385817b3752e3b7e7f082f"
+    },
+    "7(3)": {
+      "start": 1517,
+      "end": 1682,
+      "sha256": "5a232ba9f540d689384e27a21a290f0ec2aeaa4666ce91b1b32e44d4325355b9"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s7_production",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "growsExtractsProducesProcessesOrAssembles"
+      ],
+      "formula": {
+        "var": "growsExtractsProducesProcessesOrAssembles"
+      },
+      "review_note": "A person performing one of the listed production activities is included.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_holding_out",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "holdsOutToPublicAsManufacturer"
+      ],
+      "formula": {
+        "var": "holdsOutToPublicAsManufacturer"
+      },
+      "review_note": "Publicly holding oneself out as manufacturer is included.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_mark",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "causedOrPermittedMarkApplied",
+        "goodsSuppliedByPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "causedOrPermittedMarkApplied"
+          },
+          {
+            "var": "goodsSuppliedByPerson"
+          }
+        ]
+      },
+      "review_note": "Causing or permitting the person’s name, business name, brand or mark to be applied to goods supplied by that person is included.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_other_holding_out",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "causedOrPermittedOtherHoldingOut",
+        "supplyOrPromotionConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "causedOrPermittedOtherHoldingOut"
+          },
+          {
+            "var": "supplyOrPromotionConnection"
+          }
+        ]
+      },
+      "review_note": "Permitting another to hold the first person out as manufacturer in the specified supply or promotion connection is included.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_importer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "importsIntoAustralia",
+        "actualManufacturer",
+        "manufacturerHasAustralianBusinessAtImport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "importsIntoAustralia"
+          },
+          {
+            "not": {
+              "var": "actualManufacturer"
+            }
+          },
+          {
+            "not": {
+              "var": "manufacturerHasAustralianBusinessAtImport"
+            }
+          }
+        ]
+      },
+      "review_note": "The importer is included if not the manufacturer and the manufacturer lacks an Australian place of business at importation.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_mark_applied",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "markOnGoods",
+        "markOnCoveringLabelReelOrThing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "markOnGoods"
+          },
+          {
+            "var": "markOnCoveringLabelReelOrThing"
+          }
+        ]
+      },
+      "review_note": "A qualifying mark applied to goods or their covering, label, reel or accompanying thing is taken to be applied.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_mark_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "qualifyingMarkApplied",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingMarkApplied"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "review_note": "The person is presumed to have caused or permitted application of the mark unless the contrary is established.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "acl_intro_s7_import_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "importedIntoAustraliaOnPersonsBehalf"
+      ],
+      "formula": {
+        "var": "importedIntoAustraliaOnPersonsBehalf"
+      },
+      "review_note": "Importation on a person’s behalf counts as importation by that person for paragraph (1)(e).",
+      "passage_ids": [
+        "7(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "11",
+  "provision_key": "v3:d312dd97920a5da2571fb750a36caf06350a0ecc1997e7b7f1fe5ba71403b05d",
+  "provision_sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "11": {
+      "start": 0,
+      "end": 1490,
+      "sha256": "d9a0ddf4622b8a462db1fabd02fb868af3466064143c30a7c5c8427e7f29c0d1"
+    },
+    "11(a)": {
+      "start": 71,
+      "end": 241,
+      "sha256": "f5d1a0294adbea5523e147324136245abefddbb547d66e8b49ec0d06f6006cd9"
+    },
+    "11(b)": {
+      "start": 242,
+      "end": 384,
+      "sha256": "9a23f2c53d71223bf77798b43971fb3640d77772ddff0e85d58f7bbe490b0d93"
+    },
+    "11(c)": {
+      "start": 385,
+      "end": 552,
+      "sha256": "7c3244cc888a118f14af1853b2afdf40e59dc41d0b401d4368a97e090c03f206"
+    },
+    "11(d)": {
+      "start": 553,
+      "end": 726,
+      "sha256": "6c47abe03bea7ebc9313d539e80cf1f3db328ba11aa623183da4765c7104d860"
+    },
+    "11(e)": {
+      "start": 727,
+      "end": 1005,
+      "sha256": "c4f9378381f209dacbc9bad78c2890130e81b2169e76400e3985364f70445114"
+    },
+    "11(f)": {
+      "start": 1006,
+      "end": 1490,
+      "sha256": "03793dfce0c36ee5d54de1d6814fca0fd7b01cf1c226b3119d4a11854370b4b3"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s11_acquisition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "acquiredPropertyOrRightsPursuantToSupply"
+      ],
+      "formula": {
+        "var": "acquiredPropertyOrRightsPursuantToSupply"
+      },
+      "review_note": "Acquisition of goods includes property or rights in relation to them pursuant to supply.",
+      "passage_ids": [
+        "11(a)"
+      ]
+    },
+    {
+      "id": "acl_intro_s11_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreesToSupplyOrAcquire"
+      ],
+      "formula": {
+        "var": "agreesToSupplyOrAcquire"
+      },
+      "review_note": "References to supply or acquisition include agreement to supply or acquire.",
+      "passage_ids": [
+        "11(b)"
+      ]
+    },
+    {
+      "id": "acl_intro_s11_goods_bundle",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "goodsWithOtherPropertyOrServices"
+      ],
+      "formula": {
+        "var": "goodsWithOtherPropertyOrServices"
+      },
+      "review_note": "Goods references include goods bundled with other property or services.",
+      "passage_ids": [
+        "11(c)"
+      ]
+    },
+    {
+      "id": "acl_intro_s11_services_bundle",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "servicesWithPropertyOrOtherServices"
+      ],
+      "formula": {
+        "var": "servicesWithPropertyOrOtherServices"
+      },
+      "review_note": "Services references include services bundled with property or other services.",
+      "passage_ids": [
+        "11(d)"
+      ]
+    },
+    {
+      "id": "acl_intro_s11_goods_resupply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "goodsAcquiredFromPerson",
+        "suppliedToAnother",
+        "alteredFormOrCondition",
+        "incorporatedInOtherGoods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsAcquiredFromPerson"
+          },
+          {
+            "var": "suppliedToAnother"
+          },
+          {
+            "or": [
+              {
+                "var": "alteredFormOrCondition"
+              },
+              {
+                "var": "incorporatedInOtherGoods"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Resupply includes altered goods and goods incorporating the acquired goods supplied to another.",
+      "passage_ids": [
+        "11(e)"
+      ]
+    },
+    {
+      "id": "acl_intro_s11_services_resupply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "servicesAcquiredFromOriginalSupplier",
+        "suppliedToAnother",
+        "originalServicesAltered",
+        "substantiallySimilar",
+        "couldNotSupplyWithoutOriginalServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "servicesAcquiredFromOriginalSupplier"
+          },
+          {
+            "var": "suppliedToAnother"
+          },
+          {
+            "or": [
+              {
+                "var": "originalServicesAltered"
+              },
+              {
+                "and": [
+                  {
+                    "var": "substantiallySimilar"
+                  },
+                  {
+                    "var": "couldNotSupplyWithoutOriginalServices"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Resupply includes altered original services or substantially similar services dependent on the original acquisition.",
+      "passage_ids": [
+        "11(f)"
+      ]
+    }
+  ]
+}

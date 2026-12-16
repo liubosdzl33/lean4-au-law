@@ -1,0 +1,119 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4",
+  "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+  "provision_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "4": {
+      "start": 0,
+      "end": 1586,
+      "sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1"
+    },
+    "4(1)": {
+      "start": 60,
+      "end": 360,
+      "sha256": "d8e76e64e73bf36b7b56a33588df578ce08adc4ac704e2e62987019fe9ed2b45"
+    },
+    "4(2)": {
+      "start": 361,
+      "end": 706,
+      "sha256": "8dfac5604aaa880ab148b3557a06f6d798c6a76cffb2a14c49c47b5a3fd23198"
+    },
+    "4(3)": {
+      "start": 707,
+      "end": 1109,
+      "sha256": "f9259ad4139d7b00f53a7901d98486a0773f3698664600b6e3e9b9eb794fa91d"
+    },
+    "4(4)": {
+      "start": 1110,
+      "end": 1586,
+      "sha256": "dd17fe778d66089ad59377e03e99c04e77fb5b0f93dd1ca63730286bbb25fd15"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s4_misleading",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "futureRepresentation",
+        "reasonableGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "not": {
+              "var": "reasonableGrounds"
+            }
+          }
+        ]
+      },
+      "review_note": "A future representation without reasonable grounds is taken to be misleading.",
+      "passage_ids": [
+        "4(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s4_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proceeding",
+        "futureRepresentation",
+        "contraryEvidenceAdduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceeding"
+          },
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "not": {
+              "var": "contraryEvidenceAdduced"
+            }
+          }
+        ]
+      },
+      "review_note": "In the specified proceeding, absence of contrary evidence triggers the presumption of no reasonable grounds.",
+      "passage_ids": [
+        "4(2)"
+      ]
+    },
+    {
+      "id": "acl_intro_s4_grounds_not_safe_harbour",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "futureRepresentation",
+        "reasonableGrounds",
+        "otherwiseMisleading"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "futureRepresentation"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "otherwiseMisleading"
+          }
+        ]
+      },
+      "review_note": "Reasonable grounds alone do not prevent a future representation from otherwise being misleading.",
+      "passage_ids": [
+        "4(4)"
+      ]
+    }
+  ]
+}

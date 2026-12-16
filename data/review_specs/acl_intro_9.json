@@ -1,0 +1,108 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "9",
+  "provision_key": "v3:2079047ee0eed403bc41eba667389549fa1a196e81c155ff557592453dfaf490",
+  "provision_sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "9": {
+      "start": 0,
+      "end": 1254,
+      "sha256": "9e75585c01339b6a9a562c174ee811bcb7515fea44bf4473ad41e97c5c788861"
+    },
+    "9(1)": {
+      "start": 48,
+      "end": 186,
+      "sha256": "f662523e7d0618effced6ab69277f871cfc4f3584e54334d30dd0da72598b0c6"
+    },
+    "9(2)": {
+      "start": 187,
+      "end": 732,
+      "sha256": "73452215b2add6c8a64141b5593257450609c15f45deb4d324939c417bc26a51"
+    },
+    "9(3)": {
+      "start": 733,
+      "end": 922,
+      "sha256": "ab506024f2c5338374b0c5538cc88dcea0a1d888d5b8c3b9ba251edc1dee2495"
+    },
+    "9(4)": {
+      "start": 923,
+      "end": 1254,
+      "sha256": "63a37a261cb8672f1f9fd4378f933264259d734ea5e67f6b3cbd0add87544808"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s9_defect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "safetyBelowGenerallyEntitledExpectation"
+      ],
+      "formula": {
+        "var": "safetyBelowGenerallyEntitledExpectation"
+      },
+      "review_note": "A safety defect exists if safety is below what persons generally are entitled to expect.",
+      "passage_ids": [
+        "9(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s9_later_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "soleReasonIsLaterSupplyOfSaferSameKind"
+      ],
+      "formula": {
+        "var": "soleReasonIsLaterSupplyOfSaferSameKind"
+      },
+      "review_note": "Later supply of safer goods of the same kind alone cannot support the specified inference.",
+      "passage_ids": [
+        "9(3)"
+      ]
+    },
+    {
+      "id": "acl_intro_s9_standard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "soleReasonIsComplianceWithMandatoryCommonwealthStandardNotSafestAtSupply"
+      ],
+      "formula": {
+        "var": "soleReasonIsComplianceWithMandatoryCommonwealthStandardNotSafestAtSupply"
+      },
+      "review_note": "Compliance with a mandatory Commonwealth standard that was not the safest possible at supply alone cannot support the inference.",
+      "passage_ids": [
+        "9(4)"
+      ]
+    },
+    {
+      "id": "acl_intro_s9_relevant_considered",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "circumstanceRelevant",
+        "circumstanceConsidered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "circumstanceRelevant"
+            }
+          },
+          {
+            "var": "circumstanceConsidered"
+          }
+        ]
+      },
+      "review_note": "Section 9(2) requires regard to all relevant circumstances, including the listed examples. Apply this condition to each circumstance.",
+      "passage_ids": [
+        "9(2)"
+      ]
+    }
+  ]
+}

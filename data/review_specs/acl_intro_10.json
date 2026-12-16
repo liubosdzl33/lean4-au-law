@@ -1,0 +1,186 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "10",
+  "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+  "provision_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "10": {
+      "start": 0,
+      "end": 1218,
+      "sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915"
+    },
+    "10(1)": {
+      "start": 32,
+      "end": 1016,
+      "sha256": "ea709e337ad062d0cb361ba589a9287dc9ccc0053dacd21b0a1b49b08ee611c3"
+    },
+    "10(2)": {
+      "start": 1017,
+      "end": 1218,
+      "sha256": "88d24a2cf392ed028a98db928e3afe339abb11982fb3822bce14c0ede460a070"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s10_demand",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "demandsPayment",
+        "assertsPresentOrProspectiveRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "demandsPayment"
+          },
+          {
+            "var": "assertsPresentOrProspectiveRight"
+          }
+        ]
+      },
+      "review_note": "A demand or assertion of a present or prospective payment right counts.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s10_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "threatensProceedings",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threatensProceedings"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "review_note": "Threatened proceedings with a view to payment count.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s10_listing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listsOrCausesListingOrThreatens",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listsOrCausesListingOrThreatens"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "review_note": "Listing a debtor or defaulter, causing listing or threatening it with a view to payment counts.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s10_collection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "invokesOrCausesCollectionOrThreatens",
+        "withViewToPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "invokesOrCausesCollectionOrThreatens"
+          },
+          {
+            "var": "withViewToPayment"
+          }
+        ]
+      },
+      "review_note": "Other collection procedures, or threats to invoke them, with a view to payment count.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s10_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sendsDocument",
+        "statesPaymentAmount",
+        "setsUnsolicitedPrice",
+        "setsPublicationEntryOrAdvertisementCharge",
+        "compliantNonAssertionStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sendsDocument"
+          },
+          {
+            "or": [
+              {
+                "var": "statesPaymentAmount"
+              },
+              {
+                "var": "setsUnsolicitedPrice"
+              },
+              {
+                "var": "setsPublicationEntryOrAdvertisementCharge"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "compliantNonAssertionStatement"
+            }
+          }
+        ]
+      },
+      "review_note": "A document stating a listed amount counts absent the prescribed non-assertion statement.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s10_sender_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "purportsSentByOrOnBehalf",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsSentByOrOnBehalf"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "review_note": "A document purporting to be sent by or for a person is taken to have been sent by that person unless rebutted.",
+      "passage_ids": [
+        "10(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:43:30.654887+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "4",
+  "provision_key": "v3:3f8c60cdd974948a497e3cddbdca71b82ca9b52fd382d417ba63d1766e630668",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 4 Misleading representations with respect to future matters",
+  "extractor_version": 5,
+  "provision_sha256": "af1f3946aac29b76ce5e6f2ece15dff96f5b2a9059451fc6a3e75f672352fac1",
+  "focus": "2",
+  "focus_span": {
+    "start": 361,
+    "end": 707,
+    "sha256": "9e264c5d5f857beb27a3dc25ddfd12d56e2d93501b8fa518ee35f6ef88f7233e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is lack of reasonable grounds presumed in a proceeding?",
+  "usage": {
+    "elapsed_ms": 1710.98,
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 137742908
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1710.98,
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 137742908
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "lack_of_reasonable_grounds_presumed",
+    "meaning": "true means the party or other person is taken not to have had reasonable grounds for making the representation",
+    "inputs": [
+      "evidence_adduced"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_adduced",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the nature of the representation",
+      "does not model the definition of 'reasonable grounds'",
+      "does not model the context of the proceeding"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "evidence_adduced"
+    }
+  },
+  "evidence_span": {
+    "start": 562,
+    "end": 706,
+    "sha256": "9a90c741553aceecf4085e7689d0c50e4727a06c06ee81ef08670ec822e0634d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

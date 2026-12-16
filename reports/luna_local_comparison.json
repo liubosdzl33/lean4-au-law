@@ -1,0 +1,233 @@
+{
+  "requested_model": "gpt-6-luna",
+  "cli_version": "codex-cli 0.173.0-alpha.4.1",
+  "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
+  "local_matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
+  "sources": [
+    {
+      "key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "provision": "4AA(1)",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 486,
+        "generated_tokens": 183,
+        "elapsed_ms": 1940.09
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19735,
+        "cached_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 50,
+        "elapsed_ms": 10451.17,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "provision": "15AA",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 350,
+        "generated_tokens": 132,
+        "elapsed_ms": 4653.35
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19605,
+        "cached_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 28,
+        "elapsed_ms": 9354.2,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "ndis-supports-for-participants-rules-2013",
+      "version_id": "F2025C00323",
+      "provision": "5.1",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 402,
+        "generated_tokens": 176,
+        "elapsed_ms": 1802.46
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19661,
+        "cached_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 33,
+        "elapsed_ms": 10577.12,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "provision": "4",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 1034,
+        "generated_tokens": 128,
+        "elapsed_ms": 1558.77
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 20269,
+        "cached_input_tokens": 18560,
+        "output_tokens": 224,
+        "reasoning_output_tokens": 18,
+        "elapsed_ms": 9613.78,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "provision": "3A",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 666,
+        "generated_tokens": 171,
+        "elapsed_ms": 1866.29
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19921,
+        "cached_input_tokens": 18560,
+        "output_tokens": 260,
+        "reasoning_output_tokens": 31,
+        "elapsed_ms": 10666.38,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "migration-regulations-1994",
+      "version_id": "F2026C01289",
+      "provision": "1.04",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 645,
+        "generated_tokens": 168,
+        "elapsed_ms": 1831.58
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19892,
+        "cached_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 51,
+        "elapsed_ms": 13095.2,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "provision": "5A",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 496,
+        "generated_tokens": 185,
+        "elapsed_ms": 1924.26
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19759,
+        "cached_input_tokens": 0,
+        "output_tokens": 327,
+        "reasoning_output_tokens": 69,
+        "elapsed_ms": 11915.09,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "corporations-regulations-2001",
+      "version_id": "F2026C00854",
+      "provision": "1.0.02AA",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 448,
+        "generated_tokens": 145,
+        "elapsed_ms": 1548.0
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19703,
+        "cached_input_tokens": 18560,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 41,
+        "elapsed_ms": 11084.76,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "provision": "3",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 669,
+        "generated_tokens": 143,
+        "elapsed_ms": 1588.68
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19922,
+        "cached_input_tokens": 18560,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 27,
+        "elapsed_ms": 11001.25,
+        "citation_contains_version_id": true
+      }
+    },
+    {
+      "key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "provision": "6-5",
+      "qwen3_8b": {
+        "attempts": 1,
+        "valid_json": 1,
+        "prompt_tokens": 512,
+        "generated_tokens": 148,
+        "elapsed_ms": 1601.32
+      },
+      "luna_cli": {
+        "valid_json": true,
+        "input_tokens": 19768,
+        "cached_input_tokens": 18560,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 44,
+        "elapsed_ms": 10978.36,
+        "citation_contains_version_id": true
+      }
+    }
+  ],
+  "totals": {
+    "qwen3_8b": {
+      "attempts": 10,
+      "valid_json": 10,
+      "prompt_tokens": 5708,
+      "generated_tokens": 1579,
+      "elapsed_ms": 20314.8
+    },
+    "luna_cli": {
+      "input_tokens": 198235,
+      "output_tokens": 2635,
+      "elapsed_ms": 108737.31
+    }
+  },
+  "limits": "Luna is the requested CLI model name. Backend revision is not attested. CLI input includes agent overhead and elapsed time includes startup. Ollama and CLI tokenization, caching, and generation settings differ. JSON validity is not legal fidelity."
+}

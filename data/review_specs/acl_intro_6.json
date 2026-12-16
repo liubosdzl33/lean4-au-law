@@ -1,0 +1,68 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "6",
+  "provision_key": "v3:515d3c6ef38ac51877b2c8725d6ce0bca70faa956a40fabec06e99969b45d5d3",
+  "provision_sha256": "97b4bfbc1b053a827dc5cac7690a3d3711c9a484ca9385440f244d744596f631",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "6": {
+      "start": 0,
+      "end": 403,
+      "sha256": "97b4bfbc1b053a827dc5cac7690a3d3711c9a484ca9385440f244d744596f631"
+    },
+    "6(1)": {
+      "start": 27,
+      "end": 223,
+      "sha256": "ad3465663ceb3f7634bb2817c93c05cbc72562e92f72fc745be1c8a00b74dca2"
+    },
+    "6(2)": {
+      "start": 224,
+      "end": 403,
+      "sha256": "8f35b15120f8ed37cd85fddee112465ba6d0cb88e3630038584a919f136a9719"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_intro_s6_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "deemedRelatedUnderAct4A5"
+      ],
+      "formula": {
+        "var": "deemedRelatedUnderAct4A5"
+      },
+      "review_note": "Bodies deemed related under section 4A(5) of the Act are taken to be related.",
+      "passage_ids": [
+        "6(1)"
+      ]
+    },
+    {
+      "id": "acl_intro_s6_not_related_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scheduleProceeding",
+        "contraryEstablished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scheduleProceeding"
+          },
+          {
+            "not": {
+              "var": "contraryEstablished"
+            }
+          }
+        ]
+      },
+      "review_note": "In Schedule proceedings non-relationship is presumed unless the contrary is established.",
+      "passage_ids": [
+        "6(2)"
+      ]
+    }
+  ]
+}

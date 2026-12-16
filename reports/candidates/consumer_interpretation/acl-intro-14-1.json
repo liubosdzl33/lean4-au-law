@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:44:19.425603+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "14",
+  "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 14 Meaning of continuing credit contract",
+  "extractor_version": 5,
+  "provision_sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28",
+  "focus": "1",
+  "focus_span": {
+    "start": 41,
+    "end": 1253,
+    "sha256": "4a50691c30ca936bdbec9aae7a425e5c6573ac793c50609cce49c04bf960041b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a credit agreement or dealing a continuing credit contract?",
+  "usage": {
+    "elapsed_ms": 2376.22,
+    "prompt_tokens": 555,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 129621457
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2376.22,
+        "prompt_tokens": 555,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 129621457
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_continuing_credit_contract",
+    "meaning": "true means the credit agreement or dealing meets all the conditions in subsection (1) of section 14",
+    "inputs": [
+      "agreement_with_consumer",
+      "course_of_dealing_with_consumer",
+      "amounts_owed_calculated_on_account_basis"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_with_consumer",
+          "value": true
+        },
+        {
+          "input": "course_of_dealing_with_consumer",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "amounts_owed_calculated_on_account_basis",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L12",
+    "limitations": [
+      "the nature of the credit agreement or dealing is not modeled",
+      "the definition of 'consumer' is not modeled",
+      "the definition of 'creditor' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "agreement_with_consumer"
+          },
+          {
+            "var": "course_of_dealing_with_consumer"
+          }
+        ]
+      },
+      {
+        "var": "amounts_owed_calculated_on_account_basis"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 965,
+    "end": 1131,
+    "sha256": "b9a301b8dea016cc43c5bc11797a2a7bc7e684b2a0827d26463a46ddd21a7417"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:34.961362+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-40",
+  "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan",
+  "extractor_version": 5,
+  "provision_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+  "focus": "3",
+  "focus_span": {
+    "start": 712,
+    "end": 1156,
+    "sha256": "ee258dc7d88abaa46d1c456ea8455c6eea7b55530bffa5fef403d1fc5f7d7f04"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What condition applies to a property loss?",
+  "usage": {
+    "elapsed_ms": 1915.55,
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 132073907
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1915.55,
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 132073907
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "property_loss_deductible",
+    "meaning": "true means the loss is deductible under subsection (1) for property",
+    "inputs": [
+      "notice_given",
+      "purpose_profit_making",
+      "commissioner_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "purpose_profit_making",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "commissioner_satisfied",
+          "value": true
+        },
+        {
+          "input": "purpose_profit_making",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact nature of the property",
+      "the timing of the acquisition",
+      "the specific purpose described in the notice"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "purpose_profit_making"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "commissioner_satisfied"
+          },
+          {
+            "var": "purpose_profit_making"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 712,
+    "end": 813,
+    "sha256": "c1e12210fd4611da1a4846fb2c6caf2b1b66634dd4b1f3d1cda19df742fc0c86"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

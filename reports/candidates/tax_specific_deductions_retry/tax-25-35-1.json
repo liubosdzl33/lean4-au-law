@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:59:04.371029+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-35",
+  "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts",
+  "extractor_version": 5,
+  "provision_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+  "focus": "1",
+  "focus_span": {
+    "start": 18,
+    "end": 579,
+    "sha256": "3cf446ad33cd0f3e601d4e6755bebeb7d85bc3b7163716fbaf1aee9f324289f1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check only whether a written-off debt was included in assessable income or lent in a money-lending business.",
+  "usage": {
+    "elapsed_ms": 2172.73,
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 132097180
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2172.73,
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 132097180
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bad_debt_deductible",
+    "meaning": "true means the debt meets the conditions to be deductible under subsection 1 of section 25-35",
+    "inputs": [
+      "debt_included_in_income",
+      "debt_lent_in_money_lending_business"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "debt_included_in_income",
+          "value": true
+        },
+        {
+          "input": "debt_lent_in_money_lending_business",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes debts that are not included in assessable income and not lent in a money-lending business",
+      "does not model the note about qualifying security under Division 16E",
+      "does not model the specific case of writing off a debt you have bought"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "debt_included_in_income"
+      },
+      {
+        "var": "debt_lent_in_money_lending_business"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 18,
+    "end": 112,
+    "sha256": "8022ee2c8f1dc3dcd1deb2033f3aee3bdc6b61cd640b2752008df36d582a530e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

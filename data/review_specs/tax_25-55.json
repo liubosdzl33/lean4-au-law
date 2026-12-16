@@ -1,0 +1,82 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-55",
+  "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+  "provision_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-55": {
+      "start": 0,
+      "end": 729,
+      "sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0"
+    },
+    "25-55(1)": {
+      "start": 33,
+      "end": 307,
+      "sha256": "7fb33a08349cf80d6591a1e8a0a72979cead4d2d8801e90b0c5a7616c0aa94c7"
+    },
+    "25-55(2)": {
+      "start": 308,
+      "end": 488,
+      "sha256": "dcfd861278cf2f896aa66ad02acb2bd2cd48f2042357679e4a9d3148c6883e7d"
+    },
+    "25-55(3)": {
+      "start": 489,
+      "end": 729,
+      "sha256": "2045803bcee0866c5140db7fdf15923165d3324acd298e2050cad2e5088c957c"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_55_membership",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "membership",
+        "trade_business_professional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membership"
+          },
+          {
+            "var": "trade_business_professional"
+          }
+        ]
+      },
+      "review_note": "Payments for membership of a trade, business or professional association qualify.",
+      "passage_ids": [
+        "25-55(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_55_limit",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 42,
+      "unit": "dollars",
+      "review_note": "The section 25-55 limit is $42 per association per income year.",
+      "passage_ids": [
+        "25-55(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_55_general_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "deducted_under_8_1"
+      ],
+      "formula": {
+        "var": "deducted_under_8_1"
+      },
+      "review_note": "A payment deducted under section 8-1 does not count towards, or fall within, the $42 limit.",
+      "passage_ids": [
+        "25-55(3)"
+      ]
+    }
+  ]
+}

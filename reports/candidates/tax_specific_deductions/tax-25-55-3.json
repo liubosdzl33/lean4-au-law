@@ -1,0 +1,78 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:47.424538+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-55",
+  "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations",
+  "extractor_version": 5,
+  "provision_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+  "focus": "3",
+  "focus_span": {
+    "start": 489,
+    "end": 729,
+    "sha256": "2045803bcee0866c5140db7fdf15923165d3324acd298e2050cad2e5088c957c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does a payment deducted under section 8-1 count toward the membership limit?",
+  "usage": {
+    "elapsed_ms": 1688.84,
+    "prompt_tokens": 349,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 125999971
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1688.84,
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 125999971
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "payment_deducted_under_8_1",
+    "meaning": "true means the payment was deducted under section 8-1 instead of section 25-55",
+    "inputs": [
+      "deduction_made_under_8_1"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "deduction_made_under_8_1",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the distinction between general deductions and specific deductions under section 25-55",
+      "does not model the $42 limit or its interaction with other provisions"
+    ]
+  },
+  "formula": {
+    "var": "deduction_made_under_8_1"
+  },
+  "evidence_span": {
+    "start": 489,
+    "end": 597,
+    "sha256": "7f15b6b10444f64fc7b5a34a9727d3f461082178ee62b5991816a1e9f5964513"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

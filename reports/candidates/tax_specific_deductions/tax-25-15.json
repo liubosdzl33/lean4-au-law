@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:04.520755+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-15",
+  "provision_key": "v3:439d976b469e3a7068ea107311b68916f8ed204a535c011ef434e45fa3ad346a",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-15 Amount paid for lease obligation to repair",
+  "extractor_version": 5,
+  "provision_sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 414,
+    "sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When are lease repair obligation payments deductible?",
+  "usage": {
+    "elapsed_ms": 2009.28,
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 130480399
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2009.28,
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 130480399
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "lease_repair_payment_deductible",
+    "meaning": "true means the payment is deductible under section 25-15 for failing to comply with a lease obligation to make repairs to premises, and the premises are used for the purpose of producing assessable income",
+    "inputs": [
+      "premises_used_for_assessable_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "premises_used_for_assessable_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the amount is assessable income of the entity to which it is paid",
+      "the deductibility is conditional on the use of premises for producing assessable income",
+      "the payment must relate to failing to comply with a lease obligation to make repairs"
+    ]
+  },
+  "formula": {
+    "var": "premises_used_for_assessable_income"
+  },
+  "evidence_span": {
+    "start": 51,
+    "end": 249,
+    "sha256": "3db224e5429fb4e0d539ce0d62e7838a30b90b1b5aad85e30a720d55076dfda1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

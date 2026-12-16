@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "tax-25-5-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "focus": "2",
+      "task": "When does subsection 2 exclude tax-related expenditure?"
+    },
+    {
+      "name": "tax-25-15",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:439d976b469e3a7068ea107311b68916f8ed204a535c011ef434e45fa3ad346a",
+      "focus": "",
+      "task": "When are lease repair obligation payments deductible?"
+    },
+    {
+      "name": "tax-25-20-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:95752afede0c760df7e9dc0a8694f5593d52085f5b152e19d38fdc3c4b076807",
+      "focus": "2",
+      "task": "When does partial income-producing use qualify?"
+    },
+    {
+      "name": "tax-25-30-4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+      "focus": "4",
+      "task": "Are principal or interest payments deductible under this section?"
+    },
+    {
+      "name": "tax-25-35-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "focus": "1",
+      "task": "When is a written-off bad debt deductible?"
+    },
+    {
+      "name": "tax-25-40-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+      "focus": "3",
+      "task": "What condition applies to a property loss?"
+    },
+    {
+      "name": "tax-25-50-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+      "focus": "3",
+      "task": "When is a pension payment excluded because it is deductible elsewhere?"
+    },
+    {
+      "name": "tax-25-55-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+      "focus": "3",
+      "task": "Does a payment deducted under section 8-1 count toward the membership limit?"
+    },
+    {
+      "name": "tax-25-70-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+      "focus": "2",
+      "task": "When does the entertainment exclusion not apply?"
+    }
+  ]
+}

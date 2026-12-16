@@ -1045,6 +1045,753 @@ theorem tax_s26_55_excluded_from_limit_depends_on_farm_management_deposit :
 theorem tax_s26_55_excluded_from_limit_rejecting_assignment :
     tax_s26_55_excluded_from_limit false false = false := rfl
 
+/- Reviewed on 2026-12-16. A payment for failure to meet a lease repair obligation is deductible if the premises were used to produce assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-15 Amount paid for lease obligation to repair.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09. -/
+def tax_s25_15_lease_repair (payment failure_to_repair_under_lease premises_income_use : Bool) : Bool :=
+  (payment && failure_to_repair_under_lease && premises_income_use)
+theorem tax_s25_15_lease_repair_satisfying_assignment :
+    tax_s25_15_lease_repair true true true = true := rfl
+theorem tax_s25_15_lease_repair_depends_on_payment :
+    (tax_s25_15_lease_repair false true true = false) ∧
+      tax_s25_15_lease_repair true true true = true := by constructor <;> rfl
+theorem tax_s25_15_lease_repair_depends_on_failure_to_repair_under_lease :
+    (tax_s25_15_lease_repair true false true = false) ∧
+      tax_s25_15_lease_repair true true true = true := by constructor <;> rfl
+theorem tax_s25_15_lease_repair_depends_on_premises_income_use :
+    (tax_s25_15_lease_repair true true false = false) ∧
+      tax_s25_15_lease_repair true true true = true := by constructor <;> rfl
+theorem tax_s25_15_lease_repair_rejecting_assignment :
+    tax_s25_15_lease_repair false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Lease, assignment or surrender document expenses qualify to the extent of solely income-producing use.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-20 Lease document expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885. -/
+def tax_s25_20_document (preparing_registering_stamping lease_assignment_surrender solely_income_use : Bool) : Bool :=
+  (preparing_registering_stamping && lease_assignment_surrender && solely_income_use)
+theorem tax_s25_20_document_satisfying_assignment :
+    tax_s25_20_document true true true = true := rfl
+theorem tax_s25_20_document_depends_on_preparing_registering_stamping :
+    (tax_s25_20_document false true true = false) ∧
+      tax_s25_20_document true true true = true := by constructor <;> rfl
+theorem tax_s25_20_document_depends_on_lease_assignment_surrender :
+    (tax_s25_20_document true false true = false) ∧
+      tax_s25_20_document true true true = true := by constructor <;> rfl
+theorem tax_s25_20_document_depends_on_solely_income_use :
+    (tax_s25_20_document true true false = false) ∧
+      tax_s25_20_document true true true = true := by constructor <;> rfl
+theorem tax_s25_20_document_rejecting_assignment :
+    tax_s25_20_document false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For partly income-producing use, deduct expenditure to the extent of that use.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-20 Lease document expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885. -/
+def tax_s25_20_partial (document_expense partly_income_use : Bool) : Bool :=
+  (document_expense && partly_income_use)
+theorem tax_s25_20_partial_satisfying_assignment :
+    tax_s25_20_partial true true = true := rfl
+theorem tax_s25_20_partial_depends_on_document_expense :
+    (tax_s25_20_partial false true = false) ∧
+      tax_s25_20_partial true true = true := by constructor <;> rfl
+theorem tax_s25_20_partial_depends_on_partly_income_use :
+    (tax_s25_20_partial true false = false) ∧
+      tax_s25_20_partial true true = true := by constructor <;> rfl
+theorem tax_s25_20_partial_rejecting_assignment :
+    tax_s25_20_partial false false = false := rfl
+
+/- Reviewed on 2026-12-16. Borrowing expenditure qualifies to the extent the borrowed money is used to produce assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+def tax_s25_25_scope (borrowing_expenditure income_use : Bool) : Bool :=
+  (borrowing_expenditure && income_use)
+theorem tax_s25_25_scope_satisfying_assignment :
+    tax_s25_25_scope true true = true := rfl
+theorem tax_s25_25_scope_depends_on_borrowing_expenditure :
+    (tax_s25_25_scope false true = false) ∧
+      tax_s25_25_scope true true = true := by constructor <;> rfl
+theorem tax_s25_25_scope_depends_on_income_use :
+    (tax_s25_25_scope true false = false) ∧
+      tax_s25_25_scope true true = true := by constructor <;> rfl
+theorem tax_s25_25_scope_rejecting_assignment :
+    tax_s25_25_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Sole income-producing use in the income year permits the maximum calculated under subsection (4).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+def tax_s25_25_sole (sole_income_use_in_year : Bool) : Bool :=
+  sole_income_use_in_year
+theorem tax_s25_25_sole_satisfying_assignment :
+    tax_s25_25_sole true = true := rfl
+theorem tax_s25_25_sole_depends_on_sole_income_use_in_year :
+    (tax_s25_25_sole false = false) ∧
+      tax_s25_25_sole true = true := by constructor <;> rfl
+theorem tax_s25_25_sole_rejecting_assignment :
+    tax_s25_25_sole false = false := rfl
+
+/- Reviewed on 2026-12-16. For partial use in the income year, take the appropriate proportion of the subsection (4) maximum.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+def tax_s25_25_partial (partial_income_use_in_year : Bool) : Bool :=
+  partial_income_use_in_year
+theorem tax_s25_25_partial_satisfying_assignment :
+    tax_s25_25_partial true = true := rfl
+theorem tax_s25_25_partial_depends_on_partial_income_use_in_year :
+    (tax_s25_25_partial false = false) ∧
+      tax_s25_25_partial true = true := by constructor <;> rfl
+theorem tax_s25_25_partial_rejecting_assignment :
+    tax_s25_25_partial false = false := rfl
+
+/- Reviewed on 2026-12-16. The statutory period cannot exceed five years from first borrowing.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+/-- The source amount is expressed in years. -/
+def tax_s25_25_period_years : Nat := 5
+theorem tax_s25_25_period_years_equals_5 : tax_s25_25_period_years = 5 := rfl
+
+/- Reviewed on 2026-12-16. The aggregate eligible expenditure or proportions must be $100 or less for immediate deduction.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+/-- The source amount is expressed in dollars. -/
+def tax_s25_25_immediate_limit : Nat := 100
+theorem tax_s25_25_immediate_limit_equals_100 : tax_s25_25_immediate_limit = 100 := rfl
+
+/- Reviewed on 2026-12-16. Eligible expenditure incurred in the year, apportioned for income use, is immediately deductible if the aggregate is at most $100.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94. -/
+def tax_s25_25_immediate (incurred_in_year income_use aggregate_at_most_100 : Bool) : Bool :=
+  (incurred_in_year && income_use && aggregate_at_most_100)
+theorem tax_s25_25_immediate_satisfying_assignment :
+    tax_s25_25_immediate true true true = true := rfl
+theorem tax_s25_25_immediate_depends_on_incurred_in_year :
+    (tax_s25_25_immediate false true true = false) ∧
+      tax_s25_25_immediate true true true = true := by constructor <;> rfl
+theorem tax_s25_25_immediate_depends_on_income_use :
+    (tax_s25_25_immediate true false true = false) ∧
+      tax_s25_25_immediate true true true = true := by constructor <;> rfl
+theorem tax_s25_25_immediate_depends_on_aggregate_at_most_100 :
+    (tax_s25_25_immediate true true false = false) ∧
+      tax_s25_25_immediate true true true = true := by constructor <;> rfl
+theorem tax_s25_25_immediate_rejecting_assignment :
+    tax_s25_25_immediate false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Discharge costs for a mortgage securing borrowed money qualify for sole income-producing use of the money.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a. -/
+def tax_s25_30_borrowed (mortgage_discharge security_for_borrowing solely_income_use : Bool) : Bool :=
+  (mortgage_discharge && security_for_borrowing && solely_income_use)
+theorem tax_s25_30_borrowed_satisfying_assignment :
+    tax_s25_30_borrowed true true true = true := rfl
+theorem tax_s25_30_borrowed_depends_on_mortgage_discharge :
+    (tax_s25_30_borrowed false true true = false) ∧
+      tax_s25_30_borrowed true true true = true := by constructor <;> rfl
+theorem tax_s25_30_borrowed_depends_on_security_for_borrowing :
+    (tax_s25_30_borrowed true false true = false) ∧
+      tax_s25_30_borrowed true true true = true := by constructor <;> rfl
+theorem tax_s25_30_borrowed_depends_on_solely_income_use :
+    (tax_s25_30_borrowed true true false = false) ∧
+      tax_s25_30_borrowed true true true = true := by constructor <;> rfl
+theorem tax_s25_30_borrowed_rejecting_assignment :
+    tax_s25_30_borrowed false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Discharge costs for a mortgage securing the purchase price qualify for sole income-producing use of the property.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a. -/
+def tax_s25_30_property (mortgage_discharge security_for_purchase solely_income_use : Bool) : Bool :=
+  (mortgage_discharge && security_for_purchase && solely_income_use)
+theorem tax_s25_30_property_satisfying_assignment :
+    tax_s25_30_property true true true = true := rfl
+theorem tax_s25_30_property_depends_on_mortgage_discharge :
+    (tax_s25_30_property false true true = false) ∧
+      tax_s25_30_property true true true = true := by constructor <;> rfl
+theorem tax_s25_30_property_depends_on_security_for_purchase :
+    (tax_s25_30_property true false true = false) ∧
+      tax_s25_30_property true true true = true := by constructor <;> rfl
+theorem tax_s25_30_property_depends_on_solely_income_use :
+    (tax_s25_30_property true true false = false) ∧
+      tax_s25_30_property true true true = true := by constructor <;> rfl
+theorem tax_s25_30_property_rejecting_assignment :
+    tax_s25_30_property false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For partial income use of the money or property, deduct to the extent of that use.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a. -/
+def tax_s25_30_partial (mortgage_discharge partly_income_use : Bool) : Bool :=
+  (mortgage_discharge && partly_income_use)
+theorem tax_s25_30_partial_satisfying_assignment :
+    tax_s25_30_partial true true = true := rfl
+theorem tax_s25_30_partial_depends_on_mortgage_discharge :
+    (tax_s25_30_partial false true = false) ∧
+      tax_s25_30_partial true true = true := by constructor <;> rfl
+theorem tax_s25_30_partial_depends_on_partly_income_use :
+    (tax_s25_30_partial true false = false) ∧
+      tax_s25_30_partial true true = true := by constructor <;> rfl
+theorem tax_s25_30_partial_rejecting_assignment :
+    tax_s25_30_partial false false = false := rfl
+
+/- Reviewed on 2026-12-16. Principal and interest payments cannot be deducted under this section.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a. -/
+def tax_s25_30_excluded (principal_payment interest_payment : Bool) : Bool :=
+  (principal_payment || interest_payment)
+theorem tax_s25_30_excluded_satisfying_assignment :
+    tax_s25_30_excluded false true = true := rfl
+theorem tax_s25_30_excluded_depends_on_principal_payment :
+    (tax_s25_30_excluded false false = false) ∧
+      tax_s25_30_excluded true false = true := by constructor <;> rfl
+theorem tax_s25_30_excluded_depends_on_interest_payment :
+    (tax_s25_30_excluded false false = false) ∧
+      tax_s25_30_excluded false true = true := by constructor <;> rfl
+theorem tax_s25_30_excluded_rejecting_assignment :
+    tax_s25_30_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. A debt or part written off as bad qualifies if previously or currently included in assessable income, or lent in the ordinary money-lending business.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082. -/
+def tax_s25_35_ordinary (written_off_in_year assessable_included money_lent ordinary_lending_business : Bool) : Bool :=
+  (written_off_in_year && (assessable_included || (money_lent && ordinary_lending_business)))
+theorem tax_s25_35_ordinary_satisfying_assignment :
+    tax_s25_35_ordinary true false true true = true := rfl
+theorem tax_s25_35_ordinary_depends_on_written_off_in_year :
+    (tax_s25_35_ordinary false false true true = false) ∧
+      tax_s25_35_ordinary true false true true = true := by constructor <;> rfl
+theorem tax_s25_35_ordinary_depends_on_assessable_included :
+    (tax_s25_35_ordinary true false false false = false) ∧
+      tax_s25_35_ordinary true true false false = true := by constructor <;> rfl
+theorem tax_s25_35_ordinary_depends_on_money_lent :
+    (tax_s25_35_ordinary true false false true = false) ∧
+      tax_s25_35_ordinary true false true true = true := by constructor <;> rfl
+theorem tax_s25_35_ordinary_depends_on_ordinary_lending_business :
+    (tax_s25_35_ordinary true false true false = false) ∧
+      tax_s25_35_ordinary true false true true = true := by constructor <;> rfl
+theorem tax_s25_35_ordinary_rejecting_assignment :
+    tax_s25_35_ordinary false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A purchased debt written off in the year qualifies if bought in the ordinary course of the lending business, capped at acquisition expenditure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082. -/
+def tax_s25_35_bought (written_off_in_year bought_in_lending_business : Bool) : Bool :=
+  (written_off_in_year && bought_in_lending_business)
+theorem tax_s25_35_bought_satisfying_assignment :
+    tax_s25_35_bought true true = true := rfl
+theorem tax_s25_35_bought_depends_on_written_off_in_year :
+    (tax_s25_35_bought false true = false) ∧
+      tax_s25_35_bought true true = true := by constructor <;> rfl
+theorem tax_s25_35_bought_depends_on_bought_in_lending_business :
+    (tax_s25_35_bought true false = false) ∧
+      tax_s25_35_bought true true = true := by constructor <;> rfl
+theorem tax_s25_35_bought_rejecting_assignment :
+    tax_s25_35_bought false false = false := rfl
+
+/- Reviewed on 2026-12-16. A part written off qualifies when the debt was bought in the ordinary course of the lending business, subject to subsection (4).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082. -/
+def tax_s25_35_part (part_written_off_in_year bought_in_lending_business : Bool) : Bool :=
+  (part_written_off_in_year && bought_in_lending_business)
+theorem tax_s25_35_part_satisfying_assignment :
+    tax_s25_35_part true true = true := rfl
+theorem tax_s25_35_part_depends_on_part_written_off_in_year :
+    (tax_s25_35_part false true = false) ∧
+      tax_s25_35_part true true = true := by constructor <;> rfl
+theorem tax_s25_35_part_depends_on_bought_in_lending_business :
+    (tax_s25_35_part true false = false) ∧
+      tax_s25_35_part true true = true := by constructor <;> rfl
+theorem tax_s25_35_part_rejecting_assignment :
+    tax_s25_35_part false false = false := rfl
+
+/- Reviewed on 2026-12-16. The special cap applies to debts relating to payments under a Division 242 luxury car lease.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082. -/
+def tax_s25_35_luxury_cap (relates_to_luxury_lease division_242_applies : Bool) : Bool :=
+  (relates_to_luxury_lease && division_242_applies)
+theorem tax_s25_35_luxury_cap_satisfying_assignment :
+    tax_s25_35_luxury_cap true true = true := rfl
+theorem tax_s25_35_luxury_cap_depends_on_relates_to_luxury_lease :
+    (tax_s25_35_luxury_cap false true = false) ∧
+      tax_s25_35_luxury_cap true true = true := by constructor <;> rfl
+theorem tax_s25_35_luxury_cap_depends_on_division_242_applies :
+    (tax_s25_35_luxury_cap true false = false) ∧
+      tax_s25_35_luxury_cap true true = true := by constructor <;> rfl
+theorem tax_s25_35_luxury_cap_rejecting_assignment :
+    tax_s25_35_luxury_cap false false = false := rfl
+
+/- Reviewed on 2026-12-16. A loss from a profit-making undertaking or plan qualifies if its profit would have been included under section 15-15.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586. -/
+def tax_s25_40_plan (loss_from_plan profit_included_15_15 : Bool) : Bool :=
+  (loss_from_plan && profit_included_15_15)
+theorem tax_s25_40_plan_satisfying_assignment :
+    tax_s25_40_plan true true = true := rfl
+theorem tax_s25_40_plan_depends_on_loss_from_plan :
+    (tax_s25_40_plan false true = false) ∧
+      tax_s25_40_plan true true = true := by constructor <;> rfl
+theorem tax_s25_40_plan_depends_on_profit_included_15_15 :
+    (tax_s25_40_plan true false = false) ∧
+      tax_s25_40_plan true true = true := by constructor <;> rfl
+theorem tax_s25_40_plan_rejecting_assignment :
+    tax_s25_40_plan false false = false := rfl
+
+/- Reviewed on 2026-12-16. A loss on sale of property acquired on or after 20 September 1985 is excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586. -/
+def tax_s25_40_sale_bar (sale_of_property acquired_on_or_after_1985_09_20 : Bool) : Bool :=
+  (sale_of_property && acquired_on_or_after_1985_09_20)
+theorem tax_s25_40_sale_bar_satisfying_assignment :
+    tax_s25_40_sale_bar true true = true := rfl
+theorem tax_s25_40_sale_bar_depends_on_sale_of_property :
+    (tax_s25_40_sale_bar false true = false) ∧
+      tax_s25_40_sale_bar true true = true := by constructor <;> rfl
+theorem tax_s25_40_sale_bar_depends_on_acquired_on_or_after_1985_09_20 :
+    (tax_s25_40_sale_bar true false = false) ∧
+      tax_s25_40_sale_bar true true = true := by constructor <;> rfl
+theorem tax_s25_40_sale_bar_rejecting_assignment :
+    tax_s25_40_sale_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a property loss, either notice of the profit-making purpose or Commissioner satisfaction of that purpose is required.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586. -/
+def tax_s25_40_property_condition (property_loss timely_notice commissioner_satisfied : Bool) : Bool :=
+  (property_loss && (timely_notice || commissioner_satisfied))
+theorem tax_s25_40_property_condition_satisfying_assignment :
+    tax_s25_40_property_condition true false true = true := rfl
+theorem tax_s25_40_property_condition_depends_on_property_loss :
+    (tax_s25_40_property_condition false false true = false) ∧
+      tax_s25_40_property_condition true false true = true := by constructor <;> rfl
+theorem tax_s25_40_property_condition_depends_on_timely_notice :
+    (tax_s25_40_property_condition true false false = false) ∧
+      tax_s25_40_property_condition true true false = true := by constructor <;> rfl
+theorem tax_s25_40_property_condition_depends_on_commissioner_satisfied :
+    (tax_s25_40_property_condition true false false = false) ∧
+      tax_s25_40_property_condition true false true = true := by constructor <;> rfl
+theorem tax_s25_40_property_condition_rejecting_assignment :
+    tax_s25_40_property_condition false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Notice must be given by lodgment of the acquisition-year return or, if not required, the first later required return.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586. -/
+def tax_s25_40_notice (notice_by_return_lodgment correct_return : Bool) : Bool :=
+  (notice_by_return_lodgment && correct_return)
+theorem tax_s25_40_notice_satisfying_assignment :
+    tax_s25_40_notice true true = true := rfl
+theorem tax_s25_40_notice_depends_on_notice_by_return_lodgment :
+    (tax_s25_40_notice false true = false) ∧
+      tax_s25_40_notice true true = true := by constructor <;> rfl
+theorem tax_s25_40_notice_depends_on_correct_return :
+    (tax_s25_40_notice true false = false) ∧
+      tax_s25_40_notice true true = true := by constructor <;> rfl
+theorem tax_s25_40_notice_rejecting_assignment :
+    tax_s25_40_notice false false = false := rfl
+
+/- Reviewed on 2026-12-16. Expenditure must be for one of the purposes in paragraphs (1)(a)–(h), with the precise statutory scope supplied by the caller.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_purpose (tax_affairs commonwealth_tax_obligation gst_penalty bank_levy specified_valuation globe_affairs globe_obligation news_charge_affairs news_charge_obligation : Bool) : Bool :=
+  (tax_affairs || commonwealth_tax_obligation || gst_penalty || bank_levy || specified_valuation || globe_affairs || globe_obligation || news_charge_affairs || news_charge_obligation)
+theorem tax_s25_5_purpose_satisfying_assignment :
+    tax_s25_5_purpose false false false false false false false false true = true := rfl
+theorem tax_s25_5_purpose_depends_on_tax_affairs :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose true false false false false false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_commonwealth_tax_obligation :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false true false false false false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_gst_penalty :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false true false false false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_bank_levy :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false true false false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_specified_valuation :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false false true false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_globe_affairs :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false false false true false false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_globe_obligation :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false false false false true false false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_news_charge_affairs :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false false false false false true false = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_depends_on_news_charge_obligation :
+    (tax_s25_5_purpose false false false false false false false false false = false) ∧
+      tax_s25_5_purpose false false false false false false false false true = true := by constructor <;> rfl
+theorem tax_s25_5_purpose_rejecting_assignment :
+    tax_s25_5_purpose false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) excludes tax, specified withheld/payable amounts, borrowing to pay them, offence matters and unrecognised tax advice fees.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_excluded (tax withheld_or_payable borrowing_to_pay offence_matter advice_fee recognised_adviser : Bool) : Bool :=
+  (tax || withheld_or_payable || borrowing_to_pay || offence_matter || (advice_fee && (!recognised_adviser)))
+theorem tax_s25_5_excluded_satisfying_assignment :
+    tax_s25_5_excluded false false false false true false = true := rfl
+theorem tax_s25_5_excluded_depends_on_tax :
+    (tax_s25_5_excluded false false false false false false = false) ∧
+      tax_s25_5_excluded true false false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_excluded_depends_on_withheld_or_payable :
+    (tax_s25_5_excluded false false false false false false = false) ∧
+      tax_s25_5_excluded false true false false false false = true := by constructor <;> rfl
+theorem tax_s25_5_excluded_depends_on_borrowing_to_pay :
+    (tax_s25_5_excluded false false false false false false = false) ∧
+      tax_s25_5_excluded false false true false false false = true := by constructor <;> rfl
+theorem tax_s25_5_excluded_depends_on_offence_matter :
+    (tax_s25_5_excluded false false false false false false = false) ∧
+      tax_s25_5_excluded false false false true false false = true := by constructor <;> rfl
+theorem tax_s25_5_excluded_depends_on_advice_fee :
+    (tax_s25_5_excluded false false false false false false = false) ∧
+      tax_s25_5_excluded false false false false true false = true := by constructor <;> rfl
+theorem tax_s25_5_excluded_depends_on_recognised_adviser :
+    (tax_s25_5_excluded false false false false true false = true) ∧
+      tax_s25_5_excluded false false false false true true = false := by constructor <;> rfl
+theorem tax_s25_5_excluded_rejecting_assignment :
+    tax_s25_5_excluded false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An express provision other than section 8-1 preventing or limiting general deduction also limits this deduction.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_other_limit (express_other_than_8_1_limit : Bool) : Bool :=
+  express_other_than_8_1_limit
+theorem tax_s25_5_other_limit_satisfying_assignment :
+    tax_s25_5_other_limit true = true := rfl
+theorem tax_s25_5_other_limit_depends_on_express_other_than_8_1_limit :
+    (tax_s25_5_other_limit false = false) ∧
+      tax_s25_5_other_limit true = true := by constructor <;> rfl
+theorem tax_s25_5_other_limit_rejecting_assignment :
+    tax_s25_5_other_limit false = false := rfl
+
+/- Reviewed on 2026-12-16. Qualifying property use is deemed income-producing unless another provision expressly overrides it under subsection (6).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_property_use (tax_affairs_use other_entity_tax_obligation_use express_override : Bool) : Bool :=
+  ((tax_affairs_use || other_entity_tax_obligation_use) && (!express_override))
+theorem tax_s25_5_property_use_satisfying_assignment :
+    tax_s25_5_property_use false true false = true := rfl
+theorem tax_s25_5_property_use_depends_on_tax_affairs_use :
+    (tax_s25_5_property_use false false false = false) ∧
+      tax_s25_5_property_use true false false = true := by constructor <;> rfl
+theorem tax_s25_5_property_use_depends_on_other_entity_tax_obligation_use :
+    (tax_s25_5_property_use false false false = false) ∧
+      tax_s25_5_property_use false true false = true := by constructor <;> rfl
+theorem tax_s25_5_property_use_depends_on_express_override :
+    (tax_s25_5_property_use false true false = true) ∧
+      tax_s25_5_property_use false true true = false := by constructor <;> rfl
+theorem tax_s25_5_property_use_rejecting_assignment :
+    tax_s25_5_property_use false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Qualifying expenditure incurred by the trustee after death is deductible in assessing the trustee for the death income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_trustee (after_death trustee_incurred deceased_could_deduct death_income_year : Bool) : Bool :=
+  (after_death && trustee_incurred && deceased_could_deduct && death_income_year)
+theorem tax_s25_5_trustee_satisfying_assignment :
+    tax_s25_5_trustee true true true true = true := rfl
+theorem tax_s25_5_trustee_depends_on_after_death :
+    (tax_s25_5_trustee false true true true = false) ∧
+      tax_s25_5_trustee true true true true = true := by constructor <;> rfl
+theorem tax_s25_5_trustee_depends_on_trustee_incurred :
+    (tax_s25_5_trustee true false true true = false) ∧
+      tax_s25_5_trustee true true true true = true := by constructor <;> rfl
+theorem tax_s25_5_trustee_depends_on_deceased_could_deduct :
+    (tax_s25_5_trustee true true false true = false) ∧
+      tax_s25_5_trustee true true true true = true := by constructor <;> rfl
+theorem tax_s25_5_trustee_depends_on_death_income_year :
+    (tax_s25_5_trustee true true true false = false) ∧
+      tax_s25_5_trustee true true true true = true := by constructor <;> rfl
+theorem tax_s25_5_trustee_rejecting_assignment :
+    tax_s25_5_trustee false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The payment must be a pension, gratuity or retiring allowance to an employee, former employee or their dependant.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231. -/
+def tax_s25_50_recipient (pension_gratuity_retiring employee former_employee dependant : Bool) : Bool :=
+  (pension_gratuity_retiring && (employee || former_employee || dependant))
+theorem tax_s25_50_recipient_satisfying_assignment :
+    tax_s25_50_recipient true false false true = true := rfl
+theorem tax_s25_50_recipient_depends_on_pension_gratuity_retiring :
+    (tax_s25_50_recipient false false false true = false) ∧
+      tax_s25_50_recipient true false false true = true := by constructor <;> rfl
+theorem tax_s25_50_recipient_depends_on_employee :
+    (tax_s25_50_recipient true false false false = false) ∧
+      tax_s25_50_recipient true true false false = true := by constructor <;> rfl
+theorem tax_s25_50_recipient_depends_on_former_employee :
+    (tax_s25_50_recipient true false false false = false) ∧
+      tax_s25_50_recipient true false true false = true := by constructor <;> rfl
+theorem tax_s25_50_recipient_depends_on_dependant :
+    (tax_s25_50_recipient true false false false = false) ∧
+      tax_s25_50_recipient true false false true = true := by constructor <;> rfl
+theorem tax_s25_50_recipient_rejecting_assignment :
+    tax_s25_50_recipient false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Deduct only to the extent made in good faith for past services in a business carried on to produce assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231. -/
+def tax_s25_50_past_services (good_faith past_services income_producing_business : Bool) : Bool :=
+  (good_faith && past_services && income_producing_business)
+theorem tax_s25_50_past_services_satisfying_assignment :
+    tax_s25_50_past_services true true true = true := rfl
+theorem tax_s25_50_past_services_depends_on_good_faith :
+    (tax_s25_50_past_services false true true = false) ∧
+      tax_s25_50_past_services true true true = true := by constructor <;> rfl
+theorem tax_s25_50_past_services_depends_on_past_services :
+    (tax_s25_50_past_services true false true = false) ∧
+      tax_s25_50_past_services true true true = true := by constructor <;> rfl
+theorem tax_s25_50_past_services_depends_on_income_producing_business :
+    (tax_s25_50_past_services true true false = false) ∧
+      tax_s25_50_past_services true true true = true := by constructor <;> rfl
+theorem tax_s25_50_past_services_rejecting_assignment :
+    tax_s25_50_past_services false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A payment deductible under another provision cannot be deducted under this section.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231. -/
+def tax_s25_50_other_deduction (deductible_elsewhere : Bool) : Bool :=
+  deductible_elsewhere
+theorem tax_s25_50_other_deduction_satisfying_assignment :
+    tax_s25_50_other_deduction true = true := rfl
+theorem tax_s25_50_other_deduction_depends_on_deductible_elsewhere :
+    (tax_s25_50_other_deduction false = false) ∧
+      tax_s25_50_other_deduction true = true := by constructor <;> rfl
+theorem tax_s25_50_other_deduction_rejecting_assignment :
+    tax_s25_50_other_deduction false = false := rfl
+
+/- Reviewed on 2026-12-16. Payments for membership of a trade, business or professional association qualify.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0. -/
+def tax_s25_55_membership (membership trade_business_professional : Bool) : Bool :=
+  (membership && trade_business_professional)
+theorem tax_s25_55_membership_satisfying_assignment :
+    tax_s25_55_membership true true = true := rfl
+theorem tax_s25_55_membership_depends_on_membership :
+    (tax_s25_55_membership false true = false) ∧
+      tax_s25_55_membership true true = true := by constructor <;> rfl
+theorem tax_s25_55_membership_depends_on_trade_business_professional :
+    (tax_s25_55_membership true false = false) ∧
+      tax_s25_55_membership true true = true := by constructor <;> rfl
+theorem tax_s25_55_membership_rejecting_assignment :
+    tax_s25_55_membership false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section 25-55 limit is $42 per association per income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0. -/
+/-- The source amount is expressed in dollars. -/
+def tax_s25_55_limit : Nat := 42
+theorem tax_s25_55_limit_equals_42 : tax_s25_55_limit = 42 := rfl
+
+/- Reviewed on 2026-12-16. A payment deducted under section 8-1 does not count towards, or fall within, the $42 limit.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0. -/
+def tax_s25_55_general_route (deducted_under_8_1 : Bool) : Bool :=
+  deducted_under_8_1
+theorem tax_s25_55_general_route_satisfying_assignment :
+    tax_s25_55_general_route true = true := rfl
+theorem tax_s25_55_general_route_depends_on_deducted_under_8_1 :
+    (tax_s25_55_general_route false = false) ∧
+      tax_s25_55_general_route true = true := by constructor <;> rfl
+theorem tax_s25_55_general_route_rejecting_assignment :
+    tax_s25_55_general_route false = false := rfl
+
+/- Reviewed on 2026-12-16. Expenditure incurred contesting a membership election for one of the listed Commonwealth, State or Territory legislatures qualifies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-60 Parliament election expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683. -/
+def tax_s25_60_election (commonwealth state act_assembly nt_assembly : Bool) : Bool :=
+  (commonwealth || state || act_assembly || nt_assembly)
+theorem tax_s25_60_election_satisfying_assignment :
+    tax_s25_60_election false false false true = true := rfl
+theorem tax_s25_60_election_depends_on_commonwealth :
+    (tax_s25_60_election false false false false = false) ∧
+      tax_s25_60_election true false false false = true := by constructor <;> rfl
+theorem tax_s25_60_election_depends_on_state :
+    (tax_s25_60_election false false false false = false) ∧
+      tax_s25_60_election false true false false = true := by constructor <;> rfl
+theorem tax_s25_60_election_depends_on_act_assembly :
+    (tax_s25_60_election false false false false = false) ∧
+      tax_s25_60_election false false true false = true := by constructor <;> rfl
+theorem tax_s25_60_election_depends_on_nt_assembly :
+    (tax_s25_60_election false false false false = false) ∧
+      tax_s25_60_election false false false true = true := by constructor <;> rfl
+theorem tax_s25_60_election_rejecting_assignment :
+    tax_s25_60_election false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Local governing body election expenses are deducted in the year incurred, subject to the per-election limit.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811. -/
+def tax_s25_65_election (local_body_election expenditure_in_year : Bool) : Bool :=
+  (local_body_election && expenditure_in_year)
+theorem tax_s25_65_election_satisfying_assignment :
+    tax_s25_65_election true true = true := rfl
+theorem tax_s25_65_election_depends_on_local_body_election :
+    (tax_s25_65_election false true = false) ∧
+      tax_s25_65_election true true = true := by constructor <;> rfl
+theorem tax_s25_65_election_depends_on_expenditure_in_year :
+    (tax_s25_65_election true false = false) ∧
+      tax_s25_65_election true true = true := by constructor <;> rfl
+theorem tax_s25_65_election_rejecting_assignment :
+    tax_s25_65_election false false = false := rfl
+
+/- Reviewed on 2026-12-16. The ordinary deduction limit is $1,000 per election.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811. -/
+/-- The source amount is expressed in dollars. -/
+def tax_s25_65_limit : Nat := 1000
+theorem tax_s25_65_limit_equals_1000 : tax_s25_65_limit = 1000 := rfl
+
+/- Reviewed on 2026-12-16. The assessed recoupment is disregarded when applying the limit if the statutory conditions hold. Further deductions belong to the inclusion year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811. -/
+def tax_s25_65_recoupment (received_recoupment included_in_income below_limit_after_disregard : Bool) : Bool :=
+  (received_recoupment && included_in_income && below_limit_after_disregard)
+theorem tax_s25_65_recoupment_satisfying_assignment :
+    tax_s25_65_recoupment true true true = true := rfl
+theorem tax_s25_65_recoupment_depends_on_received_recoupment :
+    (tax_s25_65_recoupment false true true = false) ∧
+      tax_s25_65_recoupment true true true = true := by constructor <;> rfl
+theorem tax_s25_65_recoupment_depends_on_included_in_income :
+    (tax_s25_65_recoupment true false true = false) ∧
+      tax_s25_65_recoupment true true true = true := by constructor <;> rfl
+theorem tax_s25_65_recoupment_depends_on_below_limit_after_disregard :
+    (tax_s25_65_recoupment true true false = false) ∧
+      tax_s25_65_recoupment true true true = true := by constructor <;> rfl
+theorem tax_s25_65_recoupment_rejecting_assignment :
+    tax_s25_65_recoupment false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Entertainment expenses are excluded from sections 25-60 and 25-65 subject to subsection (2).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f. -/
+def tax_s25_70_bar (election_expense entertainment : Bool) : Bool :=
+  (election_expense && entertainment)
+theorem tax_s25_70_bar_satisfying_assignment :
+    tax_s25_70_bar true true = true := rfl
+theorem tax_s25_70_bar_depends_on_election_expense :
+    (tax_s25_70_bar false true = false) ∧
+      tax_s25_70_bar true true = true := by constructor <;> rfl
+theorem tax_s25_70_bar_depends_on_entertainment :
+    (tax_s25_70_bar true false = false) ∧
+      tax_s25_70_bar true true = true := by constructor <;> rfl
+theorem tax_s25_70_bar_rejecting_assignment :
+    tax_s25_70_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. Entertainment available to the public generally is excepted.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f. -/
+def tax_s25_70_public (public_entertainment : Bool) : Bool :=
+  public_entertainment
+theorem tax_s25_70_public_satisfying_assignment :
+    tax_s25_70_public true = true := rfl
+theorem tax_s25_70_public_depends_on_public_entertainment :
+    (tax_s25_70_public false = false) ∧
+      tax_s25_70_public true = true := by constructor <;> rfl
+theorem tax_s25_70_public_rejecting_assignment :
+    tax_s25_70_public false = false := rfl
+
+/- Reviewed on 2026-12-16. Food or drink for oneself is excepted unless a purpose is enabling or facilitating entertainment for someone else.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f. -/
+def tax_s25_70_own_food (own_food_drink facilitating_others : Bool) : Bool :=
+  (own_food_drink && (!facilitating_others))
+theorem tax_s25_70_own_food_satisfying_assignment :
+    tax_s25_70_own_food true false = true := rfl
+theorem tax_s25_70_own_food_depends_on_own_food_drink :
+    (tax_s25_70_own_food false false = false) ∧
+      tax_s25_70_own_food true false = true := by constructor <;> rfl
+theorem tax_s25_70_own_food_depends_on_facilitating_others :
+    (tax_s25_70_own_food true false = true) ∧
+      tax_s25_70_own_food true true = false := by constructor <;> rfl
+theorem tax_s25_70_own_food_rejecting_assignment :
+    tax_s25_70_own_food false false = false := rfl
+
+/- Reviewed on 2026-12-16. Capital expenditure is excluded. The capital nature of the affairs alone does not make the expenditure capital; classify the expenditure itself.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5. -/
+def tax_s25_5_capital (capital_expenditure : Bool) : Bool :=
+  capital_expenditure
+theorem tax_s25_5_capital_satisfying_assignment :
+    tax_s25_5_capital true = true := rfl
+theorem tax_s25_5_capital_depends_on_capital_expenditure :
+    (tax_s25_5_capital false = false) ∧
+      tax_s25_5_capital true = true := by constructor <;> rfl
+theorem tax_s25_5_capital_rejecting_assignment :
+    tax_s25_5_capital false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -1636,5 +2383,437 @@ theorem tax_s26_55_excluded_from_limit_input_assignments_are_distinct : (boolean
 theorem tax_s26_55_excluded_from_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_s26_55_excluded_from_limit_truth_table_true_count : booleanTrueCount tax_s26_55_excluded_from_limit_truth_table = 3 := by decide
 theorem tax_s26_55_excluded_from_limit_truth_table_false_count : booleanFalseCount tax_s26_55_excluded_from_limit_truth_table = 1 := by decide
+
+def tax_s25_15_lease_repair_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payment, failure_to_repair_under_lease, premises_income_use] =>
+        tax_s25_15_lease_repair payment failure_to_repair_under_lease premises_income_use
+    | _ => false)
+theorem tax_s25_15_lease_repair_truth_table_row_count : tax_s25_15_lease_repair_truth_table.length = 8 := by simp [tax_s25_15_lease_repair_truth_table, booleanAssignments_length]
+theorem tax_s25_15_lease_repair_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_15_lease_repair_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_15_lease_repair_truth_table_true_count : booleanTrueCount tax_s25_15_lease_repair_truth_table = 1 := by decide
+theorem tax_s25_15_lease_repair_truth_table_false_count : booleanFalseCount tax_s25_15_lease_repair_truth_table = 7 := by decide
+
+def tax_s25_20_document_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [preparing_registering_stamping, lease_assignment_surrender, solely_income_use] =>
+        tax_s25_20_document preparing_registering_stamping lease_assignment_surrender solely_income_use
+    | _ => false)
+theorem tax_s25_20_document_truth_table_row_count : tax_s25_20_document_truth_table.length = 8 := by simp [tax_s25_20_document_truth_table, booleanAssignments_length]
+theorem tax_s25_20_document_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_20_document_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_20_document_truth_table_true_count : booleanTrueCount tax_s25_20_document_truth_table = 1 := by decide
+theorem tax_s25_20_document_truth_table_false_count : booleanFalseCount tax_s25_20_document_truth_table = 7 := by decide
+
+def tax_s25_20_partial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [document_expense, partly_income_use] =>
+        tax_s25_20_partial document_expense partly_income_use
+    | _ => false)
+theorem tax_s25_20_partial_truth_table_row_count : tax_s25_20_partial_truth_table.length = 4 := by simp [tax_s25_20_partial_truth_table, booleanAssignments_length]
+theorem tax_s25_20_partial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_20_partial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_20_partial_truth_table_true_count : booleanTrueCount tax_s25_20_partial_truth_table = 1 := by decide
+theorem tax_s25_20_partial_truth_table_false_count : booleanFalseCount tax_s25_20_partial_truth_table = 3 := by decide
+
+def tax_s25_25_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [borrowing_expenditure, income_use] =>
+        tax_s25_25_scope borrowing_expenditure income_use
+    | _ => false)
+theorem tax_s25_25_scope_truth_table_row_count : tax_s25_25_scope_truth_table.length = 4 := by simp [tax_s25_25_scope_truth_table, booleanAssignments_length]
+theorem tax_s25_25_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_25_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_25_scope_truth_table_true_count : booleanTrueCount tax_s25_25_scope_truth_table = 1 := by decide
+theorem tax_s25_25_scope_truth_table_false_count : booleanFalseCount tax_s25_25_scope_truth_table = 3 := by decide
+
+def tax_s25_25_sole_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sole_income_use_in_year] =>
+        tax_s25_25_sole sole_income_use_in_year
+    | _ => false)
+theorem tax_s25_25_sole_truth_table_row_count : tax_s25_25_sole_truth_table.length = 2 := by simp [tax_s25_25_sole_truth_table, booleanAssignments_length]
+theorem tax_s25_25_sole_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_25_sole_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_25_sole_truth_table_true_count : booleanTrueCount tax_s25_25_sole_truth_table = 1 := by decide
+theorem tax_s25_25_sole_truth_table_false_count : booleanFalseCount tax_s25_25_sole_truth_table = 1 := by decide
+
+def tax_s25_25_partial_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [partial_income_use_in_year] =>
+        tax_s25_25_partial partial_income_use_in_year
+    | _ => false)
+theorem tax_s25_25_partial_truth_table_row_count : tax_s25_25_partial_truth_table.length = 2 := by simp [tax_s25_25_partial_truth_table, booleanAssignments_length]
+theorem tax_s25_25_partial_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_25_partial_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_25_partial_truth_table_true_count : booleanTrueCount tax_s25_25_partial_truth_table = 1 := by decide
+theorem tax_s25_25_partial_truth_table_false_count : booleanFalseCount tax_s25_25_partial_truth_table = 1 := by decide
+
+def tax_s25_25_immediate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [incurred_in_year, income_use, aggregate_at_most_100] =>
+        tax_s25_25_immediate incurred_in_year income_use aggregate_at_most_100
+    | _ => false)
+theorem tax_s25_25_immediate_truth_table_row_count : tax_s25_25_immediate_truth_table.length = 8 := by simp [tax_s25_25_immediate_truth_table, booleanAssignments_length]
+theorem tax_s25_25_immediate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_25_immediate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_25_immediate_truth_table_true_count : booleanTrueCount tax_s25_25_immediate_truth_table = 1 := by decide
+theorem tax_s25_25_immediate_truth_table_false_count : booleanFalseCount tax_s25_25_immediate_truth_table = 7 := by decide
+
+def tax_s25_30_borrowed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [mortgage_discharge, security_for_borrowing, solely_income_use] =>
+        tax_s25_30_borrowed mortgage_discharge security_for_borrowing solely_income_use
+    | _ => false)
+theorem tax_s25_30_borrowed_truth_table_row_count : tax_s25_30_borrowed_truth_table.length = 8 := by simp [tax_s25_30_borrowed_truth_table, booleanAssignments_length]
+theorem tax_s25_30_borrowed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_30_borrowed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_30_borrowed_truth_table_true_count : booleanTrueCount tax_s25_30_borrowed_truth_table = 1 := by decide
+theorem tax_s25_30_borrowed_truth_table_false_count : booleanFalseCount tax_s25_30_borrowed_truth_table = 7 := by decide
+
+def tax_s25_30_property_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [mortgage_discharge, security_for_purchase, solely_income_use] =>
+        tax_s25_30_property mortgage_discharge security_for_purchase solely_income_use
+    | _ => false)
+theorem tax_s25_30_property_truth_table_row_count : tax_s25_30_property_truth_table.length = 8 := by simp [tax_s25_30_property_truth_table, booleanAssignments_length]
+theorem tax_s25_30_property_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_30_property_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_30_property_truth_table_true_count : booleanTrueCount tax_s25_30_property_truth_table = 1 := by decide
+theorem tax_s25_30_property_truth_table_false_count : booleanFalseCount tax_s25_30_property_truth_table = 7 := by decide
+
+def tax_s25_30_partial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mortgage_discharge, partly_income_use] =>
+        tax_s25_30_partial mortgage_discharge partly_income_use
+    | _ => false)
+theorem tax_s25_30_partial_truth_table_row_count : tax_s25_30_partial_truth_table.length = 4 := by simp [tax_s25_30_partial_truth_table, booleanAssignments_length]
+theorem tax_s25_30_partial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_30_partial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_30_partial_truth_table_true_count : booleanTrueCount tax_s25_30_partial_truth_table = 1 := by decide
+theorem tax_s25_30_partial_truth_table_false_count : booleanFalseCount tax_s25_30_partial_truth_table = 3 := by decide
+
+def tax_s25_30_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [principal_payment, interest_payment] =>
+        tax_s25_30_excluded principal_payment interest_payment
+    | _ => false)
+theorem tax_s25_30_excluded_truth_table_row_count : tax_s25_30_excluded_truth_table.length = 4 := by simp [tax_s25_30_excluded_truth_table, booleanAssignments_length]
+theorem tax_s25_30_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_30_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_30_excluded_truth_table_true_count : booleanTrueCount tax_s25_30_excluded_truth_table = 3 := by decide
+theorem tax_s25_30_excluded_truth_table_false_count : booleanFalseCount tax_s25_30_excluded_truth_table = 1 := by decide
+
+def tax_s25_35_ordinary_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written_off_in_year, assessable_included, money_lent, ordinary_lending_business] =>
+        tax_s25_35_ordinary written_off_in_year assessable_included money_lent ordinary_lending_business
+    | _ => false)
+theorem tax_s25_35_ordinary_truth_table_row_count : tax_s25_35_ordinary_truth_table.length = 16 := by simp [tax_s25_35_ordinary_truth_table, booleanAssignments_length]
+theorem tax_s25_35_ordinary_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_s25_35_ordinary_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_s25_35_ordinary_truth_table_true_count : booleanTrueCount tax_s25_35_ordinary_truth_table = 5 := by decide
+theorem tax_s25_35_ordinary_truth_table_false_count : booleanFalseCount tax_s25_35_ordinary_truth_table = 11 := by decide
+
+def tax_s25_35_bought_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written_off_in_year, bought_in_lending_business] =>
+        tax_s25_35_bought written_off_in_year bought_in_lending_business
+    | _ => false)
+theorem tax_s25_35_bought_truth_table_row_count : tax_s25_35_bought_truth_table.length = 4 := by simp [tax_s25_35_bought_truth_table, booleanAssignments_length]
+theorem tax_s25_35_bought_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_35_bought_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_35_bought_truth_table_true_count : booleanTrueCount tax_s25_35_bought_truth_table = 1 := by decide
+theorem tax_s25_35_bought_truth_table_false_count : booleanFalseCount tax_s25_35_bought_truth_table = 3 := by decide
+
+def tax_s25_35_part_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [part_written_off_in_year, bought_in_lending_business] =>
+        tax_s25_35_part part_written_off_in_year bought_in_lending_business
+    | _ => false)
+theorem tax_s25_35_part_truth_table_row_count : tax_s25_35_part_truth_table.length = 4 := by simp [tax_s25_35_part_truth_table, booleanAssignments_length]
+theorem tax_s25_35_part_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_35_part_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_35_part_truth_table_true_count : booleanTrueCount tax_s25_35_part_truth_table = 1 := by decide
+theorem tax_s25_35_part_truth_table_false_count : booleanFalseCount tax_s25_35_part_truth_table = 3 := by decide
+
+def tax_s25_35_luxury_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relates_to_luxury_lease, division_242_applies] =>
+        tax_s25_35_luxury_cap relates_to_luxury_lease division_242_applies
+    | _ => false)
+theorem tax_s25_35_luxury_cap_truth_table_row_count : tax_s25_35_luxury_cap_truth_table.length = 4 := by simp [tax_s25_35_luxury_cap_truth_table, booleanAssignments_length]
+theorem tax_s25_35_luxury_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_35_luxury_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_35_luxury_cap_truth_table_true_count : booleanTrueCount tax_s25_35_luxury_cap_truth_table = 1 := by decide
+theorem tax_s25_35_luxury_cap_truth_table_false_count : booleanFalseCount tax_s25_35_luxury_cap_truth_table = 3 := by decide
+
+def tax_s25_40_plan_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [loss_from_plan, profit_included_15_15] =>
+        tax_s25_40_plan loss_from_plan profit_included_15_15
+    | _ => false)
+theorem tax_s25_40_plan_truth_table_row_count : tax_s25_40_plan_truth_table.length = 4 := by simp [tax_s25_40_plan_truth_table, booleanAssignments_length]
+theorem tax_s25_40_plan_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_40_plan_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_40_plan_truth_table_true_count : booleanTrueCount tax_s25_40_plan_truth_table = 1 := by decide
+theorem tax_s25_40_plan_truth_table_false_count : booleanFalseCount tax_s25_40_plan_truth_table = 3 := by decide
+
+def tax_s25_40_sale_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sale_of_property, acquired_on_or_after_1985_09_20] =>
+        tax_s25_40_sale_bar sale_of_property acquired_on_or_after_1985_09_20
+    | _ => false)
+theorem tax_s25_40_sale_bar_truth_table_row_count : tax_s25_40_sale_bar_truth_table.length = 4 := by simp [tax_s25_40_sale_bar_truth_table, booleanAssignments_length]
+theorem tax_s25_40_sale_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_40_sale_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_40_sale_bar_truth_table_true_count : booleanTrueCount tax_s25_40_sale_bar_truth_table = 1 := by decide
+theorem tax_s25_40_sale_bar_truth_table_false_count : booleanFalseCount tax_s25_40_sale_bar_truth_table = 3 := by decide
+
+def tax_s25_40_property_condition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [property_loss, timely_notice, commissioner_satisfied] =>
+        tax_s25_40_property_condition property_loss timely_notice commissioner_satisfied
+    | _ => false)
+theorem tax_s25_40_property_condition_truth_table_row_count : tax_s25_40_property_condition_truth_table.length = 8 := by simp [tax_s25_40_property_condition_truth_table, booleanAssignments_length]
+theorem tax_s25_40_property_condition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_40_property_condition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_40_property_condition_truth_table_true_count : booleanTrueCount tax_s25_40_property_condition_truth_table = 3 := by decide
+theorem tax_s25_40_property_condition_truth_table_false_count : booleanFalseCount tax_s25_40_property_condition_truth_table = 5 := by decide
+
+def tax_s25_40_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notice_by_return_lodgment, correct_return] =>
+        tax_s25_40_notice notice_by_return_lodgment correct_return
+    | _ => false)
+theorem tax_s25_40_notice_truth_table_row_count : tax_s25_40_notice_truth_table.length = 4 := by simp [tax_s25_40_notice_truth_table, booleanAssignments_length]
+theorem tax_s25_40_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_40_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_40_notice_truth_table_true_count : booleanTrueCount tax_s25_40_notice_truth_table = 1 := by decide
+theorem tax_s25_40_notice_truth_table_false_count : booleanFalseCount tax_s25_40_notice_truth_table = 3 := by decide
+
+def tax_s25_5_purpose_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [tax_affairs, commonwealth_tax_obligation, gst_penalty, bank_levy, specified_valuation, globe_affairs, globe_obligation, news_charge_affairs, news_charge_obligation] =>
+        tax_s25_5_purpose tax_affairs commonwealth_tax_obligation gst_penalty bank_levy specified_valuation globe_affairs globe_obligation news_charge_affairs news_charge_obligation
+    | _ => false)
+theorem tax_s25_5_purpose_truth_table_row_count : tax_s25_5_purpose_truth_table.length = 512 := by simp [tax_s25_5_purpose_truth_table, booleanAssignments_length]
+theorem tax_s25_5_purpose_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem tax_s25_5_purpose_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem tax_s25_5_purpose_truth_table_true_count : booleanTrueCount tax_s25_5_purpose_truth_table = 511 := by decide
+theorem tax_s25_5_purpose_truth_table_false_count : booleanFalseCount tax_s25_5_purpose_truth_table = 1 := by decide
+
+def tax_s25_5_excluded_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [tax, withheld_or_payable, borrowing_to_pay, offence_matter, advice_fee, recognised_adviser] =>
+        tax_s25_5_excluded tax withheld_or_payable borrowing_to_pay offence_matter advice_fee recognised_adviser
+    | _ => false)
+theorem tax_s25_5_excluded_truth_table_row_count : tax_s25_5_excluded_truth_table.length = 64 := by simp [tax_s25_5_excluded_truth_table, booleanAssignments_length]
+theorem tax_s25_5_excluded_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_s25_5_excluded_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_s25_5_excluded_truth_table_true_count : booleanTrueCount tax_s25_5_excluded_truth_table = 61 := by decide
+theorem tax_s25_5_excluded_truth_table_false_count : booleanFalseCount tax_s25_5_excluded_truth_table = 3 := by decide
+
+def tax_s25_5_other_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [express_other_than_8_1_limit] =>
+        tax_s25_5_other_limit express_other_than_8_1_limit
+    | _ => false)
+theorem tax_s25_5_other_limit_truth_table_row_count : tax_s25_5_other_limit_truth_table.length = 2 := by simp [tax_s25_5_other_limit_truth_table, booleanAssignments_length]
+theorem tax_s25_5_other_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_5_other_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_5_other_limit_truth_table_true_count : booleanTrueCount tax_s25_5_other_limit_truth_table = 1 := by decide
+theorem tax_s25_5_other_limit_truth_table_false_count : booleanFalseCount tax_s25_5_other_limit_truth_table = 1 := by decide
+
+def tax_s25_5_property_use_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tax_affairs_use, other_entity_tax_obligation_use, express_override] =>
+        tax_s25_5_property_use tax_affairs_use other_entity_tax_obligation_use express_override
+    | _ => false)
+theorem tax_s25_5_property_use_truth_table_row_count : tax_s25_5_property_use_truth_table.length = 8 := by simp [tax_s25_5_property_use_truth_table, booleanAssignments_length]
+theorem tax_s25_5_property_use_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_5_property_use_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_5_property_use_truth_table_true_count : booleanTrueCount tax_s25_5_property_use_truth_table = 3 := by decide
+theorem tax_s25_5_property_use_truth_table_false_count : booleanFalseCount tax_s25_5_property_use_truth_table = 5 := by decide
+
+def tax_s25_5_trustee_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [after_death, trustee_incurred, deceased_could_deduct, death_income_year] =>
+        tax_s25_5_trustee after_death trustee_incurred deceased_could_deduct death_income_year
+    | _ => false)
+theorem tax_s25_5_trustee_truth_table_row_count : tax_s25_5_trustee_truth_table.length = 16 := by simp [tax_s25_5_trustee_truth_table, booleanAssignments_length]
+theorem tax_s25_5_trustee_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_s25_5_trustee_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_s25_5_trustee_truth_table_true_count : booleanTrueCount tax_s25_5_trustee_truth_table = 1 := by decide
+theorem tax_s25_5_trustee_truth_table_false_count : booleanFalseCount tax_s25_5_trustee_truth_table = 15 := by decide
+
+def tax_s25_50_recipient_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [pension_gratuity_retiring, employee, former_employee, dependant] =>
+        tax_s25_50_recipient pension_gratuity_retiring employee former_employee dependant
+    | _ => false)
+theorem tax_s25_50_recipient_truth_table_row_count : tax_s25_50_recipient_truth_table.length = 16 := by simp [tax_s25_50_recipient_truth_table, booleanAssignments_length]
+theorem tax_s25_50_recipient_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_s25_50_recipient_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_s25_50_recipient_truth_table_true_count : booleanTrueCount tax_s25_50_recipient_truth_table = 7 := by decide
+theorem tax_s25_50_recipient_truth_table_false_count : booleanFalseCount tax_s25_50_recipient_truth_table = 9 := by decide
+
+def tax_s25_50_past_services_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [good_faith, past_services, income_producing_business] =>
+        tax_s25_50_past_services good_faith past_services income_producing_business
+    | _ => false)
+theorem tax_s25_50_past_services_truth_table_row_count : tax_s25_50_past_services_truth_table.length = 8 := by simp [tax_s25_50_past_services_truth_table, booleanAssignments_length]
+theorem tax_s25_50_past_services_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_50_past_services_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_50_past_services_truth_table_true_count : booleanTrueCount tax_s25_50_past_services_truth_table = 1 := by decide
+theorem tax_s25_50_past_services_truth_table_false_count : booleanFalseCount tax_s25_50_past_services_truth_table = 7 := by decide
+
+def tax_s25_50_other_deduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [deductible_elsewhere] =>
+        tax_s25_50_other_deduction deductible_elsewhere
+    | _ => false)
+theorem tax_s25_50_other_deduction_truth_table_row_count : tax_s25_50_other_deduction_truth_table.length = 2 := by simp [tax_s25_50_other_deduction_truth_table, booleanAssignments_length]
+theorem tax_s25_50_other_deduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_50_other_deduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_50_other_deduction_truth_table_true_count : booleanTrueCount tax_s25_50_other_deduction_truth_table = 1 := by decide
+theorem tax_s25_50_other_deduction_truth_table_false_count : booleanFalseCount tax_s25_50_other_deduction_truth_table = 1 := by decide
+
+def tax_s25_55_membership_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [membership, trade_business_professional] =>
+        tax_s25_55_membership membership trade_business_professional
+    | _ => false)
+theorem tax_s25_55_membership_truth_table_row_count : tax_s25_55_membership_truth_table.length = 4 := by simp [tax_s25_55_membership_truth_table, booleanAssignments_length]
+theorem tax_s25_55_membership_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_55_membership_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_55_membership_truth_table_true_count : booleanTrueCount tax_s25_55_membership_truth_table = 1 := by decide
+theorem tax_s25_55_membership_truth_table_false_count : booleanFalseCount tax_s25_55_membership_truth_table = 3 := by decide
+
+def tax_s25_55_general_route_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [deducted_under_8_1] =>
+        tax_s25_55_general_route deducted_under_8_1
+    | _ => false)
+theorem tax_s25_55_general_route_truth_table_row_count : tax_s25_55_general_route_truth_table.length = 2 := by simp [tax_s25_55_general_route_truth_table, booleanAssignments_length]
+theorem tax_s25_55_general_route_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_55_general_route_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_55_general_route_truth_table_true_count : booleanTrueCount tax_s25_55_general_route_truth_table = 1 := by decide
+theorem tax_s25_55_general_route_truth_table_false_count : booleanFalseCount tax_s25_55_general_route_truth_table = 1 := by decide
+
+def tax_s25_60_election_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealth, state, act_assembly, nt_assembly] =>
+        tax_s25_60_election commonwealth state act_assembly nt_assembly
+    | _ => false)
+theorem tax_s25_60_election_truth_table_row_count : tax_s25_60_election_truth_table.length = 16 := by simp [tax_s25_60_election_truth_table, booleanAssignments_length]
+theorem tax_s25_60_election_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_s25_60_election_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_s25_60_election_truth_table_true_count : booleanTrueCount tax_s25_60_election_truth_table = 15 := by decide
+theorem tax_s25_60_election_truth_table_false_count : booleanFalseCount tax_s25_60_election_truth_table = 1 := by decide
+
+def tax_s25_65_election_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [local_body_election, expenditure_in_year] =>
+        tax_s25_65_election local_body_election expenditure_in_year
+    | _ => false)
+theorem tax_s25_65_election_truth_table_row_count : tax_s25_65_election_truth_table.length = 4 := by simp [tax_s25_65_election_truth_table, booleanAssignments_length]
+theorem tax_s25_65_election_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_65_election_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_65_election_truth_table_true_count : booleanTrueCount tax_s25_65_election_truth_table = 1 := by decide
+theorem tax_s25_65_election_truth_table_false_count : booleanFalseCount tax_s25_65_election_truth_table = 3 := by decide
+
+def tax_s25_65_recoupment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [received_recoupment, included_in_income, below_limit_after_disregard] =>
+        tax_s25_65_recoupment received_recoupment included_in_income below_limit_after_disregard
+    | _ => false)
+theorem tax_s25_65_recoupment_truth_table_row_count : tax_s25_65_recoupment_truth_table.length = 8 := by simp [tax_s25_65_recoupment_truth_table, booleanAssignments_length]
+theorem tax_s25_65_recoupment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_s25_65_recoupment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_s25_65_recoupment_truth_table_true_count : booleanTrueCount tax_s25_65_recoupment_truth_table = 1 := by decide
+theorem tax_s25_65_recoupment_truth_table_false_count : booleanFalseCount tax_s25_65_recoupment_truth_table = 7 := by decide
+
+def tax_s25_70_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [election_expense, entertainment] =>
+        tax_s25_70_bar election_expense entertainment
+    | _ => false)
+theorem tax_s25_70_bar_truth_table_row_count : tax_s25_70_bar_truth_table.length = 4 := by simp [tax_s25_70_bar_truth_table, booleanAssignments_length]
+theorem tax_s25_70_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_70_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_70_bar_truth_table_true_count : booleanTrueCount tax_s25_70_bar_truth_table = 1 := by decide
+theorem tax_s25_70_bar_truth_table_false_count : booleanFalseCount tax_s25_70_bar_truth_table = 3 := by decide
+
+def tax_s25_70_public_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [public_entertainment] =>
+        tax_s25_70_public public_entertainment
+    | _ => false)
+theorem tax_s25_70_public_truth_table_row_count : tax_s25_70_public_truth_table.length = 2 := by simp [tax_s25_70_public_truth_table, booleanAssignments_length]
+theorem tax_s25_70_public_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_70_public_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_70_public_truth_table_true_count : booleanTrueCount tax_s25_70_public_truth_table = 1 := by decide
+theorem tax_s25_70_public_truth_table_false_count : booleanFalseCount tax_s25_70_public_truth_table = 1 := by decide
+
+def tax_s25_70_own_food_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [own_food_drink, facilitating_others] =>
+        tax_s25_70_own_food own_food_drink facilitating_others
+    | _ => false)
+theorem tax_s25_70_own_food_truth_table_row_count : tax_s25_70_own_food_truth_table.length = 4 := by simp [tax_s25_70_own_food_truth_table, booleanAssignments_length]
+theorem tax_s25_70_own_food_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_s25_70_own_food_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_s25_70_own_food_truth_table_true_count : booleanTrueCount tax_s25_70_own_food_truth_table = 1 := by decide
+theorem tax_s25_70_own_food_truth_table_false_count : booleanFalseCount tax_s25_70_own_food_truth_table = 3 := by decide
+
+def tax_s25_5_capital_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [capital_expenditure] =>
+        tax_s25_5_capital capital_expenditure
+    | _ => false)
+theorem tax_s25_5_capital_truth_table_row_count : tax_s25_5_capital_truth_table.length = 2 := by simp [tax_s25_5_capital_truth_table, booleanAssignments_length]
+theorem tax_s25_5_capital_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_s25_5_capital_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_s25_5_capital_truth_table_true_count : booleanTrueCount tax_s25_5_capital_truth_table = 1 := by decide
+theorem tax_s25_5_capital_truth_table_false_count : booleanFalseCount tax_s25_5_capital_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

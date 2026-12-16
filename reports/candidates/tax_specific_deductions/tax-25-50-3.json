@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:41.263471+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-50",
+  "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances",
+  "extractor_version": 5,
+  "provision_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+  "focus": "3",
+  "focus_span": {
+    "start": 507,
+    "end": 617,
+    "sha256": "2d38c3069e034aa1bab5380bc2da117864bf991c05f2120e73bffbbfc8183401"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a pension payment excluded because it is deductible elsewhere?",
+  "usage": {
+    "elapsed_ms": 1733.05,
+    "prompt_tokens": 305,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 130520393
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1733.05,
+        "prompt_tokens": 305,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 130520393
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pension_payment_excluded",
+    "meaning": "true means the pension payment is excluded from deduction because it is deductible elsewhere under another provision of the Act",
+    "inputs": [
+      "can_deduct_elsewhere"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "can_deduct_elsewhere",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific provisions of the Act that may allow deduction elsewhere",
+      "does not model the conditions under which a payment qualifies as a pension, gratuity, or retiring allowance",
+      "does not model the interaction with other sections of the Act"
+    ]
+  },
+  "formula": {
+    "var": "can_deduct_elsewhere"
+  },
+  "evidence_span": {
+    "start": 507,
+    "end": 617,
+    "sha256": "2d38c3069e034aa1bab5380bc2da117864bf991c05f2120e73bffbbfc8183401"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

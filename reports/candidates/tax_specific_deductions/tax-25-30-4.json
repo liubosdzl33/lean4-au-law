@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:17.229985+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-30",
+  "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage",
+  "extractor_version": 5,
+  "provision_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+  "focus": "4",
+  "focus_span": {
+    "start": 906,
+    "end": 981,
+    "sha256": "05c2504c7749385d99c65fa18db76a363562d1283ab0dc5aabd509b59d9cd98d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Are principal or interest payments deductible under this section?",
+  "usage": {
+    "elapsed_ms": 1904.22,
+    "prompt_tokens": 290,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 128821999
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1904.22,
+        "prompt_tokens": 290,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 128821999
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_deduct_principal_or_interest",
+    "meaning": "true means the payment of principal or interest is deductible under this section",
+    "inputs": [
+      "payment_type",
+      "section_applicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_type",
+          "value": false
+        },
+        {
+          "input": "section_applicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the payment (e.g., whether it is a loan repayment or a penalty)",
+      "does not model the context of the payment (e.g., whether it is for a residential or commercial property)",
+      "does not model the timing or frequency of the payment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "payment_type"
+        }
+      },
+      {
+        "var": "section_applicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 906,
+    "end": 981,
+    "sha256": "05c2504c7749385d99c65fa18db76a363562d1283ab0dc5aabd509b59d9cd98d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

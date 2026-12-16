@@ -1,0 +1,89 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-65",
+  "provision_key": "v3:be012d12ff44ab52c3689ca8c4ffa07f4168abca78afc2b03302c01394d25815",
+  "provision_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-65": {
+      "start": 0,
+      "end": 2297,
+      "sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811"
+    },
+    "25-65(1)": {
+      "start": 43,
+      "end": 276,
+      "sha256": "dbb66019c1cb8ff1df55d3f5170ebc3c28387fb0e4fbc1acddaecd9430e36c04"
+    },
+    "25-65(2)": {
+      "start": 277,
+      "end": 2297,
+      "sha256": "06c45ea685b585146d07d3749aff5104e0db05f8dc4c1125ff7ca564635a004a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_65_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "local_body_election",
+        "expenditure_in_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "local_body_election"
+          },
+          {
+            "var": "expenditure_in_year"
+          }
+        ]
+      },
+      "review_note": "Local governing body election expenses are deducted in the year incurred, subject to the per-election limit.",
+      "passage_ids": [
+        "25-65(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_65_limit",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 1000,
+      "unit": "dollars",
+      "review_note": "The ordinary deduction limit is $1,000 per election.",
+      "passage_ids": [
+        "25-65(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_65_recoupment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "received_recoupment",
+        "included_in_income",
+        "below_limit_after_disregard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_recoupment"
+          },
+          {
+            "var": "included_in_income"
+          },
+          {
+            "var": "below_limit_after_disregard"
+          }
+        ]
+      },
+      "review_note": "The assessed recoupment is disregarded when applying the limit if the statutory conditions hold. Further deductions belong to the inclusion year.",
+      "passage_ids": [
+        "25-65(2)"
+      ]
+    }
+  ]
+}

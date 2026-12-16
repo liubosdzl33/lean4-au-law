@@ -1,0 +1,78 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-20",
+  "provision_key": "v3:95752afede0c760df7e9dc0a8694f5593d52085f5b152e19d38fdc3c4b076807",
+  "provision_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-20": {
+      "start": 0,
+      "end": 533,
+      "sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885"
+    },
+    "25-20(1)": {
+      "start": 32,
+      "end": 332,
+      "sha256": "80c03b3b19fa1b484116c9b5de38b3c65775b71949c9c7edd24cbd97bc58187b"
+    },
+    "25-20(2)": {
+      "start": 333,
+      "end": 533,
+      "sha256": "a707a135461da9941667ca2b072dab1515627c9fccc23353ad5f9a04e0536d16"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_20_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "preparing_registering_stamping",
+        "lease_assignment_surrender",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preparing_registering_stamping"
+          },
+          {
+            "var": "lease_assignment_surrender"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "review_note": "Lease, assignment or surrender document expenses qualify to the extent of solely income-producing use.",
+      "passage_ids": [
+        "25-20(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_20_partial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "document_expense",
+        "partly_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "document_expense"
+          },
+          {
+            "var": "partly_income_use"
+          }
+        ]
+      },
+      "review_note": "For partly income-producing use, deduct expenditure to the extent of that use.",
+      "passage_ids": [
+        "25-20(2)"
+      ]
+    }
+  ]
+}

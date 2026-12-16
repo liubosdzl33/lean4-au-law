@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:56.899119+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-70",
+  "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment",
+  "extractor_version": 5,
+  "provision_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+  "focus": "2",
+  "focus_span": {
+    "start": 214,
+    "end": 574,
+    "sha256": "55b5f0edd54753f3a42223030a72655d13f03115bce76a5fc5fc31eeba4fd257"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the entertainment exclusion not apply?",
+  "usage": {
+    "elapsed_ms": 2424.5,
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 244,
+    "load_duration_ns": 127924035
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2508.59,
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 129826187
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2424.5,
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 127924035
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "entertainment_exclusion_does_not_apply",
+    "meaning": "true means the entertainment exclusion does not apply when the expenditure is not for entertainment available to the public generally, and the food or drink is not provided to oneself without a purpose of enabling or facilitating entertainment to someone else",
+    "inputs": [
+      "entertainment_available_to_public",
+      "food_or_drink_to_self",
+      "purpose_of_enabling_entertainment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entertainment_available_to_public",
+          "value": false
+        },
+        {
+          "input": "food_or_drink_to_self",
+          "value": true
+        },
+        {
+          "input": "purpose_of_enabling_entertainment",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the legal context of 'concluded that you have a purpose'",
+      "does not model the full scope of 'entertainment that is available to the public generally'",
+      "does not model the intent behind the provision of food or drink"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "entertainment_available_to_public"
+        }
+      },
+      {
+        "var": "food_or_drink_to_self"
+      },
+      {
+        "not": {
+          "var": "purpose_of_enabling_entertainment"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 405,
+    "end": 574,
+    "sha256": "603c4824a5742dc4727dfc86015d075e3b2fc40c4ee64b8ba06edc5f16b25ae4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

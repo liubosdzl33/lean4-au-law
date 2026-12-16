@@ -1,0 +1,481 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-15.json",
+      "candidate_sha256": "d69d373fb822071b726d7f5c3b398850d3b35c6c51b32dcb13524b8152e2d2e4",
+      "reviewed_rules": {
+        "tax_s25_15_lease_repair": "db7fe8965c9d6ef749a41d4d5b406723ee88965d140406eda73267121881aefa"
+      },
+      "reference_formula": {
+        "var": "tax_s25_15_lease_repair"
+      },
+      "reference_variables": [
+        "tax_s25_15_lease_repair"
+      ],
+      "findings": "The draft matches the income-use gate when the payment and lease failure are established.",
+      "assumptions": "The payment is for failure to comply with a lease repair obligation.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "premises_used_for_assessable_income": false
+          },
+          "reviewed_inputs": {
+            "payment": true,
+            "failure_to_repair_under_lease": true,
+            "premises_income_use": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "premises_used_for_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "payment": true,
+            "failure_to_repair_under_lease": true,
+            "premises_income_use": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-20-2.json",
+      "candidate_sha256": "1b045bf322ec958b0435839dc1c05019dad9d8131ae2d8beb3dfe930de1ae2cf",
+      "reviewed_rules": {
+        "tax_s25_20_partial": "0010a3326c1b15c16642f3b6310cf669b34bcbf71fb2ba88913d105eaec8bbc7"
+      },
+      "reference_formula": {
+        "var": "tax_s25_20_partial"
+      },
+      "reference_variables": [
+        "tax_s25_20_partial"
+      ],
+      "findings": "The draft matches the partial-use gate but does not calculate the allocation.",
+      "assumptions": "The expense is for a qualifying lease document.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "lease_document_expenses": true,
+            "property_used_partly_for_qualifying_purpose": false
+          },
+          "reviewed_inputs": {
+            "document_expense": true,
+            "partly_income_use": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "lease_document_expenses": true,
+            "property_used_partly_for_qualifying_purpose": true
+          },
+          "reviewed_inputs": {
+            "document_expense": true,
+            "partly_income_use": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-30-4.json",
+      "candidate_sha256": "41ee3b90369aad499584afa0b74ef0b41adc2e19186f0025292eb77acedcfdc7",
+      "reviewed_rules": {
+        "tax_s25_30_excluded": "866fe48942b80727b7f50a6d7abaca3af651080852b9852e577d7d5cfd7bb182"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "tax_s25_30_excluded"
+        }
+      },
+      "reference_variables": [
+        "tax_s25_30_excluded"
+      ],
+      "findings": "The draft rejects principal or interest when its payment-type flag is true.",
+      "assumptions": "Payment type denotes principal or interest; the reference is absence of the section 25-30(4) bar only.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "payment_type": false,
+            "section_applicable": true
+          },
+          "reviewed_inputs": {
+            "principal_payment": false,
+            "interest_payment": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "payment_type": true,
+            "section_applicable": true
+          },
+          "reviewed_inputs": {
+            "principal_payment": true,
+            "interest_payment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-40-3.json",
+      "candidate_sha256": "4ecea23aec3cf2df2eaba79b543c324ff0b85014289b00bbdbdbbf1732782f94",
+      "reviewed_rules": {
+        "tax_s25_40_property_condition": "d15c17f33c455545ddd65a397c879657a836e3b0f32f8adc82057bfd31eac52f"
+      },
+      "reference_formula": {
+        "var": "tax_s25_40_property_condition"
+      },
+      "reference_variables": [
+        "tax_s25_40_property_condition"
+      ],
+      "findings": "The draft accepts an untimely notice, although subsection (4) specifies the deadline.",
+      "assumptions": "This is a property loss with a qualifying profit-making purpose. A notice may be late.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "purpose_profit_making": true,
+            "commissioner_satisfied": false
+          },
+          "reviewed_inputs": {
+            "property_loss": true,
+            "timely_notice": true,
+            "commissioner_satisfied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "purpose_profit_making": true,
+            "commissioner_satisfied": false
+          },
+          "reviewed_inputs": {
+            "property_loss": true,
+            "timely_notice": false,
+            "commissioner_satisfied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "purpose_profit_making": true,
+            "commissioner_satisfied": true
+          },
+          "reviewed_inputs": {
+            "property_loss": true,
+            "timely_notice": false,
+            "commissioner_satisfied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "purpose_profit_making": true,
+            "commissioner_satisfied": false
+          },
+          "reviewed_inputs": {
+            "property_loss": true,
+            "timely_notice": false,
+            "commissioner_satisfied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-50-3.json",
+      "candidate_sha256": "d77dfa7c3cf6879e968c9580d9876adaef6575a846569ddc92b1cca7ed65ffdb",
+      "reviewed_rules": {
+        "tax_s25_50_other_deduction": "3c75d99d77db3e52b185e21cdfb482683add8df35d4273a686f4e0bbc0f06ba6"
+      },
+      "reference_formula": {
+        "var": "tax_s25_50_other_deduction"
+      },
+      "reference_variables": [
+        "tax_s25_50_other_deduction"
+      ],
+      "findings": "The draft matches the other-deduction exclusion.",
+      "assumptions": "The payment otherwise meets the pension provision.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "can_deduct_elsewhere": false
+          },
+          "reviewed_inputs": {
+            "deductible_elsewhere": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "can_deduct_elsewhere": true
+          },
+          "reviewed_inputs": {
+            "deductible_elsewhere": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-55-3.json",
+      "candidate_sha256": "5417ce17060cd5fa8f6988cced21468fcfcd8820b9a83259d3e0b94203d0c324",
+      "reviewed_rules": {
+        "tax_s25_55_general_route": "aa916f59b59efed6b0ef440911ad35cf2bdbf4fb9706be9a9d84d062596bbb92"
+      },
+      "reference_formula": {
+        "var": "tax_s25_55_general_route"
+      },
+      "reference_variables": [
+        "tax_s25_55_general_route"
+      ],
+      "findings": "The draft matches the general-deduction route.",
+      "assumptions": "The payment is for qualifying association membership.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "deduction_made_under_8_1": false
+          },
+          "reviewed_inputs": {
+            "deducted_under_8_1": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "deduction_made_under_8_1": true
+          },
+          "reviewed_inputs": {
+            "deducted_under_8_1": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions/tax-25-70-2.json",
+      "candidate_sha256": "fc7662f12b2a3cc0d91c2d971346370ffd0a2f9401883c144c6a1c37322fa5f2",
+      "reviewed_rules": {
+        "tax_s25_70_public": "b4d3d2b6fd1be95ed4c2df7bff2ab2b3b63a9fdfd59b233e2a69a92ecb20300a",
+        "tax_s25_70_own_food": "6e590f2a497efa684c0577079856cf0ceec64d1fd45eebd00af352d7d6b87677"
+      },
+      "reference_formula": {
+        "or": [
+          {
+            "var": "tax_s25_70_public"
+          },
+          {
+            "var": "tax_s25_70_own_food"
+          }
+        ]
+      },
+      "reference_variables": [
+        "tax_s25_70_public",
+        "tax_s25_70_own_food"
+      ],
+      "findings": "The draft negates public entertainment, which is an exception to the restriction.",
+      "assumptions": "The expense is otherwise subject to the election entertainment restriction.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "entertainment_available_to_public": true,
+            "food_or_drink_to_self": false,
+            "purpose_of_enabling_entertainment": false
+          },
+          "reviewed_inputs": {
+            "public_entertainment": true,
+            "own_food_drink": false,
+            "facilitating_others": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "entertainment_available_to_public": false,
+            "food_or_drink_to_self": true,
+            "purpose_of_enabling_entertainment": false
+          },
+          "reviewed_inputs": {
+            "public_entertainment": false,
+            "own_food_drink": true,
+            "facilitating_others": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "entertainment_available_to_public": false,
+            "food_or_drink_to_self": true,
+            "purpose_of_enabling_entertainment": true
+          },
+          "reviewed_inputs": {
+            "public_entertainment": false,
+            "own_food_drink": true,
+            "facilitating_others": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "entertainment_available_to_public": false,
+            "food_or_drink_to_self": false,
+            "purpose_of_enabling_entertainment": false
+          },
+          "reviewed_inputs": {
+            "public_entertainment": false,
+            "own_food_drink": false,
+            "facilitating_others": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions_retry/tax-25-35-1.json",
+      "candidate_sha256": "12e1c8a9554260452439dfb2d6c6ac47bf9a17144d2cfa09a45f76b6a5b0a2b3",
+      "reviewed_rules": {
+        "tax_s25_35_ordinary": "1a5db375851dfd79ff3dcb3687d3280d7d4d5174fde8d5c1673ed3f2b51a923f"
+      },
+      "reference_formula": {
+        "var": "tax_s25_35_ordinary"
+      },
+      "reference_variables": [
+        "tax_s25_35_ordinary"
+      ],
+      "findings": "The draft requires both income inclusion and lending, although either route suffices.",
+      "assumptions": "The debt was written off as bad in the income year. The lending flag denotes money lent in the ordinary lending business.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "debt_included_in_income": true,
+            "debt_lent_in_money_lending_business": false
+          },
+          "reviewed_inputs": {
+            "written_off_in_year": true,
+            "assessable_included": true,
+            "money_lent": false,
+            "ordinary_lending_business": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "debt_included_in_income": false,
+            "debt_lent_in_money_lending_business": true
+          },
+          "reviewed_inputs": {
+            "written_off_in_year": true,
+            "assessable_included": false,
+            "money_lent": true,
+            "ordinary_lending_business": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "debt_included_in_income": true,
+            "debt_lent_in_money_lending_business": true
+          },
+          "reviewed_inputs": {
+            "written_off_in_year": true,
+            "assessable_included": true,
+            "money_lent": true,
+            "ordinary_lending_business": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "debt_included_in_income": false,
+            "debt_lent_in_money_lending_business": false
+          },
+          "reviewed_inputs": {
+            "written_off_in_year": true,
+            "assessable_included": false,
+            "money_lent": false,
+            "ordinary_lending_business": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_specific_deductions_retry/tax-25-5-2.json",
+      "candidate_sha256": "c777d1f779b9e3885c74a227be62f0b6cd99df2ed49f3fca9ec9f85c3f9653de",
+      "reviewed_rules": {
+        "tax_s25_5_excluded": "45f9c2d188f384dfa60abfd61ef7645c1a32e3e747df740b30b853dcf88b75de"
+      },
+      "reference_formula": {
+        "var": "tax_s25_5_excluded"
+      },
+      "reference_variables": [
+        "tax_s25_5_excluded"
+      ],
+      "findings": "The draft formula and meaning disagree. For a tax advice fee the exclusion turns on absence of a recognised adviser.",
+      "assumptions": "The expenditure is a fee for advice about Commonwealth taxation law. Compare the formula as an exclusion screen.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "advice_about_commonwealth_tax_law": true,
+            "provided_by_recognised_tax_adviser": false
+          },
+          "reviewed_inputs": {
+            "tax": false,
+            "withheld_or_payable": false,
+            "borrowing_to_pay": false,
+            "offence_matter": false,
+            "advice_fee": true,
+            "recognised_adviser": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "advice_about_commonwealth_tax_law": true,
+            "provided_by_recognised_tax_adviser": true
+          },
+          "reviewed_inputs": {
+            "tax": false,
+            "withheld_or_payable": false,
+            "borrowing_to_pay": false,
+            "offence_matter": false,
+            "advice_fee": true,
+            "recognised_adviser": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

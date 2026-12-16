@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:58:57.597403+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-5",
+  "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses",
+  "extractor_version": 5,
+  "provision_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+  "focus": "2",
+  "focus_span": {
+    "start": 1329,
+    "end": 2007,
+    "sha256": "6020844045f2d08dd6dde282f1e7d4f67a887bec279f38e95c427db5f379a7ba"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check only the exclusion for unrecognised tax advice fees.",
+  "usage": {
+    "elapsed_ms": 2206.74,
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 139354775
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2206.74,
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 139354775
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclusion_for_unrecognised_tax_advice_fees",
+    "meaning": "true means the fee or commission for advice about the operation of a commonwealth law relating to taxation is provided by a recognised tax adviser",
+    "inputs": [
+      "advice_about_commonwealth_tax_law",
+      "provided_by_recognised_tax_adviser"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "advice_about_commonwealth_tax_law",
+          "value": false
+        },
+        {
+          "input": "provided_by_recognised_tax_adviser",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "does not model the definition of 'recognised tax adviser'",
+      "does not model the definition of 'commonwealth law relating to taxation'",
+      "does not model the context of 'fee or commission'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "advice_about_commonwealth_tax_law"
+        }
+      },
+      {
+        "not": {
+          "var": "provided_by_recognised_tax_adviser"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1782,
+    "end": 1944,
+    "sha256": "646349dfdcc5a460a18dda46467ea2ea221f51ce7693374a549a7d0783e10a8f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

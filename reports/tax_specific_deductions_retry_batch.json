@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T08:59:04.386296+00:00",
+  "jobs_sha256": "4367d55e896aa017691d745732152e06b6346ec0352fde45b169f684db9b448b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-25-5-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c777d1f779b9e3885c74a227be62f0b6cd99df2ed49f3fca9ec9f85c3f9653de"
+    },
+    {
+      "name": "tax-25-35-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "12e1c8a9554260452439dfb2d6c6ac47bf9a17144d2cfa09a45f76b6a5b0a2b3"
+    }
+  ]
+}

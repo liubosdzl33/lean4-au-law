@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "tax-25-5-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "focus": "2",
+      "task": "Check only the exclusion for unrecognised tax advice fees."
+    },
+    {
+      "name": "tax-25-35-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "focus": "1",
+      "task": "Check only whether a written-off debt was included in assessable income or lent in a money-lending business."
+    }
+  ]
+}

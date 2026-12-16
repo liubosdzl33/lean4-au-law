@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:57:10.887080+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-20",
+  "provision_key": "v3:95752afede0c760df7e9dc0a8694f5593d52085f5b152e19d38fdc3c4b076807",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-20 Lease document expenses",
+  "extractor_version": 5,
+  "provision_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+  "focus": "2",
+  "focus_span": {
+    "start": 333,
+    "end": 533,
+    "sha256": "a707a135461da9941667ca2b072dab1515627c9fccc23353ad5f9a04e0536d16"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does partial income-producing use qualify?",
+  "usage": {
+    "elapsed_ms": 1884.42,
+    "prompt_tokens": 315,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 138791946
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1884.42,
+        "prompt_tokens": 315,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 138791946
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "partial_income_producing_use_qualifies",
+    "meaning": "true means the leased property is used only partly for the purpose that qualifies the deduction",
+    "inputs": [
+      "lease_document_expenses",
+      "property_used_partly_for_qualifying_purpose"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "lease_document_expenses",
+          "value": true
+        },
+        {
+          "input": "property_used_partly_for_qualifying_purpose",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'partly for that purpose'",
+      "does not model the definition of 'that purpose'",
+      "does not model the extent of the deduction"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "lease_document_expenses"
+      },
+      {
+        "var": "property_used_partly_for_qualifying_purpose"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 333,
+    "end": 533,
+    "sha256": "a707a135461da9941667ca2b072dab1515627c9fccc23353ad5f9a04e0536d16"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

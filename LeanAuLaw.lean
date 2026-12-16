@@ -33,3 +33,5 @@ import LeanAuLaw.WesternAustralia.InterpretationAct1984
 import LeanAuLaw.WesternAustralia.CriminalCode1913
 
 import LeanAuLaw.Commonwealth.TaxIncomeAndDeductions
+
+import LeanAuLaw.Commonwealth.SpecificDeductions

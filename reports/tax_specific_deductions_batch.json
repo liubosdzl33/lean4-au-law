@@ -1,0 +1,52 @@
+{
+  "updated_at_utc": "2026-12-16T08:57:56.914038+00:00",
+  "jobs_sha256": "448c6026b0dad7c6c7dd4872ca4fcdd979612186a79489b2b7b11bccf24dec36",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-25-5-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must describe specific source conditions, not generic placeholders\n"
+    },
+    {
+      "name": "tax-25-15",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d69d373fb822071b726d7f5c3b398850d3b35c6c51b32dcb13524b8152e2d2e4"
+    },
+    {
+      "name": "tax-25-20-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1b045bf322ec958b0435839dc1c05019dad9d8131ae2d8beb3dfe930de1ae2cf"
+    },
+    {
+      "name": "tax-25-30-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "41ee3b90369aad499584afa0b74ef0b41adc2e19186f0025292eb77acedcfdc7"
+    },
+    {
+      "name": "tax-25-35-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['debt_written_off']\n"
+    },
+    {
+      "name": "tax-25-40-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4ecea23aec3cf2df2eaba79b543c324ff0b85014289b00bbdbdbbf1732782f94"
+    },
+    {
+      "name": "tax-25-50-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d77dfa7c3cf6879e968c9580d9876adaef6575a846569ddc92b1cca7ed65ffdb"
+    },
+    {
+      "name": "tax-25-55-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5417ce17060cd5fa8f6988cced21468fcfcd8820b9a83259d3e0b94203d0c324"
+    },
+    {
+      "name": "tax-25-70-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fc7662f12b2a3cc0d91c2d971346370ffd0a2f9401883c144c6a1c37322fa5f2"
+    }
+  ]
+}

@@ -44,6 +44,10 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+The lossless extracted-text segment planner is documented in
+[`docs/SOURCE_SEGMENTS.md`](docs/SOURCE_SEGMENTS.md).
+Specific income tax deductions are documented in
+[`docs/SPECIFIC_DEDUCTIONS.md`](docs/SPECIFIC_DEDUCTIONS.md).
 Income tax classification and deduction restrictions are documented in
 [`docs/TAX_INCOME_AND_DEDUCTIONS.md`](docs/TAX_INCOME_AND_DEDUCTIONS.md).
 Company registration and execution are documented in

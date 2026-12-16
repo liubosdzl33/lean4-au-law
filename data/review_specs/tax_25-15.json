@@ -1,0 +1,45 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-15",
+  "provision_key": "v3:439d976b469e3a7068ea107311b68916f8ed204a535c011ef434e45fa3ad346a",
+  "provision_sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-15": {
+      "start": 0,
+      "end": 414,
+      "sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_15_lease_repair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payment",
+        "failure_to_repair_under_lease",
+        "premises_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment"
+          },
+          {
+            "var": "failure_to_repair_under_lease"
+          },
+          {
+            "var": "premises_income_use"
+          }
+        ]
+      },
+      "review_note": "A payment for failure to meet a lease repair obligation is deductible if the premises were used to produce assessable income.",
+      "passage_ids": [
+        "25-15"
+      ]
+    }
+  ]
+}

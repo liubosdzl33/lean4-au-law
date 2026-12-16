@@ -1,0 +1,150 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-25",
+  "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+  "provision_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-25": {
+      "start": 0,
+      "end": 4629,
+      "sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94"
+    },
+    "25-25(1)": {
+      "start": 27,
+      "end": 549,
+      "sha256": "9ac52626f5e4647fa866f39762fef596f119b84231bee735cd8cc92669312a88"
+    },
+    "25-25(2)": {
+      "start": 550,
+      "end": 1093,
+      "sha256": "ca061e44049ab38c686753290a11821534a8a3fca876b5aefcb5e6456f54bc1d"
+    },
+    "25-25(3)": {
+      "start": 1094,
+      "end": 1494,
+      "sha256": "7d5f5f968b8658256f3f422499d21a72fea34208b1dc356a78e0c0c203b5f486"
+    },
+    "25-25(4)": {
+      "start": 1495,
+      "end": 3647,
+      "sha256": "b5ae55b731acb5aad34522870dd191d73b3ae270d301f6627a9684c1a6a803ce"
+    },
+    "25-25(5)": {
+      "start": 3648,
+      "end": 3991,
+      "sha256": "aa8240160a30fa873071fb0feee50c5ab2434156a1e042b7d9b68835b9758bee"
+    },
+    "25-25(6)": {
+      "start": 3992,
+      "end": 4629,
+      "sha256": "77564e1b3914355e6fc32d846d286c6e41fa0fa55b4b369411aae016f8e0ad1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_25_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "borrowing_expenditure",
+        "income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "borrowing_expenditure"
+          },
+          {
+            "var": "income_use"
+          }
+        ]
+      },
+      "review_note": "Borrowing expenditure qualifies to the extent the borrowed money is used to produce assessable income.",
+      "passage_ids": [
+        "25-25(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_25_sole",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sole_income_use_in_year"
+      ],
+      "formula": {
+        "var": "sole_income_use_in_year"
+      },
+      "review_note": "Sole income-producing use in the income year permits the maximum calculated under subsection (4).",
+      "passage_ids": [
+        "25-25(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_25_partial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "partial_income_use_in_year"
+      ],
+      "formula": {
+        "var": "partial_income_use_in_year"
+      },
+      "review_note": "For partial use in the income year, take the appropriate proportion of the subsection (4) maximum.",
+      "passage_ids": [
+        "25-25(3)"
+      ]
+    },
+    {
+      "id": "tax_s25_25_period_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 5,
+      "unit": "years",
+      "review_note": "The statutory period cannot exceed five years from first borrowing.",
+      "passage_ids": [
+        "25-25(5)"
+      ]
+    },
+    {
+      "id": "tax_s25_25_immediate_limit",
+      "kind": "reviewed_natural_constant",
+      "subsection": "6",
+      "value": 100,
+      "unit": "dollars",
+      "review_note": "The aggregate eligible expenditure or proportions must be $100 or less for immediate deduction.",
+      "passage_ids": [
+        "25-25(6)"
+      ]
+    },
+    {
+      "id": "tax_s25_25_immediate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "incurred_in_year",
+        "income_use",
+        "aggregate_at_most_100"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incurred_in_year"
+          },
+          {
+            "var": "income_use"
+          },
+          {
+            "var": "aggregate_at_most_100"
+          }
+        ]
+      },
+      "review_note": "Eligible expenditure incurred in the year, apportioned for income use, is immediately deductible if the aggregate is at most $100.",
+      "passage_ids": [
+        "25-25(6)"
+      ]
+    }
+  ]
+}

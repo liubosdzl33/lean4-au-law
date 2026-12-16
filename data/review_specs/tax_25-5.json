@@ -1,0 +1,244 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-5",
+  "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+  "provision_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-5": {
+      "start": 0,
+      "end": 4272,
+      "sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5"
+    },
+    "25-5(1)": {
+      "start": 30,
+      "end": 1328,
+      "sha256": "17aa69933013accc703a07ded6cd718e965458a84c83413f072a889c1c34e0c9"
+    },
+    "25-5(2)": {
+      "start": 1329,
+      "end": 2006,
+      "sha256": "72d4b5170a4a15b50b79251982d069b873784f2e0f5d1e5f006412f9e624b408"
+    },
+    "25-5(3)": {
+      "start": 2007,
+      "end": 2338,
+      "sha256": "72ca8ebcc282ff51c6971498f441de59dff013590d9742183c6bdff7912f13fe"
+    },
+    "25-5(4)": {
+      "start": 2339,
+      "end": 2781,
+      "sha256": "a498533225bfe4c6005cd80e131b5f33b899dad15186c744467e6e3708e3cac3"
+    },
+    "25-5(5)": {
+      "start": 2782,
+      "end": 3705,
+      "sha256": "631f058e5211d2f846a479eed38d9bcc3a08009674dc0ca29c855285eda441a7"
+    },
+    "25-5(6)": {
+      "start": 3706,
+      "end": 3947,
+      "sha256": "1750af5af7f192a5f8ca45c19d7e2aa266fb2c801b797b14119b070fe32077a1"
+    },
+    "25-5(8)": {
+      "start": 3948,
+      "end": 4272,
+      "sha256": "f12f0e70b8c6ad0d37c2573d6963e69333fafbde7ce9cdbd2adc9cb2b40e2aa0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_5_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tax_affairs",
+        "commonwealth_tax_obligation",
+        "gst_penalty",
+        "bank_levy",
+        "specified_valuation",
+        "globe_affairs",
+        "globe_obligation",
+        "news_charge_affairs",
+        "news_charge_obligation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax_affairs"
+          },
+          {
+            "var": "commonwealth_tax_obligation"
+          },
+          {
+            "var": "gst_penalty"
+          },
+          {
+            "var": "bank_levy"
+          },
+          {
+            "var": "specified_valuation"
+          },
+          {
+            "var": "globe_affairs"
+          },
+          {
+            "var": "globe_obligation"
+          },
+          {
+            "var": "news_charge_affairs"
+          },
+          {
+            "var": "news_charge_obligation"
+          }
+        ]
+      },
+      "review_note": "Expenditure must be for one of the purposes in paragraphs (1)(a)–(h), with the precise statutory scope supplied by the caller.",
+      "passage_ids": [
+        "25-5(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_5_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tax",
+        "withheld_or_payable",
+        "borrowing_to_pay",
+        "offence_matter",
+        "advice_fee",
+        "recognised_adviser"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax"
+          },
+          {
+            "var": "withheld_or_payable"
+          },
+          {
+            "var": "borrowing_to_pay"
+          },
+          {
+            "var": "offence_matter"
+          },
+          {
+            "and": [
+              {
+                "var": "advice_fee"
+              },
+              {
+                "not": {
+                  "var": "recognised_adviser"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes tax, specified withheld/payable amounts, borrowing to pay them, offence matters and unrecognised tax advice fees.",
+      "passage_ids": [
+        "25-5(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_5_other_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "express_other_than_8_1_limit"
+      ],
+      "formula": {
+        "var": "express_other_than_8_1_limit"
+      },
+      "review_note": "An express provision other than section 8-1 preventing or limiting general deduction also limits this deduction.",
+      "passage_ids": [
+        "25-5(3)"
+      ]
+    },
+    {
+      "id": "tax_s25_5_capital",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "capital_expenditure"
+      ],
+      "formula": {
+        "var": "capital_expenditure"
+      },
+      "review_note": "Capital expenditure is excluded. The capital nature of the affairs alone does not make the expenditure capital; classify the expenditure itself.",
+      "passage_ids": [
+        "25-5(4)"
+      ]
+    },
+    {
+      "id": "tax_s25_5_property_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "tax_affairs_use",
+        "other_entity_tax_obligation_use",
+        "express_override"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "tax_affairs_use"
+              },
+              {
+                "var": "other_entity_tax_obligation_use"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "express_override"
+            }
+          }
+        ]
+      },
+      "review_note": "Qualifying property use is deemed income-producing unless another provision expressly overrides it under subsection (6).",
+      "passage_ids": [
+        "25-5(5)",
+        "25-5(6)"
+      ]
+    },
+    {
+      "id": "tax_s25_5_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "after_death",
+        "trustee_incurred",
+        "deceased_could_deduct",
+        "death_income_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "after_death"
+          },
+          {
+            "var": "trustee_incurred"
+          },
+          {
+            "var": "deceased_could_deduct"
+          },
+          {
+            "var": "death_income_year"
+          }
+        ]
+      },
+      "review_note": "Qualifying expenditure incurred by the trustee after death is deductible in assessing the trustee for the death income year.",
+      "passage_ids": [
+        "25-5(8)"
+      ]
+    }
+  ]
+}

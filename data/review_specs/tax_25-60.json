@@ -1,0 +1,54 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-60",
+  "provision_key": "v3:214ae89c5d35d26b933a6026c371d81d920738bd7a8cb839be09558da2eeeba8",
+  "provision_sha256": "fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-60": {
+      "start": 0,
+      "end": 549,
+      "sha256": "fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683"
+    },
+    "25-60(1)": {
+      "start": 37,
+      "end": 549,
+      "sha256": "09ac0c5c8c8e489ec0a8d394fe3a035ea2608caeeca5722398ebc20422f75874"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_60_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealth",
+        "state",
+        "act_assembly",
+        "nt_assembly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "act_assembly"
+          },
+          {
+            "var": "nt_assembly"
+          }
+        ]
+      },
+      "review_note": "Expenditure incurred contesting a membership election for one of the listed Commonwealth, State or Territory legislatures qualifies.",
+      "passage_ids": [
+        "25-60(1)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-70",
+  "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+  "provision_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-70": {
+      "start": 0,
+      "end": 574,
+      "sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f"
+    },
+    "25-70(1)": {
+      "start": 73,
+      "end": 213,
+      "sha256": "3fa4a44cae2aeff983fd6463b3dd2d427fc75f697daed4445b99ed66084958ee"
+    },
+    "25-70(2)": {
+      "start": 214,
+      "end": 574,
+      "sha256": "55b5f0edd54753f3a42223030a72655d13f03115bce76a5fc5fc31eeba4fd257"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_70_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "election_expense",
+        "entertainment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "election_expense"
+          },
+          {
+            "var": "entertainment"
+          }
+        ]
+      },
+      "review_note": "Entertainment expenses are excluded from sections 25-60 and 25-65 subject to subsection (2).",
+      "passage_ids": [
+        "25-70(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_70_public",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "public_entertainment"
+      ],
+      "formula": {
+        "var": "public_entertainment"
+      },
+      "review_note": "Entertainment available to the public generally is excepted.",
+      "passage_ids": [
+        "25-70(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_70_own_food",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "own_food_drink",
+        "facilitating_others"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "own_food_drink"
+          },
+          {
+            "not": {
+              "var": "facilitating_others"
+            }
+          }
+        ]
+      },
+      "review_note": "Food or drink for oneself is excepted unless a purpose is enabling or facilitating entertainment for someone else.",
+      "passage_ids": [
+        "25-70(2)"
+      ]
+    }
+  ]
+}

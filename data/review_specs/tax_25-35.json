@@ -1,0 +1,161 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-35",
+  "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+  "provision_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-35": {
+      "start": 0,
+      "end": 3915,
+      "sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082"
+    },
+    "25-35(1)": {
+      "start": 18,
+      "end": 578,
+      "sha256": "3cd5da37d417820f6e6bc3a3acd09f3cd1385764894f4e7aa6b987c917ee2372"
+    },
+    "25-35(2)": {
+      "start": 579,
+      "end": 861,
+      "sha256": "a3e0374fbda9595b6f2af6394a49b84ba418b8091d988daae214bc3030ba4a43"
+    },
+    "25-35(3)": {
+      "start": 862,
+      "end": 1044,
+      "sha256": "cbe3fa35aba4cdb810031f68df78887cc2910a2bced18861e5cbefb97db485ac"
+    },
+    "25-35(4)": {
+      "start": 1045,
+      "end": 1356,
+      "sha256": "27a862d21da6aaf6fd88bc1f6d05c8b5a568f6137272fc8537710a9ed18d40cc"
+    },
+    "25-35(4A)": {
+      "start": 1357,
+      "end": 1623,
+      "sha256": "37d2fe4f6e6ce43e06f9669dc25cc0357c00fd9807d6d8406d28826e00d04cba"
+    },
+    "25-35(4B)": {
+      "start": 1624,
+      "end": 2091,
+      "sha256": "03061981e60b1bb6fbcd09f66f7c0b0e3ce2d301815f9278f5758f291567469d"
+    },
+    "25-35(5)": {
+      "start": 2092,
+      "end": 3915,
+      "sha256": "9ba8e3829d7eb8dfa4254ca556a1b8f73ae148c62fad67c8b44e1e74dd7a0d25"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_35_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written_off_in_year",
+        "assessable_included",
+        "money_lent",
+        "ordinary_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_off_in_year"
+          },
+          {
+            "or": [
+              {
+                "var": "assessable_included"
+              },
+              {
+                "and": [
+                  {
+                    "var": "money_lent"
+                  },
+                  {
+                    "var": "ordinary_lending_business"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A debt or part written off as bad qualifies if previously or currently included in assessable income, or lent in the ordinary money-lending business.",
+      "passage_ids": [
+        "25-35(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_35_bought",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written_off_in_year",
+        "bought_in_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_off_in_year"
+          },
+          {
+            "var": "bought_in_lending_business"
+          }
+        ]
+      },
+      "review_note": "A purchased debt written off in the year qualifies if bought in the ordinary course of the lending business, capped at acquisition expenditure.",
+      "passage_ids": [
+        "25-35(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_35_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "part_written_off_in_year",
+        "bought_in_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "part_written_off_in_year"
+          },
+          {
+            "var": "bought_in_lending_business"
+          }
+        ]
+      },
+      "review_note": "A part written off qualifies when the debt was bought in the ordinary course of the lending business, subject to subsection (4).",
+      "passage_ids": [
+        "25-35(3)"
+      ]
+    },
+    {
+      "id": "tax_s25_35_luxury_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "relates_to_luxury_lease",
+        "division_242_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relates_to_luxury_lease"
+          },
+          {
+            "var": "division_242_applies"
+          }
+        ]
+      },
+      "review_note": "The special cap applies to debts relating to payments under a Division 242 luxury car lease.",
+      "passage_ids": [
+        "25-35(4A)"
+      ]
+    }
+  ]
+}

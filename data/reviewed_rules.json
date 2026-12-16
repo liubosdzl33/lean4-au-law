@@ -68613,6 +68613,1084 @@
       "excerpt_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-55 Limit on deductions / subsection (2)"
+    },
+    {
+      "id": "tax_s25_15_lease_repair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment for failure to meet a lease repair obligation is deductible if the premises were used to produce assessable income.",
+      "boolean_inputs": [
+        "payment",
+        "failure_to_repair_under_lease",
+        "premises_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment"
+          },
+          {
+            "var": "failure_to_repair_under_lease"
+          },
+          {
+            "var": "premises_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-15",
+      "provision_key": "v3:439d976b469e3a7068ea107311b68916f8ed204a535c011ef434e45fa3ad346a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b30729d4df3495165e86f05e3f6acac5a67bdd8053ce7835766985a53355ac09",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-15 Amount paid for lease obligation to repair"
+    },
+    {
+      "id": "tax_s25_20_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lease, assignment or surrender document expenses qualify to the extent of solely income-producing use.",
+      "boolean_inputs": [
+        "preparing_registering_stamping",
+        "lease_assignment_surrender",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preparing_registering_stamping"
+          },
+          {
+            "var": "lease_assignment_surrender"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-20",
+      "provision_key": "v3:95752afede0c760df7e9dc0a8694f5593d52085f5b152e19d38fdc3c4b076807",
+      "extractor_version": 5,
+      "excerpt_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-20 Lease document expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_20_partial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For partly income-producing use, deduct expenditure to the extent of that use.",
+      "boolean_inputs": [
+        "document_expense",
+        "partly_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "document_expense"
+          },
+          {
+            "var": "partly_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-20",
+      "provision_key": "v3:95752afede0c760df7e9dc0a8694f5593d52085f5b152e19d38fdc3c4b076807",
+      "extractor_version": 5,
+      "excerpt_sha256": "774e695cbaadaeb42c7270167c06aa338b6293e8f5bc1890355678d9d5d75885",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-20 Lease document expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s25_25_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Borrowing expenditure qualifies to the extent the borrowed money is used to produce assessable income.",
+      "boolean_inputs": [
+        "borrowing_expenditure",
+        "income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "borrowing_expenditure"
+          },
+          {
+            "var": "income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_25_sole",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sole income-producing use in the income year permits the maximum calculated under subsection (4).",
+      "boolean_inputs": [
+        "sole_income_use_in_year"
+      ],
+      "formula": {
+        "var": "sole_income_use_in_year"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s25_25_partial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For partial use in the income year, take the appropriate proportion of the subsection (4) maximum.",
+      "boolean_inputs": [
+        "partial_income_use_in_year"
+      ],
+      "formula": {
+        "var": "partial_income_use_in_year"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (3)"
+    },
+    {
+      "id": "tax_s25_25_period_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The statutory period cannot exceed five years from first borrowing.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (5)"
+    },
+    {
+      "id": "tax_s25_25_immediate_limit",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The aggregate eligible expenditure or proportions must be $100 or less for immediate deduction.",
+      "unit": "dollars",
+      "value": 100,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (6)"
+    },
+    {
+      "id": "tax_s25_25_immediate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Eligible expenditure incurred in the year, apportioned for income use, is immediately deductible if the aggregate is at most $100.",
+      "boolean_inputs": [
+        "incurred_in_year",
+        "income_use",
+        "aggregate_at_most_100"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incurred_in_year"
+          },
+          {
+            "var": "income_use"
+          },
+          {
+            "var": "aggregate_at_most_100"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses / subsection (6)"
+    },
+    {
+      "id": "tax_s25_30_borrowed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Discharge costs for a mortgage securing borrowed money qualify for sole income-producing use of the money.",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "security_for_borrowing",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "security_for_borrowing"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-30",
+      "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (1)"
+    },
+    {
+      "id": "tax_s25_30_property",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Discharge costs for a mortgage securing the purchase price qualify for sole income-producing use of the property.",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "security_for_purchase",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "security_for_purchase"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-30",
+      "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (2)"
+    },
+    {
+      "id": "tax_s25_30_partial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For partial income use of the money or property, deduct to the extent of that use.",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "partly_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "partly_income_use"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-30",
+      "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (3)"
+    },
+    {
+      "id": "tax_s25_30_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Principal and interest payments cannot be deducted under this section.",
+      "boolean_inputs": [
+        "principal_payment",
+        "interest_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "principal_payment"
+          },
+          {
+            "var": "interest_payment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-30",
+      "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+      "extractor_version": 5,
+      "excerpt_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-30 Expenses of discharging a mortgage / subsection (4)"
+    },
+    {
+      "id": "tax_s25_35_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A debt or part written off as bad qualifies if previously or currently included in assessable income, or lent in the ordinary money-lending business.",
+      "boolean_inputs": [
+        "written_off_in_year",
+        "assessable_included",
+        "money_lent",
+        "ordinary_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_off_in_year"
+          },
+          {
+            "or": [
+              {
+                "var": "assessable_included"
+              },
+              {
+                "and": [
+                  {
+                    "var": "money_lent"
+                  },
+                  {
+                    "var": "ordinary_lending_business"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-35",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "extractor_version": 5,
+      "excerpt_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (1)"
+    },
+    {
+      "id": "tax_s25_35_bought",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A purchased debt written off in the year qualifies if bought in the ordinary course of the lending business, capped at acquisition expenditure.",
+      "boolean_inputs": [
+        "written_off_in_year",
+        "bought_in_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_off_in_year"
+          },
+          {
+            "var": "bought_in_lending_business"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-35",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "extractor_version": 5,
+      "excerpt_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (2)"
+    },
+    {
+      "id": "tax_s25_35_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A part written off qualifies when the debt was bought in the ordinary course of the lending business, subject to subsection (4).",
+      "boolean_inputs": [
+        "part_written_off_in_year",
+        "bought_in_lending_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "part_written_off_in_year"
+          },
+          {
+            "var": "bought_in_lending_business"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-35",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "extractor_version": 5,
+      "excerpt_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (3)"
+    },
+    {
+      "id": "tax_s25_35_luxury_cap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special cap applies to debts relating to payments under a Division 242 luxury car lease.",
+      "boolean_inputs": [
+        "relates_to_luxury_lease",
+        "division_242_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relates_to_luxury_lease"
+          },
+          {
+            "var": "division_242_applies"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-35",
+      "provision_key": "v3:a8fd83592d6e921c4cf39078949db744ce3d16c8fe0096e4752a85d14c923ec7",
+      "extractor_version": 5,
+      "excerpt_sha256": "cde2b7d3776b5f7331de46e47605d5b9e69b47aa0772005e618163fb890dc082",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-35 Bad debts / subsection (4A)"
+    },
+    {
+      "id": "tax_s25_40_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A loss from a profit-making undertaking or plan qualifies if its profit would have been included under section 15-15.",
+      "boolean_inputs": [
+        "loss_from_plan",
+        "profit_included_15_15"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_from_plan"
+          },
+          {
+            "var": "profit_included_15_15"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-40",
+      "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+      "extractor_version": 5,
+      "excerpt_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (1)"
+    },
+    {
+      "id": "tax_s25_40_sale_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A loss on sale of property acquired on or after 20 September 1985 is excluded.",
+      "boolean_inputs": [
+        "sale_of_property",
+        "acquired_on_or_after_1985_09_20"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sale_of_property"
+          },
+          {
+            "var": "acquired_on_or_after_1985_09_20"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-40",
+      "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+      "extractor_version": 5,
+      "excerpt_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (2)"
+    },
+    {
+      "id": "tax_s25_40_property_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a property loss, either notice of the profit-making purpose or Commissioner satisfaction of that purpose is required.",
+      "boolean_inputs": [
+        "property_loss",
+        "timely_notice",
+        "commissioner_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "property_loss"
+          },
+          {
+            "or": [
+              {
+                "var": "timely_notice"
+              },
+              {
+                "var": "commissioner_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-40",
+      "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+      "extractor_version": 5,
+      "excerpt_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (3)"
+    },
+    {
+      "id": "tax_s25_40_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be given by lodgment of the acquisition-year return or, if not required, the first later required return.",
+      "boolean_inputs": [
+        "notice_by_return_lodgment",
+        "correct_return"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_by_return_lodgment"
+          },
+          {
+            "var": "correct_return"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-40",
+      "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+      "extractor_version": 5,
+      "excerpt_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-40 Loss from profit ‑ making undertaking or plan / subsection (4)"
+    },
+    {
+      "id": "tax_s25_5_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Expenditure must be for one of the purposes in paragraphs (1)(a)–(h), with the precise statutory scope supplied by the caller.",
+      "boolean_inputs": [
+        "tax_affairs",
+        "commonwealth_tax_obligation",
+        "gst_penalty",
+        "bank_levy",
+        "specified_valuation",
+        "globe_affairs",
+        "globe_obligation",
+        "news_charge_affairs",
+        "news_charge_obligation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax_affairs"
+          },
+          {
+            "var": "commonwealth_tax_obligation"
+          },
+          {
+            "var": "gst_penalty"
+          },
+          {
+            "var": "bank_levy"
+          },
+          {
+            "var": "specified_valuation"
+          },
+          {
+            "var": "globe_affairs"
+          },
+          {
+            "var": "globe_obligation"
+          },
+          {
+            "var": "news_charge_affairs"
+          },
+          {
+            "var": "news_charge_obligation"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_5_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes tax, specified withheld/payable amounts, borrowing to pay them, offence matters and unrecognised tax advice fees.",
+      "boolean_inputs": [
+        "tax",
+        "withheld_or_payable",
+        "borrowing_to_pay",
+        "offence_matter",
+        "advice_fee",
+        "recognised_adviser"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax"
+          },
+          {
+            "var": "withheld_or_payable"
+          },
+          {
+            "var": "borrowing_to_pay"
+          },
+          {
+            "var": "offence_matter"
+          },
+          {
+            "and": [
+              {
+                "var": "advice_fee"
+              },
+              {
+                "not": {
+                  "var": "recognised_adviser"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s25_5_other_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An express provision other than section 8-1 preventing or limiting general deduction also limits this deduction.",
+      "boolean_inputs": [
+        "express_other_than_8_1_limit"
+      ],
+      "formula": {
+        "var": "express_other_than_8_1_limit"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (3)"
+    },
+    {
+      "id": "tax_s25_5_property_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Qualifying property use is deemed income-producing unless another provision expressly overrides it under subsection (6).",
+      "boolean_inputs": [
+        "tax_affairs_use",
+        "other_entity_tax_obligation_use",
+        "express_override"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "tax_affairs_use"
+              },
+              {
+                "var": "other_entity_tax_obligation_use"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "express_override"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (5)"
+    },
+    {
+      "id": "tax_s25_5_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Qualifying expenditure incurred by the trustee after death is deductible in assessing the trustee for the death income year.",
+      "boolean_inputs": [
+        "after_death",
+        "trustee_incurred",
+        "deceased_could_deduct",
+        "death_income_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "after_death"
+          },
+          {
+            "var": "trustee_incurred"
+          },
+          {
+            "var": "deceased_could_deduct"
+          },
+          {
+            "var": "death_income_year"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (8)"
+    },
+    {
+      "id": "tax_s25_50_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The payment must be a pension, gratuity or retiring allowance to an employee, former employee or their dependant.",
+      "boolean_inputs": [
+        "pension_gratuity_retiring",
+        "employee",
+        "former_employee",
+        "dependant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pension_gratuity_retiring"
+          },
+          {
+            "or": [
+              {
+                "var": "employee"
+              },
+              {
+                "var": "former_employee"
+              },
+              {
+                "var": "dependant"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-50",
+      "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+      "extractor_version": 5,
+      "excerpt_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (1)"
+    },
+    {
+      "id": "tax_s25_50_past_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Deduct only to the extent made in good faith for past services in a business carried on to produce assessable income.",
+      "boolean_inputs": [
+        "good_faith",
+        "past_services",
+        "income_producing_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "good_faith"
+          },
+          {
+            "var": "past_services"
+          },
+          {
+            "var": "income_producing_business"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-50",
+      "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+      "extractor_version": 5,
+      "excerpt_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (2)"
+    },
+    {
+      "id": "tax_s25_50_other_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment deductible under another provision cannot be deducted under this section.",
+      "boolean_inputs": [
+        "deductible_elsewhere"
+      ],
+      "formula": {
+        "var": "deductible_elsewhere"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-50",
+      "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+      "extractor_version": 5,
+      "excerpt_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-50 Payments of pensions, gratuities or retiring allowances / subsection (3)"
+    },
+    {
+      "id": "tax_s25_55_membership",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payments for membership of a trade, business or professional association qualify.",
+      "boolean_inputs": [
+        "membership",
+        "trade_business_professional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membership"
+          },
+          {
+            "var": "trade_business_professional"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-55",
+      "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+      "extractor_version": 5,
+      "excerpt_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (1)"
+    },
+    {
+      "id": "tax_s25_55_limit",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 25-55 limit is $42 per association per income year.",
+      "unit": "dollars",
+      "value": 42,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-55",
+      "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+      "extractor_version": 5,
+      "excerpt_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (2)"
+    },
+    {
+      "id": "tax_s25_55_general_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A payment deducted under section 8-1 does not count towards, or fall within, the $42 limit.",
+      "boolean_inputs": [
+        "deducted_under_8_1"
+      ],
+      "formula": {
+        "var": "deducted_under_8_1"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-55",
+      "provision_key": "v3:a1076e28ee75d8586b7f71aa9a3f7f204a66c8cd86e1446477ceafccf8c8cc18",
+      "extractor_version": 5,
+      "excerpt_sha256": "10ea3577612aca6edb865e72501996d7e46aab24f1c26f12bd894420d49496b0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-55 Payments to associations / subsection (3)"
+    },
+    {
+      "id": "tax_s25_60_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Expenditure incurred contesting a membership election for one of the listed Commonwealth, State or Territory legislatures qualifies.",
+      "boolean_inputs": [
+        "commonwealth",
+        "state",
+        "act_assembly",
+        "nt_assembly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "act_assembly"
+          },
+          {
+            "var": "nt_assembly"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-60",
+      "provision_key": "v3:214ae89c5d35d26b933a6026c371d81d920738bd7a8cb839be09558da2eeeba8",
+      "extractor_version": 5,
+      "excerpt_sha256": "fd69a4c2aabeee857db1b4cec6c79bd061edfc1bfa7ff07ef19c689b35fe0683",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-60 Parliament election expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_65_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Local governing body election expenses are deducted in the year incurred, subject to the per-election limit.",
+      "boolean_inputs": [
+        "local_body_election",
+        "expenditure_in_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "local_body_election"
+          },
+          {
+            "var": "expenditure_in_year"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-65",
+      "provision_key": "v3:be012d12ff44ab52c3689ca8c4ffa07f4168abca78afc2b03302c01394d25815",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_65_limit",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary deduction limit is $1,000 per election.",
+      "unit": "dollars",
+      "value": 1000,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-65",
+      "provision_key": "v3:be012d12ff44ab52c3689ca8c4ffa07f4168abca78afc2b03302c01394d25815",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s25_65_recoupment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The assessed recoupment is disregarded when applying the limit if the statutory conditions hold. Further deductions belong to the inclusion year.",
+      "boolean_inputs": [
+        "received_recoupment",
+        "included_in_income",
+        "below_limit_after_disregard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_recoupment"
+          },
+          {
+            "var": "included_in_income"
+          },
+          {
+            "var": "below_limit_after_disregard"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-65",
+      "provision_key": "v3:be012d12ff44ab52c3689ca8c4ffa07f4168abca78afc2b03302c01394d25815",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea8fa242b95766b5b7b864583051a284550bad53b7a19f2b17cdc5429eebf811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-65 Local government election expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s25_70_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entertainment expenses are excluded from sections 25-60 and 25-65 subject to subsection (2).",
+      "boolean_inputs": [
+        "election_expense",
+        "entertainment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "election_expense"
+          },
+          {
+            "var": "entertainment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-70",
+      "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (1)"
+    },
+    {
+      "id": "tax_s25_70_public",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entertainment available to the public generally is excepted.",
+      "boolean_inputs": [
+        "public_entertainment"
+      ],
+      "formula": {
+        "var": "public_entertainment"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-70",
+      "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (2)"
+    },
+    {
+      "id": "tax_s25_70_own_food",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Food or drink for oneself is excepted unless a purpose is enabling or facilitating entertainment for someone else.",
+      "boolean_inputs": [
+        "own_food_drink",
+        "facilitating_others"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "own_food_drink"
+          },
+          {
+            "not": {
+              "var": "facilitating_others"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-70",
+      "provision_key": "v3:93c7c661bb773f587d4d850de7cecab62de2b8587d555dfd2e9ff2f76a7157d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "98dc6b0d37e0494d159b016664d47f3469e0cd929540540faa2599677688c18f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-70 Deduction for election expenses does not extend to entertainment / subsection (2)"
+    },
+    {
+      "id": "tax_s25_5_capital",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Capital expenditure is excluded. The capital nature of the affairs alone does not make the expenditure capital; classify the expenditure itself.",
+      "boolean_inputs": [
+        "capital_expenditure"
+      ],
+      "formula": {
+        "var": "capital_expenditure"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "25-5",
+      "provision_key": "v3:352bb70371302b585d9aee48f73ffef6f72136137412233d218b24f412a5b94d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2f90afb4e5159f396535f93a609191837c31782e78fc0e323037bbf6a0e05f5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-5 Tax ‑ related expenses / subsection (4)"
     }
   ]
 }

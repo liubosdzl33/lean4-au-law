@@ -1,0 +1,138 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-40",
+  "provision_key": "v3:f1d92589a0ff4e2ed8197be2e8c1cf630590145827680bdbcd300a13dbcf9ece",
+  "provision_sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-40": {
+      "start": 0,
+      "end": 1484,
+      "sha256": "04de38f2422178cdaf6e739d441deae6d8e2b3dd848a45013099a845a6b26586"
+    },
+    "25-40(1)": {
+      "start": 54,
+      "end": 349,
+      "sha256": "b6efde940dc66b1c520f4df0ddc0ce5f90da06a5ac12f6005c979e4c6f992f52"
+    },
+    "25-40(2)": {
+      "start": 350,
+      "end": 711,
+      "sha256": "f20bf2c8577bbc21ec110e5abf7f15d3ced98e41006a1283fb17a8d71bf83358"
+    },
+    "25-40(3)": {
+      "start": 712,
+      "end": 1155,
+      "sha256": "c5e8476593575e6ecb18fe7428fd043a601d8f8f534de80db9f9ae1ed222eb67"
+    },
+    "25-40(4)": {
+      "start": 1156,
+      "end": 1484,
+      "sha256": "36a3b52d52d5de5b32d41153d1b7f8a3c980ff8dc366c6671826369e8cc83d45"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_40_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "loss_from_plan",
+        "profit_included_15_15"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loss_from_plan"
+          },
+          {
+            "var": "profit_included_15_15"
+          }
+        ]
+      },
+      "review_note": "A loss from a profit-making undertaking or plan qualifies if its profit would have been included under section 15-15.",
+      "passage_ids": [
+        "25-40(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_40_sale_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sale_of_property",
+        "acquired_on_or_after_1985_09_20"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sale_of_property"
+          },
+          {
+            "var": "acquired_on_or_after_1985_09_20"
+          }
+        ]
+      },
+      "review_note": "A loss on sale of property acquired on or after 20 September 1985 is excluded.",
+      "passage_ids": [
+        "25-40(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_40_property_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "property_loss",
+        "timely_notice",
+        "commissioner_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "property_loss"
+          },
+          {
+            "or": [
+              {
+                "var": "timely_notice"
+              },
+              {
+                "var": "commissioner_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a property loss, either notice of the profit-making purpose or Commissioner satisfaction of that purpose is required.",
+      "passage_ids": [
+        "25-40(3)"
+      ]
+    },
+    {
+      "id": "tax_s25_40_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notice_by_return_lodgment",
+        "correct_return"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_by_return_lodgment"
+          },
+          {
+            "var": "correct_return"
+          }
+        ]
+      },
+      "review_note": "Notice must be given by lodgment of the acquisition-year return or, if not required, the first later required return.",
+      "passage_ids": [
+        "25-40(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-30",
+  "provision_key": "v3:ee1491c12ec6919e6b15e62464ede2293ce37dc820fe81d2b804aff449e27fca",
+  "provision_sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-30": {
+      "start": 0,
+      "end": 981,
+      "sha256": "c6534bbba14da7225c1fc47930313bff7776159c8a5d5d668912c162c404333a"
+    },
+    "25-30(1)": {
+      "start": 71,
+      "end": 316,
+      "sha256": "26e996346f14f6f3008152139c901b9cee1b664a14991b962f01e7835d5632c2"
+    },
+    "25-30(2)": {
+      "start": 317,
+      "end": 623,
+      "sha256": "e97c02e5501391898651b913580ddf40a8984f0b1bb9916319cc050265756c1b"
+    },
+    "25-30(3)": {
+      "start": 624,
+      "end": 905,
+      "sha256": "1b9fb20511714fffd447dc7e5e81c60a3c856369e73c8b13f1c7aa594b43a35d"
+    },
+    "25-30(4)": {
+      "start": 906,
+      "end": 981,
+      "sha256": "05c2504c7749385d99c65fa18db76a363562d1283ab0dc5aabd509b59d9cd98d"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_30_borrowed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "security_for_borrowing",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "security_for_borrowing"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "review_note": "Discharge costs for a mortgage securing borrowed money qualify for sole income-producing use of the money.",
+      "passage_ids": [
+        "25-30(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_30_property",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "security_for_purchase",
+        "solely_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "security_for_purchase"
+          },
+          {
+            "var": "solely_income_use"
+          }
+        ]
+      },
+      "review_note": "Discharge costs for a mortgage securing the purchase price qualify for sole income-producing use of the property.",
+      "passage_ids": [
+        "25-30(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_30_partial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "mortgage_discharge",
+        "partly_income_use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mortgage_discharge"
+          },
+          {
+            "var": "partly_income_use"
+          }
+        ]
+      },
+      "review_note": "For partial income use of the money or property, deduct to the extent of that use.",
+      "passage_ids": [
+        "25-30(3)"
+      ]
+    },
+    {
+      "id": "tax_s25_30_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "principal_payment",
+        "interest_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "principal_payment"
+          },
+          {
+            "var": "interest_payment"
+          }
+        ]
+      },
+      "review_note": "Principal and interest payments cannot be deducted under this section.",
+      "passage_ids": [
+        "25-30(4)"
+      ]
+    }
+  ]
+}

@@ -1,24 +1,35 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the income tax review
+**Prepared:** 16 December 2026, after the specific-deduction review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,664 source-reviewed
-Commonwealth rule records across 432 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,704 source-reviewed
+Commonwealth rule records across 444 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,533 Boolean truth tables. Lean's kernel checks 1,532
-exhaustive tables over 74,802 rows. The 15-input Migration Act section 46
+The generator checks 1,569 Boolean truth tables. Lean's kernel checks 1,568
+exhaustive tables over 75,584 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 16,802 public theorem declarations were audited.
-Together the tables cover 107,570 assignments. Each table has at least one
+The build passed and 17,157 public theorem declarations were audited.
+Together the tables cover 108,352 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The [segment drafting sample](../docs/SOURCE_SEGMENTS.md) compiled four
+unreviewed gates for section 25-25. Their limitations include omitted
+calculations and context. These drafts contribute no reviewed rules.
+
+The specific-deduction checks cover selected borrowing calculations,
+bad-debt caps, association limits and local election recoupments.
+No conflict was found in the modeled combinations. The
+[draft comparisons](tax_specific_deductions_comparisons.json) identify
+alternative and timing errors in proposed rules. Legal eligibility and
+other statutory restrictions remain separate inputs.
+
 The income tax checks distinguish statutory exemption sources, exclude
 non-assessable non-exempt income from exempt income, and prevent repeat
 inclusion of the same amount. Deduction screens cover withholding restoration,

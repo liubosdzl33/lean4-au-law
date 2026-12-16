@@ -1,0 +1,110 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "25-50",
+  "provision_key": "v3:6db1dfae925661c74fc5f9405e4c3c787bc6df2b33fe1c25782de5725d183222",
+  "provision_sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25-50": {
+      "start": 0,
+      "end": 617,
+      "sha256": "5d06d18db1630dd22642f5e713242b5bdd086a3c9d1725c02a23ab433a87d231"
+    },
+    "25-50(1)": {
+      "start": 64,
+      "end": 254,
+      "sha256": "e4339acd42d7e3e383d3179a5e7cbb6f0f39ea3c26c8dd4f9728108e216cd3b3"
+    },
+    "25-50(2)": {
+      "start": 255,
+      "end": 506,
+      "sha256": "425b97dc6241c6cbda17cbe351f4d2ddabb4a1d6983fb7afe5852f5b26ce5518"
+    },
+    "25-50(3)": {
+      "start": 507,
+      "end": 617,
+      "sha256": "2d38c3069e034aa1bab5380bc2da117864bf991c05f2120e73bffbbfc8183401"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s25_50_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "pension_gratuity_retiring",
+        "employee",
+        "former_employee",
+        "dependant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pension_gratuity_retiring"
+          },
+          {
+            "or": [
+              {
+                "var": "employee"
+              },
+              {
+                "var": "former_employee"
+              },
+              {
+                "var": "dependant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The payment must be a pension, gratuity or retiring allowance to an employee, former employee or their dependant.",
+      "passage_ids": [
+        "25-50(1)"
+      ]
+    },
+    {
+      "id": "tax_s25_50_past_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "good_faith",
+        "past_services",
+        "income_producing_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "good_faith"
+          },
+          {
+            "var": "past_services"
+          },
+          {
+            "var": "income_producing_business"
+          }
+        ]
+      },
+      "review_note": "Deduct only to the extent made in good faith for past services in a business carried on to produce assessable income.",
+      "passage_ids": [
+        "25-50(2)"
+      ]
+    },
+    {
+      "id": "tax_s25_50_other_deduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "deductible_elsewhere"
+      ],
+      "formula": {
+        "var": "deductible_elsewhere"
+      },
+      "review_note": "A payment deductible under another provision cannot be deducted under this section.",
+      "passage_ids": [
+        "25-50(3)"
+      ]
+    }
+  ]
+}

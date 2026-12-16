@@ -1,0 +1,227 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205G",
+  "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+  "provision_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205G": {
+      "start": 0,
+      "end": 2143,
+      "sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17"
+    },
+    "205G(1)": {
+      "start": 98,
+      "end": 642,
+      "sha256": "4e41e92fad80e23a181bb6afb5864a760d46aa7f83f090de5a4f5e14bc005f14"
+    },
+    "205G(2)": {
+      "start": 642,
+      "end": 866,
+      "sha256": "c3cf87135a2b160b591d984932cda4021c8f2190e53d3c4a0d8f72aac74a16e4"
+    },
+    "205G(3)": {
+      "start": 866,
+      "end": 1173,
+      "sha256": "d5900c51d58705d7bafba0c71b8e54a21505db0a10b2d87dd238c340abee1e2b"
+    },
+    "205G(4)": {
+      "start": 1173,
+      "end": 1292,
+      "sha256": "c815be86ac140aac4718bdb56b66bef3a7abbfcbc1b1f768b76b845aee7f0cc5"
+    },
+    "205G(5)": {
+      "start": 1292,
+      "end": 1507,
+      "sha256": "7f2cb95c01764145577ba4c49db273f0ad4c6d1c6c410522bf90bb1ac2fbec40"
+    },
+    "205G(6)": {
+      "start": 1507,
+      "end": 1769,
+      "sha256": "505d19aeb856baaae5e6f5b5e55645f50ed268f7a62083df3e12911342b7c7a2"
+    },
+    "205G(8)": {
+      "start": 1829,
+      "end": 1950,
+      "sha256": "fb1021f1bb7162a91f32cd0d97bf5c1df4ab3c2cbb300887cf95b321db342404"
+    },
+    "205G(10)": {
+      "start": 2049,
+      "end": 2143,
+      "sha256": "7fff9a8645c0cdaac9c6edc9401f160978dc6d5b26abe9e0179dbe2446c46b9a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_listed_securities_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorListedPublicCompany",
+        "relevantInterestInCompanyOrRelatedSecurities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorListedPublicCompany"
+          },
+          {
+            "var": "relevantInterestInCompanyOrRelatedSecurities"
+          }
+        ]
+      },
+      "review_note": "The listed-company director must notify the relevant market operator of the relevant securities interest.",
+      "passage_ids": [
+        "205G(1)"
+      ]
+    },
+    {
+      "id": "corp_listed_contract_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorListedPublicCompany",
+        "qualifyingContract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorListedPublicCompany"
+          },
+          {
+            "var": "qualifyingContract"
+          }
+        ]
+      },
+      "review_note": "The notice includes contracts satisfying the benefit or party and delivery-right conditions.",
+      "passage_ids": [
+        "205G(1)"
+      ]
+    },
+    {
+      "id": "corp_securities_notice_details_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeOfRelevantSecuritiesInterest"
+      ],
+      "formula": {
+        "var": "noticeOfRelevantSecuritiesInterest"
+      },
+      "review_note": "The notice must give the number of securities and circumstances giving rise to the interest.",
+      "passage_ids": [
+        "205G(2)"
+      ]
+    },
+    {
+      "id": "corp_initial_market_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "appointment",
+        "retiredAndReappointedSameMeeting",
+        "listing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appointment"
+              },
+              {
+                "not": {
+                  "var": "retiredAndReappointedSameMeeting"
+                }
+              }
+            ]
+          },
+          {
+            "var": "listing"
+          }
+        ]
+      },
+      "review_note": "Initial notice is due within 14 days after the appointment or listing, subject to the reappointment exception.",
+      "passage_ids": [
+        "205G(3)"
+      ]
+    },
+    {
+      "id": "corp_updated_market_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "changeInDirectorsInterests"
+      ],
+      "formula": {
+        "var": "changeInDirectorsInterests"
+      },
+      "review_note": "Notice is due within 14 days after a change.",
+      "passage_ids": [
+        "205G(4)"
+      ]
+    },
+    {
+      "id": "corp_market_notice_already_given_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "informationAlreadyGivenToMarketOperator"
+      ],
+      "formula": {
+        "var": "informationAlreadyGivenToMarketOperator"
+      },
+      "review_note": "The director need not give information already given to the market operator.",
+      "passage_ids": [
+        "205G(5)"
+      ]
+    },
+    {
+      "id": "corp_market_notice_relief_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "asicWrittenReliefOrder"
+      ],
+      "formula": {
+        "var": "asicWrittenReliefOrder"
+      },
+      "review_note": "ASIC may make a written order relieving the specified notification obligation.",
+      "passage_ids": [
+        "205G(6)"
+      ]
+    },
+    {
+      "id": "corp_market_order_gazette_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "orderMadeOrRevokedOrSuspended"
+      ],
+      "formula": {
+        "var": "orderMadeOrRevokedOrSuspended"
+      },
+      "review_note": "Notice of making, revocation or suspension must be published in the Gazette.",
+      "passage_ids": [
+        "205G(8)"
+      ]
+    },
+    {
+      "id": "corp_market_strict_s205g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "contravenesSubsectionOne"
+      ],
+      "formula": {
+        "var": "contravenesSubsectionOne"
+      },
+      "review_note": "Contravention of subsection (1) is an offence of strict liability.",
+      "passage_ids": [
+        "205G(10)"
+      ]
+    }
+  ]
+}

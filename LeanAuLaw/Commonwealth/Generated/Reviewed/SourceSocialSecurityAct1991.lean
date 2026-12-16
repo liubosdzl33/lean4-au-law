@@ -1936,6 +1936,486 @@ theorem social_lifetime_alternative_depends_on_definedBenefit :
 theorem social_lifetime_alternative_rejecting_assignment :
     social_lifetime_alternative false false false = false := rfl
 
+/- Reviewed on 2026-12-17. An asset includes property or money outside Australia.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_asset_includes_overseas_s11 (propertyOrMoney : Bool) : Bool :=
+  propertyOrMoney
+theorem social_asset_includes_overseas_s11_satisfying_assignment :
+    social_asset_includes_overseas_s11 true = true := rfl
+theorem social_asset_includes_overseas_s11_depends_on_propertyOrMoney :
+    (social_asset_includes_overseas_s11 false = false) ∧
+      social_asset_includes_overseas_s11 true = true := by constructor <;> rfl
+theorem social_asset_includes_overseas_s11_rejecting_assignment :
+    social_asset_includes_overseas_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. A reference to the value of the asset means the value of the person’s interest.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_joint_asset_value_s11 (assetJointlyOwned : Bool) : Bool :=
+  assetJointlyOwned
+theorem social_joint_asset_value_s11_satisfying_assignment :
+    social_joint_asset_value_s11 true = true := rfl
+theorem social_joint_asset_value_s11_depends_on_assetJointlyOwned :
+    (social_joint_asset_value_s11 false = false) ∧
+      social_joint_asset_value_s11 true = true := by constructor <;> rfl
+theorem social_joint_asset_value_s11_rejecting_assignment :
+    social_joint_asset_value_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. The charge or encumbrance value relates to the person’s interest.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_joint_charge_value_s11 (assetJointlyOwned : Bool) : Bool :=
+  assetJointlyOwned
+theorem social_joint_charge_value_s11_satisfying_assignment :
+    social_joint_charge_value_s11 true = true := rfl
+theorem social_joint_charge_value_s11_depends_on_assetJointlyOwned :
+    (social_joint_charge_value_s11 false = false) ∧
+      social_joint_charge_value_s11 true = true := by constructor <;> rfl
+theorem social_joint_charge_value_s11_rejecting_assignment :
+    social_joint_charge_value_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. The value of the liability means the value of the person’s share.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_shared_liability_s11 (liabilityShared : Bool) : Bool :=
+  liabilityShared
+theorem social_shared_liability_s11_satisfying_assignment :
+    social_shared_liability_s11 true = true := rfl
+theorem social_shared_liability_s11_depends_on_liabilityShared :
+    (social_shared_liability_s11 false = false) ∧
+      social_shared_liability_s11 true = true := by constructor <;> rfl
+theorem social_shared_liability_s11_rejecting_assignment :
+    social_shared_liability_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. The balance is taken to be an asset of the person.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3AA).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_refundable_balance_asset_s11 (refundableDepositBalanceForPerson : Bool) : Bool :=
+  refundableDepositBalanceForPerson
+theorem social_refundable_balance_asset_s11_satisfying_assignment :
+    social_refundable_balance_asset_s11 true = true := rfl
+theorem social_refundable_balance_asset_s11_depends_on_refundableDepositBalanceForPerson :
+    (social_refundable_balance_asset_s11 false = false) ∧
+      social_refundable_balance_asset_s11 true = true := by constructor <;> rfl
+theorem social_refundable_balance_asset_s11_rejecting_assignment :
+    social_refundable_balance_asset_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. The balance is taken to be an asset of the person.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_bond_balance_asset_s11 (accommodationBondBalanceForPerson : Bool) : Bool :=
+  accommodationBondBalanceForPerson
+theorem social_bond_balance_asset_s11_satisfying_assignment :
+    social_bond_balance_asset_s11 true = true := rfl
+theorem social_bond_balance_asset_s11_depends_on_accommodationBondBalanceForPerson :
+    (social_bond_balance_asset_s11 false = false) ∧
+      social_bond_balance_asset_s11 true = true := by constructor <;> rfl
+theorem social_bond_balance_asset_s11_rejecting_assignment :
+    social_bond_balance_asset_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. The entitlement is taken not to be an asset.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3C).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_bonus_not_asset_s11 (pensionBonusOrBereavementEntitlement : Bool) : Bool :=
+  pensionBonusOrBereavementEntitlement
+theorem social_bonus_not_asset_s11_satisfying_assignment :
+    social_bonus_not_asset_s11 true = true := rfl
+theorem social_bonus_not_asset_s11_depends_on_pensionBonusOrBereavementEntitlement :
+    (social_bonus_not_asset_s11 false = false) ∧
+      social_bonus_not_asset_s11 true = true := by constructor <;> rfl
+theorem social_bonus_not_asset_s11_rejecting_assignment :
+    social_bonus_not_asset_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. A single person with the specified right and security is a homeowner.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_single_homeowner_s11 (notMemberOfCouple rightInPrincipalHome reasonableSecurityOfTenure : Bool) : Bool :=
+  (notMemberOfCouple && rightInPrincipalHome && reasonableSecurityOfTenure)
+theorem social_single_homeowner_s11_satisfying_assignment :
+    social_single_homeowner_s11 true true true = true := rfl
+theorem social_single_homeowner_s11_depends_on_notMemberOfCouple :
+    (social_single_homeowner_s11 false true true = false) ∧
+      social_single_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_single_homeowner_s11_depends_on_rightInPrincipalHome :
+    (social_single_homeowner_s11 true false true = false) ∧
+      social_single_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_single_homeowner_s11_depends_on_reasonableSecurityOfTenure :
+    (social_single_homeowner_s11 true true false = false) ∧
+      social_single_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_single_homeowner_s11_rejecting_assignment :
+    social_single_homeowner_s11 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A member of a couple with the specified right and security is a homeowner.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_couple_homeowner_s11 (memberOfCouple qualifyingRightInOneResidence reasonableSecurityForEitherPartner : Bool) : Bool :=
+  (memberOfCouple && qualifyingRightInOneResidence && reasonableSecurityForEitherPartner)
+theorem social_couple_homeowner_s11_satisfying_assignment :
+    social_couple_homeowner_s11 true true true = true := rfl
+theorem social_couple_homeowner_s11_depends_on_memberOfCouple :
+    (social_couple_homeowner_s11 false true true = false) ∧
+      social_couple_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_couple_homeowner_s11_depends_on_qualifyingRightInOneResidence :
+    (social_couple_homeowner_s11 true false true = false) ∧
+      social_couple_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_couple_homeowner_s11_depends_on_reasonableSecurityForEitherPartner :
+    (social_couple_homeowner_s11 true true false = false) ∧
+      social_couple_homeowner_s11 true true true = true := by constructor <;> rfl
+theorem social_couple_homeowner_s11_rejecting_assignment :
+    social_couple_homeowner_s11 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person is a homeowner while the specified disregard applies.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b. -/
+def social_disregarded_homeowner_s11 (homeProceedsOrResidenceDisregardedUnder1118 : Bool) : Bool :=
+  homeProceedsOrResidenceDisregardedUnder1118
+theorem social_disregarded_homeowner_s11_satisfying_assignment :
+    social_disregarded_homeowner_s11 true = true := rfl
+theorem social_disregarded_homeowner_s11_depends_on_homeProceedsOrResidenceDisregardedUnder1118 :
+    (social_disregarded_homeowner_s11 false = false) ∧
+      social_disregarded_homeowner_s11 true = true := by constructor <;> rfl
+theorem social_disregarded_homeowner_s11_rejecting_assignment :
+    social_disregarded_homeowner_s11 false = false := rfl
+
+/- Reviewed on 2026-12-17. Adjacent land is included to the extent the title and applicable use tests are satisfied.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_adjacent_home_land_s11a (dwellingHouse adjacentLand sameTitle privateLandTest applicableExtendedLandTest : Bool) : Bool :=
+  (dwellingHouse && adjacentLand && sameTitle && (privateLandTest || applicableExtendedLandTest))
+theorem social_adjacent_home_land_s11a_satisfying_assignment :
+    social_adjacent_home_land_s11a true true true false true = true := rfl
+theorem social_adjacent_home_land_s11a_depends_on_dwellingHouse :
+    (social_adjacent_home_land_s11a false true true false true = false) ∧
+      social_adjacent_home_land_s11a true true true false true = true := by constructor <;> rfl
+theorem social_adjacent_home_land_s11a_depends_on_adjacentLand :
+    (social_adjacent_home_land_s11a true false true false true = false) ∧
+      social_adjacent_home_land_s11a true true true false true = true := by constructor <;> rfl
+theorem social_adjacent_home_land_s11a_depends_on_sameTitle :
+    (social_adjacent_home_land_s11a true true false false true = false) ∧
+      social_adjacent_home_land_s11a true true true false true = true := by constructor <;> rfl
+theorem social_adjacent_home_land_s11a_depends_on_privateLandTest :
+    (social_adjacent_home_land_s11a true true true false false = false) ∧
+      social_adjacent_home_land_s11a true true true true false = true := by constructor <;> rfl
+theorem social_adjacent_home_land_s11a_depends_on_applicableExtendedLandTest :
+    (social_adjacent_home_land_s11a true true true false false = false) ∧
+      social_adjacent_home_land_s11a true true true false true = true := by constructor <;> rfl
+theorem social_adjacent_home_land_s11a_rejecting_assignment :
+    social_adjacent_home_land_s11a false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified associated storage is included in the principal home.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_flat_home_storage_s11a (flatOrHomeUnit associatedGarageOrStoreroom primarilyPrivateDomestic : Bool) : Bool :=
+  (flatOrHomeUnit && associatedGarageOrStoreroom && primarilyPrivateDomestic)
+theorem social_flat_home_storage_s11a_satisfying_assignment :
+    social_flat_home_storage_s11a true true true = true := rfl
+theorem social_flat_home_storage_s11a_depends_on_flatOrHomeUnit :
+    (social_flat_home_storage_s11a false true true = false) ∧
+      social_flat_home_storage_s11a true true true = true := by constructor <;> rfl
+theorem social_flat_home_storage_s11a_depends_on_associatedGarageOrStoreroom :
+    (social_flat_home_storage_s11a true false true = false) ∧
+      social_flat_home_storage_s11a true true true = true := by constructor <;> rfl
+theorem social_flat_home_storage_s11a_depends_on_primarilyPrivateDomestic :
+    (social_flat_home_storage_s11a true true false = false) ∧
+      social_flat_home_storage_s11a true true true = true := by constructor <;> rfl
+theorem social_flat_home_storage_s11a_rejecting_assignment :
+    social_flat_home_storage_s11a false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may treat the blocks as held under the same title document in these circumstances.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_same_title_determination_s11a (houseOnBothBlocks heritageProtectedPlace alienationSeriouslyUnderminesDwelling : Bool) : Bool :=
+  (houseOnBothBlocks || heritageProtectedPlace || alienationSeriouslyUnderminesDwelling)
+theorem social_same_title_determination_s11a_satisfying_assignment :
+    social_same_title_determination_s11a false false true = true := rfl
+theorem social_same_title_determination_s11a_depends_on_houseOnBothBlocks :
+    (social_same_title_determination_s11a false false false = false) ∧
+      social_same_title_determination_s11a true false false = true := by constructor <;> rfl
+theorem social_same_title_determination_s11a_depends_on_heritageProtectedPlace :
+    (social_same_title_determination_s11a false false false = false) ∧
+      social_same_title_determination_s11a false true false = true := by constructor <;> rfl
+theorem social_same_title_determination_s11a_depends_on_alienationSeriouslyUnderminesDwelling :
+    (social_same_title_determination_s11a false false false = false) ∧
+      social_same_title_determination_s11a false false true = true := by constructor <;> rfl
+theorem social_same_title_determination_s11a_rejecting_assignment :
+    social_same_title_determination_s11a false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The private land use test includes the dwelling ground floor area in the two-hectare limit.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_private_land_test_s11a (areaAtMostTwoHectares primarilyPrivateDomesticUse : Bool) : Bool :=
+  (areaAtMostTwoHectares && primarilyPrivateDomesticUse)
+theorem social_private_land_test_s11a_satisfying_assignment :
+    social_private_land_test_s11a true true = true := rfl
+theorem social_private_land_test_s11a_depends_on_areaAtMostTwoHectares :
+    (social_private_land_test_s11a false true = false) ∧
+      social_private_land_test_s11a true true = true := by constructor <;> rfl
+theorem social_private_land_test_s11a_depends_on_primarilyPrivateDomesticUse :
+    (social_private_land_test_s11a true false = false) ∧
+      social_private_land_test_s11a true true = true := by constructor <;> rfl
+theorem social_private_land_test_s11a_rejecting_assignment :
+    social_private_land_test_s11a false false = false := rfl
+
+/- Reviewed on 2026-12-17. The extended test applies to a person satisfying all three conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_extended_test_person_s11a (reachedPensionAge qualifiedAndPayableAgePensionOrCarer continuousPrincipalHomeTwentyYears : Bool) : Bool :=
+  (reachedPensionAge && qualifiedAndPayableAgePensionOrCarer && continuousPrincipalHomeTwentyYears)
+theorem social_extended_test_person_s11a_satisfying_assignment :
+    social_extended_test_person_s11a true true true = true := rfl
+theorem social_extended_test_person_s11a_depends_on_reachedPensionAge :
+    (social_extended_test_person_s11a false true true = false) ∧
+      social_extended_test_person_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_person_s11a_depends_on_qualifiedAndPayableAgePensionOrCarer :
+    (social_extended_test_person_s11a true false true = false) ∧
+      social_extended_test_person_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_person_s11a_depends_on_continuousPrincipalHomeTwentyYears :
+    (social_extended_test_person_s11a true true false = false) ∧
+      social_extended_test_person_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_person_s11a_rejecting_assignment :
+    social_extended_test_person_s11a false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The extended test applies to the partner.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_extended_test_partner_s11a (firstPersonQualifies memberOfCouple : Bool) : Bool :=
+  (firstPersonQualifies && memberOfCouple)
+theorem social_extended_test_partner_s11a_satisfying_assignment :
+    social_extended_test_partner_s11a true true = true := rfl
+theorem social_extended_test_partner_s11a_depends_on_firstPersonQualifies :
+    (social_extended_test_partner_s11a false true = false) ∧
+      social_extended_test_partner_s11a true true = true := by constructor <;> rfl
+theorem social_extended_test_partner_s11a_depends_on_memberOfCouple :
+    (social_extended_test_partner_s11a true false = false) ∧
+      social_extended_test_partner_s11a true true = true := by constructor <;> rfl
+theorem social_extended_test_partner_s11a_rejecting_assignment :
+    social_extended_test_partner_s11a false false = false := rfl
+
+/- Reviewed on 2026-12-17. The test continues for the second person while the dwelling remains their principal home.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_extended_test_partner_continues_s11a (testAppliedToPartner noLongerCouple remainsPartnersPrincipalHome : Bool) : Bool :=
+  (testAppliedToPartner && noLongerCouple && remainsPartnersPrincipalHome)
+theorem social_extended_test_partner_continues_s11a_satisfying_assignment :
+    social_extended_test_partner_continues_s11a true true true = true := rfl
+theorem social_extended_test_partner_continues_s11a_depends_on_testAppliedToPartner :
+    (social_extended_test_partner_continues_s11a false true true = false) ∧
+      social_extended_test_partner_continues_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_partner_continues_s11a_depends_on_noLongerCouple :
+    (social_extended_test_partner_continues_s11a true false true = false) ∧
+      social_extended_test_partner_continues_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_partner_continues_s11a_depends_on_remainsPartnersPrincipalHome :
+    (social_extended_test_partner_continues_s11a true true false = false) ∧
+      social_extended_test_partner_continues_s11a true true true = true := by constructor <;> rfl
+theorem social_extended_test_partner_continues_s11a_rejecting_assignment :
+    social_extended_test_partner_continues_s11a false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The extended land use test is satisfied on the stated conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_extended_land_test_s11a (areaMoreThanTwoHectares secretaryDeterminesEffectiveUse : Bool) : Bool :=
+  (areaMoreThanTwoHectares && secretaryDeterminesEffectiveUse)
+theorem social_extended_land_test_s11a_satisfying_assignment :
+    social_extended_land_test_s11a true true = true := rfl
+theorem social_extended_land_test_s11a_depends_on_areaMoreThanTwoHectares :
+    (social_extended_land_test_s11a false true = false) ∧
+      social_extended_land_test_s11a true true = true := by constructor <;> rfl
+theorem social_extended_land_test_s11a_depends_on_secretaryDeterminesEffectiveUse :
+    (social_extended_land_test_s11a true false = false) ∧
+      social_extended_land_test_s11a true true = true := by constructor <;> rfl
+theorem social_extended_land_test_s11a_rejecting_assignment :
+    social_extended_land_test_s11a false false = false := rfl
+
+/- Reviewed on 2026-12-17. The right is taken to give reasonable security unless the Secretary is satisfied otherwise.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a. -/
+def social_security_tenure_default_s11a (hasRightInPrincipalHome secretarySatisfiedNoSecurity : Bool) : Bool :=
+  (hasRightInPrincipalHome && (!secretarySatisfiedNoSecurity))
+theorem social_security_tenure_default_s11a_satisfying_assignment :
+    social_security_tenure_default_s11a true false = true := rfl
+theorem social_security_tenure_default_s11a_depends_on_hasRightInPrincipalHome :
+    (social_security_tenure_default_s11a false false = false) ∧
+      social_security_tenure_default_s11a true false = true := by constructor <;> rfl
+theorem social_security_tenure_default_s11a_depends_on_secretarySatisfiedNoSecurity :
+    (social_security_tenure_default_s11a true false = true) ∧
+      social_security_tenure_default_s11a true true = false := by constructor <;> rfl
+theorem social_security_tenure_default_s11a_rejecting_assignment :
+    social_security_tenure_default_s11a false false = false := rfl
+
+/- Reviewed on 2026-12-17. A member of an ordinary couple has different principal homes on these conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3. -/
+def social_different_homes_couple_s12 (memberOfCouple sharesPrincipalHome illnessSeparatedCouple : Bool) : Bool :=
+  (memberOfCouple && (!sharesPrincipalHome) && (!illnessSeparatedCouple))
+theorem social_different_homes_couple_s12_satisfying_assignment :
+    social_different_homes_couple_s12 true false false = true := rfl
+theorem social_different_homes_couple_s12_depends_on_memberOfCouple :
+    (social_different_homes_couple_s12 false false false = false) ∧
+      social_different_homes_couple_s12 true false false = true := by constructor <;> rfl
+theorem social_different_homes_couple_s12_depends_on_sharesPrincipalHome :
+    (social_different_homes_couple_s12 true false false = true) ∧
+      social_different_homes_couple_s12 true true false = false := by constructor <;> rfl
+theorem social_different_homes_couple_s12_depends_on_illnessSeparatedCouple :
+    (social_different_homes_couple_s12 true false false = true) ∧
+      social_different_homes_couple_s12 true false true = false := by constructor <;> rfl
+theorem social_different_homes_couple_s12_rejecting_assignment :
+    social_different_homes_couple_s12 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The premises constitute a retirement village under subsection (3).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3. -/
+def social_retirement_village_s12 (residentialPremises primarilyIntendedAge55OrOlder specifiedUnits communalFacilities : Bool) : Bool :=
+  (residentialPremises && primarilyIntendedAge55OrOlder && specifiedUnits && communalFacilities)
+theorem social_retirement_village_s12_satisfying_assignment :
+    social_retirement_village_s12 true true true true = true := rfl
+theorem social_retirement_village_s12_depends_on_residentialPremises :
+    (social_retirement_village_s12 false true true true = false) ∧
+      social_retirement_village_s12 true true true true = true := by constructor <;> rfl
+theorem social_retirement_village_s12_depends_on_primarilyIntendedAge55OrOlder :
+    (social_retirement_village_s12 true false true true = false) ∧
+      social_retirement_village_s12 true true true true = true := by constructor <;> rfl
+theorem social_retirement_village_s12_depends_on_specifiedUnits :
+    (social_retirement_village_s12 true true false true = false) ∧
+      social_retirement_village_s12 true true true true = true := by constructor <;> rfl
+theorem social_retirement_village_s12_depends_on_communalFacilities :
+    (social_retirement_village_s12 true true true false = false) ∧
+      social_retirement_village_s12 true true true true = true := by constructor <;> rfl
+theorem social_retirement_village_s12_rejecting_assignment :
+    social_retirement_village_s12 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An intended age above 55 satisfies the at-least-55 requirement.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3. -/
+def social_older_age_intention_s12 (primarilyIntendedForAgeAbove55 : Bool) : Bool :=
+  primarilyIntendedForAgeAbove55
+theorem social_older_age_intention_s12_satisfying_assignment :
+    social_older_age_intention_s12 true = true := rfl
+theorem social_older_age_intention_s12_depends_on_primarilyIntendedForAgeAbove55 :
+    (social_older_age_intention_s12 false = false) ∧
+      social_older_age_intention_s12 true = true := by constructor <;> rfl
+theorem social_older_age_intention_s12_rejecting_assignment :
+    social_older_age_intention_s12 false = false := rfl
+
+/- Reviewed on 2026-12-17. The residential premises are also taken to be a retirement village.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3. -/
+def social_similar_village_s12 (residentialPremises secretarySatisfiedSimilarFunctions : Bool) : Bool :=
+  (residentialPremises && secretarySatisfiedSimilarFunctions)
+theorem social_similar_village_s12_satisfying_assignment :
+    social_similar_village_s12 true true = true := rfl
+theorem social_similar_village_s12_depends_on_residentialPremises :
+    (social_similar_village_s12 false true = false) ∧
+      social_similar_village_s12 true true = true := by constructor <;> rfl
+theorem social_similar_village_s12_depends_on_secretarySatisfiedSimilarFunctions :
+    (social_similar_village_s12 true false = false) ∧
+      social_similar_village_s12 true true = true := by constructor <;> rfl
+theorem social_similar_village_s12_rejecting_assignment :
+    social_similar_village_s12 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person is a retirement village resident.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3. -/
+def social_village_resident_s12 (principalHomeInRetirementVillage : Bool) : Bool :=
+  principalHomeInRetirementVillage
+theorem social_village_resident_s12_satisfying_assignment :
+    social_village_resident_s12 true = true := rfl
+theorem social_village_resident_s12_depends_on_principalHomeInRetirementVillage :
+    (social_village_resident_s12 false = false) ∧
+      social_village_resident_s12 true = true := by constructor <;> rfl
+theorem social_village_resident_s12_rejecting_assignment :
+    social_village_resident_s12 false = false := rfl
+
+/- Reviewed on 2026-12-17. The person has a granny flat interest when the private residence and lifetime right conditions are met.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805. -/
+def social_granny_interest_s12a (privatePrincipalResidence acquiredForValue retainedRight lifetimeAccommodationRight lifeInterest : Bool) : Bool :=
+  (privatePrincipalResidence && (acquiredForValue || retainedRight) && (lifetimeAccommodationRight || lifeInterest))
+theorem social_granny_interest_s12a_satisfying_assignment :
+    social_granny_interest_s12a true false true false true = true := rfl
+theorem social_granny_interest_s12a_depends_on_privatePrincipalResidence :
+    (social_granny_interest_s12a false false true false true = false) ∧
+      social_granny_interest_s12a true false true false true = true := by constructor <;> rfl
+theorem social_granny_interest_s12a_depends_on_acquiredForValue :
+    (social_granny_interest_s12a true false false false true = false) ∧
+      social_granny_interest_s12a true true false false true = true := by constructor <;> rfl
+theorem social_granny_interest_s12a_depends_on_retainedRight :
+    (social_granny_interest_s12a true false false false true = false) ∧
+      social_granny_interest_s12a true false true false true = true := by constructor <;> rfl
+theorem social_granny_interest_s12a_depends_on_lifetimeAccommodationRight :
+    (social_granny_interest_s12a true false true false false = false) ∧
+      social_granny_interest_s12a true false true true false = true := by constructor <;> rfl
+theorem social_granny_interest_s12a_depends_on_lifeInterest :
+    (social_granny_interest_s12a true false true false false = false) ∧
+      social_granny_interest_s12a true false true false true = true := by constructor <;> rfl
+theorem social_granny_interest_s12a_rejecting_assignment :
+    social_granny_interest_s12a false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person is a granny flat resident.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805. -/
+def social_granny_resident_s12a (hasGrannyFlatInterestInPrincipalHome : Bool) : Bool :=
+  hasGrannyFlatInterestInPrincipalHome
+theorem social_granny_resident_s12a_satisfying_assignment :
+    social_granny_resident_s12a true = true := rfl
+theorem social_granny_resident_s12a_depends_on_hasGrannyFlatInterestInPrincipalHome :
+    (social_granny_resident_s12a false = false) ∧
+      social_granny_resident_s12a true = true := by constructor <;> rfl
+theorem social_granny_resident_s12a_rejecting_assignment :
+    social_granny_resident_s12a false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -2955,5 +3435,317 @@ theorem social_lifetime_alternative_input_assignments_are_distinct : (booleanAss
 theorem social_lifetime_alternative_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem social_lifetime_alternative_truth_table_true_count : booleanTrueCount social_lifetime_alternative_truth_table = 1 := by decide
 theorem social_lifetime_alternative_truth_table_false_count : booleanFalseCount social_lifetime_alternative_truth_table = 7 := by decide
+
+def social_asset_includes_overseas_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [propertyOrMoney] =>
+        social_asset_includes_overseas_s11 propertyOrMoney
+    | _ => false)
+theorem social_asset_includes_overseas_s11_truth_table_row_count : social_asset_includes_overseas_s11_truth_table.length = 2 := by simp [social_asset_includes_overseas_s11_truth_table, booleanAssignments_length]
+theorem social_asset_includes_overseas_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_asset_includes_overseas_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_asset_includes_overseas_s11_truth_table_true_count : booleanTrueCount social_asset_includes_overseas_s11_truth_table = 1 := by decide
+theorem social_asset_includes_overseas_s11_truth_table_false_count : booleanFalseCount social_asset_includes_overseas_s11_truth_table = 1 := by decide
+
+def social_joint_asset_value_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [assetJointlyOwned] =>
+        social_joint_asset_value_s11 assetJointlyOwned
+    | _ => false)
+theorem social_joint_asset_value_s11_truth_table_row_count : social_joint_asset_value_s11_truth_table.length = 2 := by simp [social_joint_asset_value_s11_truth_table, booleanAssignments_length]
+theorem social_joint_asset_value_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_joint_asset_value_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_joint_asset_value_s11_truth_table_true_count : booleanTrueCount social_joint_asset_value_s11_truth_table = 1 := by decide
+theorem social_joint_asset_value_s11_truth_table_false_count : booleanFalseCount social_joint_asset_value_s11_truth_table = 1 := by decide
+
+def social_joint_charge_value_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [assetJointlyOwned] =>
+        social_joint_charge_value_s11 assetJointlyOwned
+    | _ => false)
+theorem social_joint_charge_value_s11_truth_table_row_count : social_joint_charge_value_s11_truth_table.length = 2 := by simp [social_joint_charge_value_s11_truth_table, booleanAssignments_length]
+theorem social_joint_charge_value_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_joint_charge_value_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_joint_charge_value_s11_truth_table_true_count : booleanTrueCount social_joint_charge_value_s11_truth_table = 1 := by decide
+theorem social_joint_charge_value_s11_truth_table_false_count : booleanFalseCount social_joint_charge_value_s11_truth_table = 1 := by decide
+
+def social_shared_liability_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [liabilityShared] =>
+        social_shared_liability_s11 liabilityShared
+    | _ => false)
+theorem social_shared_liability_s11_truth_table_row_count : social_shared_liability_s11_truth_table.length = 2 := by simp [social_shared_liability_s11_truth_table, booleanAssignments_length]
+theorem social_shared_liability_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_shared_liability_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_shared_liability_s11_truth_table_true_count : booleanTrueCount social_shared_liability_s11_truth_table = 1 := by decide
+theorem social_shared_liability_s11_truth_table_false_count : booleanFalseCount social_shared_liability_s11_truth_table = 1 := by decide
+
+def social_refundable_balance_asset_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [refundableDepositBalanceForPerson] =>
+        social_refundable_balance_asset_s11 refundableDepositBalanceForPerson
+    | _ => false)
+theorem social_refundable_balance_asset_s11_truth_table_row_count : social_refundable_balance_asset_s11_truth_table.length = 2 := by simp [social_refundable_balance_asset_s11_truth_table, booleanAssignments_length]
+theorem social_refundable_balance_asset_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_refundable_balance_asset_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_refundable_balance_asset_s11_truth_table_true_count : booleanTrueCount social_refundable_balance_asset_s11_truth_table = 1 := by decide
+theorem social_refundable_balance_asset_s11_truth_table_false_count : booleanFalseCount social_refundable_balance_asset_s11_truth_table = 1 := by decide
+
+def social_bond_balance_asset_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [accommodationBondBalanceForPerson] =>
+        social_bond_balance_asset_s11 accommodationBondBalanceForPerson
+    | _ => false)
+theorem social_bond_balance_asset_s11_truth_table_row_count : social_bond_balance_asset_s11_truth_table.length = 2 := by simp [social_bond_balance_asset_s11_truth_table, booleanAssignments_length]
+theorem social_bond_balance_asset_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_bond_balance_asset_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_bond_balance_asset_s11_truth_table_true_count : booleanTrueCount social_bond_balance_asset_s11_truth_table = 1 := by decide
+theorem social_bond_balance_asset_s11_truth_table_false_count : booleanFalseCount social_bond_balance_asset_s11_truth_table = 1 := by decide
+
+def social_bonus_not_asset_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [pensionBonusOrBereavementEntitlement] =>
+        social_bonus_not_asset_s11 pensionBonusOrBereavementEntitlement
+    | _ => false)
+theorem social_bonus_not_asset_s11_truth_table_row_count : social_bonus_not_asset_s11_truth_table.length = 2 := by simp [social_bonus_not_asset_s11_truth_table, booleanAssignments_length]
+theorem social_bonus_not_asset_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_bonus_not_asset_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_bonus_not_asset_s11_truth_table_true_count : booleanTrueCount social_bonus_not_asset_s11_truth_table = 1 := by decide
+theorem social_bonus_not_asset_s11_truth_table_false_count : booleanFalseCount social_bonus_not_asset_s11_truth_table = 1 := by decide
+
+def social_single_homeowner_s11_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notMemberOfCouple, rightInPrincipalHome, reasonableSecurityOfTenure] =>
+        social_single_homeowner_s11 notMemberOfCouple rightInPrincipalHome reasonableSecurityOfTenure
+    | _ => false)
+theorem social_single_homeowner_s11_truth_table_row_count : social_single_homeowner_s11_truth_table.length = 8 := by simp [social_single_homeowner_s11_truth_table, booleanAssignments_length]
+theorem social_single_homeowner_s11_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_single_homeowner_s11_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_single_homeowner_s11_truth_table_true_count : booleanTrueCount social_single_homeowner_s11_truth_table = 1 := by decide
+theorem social_single_homeowner_s11_truth_table_false_count : booleanFalseCount social_single_homeowner_s11_truth_table = 7 := by decide
+
+def social_couple_homeowner_s11_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [memberOfCouple, qualifyingRightInOneResidence, reasonableSecurityForEitherPartner] =>
+        social_couple_homeowner_s11 memberOfCouple qualifyingRightInOneResidence reasonableSecurityForEitherPartner
+    | _ => false)
+theorem social_couple_homeowner_s11_truth_table_row_count : social_couple_homeowner_s11_truth_table.length = 8 := by simp [social_couple_homeowner_s11_truth_table, booleanAssignments_length]
+theorem social_couple_homeowner_s11_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_couple_homeowner_s11_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_couple_homeowner_s11_truth_table_true_count : booleanTrueCount social_couple_homeowner_s11_truth_table = 1 := by decide
+theorem social_couple_homeowner_s11_truth_table_false_count : booleanFalseCount social_couple_homeowner_s11_truth_table = 7 := by decide
+
+def social_disregarded_homeowner_s11_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [homeProceedsOrResidenceDisregardedUnder1118] =>
+        social_disregarded_homeowner_s11 homeProceedsOrResidenceDisregardedUnder1118
+    | _ => false)
+theorem social_disregarded_homeowner_s11_truth_table_row_count : social_disregarded_homeowner_s11_truth_table.length = 2 := by simp [social_disregarded_homeowner_s11_truth_table, booleanAssignments_length]
+theorem social_disregarded_homeowner_s11_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_disregarded_homeowner_s11_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_disregarded_homeowner_s11_truth_table_true_count : booleanTrueCount social_disregarded_homeowner_s11_truth_table = 1 := by decide
+theorem social_disregarded_homeowner_s11_truth_table_false_count : booleanFalseCount social_disregarded_homeowner_s11_truth_table = 1 := by decide
+
+def social_adjacent_home_land_s11a_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [dwellingHouse, adjacentLand, sameTitle, privateLandTest, applicableExtendedLandTest] =>
+        social_adjacent_home_land_s11a dwellingHouse adjacentLand sameTitle privateLandTest applicableExtendedLandTest
+    | _ => false)
+theorem social_adjacent_home_land_s11a_truth_table_row_count : social_adjacent_home_land_s11a_truth_table.length = 32 := by simp [social_adjacent_home_land_s11a_truth_table, booleanAssignments_length]
+theorem social_adjacent_home_land_s11a_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_adjacent_home_land_s11a_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_adjacent_home_land_s11a_truth_table_true_count : booleanTrueCount social_adjacent_home_land_s11a_truth_table = 3 := by decide
+theorem social_adjacent_home_land_s11a_truth_table_false_count : booleanFalseCount social_adjacent_home_land_s11a_truth_table = 29 := by decide
+
+def social_flat_home_storage_s11a_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [flatOrHomeUnit, associatedGarageOrStoreroom, primarilyPrivateDomestic] =>
+        social_flat_home_storage_s11a flatOrHomeUnit associatedGarageOrStoreroom primarilyPrivateDomestic
+    | _ => false)
+theorem social_flat_home_storage_s11a_truth_table_row_count : social_flat_home_storage_s11a_truth_table.length = 8 := by simp [social_flat_home_storage_s11a_truth_table, booleanAssignments_length]
+theorem social_flat_home_storage_s11a_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_flat_home_storage_s11a_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_flat_home_storage_s11a_truth_table_true_count : booleanTrueCount social_flat_home_storage_s11a_truth_table = 1 := by decide
+theorem social_flat_home_storage_s11a_truth_table_false_count : booleanFalseCount social_flat_home_storage_s11a_truth_table = 7 := by decide
+
+def social_same_title_determination_s11a_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [houseOnBothBlocks, heritageProtectedPlace, alienationSeriouslyUnderminesDwelling] =>
+        social_same_title_determination_s11a houseOnBothBlocks heritageProtectedPlace alienationSeriouslyUnderminesDwelling
+    | _ => false)
+theorem social_same_title_determination_s11a_truth_table_row_count : social_same_title_determination_s11a_truth_table.length = 8 := by simp [social_same_title_determination_s11a_truth_table, booleanAssignments_length]
+theorem social_same_title_determination_s11a_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_same_title_determination_s11a_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_same_title_determination_s11a_truth_table_true_count : booleanTrueCount social_same_title_determination_s11a_truth_table = 7 := by decide
+theorem social_same_title_determination_s11a_truth_table_false_count : booleanFalseCount social_same_title_determination_s11a_truth_table = 1 := by decide
+
+def social_private_land_test_s11a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [areaAtMostTwoHectares, primarilyPrivateDomesticUse] =>
+        social_private_land_test_s11a areaAtMostTwoHectares primarilyPrivateDomesticUse
+    | _ => false)
+theorem social_private_land_test_s11a_truth_table_row_count : social_private_land_test_s11a_truth_table.length = 4 := by simp [social_private_land_test_s11a_truth_table, booleanAssignments_length]
+theorem social_private_land_test_s11a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_private_land_test_s11a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_private_land_test_s11a_truth_table_true_count : booleanTrueCount social_private_land_test_s11a_truth_table = 1 := by decide
+theorem social_private_land_test_s11a_truth_table_false_count : booleanFalseCount social_private_land_test_s11a_truth_table = 3 := by decide
+
+def social_extended_test_person_s11a_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reachedPensionAge, qualifiedAndPayableAgePensionOrCarer, continuousPrincipalHomeTwentyYears] =>
+        social_extended_test_person_s11a reachedPensionAge qualifiedAndPayableAgePensionOrCarer continuousPrincipalHomeTwentyYears
+    | _ => false)
+theorem social_extended_test_person_s11a_truth_table_row_count : social_extended_test_person_s11a_truth_table.length = 8 := by simp [social_extended_test_person_s11a_truth_table, booleanAssignments_length]
+theorem social_extended_test_person_s11a_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_extended_test_person_s11a_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_extended_test_person_s11a_truth_table_true_count : booleanTrueCount social_extended_test_person_s11a_truth_table = 1 := by decide
+theorem social_extended_test_person_s11a_truth_table_false_count : booleanFalseCount social_extended_test_person_s11a_truth_table = 7 := by decide
+
+def social_extended_test_partner_s11a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [firstPersonQualifies, memberOfCouple] =>
+        social_extended_test_partner_s11a firstPersonQualifies memberOfCouple
+    | _ => false)
+theorem social_extended_test_partner_s11a_truth_table_row_count : social_extended_test_partner_s11a_truth_table.length = 4 := by simp [social_extended_test_partner_s11a_truth_table, booleanAssignments_length]
+theorem social_extended_test_partner_s11a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_extended_test_partner_s11a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_extended_test_partner_s11a_truth_table_true_count : booleanTrueCount social_extended_test_partner_s11a_truth_table = 1 := by decide
+theorem social_extended_test_partner_s11a_truth_table_false_count : booleanFalseCount social_extended_test_partner_s11a_truth_table = 3 := by decide
+
+def social_extended_test_partner_continues_s11a_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [testAppliedToPartner, noLongerCouple, remainsPartnersPrincipalHome] =>
+        social_extended_test_partner_continues_s11a testAppliedToPartner noLongerCouple remainsPartnersPrincipalHome
+    | _ => false)
+theorem social_extended_test_partner_continues_s11a_truth_table_row_count : social_extended_test_partner_continues_s11a_truth_table.length = 8 := by simp [social_extended_test_partner_continues_s11a_truth_table, booleanAssignments_length]
+theorem social_extended_test_partner_continues_s11a_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_extended_test_partner_continues_s11a_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_extended_test_partner_continues_s11a_truth_table_true_count : booleanTrueCount social_extended_test_partner_continues_s11a_truth_table = 1 := by decide
+theorem social_extended_test_partner_continues_s11a_truth_table_false_count : booleanFalseCount social_extended_test_partner_continues_s11a_truth_table = 7 := by decide
+
+def social_extended_land_test_s11a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [areaMoreThanTwoHectares, secretaryDeterminesEffectiveUse] =>
+        social_extended_land_test_s11a areaMoreThanTwoHectares secretaryDeterminesEffectiveUse
+    | _ => false)
+theorem social_extended_land_test_s11a_truth_table_row_count : social_extended_land_test_s11a_truth_table.length = 4 := by simp [social_extended_land_test_s11a_truth_table, booleanAssignments_length]
+theorem social_extended_land_test_s11a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_extended_land_test_s11a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_extended_land_test_s11a_truth_table_true_count : booleanTrueCount social_extended_land_test_s11a_truth_table = 1 := by decide
+theorem social_extended_land_test_s11a_truth_table_false_count : booleanFalseCount social_extended_land_test_s11a_truth_table = 3 := by decide
+
+def social_security_tenure_default_s11a_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hasRightInPrincipalHome, secretarySatisfiedNoSecurity] =>
+        social_security_tenure_default_s11a hasRightInPrincipalHome secretarySatisfiedNoSecurity
+    | _ => false)
+theorem social_security_tenure_default_s11a_truth_table_row_count : social_security_tenure_default_s11a_truth_table.length = 4 := by simp [social_security_tenure_default_s11a_truth_table, booleanAssignments_length]
+theorem social_security_tenure_default_s11a_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_security_tenure_default_s11a_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_security_tenure_default_s11a_truth_table_true_count : booleanTrueCount social_security_tenure_default_s11a_truth_table = 1 := by decide
+theorem social_security_tenure_default_s11a_truth_table_false_count : booleanFalseCount social_security_tenure_default_s11a_truth_table = 3 := by decide
+
+def social_different_homes_couple_s12_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [memberOfCouple, sharesPrincipalHome, illnessSeparatedCouple] =>
+        social_different_homes_couple_s12 memberOfCouple sharesPrincipalHome illnessSeparatedCouple
+    | _ => false)
+theorem social_different_homes_couple_s12_truth_table_row_count : social_different_homes_couple_s12_truth_table.length = 8 := by simp [social_different_homes_couple_s12_truth_table, booleanAssignments_length]
+theorem social_different_homes_couple_s12_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_different_homes_couple_s12_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_different_homes_couple_s12_truth_table_true_count : booleanTrueCount social_different_homes_couple_s12_truth_table = 1 := by decide
+theorem social_different_homes_couple_s12_truth_table_false_count : booleanFalseCount social_different_homes_couple_s12_truth_table = 7 := by decide
+
+def social_retirement_village_s12_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [residentialPremises, primarilyIntendedAge55OrOlder, specifiedUnits, communalFacilities] =>
+        social_retirement_village_s12 residentialPremises primarilyIntendedAge55OrOlder specifiedUnits communalFacilities
+    | _ => false)
+theorem social_retirement_village_s12_truth_table_row_count : social_retirement_village_s12_truth_table.length = 16 := by simp [social_retirement_village_s12_truth_table, booleanAssignments_length]
+theorem social_retirement_village_s12_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_retirement_village_s12_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_retirement_village_s12_truth_table_true_count : booleanTrueCount social_retirement_village_s12_truth_table = 1 := by decide
+theorem social_retirement_village_s12_truth_table_false_count : booleanFalseCount social_retirement_village_s12_truth_table = 15 := by decide
+
+def social_older_age_intention_s12_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [primarilyIntendedForAgeAbove55] =>
+        social_older_age_intention_s12 primarilyIntendedForAgeAbove55
+    | _ => false)
+theorem social_older_age_intention_s12_truth_table_row_count : social_older_age_intention_s12_truth_table.length = 2 := by simp [social_older_age_intention_s12_truth_table, booleanAssignments_length]
+theorem social_older_age_intention_s12_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_older_age_intention_s12_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_older_age_intention_s12_truth_table_true_count : booleanTrueCount social_older_age_intention_s12_truth_table = 1 := by decide
+theorem social_older_age_intention_s12_truth_table_false_count : booleanFalseCount social_older_age_intention_s12_truth_table = 1 := by decide
+
+def social_similar_village_s12_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [residentialPremises, secretarySatisfiedSimilarFunctions] =>
+        social_similar_village_s12 residentialPremises secretarySatisfiedSimilarFunctions
+    | _ => false)
+theorem social_similar_village_s12_truth_table_row_count : social_similar_village_s12_truth_table.length = 4 := by simp [social_similar_village_s12_truth_table, booleanAssignments_length]
+theorem social_similar_village_s12_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_similar_village_s12_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_similar_village_s12_truth_table_true_count : booleanTrueCount social_similar_village_s12_truth_table = 1 := by decide
+theorem social_similar_village_s12_truth_table_false_count : booleanFalseCount social_similar_village_s12_truth_table = 3 := by decide
+
+def social_village_resident_s12_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [principalHomeInRetirementVillage] =>
+        social_village_resident_s12 principalHomeInRetirementVillage
+    | _ => false)
+theorem social_village_resident_s12_truth_table_row_count : social_village_resident_s12_truth_table.length = 2 := by simp [social_village_resident_s12_truth_table, booleanAssignments_length]
+theorem social_village_resident_s12_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_village_resident_s12_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_village_resident_s12_truth_table_true_count : booleanTrueCount social_village_resident_s12_truth_table = 1 := by decide
+theorem social_village_resident_s12_truth_table_false_count : booleanFalseCount social_village_resident_s12_truth_table = 1 := by decide
+
+def social_granny_interest_s12a_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [privatePrincipalResidence, acquiredForValue, retainedRight, lifetimeAccommodationRight, lifeInterest] =>
+        social_granny_interest_s12a privatePrincipalResidence acquiredForValue retainedRight lifetimeAccommodationRight lifeInterest
+    | _ => false)
+theorem social_granny_interest_s12a_truth_table_row_count : social_granny_interest_s12a_truth_table.length = 32 := by simp [social_granny_interest_s12a_truth_table, booleanAssignments_length]
+theorem social_granny_interest_s12a_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_granny_interest_s12a_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_granny_interest_s12a_truth_table_true_count : booleanTrueCount social_granny_interest_s12a_truth_table = 9 := by decide
+theorem social_granny_interest_s12a_truth_table_false_count : booleanFalseCount social_granny_interest_s12a_truth_table = 23 := by decide
+
+def social_granny_resident_s12a_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hasGrannyFlatInterestInPrincipalHome] =>
+        social_granny_resident_s12a hasGrannyFlatInterestInPrincipalHome
+    | _ => false)
+theorem social_granny_resident_s12a_truth_table_row_count : social_granny_resident_s12a_truth_table.length = 2 := by simp [social_granny_resident_s12a_truth_table, booleanAssignments_length]
+theorem social_granny_resident_s12a_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_granny_resident_s12a_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_granny_resident_s12a_truth_table_true_count : booleanTrueCount social_granny_resident_s12a_truth_table = 1 := by decide
+theorem social_granny_resident_s12a_truth_table_false_count : booleanFalseCount social_granny_resident_s12a_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

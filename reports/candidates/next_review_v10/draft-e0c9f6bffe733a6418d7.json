@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T18:00:46.058527+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "12A",
+  "provision_key": "v3:7c00fed10ef6d5c6799252bd41d9c0ab2ffafc231dfd44ba6e01cb445fc9bfb5",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions",
+  "extractor_version": 5,
+  "provision_sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805",
+  "focus": "1",
+  "focus_span": {
+    "start": 28,
+    "end": 208,
+    "sha256": "7a4fa3861a4817bc7a0a874998300c3d17fd41035a56ea9fcbc9e7d4e82d1ed3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e0c9f6bffe733a6418d7.",
+  "usage": {
+    "elapsed_ms": 1664.03,
+    "prompt_sha256": "19bb26315f0866a367c4599d42ccdb01d7ecdd34cd631263e5f157507448bd26",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 132116966
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1664.03,
+        "prompt_sha256": "19bb26315f0866a367c4599d42ccdb01d7ecdd34cd631263e5f157507448bd26",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 132116966
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_e0c9f6bffe733a6418d7",
+    "meaning": "granny flat interest is defined by subsection (2) when the contrary intention does not appear",
+    "inputs": [
+      "contrary_intention_does_not_appear"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contrary_intention_does_not_appear",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "definition of granny flat interest is not modeled",
+      "definition of granny flat resident is not modeled",
+      "contrary intention appears is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "contrary_intention_does_not_appear"
+  },
+  "evidence_span": {
+    "start": 28,
+    "end": 83,
+    "sha256": "2f7327801f57338066fd59e5b9215cbe0af61cc34199703f24cb688dd16cbce3"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,232 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "11",
+  "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+  "provision_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11": {
+      "start": 0,
+      "end": 8902,
+      "sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b"
+    },
+    "11(1)": {
+      "start": 27,
+      "end": 2845,
+      "sha256": "22732e6ed2170458032f1a824ceb985f8502a63ae0581049cfb8199e65e22c45"
+    },
+    "11(2)": {
+      "start": 2845,
+      "end": 3077,
+      "sha256": "599aa8417e9368773e6f2a3e217f256b3640f3be33ad243529270c776e1ff7d5"
+    },
+    "11(3)": {
+      "start": 3077,
+      "end": 3380,
+      "sha256": "dcc074ebdf9bd1bd2e515162b1bb06cdecd05ce9d21e0b08cb37a168eb25dfcb"
+    },
+    "11(3A)": {
+      "start": 3380,
+      "end": 3580,
+      "sha256": "0aeba1c9507103e24a6a57da9acc11a0fb6626d5e1698cd8f4c84f842389b1a2"
+    },
+    "11(3AA)": {
+      "start": 3580,
+      "end": 3722,
+      "sha256": "5f6586efca69d494ed2a54b85387087f9e6a06fa2a66e32e166621c9a1ca09a9"
+    },
+    "11(3B)": {
+      "start": 3722,
+      "end": 3865,
+      "sha256": "854970e5ade9b19bf984cfad0c2ad1ea5c0da3712df3ba2e530f558700b4e909"
+    },
+    "11(3C)": {
+      "start": 3865,
+      "end": 4045,
+      "sha256": "aaece24c0ee426ca539b2d43fd7e0d99c8771adba54cb3d4c123a991b645bb93"
+    },
+    "11(4)": {
+      "start": 4184,
+      "end": 5295,
+      "sha256": "82e57fc2be639323008a1791179192ca1d16ec514c8240230ad8b3d0d307805e"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_asset_includes_overseas_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "propertyOrMoney"
+      ],
+      "formula": {
+        "var": "propertyOrMoney"
+      },
+      "review_note": "An asset includes property or money outside Australia.",
+      "passage_ids": [
+        "11(1)"
+      ]
+    },
+    {
+      "id": "social_joint_asset_value_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "assetJointlyOwned"
+      ],
+      "formula": {
+        "var": "assetJointlyOwned"
+      },
+      "review_note": "A reference to the value of the asset means the value of the person’s interest.",
+      "passage_ids": [
+        "11(2)"
+      ]
+    },
+    {
+      "id": "social_joint_charge_value_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "assetJointlyOwned"
+      ],
+      "formula": {
+        "var": "assetJointlyOwned"
+      },
+      "review_note": "The charge or encumbrance value relates to the person’s interest.",
+      "passage_ids": [
+        "11(3)"
+      ]
+    },
+    {
+      "id": "social_shared_liability_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "liabilityShared"
+      ],
+      "formula": {
+        "var": "liabilityShared"
+      },
+      "review_note": "The value of the liability means the value of the person’s share.",
+      "passage_ids": [
+        "11(3A)"
+      ]
+    },
+    {
+      "id": "social_refundable_balance_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3AA",
+      "boolean_inputs": [
+        "refundableDepositBalanceForPerson"
+      ],
+      "formula": {
+        "var": "refundableDepositBalanceForPerson"
+      },
+      "review_note": "The balance is taken to be an asset of the person.",
+      "passage_ids": [
+        "11(3AA)"
+      ]
+    },
+    {
+      "id": "social_bond_balance_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "accommodationBondBalanceForPerson"
+      ],
+      "formula": {
+        "var": "accommodationBondBalanceForPerson"
+      },
+      "review_note": "The balance is taken to be an asset of the person.",
+      "passage_ids": [
+        "11(3B)"
+      ]
+    },
+    {
+      "id": "social_bonus_not_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3C",
+      "boolean_inputs": [
+        "pensionBonusOrBereavementEntitlement"
+      ],
+      "formula": {
+        "var": "pensionBonusOrBereavementEntitlement"
+      },
+      "review_note": "The entitlement is taken not to be an asset.",
+      "passage_ids": [
+        "11(3C)"
+      ]
+    },
+    {
+      "id": "social_single_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notMemberOfCouple",
+        "rightInPrincipalHome",
+        "reasonableSecurityOfTenure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notMemberOfCouple"
+          },
+          {
+            "var": "rightInPrincipalHome"
+          },
+          {
+            "var": "reasonableSecurityOfTenure"
+          }
+        ]
+      },
+      "review_note": "A single person with the specified right and security is a homeowner.",
+      "passage_ids": [
+        "11(4)"
+      ]
+    },
+    {
+      "id": "social_couple_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "memberOfCouple",
+        "qualifyingRightInOneResidence",
+        "reasonableSecurityForEitherPartner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberOfCouple"
+          },
+          {
+            "var": "qualifyingRightInOneResidence"
+          },
+          {
+            "var": "reasonableSecurityForEitherPartner"
+          }
+        ]
+      },
+      "review_note": "A member of a couple with the specified right and security is a homeowner.",
+      "passage_ids": [
+        "11(4)"
+      ]
+    },
+    {
+      "id": "social_disregarded_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "homeProceedsOrResidenceDisregardedUnder1118"
+      ],
+      "formula": {
+        "var": "homeProceedsOrResidenceDisregardedUnder1118"
+      },
+      "review_note": "A person is a homeowner while the specified disregard applies.",
+      "passage_ids": [
+        "11(4)"
+      ]
+    }
+  ]
+}

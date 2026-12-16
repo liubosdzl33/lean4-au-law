@@ -1,0 +1,97 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501K",
+  "provision_key": "v3:257e0366057f9b9b969ae1e36d87ee85aa12a19f95669f95ad6214fc6ce7ed5b",
+  "provision_sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501K": {
+      "start": 0,
+      "end": 1088,
+      "sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0"
+    },
+    "501K(1)": {
+      "start": 80,
+      "end": 444,
+      "sha256": "2c5eeca33f41c164e998fc4ba9bf70ae1a65cb52d3734ba66e77a28a61098657"
+    },
+    "501K(2)": {
+      "start": 444,
+      "end": 741,
+      "sha256": "eb2c6e20373ef90a86a40ff686f63d4c95eb6783b2ed51916955136ee0ab22c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_art_privacy_scope_s501k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "artReview",
+        "specifiedProtectionOrBridgingApplicantOrCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "artReview"
+          },
+          {
+            "var": "specifiedProtectionOrBridgingApplicantOrCancellation"
+          }
+        ]
+      },
+      "review_note": "The section applies to review relating to the person in a specified protection or related bridging capacity.",
+      "passage_ids": [
+        "501K(1)"
+      ]
+    },
+    {
+      "id": "migration_art_privacy_person_s501k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reviewWithinSection",
+        "informationMayIdentifyPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewWithinSection"
+          },
+          {
+            "var": "informationMayIdentifyPerson"
+          }
+        ]
+      },
+      "review_note": "The ART must not publish information that may identify the person.",
+      "passage_ids": [
+        "501K(2)"
+      ]
+    },
+    {
+      "id": "migration_art_privacy_relative_s501k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reviewWithinSection",
+        "informationMayIdentifyRelativeOrDependant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewWithinSection"
+          },
+          {
+            "var": "informationMayIdentifyRelativeOrDependant"
+          }
+        ]
+      },
+      "review_note": "The ART must not publish information that may identify a relative or dependant.",
+      "passage_ids": [
+        "501K(2)"
+      ]
+    }
+  ]
+}

@@ -4151,6 +4151,336 @@ theorem migration_part5_cross_reference_depends_on_decisionUnder501AorBorBAorCor
 theorem migration_part5_cross_reference_rejecting_assignment :
     migration_part5_cross_reference false = false := rfl
 
+/- Reviewed on 2026-12-17. A person within the specified transitional categories is taken to have been granted a visa for sections 501 to 501H.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501HA Application of sections 501 to 501H to transitional (permanent) visas and transitional (temporary) visas.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240. -/
+def migration_transitional_grant_s501ha (transitionalPermanentOrTemporaryContinuation takenToHoldTransitionalPermanent : Bool) : Bool :=
+  (transitionalPermanentOrTemporaryContinuation || takenToHoldTransitionalPermanent)
+theorem migration_transitional_grant_s501ha_satisfying_assignment :
+    migration_transitional_grant_s501ha false true = true := rfl
+theorem migration_transitional_grant_s501ha_depends_on_transitionalPermanentOrTemporaryContinuation :
+    (migration_transitional_grant_s501ha false false = false) ∧
+      migration_transitional_grant_s501ha true false = true := by constructor <;> rfl
+theorem migration_transitional_grant_s501ha_depends_on_takenToHoldTransitionalPermanent :
+    (migration_transitional_grant_s501ha false false = false) ∧
+      migration_transitional_grant_s501ha false true = true := by constructor <;> rfl
+theorem migration_transitional_grant_s501ha_rejecting_assignment :
+    migration_transitional_grant_s501ha false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may substitute a more favourable decision, including one outside the ART’s powers.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_protection_substitute_s501j (ministerThinksPublicInterest artProtectionVisaDecision : Bool) : Bool :=
+  (ministerThinksPublicInterest && artProtectionVisaDecision)
+theorem migration_protection_substitute_s501j_satisfying_assignment :
+    migration_protection_substitute_s501j true true = true := rfl
+theorem migration_protection_substitute_s501j_depends_on_ministerThinksPublicInterest :
+    (migration_protection_substitute_s501j false true = false) ∧
+      migration_protection_substitute_s501j true true = true := by constructor <;> rfl
+theorem migration_protection_substitute_s501j_depends_on_artProtectionVisaDecision :
+    (migration_protection_substitute_s501j true false = false) ∧
+      migration_protection_substitute_s501j true true = true := by constructor <;> rfl
+theorem migration_protection_substitute_s501j_rejecting_assignment :
+    migration_protection_substitute_s501j false false = false := rfl
+
+/- Reviewed on 2026-12-17. The decision is an ART protection visa decision.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_protection_decision_s501j (artDecision concernsProtectionApplicationOrCancellation : Bool) : Bool :=
+  (artDecision && concernsProtectionApplicationOrCancellation)
+theorem migration_protection_decision_s501j_satisfying_assignment :
+    migration_protection_decision_s501j true true = true := rfl
+theorem migration_protection_decision_s501j_depends_on_artDecision :
+    (migration_protection_decision_s501j false true = false) ∧
+      migration_protection_decision_s501j true true = true := by constructor <;> rfl
+theorem migration_protection_decision_s501j_depends_on_concernsProtectionApplicationOrCancellation :
+    (migration_protection_decision_s501j true false = false) ∧
+      migration_protection_decision_s501j true true = true := by constructor <;> rfl
+theorem migration_protection_decision_s501j_rejecting_assignment :
+    migration_protection_decision_s501j false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister is not bound by the specified subdivisions or regulations when exercising this power.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_substitution_exclusions_s501j (exercisingSubsectionOnePower : Bool) : Bool :=
+  exercisingSubsectionOnePower
+theorem migration_substitution_exclusions_s501j_satisfying_assignment :
+    migration_substitution_exclusions_s501j true = true := rfl
+theorem migration_substitution_exclusions_s501j_depends_on_exercisingSubsectionOnePower :
+    (migration_substitution_exclusions_s501j false = false) ∧
+      migration_substitution_exclusions_s501j true = true := by constructor <;> rfl
+theorem migration_substitution_exclusions_s501j_rejecting_assignment :
+    migration_substitution_exclusions_s501j false = false := rfl
+
+/- Reviewed on 2026-12-17. Only the Minister personally may exercise the power.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_substitution_personal_s501j (exerciseSubsectionOnePower : Bool) : Bool :=
+  exerciseSubsectionOnePower
+theorem migration_substitution_personal_s501j_satisfying_assignment :
+    migration_substitution_personal_s501j true = true := rfl
+theorem migration_substitution_personal_s501j_depends_on_exerciseSubsectionOnePower :
+    (migration_substitution_personal_s501j false = false) ∧
+      migration_substitution_personal_s501j true = true := by constructor <;> rfl
+theorem migration_substitution_personal_s501j_rejecting_assignment :
+    migration_substitution_personal_s501j false = false := rfl
+
+/- Reviewed on 2026-12-17. A statement of both decisions and reasons including public interest reasons must be laid before each House.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_substitution_statement_s501j (ministerSubstitutedDecision : Bool) : Bool :=
+  ministerSubstitutedDecision
+theorem migration_substitution_statement_s501j_satisfying_assignment :
+    migration_substitution_statement_s501j true = true := rfl
+theorem migration_substitution_statement_s501j_depends_on_ministerSubstitutedDecision :
+    (migration_substitution_statement_s501j false = false) ∧
+      migration_substitution_statement_s501j true = true := by constructor <;> rfl
+theorem migration_substitution_statement_s501j_rejecting_assignment :
+    migration_substitution_statement_s501j false = false := rfl
+
+/- Reviewed on 2026-12-17. The statement must omit the applicant’s name and identifying information.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_statement_redaction_s501j (statementUnderSubsectionFive mayIdentifyApplicant : Bool) : Bool :=
+  (statementUnderSubsectionFive && mayIdentifyApplicant)
+theorem migration_statement_redaction_s501j_satisfying_assignment :
+    migration_statement_redaction_s501j true true = true := rfl
+theorem migration_statement_redaction_s501j_depends_on_statementUnderSubsectionFive :
+    (migration_statement_redaction_s501j false true = false) ∧
+      migration_statement_redaction_s501j true true = true := by constructor <;> rfl
+theorem migration_statement_redaction_s501j_depends_on_mayIdentifyApplicant :
+    (migration_statement_redaction_s501j true false = false) ∧
+      migration_statement_redaction_s501j true true = true := by constructor <;> rfl
+theorem migration_statement_redaction_s501j_rejecting_assignment :
+    migration_statement_redaction_s501j false false = false := rfl
+
+/- Reviewed on 2026-12-17. The statement must omit identifying information about the other person in this case.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_other_redaction_s501j (statementUnderSubsectionFive identifiesOtherPerson ministerThinksNonpublicationPublicInterest : Bool) : Bool :=
+  (statementUnderSubsectionFive && identifiesOtherPerson && ministerThinksNonpublicationPublicInterest)
+theorem migration_other_redaction_s501j_satisfying_assignment :
+    migration_other_redaction_s501j true true true = true := rfl
+theorem migration_other_redaction_s501j_depends_on_statementUnderSubsectionFive :
+    (migration_other_redaction_s501j false true true = false) ∧
+      migration_other_redaction_s501j true true true = true := by constructor <;> rfl
+theorem migration_other_redaction_s501j_depends_on_identifiesOtherPerson :
+    (migration_other_redaction_s501j true false true = false) ∧
+      migration_other_redaction_s501j true true true = true := by constructor <;> rfl
+theorem migration_other_redaction_s501j_depends_on_ministerThinksNonpublicationPublicInterest :
+    (migration_other_redaction_s501j true true false = false) ∧
+      migration_other_redaction_s501j true true true = true := by constructor <;> rfl
+theorem migration_other_redaction_s501j_rejecting_assignment :
+    migration_other_redaction_s501j false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The statement must be laid within 15 sitting days of each House after the specified half-year boundary.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_statement_timing_s501j (statementUnderSubsectionFive : Bool) : Bool :=
+  statementUnderSubsectionFive
+theorem migration_statement_timing_s501j_satisfying_assignment :
+    migration_statement_timing_s501j true = true := rfl
+theorem migration_statement_timing_s501j_depends_on_statementUnderSubsectionFive :
+    (migration_statement_timing_s501j false = false) ∧
+      migration_statement_timing_s501j true = true := by constructor <;> rfl
+theorem migration_statement_timing_s501j_rejecting_assignment :
+    migration_statement_timing_s501j false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister has no duty to consider exercising the power for a decision, even when requested.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca. -/
+def migration_no_consideration_duty_s501j (decisionUnderConsideration : Bool) : Bool :=
+  decisionUnderConsideration
+theorem migration_no_consideration_duty_s501j_satisfying_assignment :
+    migration_no_consideration_duty_s501j true = true := rfl
+theorem migration_no_consideration_duty_s501j_depends_on_decisionUnderConsideration :
+    (migration_no_consideration_duty_s501j false = false) ∧
+      migration_no_consideration_duty_s501j true = true := by constructor <;> rfl
+theorem migration_no_consideration_duty_s501j_rejecting_assignment :
+    migration_no_consideration_duty_s501j false = false := rfl
+
+/- Reviewed on 2026-12-17. The section applies to review relating to the person in a specified protection or related bridging capacity.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0. -/
+def migration_art_privacy_scope_s501k (artReview specifiedProtectionOrBridgingApplicantOrCancellation : Bool) : Bool :=
+  (artReview && specifiedProtectionOrBridgingApplicantOrCancellation)
+theorem migration_art_privacy_scope_s501k_satisfying_assignment :
+    migration_art_privacy_scope_s501k true true = true := rfl
+theorem migration_art_privacy_scope_s501k_depends_on_artReview :
+    (migration_art_privacy_scope_s501k false true = false) ∧
+      migration_art_privacy_scope_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_scope_s501k_depends_on_specifiedProtectionOrBridgingApplicantOrCancellation :
+    (migration_art_privacy_scope_s501k true false = false) ∧
+      migration_art_privacy_scope_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_scope_s501k_rejecting_assignment :
+    migration_art_privacy_scope_s501k false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ART must not publish information that may identify the person.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0. -/
+def migration_art_privacy_person_s501k (reviewWithinSection informationMayIdentifyPerson : Bool) : Bool :=
+  (reviewWithinSection && informationMayIdentifyPerson)
+theorem migration_art_privacy_person_s501k_satisfying_assignment :
+    migration_art_privacy_person_s501k true true = true := rfl
+theorem migration_art_privacy_person_s501k_depends_on_reviewWithinSection :
+    (migration_art_privacy_person_s501k false true = false) ∧
+      migration_art_privacy_person_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_person_s501k_depends_on_informationMayIdentifyPerson :
+    (migration_art_privacy_person_s501k true false = false) ∧
+      migration_art_privacy_person_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_person_s501k_rejecting_assignment :
+    migration_art_privacy_person_s501k false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ART must not publish information that may identify a relative or dependant.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0. -/
+def migration_art_privacy_relative_s501k (reviewWithinSection informationMayIdentifyRelativeOrDependant : Bool) : Bool :=
+  (reviewWithinSection && informationMayIdentifyRelativeOrDependant)
+theorem migration_art_privacy_relative_s501k_satisfying_assignment :
+    migration_art_privacy_relative_s501k true true = true := rfl
+theorem migration_art_privacy_relative_s501k_depends_on_reviewWithinSection :
+    (migration_art_privacy_relative_s501k false true = false) ∧
+      migration_art_privacy_relative_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_relative_s501k_depends_on_informationMayIdentifyRelativeOrDependant :
+    (migration_art_privacy_relative_s501k true false = false) ∧
+      migration_art_privacy_relative_s501k true true = true := by constructor <;> rfl
+theorem migration_art_privacy_relative_s501k_rejecting_assignment :
+    migration_art_privacy_relative_s501k false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may require the agency head to disclose the specified personal information.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_information_request_s501l (writtenNotice specifiedKindAndPersonOrClass : Bool) : Bool :=
+  (writtenNotice && specifiedKindAndPersonOrClass)
+theorem migration_information_request_s501l_satisfying_assignment :
+    migration_information_request_s501l true true = true := rfl
+theorem migration_information_request_s501l_depends_on_writtenNotice :
+    (migration_information_request_s501l false true = false) ∧
+      migration_information_request_s501l true true = true := by constructor <;> rfl
+theorem migration_information_request_s501l_depends_on_specifiedKindAndPersonOrClass :
+    (migration_information_request_s501l true false = false) ∧
+      migration_information_request_s501l true true = true := by constructor <;> rfl
+theorem migration_information_request_s501l_rejecting_assignment :
+    migration_information_request_s501l false false = false := rfl
+
+/- Reviewed on 2026-12-17. A notice requires both reasonable beliefs about availability and character-test relevance.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_information_notice_limit_s501l (reasonablyBelievesAvailable reasonablyBelievesCharacterRelevant : Bool) : Bool :=
+  (reasonablyBelievesAvailable && reasonablyBelievesCharacterRelevant)
+theorem migration_information_notice_limit_s501l_satisfying_assignment :
+    migration_information_notice_limit_s501l true true = true := rfl
+theorem migration_information_notice_limit_s501l_depends_on_reasonablyBelievesAvailable :
+    (migration_information_notice_limit_s501l false true = false) ∧
+      migration_information_notice_limit_s501l true true = true := by constructor <;> rfl
+theorem migration_information_notice_limit_s501l_depends_on_reasonablyBelievesCharacterRelevant :
+    (migration_information_notice_limit_s501l true false = false) ∧
+      migration_information_notice_limit_s501l true true = true := by constructor <;> rfl
+theorem migration_information_notice_limit_s501l_rejecting_assignment :
+    migration_information_notice_limit_s501l false false = false := rfl
+
+/- Reviewed on 2026-12-17. The agency head must comply as soon as practicable to the extent information is available.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_information_disclose_s501l (noticeGiven hasOrCanReasonablyAcquire : Bool) : Bool :=
+  (noticeGiven && hasOrCanReasonablyAcquire)
+theorem migration_information_disclose_s501l_satisfying_assignment :
+    migration_information_disclose_s501l true true = true := rfl
+theorem migration_information_disclose_s501l_depends_on_noticeGiven :
+    (migration_information_disclose_s501l false true = false) ∧
+      migration_information_disclose_s501l true true = true := by constructor <;> rfl
+theorem migration_information_disclose_s501l_depends_on_hasOrCanReasonablyAcquire :
+    (migration_information_disclose_s501l true false = false) ∧
+      migration_information_disclose_s501l true true = true := by constructor <;> rfl
+theorem migration_information_disclose_s501l_rejecting_assignment :
+    migration_information_disclose_s501l false false = false := rfl
+
+/- Reviewed on 2026-12-17. The registrar need not comply to the extent the information concerns proceedings not finally determined.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_court_exception_s501l (courtRegistrar informationRelatesToUnfinalisedCourtProceedings : Bool) : Bool :=
+  (courtRegistrar && informationRelatesToUnfinalisedCourtProceedings)
+theorem migration_court_exception_s501l_satisfying_assignment :
+    migration_court_exception_s501l true true = true := rfl
+theorem migration_court_exception_s501l_depends_on_courtRegistrar :
+    (migration_court_exception_s501l false true = false) ∧
+      migration_court_exception_s501l true true = true := by constructor <;> rfl
+theorem migration_court_exception_s501l_depends_on_informationRelatesToUnfinalisedCourtProceedings :
+    (migration_court_exception_s501l true false = false) ∧
+      migration_court_exception_s501l true true = true := by constructor <;> rfl
+theorem migration_court_exception_s501l_rejecting_assignment :
+    migration_court_exception_s501l false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified privacy law is not an excuse for noncompliance.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_privacy_no_excuse_s501l (noticeGiven lawPrimarilyProtectsPrivacy lawRegulatesPersonalDisclosureOrUse : Bool) : Bool :=
+  (noticeGiven && lawPrimarilyProtectsPrivacy && lawRegulatesPersonalDisclosureOrUse)
+theorem migration_privacy_no_excuse_s501l_satisfying_assignment :
+    migration_privacy_no_excuse_s501l true true true = true := rfl
+theorem migration_privacy_no_excuse_s501l_depends_on_noticeGiven :
+    (migration_privacy_no_excuse_s501l false true true = false) ∧
+      migration_privacy_no_excuse_s501l true true true = true := by constructor <;> rfl
+theorem migration_privacy_no_excuse_s501l_depends_on_lawPrimarilyProtectsPrivacy :
+    (migration_privacy_no_excuse_s501l true false true = false) ∧
+      migration_privacy_no_excuse_s501l true true true = true := by constructor <;> rfl
+theorem migration_privacy_no_excuse_s501l_depends_on_lawRegulatesPersonalDisclosureOrUse :
+    (migration_privacy_no_excuse_s501l true true false = false) ∧
+      migration_privacy_no_excuse_s501l true true true = true := by constructor <;> rfl
+theorem migration_privacy_no_excuse_s501l_rejecting_assignment :
+    migration_privacy_no_excuse_s501l false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified disclosure alone does not create liability for the listed proceedings.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b. -/
+def migration_disclosure_immunity_s501l (informationGivenToMinisterToEnsureCompliance : Bool) : Bool :=
+  informationGivenToMinisterToEnsureCompliance
+theorem migration_disclosure_immunity_s501l_satisfying_assignment :
+    migration_disclosure_immunity_s501l true = true := rfl
+theorem migration_disclosure_immunity_s501l_depends_on_informationGivenToMinisterToEnsureCompliance :
+    (migration_disclosure_immunity_s501l false = false) ∧
+      migration_disclosure_immunity_s501l true = true := by constructor <;> rfl
+theorem migration_disclosure_immunity_s501l_rejecting_assignment :
+    migration_disclosure_immunity_s501l false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -6866,5 +7196,233 @@ theorem migration_part5_cross_reference_input_assignments_are_distinct : (boolea
 theorem migration_part5_cross_reference_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_part5_cross_reference_truth_table_true_count : booleanTrueCount migration_part5_cross_reference_truth_table = 1 := by decide
 theorem migration_part5_cross_reference_truth_table_false_count : booleanFalseCount migration_part5_cross_reference_truth_table = 1 := by decide
+
+def migration_transitional_grant_s501ha_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transitionalPermanentOrTemporaryContinuation, takenToHoldTransitionalPermanent] =>
+        migration_transitional_grant_s501ha transitionalPermanentOrTemporaryContinuation takenToHoldTransitionalPermanent
+    | _ => false)
+theorem migration_transitional_grant_s501ha_truth_table_row_count : migration_transitional_grant_s501ha_truth_table.length = 4 := by simp [migration_transitional_grant_s501ha_truth_table, booleanAssignments_length]
+theorem migration_transitional_grant_s501ha_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_transitional_grant_s501ha_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_transitional_grant_s501ha_truth_table_true_count : booleanTrueCount migration_transitional_grant_s501ha_truth_table = 3 := by decide
+theorem migration_transitional_grant_s501ha_truth_table_false_count : booleanFalseCount migration_transitional_grant_s501ha_truth_table = 1 := by decide
+
+def migration_protection_substitute_s501j_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ministerThinksPublicInterest, artProtectionVisaDecision] =>
+        migration_protection_substitute_s501j ministerThinksPublicInterest artProtectionVisaDecision
+    | _ => false)
+theorem migration_protection_substitute_s501j_truth_table_row_count : migration_protection_substitute_s501j_truth_table.length = 4 := by simp [migration_protection_substitute_s501j_truth_table, booleanAssignments_length]
+theorem migration_protection_substitute_s501j_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_protection_substitute_s501j_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_protection_substitute_s501j_truth_table_true_count : booleanTrueCount migration_protection_substitute_s501j_truth_table = 1 := by decide
+theorem migration_protection_substitute_s501j_truth_table_false_count : booleanFalseCount migration_protection_substitute_s501j_truth_table = 3 := by decide
+
+def migration_protection_decision_s501j_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [artDecision, concernsProtectionApplicationOrCancellation] =>
+        migration_protection_decision_s501j artDecision concernsProtectionApplicationOrCancellation
+    | _ => false)
+theorem migration_protection_decision_s501j_truth_table_row_count : migration_protection_decision_s501j_truth_table.length = 4 := by simp [migration_protection_decision_s501j_truth_table, booleanAssignments_length]
+theorem migration_protection_decision_s501j_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_protection_decision_s501j_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_protection_decision_s501j_truth_table_true_count : booleanTrueCount migration_protection_decision_s501j_truth_table = 1 := by decide
+theorem migration_protection_decision_s501j_truth_table_false_count : booleanFalseCount migration_protection_decision_s501j_truth_table = 3 := by decide
+
+def migration_substitution_exclusions_s501j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exercisingSubsectionOnePower] =>
+        migration_substitution_exclusions_s501j exercisingSubsectionOnePower
+    | _ => false)
+theorem migration_substitution_exclusions_s501j_truth_table_row_count : migration_substitution_exclusions_s501j_truth_table.length = 2 := by simp [migration_substitution_exclusions_s501j_truth_table, booleanAssignments_length]
+theorem migration_substitution_exclusions_s501j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_substitution_exclusions_s501j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_substitution_exclusions_s501j_truth_table_true_count : booleanTrueCount migration_substitution_exclusions_s501j_truth_table = 1 := by decide
+theorem migration_substitution_exclusions_s501j_truth_table_false_count : booleanFalseCount migration_substitution_exclusions_s501j_truth_table = 1 := by decide
+
+def migration_substitution_personal_s501j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exerciseSubsectionOnePower] =>
+        migration_substitution_personal_s501j exerciseSubsectionOnePower
+    | _ => false)
+theorem migration_substitution_personal_s501j_truth_table_row_count : migration_substitution_personal_s501j_truth_table.length = 2 := by simp [migration_substitution_personal_s501j_truth_table, booleanAssignments_length]
+theorem migration_substitution_personal_s501j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_substitution_personal_s501j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_substitution_personal_s501j_truth_table_true_count : booleanTrueCount migration_substitution_personal_s501j_truth_table = 1 := by decide
+theorem migration_substitution_personal_s501j_truth_table_false_count : booleanFalseCount migration_substitution_personal_s501j_truth_table = 1 := by decide
+
+def migration_substitution_statement_s501j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ministerSubstitutedDecision] =>
+        migration_substitution_statement_s501j ministerSubstitutedDecision
+    | _ => false)
+theorem migration_substitution_statement_s501j_truth_table_row_count : migration_substitution_statement_s501j_truth_table.length = 2 := by simp [migration_substitution_statement_s501j_truth_table, booleanAssignments_length]
+theorem migration_substitution_statement_s501j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_substitution_statement_s501j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_substitution_statement_s501j_truth_table_true_count : booleanTrueCount migration_substitution_statement_s501j_truth_table = 1 := by decide
+theorem migration_substitution_statement_s501j_truth_table_false_count : booleanFalseCount migration_substitution_statement_s501j_truth_table = 1 := by decide
+
+def migration_statement_redaction_s501j_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [statementUnderSubsectionFive, mayIdentifyApplicant] =>
+        migration_statement_redaction_s501j statementUnderSubsectionFive mayIdentifyApplicant
+    | _ => false)
+theorem migration_statement_redaction_s501j_truth_table_row_count : migration_statement_redaction_s501j_truth_table.length = 4 := by simp [migration_statement_redaction_s501j_truth_table, booleanAssignments_length]
+theorem migration_statement_redaction_s501j_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_statement_redaction_s501j_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_statement_redaction_s501j_truth_table_true_count : booleanTrueCount migration_statement_redaction_s501j_truth_table = 1 := by decide
+theorem migration_statement_redaction_s501j_truth_table_false_count : booleanFalseCount migration_statement_redaction_s501j_truth_table = 3 := by decide
+
+def migration_other_redaction_s501j_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [statementUnderSubsectionFive, identifiesOtherPerson, ministerThinksNonpublicationPublicInterest] =>
+        migration_other_redaction_s501j statementUnderSubsectionFive identifiesOtherPerson ministerThinksNonpublicationPublicInterest
+    | _ => false)
+theorem migration_other_redaction_s501j_truth_table_row_count : migration_other_redaction_s501j_truth_table.length = 8 := by simp [migration_other_redaction_s501j_truth_table, booleanAssignments_length]
+theorem migration_other_redaction_s501j_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_other_redaction_s501j_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_other_redaction_s501j_truth_table_true_count : booleanTrueCount migration_other_redaction_s501j_truth_table = 1 := by decide
+theorem migration_other_redaction_s501j_truth_table_false_count : booleanFalseCount migration_other_redaction_s501j_truth_table = 7 := by decide
+
+def migration_statement_timing_s501j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [statementUnderSubsectionFive] =>
+        migration_statement_timing_s501j statementUnderSubsectionFive
+    | _ => false)
+theorem migration_statement_timing_s501j_truth_table_row_count : migration_statement_timing_s501j_truth_table.length = 2 := by simp [migration_statement_timing_s501j_truth_table, booleanAssignments_length]
+theorem migration_statement_timing_s501j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_statement_timing_s501j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_statement_timing_s501j_truth_table_true_count : booleanTrueCount migration_statement_timing_s501j_truth_table = 1 := by decide
+theorem migration_statement_timing_s501j_truth_table_false_count : booleanFalseCount migration_statement_timing_s501j_truth_table = 1 := by decide
+
+def migration_no_consideration_duty_s501j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionUnderConsideration] =>
+        migration_no_consideration_duty_s501j decisionUnderConsideration
+    | _ => false)
+theorem migration_no_consideration_duty_s501j_truth_table_row_count : migration_no_consideration_duty_s501j_truth_table.length = 2 := by simp [migration_no_consideration_duty_s501j_truth_table, booleanAssignments_length]
+theorem migration_no_consideration_duty_s501j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_no_consideration_duty_s501j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_no_consideration_duty_s501j_truth_table_true_count : booleanTrueCount migration_no_consideration_duty_s501j_truth_table = 1 := by decide
+theorem migration_no_consideration_duty_s501j_truth_table_false_count : booleanFalseCount migration_no_consideration_duty_s501j_truth_table = 1 := by decide
+
+def migration_art_privacy_scope_s501k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [artReview, specifiedProtectionOrBridgingApplicantOrCancellation] =>
+        migration_art_privacy_scope_s501k artReview specifiedProtectionOrBridgingApplicantOrCancellation
+    | _ => false)
+theorem migration_art_privacy_scope_s501k_truth_table_row_count : migration_art_privacy_scope_s501k_truth_table.length = 4 := by simp [migration_art_privacy_scope_s501k_truth_table, booleanAssignments_length]
+theorem migration_art_privacy_scope_s501k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_art_privacy_scope_s501k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_art_privacy_scope_s501k_truth_table_true_count : booleanTrueCount migration_art_privacy_scope_s501k_truth_table = 1 := by decide
+theorem migration_art_privacy_scope_s501k_truth_table_false_count : booleanFalseCount migration_art_privacy_scope_s501k_truth_table = 3 := by decide
+
+def migration_art_privacy_person_s501k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reviewWithinSection, informationMayIdentifyPerson] =>
+        migration_art_privacy_person_s501k reviewWithinSection informationMayIdentifyPerson
+    | _ => false)
+theorem migration_art_privacy_person_s501k_truth_table_row_count : migration_art_privacy_person_s501k_truth_table.length = 4 := by simp [migration_art_privacy_person_s501k_truth_table, booleanAssignments_length]
+theorem migration_art_privacy_person_s501k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_art_privacy_person_s501k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_art_privacy_person_s501k_truth_table_true_count : booleanTrueCount migration_art_privacy_person_s501k_truth_table = 1 := by decide
+theorem migration_art_privacy_person_s501k_truth_table_false_count : booleanFalseCount migration_art_privacy_person_s501k_truth_table = 3 := by decide
+
+def migration_art_privacy_relative_s501k_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reviewWithinSection, informationMayIdentifyRelativeOrDependant] =>
+        migration_art_privacy_relative_s501k reviewWithinSection informationMayIdentifyRelativeOrDependant
+    | _ => false)
+theorem migration_art_privacy_relative_s501k_truth_table_row_count : migration_art_privacy_relative_s501k_truth_table.length = 4 := by simp [migration_art_privacy_relative_s501k_truth_table, booleanAssignments_length]
+theorem migration_art_privacy_relative_s501k_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_art_privacy_relative_s501k_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_art_privacy_relative_s501k_truth_table_true_count : booleanTrueCount migration_art_privacy_relative_s501k_truth_table = 1 := by decide
+theorem migration_art_privacy_relative_s501k_truth_table_false_count : booleanFalseCount migration_art_privacy_relative_s501k_truth_table = 3 := by decide
+
+def migration_information_request_s501l_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, specifiedKindAndPersonOrClass] =>
+        migration_information_request_s501l writtenNotice specifiedKindAndPersonOrClass
+    | _ => false)
+theorem migration_information_request_s501l_truth_table_row_count : migration_information_request_s501l_truth_table.length = 4 := by simp [migration_information_request_s501l_truth_table, booleanAssignments_length]
+theorem migration_information_request_s501l_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_information_request_s501l_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_information_request_s501l_truth_table_true_count : booleanTrueCount migration_information_request_s501l_truth_table = 1 := by decide
+theorem migration_information_request_s501l_truth_table_false_count : booleanFalseCount migration_information_request_s501l_truth_table = 3 := by decide
+
+def migration_information_notice_limit_s501l_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonablyBelievesAvailable, reasonablyBelievesCharacterRelevant] =>
+        migration_information_notice_limit_s501l reasonablyBelievesAvailable reasonablyBelievesCharacterRelevant
+    | _ => false)
+theorem migration_information_notice_limit_s501l_truth_table_row_count : migration_information_notice_limit_s501l_truth_table.length = 4 := by simp [migration_information_notice_limit_s501l_truth_table, booleanAssignments_length]
+theorem migration_information_notice_limit_s501l_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_information_notice_limit_s501l_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_information_notice_limit_s501l_truth_table_true_count : booleanTrueCount migration_information_notice_limit_s501l_truth_table = 1 := by decide
+theorem migration_information_notice_limit_s501l_truth_table_false_count : booleanFalseCount migration_information_notice_limit_s501l_truth_table = 3 := by decide
+
+def migration_information_disclose_s501l_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, hasOrCanReasonablyAcquire] =>
+        migration_information_disclose_s501l noticeGiven hasOrCanReasonablyAcquire
+    | _ => false)
+theorem migration_information_disclose_s501l_truth_table_row_count : migration_information_disclose_s501l_truth_table.length = 4 := by simp [migration_information_disclose_s501l_truth_table, booleanAssignments_length]
+theorem migration_information_disclose_s501l_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_information_disclose_s501l_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_information_disclose_s501l_truth_table_true_count : booleanTrueCount migration_information_disclose_s501l_truth_table = 1 := by decide
+theorem migration_information_disclose_s501l_truth_table_false_count : booleanFalseCount migration_information_disclose_s501l_truth_table = 3 := by decide
+
+def migration_court_exception_s501l_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtRegistrar, informationRelatesToUnfinalisedCourtProceedings] =>
+        migration_court_exception_s501l courtRegistrar informationRelatesToUnfinalisedCourtProceedings
+    | _ => false)
+theorem migration_court_exception_s501l_truth_table_row_count : migration_court_exception_s501l_truth_table.length = 4 := by simp [migration_court_exception_s501l_truth_table, booleanAssignments_length]
+theorem migration_court_exception_s501l_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_court_exception_s501l_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_court_exception_s501l_truth_table_true_count : booleanTrueCount migration_court_exception_s501l_truth_table = 1 := by decide
+theorem migration_court_exception_s501l_truth_table_false_count : booleanFalseCount migration_court_exception_s501l_truth_table = 3 := by decide
+
+def migration_privacy_no_excuse_s501l_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, lawPrimarilyProtectsPrivacy, lawRegulatesPersonalDisclosureOrUse] =>
+        migration_privacy_no_excuse_s501l noticeGiven lawPrimarilyProtectsPrivacy lawRegulatesPersonalDisclosureOrUse
+    | _ => false)
+theorem migration_privacy_no_excuse_s501l_truth_table_row_count : migration_privacy_no_excuse_s501l_truth_table.length = 8 := by simp [migration_privacy_no_excuse_s501l_truth_table, booleanAssignments_length]
+theorem migration_privacy_no_excuse_s501l_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_privacy_no_excuse_s501l_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_privacy_no_excuse_s501l_truth_table_true_count : booleanTrueCount migration_privacy_no_excuse_s501l_truth_table = 1 := by decide
+theorem migration_privacy_no_excuse_s501l_truth_table_false_count : booleanFalseCount migration_privacy_no_excuse_s501l_truth_table = 7 := by decide
+
+def migration_disclosure_immunity_s501l_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationGivenToMinisterToEnsureCompliance] =>
+        migration_disclosure_immunity_s501l informationGivenToMinisterToEnsureCompliance
+    | _ => false)
+theorem migration_disclosure_immunity_s501l_truth_table_row_count : migration_disclosure_immunity_s501l_truth_table.length = 2 := by simp [migration_disclosure_immunity_s501l_truth_table, booleanAssignments_length]
+theorem migration_disclosure_immunity_s501l_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_disclosure_immunity_s501l_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_disclosure_immunity_s501l_truth_table_true_count : booleanTrueCount migration_disclosure_immunity_s501l_truth_table = 1 := by decide
+theorem migration_disclosure_immunity_s501l_truth_table_false_count : booleanFalseCount migration_disclosure_immunity_s501l_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,64 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "20",
+  "provision_key": "v3:a089e2193696d8b7e86e4530c13f1440fe6039957cd32353fa8671a572fb7599",
+  "provision_sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "20": {
+      "start": 0,
+      "end": 454,
+      "sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_holder_holds_s20",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "generalReference",
+        "holdsOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalReference"
+          },
+          {
+            "var": "holdsOffice"
+          }
+        ]
+      },
+      "review_note": "A general reference includes a person currently holding the office, appointment or position.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "interpret_holder_performs_s20",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "generalReference",
+        "performsDuties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalReference"
+          },
+          {
+            "var": "performsDuties"
+          }
+        ]
+      },
+      "review_note": "A general reference includes a person currently performing the duties.",
+      "passage_ids": [
+        "20"
+      ]
+    }
+  ]
+}

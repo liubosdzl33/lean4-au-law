@@ -1,9 +1,15 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the notices and streams increment
+**Prepared:** 17 December 2026, after the administration and homes increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Administration and homes
+
+The [new increment](../docs/ADMINISTRATION_AND_HOMES.md) adds 16 checks
+for statutory references, corporate notices, migration powers and home
+classifications. Separate Lean proofs check area and notice boundaries.
 
 ## Notices and streams
 

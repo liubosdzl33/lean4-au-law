@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "social-security-act-1991",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+  "focus": "1",
+  "focus_sha256": "22732e6ed2170458032f1a824ceb985f8502a63ae0581049cfb8199e65e22c45",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2605.52,
+        "prompt_sha256": "5b4866b13f2497b230e326a684e165daa87fd408eb6917450d3970f0c0ae327d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1116,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 128744293
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2611.75,
+        "prompt_sha256": "766eeeef18ed0ec5585a123b0f529e32299149667593c4611809b6a51e51eb16",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 126106323
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2742.88,
+        "prompt_sha256": "766eeeef18ed0ec5585a123b0f529e32299149667593c4611809b6a51e51eb16",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 130907914
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    }
+  ]
+}

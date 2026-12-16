@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ae02898375629ff1d3bae4a6ec855b6a10c2679d154f505a1edb38942b3c9547",
+  "scenarios_sha256": "a07dcaab63056c83d39fbcab2fe216bd2f18424e043238abd621225e0d0ba58e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -7627,6 +7627,336 @@
           "source_key": "social-security-act-1991",
           "provision": "9E",
           "sha256": "7ad14a25139ad3938f37aa5ce7f9e66cbe8afe880e9c9091f9c5141d9d23159a"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-holder-performs",
+      "interpretation": "The performing-duties pathway requires performance of the duties.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_holder_performs_s20",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "20",
+          "sha256": "73c7217dd782d5344c2d2070df4db11b7501229eb4a2c72bc287a28a57c1e1d3"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-gender-reference",
+      "interpretation": "The gender rule applies to words importing a gender.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_gender_s23",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "23",
+          "sha256": "366a611cd74ad9e2ed94949f68d5560a3b78af6476a25dac24b7b060e18e2816"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-asic-date",
+      "interpretation": "The cessation-date request concerns a former officer.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_asic_cessation_date_s205e",
+          "source_key": "corporations-act-2001",
+          "provision": "205E",
+          "sha256": "5713f602a1dd4e8b37038168e5a0f629f5a4ba37010f1778e64f2a6151b02660"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-director-information",
+      "interpretation": "The director information screen requires the Chapter 6 need.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_director_information_s205f",
+          "source_key": "corporations-act-2001",
+          "provision": "205F",
+          "sha256": "126b2496756c1683a62ffd963d2dcf36370bf97342e23a07ee815f2a5715fcc1"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-market-reappointment",
+      "interpretation": "The appointment pathway excludes same-meeting reappointment; listing is separate.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_initial_market_notice_s205g",
+          "source_key": "corporations-act-2001",
+          "provision": "205G",
+          "sha256": "023a99aef43b70a0516563d49183b471c801c0c034f10d3eb91cb9531080d2d3"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-market-notice-repeat",
+      "interpretation": "The exception requires prior notification.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_market_notice_already_given_s205g",
+          "source_key": "corporations-act-2001",
+          "provision": "205G",
+          "sha256": "b40c6f5c54a9051c14075589b63a2cd4cea18dc2bef337dd691239fa540f5fbe"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-protection-personal",
+      "interpretation": "The substitution power requires the Minister’s public-interest view.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_protection_substitute_s501j",
+          "source_key": "migration-act-1958",
+          "provision": "501J",
+          "sha256": "3284d86139e67af3e412778b771b6f5544532ca18e36c63ba717dcdd72dfa368"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-protection-redaction",
+      "interpretation": "The applicant redaction screen concerns identifying information.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_statement_redaction_s501j",
+          "source_key": "migration-act-1958",
+          "provision": "501J",
+          "sha256": "df2dc0461f846c188a8c8583eaa73ae9815f0b5ace962f0c5af05d19e5f27991"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-art-relative-scope",
+      "interpretation": "The prohibition concerns a review within the section.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_art_privacy_relative_s501k",
+          "source_key": "migration-act-1958",
+          "provision": "501K",
+          "sha256": "b50fae30c10d3480c596cb6c0945cae988116b38ddd5921ebe883939cfe2562b"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-notice-availability",
+      "interpretation": "The notice requires a reasonable belief in availability.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_information_notice_limit_s501l",
+          "source_key": "migration-act-1958",
+          "provision": "501L",
+          "sha256": "de92142fa6fd5df0412dc97db83f82f5ea25cc4dc4f4b1ddd3ab7fc4eb12c92f"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-court-exception",
+      "interpretation": "The exception concerns proceedings not finally determined.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_court_exception_s501l",
+          "source_key": "migration-act-1958",
+          "provision": "501L",
+          "sha256": "09651a1494482906e93a4c231accd7c929748bc7b6569346311129deca28c274"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-single-couple",
+      "interpretation": "The single and coupled pathways use opposite findings about membership of a couple.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_couple_homeowner_s11",
+          "source_key": "social-security-act-1991",
+          "provision": "11",
+          "sha256": "ea3abc7fc38f2e32b5dd28f2185253534ab9a200b4b27df6338a506a02dde602"
+        },
+        {
+          "id": "social_single_homeowner_s11",
+          "source_key": "social-security-act-1991",
+          "provision": "11",
+          "sha256": "2b0d81f904e018859ee6c55850b82d7099eb214629a5a1945724147827f12edb"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-private-extended",
+      "interpretation": "The area thresholds are complementary for a common area.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_extended_land_test_s11a",
+          "source_key": "social-security-act-1991",
+          "provision": "11A",
+          "sha256": "59284a29f44b59e8a1dda797f43094d23b4b32544930b9bd7b2202ffa332332e"
+        },
+        {
+          "id": "social_private_land_test_s11a",
+          "source_key": "social-security-act-1991",
+          "provision": "11A",
+          "sha256": "f354d4d411c75f5190f344749641d1851f8538168e1d650d6f39a430b5bd2b23"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-security-default",
+      "interpretation": "The security default is displaced by the specified finding.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_security_tenure_default_s11a",
+          "source_key": "social-security-act-1991",
+          "provision": "11A",
+          "sha256": "9b23c0d0c94163e5b34926b404536a442e232ebf0ad3897c0e02f9b45254b352"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-village-alternative",
+      "interpretation": "Premises may satisfy both the standard and similar-functions pathways.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "communalFacilities": true,
+          "primarilyIntendedAge55OrOlder": true,
+          "residentialPremises": true,
+          "secretarySatisfiedSimilarFunctions": true,
+          "specifiedUnits": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_retirement_village_s12",
+          "source_key": "social-security-act-1991",
+          "provision": "12",
+          "sha256": "a80fb77e7882f2700aebbf79a2cd0fbf3916967eb578c034befb51cfc4d20f58"
+        },
+        {
+          "id": "social_similar_village_s12",
+          "source_key": "social-security-act-1991",
+          "provision": "12",
+          "sha256": "0e8678ce7521b3c0580040b173523b78d12691cd17f61de6edbbe76b2f13ed9f"
+        }
+      ]
+    },
+    {
+      "id": "positions-homes-granny-private",
+      "interpretation": "The granny-flat interest requires a private principal residence.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 9,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_granny_interest_s12a",
+          "source_key": "social-security-act-1991",
+          "provision": "12A",
+          "sha256": "334f617a74be1d2a3ff27372487813601423cb89a29961305ffb94e3b781a796"
         }
       ]
     }

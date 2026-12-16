@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T18:00:07.016631+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501K",
+  "provision_key": "v3:257e0366057f9b9b969ae1e36d87ee85aa12a19f95669f95ad6214fc6ce7ed5b",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART",
+  "extractor_version": 5,
+  "provision_sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0",
+  "focus": "1",
+  "focus_span": {
+    "start": 80,
+    "end": 444,
+    "sha256": "2c5eeca33f41c164e998fc4ba9bf70ae1a65cb52d3734ba66e77a28a61098657"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_45c91924658ade5237dd.",
+  "usage": {
+    "elapsed_ms": 1988.09,
+    "prompt_sha256": "d0ada189c36fce74df37951520e4f643db15b506f9a4a22c63c88b8d9598b0c7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 726,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 135060189
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2908.61,
+        "prompt_sha256": "c1dcf08012518e4cb9abe1eddc1c7d6546a28efe72a6b790399cd164ea171159",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 404,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 130393246
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4065.18,
+        "prompt_sha256": "98f437dc0f610b44e17a43d39dd3df0e40389acb7e472d0417397ea2a9db53d1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 623,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 348,
+        "load_duration_ns": 129348230
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1988.09,
+        "prompt_sha256": "d0ada189c36fce74df37951520e4f643db15b506f9a4a22c63c88b8d9598b0c7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 726,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 135060189
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_45c91924658ade5237dd",
+    "meaning": "the review relates to a person in the person’s capacity as a person who applied for a protection visa",
+    "inputs": [
+      "review_relates_to_person",
+      "person_applied_for_protection_visa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "review_relates_to_person",
+          "value": true
+        },
+        {
+          "input": "person_applied_for_protection_visa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the distinction between protection visa and protection-related bridging visa applications",
+      "does not model the cancellation of visas as a separate condition for review",
+      "does not model the exclusivity of the review capacity"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "review_relates_to_person"
+      },
+      {
+        "var": "person_applied_for_protection_visa"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 80,
+    "end": 190,
+    "sha256": "a9a8c2eeefe18d0ad42b87e443999c3c1214cc087b588cae82accb009e4d6168"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

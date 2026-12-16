@@ -439,6 +439,135 @@ theorem interpret_acting_minister_depends_on_ministerOrExecutiveCouncilMember :
 theorem interpret_acting_minister_rejecting_assignment :
     interpret_acting_minister false false = false := rfl
 
+/- Reviewed on 2026-12-17. A general reference includes a person currently holding the office, appointment or position.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 20 References to holders of appointments, offices and positions in Acts and Commonwealth agreements.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0. -/
+def interpret_holder_holds_s20 (generalReference holdsOffice : Bool) : Bool :=
+  (generalReference && holdsOffice)
+theorem interpret_holder_holds_s20_satisfying_assignment :
+    interpret_holder_holds_s20 true true = true := rfl
+theorem interpret_holder_holds_s20_depends_on_generalReference :
+    (interpret_holder_holds_s20 false true = false) ∧
+      interpret_holder_holds_s20 true true = true := by constructor <;> rfl
+theorem interpret_holder_holds_s20_depends_on_holdsOffice :
+    (interpret_holder_holds_s20 true false = false) ∧
+      interpret_holder_holds_s20 true true = true := by constructor <;> rfl
+theorem interpret_holder_holds_s20_rejecting_assignment :
+    interpret_holder_holds_s20 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A general reference includes a person currently performing the duties.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 20 References to holders of appointments, offices and positions in Acts and Commonwealth agreements.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0. -/
+def interpret_holder_performs_s20 (generalReference performsDuties : Bool) : Bool :=
+  (generalReference && performsDuties)
+theorem interpret_holder_performs_s20_satisfying_assignment :
+    interpret_holder_performs_s20 true true = true := rfl
+theorem interpret_holder_performs_s20_depends_on_generalReference :
+    (interpret_holder_performs_s20 false true = false) ∧
+      interpret_holder_performs_s20 true true = true := by constructor <;> rfl
+theorem interpret_holder_performs_s20_depends_on_performsDuties :
+    (interpret_holder_performs_s20 true false = false) ∧
+      interpret_holder_performs_s20 true true = true := by constructor <;> rfl
+theorem interpret_holder_performs_s20_rejecting_assignment :
+    interpret_holder_performs_s20 false false = false := rfl
+
+/- Reviewed on 2026-12-17. References to officers and offices are construed in and for the Commonwealth.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a. -/
+def interpret_officer_commonwealth_s21 (referenceToOfficerOrOffice : Bool) : Bool :=
+  referenceToOfficerOrOffice
+theorem interpret_officer_commonwealth_s21_satisfying_assignment :
+    interpret_officer_commonwealth_s21 true = true := rfl
+theorem interpret_officer_commonwealth_s21_depends_on_referenceToOfficerOrOffice :
+    (interpret_officer_commonwealth_s21 false = false) ∧
+      interpret_officer_commonwealth_s21 true = true := by constructor <;> rfl
+theorem interpret_officer_commonwealth_s21_rejecting_assignment :
+    interpret_officer_commonwealth_s21 false = false := rfl
+
+/- Reviewed on 2026-12-17. The reference is construed in and of the Commonwealth.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a. -/
+def interpret_locality_commonwealth_s21 (referenceToLocalityJurisdictionOrMatter : Bool) : Bool :=
+  referenceToLocalityJurisdictionOrMatter
+theorem interpret_locality_commonwealth_s21_satisfying_assignment :
+    interpret_locality_commonwealth_s21 true = true := rfl
+theorem interpret_locality_commonwealth_s21_depends_on_referenceToLocalityJurisdictionOrMatter :
+    (interpret_locality_commonwealth_s21 false = false) ∧
+      interpret_locality_commonwealth_s21 true = true := by constructor <;> rfl
+theorem interpret_locality_commonwealth_s21_rejecting_assignment :
+    interpret_locality_commonwealth_s21 false = false := rfl
+
+/- Reviewed on 2026-12-17. Officer includes an APS employee.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a. -/
+def interpret_aps_officer_s21 (apsEmployee : Bool) : Bool :=
+  apsEmployee
+theorem interpret_aps_officer_s21_satisfying_assignment :
+    interpret_aps_officer_s21 true = true := rfl
+theorem interpret_aps_officer_s21_depends_on_apsEmployee :
+    (interpret_aps_officer_s21 false = false) ∧
+      interpret_aps_officer_s21 true = true := by constructor <;> rfl
+theorem interpret_aps_officer_s21_rejecting_assignment :
+    interpret_aps_officer_s21 false = false := rfl
+
+/- Reviewed on 2026-12-17. Office includes a position occupied by an APS employee.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a. -/
+def interpret_aps_office_s21 (positionOccupiedByApsEmployee : Bool) : Bool :=
+  positionOccupiedByApsEmployee
+theorem interpret_aps_office_s21_satisfying_assignment :
+    interpret_aps_office_s21 true = true := rfl
+theorem interpret_aps_office_s21_depends_on_positionOccupiedByApsEmployee :
+    (interpret_aps_office_s21 false = false) ∧
+      interpret_aps_office_s21 true = true := by constructor <;> rfl
+theorem interpret_aps_office_s21_rejecting_assignment :
+    interpret_aps_office_s21 false = false := rfl
+
+/- Reviewed on 2026-12-17. Words importing a gender include every other gender.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 23 Rules as to gender and number.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0. -/
+def interpret_gender_s23 (wordImportsGender : Bool) : Bool :=
+  wordImportsGender
+theorem interpret_gender_s23_satisfying_assignment :
+    interpret_gender_s23 true = true := rfl
+theorem interpret_gender_s23_depends_on_wordImportsGender :
+    (interpret_gender_s23 false = false) ∧
+      interpret_gender_s23 true = true := by constructor <;> rfl
+theorem interpret_gender_s23_rejecting_assignment :
+    interpret_gender_s23 false = false := rfl
+
+/- Reviewed on 2026-12-17. Singular includes plural and plural includes singular.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 23 Rules as to gender and number.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0. -/
+def interpret_number_s23 (wordSingular wordPlural : Bool) : Bool :=
+  (wordSingular || wordPlural)
+theorem interpret_number_s23_satisfying_assignment :
+    interpret_number_s23 false true = true := rfl
+theorem interpret_number_s23_depends_on_wordSingular :
+    (interpret_number_s23 false false = false) ∧
+      interpret_number_s23 true false = true := by constructor <;> rfl
+theorem interpret_number_s23_depends_on_wordPlural :
+    (interpret_number_s23 false false = false) ∧
+      interpret_number_s23 false true = true := by constructor <;> rfl
+theorem interpret_number_s23_rejecting_assignment :
+    interpret_number_s23 false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -726,5 +855,101 @@ theorem interpret_acting_minister_input_assignments_are_distinct : (booleanAssig
 theorem interpret_acting_minister_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem interpret_acting_minister_truth_table_true_count : booleanTrueCount interpret_acting_minister_truth_table = 1 := by decide
 theorem interpret_acting_minister_truth_table_false_count : booleanFalseCount interpret_acting_minister_truth_table = 3 := by decide
+
+def interpret_holder_holds_s20_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [generalReference, holdsOffice] =>
+        interpret_holder_holds_s20 generalReference holdsOffice
+    | _ => false)
+theorem interpret_holder_holds_s20_truth_table_row_count : interpret_holder_holds_s20_truth_table.length = 4 := by simp [interpret_holder_holds_s20_truth_table, booleanAssignments_length]
+theorem interpret_holder_holds_s20_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_holder_holds_s20_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_holder_holds_s20_truth_table_true_count : booleanTrueCount interpret_holder_holds_s20_truth_table = 1 := by decide
+theorem interpret_holder_holds_s20_truth_table_false_count : booleanFalseCount interpret_holder_holds_s20_truth_table = 3 := by decide
+
+def interpret_holder_performs_s20_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [generalReference, performsDuties] =>
+        interpret_holder_performs_s20 generalReference performsDuties
+    | _ => false)
+theorem interpret_holder_performs_s20_truth_table_row_count : interpret_holder_performs_s20_truth_table.length = 4 := by simp [interpret_holder_performs_s20_truth_table, booleanAssignments_length]
+theorem interpret_holder_performs_s20_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_holder_performs_s20_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_holder_performs_s20_truth_table_true_count : booleanTrueCount interpret_holder_performs_s20_truth_table = 1 := by decide
+theorem interpret_holder_performs_s20_truth_table_false_count : booleanFalseCount interpret_holder_performs_s20_truth_table = 3 := by decide
+
+def interpret_officer_commonwealth_s21_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [referenceToOfficerOrOffice] =>
+        interpret_officer_commonwealth_s21 referenceToOfficerOrOffice
+    | _ => false)
+theorem interpret_officer_commonwealth_s21_truth_table_row_count : interpret_officer_commonwealth_s21_truth_table.length = 2 := by simp [interpret_officer_commonwealth_s21_truth_table, booleanAssignments_length]
+theorem interpret_officer_commonwealth_s21_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem interpret_officer_commonwealth_s21_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem interpret_officer_commonwealth_s21_truth_table_true_count : booleanTrueCount interpret_officer_commonwealth_s21_truth_table = 1 := by decide
+theorem interpret_officer_commonwealth_s21_truth_table_false_count : booleanFalseCount interpret_officer_commonwealth_s21_truth_table = 1 := by decide
+
+def interpret_locality_commonwealth_s21_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [referenceToLocalityJurisdictionOrMatter] =>
+        interpret_locality_commonwealth_s21 referenceToLocalityJurisdictionOrMatter
+    | _ => false)
+theorem interpret_locality_commonwealth_s21_truth_table_row_count : interpret_locality_commonwealth_s21_truth_table.length = 2 := by simp [interpret_locality_commonwealth_s21_truth_table, booleanAssignments_length]
+theorem interpret_locality_commonwealth_s21_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem interpret_locality_commonwealth_s21_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem interpret_locality_commonwealth_s21_truth_table_true_count : booleanTrueCount interpret_locality_commonwealth_s21_truth_table = 1 := by decide
+theorem interpret_locality_commonwealth_s21_truth_table_false_count : booleanFalseCount interpret_locality_commonwealth_s21_truth_table = 1 := by decide
+
+def interpret_aps_officer_s21_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [apsEmployee] =>
+        interpret_aps_officer_s21 apsEmployee
+    | _ => false)
+theorem interpret_aps_officer_s21_truth_table_row_count : interpret_aps_officer_s21_truth_table.length = 2 := by simp [interpret_aps_officer_s21_truth_table, booleanAssignments_length]
+theorem interpret_aps_officer_s21_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem interpret_aps_officer_s21_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem interpret_aps_officer_s21_truth_table_true_count : booleanTrueCount interpret_aps_officer_s21_truth_table = 1 := by decide
+theorem interpret_aps_officer_s21_truth_table_false_count : booleanFalseCount interpret_aps_officer_s21_truth_table = 1 := by decide
+
+def interpret_aps_office_s21_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [positionOccupiedByApsEmployee] =>
+        interpret_aps_office_s21 positionOccupiedByApsEmployee
+    | _ => false)
+theorem interpret_aps_office_s21_truth_table_row_count : interpret_aps_office_s21_truth_table.length = 2 := by simp [interpret_aps_office_s21_truth_table, booleanAssignments_length]
+theorem interpret_aps_office_s21_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem interpret_aps_office_s21_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem interpret_aps_office_s21_truth_table_true_count : booleanTrueCount interpret_aps_office_s21_truth_table = 1 := by decide
+theorem interpret_aps_office_s21_truth_table_false_count : booleanFalseCount interpret_aps_office_s21_truth_table = 1 := by decide
+
+def interpret_gender_s23_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [wordImportsGender] =>
+        interpret_gender_s23 wordImportsGender
+    | _ => false)
+theorem interpret_gender_s23_truth_table_row_count : interpret_gender_s23_truth_table.length = 2 := by simp [interpret_gender_s23_truth_table, booleanAssignments_length]
+theorem interpret_gender_s23_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem interpret_gender_s23_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem interpret_gender_s23_truth_table_true_count : booleanTrueCount interpret_gender_s23_truth_table = 1 := by decide
+theorem interpret_gender_s23_truth_table_false_count : booleanFalseCount interpret_gender_s23_truth_table = 1 := by decide
+
+def interpret_number_s23_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [wordSingular, wordPlural] =>
+        interpret_number_s23 wordSingular wordPlural
+    | _ => false)
+theorem interpret_number_s23_truth_table_row_count : interpret_number_s23_truth_table.length = 4 := by simp [interpret_number_s23_truth_table, booleanAssignments_length]
+theorem interpret_number_s23_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_number_s23_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_number_s23_truth_table_true_count : booleanTrueCount interpret_number_s23_truth_table = 3 := by decide
+theorem interpret_number_s23_truth_table_false_count : booleanFalseCount interpret_number_s23_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

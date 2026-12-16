@@ -1,0 +1,86 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "12A",
+  "provision_key": "v3:7c00fed10ef6d5c6799252bd41d9c0ab2ffafc231dfd44ba6e01cb445fc9bfb5",
+  "provision_sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12A": {
+      "start": 0,
+      "end": 646,
+      "sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805"
+    },
+    "12A(2)": {
+      "start": 208,
+      "end": 535,
+      "sha256": "264ac9acc5c0a9b6847e97352940f81e9932c1a7f6899a096d40fd9343161321"
+    },
+    "12A(3)": {
+      "start": 535,
+      "end": 646,
+      "sha256": "7e5f6a654c9a84683905584736e3fd80e6256debee40025128ac0091ceb3d7f1"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_granny_interest_s12a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "privatePrincipalResidence",
+        "acquiredForValue",
+        "retainedRight",
+        "lifetimeAccommodationRight",
+        "lifeInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privatePrincipalResidence"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredForValue"
+              },
+              {
+                "var": "retainedRight"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "lifetimeAccommodationRight"
+              },
+              {
+                "var": "lifeInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The person has a granny flat interest when the private residence and lifetime right conditions are met.",
+      "passage_ids": [
+        "12A(2)"
+      ]
+    },
+    {
+      "id": "social_granny_resident_s12a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "hasGrannyFlatInterestInPrincipalHome"
+      ],
+      "formula": {
+        "var": "hasGrannyFlatInterestInPrincipalHome"
+      },
+      "review_note": "The person is a granny flat resident.",
+      "passage_ids": [
+        "12A(3)"
+      ]
+    }
+  ]
+}

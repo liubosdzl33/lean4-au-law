@@ -1,0 +1,88 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "21",
+  "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+  "provision_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "21": {
+      "start": 0,
+      "end": 506,
+      "sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a"
+    },
+    "21(1)": {
+      "start": 53,
+      "end": 396,
+      "sha256": "e3a039e75f271094dfd0616dccae3aebf1f6f017a15e132bc8a49f354ca91b93"
+    },
+    "21(2)": {
+      "start": 396,
+      "end": 506,
+      "sha256": "985b9c3ad01fcc02c9a855a0c9184afee7f820121253bad249c315ca0b5370c6"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_officer_commonwealth_s21",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "referenceToOfficerOrOffice"
+      ],
+      "formula": {
+        "var": "referenceToOfficerOrOffice"
+      },
+      "review_note": "References to officers and offices are construed in and for the Commonwealth.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "interpret_locality_commonwealth_s21",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "referenceToLocalityJurisdictionOrMatter"
+      ],
+      "formula": {
+        "var": "referenceToLocalityJurisdictionOrMatter"
+      },
+      "review_note": "The reference is construed in and of the Commonwealth.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "interpret_aps_officer_s21",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "apsEmployee"
+      ],
+      "formula": {
+        "var": "apsEmployee"
+      },
+      "review_note": "Officer includes an APS employee.",
+      "passage_ids": [
+        "21(2)"
+      ]
+    },
+    {
+      "id": "interpret_aps_office_s21",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "positionOccupiedByApsEmployee"
+      ],
+      "formula": {
+        "var": "positionOccupiedByApsEmployee"
+      },
+      "review_note": "Office includes a position occupied by an APS employee.",
+      "passage_ids": [
+        "21(2)"
+      ]
+    }
+  ]
+}

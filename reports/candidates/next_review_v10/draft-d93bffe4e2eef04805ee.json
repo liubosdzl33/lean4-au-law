@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:24.224450+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "205F",
+  "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company",
+  "extractor_version": 5,
+  "provision_sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 470,
+    "sha256": "6820e188bdce10686ff189a6f1f01f5d2dfdcaaaa3c4f5c7f76e19139d29d9b6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d93bffe4e2eef04805ee.",
+  "usage": {
+    "elapsed_ms": 2631.61,
+    "prompt_sha256": "06158584015cd6de4dcdf377ed55b2f35a4a573ba44cd5fa5f3520ba1457c79f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 236,
+    "load_duration_ns": 129310068
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2631.61,
+        "prompt_sha256": "06158584015cd6de4dcdf377ed55b2f35a4a573ba44cd5fa5f3520ba1457c79f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 129310068
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_d93bffe4e2eef04805ee",
+    "meaning": "A director must provide information to the company if it affects or relates to the director and is needed for compliance with Chapter 6.",
+    "inputs": [
+      "director_aware_of_need",
+      "information_affects_or_relates_to_director",
+      "information_needed_for_chapter_6"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_aware_of_need",
+          "value": true
+        },
+        {
+          "input": "information_affects_or_relates_to_director",
+          "value": true
+        },
+        {
+          "input": "information_needed_for_chapter_6",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the timing of providing information (as soon as practicable)",
+      "Does not model the obligation of the company to share information with other directors within 7 days",
+      "Does not model the exception where the information is not needed for compliance with Chapter 6"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "director_aware_of_need"
+      },
+      {
+        "var": "information_affects_or_relates_to_director"
+      },
+      {
+        "var": "information_needed_for_chapter_6"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 469,
+    "sha256": "cad339ff5335d52518bc0caea8e3ee1f540b4b2f5af8bbeca0cd6223a45d3bec"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

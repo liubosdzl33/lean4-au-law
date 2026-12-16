@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [administration and homes increment](ADMINISTRATION_AND_HOMES.md) adds 69 rules across 14 headings. The ledger now has 3,148 rules and the pinned-source audit matches 856 headings, with 20,745 unmatched.
+
 The [notices and streams increment](NOTICES_AND_STREAMS.md) adds 52 rules across 17 headings. The ledger now has 3,079 rules and the pinned-source audit matches 842 headings, with 20,759 unmatched.
 
 The [interpretation and plans increment](INTERPRETATION_AND_PLANS.md) adds 42 rules across 11 headings. The ledger now has 3,027 rules and the pinned-source audit matches 825 headings, with 20,776 unmatched.

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:58:44.273940+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "20",
+  "provision_key": "v3:a089e2193696d8b7e86e4530c13f1440fe6039957cd32353fa8671a572fb7599",
+  "locator": "Part 5 — General interpretation rules / section 20 References to holders of appointments, offices and positions in Acts and Commonwealth agreements",
+  "extractor_version": 5,
+  "provision_sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 454,
+    "sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8b2e664f96b7f93bd428.",
+  "usage": {
+    "elapsed_ms": 2021.15,
+    "prompt_sha256": "6676574040495f5b25c2b91590013c1dbbe7da710b71b2d94c2fe9cc53a90a7c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 403,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 137895392
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2021.15,
+        "prompt_sha256": "6676574040495f5b25c2b91590013c1dbbe7da710b71b2d94c2fe9cc53a90a7c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 137895392
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_8b2e664f96b7f93bd428",
+    "meaning": "true means the holder or occupier of an office, appointment, or position is included in the reference",
+    "inputs": [
+      "holder_or_occupier",
+      "perform_duties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "holder_or_occupier",
+          "value": true
+        },
+        {
+          "input": "perform_duties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the temporal aspect of 'for the time being'",
+      "does not model the distinction between 'holder' and 'occupier'",
+      "does not model the scope of 'duties' as defined in the provision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "holder_or_occupier"
+      },
+      {
+        "var": "perform_duties"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 100,
+    "end": 332,
+    "sha256": "ec30a4c35ed09cce760e1c6a0c6e148d0d06cf49e5909f43b2067b600c5a00a3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T18:00:59.360458+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "2",
+  "provision_key": "v3:08502c0607f64e4475214ef6d80a1030f72faf84510e5ca482abeea4684e1633",
+  "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 2 Commencement",
+  "extractor_version": 5,
+  "provision_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 71,
+    "sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d24d2b6072f7380f7051.",
+  "usage": {
+    "elapsed_ms": 1780.48,
+    "prompt_sha256": "6c9dd817e19da8ec1607646a2e4e4951bb291a3a29f1e44e1f565b9ee4ebfd9a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 316,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 252843748
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1780.48,
+        "prompt_sha256": "6c9dd817e19da8ec1607646a2e4e4951bb291a3a29f1e44e1f565b9ee4ebfd9a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 316,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 252843748
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_d24d2b6072f7380f7051",
+    "meaning": "the commencement of the Act is determined by a Proclamation",
+    "inputs": [
+      "proclamation_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proclamation_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exact date of commencement is not specified in this subsection",
+      "the Proclamation mechanism is not defined in this subsection",
+      "no exceptions are explicitly modeled for the commencement condition"
+    ]
+  },
+  "formula": {
+    "var": "proclamation_made"
+  },
+  "evidence_span": {
+    "start": 15,
+    "end": 71,
+    "sha256": "1bc774c48dfd1587544dcf6ab305170def8924c02d11d7517edf9de81693b229"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:43.827290+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "23",
+  "provision_key": "v3:c5fc522454211e850098c3141d2a209c5a5296bb174d2575f219fe95b549d7a8",
+  "locator": "Part 5 — General interpretation rules / section 23 Rules as to gender and number",
+  "extractor_version": 5,
+  "provision_sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 210,
+    "sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a9cbffcc925232af0b46.",
+  "usage": {
+    "elapsed_ms": 1847.63,
+    "prompt_sha256": "257455173306f1ed545343df3a995a5674f9fdc60ab8741dbddedc7815a0b9ab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 135697321
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1847.63,
+        "prompt_sha256": "257455173306f1ed545343df3a995a5674f9fdc60ab8741dbddedc7815a0b9ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 135697321
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a9cbffcc925232af0b46",
+    "meaning": "true means the term includes all genders and numbers as specified",
+    "inputs": [
+      "gender_included",
+      "number_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "gender_included",
+          "value": true
+        },
+        {
+          "input": "number_included",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model specific statutory exceptions",
+      "does not model application to specific legal terms",
+      "does not model historical or contextual usage"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "gender_included"
+      },
+      {
+        "var": "number_included"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 106,
+    "end": 210,
+    "sha256": "25cbf6289ee31885069e9ae5a8f7e0f59f307af8784407a4dbfe432156450121"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

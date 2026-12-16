@@ -1,0 +1,316 @@
+{
+  "source_summaries": [
+    {
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "unmatched_headings": 76,
+      "matched_headings": 7
+    },
+    {
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "unmatched_headings": 4273,
+      "matched_headings": 82
+    },
+    {
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "unmatched_headings": 893,
+      "matched_headings": 66
+    },
+    {
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "unmatched_headings": 1283,
+      "matched_headings": 16
+    }
+  ],
+  "items": [
+    {
+      "id": "3a362a426acf5799b4a86b4cfa980c0969887c34e91cfddd4beb7e9a8c389d7d",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "18B",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "provision_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+      "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "bfeb0272a210551132bfaa57b04e0826417ea5012ec0caaa588b3e57fc2127d6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "204E",
+      "provision_key": "v3:4bedae5ff7ff484546b527583f4ddfb6054dbf5b41a9858d6f0bae37cfc385a9",
+      "provision_sha256": "287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "daebd8d7d9c6fc2a8ea3e5fefdfdd92a8ca914cfb06624fcdb37aee94ed96f3e",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501D",
+      "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+      "provision_sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501D Refusal or cancellation of visa—method of satisfying Minister that person passes the character test",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "100dc45df5e2fb7e91b2c8ee167afa35d112d2869c344aee8fa0a2d3987c759c",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "9D",
+      "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+      "provision_sha256": "d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "aaf2b95c8e55a08755026ca9208c6acc87b4c703d04f9b2cc7fa8808f3bd2b7d",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "19",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "provision_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+      "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "fa78bab9b913a79a08c5217e6cfe03fcb34c71ab2bbe365bf0bc396a4b724da6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "204F",
+      "provision_key": "v3:2983a47e42dc7c86a8f4f509bebf0ef11429e9bc8fbf611283b16a90d922c166",
+      "provision_sha256": "d6b6a975a64322ff78e7dd958759f12afdd9290e23b80a267f2d5b1164996af8",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204F Terms and conditions of office for secretaries ( replaceable rule—see section 135 )",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "37010651be0c313fd09bfc691c8e5d146202c63655da3cf44d18560f6e61b1ef",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501E",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "provision_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "1719614a5ac2581e090eeee341102bb3a7f60c20de71d82a61ba09a7f261299f",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "9E",
+      "provision_key": "v3:2a191376af17e40d1e170878baa3513300c3e6443598b932e87c3bf5a4c39e17",
+      "provision_sha256": "bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2aca2887d60eb068bf202b1fa39b2a4def6914b402ae202a68c47d2216a369f6",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:a5b6daeae122c25f178807b98020e16eb27ff1ef011f9853bcc4ce906c44bcdc",
+      "provision_sha256": "19aa6d8d890e93d3e02e6e6638e77ecb0bd1fb4f2c4557937df66b678455093d",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "e2ada5005837db1714011733f28f2a51cf26c5d81d1ea40896b48194701c5124",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "205A",
+      "provision_key": "v3:5a36511f33aca4998008cea06847482d3132a57c0f05e10253e36c54d419ff46",
+      "provision_sha256": "ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205A Director, secretary or alternate director may notify ASIC of resignation or retirement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "c57728a8b37f9505526383aa755b1ce5dd8b930a3421c3fb1f4b760efedbb28a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501F",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "provision_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "ef27f1d3c42a11777aad989498d5f09b5874cf66e262c60e633541a1feb00d54",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "10",
+      "provision_key": "v3:38011235dfcb6d979293d4648288048a1650b988bf66f9a233cf1e8c5d2e59ef",
+      "provision_sha256": "6cfd4fbffd0a51d85c0a7404743bacaa59407710370b9a65363976223ab2f044",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10 Maintenance income definitions",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "5b3fbf3f4d19273dbb1a62f7424195faa89955118bc8b0e50c371b7e86b7adf1",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "1A",
+      "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
+      "provision_sha256": "c53b8189290e668e272fb41ff3744d3e261967a7e96c88407c746f53de7d63b6",
+      "locator": "Part 1 — Preliminary / section 1A Simplified outline",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "75b5f337bf6123f4b1a39e5a123344b034bd1abb33dfba53eba21981c91f068a",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "provision_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "fcc29afbb827fa1cc820edf4fbe60de89287692f479c0f2c138153e23436e254",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "22631317c9e48e89e27a7d404213fc0faf0f8c23bd6b6bdafce35841aea40713",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+      "provision_sha256": "17a0b4eb47a1e668604a3e6aaff3ebc6eb169a9c88eb0dbc43e0f1aaeebc650b",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "da04d4d46d86f0cc7e4ad23ad2bb2911b313c7851101f67d49e6c6a1564541a9",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "2A",
+      "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+      "provision_sha256": "ef74a18ca3c830b434258901b86515c3fd411d9fb518968e0ee88cbe5df84547",
+      "locator": "Part 1 — Preliminary / section 2A Binding the Crown",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "485db4cd385ab54b1a8a350cc2cbeb2acc48eea6a6c6045f35618f9786911a52",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+      "provision_sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2a313085302b3dab0015308cbea91d01dff28be93b0ac99d596bdefd3b7e983a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
+      "locator": "Part 1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "b1b696daa5e763c4f0a9fcece6a3aeb33556bf5e6afa8f2cc1a056361bb91aaa",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+      "provision_sha256": "a24ed82545950a3e185548519c511d8c547a7e746cb2ef03fd94b27737f27edc",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    }
+  ],
+  "extractor_version": 5,
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "0f0f3644a1606776cbb3b77e52e0c2ec2292ba4494f3900efe76a5750d9698ef",
+  "preferred": {
+    "corporations-act-2001": [
+      "204E",
+      "204F",
+      "205A",
+      "205B"
+    ],
+    "social-security-act-1991": [
+      "9D",
+      "9E",
+      "10"
+    ],
+    "migration-act-1958": [
+      "501D",
+      "501E",
+      "501F"
+    ],
+    "acts-interpretation-act-1901": [
+      "18B",
+      "19"
+    ]
+  },
+  "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."
+}

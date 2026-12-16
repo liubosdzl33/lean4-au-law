@@ -1,0 +1,120 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-6ebd5157d00e512c0e51.json",
+      "candidate_sha256": "bd5d329bc9df7f3726829afe6b471c9077719dc755b0e0d9aa82511a3cdf0f20",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "reviewed_rule": "social_adjacent_home_land_s11a",
+      "reviewed_formula_sha256": "468b6df36213a3f32799ac139d9a7eb3d92bc5be0fd80602cb97c5d428a33755",
+      "assumptions": "Compare adjacent land for a dwelling, with the extended pathway already assessed as applicable and satisfied. The draft permits extended use without the same-title condition.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "dwelling": true,
+            "adjacent": true,
+            "sameTitle": false,
+            "private": false,
+            "extended": true
+          },
+          "candidate_inputs": {
+            "title_same": false,
+            "private_land_use": false,
+            "extended_land_use": true
+          },
+          "reviewed_inputs": {
+            "dwellingHouse": true,
+            "adjacentLand": true,
+            "sameTitle": false,
+            "privateLandTest": false,
+            "applicableExtendedLandTest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "dwelling": true,
+            "adjacent": true,
+            "sameTitle": false,
+            "private": true,
+            "extended": true
+          },
+          "candidate_inputs": {
+            "title_same": false,
+            "private_land_use": true,
+            "extended_land_use": true
+          },
+          "reviewed_inputs": {
+            "dwellingHouse": true,
+            "adjacentLand": true,
+            "sameTitle": false,
+            "privateLandTest": true,
+            "applicableExtendedLandTest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-d93bffe4e2eef04805ee.json",
+      "candidate_sha256": "bbab6add6a1a4457f5d0711d13f8b61720fa18a661e8c1f3db0fdab22bad4343",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+      "reviewed_rule": "corp_director_information_s205f",
+      "reviewed_formula_sha256": "5e022b7d8152dc7d15de063ee10a9b2f671aa1f5411608d3e8e9f555294af077",
+      "assumptions": "Compare the information duty for a director. Awareness determines the as-soon-as-practicable timing, which is outside the reviewed duty screen.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "director": true,
+            "aware": false,
+            "relates": true,
+            "needed": true
+          },
+          "candidate_inputs": {
+            "director_aware_of_need": false,
+            "information_affects_or_relates_to_director": true,
+            "information_needed_for_chapter_6": true
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "informationRelatesToDirector": true,
+            "companyNeedsForChapter6": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-7ead9b9251a67e7f4046.json",
+      "candidate_sha256": "398f243fb1eb5e4f09234899e89361d14f960596d9a99f7ee109a246391545f0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "reviewed_rule": "migration_protection_substitute_s501j",
+      "reviewed_formula_sha256": "168f3909b776a9be4792178fddbf1888c2c21b9f62b65d32fafa8ce243462ca7",
+      "assumptions": "Compare substitution eligibility assuming an ART protection visa decision. Neither screen models the substantive merits of the substituted decision.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "234f30017f278f38f6882d3ea05d778ac82d977ad8fc493b2d89b70f1473d28b"
+}

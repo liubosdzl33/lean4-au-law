@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:00.638753+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501HA",
+  "provision_key": "v3:375b5bc5500617e41511b55600ecf6185dbb9dee4570959f3b0b7d30c0bf3c36",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501HA Application of sections 501 to 501H to transitional (permanent) visas and transitional (temporary) visas",
+  "extractor_version": 5,
+  "provision_sha256": "98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 596,
+    "sha256": "98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d2db3cb90b75e1fd027e.",
+  "usage": {
+    "elapsed_ms": 2635.66,
+    "prompt_sha256": "c469f37b06852302713e522f535c63330dc565780decb623c3282fcfe85fc488",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 473,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 249,
+    "load_duration_ns": 131448680
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2635.66,
+        "prompt_sha256": "c469f37b06852302713e522f535c63330dc565780decb623c3282fcfe85fc488",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 473,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 249,
+        "load_duration_ns": 131448680
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_d2db3cb90b75e1fd027e",
+    "meaning": "true means the person is taken to have been granted a visa under sections 501 to 501H",
+    "inputs": [
+      "notice_given",
+      "visa_held",
+      "visa_continues",
+      "visa_type",
+      "visa_status"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "visa_held",
+          "value": true
+        },
+        {
+          "input": "visa_continues",
+          "value": true
+        },
+        {
+          "input": "visa_type",
+          "value": true
+        },
+        {
+          "input": "visa_status",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "does not model the specific visa types referenced in L3 and L4",
+      "does not model the regulatory framework of the Migration Reform (Transitional Provisions) Regulations",
+      "does not model the conditions under which a person is 'taken to hold' a transitional (permanent) visa"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "visa_held"
+      },
+      {
+        "var": "visa_continues"
+      },
+      {
+        "var": "visa_type"
+      },
+      {
+        "var": "visa_status"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 500,
+    "end": 596,
+    "sha256": "e76bec275c450bdaf16117976a47c08d70e025caf11bb20b074ec5f7bbf9f10f"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

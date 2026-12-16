@@ -1,0 +1,85 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205F",
+  "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+  "provision_sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205F": {
+      "start": 0,
+      "end": 611,
+      "sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f"
+    },
+    "205F(1)": {
+      "start": 47,
+      "end": 470,
+      "sha256": "6820e188bdce10686ff189a6f1f01f5d2dfdcaaaa3c4f5c7f76e19139d29d9b6"
+    },
+    "205F(2)": {
+      "start": 470,
+      "end": 611,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_director_information_s205f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "director",
+        "informationRelatesToDirector",
+        "companyNeedsForChapter6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director"
+          },
+          {
+            "var": "informationRelatesToDirector"
+          },
+          {
+            "var": "companyNeedsForChapter6"
+          }
+        ]
+      },
+      "review_note": "The director must give relevant information as soon as practicable after becoming aware of the company’s need.",
+      "passage_ids": [
+        "205F(1)"
+      ]
+    },
+    {
+      "id": "corp_company_distribution_s205f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "informationReceivedUnderSection"
+      ],
+      "formula": {
+        "var": "informationReceivedUnderSection"
+      },
+      "review_note": "The company must give the information to each other director within seven days of receipt.",
+      "passage_ids": [
+        "205F(1)"
+      ]
+    },
+    {
+      "id": "corp_director_information_strict_s205f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOne"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOne"
+      },
+      "review_note": "An offence based on subsection (1) is one of strict liability.",
+      "passage_ids": [
+        "205F(2)"
+      ]
+    }
+  ]
+}

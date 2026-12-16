@@ -1,0 +1,229 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501J",
+  "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+  "provision_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501J": {
+      "start": 0,
+      "end": 2240,
+      "sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca"
+    },
+    "501J(1)": {
+      "start": 97,
+      "end": 381,
+      "sha256": "3fe512b0420391d8bc6e6148e6b6e6fab6f7981fe441f30dd21ad0c295a2cf1a"
+    },
+    "501J(2)": {
+      "start": 381,
+      "end": 554,
+      "sha256": "d6999e89b573ecaa0251dccecf83ef26dcb4cae0ed5c31f05c3208fda43374c1"
+    },
+    "501J(3)": {
+      "start": 554,
+      "end": 751,
+      "sha256": "64ff2aafb2c3452cff9a3cf5f9959f2258f490714a0d78b8b1db94b985a117b0"
+    },
+    "501J(4)": {
+      "start": 751,
+      "end": 836,
+      "sha256": "f880f02e292b2e93132060abbf465a27826cb28c8f1dea41540129c16e2a9a96"
+    },
+    "501J(5)": {
+      "start": 836,
+      "end": 1260,
+      "sha256": "639d3d09492d2347c2c41a1406bc0eb6b57f6691d5ed18a6583aa84e87db82cf"
+    },
+    "501J(6)": {
+      "start": 1260,
+      "end": 1653,
+      "sha256": "f730475e98272e92fe3bc0c5e2e2821158673032c8c7db1fe4426de41fdc4bd2"
+    },
+    "501J(7)": {
+      "start": 1653,
+      "end": 2000,
+      "sha256": "a87cc85ec18dfacf84795299af80d300583de788413a7ec9d7e136faf899ce8f"
+    },
+    "501J(8)": {
+      "start": 2000,
+      "end": 2240,
+      "sha256": "4d65fc834b93c87e641260545a228215f45d4c41862ef376c69962ea58bd36a4"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_protection_substitute_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ministerThinksPublicInterest",
+        "artProtectionVisaDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerThinksPublicInterest"
+          },
+          {
+            "var": "artProtectionVisaDecision"
+          }
+        ]
+      },
+      "review_note": "The Minister may substitute a more favourable decision, including one outside the ART’s powers.",
+      "passage_ids": [
+        "501J(1)"
+      ]
+    },
+    {
+      "id": "migration_protection_decision_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "artDecision",
+        "concernsProtectionApplicationOrCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "artDecision"
+          },
+          {
+            "var": "concernsProtectionApplicationOrCancellation"
+          }
+        ]
+      },
+      "review_note": "The decision is an ART protection visa decision.",
+      "passage_ids": [
+        "501J(2)"
+      ]
+    },
+    {
+      "id": "migration_substitution_exclusions_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "exercisingSubsectionOnePower"
+      ],
+      "formula": {
+        "var": "exercisingSubsectionOnePower"
+      },
+      "review_note": "The Minister is not bound by the specified subdivisions or regulations when exercising this power.",
+      "passage_ids": [
+        "501J(3)"
+      ]
+    },
+    {
+      "id": "migration_substitution_personal_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exerciseSubsectionOnePower"
+      ],
+      "formula": {
+        "var": "exerciseSubsectionOnePower"
+      },
+      "review_note": "Only the Minister personally may exercise the power.",
+      "passage_ids": [
+        "501J(4)"
+      ]
+    },
+    {
+      "id": "migration_substitution_statement_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "ministerSubstitutedDecision"
+      ],
+      "formula": {
+        "var": "ministerSubstitutedDecision"
+      },
+      "review_note": "A statement of both decisions and reasons including public interest reasons must be laid before each House.",
+      "passage_ids": [
+        "501J(5)"
+      ]
+    },
+    {
+      "id": "migration_statement_redaction_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive",
+        "mayIdentifyApplicant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statementUnderSubsectionFive"
+          },
+          {
+            "var": "mayIdentifyApplicant"
+          }
+        ]
+      },
+      "review_note": "The statement must omit the applicant’s name and identifying information.",
+      "passage_ids": [
+        "501J(6)"
+      ]
+    },
+    {
+      "id": "migration_other_redaction_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive",
+        "identifiesOtherPerson",
+        "ministerThinksNonpublicationPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statementUnderSubsectionFive"
+          },
+          {
+            "var": "identifiesOtherPerson"
+          },
+          {
+            "var": "ministerThinksNonpublicationPublicInterest"
+          }
+        ]
+      },
+      "review_note": "The statement must omit identifying information about the other person in this case.",
+      "passage_ids": [
+        "501J(6)"
+      ]
+    },
+    {
+      "id": "migration_statement_timing_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive"
+      ],
+      "formula": {
+        "var": "statementUnderSubsectionFive"
+      },
+      "review_note": "The statement must be laid within 15 sitting days of each House after the specified half-year boundary.",
+      "passage_ids": [
+        "501J(7)"
+      ]
+    },
+    {
+      "id": "migration_no_consideration_duty_s501j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "decisionUnderConsideration"
+      ],
+      "formula": {
+        "var": "decisionUnderConsideration"
+      },
+      "review_note": "The Minister has no duty to consider exercising the power for a decision, even when requested.",
+      "passage_ids": [
+        "501J(8)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:28.351078+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501J",
+  "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision",
+  "extractor_version": 5,
+  "provision_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+  "focus": "1",
+  "focus_span": {
+    "start": 97,
+    "end": 381,
+    "sha256": "3fe512b0420391d8bc6e6148e6b6e6fab6f7981fe441f30dd21ad0c295a2cf1a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_7ead9b9251a67e7f4046.",
+  "usage": {
+    "elapsed_ms": 1812.09,
+    "prompt_sha256": "10e73f4832c1edd35c1e2031a6c0807b40f94de44de54a3fbdc68583c3b96dc9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 128408654
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1812.09,
+        "prompt_sha256": "10e73f4832c1edd35c1e2031a6c0807b40f94de44de54a3fbdc68583c3b96dc9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 128408654
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_7ead9b9251a67e7f4046",
+    "meaning": "true means the Minister thinks it is in the public interest to set aside an ART protection visa decision and substitute a more favourable one",
+    "inputs": [
+      "minister_thinks_public_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_thinks_public_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the requirement that the substituted decision must be more favourable",
+      "does not model the requirement that the substitution occurs in the review process",
+      "does not model the existence of the ART protection visa decision"
+    ]
+  },
+  "formula": {
+    "var": "minister_thinks_public_interest"
+  },
+  "evidence_span": {
+    "start": 97,
+    "end": 380,
+    "sha256": "e824e8d32999cfb633cd3f4c24513a68a4db4686db1284865566067e398f4517"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

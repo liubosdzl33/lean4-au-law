@@ -108392,6 +108392,1648 @@
       "excerpt_sha256": "bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (4)"
+    },
+    {
+      "id": "interpret_holder_holds_s20",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A general reference includes a person currently holding the office, appointment or position.",
+      "boolean_inputs": [
+        "generalReference",
+        "holdsOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalReference"
+          },
+          {
+            "var": "holdsOffice"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "20",
+      "provision_key": "v3:a089e2193696d8b7e86e4530c13f1440fe6039957cd32353fa8671a572fb7599",
+      "extractor_version": 5,
+      "excerpt_sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 20 References to holders of appointments, offices and positions in Acts and Commonwealth agreements"
+    },
+    {
+      "id": "interpret_holder_performs_s20",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A general reference includes a person currently performing the duties.",
+      "boolean_inputs": [
+        "generalReference",
+        "performsDuties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalReference"
+          },
+          {
+            "var": "performsDuties"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "20",
+      "provision_key": "v3:a089e2193696d8b7e86e4530c13f1440fe6039957cd32353fa8671a572fb7599",
+      "extractor_version": 5,
+      "excerpt_sha256": "32badae0ce0bbdcfa699859c2ff959fbae6638e8324c49e34fd07ff0c129a3a0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 20 References to holders of appointments, offices and positions in Acts and Commonwealth agreements"
+    },
+    {
+      "id": "interpret_officer_commonwealth_s21",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to officers and offices are construed in and for the Commonwealth.",
+      "boolean_inputs": [
+        "referenceToOfficerOrOffice"
+      ],
+      "formula": {
+        "var": "referenceToOfficerOrOffice"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "21",
+      "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+      "extractor_version": 5,
+      "excerpt_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (1)"
+    },
+    {
+      "id": "interpret_locality_commonwealth_s21",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reference is construed in and of the Commonwealth.",
+      "boolean_inputs": [
+        "referenceToLocalityJurisdictionOrMatter"
+      ],
+      "formula": {
+        "var": "referenceToLocalityJurisdictionOrMatter"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "21",
+      "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+      "extractor_version": 5,
+      "excerpt_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (1)"
+    },
+    {
+      "id": "interpret_aps_officer_s21",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Officer includes an APS employee.",
+      "boolean_inputs": [
+        "apsEmployee"
+      ],
+      "formula": {
+        "var": "apsEmployee"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "21",
+      "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+      "extractor_version": 5,
+      "excerpt_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (2)"
+    },
+    {
+      "id": "interpret_aps_office_s21",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Office includes a position occupied by an APS employee.",
+      "boolean_inputs": [
+        "positionOccupiedByApsEmployee"
+      ],
+      "formula": {
+        "var": "positionOccupiedByApsEmployee"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "21",
+      "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+      "extractor_version": 5,
+      "excerpt_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth / subsection (2)"
+    },
+    {
+      "id": "interpret_gender_s23",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Words importing a gender include every other gender.",
+      "boolean_inputs": [
+        "wordImportsGender"
+      ],
+      "formula": {
+        "var": "wordImportsGender"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "23",
+      "provision_key": "v3:c5fc522454211e850098c3141d2a209c5a5296bb174d2575f219fe95b549d7a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 23 Rules as to gender and number"
+    },
+    {
+      "id": "interpret_number_s23",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Singular includes plural and plural includes singular.",
+      "boolean_inputs": [
+        "wordSingular",
+        "wordPlural"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wordSingular"
+          },
+          {
+            "var": "wordPlural"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "23",
+      "provision_key": "v3:c5fc522454211e850098c3141d2a209c5a5296bb174d2575f219fe95b549d7a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 23 Rules as to gender and number"
+    },
+    {
+      "id": "corp_asic_position_request_s205e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may ask in writing about a person’s director or secretary status.",
+      "boolean_inputs": [
+        "asicWrittenRequest",
+        "asksDirectorOrSecretaryStatus"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWrittenRequest"
+          },
+          {
+            "var": "asksDirectorOrSecretaryStatus"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205E",
+      "provision_key": "v3:aa7ae08b187e3f7ce13b3790265aa4e77eec9881fa14d2ceb663196dc16187ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (1)"
+    },
+    {
+      "id": "corp_asic_cessation_date_s205e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request may include the cessation date if the person no longer holds the position.",
+      "boolean_inputs": [
+        "asicWrittenRequest",
+        "asksDirectorOrSecretaryStatus",
+        "noLongerOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWrittenRequest"
+          },
+          {
+            "var": "asksDirectorOrSecretaryStatus"
+          },
+          {
+            "var": "noLongerOfficer"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205E",
+      "provision_key": "v3:aa7ae08b187e3f7ce13b3790265aa4e77eec9881fa14d2ceb663196dc16187ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (1)"
+    },
+    {
+      "id": "corp_asic_response_s205e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must provide the information in writing by the specified date.",
+      "boolean_inputs": [
+        "requestUnderSection"
+      ],
+      "formula": {
+        "var": "requestUnderSection"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205E",
+      "provision_key": "v3:aa7ae08b187e3f7ce13b3790265aa4e77eec9881fa14d2ceb663196dc16187ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (2)"
+    },
+    {
+      "id": "corp_asic_strict_s205e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (2) is one of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionTwo"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205E",
+      "provision_key": "v3:aa7ae08b187e3f7ce13b3790265aa4e77eec9881fa14d2ceb663196dc16187ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (3)"
+    },
+    {
+      "id": "corp_director_information_s205f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director must give relevant information as soon as practicable after becoming aware of the company’s need.",
+      "boolean_inputs": [
+        "director",
+        "informationRelatesToDirector",
+        "companyNeedsForChapter6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director"
+          },
+          {
+            "var": "informationRelatesToDirector"
+          },
+          {
+            "var": "companyNeedsForChapter6"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205F",
+      "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+      "extractor_version": 5,
+      "excerpt_sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (1)"
+    },
+    {
+      "id": "corp_company_distribution_s205f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must give the information to each other director within seven days of receipt.",
+      "boolean_inputs": [
+        "informationReceivedUnderSection"
+      ],
+      "formula": {
+        "var": "informationReceivedUnderSection"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205F",
+      "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+      "extractor_version": 5,
+      "excerpt_sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (1)"
+    },
+    {
+      "id": "corp_director_information_strict_s205f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is one of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOne"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOne"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205F",
+      "provision_key": "v3:b58003b68ccb6de5008b601d41f1cfd8900eed1b8d224f86c6448853b6253340",
+      "extractor_version": 5,
+      "excerpt_sha256": "e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (2)"
+    },
+    {
+      "id": "corp_listed_securities_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed-company director must notify the relevant market operator of the relevant securities interest.",
+      "boolean_inputs": [
+        "directorListedPublicCompany",
+        "relevantInterestInCompanyOrRelatedSecurities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorListedPublicCompany"
+          },
+          {
+            "var": "relevantInterestInCompanyOrRelatedSecurities"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (1)"
+    },
+    {
+      "id": "corp_listed_contract_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice includes contracts satisfying the benefit or party and delivery-right conditions.",
+      "boolean_inputs": [
+        "directorListedPublicCompany",
+        "qualifyingContract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorListedPublicCompany"
+          },
+          {
+            "var": "qualifyingContract"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (1)"
+    },
+    {
+      "id": "corp_securities_notice_details_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must give the number of securities and circumstances giving rise to the interest.",
+      "boolean_inputs": [
+        "noticeOfRelevantSecuritiesInterest"
+      ],
+      "formula": {
+        "var": "noticeOfRelevantSecuritiesInterest"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (2)"
+    },
+    {
+      "id": "corp_initial_market_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Initial notice is due within 14 days after the appointment or listing, subject to the reappointment exception.",
+      "boolean_inputs": [
+        "appointment",
+        "retiredAndReappointedSameMeeting",
+        "listing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "appointment"
+              },
+              {
+                "not": {
+                  "var": "retiredAndReappointedSameMeeting"
+                }
+              }
+            ]
+          },
+          {
+            "var": "listing"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (3)"
+    },
+    {
+      "id": "corp_updated_market_notice_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice is due within 14 days after a change.",
+      "boolean_inputs": [
+        "changeInDirectorsInterests"
+      ],
+      "formula": {
+        "var": "changeInDirectorsInterests"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (4)"
+    },
+    {
+      "id": "corp_market_notice_already_given_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director need not give information already given to the market operator.",
+      "boolean_inputs": [
+        "informationAlreadyGivenToMarketOperator"
+      ],
+      "formula": {
+        "var": "informationAlreadyGivenToMarketOperator"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (5)"
+    },
+    {
+      "id": "corp_market_notice_relief_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may make a written order relieving the specified notification obligation.",
+      "boolean_inputs": [
+        "asicWrittenReliefOrder"
+      ],
+      "formula": {
+        "var": "asicWrittenReliefOrder"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (6)"
+    },
+    {
+      "id": "corp_market_order_gazette_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice of making, revocation or suspension must be published in the Gazette.",
+      "boolean_inputs": [
+        "orderMadeOrRevokedOrSuspended"
+      ],
+      "formula": {
+        "var": "orderMadeOrRevokedOrSuspended"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (8)"
+    },
+    {
+      "id": "corp_market_strict_s205g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contravention of subsection (1) is an offence of strict liability.",
+      "boolean_inputs": [
+        "contravenesSubsectionOne"
+      ],
+      "formula": {
+        "var": "contravenesSubsectionOne"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205G",
+      "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (10)"
+    },
+    {
+      "id": "migration_transitional_grant_s501ha",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person within the specified transitional categories is taken to have been granted a visa for sections 501 to 501H.",
+      "boolean_inputs": [
+        "transitionalPermanentOrTemporaryContinuation",
+        "takenToHoldTransitionalPermanent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "transitionalPermanentOrTemporaryContinuation"
+          },
+          {
+            "var": "takenToHoldTransitionalPermanent"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501HA",
+      "provision_key": "v3:375b5bc5500617e41511b55600ecf6185dbb9dee4570959f3b0b7d30c0bf3c36",
+      "extractor_version": 5,
+      "excerpt_sha256": "98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501HA Application of sections 501 to 501H to transitional (permanent) visas and transitional (temporary) visas"
+    },
+    {
+      "id": "migration_protection_substitute_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may substitute a more favourable decision, including one outside the ART’s powers.",
+      "boolean_inputs": [
+        "ministerThinksPublicInterest",
+        "artProtectionVisaDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerThinksPublicInterest"
+          },
+          {
+            "var": "artProtectionVisaDecision"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (1)"
+    },
+    {
+      "id": "migration_protection_decision_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The decision is an ART protection visa decision.",
+      "boolean_inputs": [
+        "artDecision",
+        "concernsProtectionApplicationOrCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "artDecision"
+          },
+          {
+            "var": "concernsProtectionApplicationOrCancellation"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (2)"
+    },
+    {
+      "id": "migration_substitution_exclusions_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister is not bound by the specified subdivisions or regulations when exercising this power.",
+      "boolean_inputs": [
+        "exercisingSubsectionOnePower"
+      ],
+      "formula": {
+        "var": "exercisingSubsectionOnePower"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (3)"
+    },
+    {
+      "id": "migration_substitution_personal_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the Minister personally may exercise the power.",
+      "boolean_inputs": [
+        "exerciseSubsectionOnePower"
+      ],
+      "formula": {
+        "var": "exerciseSubsectionOnePower"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (4)"
+    },
+    {
+      "id": "migration_substitution_statement_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A statement of both decisions and reasons including public interest reasons must be laid before each House.",
+      "boolean_inputs": [
+        "ministerSubstitutedDecision"
+      ],
+      "formula": {
+        "var": "ministerSubstitutedDecision"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (5)"
+    },
+    {
+      "id": "migration_statement_redaction_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement must omit the applicant’s name and identifying information.",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive",
+        "mayIdentifyApplicant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statementUnderSubsectionFive"
+          },
+          {
+            "var": "mayIdentifyApplicant"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (6)"
+    },
+    {
+      "id": "migration_other_redaction_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement must omit identifying information about the other person in this case.",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive",
+        "identifiesOtherPerson",
+        "ministerThinksNonpublicationPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statementUnderSubsectionFive"
+          },
+          {
+            "var": "identifiesOtherPerson"
+          },
+          {
+            "var": "ministerThinksNonpublicationPublicInterest"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (6)"
+    },
+    {
+      "id": "migration_statement_timing_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement must be laid within 15 sitting days of each House after the specified half-year boundary.",
+      "boolean_inputs": [
+        "statementUnderSubsectionFive"
+      ],
+      "formula": {
+        "var": "statementUnderSubsectionFive"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (7)"
+    },
+    {
+      "id": "migration_no_consideration_duty_s501j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister has no duty to consider exercising the power for a decision, even when requested.",
+      "boolean_inputs": [
+        "decisionUnderConsideration"
+      ],
+      "formula": {
+        "var": "decisionUnderConsideration"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501J",
+      "provision_key": "v3:ff6751faebe38f292692cdb6b866ab24bc4bc232b446985d8b50d9db21a16565",
+      "extractor_version": 5,
+      "excerpt_sha256": "931f9dcf1ddff3e7d52acd06accb16d797dd7856fce583f3c2e1f8949283daca",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501J Refusal or cancellation of protection visa—Minister may substitute more favourable decision / subsection (8)"
+    },
+    {
+      "id": "migration_art_privacy_scope_s501k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to review relating to the person in a specified protection or related bridging capacity.",
+      "boolean_inputs": [
+        "artReview",
+        "specifiedProtectionOrBridgingApplicantOrCancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "artReview"
+          },
+          {
+            "var": "specifiedProtectionOrBridgingApplicantOrCancellation"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501K",
+      "provision_key": "v3:257e0366057f9b9b969ae1e36d87ee85aa12a19f95669f95ad6214fc6ce7ed5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (1)"
+    },
+    {
+      "id": "migration_art_privacy_person_s501k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ART must not publish information that may identify the person.",
+      "boolean_inputs": [
+        "reviewWithinSection",
+        "informationMayIdentifyPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewWithinSection"
+          },
+          {
+            "var": "informationMayIdentifyPerson"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501K",
+      "provision_key": "v3:257e0366057f9b9b969ae1e36d87ee85aa12a19f95669f95ad6214fc6ce7ed5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (2)"
+    },
+    {
+      "id": "migration_art_privacy_relative_s501k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ART must not publish information that may identify a relative or dependant.",
+      "boolean_inputs": [
+        "reviewWithinSection",
+        "informationMayIdentifyRelativeOrDependant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reviewWithinSection"
+          },
+          {
+            "var": "informationMayIdentifyRelativeOrDependant"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501K",
+      "provision_key": "v3:257e0366057f9b9b969ae1e36d87ee85aa12a19f95669f95ad6214fc6ce7ed5b",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc85cb927df39b26d2835c0aada117a0ef1cc1cb1ce22fd22c9a3ed04702c6f0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501K Identity of applicants for protection visas not to be published by the ART / subsection (2)"
+    },
+    {
+      "id": "migration_information_request_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may require the agency head to disclose the specified personal information.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "specifiedKindAndPersonOrClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "specifiedKindAndPersonOrClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (1)"
+    },
+    {
+      "id": "migration_information_notice_limit_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice requires both reasonable beliefs about availability and character-test relevance.",
+      "boolean_inputs": [
+        "reasonablyBelievesAvailable",
+        "reasonablyBelievesCharacterRelevant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyBelievesAvailable"
+          },
+          {
+            "var": "reasonablyBelievesCharacterRelevant"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (2)"
+    },
+    {
+      "id": "migration_information_disclose_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The agency head must comply as soon as practicable to the extent information is available.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "hasOrCanReasonablyAcquire"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "hasOrCanReasonablyAcquire"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (3)"
+    },
+    {
+      "id": "migration_court_exception_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The registrar need not comply to the extent the information concerns proceedings not finally determined.",
+      "boolean_inputs": [
+        "courtRegistrar",
+        "informationRelatesToUnfinalisedCourtProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtRegistrar"
+          },
+          {
+            "var": "informationRelatesToUnfinalisedCourtProceedings"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (4)"
+    },
+    {
+      "id": "migration_privacy_no_excuse_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified privacy law is not an excuse for noncompliance.",
+      "boolean_inputs": [
+        "noticeGiven",
+        "lawPrimarilyProtectsPrivacy",
+        "lawRegulatesPersonalDisclosureOrUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "lawPrimarilyProtectsPrivacy"
+          },
+          {
+            "var": "lawRegulatesPersonalDisclosureOrUse"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (5)"
+    },
+    {
+      "id": "migration_disclosure_immunity_s501l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified disclosure alone does not create liability for the listed proceedings.",
+      "boolean_inputs": [
+        "informationGivenToMinisterToEnsureCompliance"
+      ],
+      "formula": {
+        "var": "informationGivenToMinisterToEnsureCompliance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501L",
+      "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister / subsection (6)"
+    },
+    {
+      "id": "social_asset_includes_overseas_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An asset includes property or money outside Australia.",
+      "boolean_inputs": [
+        "propertyOrMoney"
+      ],
+      "formula": {
+        "var": "propertyOrMoney"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (1)"
+    },
+    {
+      "id": "social_joint_asset_value_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference to the value of the asset means the value of the person’s interest.",
+      "boolean_inputs": [
+        "assetJointlyOwned"
+      ],
+      "formula": {
+        "var": "assetJointlyOwned"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (2)"
+    },
+    {
+      "id": "social_joint_charge_value_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The charge or encumbrance value relates to the person’s interest.",
+      "boolean_inputs": [
+        "assetJointlyOwned"
+      ],
+      "formula": {
+        "var": "assetJointlyOwned"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3)"
+    },
+    {
+      "id": "social_shared_liability_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The value of the liability means the value of the person’s share.",
+      "boolean_inputs": [
+        "liabilityShared"
+      ],
+      "formula": {
+        "var": "liabilityShared"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3A)"
+    },
+    {
+      "id": "social_refundable_balance_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The balance is taken to be an asset of the person.",
+      "boolean_inputs": [
+        "refundableDepositBalanceForPerson"
+      ],
+      "formula": {
+        "var": "refundableDepositBalanceForPerson"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3AA)"
+    },
+    {
+      "id": "social_bond_balance_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The balance is taken to be an asset of the person.",
+      "boolean_inputs": [
+        "accommodationBondBalanceForPerson"
+      ],
+      "formula": {
+        "var": "accommodationBondBalanceForPerson"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3B)"
+    },
+    {
+      "id": "social_bonus_not_asset_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entitlement is taken not to be an asset.",
+      "boolean_inputs": [
+        "pensionBonusOrBereavementEntitlement"
+      ],
+      "formula": {
+        "var": "pensionBonusOrBereavementEntitlement"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (3C)"
+    },
+    {
+      "id": "social_single_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single person with the specified right and security is a homeowner.",
+      "boolean_inputs": [
+        "notMemberOfCouple",
+        "rightInPrincipalHome",
+        "reasonableSecurityOfTenure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notMemberOfCouple"
+          },
+          {
+            "var": "rightInPrincipalHome"
+          },
+          {
+            "var": "reasonableSecurityOfTenure"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4)"
+    },
+    {
+      "id": "social_couple_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member of a couple with the specified right and security is a homeowner.",
+      "boolean_inputs": [
+        "memberOfCouple",
+        "qualifyingRightInOneResidence",
+        "reasonableSecurityForEitherPartner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberOfCouple"
+          },
+          {
+            "var": "qualifyingRightInOneResidence"
+          },
+          {
+            "var": "reasonableSecurityForEitherPartner"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4)"
+    },
+    {
+      "id": "social_disregarded_homeowner_s11",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person is a homeowner while the specified disregard applies.",
+      "boolean_inputs": [
+        "homeProceedsOrResidenceDisregardedUnder1118"
+      ],
+      "formula": {
+        "var": "homeProceedsOrResidenceDisregardedUnder1118"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11",
+      "provision_key": "v3:f1c17e0212d8972aa2e92bda5d4f3e482949c976e69d185feb7576987640cabf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f14bc0b4c9e740766a6899c91b8b8f07909933df68e43c3b3e4accf41b83571b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11 Assets test definitions / subsection (4)"
+    },
+    {
+      "id": "social_adjacent_home_land_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Adjacent land is included to the extent the title and applicable use tests are satisfied.",
+      "boolean_inputs": [
+        "dwellingHouse",
+        "adjacentLand",
+        "sameTitle",
+        "privateLandTest",
+        "applicableExtendedLandTest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dwellingHouse"
+          },
+          {
+            "var": "adjacentLand"
+          },
+          {
+            "var": "sameTitle"
+          },
+          {
+            "or": [
+              {
+                "var": "privateLandTest"
+              },
+              {
+                "var": "applicableExtendedLandTest"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (1)"
+    },
+    {
+      "id": "social_flat_home_storage_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified associated storage is included in the principal home.",
+      "boolean_inputs": [
+        "flatOrHomeUnit",
+        "associatedGarageOrStoreroom",
+        "primarilyPrivateDomestic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "flatOrHomeUnit"
+          },
+          {
+            "var": "associatedGarageOrStoreroom"
+          },
+          {
+            "var": "primarilyPrivateDomestic"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (1)"
+    },
+    {
+      "id": "social_same_title_determination_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may treat the blocks as held under the same title document in these circumstances.",
+      "boolean_inputs": [
+        "houseOnBothBlocks",
+        "heritageProtectedPlace",
+        "alienationSeriouslyUnderminesDwelling"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "houseOnBothBlocks"
+          },
+          {
+            "var": "heritageProtectedPlace"
+          },
+          {
+            "var": "alienationSeriouslyUnderminesDwelling"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (2)"
+    },
+    {
+      "id": "social_private_land_test_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The private land use test includes the dwelling ground floor area in the two-hectare limit.",
+      "boolean_inputs": [
+        "areaAtMostTwoHectares",
+        "primarilyPrivateDomesticUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "areaAtMostTwoHectares"
+          },
+          {
+            "var": "primarilyPrivateDomesticUse"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (3)"
+    },
+    {
+      "id": "social_extended_test_person_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The extended test applies to a person satisfying all three conditions.",
+      "boolean_inputs": [
+        "reachedPensionAge",
+        "qualifiedAndPayableAgePensionOrCarer",
+        "continuousPrincipalHomeTwentyYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reachedPensionAge"
+          },
+          {
+            "var": "qualifiedAndPayableAgePensionOrCarer"
+          },
+          {
+            "var": "continuousPrincipalHomeTwentyYears"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (4)"
+    },
+    {
+      "id": "social_extended_test_partner_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The extended test applies to the partner.",
+      "boolean_inputs": [
+        "firstPersonQualifies",
+        "memberOfCouple"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstPersonQualifies"
+          },
+          {
+            "var": "memberOfCouple"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (5)"
+    },
+    {
+      "id": "social_extended_test_partner_continues_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The test continues for the second person while the dwelling remains their principal home.",
+      "boolean_inputs": [
+        "testAppliedToPartner",
+        "noLongerCouple",
+        "remainsPartnersPrincipalHome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "testAppliedToPartner"
+          },
+          {
+            "var": "noLongerCouple"
+          },
+          {
+            "var": "remainsPartnersPrincipalHome"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (5)"
+    },
+    {
+      "id": "social_extended_land_test_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The extended land use test is satisfied on the stated conditions.",
+      "boolean_inputs": [
+        "areaMoreThanTwoHectares",
+        "secretaryDeterminesEffectiveUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "areaMoreThanTwoHectares"
+          },
+          {
+            "var": "secretaryDeterminesEffectiveUse"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (6)"
+    },
+    {
+      "id": "social_security_tenure_default_s11a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The right is taken to give reasonable security unless the Secretary is satisfied otherwise.",
+      "boolean_inputs": [
+        "hasRightInPrincipalHome",
+        "secretarySatisfiedNoSecurity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasRightInPrincipalHome"
+          },
+          {
+            "not": {
+              "var": "secretarySatisfiedNoSecurity"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "11A",
+      "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test / subsection (10)"
+    },
+    {
+      "id": "social_different_homes_couple_s12",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member of an ordinary couple has different principal homes on these conditions.",
+      "boolean_inputs": [
+        "memberOfCouple",
+        "sharesPrincipalHome",
+        "illnessSeparatedCouple"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberOfCouple"
+          },
+          {
+            "not": {
+              "var": "sharesPrincipalHome"
+            }
+          },
+          {
+            "not": {
+              "var": "illnessSeparatedCouple"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12",
+      "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (2)"
+    },
+    {
+      "id": "social_retirement_village_s12",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The premises constitute a retirement village under subsection (3).",
+      "boolean_inputs": [
+        "residentialPremises",
+        "primarilyIntendedAge55OrOlder",
+        "specifiedUnits",
+        "communalFacilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residentialPremises"
+          },
+          {
+            "var": "primarilyIntendedAge55OrOlder"
+          },
+          {
+            "var": "specifiedUnits"
+          },
+          {
+            "var": "communalFacilities"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12",
+      "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (3)"
+    },
+    {
+      "id": "social_older_age_intention_s12",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An intended age above 55 satisfies the at-least-55 requirement.",
+      "boolean_inputs": [
+        "primarilyIntendedForAgeAbove55"
+      ],
+      "formula": {
+        "var": "primarilyIntendedForAgeAbove55"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12",
+      "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (3A)"
+    },
+    {
+      "id": "social_similar_village_s12",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The residential premises are also taken to be a retirement village.",
+      "boolean_inputs": [
+        "residentialPremises",
+        "secretarySatisfiedSimilarFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "residentialPremises"
+          },
+          {
+            "var": "secretarySatisfiedSimilarFunctions"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12",
+      "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (4)"
+    },
+    {
+      "id": "social_village_resident_s12",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person is a retirement village resident.",
+      "boolean_inputs": [
+        "principalHomeInRetirementVillage"
+      ],
+      "formula": {
+        "var": "principalHomeInRetirementVillage"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12",
+      "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions / subsection (5)"
+    },
+    {
+      "id": "social_granny_interest_s12a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person has a granny flat interest when the private residence and lifetime right conditions are met.",
+      "boolean_inputs": [
+        "privatePrincipalResidence",
+        "acquiredForValue",
+        "retainedRight",
+        "lifetimeAccommodationRight",
+        "lifeInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "privatePrincipalResidence"
+          },
+          {
+            "or": [
+              {
+                "var": "acquiredForValue"
+              },
+              {
+                "var": "retainedRight"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "lifetimeAccommodationRight"
+              },
+              {
+                "var": "lifeInterest"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12A",
+      "provision_key": "v3:7c00fed10ef6d5c6799252bd41d9c0ab2ffafc231dfd44ba6e01cb445fc9bfb5",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions / subsection (2)"
+    },
+    {
+      "id": "social_granny_resident_s12a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person is a granny flat resident.",
+      "boolean_inputs": [
+        "hasGrannyFlatInterestInPrincipalHome"
+      ],
+      "formula": {
+        "var": "hasGrannyFlatInterestInPrincipalHome"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "12A",
+      "provision_key": "v3:7c00fed10ef6d5c6799252bd41d9c0ab2ffafc231dfd44ba6e01cb445fc9bfb5",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions / subsection (3)"
     }
   ]
 }

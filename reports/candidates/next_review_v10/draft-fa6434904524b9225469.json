@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:51.410139+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "205G",
+  "provision_key": "v3:f0c980f76f4e6181c33feecdeaac800b285698d7aa42022554b32fc7f88a5028",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc.",
+  "extractor_version": 5,
+  "provision_sha256": "1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17",
+  "focus": "1",
+  "focus_span": {
+    "start": 98,
+    "end": 642,
+    "sha256": "4e41e92fad80e23a181bb6afb5864a760d46aa7f83f090de5a4f5e14bc005f14"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fa6434904524b9225469.",
+  "usage": {
+    "elapsed_ms": 2696.2,
+    "prompt_sha256": "54b9436940581305b5c5550eb6a04767fcc936602747c0327997f579a6d58588",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 450,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 247,
+    "load_duration_ns": 137118527
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2696.2,
+        "prompt_sha256": "54b9436940581305b5c5550eb6a04767fcc936602747c0327997f579a6d58588",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 247,
+        "load_duration_ns": 137118527
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_fa6434904524b9225469",
+    "meaning": "true means the director must notify the relevant market operator of the specified interests",
+    "inputs": [
+      "director_is_party_to_contract",
+      "contract_conveys_right_to_call_for_shares",
+      "director_has_interest_in_securities",
+      "related_body_corporate_involved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_is_party_to_contract",
+          "value": true
+        },
+        {
+          "input": "contract_conveys_right_to_call_for_shares",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "director_has_interest_in_securities",
+          "value": true
+        },
+        {
+          "input": "related_body_corporate_involved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'relevant interests'",
+      "does not model the definition of 'related body corporate'",
+      "does not model the requirement to notify in accordance with subsections (2), (3) and (4)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "director_is_party_to_contract"
+          },
+          {
+            "var": "contract_conveys_right_to_call_for_shares"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "director_has_interest_in_securities"
+          },
+          {
+            "var": "related_body_corporate_involved"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 98,
+    "end": 272,
+    "sha256": "194cfeedf21f939f7a052fc4d05850cacb603d34d078cb771a2d04405e09aeeb"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

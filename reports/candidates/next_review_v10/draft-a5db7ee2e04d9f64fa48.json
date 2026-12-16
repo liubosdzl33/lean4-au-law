@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T18:00:41.628774+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501L",
+  "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501L Disclosure of information to the Minister",
+  "extractor_version": 5,
+  "provision_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 340,
+    "sha256": "64ab94013889146809c57a2c9acd76153318c6008cce54d2b08bf128295d9e96"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a5db7ee2e04d9f64fa48.",
+  "usage": {
+    "elapsed_ms": 1990.94,
+    "prompt_sha256": "fbe3104f68e2bee24bc8772861ec4631b4d1603d82f0c015f343081fb2e792d9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 369,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 137514019
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1990.94,
+        "prompt_sha256": "fbe3104f68e2bee24bc8772861ec4631b4d1603d82f0c015f343081fb2e792d9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 137514019
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a5db7ee2e04d9f64fa48",
+    "meaning": "true means the Minister may require disclosure of personal information as specified",
+    "inputs": [
+      "notice_given",
+      "information_kind_specified",
+      "person_class_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "information_kind_specified",
+          "value": true
+        },
+        {
+          "input": "person_class_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement is subject to the Minister's discretion",
+      "the disclosure must be by written notice",
+      "the information must be personal",
+      "the person or class must be specified in the notice"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "information_kind_specified"
+      },
+      {
+        "var": "person_class_specified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 196,
+    "sha256": "2ba720b8b88e61cae81999e3159e18a7ac5fabcf086076d2fe59a1f4a4133d43"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

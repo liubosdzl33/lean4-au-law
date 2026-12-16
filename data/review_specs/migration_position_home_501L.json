@@ -1,0 +1,182 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501L",
+  "provision_key": "v3:b52065b379be356bc3384acc5a60867903c7b17df0d279818818ec9184cf3ff2",
+  "provision_sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501L": {
+      "start": 0,
+      "end": 3230,
+      "sha256": "5aa81afc744f093dfca3c00b46f8e116d6ee1583eb1b52b26d60aa568b740c5b"
+    },
+    "501L(1)": {
+      "start": 47,
+      "end": 340,
+      "sha256": "64ab94013889146809c57a2c9acd76153318c6008cce54d2b08bf128295d9e96"
+    },
+    "501L(2)": {
+      "start": 340,
+      "end": 863,
+      "sha256": "0285538e507eb46f54d1d809a9c60104a19d5e948965011ff0dde851100f860b"
+    },
+    "501L(3)": {
+      "start": 863,
+      "end": 1137,
+      "sha256": "a4299de73b591fa1af4f4af850a354c2a5b251db8a0a52e2ab2e0645706dd064"
+    },
+    "501L(4)": {
+      "start": 1137,
+      "end": 1499,
+      "sha256": "126c71ce5053739ad5615977b4858b27114180b05149fa128c017c37520985a7"
+    },
+    "501L(5)": {
+      "start": 1499,
+      "end": 1925,
+      "sha256": "fb86bad12f21bf184d70307c63300e97a20410592820aa751e4fb83941cdc4ab"
+    },
+    "501L(6)": {
+      "start": 1925,
+      "end": 2322,
+      "sha256": "81785d781435f68763256fcbb767ae46829597e857314752db9fc4b68310b67c"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_information_request_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writtenNotice",
+        "specifiedKindAndPersonOrClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "specifiedKindAndPersonOrClass"
+          }
+        ]
+      },
+      "review_note": "The Minister may require the agency head to disclose the specified personal information.",
+      "passage_ids": [
+        "501L(1)"
+      ]
+    },
+    {
+      "id": "migration_information_notice_limit_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonablyBelievesAvailable",
+        "reasonablyBelievesCharacterRelevant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyBelievesAvailable"
+          },
+          {
+            "var": "reasonablyBelievesCharacterRelevant"
+          }
+        ]
+      },
+      "review_note": "A notice requires both reasonable beliefs about availability and character-test relevance.",
+      "passage_ids": [
+        "501L(2)"
+      ]
+    },
+    {
+      "id": "migration_information_disclose_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeGiven",
+        "hasOrCanReasonablyAcquire"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "hasOrCanReasonablyAcquire"
+          }
+        ]
+      },
+      "review_note": "The agency head must comply as soon as practicable to the extent information is available.",
+      "passage_ids": [
+        "501L(3)"
+      ]
+    },
+    {
+      "id": "migration_court_exception_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "courtRegistrar",
+        "informationRelatesToUnfinalisedCourtProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtRegistrar"
+          },
+          {
+            "var": "informationRelatesToUnfinalisedCourtProceedings"
+          }
+        ]
+      },
+      "review_note": "The registrar need not comply to the extent the information concerns proceedings not finally determined.",
+      "passage_ids": [
+        "501L(4)"
+      ]
+    },
+    {
+      "id": "migration_privacy_no_excuse_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "noticeGiven",
+        "lawPrimarilyProtectsPrivacy",
+        "lawRegulatesPersonalDisclosureOrUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "var": "lawPrimarilyProtectsPrivacy"
+          },
+          {
+            "var": "lawRegulatesPersonalDisclosureOrUse"
+          }
+        ]
+      },
+      "review_note": "The specified privacy law is not an excuse for noncompliance.",
+      "passage_ids": [
+        "501L(5)"
+      ]
+    },
+    {
+      "id": "migration_disclosure_immunity_s501l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "informationGivenToMinisterToEnsureCompliance"
+      ],
+      "formula": {
+        "var": "informationGivenToMinisterToEnsureCompliance"
+      },
+      "review_note": "The specified disclosure alone does not create liability for the listed proceedings.",
+      "passage_ids": [
+        "501L(6)"
+      ]
+    }
+  ]
+}

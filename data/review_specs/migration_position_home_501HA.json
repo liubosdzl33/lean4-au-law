@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501HA",
+  "provision_key": "v3:375b5bc5500617e41511b55600ecf6185dbb9dee4570959f3b0b7d30c0bf3c36",
+  "provision_sha256": "98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501HA": {
+      "start": 0,
+      "end": 596,
+      "sha256": "98925a7f376e5b16b384f124a568096b56a81c747deabbea8260f4b28bb5c240"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_transitional_grant_s501ha",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transitionalPermanentOrTemporaryContinuation",
+        "takenToHoldTransitionalPermanent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "transitionalPermanentOrTemporaryContinuation"
+          },
+          {
+            "var": "takenToHoldTransitionalPermanent"
+          }
+        ]
+      },
+      "review_note": "A person within the specified transitional categories is taken to have been granted a visa for sections 501 to 501H.",
+      "passage_ids": [
+        "501HA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-6ebd5157d00e512c0e51.json",
+      "reviewed_rule": "social_adjacent_home_land_s11a",
+      "variables": [
+        "dwelling",
+        "adjacent",
+        "sameTitle",
+        "private",
+        "extended"
+      ],
+      "candidate_bindings": {
+        "title_same": {
+          "var": "sameTitle"
+        },
+        "private_land_use": {
+          "var": "private"
+        },
+        "extended_land_use": {
+          "var": "extended"
+        }
+      },
+      "reviewed_bindings": {
+        "dwellingHouse": {
+          "var": "dwelling"
+        },
+        "adjacentLand": {
+          "var": "adjacent"
+        },
+        "sameTitle": {
+          "var": "sameTitle"
+        },
+        "privateLandTest": {
+          "var": "private"
+        },
+        "applicableExtendedLandTest": {
+          "var": "extended"
+        }
+      },
+      "domain": {
+        "and": [
+          {
+            "var": "dwelling"
+          },
+          {
+            "var": "adjacent"
+          }
+        ]
+      },
+      "assumptions": "Compare adjacent land for a dwelling, with the extended pathway already assessed as applicable and satisfied. The draft permits extended use without the same-title condition."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-d93bffe4e2eef04805ee.json",
+      "reviewed_rule": "corp_director_information_s205f",
+      "variables": [
+        "director",
+        "aware",
+        "relates",
+        "needed"
+      ],
+      "candidate_bindings": {
+        "director_aware_of_need": {
+          "var": "aware"
+        },
+        "information_affects_or_relates_to_director": {
+          "var": "relates"
+        },
+        "information_needed_for_chapter_6": {
+          "var": "needed"
+        }
+      },
+      "reviewed_bindings": {
+        "director": {
+          "var": "director"
+        },
+        "informationRelatesToDirector": {
+          "var": "relates"
+        },
+        "companyNeedsForChapter6": {
+          "var": "needed"
+        }
+      },
+      "domain": {
+        "var": "director"
+      },
+      "assumptions": "Compare the information duty for a director. Awareness determines the as-soon-as-practicable timing, which is outside the reviewed duty screen."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v10/draft-7ead9b9251a67e7f4046.json",
+      "reviewed_rule": "migration_protection_substitute_s501j",
+      "variables": [
+        "interest",
+        "artDecision"
+      ],
+      "candidate_bindings": {
+        "minister_thinks_public_interest": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "ministerThinksPublicInterest": {
+          "var": "interest"
+        },
+        "artProtectionVisaDecision": {
+          "var": "artDecision"
+        }
+      },
+      "domain": {
+        "var": "artDecision"
+      },
+      "assumptions": "Compare substitution eligibility assuming an ART protection visa decision. Neither screen models the substantive merits of the substituted decision."
+    }
+  ]
+}

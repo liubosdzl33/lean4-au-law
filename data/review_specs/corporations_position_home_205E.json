@@ -1,0 +1,113 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205E",
+  "provision_key": "v3:aa7ae08b187e3f7ce13b3790265aa4e77eec9881fa14d2ceb663196dc16187ca",
+  "provision_sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205E": {
+      "start": 0,
+      "end": 601,
+      "sha256": "1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2"
+    },
+    "205E(1)": {
+      "start": 90,
+      "end": 362,
+      "sha256": "eb410669c43edbef3356e52d5fb947b4c46edffd64a6ea616a04e4765d80b7f7"
+    },
+    "205E(2)": {
+      "start": 362,
+      "end": 460,
+      "sha256": "c2a50b86610113a0fac7cbeb2e6bedb2a5e372c4718069694c51ca0febb9279b"
+    },
+    "205E(3)": {
+      "start": 460,
+      "end": 601,
+      "sha256": "85a6c268a389d0cffd07842bc25f1029a744e576dc0849352389372c425845d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_asic_position_request_s205e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicWrittenRequest",
+        "asksDirectorOrSecretaryStatus"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWrittenRequest"
+          },
+          {
+            "var": "asksDirectorOrSecretaryStatus"
+          }
+        ]
+      },
+      "review_note": "ASIC may ask in writing about a person’s director or secretary status.",
+      "passage_ids": [
+        "205E(1)"
+      ]
+    },
+    {
+      "id": "corp_asic_cessation_date_s205e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicWrittenRequest",
+        "asksDirectorOrSecretaryStatus",
+        "noLongerOfficer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWrittenRequest"
+          },
+          {
+            "var": "asksDirectorOrSecretaryStatus"
+          },
+          {
+            "var": "noLongerOfficer"
+          }
+        ]
+      },
+      "review_note": "The request may include the cessation date if the person no longer holds the position.",
+      "passage_ids": [
+        "205E(1)"
+      ]
+    },
+    {
+      "id": "corp_asic_response_s205e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "requestUnderSection"
+      ],
+      "formula": {
+        "var": "requestUnderSection"
+      },
+      "review_note": "The person must provide the information in writing by the specified date.",
+      "passage_ids": [
+        "205E(2)"
+      ]
+    },
+    {
+      "id": "corp_asic_strict_s205e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionTwo"
+      },
+      "review_note": "An offence based on subsection (2) is one of strict liability.",
+      "passage_ids": [
+        "205E(3)"
+      ]
+    }
+  ]
+}

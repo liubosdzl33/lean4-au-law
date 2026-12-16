@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:17.054714+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "21",
+  "provision_key": "v3:9e8eed6f902896200dbc9f8bf9852b5e8bd7b8acf49956d7f531ee3abc260659",
+  "locator": "Part 5 — General interpretation rules / section 21 Office etc. means office etc. of the Commonwealth",
+  "extractor_version": 5,
+  "provision_sha256": "c78a546444b6a6a734ce6cb701b7bfbc8c6e7c2686f6e4ee6205830c57e2726a",
+  "focus": "1",
+  "focus_span": {
+    "start": 53,
+    "end": 396,
+    "sha256": "e3a039e75f271094dfd0616dccae3aebf1f6f017a15e132bc8a49f354ca91b93"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_079bcc96d23698f80284.",
+  "usage": {
+    "elapsed_ms": 1948.34,
+    "prompt_sha256": "94f3d6ae5a9f6b007e3e0707eb7d1c942a5f98aaa8d2c42f74d5071861a7d9cf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 368,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 130290942
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1948.34,
+        "prompt_sha256": "94f3d6ae5a9f6b007e3e0707eb7d1c942a5f98aaa8d2c42f74d5071861a7d9cf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 130290942
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_079bcc96d23698f80284",
+    "meaning": "true means a reference to an officer or office in any Act is interpreted as referring to the Commonwealth's officer or office",
+    "inputs": [
+      "reference_to_officer",
+      "reference_to_office"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reference_to_officer",
+          "value": true
+        },
+        {
+          "input": "reference_to_office",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model exceptions to the general rule of Commonwealth interpretation",
+      "does not model the distinction between officers and offices",
+      "does not model the scope of 'localities jurisdictions and other matters and things'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reference_to_officer"
+      },
+      {
+        "var": "reference_to_office"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 69,
+    "end": 200,
+    "sha256": "bfed02a34a8ffa1b4fb1c76068e3a0ec89d796c7f6070c30e57d0a22ad004bb4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

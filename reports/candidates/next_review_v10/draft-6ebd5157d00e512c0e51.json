@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:59:34.898292+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "11A",
+  "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 11A Principal home definition for the purpose of the assets test",
+  "extractor_version": 5,
+  "provision_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+  "focus": "1",
+  "focus_span": {
+    "start": 80,
+    "end": 821,
+    "sha256": "ebfe4ab56191152b976cdf99ec42b3200733436a4370fffe24bf4ea5d8a1db6b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_6ebd5157d00e512c0e51.",
+  "usage": {
+    "elapsed_ms": 2607.75,
+    "prompt_sha256": "d34ee926afa50f4efcef7376a155e74d73005b980a5843f80c21de3b8da5a6f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 487,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 250,
+    "load_duration_ns": 129862648
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2607.75,
+        "prompt_sha256": "d34ee926afa50f4efcef7376a155e74d73005b980a5843f80c21de3b8da5a6f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 487,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 129862648
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_6ebd5157d00e512c0e51",
+    "meaning": "true means the land is held under the same title document as the land on which the dwelling-house is located and the private land use test in subsection (3) is satisfied, or the extended land use test in subsection (6) is satisfied",
+    "inputs": [
+      "title_same",
+      "private_land_use",
+      "extended_land_use"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_same",
+          "value": true
+        },
+        {
+          "input": "private_land_use",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "extended_land_use",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the definition of 'dwelling-house' or 'flat or home unit'",
+      "does not model the exact conditions of the private land use test or extended land use test",
+      "does not model the definition of 'principal home'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "title_same"
+          },
+          {
+            "var": "private_land_use"
+          }
+        ]
+      },
+      {
+        "var": "extended_land_use"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 386,
+    "end": 650,
+    "sha256": "6e0ca398e9257367bbd1f654f99db69791e7883c9a8b5922b1461ab141bbc0bd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

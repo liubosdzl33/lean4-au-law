@@ -1,0 +1,56 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "23",
+  "provision_key": "v3:c5fc522454211e850098c3141d2a209c5a5296bb174d2575f219fe95b549d7a8",
+  "provision_sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 210,
+      "sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_gender_s23",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wordImportsGender"
+      ],
+      "formula": {
+        "var": "wordImportsGender"
+      },
+      "review_note": "Words importing a gender include every other gender.",
+      "passage_ids": [
+        "23"
+      ]
+    },
+    {
+      "id": "interpret_number_s23",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "wordSingular",
+        "wordPlural"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wordSingular"
+          },
+          {
+            "var": "wordPlural"
+          }
+        ]
+      },
+      "review_note": "Singular includes plural and plural includes singular.",
+      "passage_ids": [
+        "23"
+      ]
+    }
+  ]
+}

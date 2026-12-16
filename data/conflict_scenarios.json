@@ -12361,6 +12361,504 @@
       },
       "expect": "disjoint",
       "interpretation": "The instrument pathway excludes defined benefit streams."
+    },
+    {
+      "id": "positions-homes-holder-performs",
+      "variables": [
+        "generalReference",
+        "performsDuties"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_holder_performs_s20",
+          "inputs": {
+            "generalReference": {
+              "var": "generalReference"
+            },
+            "performsDuties": {
+              "var": "performsDuties"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "performsDuties"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The performing-duties pathway requires performance of the duties."
+    },
+    {
+      "id": "positions-homes-gender-reference",
+      "variables": [
+        "wordImportsGender"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_gender_s23",
+          "inputs": {
+            "wordImportsGender": {
+              "var": "wordImportsGender"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "wordImportsGender"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The gender rule applies to words importing a gender."
+    },
+    {
+      "id": "positions-homes-asic-date",
+      "variables": [
+        "asicWrittenRequest",
+        "asksDirectorOrSecretaryStatus",
+        "noLongerOfficer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_asic_cessation_date_s205e",
+          "inputs": {
+            "asicWrittenRequest": {
+              "var": "asicWrittenRequest"
+            },
+            "asksDirectorOrSecretaryStatus": {
+              "var": "asksDirectorOrSecretaryStatus"
+            },
+            "noLongerOfficer": {
+              "var": "noLongerOfficer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noLongerOfficer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The cessation-date request concerns a former officer."
+    },
+    {
+      "id": "positions-homes-director-information",
+      "variables": [
+        "companyNeedsForChapter6",
+        "director",
+        "informationRelatesToDirector"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_director_information_s205f",
+          "inputs": {
+            "director": {
+              "var": "director"
+            },
+            "informationRelatesToDirector": {
+              "var": "informationRelatesToDirector"
+            },
+            "companyNeedsForChapter6": {
+              "var": "companyNeedsForChapter6"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "companyNeedsForChapter6"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The director information screen requires the Chapter 6 need."
+    },
+    {
+      "id": "positions-homes-market-reappointment",
+      "variables": [
+        "appointment",
+        "listing",
+        "retiredAndReappointedSameMeeting"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_initial_market_notice_s205g",
+          "inputs": {
+            "appointment": {
+              "var": "appointment"
+            },
+            "retiredAndReappointedSameMeeting": {
+              "var": "retiredAndReappointedSameMeeting"
+            },
+            "listing": false
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "retiredAndReappointedSameMeeting"
+          },
+          {
+            "not": {
+              "var": "listing"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The appointment pathway excludes same-meeting reappointment; listing is separate."
+    },
+    {
+      "id": "positions-homes-market-notice-repeat",
+      "variables": [
+        "informationAlreadyGivenToMarketOperator"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_market_notice_already_given_s205g",
+          "inputs": {
+            "informationAlreadyGivenToMarketOperator": {
+              "var": "informationAlreadyGivenToMarketOperator"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "informationAlreadyGivenToMarketOperator"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The exception requires prior notification."
+    },
+    {
+      "id": "positions-homes-protection-personal",
+      "variables": [
+        "artProtectionVisaDecision",
+        "ministerThinksPublicInterest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_protection_substitute_s501j",
+          "inputs": {
+            "ministerThinksPublicInterest": {
+              "var": "ministerThinksPublicInterest"
+            },
+            "artProtectionVisaDecision": {
+              "var": "artProtectionVisaDecision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ministerThinksPublicInterest"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The substitution power requires the Minister’s public-interest view."
+    },
+    {
+      "id": "positions-homes-protection-redaction",
+      "variables": [
+        "mayIdentifyApplicant",
+        "statementUnderSubsectionFive"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_statement_redaction_s501j",
+          "inputs": {
+            "statementUnderSubsectionFive": {
+              "var": "statementUnderSubsectionFive"
+            },
+            "mayIdentifyApplicant": {
+              "var": "mayIdentifyApplicant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "mayIdentifyApplicant"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The applicant redaction screen concerns identifying information."
+    },
+    {
+      "id": "positions-homes-art-relative-scope",
+      "variables": [
+        "informationMayIdentifyRelativeOrDependant",
+        "reviewWithinSection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_art_privacy_relative_s501k",
+          "inputs": {
+            "reviewWithinSection": {
+              "var": "reviewWithinSection"
+            },
+            "informationMayIdentifyRelativeOrDependant": {
+              "var": "informationMayIdentifyRelativeOrDependant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reviewWithinSection"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prohibition concerns a review within the section."
+    },
+    {
+      "id": "positions-homes-notice-availability",
+      "variables": [
+        "reasonablyBelievesAvailable",
+        "reasonablyBelievesCharacterRelevant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_information_notice_limit_s501l",
+          "inputs": {
+            "reasonablyBelievesAvailable": {
+              "var": "reasonablyBelievesAvailable"
+            },
+            "reasonablyBelievesCharacterRelevant": {
+              "var": "reasonablyBelievesCharacterRelevant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonablyBelievesAvailable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice requires a reasonable belief in availability."
+    },
+    {
+      "id": "positions-homes-court-exception",
+      "variables": [
+        "courtRegistrar",
+        "informationRelatesToUnfinalisedCourtProceedings"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_court_exception_s501l",
+          "inputs": {
+            "courtRegistrar": {
+              "var": "courtRegistrar"
+            },
+            "informationRelatesToUnfinalisedCourtProceedings": {
+              "var": "informationRelatesToUnfinalisedCourtProceedings"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "informationRelatesToUnfinalisedCourtProceedings"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The exception concerns proceedings not finally determined."
+    },
+    {
+      "id": "positions-homes-single-couple",
+      "variables": [
+        "memberOfCouple",
+        "qualifyingRightInOneResidence",
+        "reasonableSecurityForEitherPartner",
+        "reasonableSecurityOfTenure",
+        "rightInPrincipalHome"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_single_homeowner_s11",
+          "inputs": {
+            "notMemberOfCouple": {
+              "not": {
+                "var": "memberOfCouple"
+              }
+            },
+            "rightInPrincipalHome": {
+              "var": "rightInPrincipalHome"
+            },
+            "reasonableSecurityOfTenure": {
+              "var": "reasonableSecurityOfTenure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_couple_homeowner_s11",
+          "inputs": {
+            "memberOfCouple": {
+              "var": "memberOfCouple"
+            },
+            "qualifyingRightInOneResidence": {
+              "var": "qualifyingRightInOneResidence"
+            },
+            "reasonableSecurityForEitherPartner": {
+              "var": "reasonableSecurityForEitherPartner"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The single and coupled pathways use opposite findings about membership of a couple."
+    },
+    {
+      "id": "positions-homes-private-extended",
+      "variables": [
+        "primarilyPrivateDomesticUse",
+        "secretaryDeterminesEffectiveUse",
+        "smallArea"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_private_land_test_s11a",
+          "inputs": {
+            "areaAtMostTwoHectares": {
+              "var": "smallArea"
+            },
+            "primarilyPrivateDomesticUse": {
+              "var": "primarilyPrivateDomesticUse"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_extended_land_test_s11a",
+          "inputs": {
+            "areaMoreThanTwoHectares": {
+              "not": {
+                "var": "smallArea"
+              }
+            },
+            "secretaryDeterminesEffectiveUse": {
+              "var": "secretaryDeterminesEffectiveUse"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The area thresholds are complementary for a common area."
+    },
+    {
+      "id": "positions-homes-security-default",
+      "variables": [
+        "hasRightInPrincipalHome",
+        "secretarySatisfiedNoSecurity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_security_tenure_default_s11a",
+          "inputs": {
+            "hasRightInPrincipalHome": {
+              "var": "hasRightInPrincipalHome"
+            },
+            "secretarySatisfiedNoSecurity": {
+              "var": "secretarySatisfiedNoSecurity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "secretarySatisfiedNoSecurity"
+      },
+      "expect": "disjoint",
+      "interpretation": "The security default is displaced by the specified finding."
+    },
+    {
+      "id": "positions-homes-village-alternative",
+      "variables": [
+        "communalFacilities",
+        "primarilyIntendedAge55OrOlder",
+        "residentialPremises",
+        "secretarySatisfiedSimilarFunctions",
+        "specifiedUnits"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_similar_village_s12",
+          "inputs": {
+            "residentialPremises": {
+              "var": "residentialPremises"
+            },
+            "secretarySatisfiedSimilarFunctions": {
+              "var": "secretarySatisfiedSimilarFunctions"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_retirement_village_s12",
+          "inputs": {
+            "residentialPremises": {
+              "var": "residentialPremises"
+            },
+            "primarilyIntendedAge55OrOlder": {
+              "var": "primarilyIntendedAge55OrOlder"
+            },
+            "specifiedUnits": {
+              "var": "specifiedUnits"
+            },
+            "communalFacilities": {
+              "var": "communalFacilities"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Premises may satisfy both the standard and similar-functions pathways."
+    },
+    {
+      "id": "positions-homes-granny-private",
+      "variables": [
+        "acquiredForValue",
+        "lifeInterest",
+        "lifetimeAccommodationRight",
+        "privatePrincipalResidence",
+        "retainedRight"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_granny_interest_s12a",
+          "inputs": {
+            "privatePrincipalResidence": {
+              "var": "privatePrincipalResidence"
+            },
+            "acquiredForValue": {
+              "var": "acquiredForValue"
+            },
+            "retainedRight": {
+              "var": "retainedRight"
+            },
+            "lifetimeAccommodationRight": {
+              "var": "lifetimeAccommodationRight"
+            },
+            "lifeInterest": {
+              "var": "lifeInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "privatePrincipalResidence"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The granny-flat interest requires a private principal residence."
     }
   ]
 }

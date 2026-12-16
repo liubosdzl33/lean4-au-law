@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T18:00:13.484363+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "12",
+  "provision_key": "v3:3a97d2d457066ec268a19d8fca98d2913bc130ffeb256db1d83bf488f2bcf3cc",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12 Retirement villages definitions",
+  "extractor_version": 5,
+  "provision_sha256": "bd618d872b08b2aee9551d38125cf60137e789241cebd3ab5077afcc101055d3",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 291,
+    "sha256": "c34b94ac36bc6d31dd4a263812489942b1f4b2cc348d56f61f7b2f7cfd27de0a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_68482126fa7e1dc3ba77.",
+  "usage": {
+    "elapsed_ms": 1827.67,
+    "prompt_sha256": "13c727f777d1765beb88953ec5d0a39bda6d6d48d0832fe42449d7ecb6627541",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 128709471
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1827.67,
+        "prompt_sha256": "13c727f777d1765beb88953ec5d0a39bda6d6d48d0832fe42449d7ecb6627541",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 128709471
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_68482126fa7e1dc3ba77",
+    "meaning": "A retirement village resident is a person who resides in a retirement village.",
+    "inputs": [
+      "resides_in_retirement_village"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "resides_in_retirement_village",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "Does not model the legal definition of a retirement village",
+      "Does not model the definition of 'resides' in legal terms",
+      "Does not model the relationship between a retirement village and its residents"
+    ]
+  },
+  "formula": {
+    "var": "resides_in_retirement_village"
+  },
+  "evidence_span": {
+    "start": 222,
+    "end": 290,
+    "sha256": "147c743c17d2d00e5362c4688333ff866a0e50101dc576f8a8c86d9d9e3029cc"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

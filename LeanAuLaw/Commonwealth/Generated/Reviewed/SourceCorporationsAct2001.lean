@@ -5907,6 +5907,273 @@ theorem corp_address_change_notice_depends_on_residentialAddressChanged :
 theorem corp_address_change_notice_rejecting_assignment :
     corp_address_change_notice false false = false := rfl
 
+/- Reviewed on 2026-12-17. ASIC may ask in writing about a person’s director or secretary status.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2. -/
+def corp_asic_position_request_s205e (asicWrittenRequest asksDirectorOrSecretaryStatus : Bool) : Bool :=
+  (asicWrittenRequest && asksDirectorOrSecretaryStatus)
+theorem corp_asic_position_request_s205e_satisfying_assignment :
+    corp_asic_position_request_s205e true true = true := rfl
+theorem corp_asic_position_request_s205e_depends_on_asicWrittenRequest :
+    (corp_asic_position_request_s205e false true = false) ∧
+      corp_asic_position_request_s205e true true = true := by constructor <;> rfl
+theorem corp_asic_position_request_s205e_depends_on_asksDirectorOrSecretaryStatus :
+    (corp_asic_position_request_s205e true false = false) ∧
+      corp_asic_position_request_s205e true true = true := by constructor <;> rfl
+theorem corp_asic_position_request_s205e_rejecting_assignment :
+    corp_asic_position_request_s205e false false = false := rfl
+
+/- Reviewed on 2026-12-17. The request may include the cessation date if the person no longer holds the position.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2. -/
+def corp_asic_cessation_date_s205e (asicWrittenRequest asksDirectorOrSecretaryStatus noLongerOfficer : Bool) : Bool :=
+  (asicWrittenRequest && asksDirectorOrSecretaryStatus && noLongerOfficer)
+theorem corp_asic_cessation_date_s205e_satisfying_assignment :
+    corp_asic_cessation_date_s205e true true true = true := rfl
+theorem corp_asic_cessation_date_s205e_depends_on_asicWrittenRequest :
+    (corp_asic_cessation_date_s205e false true true = false) ∧
+      corp_asic_cessation_date_s205e true true true = true := by constructor <;> rfl
+theorem corp_asic_cessation_date_s205e_depends_on_asksDirectorOrSecretaryStatus :
+    (corp_asic_cessation_date_s205e true false true = false) ∧
+      corp_asic_cessation_date_s205e true true true = true := by constructor <;> rfl
+theorem corp_asic_cessation_date_s205e_depends_on_noLongerOfficer :
+    (corp_asic_cessation_date_s205e true true false = false) ∧
+      corp_asic_cessation_date_s205e true true true = true := by constructor <;> rfl
+theorem corp_asic_cessation_date_s205e_rejecting_assignment :
+    corp_asic_cessation_date_s205e false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person must provide the information in writing by the specified date.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2. -/
+def corp_asic_response_s205e (requestUnderSection : Bool) : Bool :=
+  requestUnderSection
+theorem corp_asic_response_s205e_satisfying_assignment :
+    corp_asic_response_s205e true = true := rfl
+theorem corp_asic_response_s205e_depends_on_requestUnderSection :
+    (corp_asic_response_s205e false = false) ∧
+      corp_asic_response_s205e true = true := by constructor <;> rfl
+theorem corp_asic_response_s205e_rejecting_assignment :
+    corp_asic_response_s205e false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (2) is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205E ASIC’s power to ask for information about person’s position as director or secretary / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1f84414c09305ca8fd7098eaab27d7756c4d42bf8d5b97f3a272f72299b1c2f2. -/
+def corp_asic_strict_s205e (offenceBasedOnSubsectionTwo : Bool) : Bool :=
+  offenceBasedOnSubsectionTwo
+theorem corp_asic_strict_s205e_satisfying_assignment :
+    corp_asic_strict_s205e true = true := rfl
+theorem corp_asic_strict_s205e_depends_on_offenceBasedOnSubsectionTwo :
+    (corp_asic_strict_s205e false = false) ∧
+      corp_asic_strict_s205e true = true := by constructor <;> rfl
+theorem corp_asic_strict_s205e_rejecting_assignment :
+    corp_asic_strict_s205e false = false := rfl
+
+/- Reviewed on 2026-12-17. The director must give relevant information as soon as practicable after becoming aware of the company’s need.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f. -/
+def corp_director_information_s205f (director informationRelatesToDirector companyNeedsForChapter6 : Bool) : Bool :=
+  (director && informationRelatesToDirector && companyNeedsForChapter6)
+theorem corp_director_information_s205f_satisfying_assignment :
+    corp_director_information_s205f true true true = true := rfl
+theorem corp_director_information_s205f_depends_on_director :
+    (corp_director_information_s205f false true true = false) ∧
+      corp_director_information_s205f true true true = true := by constructor <;> rfl
+theorem corp_director_information_s205f_depends_on_informationRelatesToDirector :
+    (corp_director_information_s205f true false true = false) ∧
+      corp_director_information_s205f true true true = true := by constructor <;> rfl
+theorem corp_director_information_s205f_depends_on_companyNeedsForChapter6 :
+    (corp_director_information_s205f true true false = false) ∧
+      corp_director_information_s205f true true true = true := by constructor <;> rfl
+theorem corp_director_information_s205f_rejecting_assignment :
+    corp_director_information_s205f false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must give the information to each other director within seven days of receipt.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f. -/
+def corp_company_distribution_s205f (informationReceivedUnderSection : Bool) : Bool :=
+  informationReceivedUnderSection
+theorem corp_company_distribution_s205f_satisfying_assignment :
+    corp_company_distribution_s205f true = true := rfl
+theorem corp_company_distribution_s205f_depends_on_informationReceivedUnderSection :
+    (corp_company_distribution_s205f false = false) ∧
+      corp_company_distribution_s205f true = true := by constructor <;> rfl
+theorem corp_company_distribution_s205f_rejecting_assignment :
+    corp_company_distribution_s205f false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205F Director must give information to company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e00fba75442822b50f24e5383d970af3ebcdc94ca5cbe85a9faca94822f2d50f. -/
+def corp_director_information_strict_s205f (offenceBasedOnSubsectionOne : Bool) : Bool :=
+  offenceBasedOnSubsectionOne
+theorem corp_director_information_strict_s205f_satisfying_assignment :
+    corp_director_information_strict_s205f true = true := rfl
+theorem corp_director_information_strict_s205f_depends_on_offenceBasedOnSubsectionOne :
+    (corp_director_information_strict_s205f false = false) ∧
+      corp_director_information_strict_s205f true = true := by constructor <;> rfl
+theorem corp_director_information_strict_s205f_rejecting_assignment :
+    corp_director_information_strict_s205f false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed-company director must notify the relevant market operator of the relevant securities interest.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_listed_securities_notice_s205g (directorListedPublicCompany relevantInterestInCompanyOrRelatedSecurities : Bool) : Bool :=
+  (directorListedPublicCompany && relevantInterestInCompanyOrRelatedSecurities)
+theorem corp_listed_securities_notice_s205g_satisfying_assignment :
+    corp_listed_securities_notice_s205g true true = true := rfl
+theorem corp_listed_securities_notice_s205g_depends_on_directorListedPublicCompany :
+    (corp_listed_securities_notice_s205g false true = false) ∧
+      corp_listed_securities_notice_s205g true true = true := by constructor <;> rfl
+theorem corp_listed_securities_notice_s205g_depends_on_relevantInterestInCompanyOrRelatedSecurities :
+    (corp_listed_securities_notice_s205g true false = false) ∧
+      corp_listed_securities_notice_s205g true true = true := by constructor <;> rfl
+theorem corp_listed_securities_notice_s205g_rejecting_assignment :
+    corp_listed_securities_notice_s205g false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice includes contracts satisfying the benefit or party and delivery-right conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_listed_contract_notice_s205g (directorListedPublicCompany qualifyingContract : Bool) : Bool :=
+  (directorListedPublicCompany && qualifyingContract)
+theorem corp_listed_contract_notice_s205g_satisfying_assignment :
+    corp_listed_contract_notice_s205g true true = true := rfl
+theorem corp_listed_contract_notice_s205g_depends_on_directorListedPublicCompany :
+    (corp_listed_contract_notice_s205g false true = false) ∧
+      corp_listed_contract_notice_s205g true true = true := by constructor <;> rfl
+theorem corp_listed_contract_notice_s205g_depends_on_qualifyingContract :
+    (corp_listed_contract_notice_s205g true false = false) ∧
+      corp_listed_contract_notice_s205g true true = true := by constructor <;> rfl
+theorem corp_listed_contract_notice_s205g_rejecting_assignment :
+    corp_listed_contract_notice_s205g false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice must give the number of securities and circumstances giving rise to the interest.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_securities_notice_details_s205g (noticeOfRelevantSecuritiesInterest : Bool) : Bool :=
+  noticeOfRelevantSecuritiesInterest
+theorem corp_securities_notice_details_s205g_satisfying_assignment :
+    corp_securities_notice_details_s205g true = true := rfl
+theorem corp_securities_notice_details_s205g_depends_on_noticeOfRelevantSecuritiesInterest :
+    (corp_securities_notice_details_s205g false = false) ∧
+      corp_securities_notice_details_s205g true = true := by constructor <;> rfl
+theorem corp_securities_notice_details_s205g_rejecting_assignment :
+    corp_securities_notice_details_s205g false = false := rfl
+
+/- Reviewed on 2026-12-17. Initial notice is due within 14 days after the appointment or listing, subject to the reappointment exception.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_initial_market_notice_s205g (appointment retiredAndReappointedSameMeeting listing : Bool) : Bool :=
+  ((appointment && (!retiredAndReappointedSameMeeting)) || listing)
+theorem corp_initial_market_notice_s205g_satisfying_assignment :
+    corp_initial_market_notice_s205g false false true = true := rfl
+theorem corp_initial_market_notice_s205g_depends_on_appointment :
+    (corp_initial_market_notice_s205g false false false = false) ∧
+      corp_initial_market_notice_s205g true false false = true := by constructor <;> rfl
+theorem corp_initial_market_notice_s205g_depends_on_retiredAndReappointedSameMeeting :
+    (corp_initial_market_notice_s205g true false false = true) ∧
+      corp_initial_market_notice_s205g true true false = false := by constructor <;> rfl
+theorem corp_initial_market_notice_s205g_depends_on_listing :
+    (corp_initial_market_notice_s205g false false false = false) ∧
+      corp_initial_market_notice_s205g false false true = true := by constructor <;> rfl
+theorem corp_initial_market_notice_s205g_rejecting_assignment :
+    corp_initial_market_notice_s205g false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice is due within 14 days after a change.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_updated_market_notice_s205g (changeInDirectorsInterests : Bool) : Bool :=
+  changeInDirectorsInterests
+theorem corp_updated_market_notice_s205g_satisfying_assignment :
+    corp_updated_market_notice_s205g true = true := rfl
+theorem corp_updated_market_notice_s205g_depends_on_changeInDirectorsInterests :
+    (corp_updated_market_notice_s205g false = false) ∧
+      corp_updated_market_notice_s205g true = true := by constructor <;> rfl
+theorem corp_updated_market_notice_s205g_rejecting_assignment :
+    corp_updated_market_notice_s205g false = false := rfl
+
+/- Reviewed on 2026-12-17. The director need not give information already given to the market operator.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_market_notice_already_given_s205g (informationAlreadyGivenToMarketOperator : Bool) : Bool :=
+  informationAlreadyGivenToMarketOperator
+theorem corp_market_notice_already_given_s205g_satisfying_assignment :
+    corp_market_notice_already_given_s205g true = true := rfl
+theorem corp_market_notice_already_given_s205g_depends_on_informationAlreadyGivenToMarketOperator :
+    (corp_market_notice_already_given_s205g false = false) ∧
+      corp_market_notice_already_given_s205g true = true := by constructor <;> rfl
+theorem corp_market_notice_already_given_s205g_rejecting_assignment :
+    corp_market_notice_already_given_s205g false = false := rfl
+
+/- Reviewed on 2026-12-17. ASIC may make a written order relieving the specified notification obligation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_market_notice_relief_s205g (asicWrittenReliefOrder : Bool) : Bool :=
+  asicWrittenReliefOrder
+theorem corp_market_notice_relief_s205g_satisfying_assignment :
+    corp_market_notice_relief_s205g true = true := rfl
+theorem corp_market_notice_relief_s205g_depends_on_asicWrittenReliefOrder :
+    (corp_market_notice_relief_s205g false = false) ∧
+      corp_market_notice_relief_s205g true = true := by constructor <;> rfl
+theorem corp_market_notice_relief_s205g_rejecting_assignment :
+    corp_market_notice_relief_s205g false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice of making, revocation or suspension must be published in the Gazette.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_market_order_gazette_s205g (orderMadeOrRevokedOrSuspended : Bool) : Bool :=
+  orderMadeOrRevokedOrSuspended
+theorem corp_market_order_gazette_s205g_satisfying_assignment :
+    corp_market_order_gazette_s205g true = true := rfl
+theorem corp_market_order_gazette_s205g_depends_on_orderMadeOrRevokedOrSuspended :
+    (corp_market_order_gazette_s205g false = false) ∧
+      corp_market_order_gazette_s205g true = true := by constructor <;> rfl
+theorem corp_market_order_gazette_s205g_rejecting_assignment :
+    corp_market_order_gazette_s205g false = false := rfl
+
+/- Reviewed on 2026-12-17. Contravention of subsection (1) is an offence of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205G Listed company—director to notify market operator of shareholdings etc. / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1e0f8f1118dadbc104567f26833e9a21fdf51a94bddc0b49621ae6afe4ec7d17. -/
+def corp_market_strict_s205g (contravenesSubsectionOne : Bool) : Bool :=
+  contravenesSubsectionOne
+theorem corp_market_strict_s205g_satisfying_assignment :
+    corp_market_strict_s205g true = true := rfl
+theorem corp_market_strict_s205g_depends_on_contravenesSubsectionOne :
+    (corp_market_strict_s205g false = false) ∧
+      corp_market_strict_s205g true = true := by constructor <;> rfl
+theorem corp_market_strict_s205g_rejecting_assignment :
+    corp_market_strict_s205g false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -9614,5 +9881,197 @@ theorem corp_address_change_notice_input_assignments_are_distinct : (booleanAssi
 theorem corp_address_change_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_address_change_notice_truth_table_true_count : booleanTrueCount corp_address_change_notice_truth_table = 1 := by decide
 theorem corp_address_change_notice_truth_table_false_count : booleanFalseCount corp_address_change_notice_truth_table = 3 := by decide
+
+def corp_asic_position_request_s205e_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicWrittenRequest, asksDirectorOrSecretaryStatus] =>
+        corp_asic_position_request_s205e asicWrittenRequest asksDirectorOrSecretaryStatus
+    | _ => false)
+theorem corp_asic_position_request_s205e_truth_table_row_count : corp_asic_position_request_s205e_truth_table.length = 4 := by simp [corp_asic_position_request_s205e_truth_table, booleanAssignments_length]
+theorem corp_asic_position_request_s205e_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_asic_position_request_s205e_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_asic_position_request_s205e_truth_table_true_count : booleanTrueCount corp_asic_position_request_s205e_truth_table = 1 := by decide
+theorem corp_asic_position_request_s205e_truth_table_false_count : booleanFalseCount corp_asic_position_request_s205e_truth_table = 3 := by decide
+
+def corp_asic_cessation_date_s205e_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asicWrittenRequest, asksDirectorOrSecretaryStatus, noLongerOfficer] =>
+        corp_asic_cessation_date_s205e asicWrittenRequest asksDirectorOrSecretaryStatus noLongerOfficer
+    | _ => false)
+theorem corp_asic_cessation_date_s205e_truth_table_row_count : corp_asic_cessation_date_s205e_truth_table.length = 8 := by simp [corp_asic_cessation_date_s205e_truth_table, booleanAssignments_length]
+theorem corp_asic_cessation_date_s205e_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_asic_cessation_date_s205e_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_asic_cessation_date_s205e_truth_table_true_count : booleanTrueCount corp_asic_cessation_date_s205e_truth_table = 1 := by decide
+theorem corp_asic_cessation_date_s205e_truth_table_false_count : booleanFalseCount corp_asic_cessation_date_s205e_truth_table = 7 := by decide
+
+def corp_asic_response_s205e_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requestUnderSection] =>
+        corp_asic_response_s205e requestUnderSection
+    | _ => false)
+theorem corp_asic_response_s205e_truth_table_row_count : corp_asic_response_s205e_truth_table.length = 2 := by simp [corp_asic_response_s205e_truth_table, booleanAssignments_length]
+theorem corp_asic_response_s205e_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_asic_response_s205e_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_asic_response_s205e_truth_table_true_count : booleanTrueCount corp_asic_response_s205e_truth_table = 1 := by decide
+theorem corp_asic_response_s205e_truth_table_false_count : booleanFalseCount corp_asic_response_s205e_truth_table = 1 := by decide
+
+def corp_asic_strict_s205e_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsectionTwo] =>
+        corp_asic_strict_s205e offenceBasedOnSubsectionTwo
+    | _ => false)
+theorem corp_asic_strict_s205e_truth_table_row_count : corp_asic_strict_s205e_truth_table.length = 2 := by simp [corp_asic_strict_s205e_truth_table, booleanAssignments_length]
+theorem corp_asic_strict_s205e_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_asic_strict_s205e_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_asic_strict_s205e_truth_table_true_count : booleanTrueCount corp_asic_strict_s205e_truth_table = 1 := by decide
+theorem corp_asic_strict_s205e_truth_table_false_count : booleanFalseCount corp_asic_strict_s205e_truth_table = 1 := by decide
+
+def corp_director_information_s205f_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [director, informationRelatesToDirector, companyNeedsForChapter6] =>
+        corp_director_information_s205f director informationRelatesToDirector companyNeedsForChapter6
+    | _ => false)
+theorem corp_director_information_s205f_truth_table_row_count : corp_director_information_s205f_truth_table.length = 8 := by simp [corp_director_information_s205f_truth_table, booleanAssignments_length]
+theorem corp_director_information_s205f_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_director_information_s205f_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_director_information_s205f_truth_table_true_count : booleanTrueCount corp_director_information_s205f_truth_table = 1 := by decide
+theorem corp_director_information_s205f_truth_table_false_count : booleanFalseCount corp_director_information_s205f_truth_table = 7 := by decide
+
+def corp_company_distribution_s205f_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationReceivedUnderSection] =>
+        corp_company_distribution_s205f informationReceivedUnderSection
+    | _ => false)
+theorem corp_company_distribution_s205f_truth_table_row_count : corp_company_distribution_s205f_truth_table.length = 2 := by simp [corp_company_distribution_s205f_truth_table, booleanAssignments_length]
+theorem corp_company_distribution_s205f_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_company_distribution_s205f_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_company_distribution_s205f_truth_table_true_count : booleanTrueCount corp_company_distribution_s205f_truth_table = 1 := by decide
+theorem corp_company_distribution_s205f_truth_table_false_count : booleanFalseCount corp_company_distribution_s205f_truth_table = 1 := by decide
+
+def corp_director_information_strict_s205f_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsectionOne] =>
+        corp_director_information_strict_s205f offenceBasedOnSubsectionOne
+    | _ => false)
+theorem corp_director_information_strict_s205f_truth_table_row_count : corp_director_information_strict_s205f_truth_table.length = 2 := by simp [corp_director_information_strict_s205f_truth_table, booleanAssignments_length]
+theorem corp_director_information_strict_s205f_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_director_information_strict_s205f_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_director_information_strict_s205f_truth_table_true_count : booleanTrueCount corp_director_information_strict_s205f_truth_table = 1 := by decide
+theorem corp_director_information_strict_s205f_truth_table_false_count : booleanFalseCount corp_director_information_strict_s205f_truth_table = 1 := by decide
+
+def corp_listed_securities_notice_s205g_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorListedPublicCompany, relevantInterestInCompanyOrRelatedSecurities] =>
+        corp_listed_securities_notice_s205g directorListedPublicCompany relevantInterestInCompanyOrRelatedSecurities
+    | _ => false)
+theorem corp_listed_securities_notice_s205g_truth_table_row_count : corp_listed_securities_notice_s205g_truth_table.length = 4 := by simp [corp_listed_securities_notice_s205g_truth_table, booleanAssignments_length]
+theorem corp_listed_securities_notice_s205g_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_listed_securities_notice_s205g_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_listed_securities_notice_s205g_truth_table_true_count : booleanTrueCount corp_listed_securities_notice_s205g_truth_table = 1 := by decide
+theorem corp_listed_securities_notice_s205g_truth_table_false_count : booleanFalseCount corp_listed_securities_notice_s205g_truth_table = 3 := by decide
+
+def corp_listed_contract_notice_s205g_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorListedPublicCompany, qualifyingContract] =>
+        corp_listed_contract_notice_s205g directorListedPublicCompany qualifyingContract
+    | _ => false)
+theorem corp_listed_contract_notice_s205g_truth_table_row_count : corp_listed_contract_notice_s205g_truth_table.length = 4 := by simp [corp_listed_contract_notice_s205g_truth_table, booleanAssignments_length]
+theorem corp_listed_contract_notice_s205g_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_listed_contract_notice_s205g_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_listed_contract_notice_s205g_truth_table_true_count : booleanTrueCount corp_listed_contract_notice_s205g_truth_table = 1 := by decide
+theorem corp_listed_contract_notice_s205g_truth_table_false_count : booleanFalseCount corp_listed_contract_notice_s205g_truth_table = 3 := by decide
+
+def corp_securities_notice_details_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeOfRelevantSecuritiesInterest] =>
+        corp_securities_notice_details_s205g noticeOfRelevantSecuritiesInterest
+    | _ => false)
+theorem corp_securities_notice_details_s205g_truth_table_row_count : corp_securities_notice_details_s205g_truth_table.length = 2 := by simp [corp_securities_notice_details_s205g_truth_table, booleanAssignments_length]
+theorem corp_securities_notice_details_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_securities_notice_details_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_securities_notice_details_s205g_truth_table_true_count : booleanTrueCount corp_securities_notice_details_s205g_truth_table = 1 := by decide
+theorem corp_securities_notice_details_s205g_truth_table_false_count : booleanFalseCount corp_securities_notice_details_s205g_truth_table = 1 := by decide
+
+def corp_initial_market_notice_s205g_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment, retiredAndReappointedSameMeeting, listing] =>
+        corp_initial_market_notice_s205g appointment retiredAndReappointedSameMeeting listing
+    | _ => false)
+theorem corp_initial_market_notice_s205g_truth_table_row_count : corp_initial_market_notice_s205g_truth_table.length = 8 := by simp [corp_initial_market_notice_s205g_truth_table, booleanAssignments_length]
+theorem corp_initial_market_notice_s205g_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_initial_market_notice_s205g_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_initial_market_notice_s205g_truth_table_true_count : booleanTrueCount corp_initial_market_notice_s205g_truth_table = 5 := by decide
+theorem corp_initial_market_notice_s205g_truth_table_false_count : booleanFalseCount corp_initial_market_notice_s205g_truth_table = 3 := by decide
+
+def corp_updated_market_notice_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [changeInDirectorsInterests] =>
+        corp_updated_market_notice_s205g changeInDirectorsInterests
+    | _ => false)
+theorem corp_updated_market_notice_s205g_truth_table_row_count : corp_updated_market_notice_s205g_truth_table.length = 2 := by simp [corp_updated_market_notice_s205g_truth_table, booleanAssignments_length]
+theorem corp_updated_market_notice_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_updated_market_notice_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_updated_market_notice_s205g_truth_table_true_count : booleanTrueCount corp_updated_market_notice_s205g_truth_table = 1 := by decide
+theorem corp_updated_market_notice_s205g_truth_table_false_count : booleanFalseCount corp_updated_market_notice_s205g_truth_table = 1 := by decide
+
+def corp_market_notice_already_given_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationAlreadyGivenToMarketOperator] =>
+        corp_market_notice_already_given_s205g informationAlreadyGivenToMarketOperator
+    | _ => false)
+theorem corp_market_notice_already_given_s205g_truth_table_row_count : corp_market_notice_already_given_s205g_truth_table.length = 2 := by simp [corp_market_notice_already_given_s205g_truth_table, booleanAssignments_length]
+theorem corp_market_notice_already_given_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_market_notice_already_given_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_market_notice_already_given_s205g_truth_table_true_count : booleanTrueCount corp_market_notice_already_given_s205g_truth_table = 1 := by decide
+theorem corp_market_notice_already_given_s205g_truth_table_false_count : booleanFalseCount corp_market_notice_already_given_s205g_truth_table = 1 := by decide
+
+def corp_market_notice_relief_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [asicWrittenReliefOrder] =>
+        corp_market_notice_relief_s205g asicWrittenReliefOrder
+    | _ => false)
+theorem corp_market_notice_relief_s205g_truth_table_row_count : corp_market_notice_relief_s205g_truth_table.length = 2 := by simp [corp_market_notice_relief_s205g_truth_table, booleanAssignments_length]
+theorem corp_market_notice_relief_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_market_notice_relief_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_market_notice_relief_s205g_truth_table_true_count : booleanTrueCount corp_market_notice_relief_s205g_truth_table = 1 := by decide
+theorem corp_market_notice_relief_s205g_truth_table_false_count : booleanFalseCount corp_market_notice_relief_s205g_truth_table = 1 := by decide
+
+def corp_market_order_gazette_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [orderMadeOrRevokedOrSuspended] =>
+        corp_market_order_gazette_s205g orderMadeOrRevokedOrSuspended
+    | _ => false)
+theorem corp_market_order_gazette_s205g_truth_table_row_count : corp_market_order_gazette_s205g_truth_table.length = 2 := by simp [corp_market_order_gazette_s205g_truth_table, booleanAssignments_length]
+theorem corp_market_order_gazette_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_market_order_gazette_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_market_order_gazette_s205g_truth_table_true_count : booleanTrueCount corp_market_order_gazette_s205g_truth_table = 1 := by decide
+theorem corp_market_order_gazette_s205g_truth_table_false_count : booleanFalseCount corp_market_order_gazette_s205g_truth_table = 1 := by decide
+
+def corp_market_strict_s205g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravenesSubsectionOne] =>
+        corp_market_strict_s205g contravenesSubsectionOne
+    | _ => false)
+theorem corp_market_strict_s205g_truth_table_row_count : corp_market_strict_s205g_truth_table.length = 2 := by simp [corp_market_strict_s205g_truth_table, booleanAssignments_length]
+theorem corp_market_strict_s205g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_market_strict_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_market_strict_s205g_truth_table_true_count : booleanTrueCount corp_market_strict_s205g_truth_table = 1 := by decide
+theorem corp_market_strict_s205g_truth_table_false_count : booleanFalseCount corp_market_strict_s205g_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

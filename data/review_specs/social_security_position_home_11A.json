@@ -1,0 +1,294 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "11A",
+  "provision_key": "v3:979d6dc0d68dc946b0b4070407a38bdaaa010d9f301b9d032536ddfc816625a0",
+  "provision_sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "11A": {
+      "start": 0,
+      "end": 11402,
+      "sha256": "f12e51a5aa6f0aa0dc7dfc0da4bed1971edae1826ce692affdcdc5f623ce9e9a"
+    },
+    "11A(1)": {
+      "start": 80,
+      "end": 821,
+      "sha256": "ebfe4ab56191152b976cdf99ec42b3200733436a4370fffe24bf4ea5d8a1db6b"
+    },
+    "11A(2)": {
+      "start": 821,
+      "end": 1686,
+      "sha256": "5e0a9768e95485d2084109e8ed03fbc10bb41bd25764b06e3b829867287bc810"
+    },
+    "11A(3)": {
+      "start": 1686,
+      "end": 2033,
+      "sha256": "cb2a75af3978d0c3b33a4591d3815b33f469ac2f52305780896544a189fa8fbd"
+    },
+    "11A(4)": {
+      "start": 2033,
+      "end": 2404,
+      "sha256": "5d8dec907e9d0d28ee1f27cf97f1e3ada40b4c518bd3565e71fa2041ac417403"
+    },
+    "11A(5)": {
+      "start": 2404,
+      "end": 2951,
+      "sha256": "736c9d85aa8af931fa9458252eed9b28a8534ae707de21ad0a28cbb72d7c1738"
+    },
+    "11A(6)": {
+      "start": 2951,
+      "end": 3316,
+      "sha256": "56898f453370484c2c88e45b4fec68dae9eea709c27aeeea313090b38dab3bf9"
+    },
+    "11A(10)": {
+      "start": 10638,
+      "end": 10987,
+      "sha256": "f52b1d3bbdbf50f542b4f8c2d1a85c54cd383f1d5e209bfbcada8eb20ba6b9ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_adjacent_home_land_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dwellingHouse",
+        "adjacentLand",
+        "sameTitle",
+        "privateLandTest",
+        "applicableExtendedLandTest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dwellingHouse"
+          },
+          {
+            "var": "adjacentLand"
+          },
+          {
+            "var": "sameTitle"
+          },
+          {
+            "or": [
+              {
+                "var": "privateLandTest"
+              },
+              {
+                "var": "applicableExtendedLandTest"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Adjacent land is included to the extent the title and applicable use tests are satisfied.",
+      "passage_ids": [
+        "11A(1)"
+      ]
+    },
+    {
+      "id": "social_flat_home_storage_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "flatOrHomeUnit",
+        "associatedGarageOrStoreroom",
+        "primarilyPrivateDomestic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "flatOrHomeUnit"
+          },
+          {
+            "var": "associatedGarageOrStoreroom"
+          },
+          {
+            "var": "primarilyPrivateDomestic"
+          }
+        ]
+      },
+      "review_note": "The specified associated storage is included in the principal home.",
+      "passage_ids": [
+        "11A(1)"
+      ]
+    },
+    {
+      "id": "social_same_title_determination_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "houseOnBothBlocks",
+        "heritageProtectedPlace",
+        "alienationSeriouslyUnderminesDwelling"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "houseOnBothBlocks"
+          },
+          {
+            "var": "heritageProtectedPlace"
+          },
+          {
+            "var": "alienationSeriouslyUnderminesDwelling"
+          }
+        ]
+      },
+      "review_note": "The Secretary may treat the blocks as held under the same title document in these circumstances.",
+      "passage_ids": [
+        "11A(2)"
+      ]
+    },
+    {
+      "id": "social_private_land_test_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "areaAtMostTwoHectares",
+        "primarilyPrivateDomesticUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "areaAtMostTwoHectares"
+          },
+          {
+            "var": "primarilyPrivateDomesticUse"
+          }
+        ]
+      },
+      "review_note": "The private land use test includes the dwelling ground floor area in the two-hectare limit.",
+      "passage_ids": [
+        "11A(3)"
+      ]
+    },
+    {
+      "id": "social_extended_test_person_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reachedPensionAge",
+        "qualifiedAndPayableAgePensionOrCarer",
+        "continuousPrincipalHomeTwentyYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reachedPensionAge"
+          },
+          {
+            "var": "qualifiedAndPayableAgePensionOrCarer"
+          },
+          {
+            "var": "continuousPrincipalHomeTwentyYears"
+          }
+        ]
+      },
+      "review_note": "The extended test applies to a person satisfying all three conditions.",
+      "passage_ids": [
+        "11A(4)"
+      ]
+    },
+    {
+      "id": "social_extended_test_partner_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "firstPersonQualifies",
+        "memberOfCouple"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstPersonQualifies"
+          },
+          {
+            "var": "memberOfCouple"
+          }
+        ]
+      },
+      "review_note": "The extended test applies to the partner.",
+      "passage_ids": [
+        "11A(5)"
+      ]
+    },
+    {
+      "id": "social_extended_test_partner_continues_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "testAppliedToPartner",
+        "noLongerCouple",
+        "remainsPartnersPrincipalHome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "testAppliedToPartner"
+          },
+          {
+            "var": "noLongerCouple"
+          },
+          {
+            "var": "remainsPartnersPrincipalHome"
+          }
+        ]
+      },
+      "review_note": "The test continues for the second person while the dwelling remains their principal home.",
+      "passage_ids": [
+        "11A(5)"
+      ]
+    },
+    {
+      "id": "social_extended_land_test_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "areaMoreThanTwoHectares",
+        "secretaryDeterminesEffectiveUse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "areaMoreThanTwoHectares"
+          },
+          {
+            "var": "secretaryDeterminesEffectiveUse"
+          }
+        ]
+      },
+      "review_note": "The extended land use test is satisfied on the stated conditions.",
+      "passage_ids": [
+        "11A(6)"
+      ]
+    },
+    {
+      "id": "social_security_tenure_default_s11a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "hasRightInPrincipalHome",
+        "secretarySatisfiedNoSecurity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hasRightInPrincipalHome"
+          },
+          {
+            "not": {
+              "var": "secretarySatisfiedNoSecurity"
+            }
+          }
+        ]
+      },
+      "review_note": "The right is taken to give reasonable security unless the Secretary is satisfied otherwise.",
+      "passage_ids": [
+        "11A(10)"
+      ]
+    }
+  ]
+}

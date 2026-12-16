@@ -1161,6 +1161,269 @@
       },
       "expect": "disjoint",
       "interpretation": "E8 excludes disposal to the trustee. Other events may apply."
+    },
+    {
+      "id": "e4-raw-other-event",
+      "variables": [
+        "payment",
+        "nonAssessable",
+        "a1",
+        "c2",
+        "e1",
+        "e2",
+        "e6",
+        "e7"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_e4_payment",
+          "inputs": {
+            "trusteePaymentForInterest": {
+              "var": "payment"
+            },
+            "nonAssessablePart": {
+              "var": "nonAssessable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_e4_other_event",
+          "inputs": {
+            "a1": {
+              "var": "a1"
+            },
+            "c2": {
+              "var": "c2"
+            },
+            "e1": {
+              "var": "e1"
+            },
+            "e2": {
+              "var": "e2"
+            },
+            "e6": {
+              "var": "e6"
+            },
+            "e7": {
+              "var": "e7"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A trust payment can satisfy the raw E4 conditions while a listed event excludes E4."
+    },
+    {
+      "id": "e4-effective-other-event",
+      "variables": [
+        "payment",
+        "nonAssessable",
+        "a1",
+        "c2",
+        "e1",
+        "e2",
+        "e6",
+        "e7",
+        "amit"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_e4_payment",
+              "inputs": {
+                "trusteePaymentForInterest": {
+                  "var": "payment"
+                },
+                "nonAssessablePart": {
+                  "var": "nonAssessable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_e4_other_event",
+                "inputs": {
+                  "a1": {
+                    "var": "a1"
+                  },
+                  "c2": {
+                    "var": "c2"
+                  },
+                  "e1": {
+                    "var": "e1"
+                  },
+                  "e2": {
+                    "var": "e2"
+                  },
+                  "e6": {
+                    "var": "e6"
+                  },
+                  "e7": {
+                    "var": "e7"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_e4_amit",
+                "inputs": {
+                  "amitInterest": {
+                    "var": "amit"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_e4_other_event",
+          "inputs": {
+            "a1": {
+              "var": "a1"
+            },
+            "c2": {
+              "var": "c2"
+            },
+            "e1": {
+              "var": "e1"
+            },
+            "e2": {
+              "var": "e2"
+            },
+            "e6": {
+              "var": "e6"
+            },
+            "e7": {
+              "var": "e7"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Effective E4 excludes the listed related events."
+    },
+    {
+      "id": "e4-effective-amit",
+      "variables": [
+        "payment",
+        "nonAssessable",
+        "a1",
+        "c2",
+        "e1",
+        "e2",
+        "e6",
+        "e7",
+        "amit"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_e4_payment",
+              "inputs": {
+                "trusteePaymentForInterest": {
+                  "var": "payment"
+                },
+                "nonAssessablePart": {
+                  "var": "nonAssessable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_e4_other_event",
+                "inputs": {
+                  "a1": {
+                    "var": "a1"
+                  },
+                  "c2": {
+                    "var": "c2"
+                  },
+                  "e1": {
+                    "var": "e1"
+                  },
+                  "e2": {
+                    "var": "e2"
+                  },
+                  "e6": {
+                    "var": "e6"
+                  },
+                  "e7": {
+                    "var": "e7"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_e4_amit",
+                "inputs": {
+                  "amitInterest": {
+                    "var": "amit"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_e4_amit",
+          "inputs": {
+            "amitInterest": {
+              "var": "amit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An AMIT unit or interest excludes E4."
+    },
+    {
+      "id": "e4-foreign-public-trading",
+      "variables": [
+        "foreign",
+        "source",
+        "public"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_e4_foreign",
+          "inputs": {
+            "foreignResident": {
+              "var": "foreign"
+            },
+            "foreignSourceIncome": {
+              "var": "source"
+            },
+            "notPublicTradingTrust": {
+              "not": {
+                "var": "public"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "public"
+      },
+      "expect": "disjoint",
+      "interpretation": "The foreign-source exclusion does not apply to a public trading trust."
     }
   ]
 }

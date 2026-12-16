@@ -1,0 +1,261 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_e4/payment.json",
+      "reviewed_rule": "tax_e4_payment",
+      "variables": [
+        "payment",
+        "nonAssessable"
+      ],
+      "candidate_bindings": {
+        "payment_to_you": {
+          "var": "payment"
+        },
+        "not_excluded_event": true,
+        "non_assessable_part": {
+          "var": "nonAssessable"
+        },
+        "disregard_net_income": true,
+        "tax_exempted_amounts": false,
+        "tax_free_amounts": false,
+        "cg_concession_amounts": false,
+        "tax_deferred_amounts": false
+      },
+      "reviewed_bindings": {
+        "trusteePaymentForInterest": {
+          "var": "payment"
+        },
+        "nonAssessablePart": {
+          "var": "nonAssessable"
+        }
+      },
+      "assumptions": "Payment is in respect of the unit or interest. Other-event and AMIT exclusions and section 71 adjustments are assessed separately; this comparison covers only the raw payment gate."
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/nonassessable.json",
+      "reviewed_rule": "tax_e4_nonassessable_exclusion",
+      "variables": [
+        "nane",
+        "trustee",
+        "psi",
+        "comp",
+        "insurance",
+        "repaid",
+        "repayment",
+        "small"
+      ],
+      "candidate_bindings": {
+        "non_assessable_non_exempt_income": {
+          "var": "nane"
+        },
+        "paid_from_assessed_trustee_amount": {
+          "var": "trustee"
+        },
+        "paid_from_personal_services_income": {
+          "var": "psi"
+        },
+        "compensation_paid_through_trust": {
+          "var": "comp"
+        },
+        "insurance_annuity_paid_through_trust": {
+          "var": "insurance"
+        },
+        "repaid_by_you": {
+          "var": "repaid"
+        },
+        "compensation_regarded_as_repayment": {
+          "var": "repayment"
+        },
+        "small_business_15_year_exempt_amount": {
+          "var": "small"
+        }
+      },
+      "reviewed_bindings": {
+        "nane": {
+          "var": "nane"
+        },
+        "assessedToTrustee": {
+          "var": "trustee"
+        },
+        "personalServicesIncome": {
+          "var": "psi"
+        },
+        "compensationExempt": {
+          "var": "comp"
+        },
+        "insuranceExempt": {
+          "var": "insurance"
+        },
+        "repaid": {
+          "var": "repaid"
+        },
+        "compensationRepayment": {
+          "var": "repayment"
+        },
+        "smallBusiness15Year": {
+          "var": "small"
+        }
+      },
+      "assumptions": "Each flag describes the corresponding statutory category of the same payment portion, including the applicable statutory conditions."
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/foreign.json",
+      "reviewed_rule": "tax_e4_foreign",
+      "variables": [
+        "foreign",
+        "ordinary",
+        "statutory",
+        "australian",
+        "public",
+        "lic"
+      ],
+      "candidate_bindings": {
+        "payment_to_foreign_resident": {
+          "var": "foreign"
+        },
+        "not_attributable_to_lic_capital_gain": {
+          "not": {
+            "var": "lic"
+          }
+        },
+        "not_attributable_to_ordinary_income": {
+          "not": {
+            "var": "ordinary"
+          }
+        },
+        "not_attributable_to_statutory_income": {
+          "not": {
+            "var": "statutory"
+          }
+        },
+        "not_from_australian_source": {
+          "not": {
+            "var": "australian"
+          }
+        },
+        "not_public_trading_trust": {
+          "not": {
+            "var": "public"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "foreignResident": {
+          "var": "foreign"
+        },
+        "foreignSourceIncome": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "ordinary"
+                },
+                {
+                  "var": "statutory"
+                }
+              ]
+            },
+            {
+              "not": {
+                "var": "australian"
+              }
+            }
+          ]
+        },
+        "notPublicTradingTrust": {
+          "not": {
+            "var": "public"
+          }
+        }
+      },
+      "assumptions": "Ordinary and statutory income refer to the same classified payment portion. The LIC exclusion is separately tested under subsection (8)."
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/table4.json",
+      "reviewed_rule": "tax_e4_table4",
+      "variables": [
+        "company",
+        "loss",
+        "half",
+        "reduced",
+        "excess",
+        "gainC"
+      ],
+      "candidate_bindings": {
+        "entity_is_company": {
+          "var": "company"
+        },
+        "has_capital_loss": {
+          "var": "loss"
+        },
+        "capital_loss_more_than_half_of_trust_gain": {
+          "var": "half"
+        },
+        "trust_gain_reduced_under_152_c": {
+          "var": "reduced"
+        },
+        "reduction_amount_exceeds_152_c_reduction": {
+          "var": "excess"
+        }
+      },
+      "reviewed_bindings": {
+        "company": {
+          "var": "company"
+        },
+        "reducesGainC": {
+          "var": "gainC"
+        },
+        "lossMoreThanHalfTrustGain": {
+          "and": [
+            {
+              "var": "loss"
+            },
+            {
+              "var": "half"
+            }
+          ]
+        },
+        "trustGainReduced152C": {
+          "var": "reduced"
+        }
+      },
+      "assumptions": "The loss threshold applies to a loss used to reduce the paragraph 115-215(3)(c) gain. A positive amount to exclude is a separate calculation."
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/trustee.json",
+      "reviewed_rule": "tax_e4_trustee_reduction",
+      "variables": [
+        "fixed",
+        "notional",
+        "attributable",
+        "notSuper"
+      ],
+      "candidate_bindings": {
+        "trustee_of_fixed_trust": {
+          "var": "fixed"
+        },
+        "notional_gain": {
+          "var": "notional"
+        },
+        "attributable_to_trust_gain": {
+          "var": "attributable"
+        }
+      },
+      "reviewed_bindings": {
+        "fixedTrustee": {
+          "var": "fixed"
+        },
+        "notComplyingSuper": {
+          "var": "notSuper"
+        },
+        "notionalGain": {
+          "var": "notional"
+        },
+        "attributableAmount": {
+          "var": "attributable"
+        }
+      },
+      "assumptions": "Notional gain and attributable amount refer to the corresponding amounts under subsection 104-72(1)."
+    }
+  ]
+}

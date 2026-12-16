@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "lic-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/cgt_e4/lic-failed.json",
+      "failure_report_sha256": "2e35985aaa8dcd715704f586993f005d30566ac8edb7feeebda7baf755887fb0"
+    },
+    {
+      "name": "lic-retry-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/cgt_e4/lic-retry-failed.json",
+      "failure_report_sha256": "fe08e09afc7df845bc391985f28dcdcddcd4633f9a7ddf82fc6956e2714aa2a8"
+    }
+  ]
+}

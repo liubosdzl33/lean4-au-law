@@ -1,0 +1,1012 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_e4/payment.json",
+      "candidate_sha256": "32159da8f7a18e6d45dedd8ec71f2a6897bd607bf200a06c8fc5b3aa873096db",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "reviewed_rule": "tax_e4_payment",
+      "reviewed_formula_sha256": "96f1bdd7d47c082ae2014dc3256fa09460c28932236c3bf0c7475165f0fbad04",
+      "assumptions": "Payment is in respect of the unit or interest. Other-event and AMIT exclusions and section 71 adjustments are assessed separately; this comparison covers only the raw payment gate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/nonassessable.json",
+      "candidate_sha256": "e7a327df4ba755acd6447bd6a480dc64b69d4c814029f38fc030a4a1cd5d97b2",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "reviewed_rule": "tax_e4_nonassessable_exclusion",
+      "reviewed_formula_sha256": "a68b1cde156501bbbb9e8909a4af58edb1a41b8c018bb60ea2f38fd3823a8fa2",
+      "assumptions": "Each flag describes the corresponding statutory category of the same payment portion, including the applicable statutory conditions.",
+      "assignments": 256,
+      "differences": 254,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": false,
+            "repayment": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": false,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": false,
+            "repayment": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": false,
+            "repayment": true,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": true,
+            "repayment": false,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": true,
+            "compensationRepayment": false,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": true,
+            "repayment": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": true,
+            "compensationRepayment": false,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": true,
+            "repayment": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": true,
+            "compensationRepayment": true,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": false,
+            "repaid": true,
+            "repayment": true,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": false,
+            "repaid": true,
+            "compensationRepayment": true,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": false,
+            "repayment": false,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": false,
+            "compensationRepayment": false,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": false,
+            "repayment": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": false,
+            "compensationRepayment": false,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": false,
+            "repayment": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": false,
+            "repayment": true,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": true,
+            "repayment": false,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": true,
+            "compensationRepayment": false,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": true,
+            "repayment": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": true,
+            "compensationRepayment": false,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": true,
+            "repayment": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": true,
+            "compensationRepayment": true,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": false,
+            "insurance": true,
+            "repaid": true,
+            "repayment": true,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": false,
+            "insurance_annuity_paid_through_trust": true,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": false,
+            "insuranceExempt": true,
+            "repaid": true,
+            "compensationRepayment": true,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": true,
+            "insurance": false,
+            "repaid": false,
+            "repayment": false,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": true,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": true,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": false,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": true,
+            "insurance": false,
+            "repaid": false,
+            "repayment": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": true,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": true,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": false,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": true,
+            "insurance": false,
+            "repaid": false,
+            "repayment": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": true,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": true,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": true,
+            "insurance": false,
+            "repaid": false,
+            "repayment": true,
+            "small": true
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": true,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": false,
+            "compensation_regarded_as_repayment": true,
+            "small_business_15_year_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": true,
+            "insuranceExempt": false,
+            "repaid": false,
+            "compensationRepayment": true,
+            "smallBusiness15Year": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nane": false,
+            "trustee": false,
+            "psi": false,
+            "comp": true,
+            "insurance": false,
+            "repaid": true,
+            "repayment": false,
+            "small": false
+          },
+          "candidate_inputs": {
+            "non_assessable_non_exempt_income": false,
+            "paid_from_assessed_trustee_amount": false,
+            "paid_from_personal_services_income": false,
+            "compensation_paid_through_trust": true,
+            "insurance_annuity_paid_through_trust": false,
+            "repaid_by_you": true,
+            "compensation_regarded_as_repayment": false,
+            "small_business_15_year_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "nane": false,
+            "assessedToTrustee": false,
+            "personalServicesIncome": false,
+            "compensationExempt": true,
+            "insuranceExempt": false,
+            "repaid": true,
+            "compensationRepayment": false,
+            "smallBusiness15Year": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/foreign.json",
+      "candidate_sha256": "bffbc12c8ba0ad686dd809d1d943b08773b97525cea7df0891120a586b0aa678",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "reviewed_rule": "tax_e4_foreign",
+      "reviewed_formula_sha256": "d658bde0f8092d5b1846ab5c88fd01fabb1915783bb1172d06ad7b1f84cf6dc5",
+      "assumptions": "Ordinary and statutory income refer to the same classified payment portion. The LIC exclusion is separately tested under subsection (8).",
+      "assignments": 64,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": false,
+            "statutory": false,
+            "australian": false,
+            "public": false,
+            "lic": false
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": true,
+            "not_attributable_to_ordinary_income": true,
+            "not_attributable_to_statutory_income": true,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": false,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": false,
+            "statutory": true,
+            "australian": false,
+            "public": false,
+            "lic": false
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": true,
+            "not_attributable_to_ordinary_income": true,
+            "not_attributable_to_statutory_income": false,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": false,
+            "statutory": true,
+            "australian": false,
+            "public": false,
+            "lic": true
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": false,
+            "not_attributable_to_ordinary_income": true,
+            "not_attributable_to_statutory_income": false,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": true,
+            "statutory": false,
+            "australian": false,
+            "public": false,
+            "lic": false
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": true,
+            "not_attributable_to_ordinary_income": false,
+            "not_attributable_to_statutory_income": true,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": true,
+            "statutory": false,
+            "australian": false,
+            "public": false,
+            "lic": true
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": false,
+            "not_attributable_to_ordinary_income": false,
+            "not_attributable_to_statutory_income": true,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": true,
+            "statutory": true,
+            "australian": false,
+            "public": false,
+            "lic": false
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": true,
+            "not_attributable_to_ordinary_income": false,
+            "not_attributable_to_statutory_income": false,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "ordinary": true,
+            "statutory": true,
+            "australian": false,
+            "public": false,
+            "lic": true
+          },
+          "candidate_inputs": {
+            "payment_to_foreign_resident": true,
+            "not_attributable_to_lic_capital_gain": false,
+            "not_attributable_to_ordinary_income": false,
+            "not_attributable_to_statutory_income": false,
+            "not_from_australian_source": true,
+            "not_public_trading_trust": true
+          },
+          "reviewed_inputs": {
+            "foreignResident": true,
+            "foreignSourceIncome": true,
+            "notPublicTradingTrust": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/table4.json",
+      "candidate_sha256": "88d81cd6d59d901995cc7ad4cc878cb76168025e0dd8cfaa02ccc70c5486be85",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "reviewed_rule": "tax_e4_table4",
+      "reviewed_formula_sha256": "e09abee60c256606e79accf1e3c812bd189932d48e2012322b856f62bcc7eba2",
+      "assumptions": "The loss threshold applies to a loss used to reduce the paragraph 115-215(3)(c) gain. A positive amount to exclude is a separate calculation.",
+      "assignments": 64,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "company": true,
+            "loss": true,
+            "half": true,
+            "reduced": true,
+            "excess": false,
+            "gainC": true
+          },
+          "candidate_inputs": {
+            "entity_is_company": true,
+            "has_capital_loss": true,
+            "capital_loss_more_than_half_of_trust_gain": true,
+            "trust_gain_reduced_under_152_c": true,
+            "reduction_amount_exceeds_152_c_reduction": false
+          },
+          "reviewed_inputs": {
+            "company": true,
+            "reducesGainC": true,
+            "lossMoreThanHalfTrustGain": true,
+            "trustGainReduced152C": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "company": true,
+            "loss": true,
+            "half": true,
+            "reduced": true,
+            "excess": true,
+            "gainC": false
+          },
+          "candidate_inputs": {
+            "entity_is_company": true,
+            "has_capital_loss": true,
+            "capital_loss_more_than_half_of_trust_gain": true,
+            "trust_gain_reduced_under_152_c": true,
+            "reduction_amount_exceeds_152_c_reduction": true
+          },
+          "reviewed_inputs": {
+            "company": true,
+            "reducesGainC": false,
+            "lossMoreThanHalfTrustGain": true,
+            "trustGainReduced152C": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_e4/trustee.json",
+      "candidate_sha256": "34be6a60733f6c3f6db7f8cf22c93b3a1c576b56704c1738db3f796c79d6248e",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+      "reviewed_rule": "tax_e4_trustee_reduction",
+      "reviewed_formula_sha256": "9477cf2eaabfe59bf71f0097da9005cd1866c167435037ddf5c30f46405b0468",
+      "assumptions": "Notional gain and attributable amount refer to the corresponding amounts under subsection 104-72(1).",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fixed": true,
+            "notional": true,
+            "attributable": true,
+            "notSuper": false
+          },
+          "candidate_inputs": {
+            "trustee_of_fixed_trust": true,
+            "notional_gain": true,
+            "attributable_to_trust_gain": true
+          },
+          "reviewed_inputs": {
+            "fixedTrustee": true,
+            "notComplyingSuper": false,
+            "notionalGain": true,
+            "attributableAmount": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "ccd55812ab98e728b1f2d94479b99d7f5d97aef5422aff3ef792767c7d475e13"
+}

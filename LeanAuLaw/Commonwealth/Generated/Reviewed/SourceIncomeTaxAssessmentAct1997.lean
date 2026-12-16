@@ -2629,6 +2629,354 @@ theorem tax_cgt_e9_agreement_depends_on_noPotentialBeneficiaryInterestInRights :
 theorem tax_cgt_e9_agreement_rejecting_assignment :
     tax_cgt_e9_agreement false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Trustee payment for the unit or interest with a non-assessable part, subject to the exclusions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_payment (trusteePaymentForInterest nonAssessablePart : Bool) : Bool :=
+  (trusteePaymentForInterest && nonAssessablePart)
+theorem tax_e4_payment_satisfying_assignment :
+    tax_e4_payment true true = true := rfl
+theorem tax_e4_payment_depends_on_trusteePaymentForInterest :
+    (tax_e4_payment false true = false) ∧
+      tax_e4_payment true true = true := by constructor <;> rfl
+theorem tax_e4_payment_depends_on_nonAssessablePart :
+    (tax_e4_payment true false = false) ∧
+      tax_e4_payment true true = true := by constructor <;> rfl
+theorem tax_e4_payment_rejecting_assignment :
+    tax_e4_payment false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed other CGT events in relation to the unit or interest exclude E4.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_other_event (a1 c2 e1 e2 e6 e7 : Bool) : Bool :=
+  (a1 || c2 || e1 || e2 || e6 || e7)
+theorem tax_e4_other_event_satisfying_assignment :
+    tax_e4_other_event false false false false false true = true := rfl
+theorem tax_e4_other_event_depends_on_a1 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event true false false false false false = true := by constructor <;> rfl
+theorem tax_e4_other_event_depends_on_c2 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event false true false false false false = true := by constructor <;> rfl
+theorem tax_e4_other_event_depends_on_e1 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event false false true false false false = true := by constructor <;> rfl
+theorem tax_e4_other_event_depends_on_e2 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event false false false true false false = true := by constructor <;> rfl
+theorem tax_e4_other_event_depends_on_e6 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event false false false false true false = true := by constructor <;> rfl
+theorem tax_e4_other_event_depends_on_e7 :
+    (tax_e4_other_event false false false false false false = false) ∧
+      tax_e4_other_event false false false false false true = true := by constructor <;> rfl
+theorem tax_e4_other_event_rejecting_assignment :
+    tax_e4_other_event false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. E4 does not happen for a unit or interest in an AMIT.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_amit (amitInterest : Bool) : Bool :=
+  amitInterest
+theorem tax_e4_amit_satisfying_assignment :
+    tax_e4_amit true = true := rfl
+theorem tax_e4_amit_depends_on_amitInterest :
+    (tax_e4_amit false = false) ∧
+      tax_e4_amit true = true := by constructor <;> rfl
+theorem tax_e4_amit_rejecting_assignment :
+    tax_e4_amit false = false := rfl
+
+/- Reviewed on 2026-12-17. A gain arises when annual non-assessable payments exceed the cost base.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_gain (annualNonAssessableExceedsCost : Bool) : Bool :=
+  annualNonAssessableExceedsCost
+theorem tax_e4_gain_satisfying_assignment :
+    tax_e4_gain true = true := rfl
+theorem tax_e4_gain_depends_on_annualNonAssessableExceedsCost :
+    (tax_e4_gain false = false) ∧
+      tax_e4_gain true = true := by constructor <;> rfl
+theorem tax_e4_gain_rejecting_assignment :
+    tax_e4_gain false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the E4 gain for a pre-20 September 1985 acquisition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_pre_cgt (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_e4_pre_cgt_satisfying_assignment :
+    tax_e4_pre_cgt true = true := rfl
+theorem tax_e4_pre_cgt_depends_on_acquiredBefore19850920 :
+    (tax_e4_pre_cgt false = false) ∧
+      tax_e4_pre_cgt true = true := by constructor <;> rfl
+theorem tax_e4_pre_cgt_rejecting_assignment :
+    tax_e4_pre_cgt false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude the portion reasonably attributable to a LIC capital gain.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_lic (attributableToLICGain : Bool) : Bool :=
+  attributableToLICGain
+theorem tax_e4_lic_satisfying_assignment :
+    tax_e4_lic true = true := rfl
+theorem tax_e4_lic_depends_on_attributableToLICGain :
+    (tax_e4_lic false = false) ∧
+      tax_e4_lic true = true := by constructor <;> rfl
+theorem tax_e4_lic_rejecting_assignment :
+    tax_e4_lic false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude the portion attributable to foreign-source ordinary or statutory income for a foreign resident unless the trust is a public trading trust.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850. -/
+def tax_e4_foreign (foreignResident foreignSourceIncome notPublicTradingTrust : Bool) : Bool :=
+  (foreignResident && foreignSourceIncome && notPublicTradingTrust)
+theorem tax_e4_foreign_satisfying_assignment :
+    tax_e4_foreign true true true = true := rfl
+theorem tax_e4_foreign_depends_on_foreignResident :
+    (tax_e4_foreign false true true = false) ∧
+      tax_e4_foreign true true true = true := by constructor <;> rfl
+theorem tax_e4_foreign_depends_on_foreignSourceIncome :
+    (tax_e4_foreign true false true = false) ∧
+      tax_e4_foreign true true true = true := by constructor <;> rfl
+theorem tax_e4_foreign_depends_on_notPublicTradingTrust :
+    (tax_e4_foreign true true false = false) ∧
+      tax_e4_foreign true true true = true := by constructor <;> rfl
+theorem tax_e4_foreign_rejecting_assignment :
+    tax_e4_foreign false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the specified parts of a payment when calculating the non-assessable part.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_nonassessable_exclusion (nane assessedToTrustee personalServicesIncome compensationExempt insuranceExempt repaid compensationRepayment smallBusiness15Year : Bool) : Bool :=
+  (nane || assessedToTrustee || personalServicesIncome || compensationExempt || insuranceExempt || repaid || compensationRepayment || smallBusiness15Year)
+theorem tax_e4_nonassessable_exclusion_satisfying_assignment :
+    tax_e4_nonassessable_exclusion false false false false false false false true = true := rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_nane :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion true false false false false false false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_assessedToTrustee :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false true false false false false false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_personalServicesIncome :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false true false false false false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_compensationExempt :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false false true false false false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_insuranceExempt :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false false false true false false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_repaid :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false false false false true false false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_compensationRepayment :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false false false false false true false = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_depends_on_smallBusiness15Year :
+    (tax_e4_nonassessable_exclusion false false false false false false false false = false) ∧
+      tax_e4_nonassessable_exclusion false false false false false false false true = true := by constructor <;> rfl
+theorem tax_e4_nonassessable_exclusion_rejecting_assignment :
+    tax_e4_nonassessable_exclusion false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude amounts attributable to the specified exemptions and capital proceeds for the subsection 3 calculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_attribution_exclusion (pdfExemption otherSpecifiedExemption pdfShareProceeds eligibleVentureDisregarded eligibleVenturePartiallyExempt earlyStageInnovationDisregarded : Bool) : Bool :=
+  (pdfExemption || otherSpecifiedExemption || pdfShareProceeds || eligibleVentureDisregarded || eligibleVenturePartiallyExempt || earlyStageInnovationDisregarded)
+theorem tax_e4_attribution_exclusion_satisfying_assignment :
+    tax_e4_attribution_exclusion false false false false false true = true := rfl
+theorem tax_e4_attribution_exclusion_depends_on_pdfExemption :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion true false false false false false = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_depends_on_otherSpecifiedExemption :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion false true false false false false = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_depends_on_pdfShareProceeds :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion false false true false false false = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_depends_on_eligibleVentureDisregarded :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion false false false true false false = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_depends_on_eligibleVenturePartiallyExempt :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion false false false false true false = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_depends_on_earlyStageInnovationDisregarded :
+    (tax_e4_attribution_exclusion false false false false false false = false) ∧
+      tax_e4_attribution_exclusion false false false false false true = true := by constructor <;> rfl
+theorem tax_e4_attribution_exclusion_rejecting_assignment :
+    tax_e4_attribution_exclusion false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 2 applies to an individual, company or trust reducing a paragraph 115-215(3)(b) gain where the trust gain is reduced under 152-C.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table2 (individualCompanyOrTrust reducesGainB trustGainReduced152C : Bool) : Bool :=
+  (individualCompanyOrTrust && reducesGainB && trustGainReduced152C)
+theorem tax_e4_table2_satisfying_assignment :
+    tax_e4_table2 true true true = true := rfl
+theorem tax_e4_table2_depends_on_individualCompanyOrTrust :
+    (tax_e4_table2 false true true = false) ∧
+      tax_e4_table2 true true true = true := by constructor <;> rfl
+theorem tax_e4_table2_depends_on_reducesGainB :
+    (tax_e4_table2 true false true = false) ∧
+      tax_e4_table2 true true true = true := by constructor <;> rfl
+theorem tax_e4_table2_depends_on_trustGainReduced152C :
+    (tax_e4_table2 true true false = false) ∧
+      tax_e4_table2 true true true = true := by constructor <;> rfl
+theorem tax_e4_table2_rejecting_assignment :
+    tax_e4_table2 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 3 applies to an individual or trust reducing a paragraph 115-215(3)(c) gain.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table3 (individualOrTrust reducesGainC : Bool) : Bool :=
+  (individualOrTrust && reducesGainC)
+theorem tax_e4_table3_satisfying_assignment :
+    tax_e4_table3 true true = true := rfl
+theorem tax_e4_table3_depends_on_individualOrTrust :
+    (tax_e4_table3 false true = false) ∧
+      tax_e4_table3 true true = true := by constructor <;> rfl
+theorem tax_e4_table3_depends_on_reducesGainC :
+    (tax_e4_table3 true false = false) ∧
+      tax_e4_table3 true true = true := by constructor <;> rfl
+theorem tax_e4_table3_rejecting_assignment :
+    tax_e4_table3 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 4 applies to a company with the specified loss threshold and 152-C reduction.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table4 (company reducesGainC lossMoreThanHalfTrustGain trustGainReduced152C : Bool) : Bool :=
+  (company && reducesGainC && lossMoreThanHalfTrustGain && trustGainReduced152C)
+theorem tax_e4_table4_satisfying_assignment :
+    tax_e4_table4 true true true true = true := rfl
+theorem tax_e4_table4_depends_on_company :
+    (tax_e4_table4 false true true true = false) ∧
+      tax_e4_table4 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table4_depends_on_reducesGainC :
+    (tax_e4_table4 true false true true = false) ∧
+      tax_e4_table4 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table4_depends_on_lossMoreThanHalfTrustGain :
+    (tax_e4_table4 true true false true = false) ∧
+      tax_e4_table4 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table4_depends_on_trustGainReduced152C :
+    (tax_e4_table4 true true true false = false) ∧
+      tax_e4_table4 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table4_rejecting_assignment :
+    tax_e4_table4 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 5 applies to a complying superannuation entity on the specified paragraph b gain and threshold.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table5 (complyingSuper reducesGainB lossMoreThanHalfTrustGain trustGainReduced152C : Bool) : Bool :=
+  (complyingSuper && reducesGainB && lossMoreThanHalfTrustGain && trustGainReduced152C)
+theorem tax_e4_table5_satisfying_assignment :
+    tax_e4_table5 true true true true = true := rfl
+theorem tax_e4_table5_depends_on_complyingSuper :
+    (tax_e4_table5 false true true true = false) ∧
+      tax_e4_table5 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table5_depends_on_reducesGainB :
+    (tax_e4_table5 true false true true = false) ∧
+      tax_e4_table5 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table5_depends_on_lossMoreThanHalfTrustGain :
+    (tax_e4_table5 true true false true = false) ∧
+      tax_e4_table5 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table5_depends_on_trustGainReduced152C :
+    (tax_e4_table5 true true true false = false) ∧
+      tax_e4_table5 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table5_rejecting_assignment :
+    tax_e4_table5 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 6 applies to a complying superannuation entity on the specified paragraph c gain and threshold.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table6 (complyingSuper reducesGainC lossMoreThanQuarterTrustGain trustGainReduced152C : Bool) : Bool :=
+  (complyingSuper && reducesGainC && lossMoreThanQuarterTrustGain && trustGainReduced152C)
+theorem tax_e4_table6_satisfying_assignment :
+    tax_e4_table6 true true true true = true := rfl
+theorem tax_e4_table6_depends_on_complyingSuper :
+    (tax_e4_table6 false true true true = false) ∧
+      tax_e4_table6 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table6_depends_on_reducesGainC :
+    (tax_e4_table6 true false true true = false) ∧
+      tax_e4_table6 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table6_depends_on_lossMoreThanQuarterTrustGain :
+    (tax_e4_table6 true true false true = false) ∧
+      tax_e4_table6 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table6_depends_on_trustGainReduced152C :
+    (tax_e4_table6 true true true false = false) ∧
+      tax_e4_table6 true true true true = true := by constructor <;> rfl
+theorem tax_e4_table6_rejecting_assignment :
+    tax_e4_table6 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Table item 7 concerns a loss of the paying trust or another trust in the chain; subsection 6 excludes managed investment trust payers.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065. -/
+def tax_e4_table7 (chainLossReducesGain payerNotManagedInvestmentTrust : Bool) : Bool :=
+  (chainLossReducesGain && payerNotManagedInvestmentTrust)
+theorem tax_e4_table7_satisfying_assignment :
+    tax_e4_table7 true true = true := rfl
+theorem tax_e4_table7_depends_on_chainLossReducesGain :
+    (tax_e4_table7 false true = false) ∧
+      tax_e4_table7 true true = true := by constructor <;> rfl
+theorem tax_e4_table7_depends_on_payerNotManagedInvestmentTrust :
+    (tax_e4_table7 true false = false) ∧
+      tax_e4_table7 true true = true := by constructor <;> rfl
+theorem tax_e4_table7_rejecting_assignment :
+    tax_e4_table7 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The E4 gain reduction requires a fixed trust trustee, non-complying-super status, the specified notional gain and an attributable amount.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-72 Reducing your capital gain under CGT event E4 if you are a trustee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885. -/
+def tax_e4_trustee_reduction (fixedTrustee notComplyingSuper notionalGain attributableAmount : Bool) : Bool :=
+  (fixedTrustee && notComplyingSuper && notionalGain && attributableAmount)
+theorem tax_e4_trustee_reduction_satisfying_assignment :
+    tax_e4_trustee_reduction true true true true = true := rfl
+theorem tax_e4_trustee_reduction_depends_on_fixedTrustee :
+    (tax_e4_trustee_reduction false true true true = false) ∧
+      tax_e4_trustee_reduction true true true true = true := by constructor <;> rfl
+theorem tax_e4_trustee_reduction_depends_on_notComplyingSuper :
+    (tax_e4_trustee_reduction true false true true = false) ∧
+      tax_e4_trustee_reduction true true true true = true := by constructor <;> rfl
+theorem tax_e4_trustee_reduction_depends_on_notionalGain :
+    (tax_e4_trustee_reduction true true false true = false) ∧
+      tax_e4_trustee_reduction true true true true = true := by constructor <;> rfl
+theorem tax_e4_trustee_reduction_depends_on_attributableAmount :
+    (tax_e4_trustee_reduction true true true false = false) ∧
+      tax_e4_trustee_reduction true true true true = true := by constructor <;> rfl
+theorem tax_e4_trustee_reduction_rejecting_assignment :
+    tax_e4_trustee_reduction false false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -4144,5 +4492,197 @@ theorem tax_cgt_e9_agreement_input_assignments_are_distinct : (booleanAssignment
 theorem tax_cgt_e9_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_cgt_e9_agreement_truth_table_true_count : booleanTrueCount tax_cgt_e9_agreement_truth_table = 1 := by decide
 theorem tax_cgt_e9_agreement_truth_table_false_count : booleanFalseCount tax_cgt_e9_agreement_truth_table = 7 := by decide
+
+def tax_e4_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trusteePaymentForInterest, nonAssessablePart] =>
+        tax_e4_payment trusteePaymentForInterest nonAssessablePart
+    | _ => false)
+theorem tax_e4_payment_truth_table_row_count : tax_e4_payment_truth_table.length = 4 := by simp [tax_e4_payment_truth_table, booleanAssignments_length]
+theorem tax_e4_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_e4_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_e4_payment_truth_table_true_count : booleanTrueCount tax_e4_payment_truth_table = 1 := by decide
+theorem tax_e4_payment_truth_table_false_count : booleanFalseCount tax_e4_payment_truth_table = 3 := by decide
+
+def tax_e4_other_event_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [a1, c2, e1, e2, e6, e7] =>
+        tax_e4_other_event a1 c2 e1 e2 e6 e7
+    | _ => false)
+theorem tax_e4_other_event_truth_table_row_count : tax_e4_other_event_truth_table.length = 64 := by simp [tax_e4_other_event_truth_table, booleanAssignments_length]
+theorem tax_e4_other_event_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_e4_other_event_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_e4_other_event_truth_table_true_count : booleanTrueCount tax_e4_other_event_truth_table = 63 := by decide
+theorem tax_e4_other_event_truth_table_false_count : booleanFalseCount tax_e4_other_event_truth_table = 1 := by decide
+
+def tax_e4_amit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [amitInterest] =>
+        tax_e4_amit amitInterest
+    | _ => false)
+theorem tax_e4_amit_truth_table_row_count : tax_e4_amit_truth_table.length = 2 := by simp [tax_e4_amit_truth_table, booleanAssignments_length]
+theorem tax_e4_amit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_e4_amit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_e4_amit_truth_table_true_count : booleanTrueCount tax_e4_amit_truth_table = 1 := by decide
+theorem tax_e4_amit_truth_table_false_count : booleanFalseCount tax_e4_amit_truth_table = 1 := by decide
+
+def tax_e4_gain_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [annualNonAssessableExceedsCost] =>
+        tax_e4_gain annualNonAssessableExceedsCost
+    | _ => false)
+theorem tax_e4_gain_truth_table_row_count : tax_e4_gain_truth_table.length = 2 := by simp [tax_e4_gain_truth_table, booleanAssignments_length]
+theorem tax_e4_gain_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_e4_gain_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_e4_gain_truth_table_true_count : booleanTrueCount tax_e4_gain_truth_table = 1 := by decide
+theorem tax_e4_gain_truth_table_false_count : booleanFalseCount tax_e4_gain_truth_table = 1 := by decide
+
+def tax_e4_pre_cgt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_e4_pre_cgt acquiredBefore19850920
+    | _ => false)
+theorem tax_e4_pre_cgt_truth_table_row_count : tax_e4_pre_cgt_truth_table.length = 2 := by simp [tax_e4_pre_cgt_truth_table, booleanAssignments_length]
+theorem tax_e4_pre_cgt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_e4_pre_cgt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_e4_pre_cgt_truth_table_true_count : booleanTrueCount tax_e4_pre_cgt_truth_table = 1 := by decide
+theorem tax_e4_pre_cgt_truth_table_false_count : booleanFalseCount tax_e4_pre_cgt_truth_table = 1 := by decide
+
+def tax_e4_lic_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [attributableToLICGain] =>
+        tax_e4_lic attributableToLICGain
+    | _ => false)
+theorem tax_e4_lic_truth_table_row_count : tax_e4_lic_truth_table.length = 2 := by simp [tax_e4_lic_truth_table, booleanAssignments_length]
+theorem tax_e4_lic_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_e4_lic_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_e4_lic_truth_table_true_count : booleanTrueCount tax_e4_lic_truth_table = 1 := by decide
+theorem tax_e4_lic_truth_table_false_count : booleanFalseCount tax_e4_lic_truth_table = 1 := by decide
+
+def tax_e4_foreign_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [foreignResident, foreignSourceIncome, notPublicTradingTrust] =>
+        tax_e4_foreign foreignResident foreignSourceIncome notPublicTradingTrust
+    | _ => false)
+theorem tax_e4_foreign_truth_table_row_count : tax_e4_foreign_truth_table.length = 8 := by simp [tax_e4_foreign_truth_table, booleanAssignments_length]
+theorem tax_e4_foreign_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_e4_foreign_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_e4_foreign_truth_table_true_count : booleanTrueCount tax_e4_foreign_truth_table = 1 := by decide
+theorem tax_e4_foreign_truth_table_false_count : booleanFalseCount tax_e4_foreign_truth_table = 7 := by decide
+
+def tax_e4_nonassessable_exclusion_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [nane, assessedToTrustee, personalServicesIncome, compensationExempt, insuranceExempt, repaid, compensationRepayment, smallBusiness15Year] =>
+        tax_e4_nonassessable_exclusion nane assessedToTrustee personalServicesIncome compensationExempt insuranceExempt repaid compensationRepayment smallBusiness15Year
+    | _ => false)
+theorem tax_e4_nonassessable_exclusion_truth_table_row_count : tax_e4_nonassessable_exclusion_truth_table.length = 256 := by simp [tax_e4_nonassessable_exclusion_truth_table, booleanAssignments_length]
+theorem tax_e4_nonassessable_exclusion_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_e4_nonassessable_exclusion_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_e4_nonassessable_exclusion_truth_table_true_count : booleanTrueCount tax_e4_nonassessable_exclusion_truth_table = 255 := by decide
+theorem tax_e4_nonassessable_exclusion_truth_table_false_count : booleanFalseCount tax_e4_nonassessable_exclusion_truth_table = 1 := by decide
+
+def tax_e4_attribution_exclusion_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [pdfExemption, otherSpecifiedExemption, pdfShareProceeds, eligibleVentureDisregarded, eligibleVenturePartiallyExempt, earlyStageInnovationDisregarded] =>
+        tax_e4_attribution_exclusion pdfExemption otherSpecifiedExemption pdfShareProceeds eligibleVentureDisregarded eligibleVenturePartiallyExempt earlyStageInnovationDisregarded
+    | _ => false)
+theorem tax_e4_attribution_exclusion_truth_table_row_count : tax_e4_attribution_exclusion_truth_table.length = 64 := by simp [tax_e4_attribution_exclusion_truth_table, booleanAssignments_length]
+theorem tax_e4_attribution_exclusion_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_e4_attribution_exclusion_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_e4_attribution_exclusion_truth_table_true_count : booleanTrueCount tax_e4_attribution_exclusion_truth_table = 63 := by decide
+theorem tax_e4_attribution_exclusion_truth_table_false_count : booleanFalseCount tax_e4_attribution_exclusion_truth_table = 1 := by decide
+
+def tax_e4_table2_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [individualCompanyOrTrust, reducesGainB, trustGainReduced152C] =>
+        tax_e4_table2 individualCompanyOrTrust reducesGainB trustGainReduced152C
+    | _ => false)
+theorem tax_e4_table2_truth_table_row_count : tax_e4_table2_truth_table.length = 8 := by simp [tax_e4_table2_truth_table, booleanAssignments_length]
+theorem tax_e4_table2_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_e4_table2_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_e4_table2_truth_table_true_count : booleanTrueCount tax_e4_table2_truth_table = 1 := by decide
+theorem tax_e4_table2_truth_table_false_count : booleanFalseCount tax_e4_table2_truth_table = 7 := by decide
+
+def tax_e4_table3_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individualOrTrust, reducesGainC] =>
+        tax_e4_table3 individualOrTrust reducesGainC
+    | _ => false)
+theorem tax_e4_table3_truth_table_row_count : tax_e4_table3_truth_table.length = 4 := by simp [tax_e4_table3_truth_table, booleanAssignments_length]
+theorem tax_e4_table3_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_e4_table3_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_e4_table3_truth_table_true_count : booleanTrueCount tax_e4_table3_truth_table = 1 := by decide
+theorem tax_e4_table3_truth_table_false_count : booleanFalseCount tax_e4_table3_truth_table = 3 := by decide
+
+def tax_e4_table4_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [company, reducesGainC, lossMoreThanHalfTrustGain, trustGainReduced152C] =>
+        tax_e4_table4 company reducesGainC lossMoreThanHalfTrustGain trustGainReduced152C
+    | _ => false)
+theorem tax_e4_table4_truth_table_row_count : tax_e4_table4_truth_table.length = 16 := by simp [tax_e4_table4_truth_table, booleanAssignments_length]
+theorem tax_e4_table4_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_e4_table4_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_e4_table4_truth_table_true_count : booleanTrueCount tax_e4_table4_truth_table = 1 := by decide
+theorem tax_e4_table4_truth_table_false_count : booleanFalseCount tax_e4_table4_truth_table = 15 := by decide
+
+def tax_e4_table5_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [complyingSuper, reducesGainB, lossMoreThanHalfTrustGain, trustGainReduced152C] =>
+        tax_e4_table5 complyingSuper reducesGainB lossMoreThanHalfTrustGain trustGainReduced152C
+    | _ => false)
+theorem tax_e4_table5_truth_table_row_count : tax_e4_table5_truth_table.length = 16 := by simp [tax_e4_table5_truth_table, booleanAssignments_length]
+theorem tax_e4_table5_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_e4_table5_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_e4_table5_truth_table_true_count : booleanTrueCount tax_e4_table5_truth_table = 1 := by decide
+theorem tax_e4_table5_truth_table_false_count : booleanFalseCount tax_e4_table5_truth_table = 15 := by decide
+
+def tax_e4_table6_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [complyingSuper, reducesGainC, lossMoreThanQuarterTrustGain, trustGainReduced152C] =>
+        tax_e4_table6 complyingSuper reducesGainC lossMoreThanQuarterTrustGain trustGainReduced152C
+    | _ => false)
+theorem tax_e4_table6_truth_table_row_count : tax_e4_table6_truth_table.length = 16 := by simp [tax_e4_table6_truth_table, booleanAssignments_length]
+theorem tax_e4_table6_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_e4_table6_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_e4_table6_truth_table_true_count : booleanTrueCount tax_e4_table6_truth_table = 1 := by decide
+theorem tax_e4_table6_truth_table_false_count : booleanFalseCount tax_e4_table6_truth_table = 15 := by decide
+
+def tax_e4_table7_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chainLossReducesGain, payerNotManagedInvestmentTrust] =>
+        tax_e4_table7 chainLossReducesGain payerNotManagedInvestmentTrust
+    | _ => false)
+theorem tax_e4_table7_truth_table_row_count : tax_e4_table7_truth_table.length = 4 := by simp [tax_e4_table7_truth_table, booleanAssignments_length]
+theorem tax_e4_table7_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_e4_table7_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_e4_table7_truth_table_true_count : booleanTrueCount tax_e4_table7_truth_table = 1 := by decide
+theorem tax_e4_table7_truth_table_false_count : booleanFalseCount tax_e4_table7_truth_table = 3 := by decide
+
+def tax_e4_trustee_reduction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fixedTrustee, notComplyingSuper, notionalGain, attributableAmount] =>
+        tax_e4_trustee_reduction fixedTrustee notComplyingSuper notionalGain attributableAmount
+    | _ => false)
+theorem tax_e4_trustee_reduction_truth_table_row_count : tax_e4_trustee_reduction_truth_table.length = 16 := by simp [tax_e4_trustee_reduction_truth_table, booleanAssignments_length]
+theorem tax_e4_trustee_reduction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_e4_trustee_reduction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_e4_trustee_reduction_truth_table_true_count : booleanTrueCount tax_e4_trustee_reduction_truth_table = 1 := by decide
+theorem tax_e4_trustee_reduction_truth_table_false_count : booleanFalseCount tax_e4_trustee_reduction_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

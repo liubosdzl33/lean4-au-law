@@ -85258,6 +85258,486 @@
       "excerpt_sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-105 Creating a trust over future property: CGT event E9 / subsection (1)"
+    },
+    {
+      "id": "tax_e4_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trustee payment for the unit or interest with a non-assessable part, subject to the exclusions.",
+      "boolean_inputs": [
+        "trusteePaymentForInterest",
+        "nonAssessablePart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteePaymentForInterest"
+          },
+          {
+            "var": "nonAssessablePart"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1)"
+    },
+    {
+      "id": "tax_e4_other_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed other CGT events in relation to the unit or interest exclude E4.",
+      "boolean_inputs": [
+        "a1",
+        "c2",
+        "e1",
+        "e2",
+        "e6",
+        "e7"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "a1"
+          },
+          {
+            "var": "c2"
+          },
+          {
+            "var": "e1"
+          },
+          {
+            "var": "e2"
+          },
+          {
+            "var": "e6"
+          },
+          {
+            "var": "e7"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1)"
+    },
+    {
+      "id": "tax_e4_amit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "E4 does not happen for a unit or interest in an AMIT.",
+      "boolean_inputs": [
+        "amitInterest"
+      ],
+      "formula": {
+        "var": "amitInterest"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (1A)"
+    },
+    {
+      "id": "tax_e4_gain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gain arises when annual non-assessable payments exceed the cost base.",
+      "boolean_inputs": [
+        "annualNonAssessableExceedsCost"
+      ],
+      "formula": {
+        "var": "annualNonAssessableExceedsCost"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (4)"
+    },
+    {
+      "id": "tax_e4_pre_cgt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the E4 gain for a pre-20 September 1985 acquisition.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (7)"
+    },
+    {
+      "id": "tax_e4_lic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude the portion reasonably attributable to a LIC capital gain.",
+      "boolean_inputs": [
+        "attributableToLICGain"
+      ],
+      "formula": {
+        "var": "attributableToLICGain"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (8)"
+    },
+    {
+      "id": "tax_e4_foreign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude the portion attributable to foreign-source ordinary or statutory income for a foreign resident unless the trust is a public trading trust.",
+      "boolean_inputs": [
+        "foreignResident",
+        "foreignSourceIncome",
+        "notPublicTradingTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "foreignResident"
+          },
+          {
+            "var": "foreignSourceIncome"
+          },
+          {
+            "var": "notPublicTradingTrust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-70",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4 / subsection (9)"
+    },
+    {
+      "id": "tax_e4_nonassessable_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the specified parts of a payment when calculating the non-assessable part.",
+      "boolean_inputs": [
+        "nane",
+        "assessedToTrustee",
+        "personalServicesIncome",
+        "compensationExempt",
+        "insuranceExempt",
+        "repaid",
+        "compensationRepayment",
+        "smallBusiness15Year"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nane"
+          },
+          {
+            "var": "assessedToTrustee"
+          },
+          {
+            "var": "personalServicesIncome"
+          },
+          {
+            "var": "compensationExempt"
+          },
+          {
+            "var": "insuranceExempt"
+          },
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          },
+          {
+            "var": "smallBusiness15Year"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (1)"
+    },
+    {
+      "id": "tax_e4_attribution_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude amounts attributable to the specified exemptions and capital proceeds for the subsection 3 calculation.",
+      "boolean_inputs": [
+        "pdfExemption",
+        "otherSpecifiedExemption",
+        "pdfShareProceeds",
+        "eligibleVentureDisregarded",
+        "eligibleVenturePartiallyExempt",
+        "earlyStageInnovationDisregarded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pdfExemption"
+          },
+          {
+            "var": "otherSpecifiedExemption"
+          },
+          {
+            "var": "pdfShareProceeds"
+          },
+          {
+            "var": "eligibleVentureDisregarded"
+          },
+          {
+            "var": "eligibleVenturePartiallyExempt"
+          },
+          {
+            "var": "earlyStageInnovationDisregarded"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (3)"
+    },
+    {
+      "id": "tax_e4_table2",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 2 applies to an individual, company or trust reducing a paragraph 115-215(3)(b) gain where the trust gain is reduced under 152-C.",
+      "boolean_inputs": [
+        "individualCompanyOrTrust",
+        "reducesGainB",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualCompanyOrTrust"
+          },
+          {
+            "var": "reducesGainB"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_table3",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 3 applies to an individual or trust reducing a paragraph 115-215(3)(c) gain.",
+      "boolean_inputs": [
+        "individualOrTrust",
+        "reducesGainC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualOrTrust"
+          },
+          {
+            "var": "reducesGainC"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_table4",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 4 applies to a company with the specified loss threshold and 152-C reduction.",
+      "boolean_inputs": [
+        "company",
+        "reducesGainC",
+        "lossMoreThanHalfTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "reducesGainC"
+          },
+          {
+            "var": "lossMoreThanHalfTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_table5",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 5 applies to a complying superannuation entity on the specified paragraph b gain and threshold.",
+      "boolean_inputs": [
+        "complyingSuper",
+        "reducesGainB",
+        "lossMoreThanHalfTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complyingSuper"
+          },
+          {
+            "var": "reducesGainB"
+          },
+          {
+            "var": "lossMoreThanHalfTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_table6",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 6 applies to a complying superannuation entity on the specified paragraph c gain and threshold.",
+      "boolean_inputs": [
+        "complyingSuper",
+        "reducesGainC",
+        "lossMoreThanQuarterTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complyingSuper"
+          },
+          {
+            "var": "reducesGainC"
+          },
+          {
+            "var": "lossMoreThanQuarterTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_table7",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Table item 7 concerns a loss of the paying trust or another trust in the chain; subsection 6 excludes managed investment trust payers.",
+      "boolean_inputs": [
+        "chainLossReducesGain",
+        "payerNotManagedInvestmentTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chainLossReducesGain"
+          },
+          {
+            "var": "payerNotManagedInvestmentTrust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-71",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part / subsection (4)"
+    },
+    {
+      "id": "tax_e4_trustee_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The E4 gain reduction requires a fixed trust trustee, non-complying-super status, the specified notional gain and an attributable amount.",
+      "boolean_inputs": [
+        "fixedTrustee",
+        "notComplyingSuper",
+        "notionalGain",
+        "attributableAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fixedTrustee"
+          },
+          {
+            "var": "notComplyingSuper"
+          },
+          {
+            "var": "notionalGain"
+          },
+          {
+            "var": "attributableAmount"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-72",
+      "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-72 Reducing your capital gain under CGT event E4 if you are a trustee / subsection (1)"
     }
   ]
 }

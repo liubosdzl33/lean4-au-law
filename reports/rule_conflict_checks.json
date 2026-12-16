@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d5654a8452114ae6957668d4f97e0e90e9332fe3bd0bb836e56ce08e52b30df6",
+  "scenarios_sha256": "4e13314ca3cd48c118ac063a0306df2aac196c1c5bc0b0a98ee8920d5ee602cd",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -733,6 +733,163 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-90",
           "sha256": "076a8c04b0f6155aad4e16472901722ce408823b0e99d583d4cebeb47d566473"
+        }
+      ]
+    },
+    {
+      "id": "e4-raw-other-event",
+      "interpretation": "A trust payment can satisfy the raw E4 conditions while a listed event excludes E4.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 64,
+      "barred": 252,
+      "overlap": 63,
+      "witnesses": [
+        {
+          "payment": true,
+          "nonAssessable": true,
+          "a1": false,
+          "c2": false,
+          "e1": false,
+          "e2": false,
+          "e6": false,
+          "e7": true
+        },
+        {
+          "payment": true,
+          "nonAssessable": true,
+          "a1": false,
+          "c2": false,
+          "e1": false,
+          "e2": false,
+          "e6": true,
+          "e7": false
+        },
+        {
+          "payment": true,
+          "nonAssessable": true,
+          "a1": false,
+          "c2": false,
+          "e1": false,
+          "e2": false,
+          "e6": true,
+          "e7": true
+        },
+        {
+          "payment": true,
+          "nonAssessable": true,
+          "a1": false,
+          "c2": false,
+          "e1": false,
+          "e2": true,
+          "e6": false,
+          "e7": false
+        },
+        {
+          "payment": true,
+          "nonAssessable": true,
+          "a1": false,
+          "c2": false,
+          "e1": false,
+          "e2": true,
+          "e6": false,
+          "e7": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_e4_other_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "fad0c92ac07d6055f979defe0dc6a97fb9566c90a85dd6bacff6c3ffbc24d34b"
+        },
+        {
+          "id": "tax_e4_payment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "d327e0305c2b5e0b2b241d9a364784b78c1c9a347585f7ad809cfd59cb9c895a"
+        }
+      ]
+    },
+    {
+      "id": "e4-effective-other-event",
+      "interpretation": "Effective E4 excludes the listed related events.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 1,
+      "barred": 504,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_e4_amit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "cb69ffaf477087fedba3c5d709a52e8d800312be0553463c4f16d1f1589b9aa6"
+        },
+        {
+          "id": "tax_e4_other_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "fad0c92ac07d6055f979defe0dc6a97fb9566c90a85dd6bacff6c3ffbc24d34b"
+        },
+        {
+          "id": "tax_e4_payment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "d327e0305c2b5e0b2b241d9a364784b78c1c9a347585f7ad809cfd59cb9c895a"
+        }
+      ]
+    },
+    {
+      "id": "e4-effective-amit",
+      "interpretation": "An AMIT unit or interest excludes E4.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 1,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_e4_amit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "cb69ffaf477087fedba3c5d709a52e8d800312be0553463c4f16d1f1589b9aa6"
+        },
+        {
+          "id": "tax_e4_other_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "fad0c92ac07d6055f979defe0dc6a97fb9566c90a85dd6bacff6c3ffbc24d34b"
+        },
+        {
+          "id": "tax_e4_payment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "d327e0305c2b5e0b2b241d9a364784b78c1c9a347585f7ad809cfd59cb9c895a"
+        }
+      ]
+    },
+    {
+      "id": "e4-foreign-public-trading",
+      "interpretation": "The foreign-source exclusion does not apply to a public trading trust.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_e4_foreign",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "62e7534d05b0749b6285f0a3040a1cd3af7043738f33a1e8e62fce5fb4580876"
         }
       ]
     }

@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-16T13:50:27.115881+00:00",
+  "jobs_sha256": "3939d824df01a3e191ffb59fcb841f89ddd0b4168379106818b6586d56e012cc",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foreign",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "bffbc12c8ba0ad686dd809d1d943b08773b97525cea7df0891120a586b0aa678"
+    },
+    {
+      "name": "nonassessable",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "e7a327df4ba755acd6447bd6a480dc64b69d4c814029f38fc030a4a1cd5d97b2"
+    },
+    {
+      "name": "payment",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "32159da8f7a18e6d45dedd8ec71f2a6897bd607bf200a06c8fc5b3aa873096db"
+    },
+    {
+      "name": "table4",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "88d81cd6d59d901995cc7ad4cc878cb76168025e0dd8cfaa02ccc70c5486be85"
+    },
+    {
+      "name": "trustee",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "34be6a60733f6c3f6db7f8cf22c93b3a1c576b56704c1738db3f796c79d6248e"
+    }
+  ]
+}

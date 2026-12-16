@@ -1,9 +1,13 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the covenant and trust disposals review
+**Prepared:** 17 December 2026, after the E4 trust payments review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Trust payments
+
+The [E4 model](../docs/CAPITAL_GAINS_TRUST_PAYMENTS.md) checks the overlap of the raw payment gate with listed CGT events and the exclusion of those events and AMIT interests. The foreign-source exclusion cannot apply to a public trading trust. The [draft comparisons](cgt_e4_bindings.json) show four differing candidates under the recorded bindings. These differences concern model outputs.
 
 ## Covenants and trust disposals
 
@@ -25,7 +29,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate eighteen
+The [automated interaction checks](rule_conflict_checks.json) enumerate twenty-two
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

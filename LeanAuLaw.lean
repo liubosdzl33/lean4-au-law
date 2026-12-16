@@ -86,3 +86,5 @@ import LeanAuLaw.Commonwealth.CapitalGainsEvents
 import LeanAuLaw.Commonwealth.CapitalGainsOptionsAndTrusts
 
 import LeanAuLaw.Commonwealth.CapitalGainsCovenantsAndTrustDisposals
+
+import LeanAuLaw.Commonwealth.CapitalGainsTrustPayments

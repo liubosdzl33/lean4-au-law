@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:48:08.085869+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-71",
+  "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part",
+  "extractor_version": 5,
+  "provision_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+  "focus": "1",
+  "focus_span": {
+    "start": 45,
+    "end": 997,
+    "sha256": "9468f198c6f843ef6925728b1157726cfd425b391706967231a6f7098e44051b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which payment portions must be disregarded in calculating the non-assessable part under subsection 104-71(1)?",
+  "usage": {
+    "elapsed_ms": 4590.34,
+    "prompt_sha256": "d3856de3bd6b382cd9cb9f359de64b6d906802b58ba7edecdabb994c6af3e4e6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 629,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 348,
+    "load_duration_ns": 128290399
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4590.34,
+        "prompt_sha256": "d3856de3bd6b382cd9cb9f359de64b6d906802b58ba7edecdabb994c6af3e4e6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 629,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 348,
+        "load_duration_ns": 128290399
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "payment_portion_disregarded",
+    "meaning": "true means the payment portion is explicitly stated in the subsection to be disregarded",
+    "inputs": [
+      "non_assessable_non_exempt_income",
+      "paid_from_assessed_trustee_amount",
+      "paid_from_personal_services_income",
+      "compensation_paid_through_trust",
+      "insurance_annuity_paid_through_trust",
+      "repaid_by_you",
+      "compensation_regarded_as_repayment",
+      "small_business_15_year_exempt_amount"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "non_assessable_non_exempt_income",
+          "value": true
+        },
+        {
+          "input": "paid_from_assessed_trustee_amount",
+          "value": true
+        },
+        {
+          "input": "paid_from_personal_services_income",
+          "value": true
+        },
+        {
+          "input": "compensation_paid_through_trust",
+          "value": true
+        },
+        {
+          "input": "insurance_annuity_paid_through_trust",
+          "value": true
+        },
+        {
+          "input": "repaid_by_you",
+          "value": true
+        },
+        {
+          "input": "compensation_regarded_as_repayment",
+          "value": true
+        },
+        {
+          "input": "small_business_15_year_exempt_amount",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'payment' or 'non-assessable part'",
+      "does not model the conditions under which a payment is considered 'repaid' or 'reasonably regarded as repayment'",
+      "does not model the interaction between subsections or other sections referenced"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "non_assessable_non_exempt_income"
+      },
+      {
+        "var": "paid_from_assessed_trustee_amount"
+      },
+      {
+        "var": "paid_from_personal_services_income"
+      },
+      {
+        "var": "compensation_paid_through_trust"
+      },
+      {
+        "var": "insurance_annuity_paid_through_trust"
+      },
+      {
+        "var": "repaid_by_you"
+      },
+      {
+        "var": "compensation_regarded_as_repayment"
+      },
+      {
+        "var": "small_business_15_year_exempt_amount"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 45,
+    "end": 165,
+    "sha256": "d09d09093e45ff6f658de254d446ef44b036f376a0d6deca4cc9f352a74627ef"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

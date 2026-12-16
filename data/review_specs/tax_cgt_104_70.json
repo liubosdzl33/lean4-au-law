@@ -1,0 +1,217 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-70",
+  "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+  "provision_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-70": {
+      "start": 0,
+      "end": 3815,
+      "sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850"
+    },
+    "104-70(1)": {
+      "start": 58,
+      "end": 1171,
+      "sha256": "3b9183df07c24cbd73d9d989a7a92c66bd0cf7b4e81da0f942b51e0dba9faf5d"
+    },
+    "104-70(1A)": {
+      "start": 1171,
+      "end": 1302,
+      "sha256": "bd8b6e6e5b97e0a46bba79be00886c50ea7da9b8139fb21bd6cb91a3470acb6a"
+    },
+    "104-70(2)": {
+      "start": 1302,
+      "end": 1369,
+      "sha256": "829cff4c9ee78f304154fe2572c2c16909e449153717a737818e62b7f86b073f"
+    },
+    "104-70(3)": {
+      "start": 1369,
+      "end": 1713,
+      "sha256": "c7accf5cb60e25fc71dbf9ad6851aa3538d6d2c2cf6564021b7898714bace321"
+    },
+    "104-70(4)": {
+      "start": 1713,
+      "end": 1960,
+      "sha256": "e3d5f8e15d363c2a19fa1428357112e70e9c46975b3145bb24a011eb25965713"
+    },
+    "104-70(5)": {
+      "start": 1960,
+      "end": 2310,
+      "sha256": "dd0e25f40975ed2a46009cb1ab6c7c9e09d55cd532dabbee41c6ab5fcc3d3adc"
+    },
+    "104-70(6)": {
+      "start": 2310,
+      "end": 3242,
+      "sha256": "3065bbe8d48e17a4dc66f4293e30cba2d67b0f601e37851ee2823558fdc7a7b4"
+    },
+    "104-70(7)": {
+      "start": 3242,
+      "end": 3396,
+      "sha256": "b1614f0721852446689fa187ffa015a022cafe0bfa1615d7df993c933d663be4"
+    },
+    "104-70(8)": {
+      "start": 3396,
+      "end": 3512,
+      "sha256": "e4b56b3e1764198beaac567eff186e7d2e860bbfaec1f10386ff09a844d4abc0"
+    },
+    "104-70(9)": {
+      "start": 3512,
+      "end": 3815,
+      "sha256": "b0e15a45677ab7bbeaa570f513f5eb608fd89cd66340fb2fbb57c5b751f32ead"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_e4_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trusteePaymentForInterest",
+        "nonAssessablePart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteePaymentForInterest"
+          },
+          {
+            "var": "nonAssessablePart"
+          }
+        ]
+      },
+      "review_note": "Trustee payment for the unit or interest with a non-assessable part, subject to the exclusions.",
+      "passage_ids": [
+        "104-70(1)"
+      ]
+    },
+    {
+      "id": "tax_e4_other_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "a1",
+        "c2",
+        "e1",
+        "e2",
+        "e6",
+        "e7"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "a1"
+          },
+          {
+            "var": "c2"
+          },
+          {
+            "var": "e1"
+          },
+          {
+            "var": "e2"
+          },
+          {
+            "var": "e6"
+          },
+          {
+            "var": "e7"
+          }
+        ]
+      },
+      "review_note": "The listed other CGT events in relation to the unit or interest exclude E4.",
+      "passage_ids": [
+        "104-70(1)"
+      ]
+    },
+    {
+      "id": "tax_e4_amit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "amitInterest"
+      ],
+      "formula": {
+        "var": "amitInterest"
+      },
+      "review_note": "E4 does not happen for a unit or interest in an AMIT.",
+      "passage_ids": [
+        "104-70(1A)"
+      ]
+    },
+    {
+      "id": "tax_e4_gain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "annualNonAssessableExceedsCost"
+      ],
+      "formula": {
+        "var": "annualNonAssessableExceedsCost"
+      },
+      "review_note": "A gain arises when annual non-assessable payments exceed the cost base.",
+      "passage_ids": [
+        "104-70(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_pre_cgt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "Disregard the E4 gain for a pre-20 September 1985 acquisition.",
+      "passage_ids": [
+        "104-70(7)"
+      ]
+    },
+    {
+      "id": "tax_e4_lic",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "attributableToLICGain"
+      ],
+      "formula": {
+        "var": "attributableToLICGain"
+      },
+      "review_note": "Exclude the portion reasonably attributable to a LIC capital gain.",
+      "passage_ids": [
+        "104-70(8)"
+      ]
+    },
+    {
+      "id": "tax_e4_foreign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "foreignResident",
+        "foreignSourceIncome",
+        "notPublicTradingTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "foreignResident"
+          },
+          {
+            "var": "foreignSourceIncome"
+          },
+          {
+            "var": "notPublicTradingTrust"
+          }
+        ]
+      },
+      "review_note": "Exclude the portion attributable to foreign-source ordinary or statutory income for a foreign resident unless the trust is a public trading trust.",
+      "passage_ids": [
+        "104-70(9)"
+      ]
+    }
+  ]
+}

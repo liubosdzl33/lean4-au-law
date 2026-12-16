@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:49:35.672281+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-70",
+  "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4",
+  "extractor_version": 5,
+  "provision_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3815,
+    "sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a payment portion excluded under 104-70(9) for a foreign resident? Include the public trading trust exception. Use short lowercase snake_case input names.",
+  "usage": {
+    "elapsed_ms": 3263.62,
+    "prompt_sha256": "2f4eca8626bba61c38b552a5933c44a2466e4fbd936ea2b9e4271d7641df1192",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 278,
+    "load_duration_ns": 133601641
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3263.62,
+        "prompt_sha256": "2f4eca8626bba61c38b552a5933c44a2466e4fbd936ea2b9e4271d7641df1192",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 278,
+        "load_duration_ns": 133601641
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excluded_payment_portion",
+    "meaning": "the payment portion is excluded from assessable income",
+    "inputs": [
+      "payment_to_foreign_resident",
+      "not_attributable_to_lic_capital_gain",
+      "not_attributable_to_ordinary_income",
+      "not_attributable_to_statutory_income",
+      "not_from_australian_source",
+      "not_public_trading_trust"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_to_foreign_resident",
+          "value": true
+        },
+        {
+          "input": "not_attributable_to_lic_capital_gain",
+          "value": true
+        },
+        {
+          "input": "not_attributable_to_ordinary_income",
+          "value": true
+        },
+        {
+          "input": "not_attributable_to_statutory_income",
+          "value": true
+        },
+        {
+          "input": "not_from_australian_source",
+          "value": true
+        },
+        {
+          "input": "not_public_trading_trust",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L26",
+    "limitations": [
+      "does not model the definition of public trading trust",
+      "does not model the definition of ordinary income",
+      "does not model the definition of statutory income",
+      "does not model the definition of Australian source"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "payment_to_foreign_resident"
+      },
+      {
+        "var": "not_attributable_to_lic_capital_gain"
+      },
+      {
+        "var": "not_attributable_to_ordinary_income"
+      },
+      {
+        "var": "not_attributable_to_statutory_income"
+      },
+      {
+        "var": "not_from_australian_source"
+      },
+      {
+        "var": "not_public_trading_trust"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3512,
+    "end": 3815,
+    "sha256": "b0e15a45677ab7bbeaa570f513f5eb608fd89cd66340fb2fbb57c5b751f32ead"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

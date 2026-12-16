@@ -1,0 +1,154 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:47:47.308361+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-70",
+  "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-70 Capital payment for trust interest: CGT event E4",
+  "extractor_version": 5,
+  "provision_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 1171,
+    "sha256": "3b9183df07c24cbd73d9d989a7a92c66bd0cf7b4e81da0f942b51e0dba9faf5d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does E4 happen on a trustee payment? Include the other CGT event and AMIT exclusions.",
+  "usage": {
+    "elapsed_ms": 3300.95,
+    "prompt_sha256": "3488958f237de8456d3e5c80374c2ed0dd52f8289867425037bd765834e0af4c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 650,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 295,
+    "load_duration_ns": 139267212
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3300.95,
+        "prompt_sha256": "3488958f237de8456d3e5c80374c2ed0dd52f8289867425037bd765834e0af4c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 650,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 295,
+        "load_duration_ns": 139267212
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "e4_happens",
+    "meaning": "true means the conditions for CGT event E4 are met",
+    "inputs": [
+      "payment_to_you",
+      "not_excluded_event",
+      "non_assessable_part",
+      "disregard_net_income",
+      "tax_exempted_amounts",
+      "tax_free_amounts",
+      "cg_concession_amounts",
+      "tax_deferred_amounts"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_to_you",
+          "value": true
+        },
+        {
+          "input": "not_excluded_event",
+          "value": true
+        },
+        {
+          "input": "non_assessable_part",
+          "value": true
+        },
+        {
+          "input": "disregard_net_income",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "tax_exempted_amounts",
+          "value": true
+        },
+        {
+          "input": "tax_free_amounts",
+          "value": true
+        },
+        {
+          "input": "cg_concession_amounts",
+          "value": true
+        },
+        {
+          "input": "tax_deferred_amounts",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "payment_type_not_specified",
+      "ownership_status_not_specified",
+      "exclusions_not_explicitly_listed",
+      "timing_of_payment_not_specified"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "payment_to_you"
+          },
+          {
+            "var": "not_excluded_event"
+          },
+          {
+            "var": "non_assessable_part"
+          },
+          {
+            "var": "disregard_net_income"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "tax_exempted_amounts"
+          },
+          {
+            "var": "tax_free_amounts"
+          },
+          {
+            "var": "cg_concession_amounts"
+          },
+          {
+            "var": "tax_deferred_amounts"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 86,
+    "sha256": "02060d046219101918f7ac7cb846e543d7afc09b67543e4b962e8cf490846e83"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 31,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

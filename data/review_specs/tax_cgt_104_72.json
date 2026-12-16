@@ -1,0 +1,59 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-72",
+  "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+  "provision_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-72": {
+      "start": 0,
+      "end": 734,
+      "sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885"
+    },
+    "104-72(1)": {
+      "start": 76,
+      "end": 608,
+      "sha256": "06b2e4d0578671dbe146a30296277d6951b30f9c36f186b11c4fd50ba7e5ea9b"
+    },
+    "104-72(2)": {
+      "start": 608,
+      "end": 734,
+      "sha256": "0d0f5014afd04f9a2ade1e4fdc47d72ebec9ce686dfcf12a4fa867fbbc38d8be"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_e4_trustee_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fixedTrustee",
+        "notComplyingSuper",
+        "notionalGain",
+        "attributableAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fixedTrustee"
+          },
+          {
+            "var": "notComplyingSuper"
+          },
+          {
+            "var": "notionalGain"
+          },
+          {
+            "var": "attributableAmount"
+          }
+        ]
+      },
+      "review_note": "The E4 gain reduction requires a fixed trust trustee, non-complying-super status, the specified notional gain and an attributable amount.",
+      "passage_ids": [
+        "104-72(1)"
+      ]
+    }
+  ]
+}

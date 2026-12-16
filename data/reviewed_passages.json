@@ -8083,6 +8083,129 @@
               "sha256": "2d29542760e6c90061f7997bcfe9b721ba49bd1f6bf614ac9448cf9df6f68447"
             }
           }
+        },
+        "104-70": {
+          "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+          "text_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+          "passages": {
+            "104-70": {
+              "start": 0,
+              "end": 3815,
+              "sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850"
+            },
+            "104-70(1)": {
+              "start": 58,
+              "end": 1171,
+              "sha256": "3b9183df07c24cbd73d9d989a7a92c66bd0cf7b4e81da0f942b51e0dba9faf5d"
+            },
+            "104-70(1A)": {
+              "start": 1171,
+              "end": 1302,
+              "sha256": "bd8b6e6e5b97e0a46bba79be00886c50ea7da9b8139fb21bd6cb91a3470acb6a"
+            },
+            "104-70(2)": {
+              "start": 1302,
+              "end": 1369,
+              "sha256": "829cff4c9ee78f304154fe2572c2c16909e449153717a737818e62b7f86b073f"
+            },
+            "104-70(3)": {
+              "start": 1369,
+              "end": 1713,
+              "sha256": "c7accf5cb60e25fc71dbf9ad6851aa3538d6d2c2cf6564021b7898714bace321"
+            },
+            "104-70(4)": {
+              "start": 1713,
+              "end": 1960,
+              "sha256": "e3d5f8e15d363c2a19fa1428357112e70e9c46975b3145bb24a011eb25965713"
+            },
+            "104-70(5)": {
+              "start": 1960,
+              "end": 2310,
+              "sha256": "dd0e25f40975ed2a46009cb1ab6c7c9e09d55cd532dabbee41c6ab5fcc3d3adc"
+            },
+            "104-70(6)": {
+              "start": 2310,
+              "end": 3242,
+              "sha256": "3065bbe8d48e17a4dc66f4293e30cba2d67b0f601e37851ee2823558fdc7a7b4"
+            },
+            "104-70(7)": {
+              "start": 3242,
+              "end": 3396,
+              "sha256": "b1614f0721852446689fa187ffa015a022cafe0bfa1615d7df993c933d663be4"
+            },
+            "104-70(8)": {
+              "start": 3396,
+              "end": 3512,
+              "sha256": "e4b56b3e1764198beaac567eff186e7d2e860bbfaec1f10386ff09a844d4abc0"
+            },
+            "104-70(9)": {
+              "start": 3512,
+              "end": 3815,
+              "sha256": "b0e15a45677ab7bbeaa570f513f5eb608fd89cd66340fb2fbb57c5b751f32ead"
+            }
+          }
+        },
+        "104-71": {
+          "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+          "text_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+          "passages": {
+            "104-71": {
+              "start": 0,
+              "end": 7278,
+              "sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065"
+            },
+            "104-71(1)": {
+              "start": 45,
+              "end": 997,
+              "sha256": "9468f198c6f843ef6925728b1157726cfd425b391706967231a6f7098e44051b"
+            },
+            "104-71(2)": {
+              "start": 997,
+              "end": 1099,
+              "sha256": "55c1b0dea97ffedf97bb3591873ad4dd7203174b1728f49a318efdcf454f5b6f"
+            },
+            "104-71(3)": {
+              "start": 1099,
+              "end": 2289,
+              "sha256": "e061e8f6531651df3723757bf18f50b164640ea99254c3072cb2f3ff55843c6e"
+            },
+            "104-71(4)": {
+              "start": 2289,
+              "end": 6868,
+              "sha256": "edaf14ee59a832362fda540ee9991b2c47f8636e7362d0f8a737f7059bc2d530"
+            },
+            "104-71(5)": {
+              "start": 6868,
+              "end": 7156,
+              "sha256": "636bcba7206aa60e2fc946720b843d978b0b8c41dd249fe7be90d4bbd33db23e"
+            },
+            "104-71(6)": {
+              "start": 7156,
+              "end": 7278,
+              "sha256": "93bced556e73e2dc75e506fec1e4863b2033ee296ca1466db4cb25232f0d1035"
+            }
+          }
+        },
+        "104-72": {
+          "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+          "text_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+          "passages": {
+            "104-72": {
+              "start": 0,
+              "end": 734,
+              "sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885"
+            },
+            "104-72(1)": {
+              "start": 76,
+              "end": 608,
+              "sha256": "06b2e4d0578671dbe146a30296277d6951b30f9c36f186b11c4fd50ba7e5ea9b"
+            },
+            "104-72(2)": {
+              "start": 608,
+              "end": 734,
+              "sha256": "0d0f5014afd04f9a2ade1e4fdc47d72ebec9ce686dfcf12a4fa867fbbc38d8be"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -8452,6 +8575,54 @@
         ],
         "tax_cgt_e9_agreement": [
           "104-105(1)"
+        ],
+        "tax_e4_payment": [
+          "104-70(1)"
+        ],
+        "tax_e4_other_event": [
+          "104-70(1)"
+        ],
+        "tax_e4_amit": [
+          "104-70(1A)"
+        ],
+        "tax_e4_gain": [
+          "104-70(4)"
+        ],
+        "tax_e4_pre_cgt": [
+          "104-70(7)"
+        ],
+        "tax_e4_lic": [
+          "104-70(8)"
+        ],
+        "tax_e4_foreign": [
+          "104-70(9)"
+        ],
+        "tax_e4_nonassessable_exclusion": [
+          "104-71(1)"
+        ],
+        "tax_e4_attribution_exclusion": [
+          "104-71(3)"
+        ],
+        "tax_e4_table2": [
+          "104-71(4)"
+        ],
+        "tax_e4_table3": [
+          "104-71(4)"
+        ],
+        "tax_e4_table4": [
+          "104-71(4)"
+        ],
+        "tax_e4_table5": [
+          "104-71(4)"
+        ],
+        "tax_e4_table6": [
+          "104-71(4)"
+        ],
+        "tax_e4_table7": [
+          "104-71(4)"
+        ],
+        "tax_e4_trustee_reduction": [
+          "104-72(1)"
         ]
       }
     },

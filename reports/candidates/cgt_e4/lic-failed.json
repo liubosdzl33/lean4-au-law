@@ -1,0 +1,23 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+  "focus": "",
+  "focus_sha256": "6621638cc669969536b04a998309f1570e27e6fe8e7bd5bae548e10c8f61d850",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1993.38,
+        "prompt_sha256": "5c4f7493b1031f59487282bfb1c67c338b1ccd926b47ffce8d317bd667604b11",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1459,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 130789330
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

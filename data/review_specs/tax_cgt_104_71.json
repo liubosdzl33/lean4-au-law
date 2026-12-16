@@ -1,0 +1,300 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-71",
+  "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+  "provision_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-71": {
+      "start": 0,
+      "end": 7278,
+      "sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065"
+    },
+    "104-71(1)": {
+      "start": 45,
+      "end": 997,
+      "sha256": "9468f198c6f843ef6925728b1157726cfd425b391706967231a6f7098e44051b"
+    },
+    "104-71(2)": {
+      "start": 997,
+      "end": 1099,
+      "sha256": "55c1b0dea97ffedf97bb3591873ad4dd7203174b1728f49a318efdcf454f5b6f"
+    },
+    "104-71(3)": {
+      "start": 1099,
+      "end": 2289,
+      "sha256": "e061e8f6531651df3723757bf18f50b164640ea99254c3072cb2f3ff55843c6e"
+    },
+    "104-71(4)": {
+      "start": 2289,
+      "end": 6868,
+      "sha256": "edaf14ee59a832362fda540ee9991b2c47f8636e7362d0f8a737f7059bc2d530"
+    },
+    "104-71(5)": {
+      "start": 6868,
+      "end": 7156,
+      "sha256": "636bcba7206aa60e2fc946720b843d978b0b8c41dd249fe7be90d4bbd33db23e"
+    },
+    "104-71(6)": {
+      "start": 7156,
+      "end": 7278,
+      "sha256": "93bced556e73e2dc75e506fec1e4863b2033ee296ca1466db4cb25232f0d1035"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_e4_nonassessable_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nane",
+        "assessedToTrustee",
+        "personalServicesIncome",
+        "compensationExempt",
+        "insuranceExempt",
+        "repaid",
+        "compensationRepayment",
+        "smallBusiness15Year"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nane"
+          },
+          {
+            "var": "assessedToTrustee"
+          },
+          {
+            "var": "personalServicesIncome"
+          },
+          {
+            "var": "compensationExempt"
+          },
+          {
+            "var": "insuranceExempt"
+          },
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          },
+          {
+            "var": "smallBusiness15Year"
+          }
+        ]
+      },
+      "review_note": "Disregard the specified parts of a payment when calculating the non-assessable part.",
+      "passage_ids": [
+        "104-71(1)"
+      ]
+    },
+    {
+      "id": "tax_e4_attribution_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "pdfExemption",
+        "otherSpecifiedExemption",
+        "pdfShareProceeds",
+        "eligibleVentureDisregarded",
+        "eligibleVenturePartiallyExempt",
+        "earlyStageInnovationDisregarded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pdfExemption"
+          },
+          {
+            "var": "otherSpecifiedExemption"
+          },
+          {
+            "var": "pdfShareProceeds"
+          },
+          {
+            "var": "eligibleVentureDisregarded"
+          },
+          {
+            "var": "eligibleVenturePartiallyExempt"
+          },
+          {
+            "var": "earlyStageInnovationDisregarded"
+          }
+        ]
+      },
+      "review_note": "Exclude amounts attributable to the specified exemptions and capital proceeds for the subsection 3 calculation.",
+      "passage_ids": [
+        "104-71(3)"
+      ]
+    },
+    {
+      "id": "tax_e4_table2",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "individualCompanyOrTrust",
+        "reducesGainB",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualCompanyOrTrust"
+          },
+          {
+            "var": "reducesGainB"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "review_note": "Table item 2 applies to an individual, company or trust reducing a paragraph 115-215(3)(b) gain where the trust gain is reduced under 152-C.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_table3",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "individualOrTrust",
+        "reducesGainC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individualOrTrust"
+          },
+          {
+            "var": "reducesGainC"
+          }
+        ]
+      },
+      "review_note": "Table item 3 applies to an individual or trust reducing a paragraph 115-215(3)(c) gain.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_table4",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "company",
+        "reducesGainC",
+        "lossMoreThanHalfTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "reducesGainC"
+          },
+          {
+            "var": "lossMoreThanHalfTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "review_note": "Table item 4 applies to a company with the specified loss threshold and 152-C reduction.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_table5",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "complyingSuper",
+        "reducesGainB",
+        "lossMoreThanHalfTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complyingSuper"
+          },
+          {
+            "var": "reducesGainB"
+          },
+          {
+            "var": "lossMoreThanHalfTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "review_note": "Table item 5 applies to a complying superannuation entity on the specified paragraph b gain and threshold.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_table6",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "complyingSuper",
+        "reducesGainC",
+        "lossMoreThanQuarterTrustGain",
+        "trustGainReduced152C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "complyingSuper"
+          },
+          {
+            "var": "reducesGainC"
+          },
+          {
+            "var": "lossMoreThanQuarterTrustGain"
+          },
+          {
+            "var": "trustGainReduced152C"
+          }
+        ]
+      },
+      "review_note": "Table item 6 applies to a complying superannuation entity on the specified paragraph c gain and threshold.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    },
+    {
+      "id": "tax_e4_table7",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "chainLossReducesGain",
+        "payerNotManagedInvestmentTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chainLossReducesGain"
+          },
+          {
+            "var": "payerNotManagedInvestmentTrust"
+          }
+        ]
+      },
+      "review_note": "Table item 7 concerns a loss of the paying trust or another trust in the chain; subsection 6 excludes managed investment trust payers.",
+      "passage_ids": [
+        "104-71(4)"
+      ]
+    }
+  ]
+}

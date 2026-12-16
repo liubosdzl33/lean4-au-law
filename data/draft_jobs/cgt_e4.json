@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "foreign",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "focus": "",
+      "task": "When is a payment portion excluded under 104-70(9) for a foreign resident? Include the public trading trust exception. Use short lowercase snake_case input names."
+    },
+    {
+      "name": "nonassessable",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "focus": "1",
+      "task": "Which payment portions must be disregarded in calculating the non-assessable part under subsection 104-71(1)?"
+    },
+    {
+      "name": "payment",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8be765a80ced1a81685bb6b85caef63087eaa6d5ae354049c8fc5e94c23c8e3f",
+      "focus": "1",
+      "task": "When does E4 happen on a trustee payment? Include the other CGT event and AMIT exclusions."
+    },
+    {
+      "name": "table4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+      "focus": "4",
+      "task": "When does table item 4 in subsection 104-71(4) apply to a company? Include the loss threshold and 152-C reduction."
+    },
+    {
+      "name": "trustee",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+      "focus": "1",
+      "task": "When is an E4 gain reduced under subsection 104-72(1)? Include the fixed trust, superannuation, notional gain and attribution conditions."
+    }
+  ]
+}

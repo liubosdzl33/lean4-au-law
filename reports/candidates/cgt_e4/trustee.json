@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:48:27.036398+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-72",
+  "provision_key": "v3:30825fcc1a082c3756e644c2a73110047bc2d110b89c56b0af67688454e32577",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-72 Reducing your capital gain under CGT event E4 if you are a trustee",
+  "extractor_version": 5,
+  "provision_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
+  "focus": "1",
+  "focus_span": {
+    "start": 76,
+    "end": 608,
+    "sha256": "06b2e4d0578671dbe146a30296277d6951b30f9c36f186b11c4fd50ba7e5ea9b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an E4 gain reduced under subsection 104-72(1)? Include the fixed trust, superannuation, notional gain and attribution conditions.",
+  "usage": {
+    "elapsed_ms": 2001.66,
+    "prompt_sha256": "64a8116b6b111d08524ea9a79d0f854df82b273c58fe3b5458ec337d0c5ba1f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 506,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 130440531
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2001.66,
+        "prompt_sha256": "64a8116b6b111d08524ea9a79d0f854df82b273c58fe3b5458ec337d0c5ba1f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 506,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 130440531
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "e4_gain_reduced",
+    "meaning": "true means the E4 gain is reduced under subsection 104-72(1) as per the conditions",
+    "inputs": [
+      "trustee_of_fixed_trust",
+      "notional_gain",
+      "attributable_to_trust_gain"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trustee_of_fixed_trust",
+          "value": true
+        },
+        {
+          "input": "notional_gain",
+          "value": true
+        },
+        {
+          "input": "attributable_to_trust_gain",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "superannuation_entity_status",
+      "corresponding_trust_gain_definition",
+      "non_assessable_parts_calculation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "trustee_of_fixed_trust"
+      },
+      {
+        "var": "notional_gain"
+      },
+      {
+        "var": "attributable_to_trust_gain"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 76,
+    "end": 149,
+    "sha256": "d9fa184e891ec29899fc89a004e5bf7c650b4d4966322cb8cbae224f70497c9f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

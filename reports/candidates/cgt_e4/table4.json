@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:48:18.970727+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-71",
+  "provision_key": "v3:b2df87b5810f488a3728ac80a1b3d19f00ee6b692724f3d334546d4df4b55ff9",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-71 Adjustment of non ‑ assessable part",
+  "extractor_version": 5,
+  "provision_sha256": "e21678ae5d7c803753a3aa83e3f099e4e17d2ff6deeb0bceb1e87c96a1fee065",
+  "focus": "4",
+  "focus_span": {
+    "start": 2289,
+    "end": 7278,
+    "sha256": "45c3471d08921064abf5c2e3ace0582f796f2c2251c3b0ed69194f3869d495a0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does table item 4 in subsection 104-71(4) apply to a company? Include the loss threshold and 152-C reduction.",
+  "usage": {
+    "elapsed_ms": 3294.9,
+    "prompt_sha256": "fef13676353640b1ab0c5e0fd8255d24bb5c8ea0adea29161206009f2980cf5e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1918,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 267,
+    "load_duration_ns": 136797532
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3294.9,
+        "prompt_sha256": "fef13676353640b1ab0c5e0fd8255d24bb5c8ea0adea29161206009f2980cf5e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1918,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 267,
+        "load_duration_ns": 136797532
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_for_table_item_4_application",
+    "meaning": "true means table item 4 in subsection 104-71(4) applies to a company",
+    "inputs": [
+      "entity_is_company",
+      "has_capital_loss",
+      "capital_loss_more_than_half_of_trust_gain",
+      "trust_gain_reduced_under_152_c",
+      "reduction_amount_exceeds_152_c_reduction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_is_company",
+          "value": true
+        },
+        {
+          "input": "has_capital_loss",
+          "value": true
+        },
+        {
+          "input": "capital_loss_more_than_half_of_trust_gain",
+          "value": true
+        },
+        {
+          "input": "trust_gain_reduced_under_152_c",
+          "value": true
+        },
+        {
+          "input": "reduction_amount_exceeds_152_c_reduction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L19",
+    "limitations": [
+      "the exact calculation of the reduction amount is not modeled",
+      "the definition of trust gain is not modeled",
+      "the relationship between capital loss and trust gain is not fully modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entity_is_company"
+      },
+      {
+        "var": "has_capital_loss"
+      },
+      {
+        "var": "capital_loss_more_than_half_of_trust_gain"
+      },
+      {
+        "var": "trust_gain_reduced_under_152_c"
+      },
+      {
+        "var": "reduction_amount_exceeds_152_c_reduction"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3645,
+    "end": 3758,
+    "sha256": "4e96d4ae32c4a0edfc65326eccf145ecaf9dd780ff5226b79f807e346aec9ef4"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

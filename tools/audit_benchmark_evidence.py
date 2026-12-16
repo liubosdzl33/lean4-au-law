@@ -52,7 +52,8 @@ def main() -> int:
     ledger = read("data/reviewed_rules.json")["rules"]
     pins = {s["key"]: s for s in manifest["sources"]}
     campaign_pins = {s["key"]: s for s in campaign["sources"]}
-    generated = (ROOT / "LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean").read_text()
+    generated_dir = ROOT / "LeanAuLaw/Commonwealth/Generated"
+    generated = "\n".join(p.read_text() for p in sorted((generated_dir / "Reviewed").glob("*.lean")))
     generated_ids = set(re.findall(r"^def ([A-Za-z_][A-Za-z0-9_']*)\b", generated, re.MULTILINE))
     pilot = read("reports/gga_lean_proposals.json")
     pilot_lean = (ROOT / "LeanAuLaw/Commonwealth/GovernorGeneral.lean").read_text()

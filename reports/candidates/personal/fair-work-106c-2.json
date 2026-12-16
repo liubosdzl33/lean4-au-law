@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:15:02.546839+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "106C",
+  "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106C Confidentiality",
+  "extractor_version": 5,
+  "provision_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+  "focus": "2",
+  "focus_span": {
+    "start": 275,
+    "end": 586,
+    "sha256": "8a4d4402a475a048a4b11fc943e5ed77c74d2e0ed44b2c01bc7e5213ffcad685"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether use of protected information is permitted.",
+  "usage": {
+    "elapsed_ms": 1593.28,
+    "prompt_tokens": 356,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 128292462
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1973.19,
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 126383457
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1593.28,
+        "prompt_tokens": 356,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 128292462
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "use_protected_info_permitted",
+    "meaning": "true means the employer is allowed to use the information for the purpose of assessing the employee’s entitlement to leave under this Subdivision",
+    "inputs": [
+      "consent_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consent_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the purpose of use is not explicitly modeled",
+      "adverse action is not modeled as a separate condition",
+      "the phrase 'satisfying itself in relation to the employee’s entitlement to leave' is not fully captured"
+    ]
+  },
+  "formula": {
+    "var": "consent_given"
+  },
+  "evidence_span": {
+    "start": 275,
+    "end": 585,
+    "sha256": "ab422a1faec8c0afbb1a620006d45fb158fc2aaffb635d950a0e3c32a78bf32b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

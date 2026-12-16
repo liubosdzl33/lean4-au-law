@@ -1,12 +1,20 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,473
-Commonwealth rule records across 370 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,521
+Commonwealth rule records across 389 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Fair Work personal and related leave
+
+Sections 95–107 add 48 records. Ten saved drafts were compared in 34 cases.
+Recorded attempts used 5,488 prompt and 2,751 generated tokens in 28.365
+seconds, excluding failed jobs and legal review. Luna usage remains
+unavailable. See [personal leave](FAIR_WORK_PERSONAL.md). These selected
+rules do not establish a nationwide completion date.
 
 ## Fair Work annual leave
 

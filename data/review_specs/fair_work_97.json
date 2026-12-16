@@ -1,0 +1,69 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "97",
+  "provision_key": "v3:7b25d6a50b8fc37f6ae35b4e469748e11844631245ec5adb4b1c206bf79739c8",
+  "provision_sha256": "eda79fec50cad5e5c2b82dd3af613d60383c11f749788a13bf70ff7021675f20",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "97": {
+      "start": 0,
+      "end": 769,
+      "sha256": "eda79fec50cad5e5c2b82dd3af613d60383c11f749788a13bf70ff7021675f20"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s97_taking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unfit",
+        "personal_illness_or_injury",
+        "family_or_household",
+        "needs_care",
+        "illness_or_injury",
+        "unexpected_emergency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "unfit"
+              },
+              {
+                "var": "personal_illness_or_injury"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "family_or_household"
+              },
+              {
+                "var": "needs_care"
+              },
+              {
+                "or": [
+                  {
+                    "var": "illness_or_injury"
+                  },
+                  {
+                    "var": "unexpected_emergency"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Personal unfitness from illness or injury, or care for a family or household member for illness, injury or unexpected emergency.",
+      "passage_ids": [
+        "97"
+      ]
+    }
+  ]
+}

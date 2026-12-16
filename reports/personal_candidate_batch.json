@@ -1,0 +1,67 @@
+{
+  "updated_at_utc": "2026-12-16T08:15:12.043943+00:00",
+  "jobs_sha256": "5cf793b1e0c78aa3a9a9cab2c2aa088cde9cfc489e25c50cd69d6f9777a6048d",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-96-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e89b561798fffcebf12fff02e014b3c388f3d78d3a995afd265daaf8db471a5e"
+    },
+    {
+      "name": "fair-work-97",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4214eb990975eaa1c39361950807b39f3d3fe6be8d8635500b3f763c21d523d4"
+    },
+    {
+      "name": "fair-work-98-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "fair-work-101-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ef3f227919b52e8cea4e796f72456345c462c1d0a31f0862e9bd6f2eba0fe604"
+    },
+    {
+      "name": "fair-work-103-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fe231c56a7d888f9313d805a1dc7b6edac381781339a85bae9d88981e5c9fde3"
+    },
+    {
+      "name": "fair-work-104-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "836ad632c1298bda738ccb1dc06209e5810168f22ca1e00d1879b0978ee8eded"
+    },
+    {
+      "name": "fair-work-105-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c1c5abc760294bbb14fe7d15019b37f8b5e6b47ccbeba08c98e17722cdb5ed33"
+    },
+    {
+      "name": "fair-work-106a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d1f33fe662b49024b1bdf6812706860b806e34e6cfd4450ccdf6535836765aed"
+    },
+    {
+      "name": "fair-work-106b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "098277e0058acefcdc342f09932542e00cb9e49b591a936cabc5c944b4ec75fb"
+    },
+    {
+      "name": "fair-work-106c-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "786d4b512d17392d841148ec65e7bd5821adca8008b974d18ff4ec678d77e185"
+    },
+    {
+      "name": "fair-work-106ba-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "768bd3aebd0055ae70bc92d38ba89110dcd415f5dd2a12978deb4c2047c81e1f"
+    },
+    {
+      "name": "fair-work-107-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n"
+    }
+  ]
+}

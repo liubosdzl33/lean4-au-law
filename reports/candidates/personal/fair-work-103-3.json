@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:43.621744+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "103",
+  "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 103 Taking unpaid carer’s leave",
+  "extractor_version": 5,
+  "provision_sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c",
+  "focus": "3",
+  "focus_span": {
+    "start": 413,
+    "end": 633,
+    "sha256": "23ba705747db31a60bd6b5e5e4db8fa15ef260ab3b4143cb0ca656dbe9ad8de2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether paid leave prevents unpaid carer leave.",
+  "usage": {
+    "elapsed_ms": 1584.35,
+    "prompt_tokens": 330,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 142669230
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1584.35,
+        "prompt_tokens": 330,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 142669230
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "paid_leave_prevents_unpaid_carer_leave",
+    "meaning": "true means the employee is eligible for paid personal/carer’s leave during the period in question",
+    "inputs": [
+      "paid_personal_carer_leave_eligibility"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "paid_personal_carer_leave_eligibility",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the notice and evidence requirements",
+      "does not model the definition of 'particular period'",
+      "does not model the interaction with other leave types"
+    ]
+  },
+  "formula": {
+    "var": "paid_personal_carer_leave_eligibility"
+  },
+  "evidence_span": {
+    "start": 413,
+    "end": 552,
+    "sha256": "ece8614a1a2a1d69a4c2f522f9f020c99fb5131c8aee858660323b8d1aa6c7b5"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

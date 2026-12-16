@@ -63346,6 +63346,1206 @@
       "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (6)"
+    },
+    {
+      "id": "fair_work_s95_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subdivision A applies to employees other than casual employees.",
+      "boolean_inputs": [
+        "noncasual"
+      ],
+      "formula": {
+        "var": "noncasual"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "95",
+      "provision_key": "v3:65db90685c7ba918ed96c3e60199e0c9c7e9ddefe9d05fbb7284d963b54ba8a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "271d915100666e90cfbfcf7dbce5f6df81bb1f2201c10bc6d88b86944dc13cd8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 95 Subdivision applies to employees other than casual employees"
+    },
+    {
+      "id": "fair_work_s96_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Ten days of paid personal/carer’s leave per year of non-casual service.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "96",
+      "provision_key": "v3:001762fba9188dbdbc6b9b4e5afd7d0ec5bfda1767de7c02b9fc0f96670f043f",
+      "extractor_version": 5,
+      "excerpt_sha256": "705b4e129168253eb2fe803f5e148e2fa58e51bb01177adb1a36eb7afb44f1e4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 96 Entitlement to paid personal/carer’s leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s96_accrual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Accrues progressively according to ordinary hours during non-casual service and accumulates.",
+      "boolean_inputs": [
+        "noncasual_service",
+        "ordinary_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual_service"
+          },
+          {
+            "var": "ordinary_hours"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "96",
+      "provision_key": "v3:001762fba9188dbdbc6b9b4e5afd7d0ec5bfda1767de7c02b9fc0f96670f043f",
+      "extractor_version": 5,
+      "excerpt_sha256": "705b4e129168253eb2fe803f5e148e2fa58e51bb01177adb1a36eb7afb44f1e4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 96 Entitlement to paid personal/carer’s leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s97_taking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Personal unfitness from illness or injury, or care for a family or household member for illness, injury or unexpected emergency.",
+      "boolean_inputs": [
+        "unfit",
+        "personal_illness_or_injury",
+        "family_or_household",
+        "needs_care",
+        "illness_or_injury",
+        "unexpected_emergency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "unfit"
+              },
+              {
+                "var": "personal_illness_or_injury"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "family_or_household"
+              },
+              {
+                "var": "needs_care"
+              },
+              {
+                "or": [
+                  {
+                    "var": "illness_or_injury"
+                  },
+                  {
+                    "var": "unexpected_emergency"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "97",
+      "provision_key": "v3:7b25d6a50b8fc37f6ae35b4e469748e11844631245ec5adb4b1c206bf79739c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "eda79fec50cad5e5c2b82dd3af613d60383c11f749788a13bf70ff7021675f20",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 97 Taking paid personal/carer’s leave"
+    },
+    {
+      "id": "fair_work_s98_holiday",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public holiday at the work base is excluded from paid personal/carer’s leave.",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "98",
+      "provision_key": "v3:2f88d24050799ef55612f35e358f0dbb5bd5ef5b444c5d24966e8d3fd30648d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f50c5e9e697ddea33b874c8aa25919319ce3dd5b3bf4736c3fd6162ae270eee3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 98 Employee taken not to be on paid personal/carer’s leave at certain times / subsection (1)"
+    },
+    {
+      "id": "fair_work_s98_fdv_overlap",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paid family and domestic violence leave is excluded from paid personal/carer’s leave.",
+      "boolean_inputs": [
+        "paid_fdv_period"
+      ],
+      "formula": {
+        "var": "paid_fdv_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "98",
+      "provision_key": "v3:2f88d24050799ef55612f35e358f0dbb5bd5ef5b444c5d24966e8d3fd30648d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "f50c5e9e697ddea33b874c8aa25919319ce3dd5b3bf4736c3fd6162ae270eee3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 98 Employee taken not to be on paid personal/carer’s leave at certain times / subsection (2)"
+    },
+    {
+      "id": "fair_work_s99_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay base rate for ordinary hours in a qualifying period.",
+      "boolean_inputs": [
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "var": "leave_in_accordance"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "99",
+      "provision_key": "v3:c82ea10b17390f20a28497e7480ab428f3ee6194e8396c788d7e5128fad6e3b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "93463ff9017d51c8ea6901f1a26e59dfb951c992795bef8c243986cc19ce1edf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 99 Payment for paid personal/carer’s leave"
+    },
+    {
+      "id": "fair_work_s100_cashout",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cashout must accord with section 101 terms in a modern award or enterprise agreement.",
+      "boolean_inputs": [
+        "permitted_instrument_terms"
+      ],
+      "formula": {
+        "var": "permitted_instrument_terms"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "100",
+      "provision_key": "v3:b55fc37455e582fa2bbceaf5883b20e6011ee8adc6f6b75c501171ae4a32c254",
+      "extractor_version": 5,
+      "excerpt_sha256": "57b2b8192e5404648527f23d11cb83fc750e919e34be8e714cefd7c927e61fad",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 100 Paid personal/carer’s leave must not be cashed out except in accordance with permitted cashing out terms"
+    },
+    {
+      "id": "fair_work_s101_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award or enterprise agreement may include cashout terms.",
+      "boolean_inputs": [
+        "modern_award_or_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "101",
+      "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 101 Modern awards and enterprise agreements may include terms relating to cashing out paid personal/carer’s leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s101_minimum_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "At least 15 days must remain after cashout under the terms.",
+      "unit": "days",
+      "value": 15,
+      "source_key": "fair-work-act-2009",
+      "provision": "101",
+      "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 101 Modern awards and enterprise agreements may include terms relating to cashing out paid personal/carer’s leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s101_cashout_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Terms must require the remaining balance, separate written agreement and full payment.",
+      "boolean_inputs": [
+        "remaining_at_least_fifteen",
+        "separate_written",
+        "full_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remaining_at_least_fifteen"
+          },
+          {
+            "var": "separate_written"
+          },
+          {
+            "var": "full_amount"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "101",
+      "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 101 Modern awards and enterprise agreements may include terms relating to cashing out paid personal/carer’s leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s102_occasion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A permissible occasion requires care or support for immediate family or household due to illness, injury or unexpected emergency.",
+      "boolean_inputs": [
+        "family_or_household",
+        "needs_care",
+        "illness_or_injury",
+        "unexpected_emergency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "family_or_household"
+          },
+          {
+            "var": "needs_care"
+          },
+          {
+            "or": [
+              {
+                "var": "illness_or_injury"
+              },
+              {
+                "var": "unexpected_emergency"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "102",
+      "provision_key": "v3:b23e563ad26edce2641ef824dd5dba90c8a0cff7896c6cb8ae67df60ee162492",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb4934fee8f51484730d884864b2d20265f259825b08322633fffb5c40ccb731",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 102 Entitlement to unpaid carer’s leave"
+    },
+    {
+      "id": "fair_work_s102_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Two days of unpaid carer’s leave per permissible occasion.",
+      "unit": "days",
+      "value": 2,
+      "source_key": "fair-work-act-2009",
+      "provision": "102",
+      "provision_key": "v3:b23e563ad26edce2641ef824dd5dba90c8a0cff7896c6cb8ae67df60ee162492",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb4934fee8f51484730d884864b2d20265f259825b08322633fffb5c40ccb731",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 102 Entitlement to unpaid carer’s leave"
+    },
+    {
+      "id": "fair_work_s103_taking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave must be taken for the section 102 care or support.",
+      "boolean_inputs": [
+        "permissible_occasion",
+        "care_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permissible_occasion"
+          },
+          {
+            "var": "care_support"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "103",
+      "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+      "extractor_version": 5,
+      "excerpt_sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 103 Taking unpaid carer’s leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s103_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single continuous period up to two days or separate agreed periods may be taken.",
+      "boolean_inputs": [
+        "single_up_to_two_days",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "single_up_to_two_days"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "103",
+      "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+      "extractor_version": 5,
+      "excerpt_sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 103 Taking unpaid carer’s leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s103_paid_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unpaid carer’s leave cannot be taken when paid personal/carer’s leave could be taken instead.",
+      "boolean_inputs": [
+        "could_take_paid"
+      ],
+      "formula": {
+        "var": "could_take_paid"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "103",
+      "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+      "extractor_version": 5,
+      "excerpt_sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision B — Unpaid carer’s leave / section 103 Taking unpaid carer’s leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s104_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Two days of compassionate leave per permissible occasion.",
+      "unit": "days",
+      "value": 2,
+      "source_key": "fair-work-act-2009",
+      "provision": "104",
+      "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 104 Entitlement to compassionate leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s104_family_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying family or household illness or injury seriously threatens life, or the member dies.",
+      "boolean_inputs": [
+        "family_or_household",
+        "serious_life_illness",
+        "serious_life_injury",
+        "death"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "family_or_household"
+          },
+          {
+            "or": [
+              {
+                "var": "serious_life_illness"
+              },
+              {
+                "var": "serious_life_injury"
+              },
+              {
+                "var": "death"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "104",
+      "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 104 Entitlement to compassionate leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s104_stillbirth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Stillbirth qualifies if the child would have been immediate family or household member.",
+      "boolean_inputs": [
+        "stillborn",
+        "child_would_be_family_or_household"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "child_would_be_family_or_household"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "104",
+      "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 104 Entitlement to compassionate leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s104_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Miscarriage route excludes stillbirth and former spouses or de facto partners.",
+      "boolean_inputs": [
+        "employee_or_current_partner_miscarriage",
+        "results_in_stillbirth",
+        "former_partner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee_or_current_partner_miscarriage"
+          },
+          {
+            "not": {
+              "var": "results_in_stillbirth"
+            }
+          },
+          {
+            "not": {
+              "var": "former_partner"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "104",
+      "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 104 Entitlement to compassionate leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s105_taking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Take leave for the qualifying occasion in the relevant circumstances.",
+      "boolean_inputs": [
+        "time_with_ill_or_injured",
+        "after_death_or_stillbirth",
+        "after_miscarriage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "time_with_ill_or_injured"
+          },
+          {
+            "var": "after_death_or_stillbirth"
+          },
+          {
+            "var": "after_miscarriage"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "105",
+      "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 105 Taking compassionate leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s105_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "One continuous two-day period, two one-day periods, or agreed separate periods.",
+      "boolean_inputs": [
+        "continuous_two",
+        "two_separate_one",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "continuous_two"
+          },
+          {
+            "var": "two_separate_one"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "105",
+      "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 105 Taking compassionate leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s105_while_persists",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an illness or injury occasion, leave may be taken while it persists.",
+      "boolean_inputs": [
+        "illness_or_injury",
+        "persists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "illness_or_injury"
+          },
+          {
+            "var": "persists"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "105",
+      "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 105 Taking compassionate leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s106_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-casual employees receive base rate for ordinary hours during qualifying compassionate leave.",
+      "boolean_inputs": [
+        "noncasual",
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "leave_in_accordance"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106",
+      "provision_key": "v3:460d458190389a71c820e82ba7142e5785018acde72995e891d5b7ba617dc483",
+      "extractor_version": 5,
+      "excerpt_sha256": "93d1602fd2202d610b282b1ce2c410bc4d445b14eb44d6228441be313cbfbab8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 106 Payment for compassionate leave (other than for casual employees)"
+    },
+    {
+      "id": "fair_work_s106a_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Ten days of paid family and domestic violence leave per 12 months.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "106A",
+      "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106A Entitlement to paid family and domestic violence leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106a_availability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Available in full at each period start, nonaccumulating, including part-time and casual employees.",
+      "boolean_inputs": [
+        "start_of_period",
+        "nonaccumulating",
+        "full_part_time_and_casual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_of_period"
+          },
+          {
+            "var": "nonaccumulating"
+          },
+          {
+            "var": "full_part_time_and_casual"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106A",
+      "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106A Entitlement to paid family and domestic violence leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106a_first_employment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For these employment types the start is the first employment with that employer.",
+      "boolean_inputs": [
+        "casual",
+        "specified_period_task_or_season"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "specified_period_task_or_season"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106A",
+      "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106A Entitlement to paid family and domestic violence leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s106a_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave may be continuous, in one or more day periods, or in agreed separate periods including part-days.",
+      "boolean_inputs": [
+        "continuous_ten",
+        "separate_one_or_more",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "continuous_ten"
+          },
+          {
+            "var": "separate_one_or_more"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106A",
+      "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106A Entitlement to paid family and domestic violence leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s106b_taking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All three conditions are needed to take paid family and domestic violence leave.",
+      "boolean_inputs": [
+        "experiencing",
+        "needs_to_deal_with_impact",
+        "impractical_outside_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "experiencing"
+          },
+          {
+            "var": "needs_to_deal_with_impact"
+          },
+          {
+            "var": "impractical_outside_work"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106B",
+      "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106B Taking paid family and domestic violence leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106b_violence_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Violent, threatening or other abusive behaviour by a qualifying person seeks coercion or control and causes harm or fear.",
+      "boolean_inputs": [
+        "abusive_behaviour",
+        "qualifying_actor",
+        "seeks_control",
+        "causes_harm_or_fear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "abusive_behaviour"
+          },
+          {
+            "var": "qualifying_actor"
+          },
+          {
+            "var": "seeks_control"
+          },
+          {
+            "var": "causes_harm_or_fear"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106B",
+      "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106B Taking paid family and domestic violence leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106b_close_relative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Close relative includes immediate family or a relation under Aboriginal or Torres Strait Islander kinship rules.",
+      "boolean_inputs": [
+        "immediate_family",
+        "aboriginal_or_torres_strait_kinship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immediate_family"
+          },
+          {
+            "var": "aboriginal_or_torres_strait_kinship"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106B",
+      "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106B Taking paid family and domestic violence leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s106ba_noncasual_pay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay full rate as if the employee had not taken qualifying leave.",
+      "boolean_inputs": [
+        "noncasual",
+        "qualifying_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "qualifying_leave"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106BA",
+      "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106BA Payment for paid family and domestic violence leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106ba_casual_pay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For casuals pay full rate for rostered hours, including accepted offers.",
+      "boolean_inputs": [
+        "casual",
+        "qualifying_leave",
+        "rostered_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "qualifying_leave"
+          },
+          {
+            "var": "rostered_hours"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106BA",
+      "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106BA Payment for paid family and domestic violence leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106ba_accepted_offer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Accepted offers count as rostered hours.",
+      "boolean_inputs": [
+        "accepted_offer"
+      ],
+      "formula": {
+        "var": "accepted_offer"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106BA",
+      "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106BA Payment for paid family and domestic violence leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106ba_unrostered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A casual may take leave without rostered hours but payment is not required for that period.",
+      "boolean_inputs": [
+        "casual",
+        "no_rostered_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "no_rostered_hours"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106BA",
+      "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106BA Payment for paid family and domestic violence leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s106c_confidential_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Take steps to keep section 107 notice and evidence confidential as far as reasonably practicable.",
+      "boolean_inputs": [
+        "notice_or_evidence",
+        "reasonably_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_or_evidence"
+          },
+          {
+            "var": "reasonably_practicable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106C",
+      "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106C Confidentiality / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106c_ordinary_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use of information is limited to consent or checking entitlement, subject to subsection 4; adverse action is separately prohibited.",
+      "boolean_inputs": [
+        "consent",
+        "entitlement_check"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consent"
+          },
+          {
+            "var": "entitlement_check"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106C",
+      "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106C Confidentiality / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106c_adverse_action_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information must not be used to take adverse action, subject to subsection 4.",
+      "boolean_inputs": [
+        "uses_information_for_adverse_action",
+        "subsection_4_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uses_information_for_adverse_action"
+          },
+          {
+            "not": {
+              "var": "subsection_4_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106C",
+      "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106C Confidentiality / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106c_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Handling required by Australian law or necessary to protect life, health or safety is preserved.",
+      "boolean_inputs": [
+        "required_by_australian_law",
+        "necessary_for_life_health_safety"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "required_by_australian_law"
+          },
+          {
+            "var": "necessary_for_life_health_safety"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106C",
+      "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106C Confidentiality / subsection (4)"
+    },
+    {
+      "id": "fair_work_s106d_state_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subdivision does not exclude or limit state or territory victim-of-crime leave laws.",
+      "boolean_inputs": [
+        "state_or_territory_victim_leave"
+      ],
+      "formula": {
+        "var": "state_or_territory_victim_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106D",
+      "provision_key": "v3:e39b265fccbc93a19e91560775bf09ea10f04f18ffb8181708b00102aa77a9fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "80702b6836496809ec223d04592aec9d58d82537329dc82e52de8bd699fe909e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106D Operation of paid family and domestic violence leave and leave for victims of crime / subsection (1)"
+    },
+    {
+      "id": "fair_work_s106d_additional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where both entitlements apply the state or territory law applies in addition.",
+      "boolean_inputs": [
+        "state_victim_entitlement",
+        "fdv_entitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_victim_entitlement"
+          },
+          {
+            "var": "fdv_entitlement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106D",
+      "provision_key": "v3:e39b265fccbc93a19e91560775bf09ea10f04f18ffb8181708b00102aa77a9fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "80702b6836496809ec223d04592aec9d58d82537329dc82e52de8bd699fe909e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106D Operation of paid family and domestic violence leave and leave for victims of crime / subsection (2)"
+    },
+    {
+      "id": "fair_work_s106d_restricted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For employees national only by 30C or 30M, this subdivision applies only to the extent leave is not victim-of-crime leave.",
+      "boolean_inputs": [
+        "national_only_30c_or_30m",
+        "constitutes_victim_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national_only_30c_or_30m"
+          },
+          {
+            "var": "constitutes_victim_leave"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106D",
+      "provision_key": "v3:e39b265fccbc93a19e91560775bf09ea10f04f18ffb8181708b00102aa77a9fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "80702b6836496809ec223d04592aec9d58d82537329dc82e52de8bd699fe909e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106D Operation of paid family and domestic violence leave and leave for victims of crime / subsection (3)"
+    },
+    {
+      "id": "fair_work_s106e_same_day_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A day has the same meaning as for sections 72A, 85 and Subdivisions B and C.",
+      "boolean_inputs": [
+        "same_as_72a_85_b_c"
+      ],
+      "formula": {
+        "var": "same_as_72a_85_b_c"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "106E",
+      "provision_key": "v3:1b7621f6a528fcd96ec2ad35abecb833e517355f22803f357ca81cbf63142bcf",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bc737612a0b8a9bbebd625730e2db17cedf19ea56fbf903306532d4b2c6464d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106E Entitlement to days of leave"
+    },
+    {
+      "id": "fair_work_s107_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee must give notice of taking leave under this Division.",
+      "boolean_inputs": [
+        "notice_given"
+      ],
+      "formula": {
+        "var": "notice_given"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "107",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (1)"
+    },
+    {
+      "id": "fair_work_s107_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be as soon as practicable, possibly after starting, and state the period or expected period.",
+      "boolean_inputs": [
+        "as_soon_as_practicable",
+        "period_or_expected_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "107",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (2)"
+    },
+    {
+      "id": "fair_work_s107_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If required, give evidence satisfying a reasonable person of the applicable statutory reason.",
+      "boolean_inputs": [
+        "evidence_required",
+        "reasonable_person_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "evidence_required"
+            }
+          },
+          {
+            "var": "reasonable_person_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "107",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (3)"
+    },
+    {
+      "id": "fair_work_s107_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlement requires compliance with this section.",
+      "boolean_inputs": [
+        "notice_compliant",
+        "evidence_compliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_compliant"
+          },
+          {
+            "var": "evidence_compliant"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "107",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (4)"
+    },
+    {
+      "id": "fair_work_s107_instrument_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Instruments may specify evidence kinds for paid personal, unpaid carer or compassionate leave.",
+      "boolean_inputs": [
+        "modern_award_or_agreement",
+        "paid_personal_unpaid_carer_or_compassionate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_or_agreement"
+          },
+          {
+            "var": "paid_personal_unpaid_carer_or_compassionate"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "107",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (5)"
     }
   ]
 }

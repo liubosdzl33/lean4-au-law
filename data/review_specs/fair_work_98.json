@@ -1,0 +1,58 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "98",
+  "provision_key": "v3:2f88d24050799ef55612f35e358f0dbb5bd5ef5b444c5d24966e8d3fd30648d1",
+  "provision_sha256": "f50c5e9e697ddea33b874c8aa25919319ce3dd5b3bf4736c3fd6162ae270eee3",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 685,
+      "sha256": "f50c5e9e697ddea33b874c8aa25919319ce3dd5b3bf4736c3fd6162ae270eee3"
+    },
+    "98(1)": {
+      "start": 92,
+      "end": 419,
+      "sha256": "4f58f753d470643655bce72b7a20e798dd928846707141a69fafccb96b3d5d6b"
+    },
+    "98(2)": {
+      "start": 420,
+      "end": 685,
+      "sha256": "7de8970f6a84ab6a5ef1fb5ad45742e70b106841a64608f34b14b79f14bada64"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s98_holiday",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "review_note": "A public holiday at the work base is excluded from paid personal/carer’s leave.",
+      "passage_ids": [
+        "98(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s98_fdv_overlap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "paid_fdv_period"
+      ],
+      "formula": {
+        "var": "paid_fdv_period"
+      },
+      "review_note": "Paid family and domestic violence leave is excluded from paid personal/carer’s leave.",
+      "passage_ids": [
+        "98(2)"
+      ]
+    }
+  ]
+}

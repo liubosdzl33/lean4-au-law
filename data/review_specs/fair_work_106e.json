@@ -1,0 +1,33 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106E",
+  "provision_key": "v3:1b7621f6a528fcd96ec2ad35abecb833e517355f22803f357ca81cbf63142bcf",
+  "provision_sha256": "9bc737612a0b8a9bbebd625730e2db17cedf19ea56fbf903306532d4b2c6464d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106E": {
+      "start": 0,
+      "end": 227,
+      "sha256": "9bc737612a0b8a9bbebd625730e2db17cedf19ea56fbf903306532d4b2c6464d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106e_same_day_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "same_as_72a_85_b_c"
+      ],
+      "formula": {
+        "var": "same_as_72a_85_b_c"
+      },
+      "review_note": "A day has the same meaning as for sections 72A, 85 and Subdivisions B and C.",
+      "passage_ids": [
+        "106E"
+      ]
+    }
+  ]
+}

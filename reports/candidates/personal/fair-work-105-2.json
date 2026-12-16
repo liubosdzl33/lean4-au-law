@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:49.979458+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "105",
+  "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 105 Taking compassionate leave",
+  "extractor_version": 5,
+  "provision_sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de",
+  "focus": "2",
+  "focus_span": {
+    "start": 602,
+    "end": 849,
+    "sha256": "d35093f1662aad784aa687adac63d57c49f56d7b437c83b863b81bcd72e1280b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the proposed compassionate leave periods are permitted.",
+  "usage": {
+    "elapsed_ms": 2142.48,
+    "prompt_tokens": 344,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 209,
+    "load_duration_ns": 131537425
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2142.48,
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 131537425
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "compassionate_leave_permitted",
+    "meaning": "true means the proposed compassionate leave periods comply with the permitted formats in subsection 2",
+    "inputs": [
+      "period_format_single_continuous_2_day",
+      "period_format_two_separate_1_day",
+      "period_format_agreed_by_employee_and_employer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "period_format_single_continuous_2_day",
+          "value": true
+        },
+        {
+          "input": "period_format_two_separate_1_day",
+          "value": true
+        },
+        {
+          "input": "period_format_agreed_by_employee_and_employer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'permissible occasion'",
+      "does not model the conditions under which agreement between employee and employer is valid",
+      "does not model the requirement that leave must be for a 'permissible occasion'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "period_format_single_continuous_2_day"
+      },
+      {
+        "var": "period_format_two_separate_1_day"
+      },
+      {
+        "var": "period_format_agreed_by_employee_and_employer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 602,
+    "end": 688,
+    "sha256": "e1841d3b2dcf05fdfd9a9802b0510f5392eecee16ac7980df5dc4717cdecd684"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T08:16:56.276482+00:00",
+  "jobs_sha256": "ff9f54e3256533bb5a487b6b1ebae27da12c2fd800899493f73d9c3d11b60c7d",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-98-2-retry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "fair-work-107-2-retry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n"
+    }
+  ]
+}

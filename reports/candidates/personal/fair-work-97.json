@@ -1,0 +1,150 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:29.148175+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "97",
+  "provision_key": "v3:7b25d6a50b8fc37f6ae35b4e469748e11844631245ec5adb4b1c206bf79739c8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 97 Taking paid personal/carer’s leave",
+  "extractor_version": 5,
+  "provision_sha256": "eda79fec50cad5e5c2b82dd3af613d60383c11f749788a13bf70ff7021675f20",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 769,
+    "sha256": "eda79fec50cad5e5c2b82dd3af613d60383c11f749788a13bf70ff7021675f20"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a personal or caring reason permits paid personal leave.",
+  "usage": {
+    "elapsed_ms": 2732.08,
+    "prompt_tokens": 494,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 272,
+    "load_duration_ns": 127918606
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2695.95,
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 265,
+        "load_duration_ns": 140659358
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2732.08,
+        "prompt_tokens": 494,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 272,
+        "load_duration_ns": 127918606
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "personal_caring_reason_permits_paid_leave",
+    "meaning": "true means the employee has a personal illness, personal injury, or must provide care/support for a family/household member with a personal illness, personal injury, or unexpected emergency",
+    "inputs": [
+      "personal_illness",
+      "personal_injury",
+      "care_for_family_member_illness",
+      "care_for_family_member_injury",
+      "care_for_household_member_illness",
+      "care_for_household_member_injury",
+      "unexpected_emergency_for_member"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "personal_illness",
+          "value": true
+        },
+        {
+          "input": "personal_injury",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "care_for_family_member_illness",
+          "value": true
+        },
+        {
+          "input": "care_for_family_member_injury",
+          "value": true
+        },
+        {
+          "input": "care_for_household_member_illness",
+          "value": true
+        },
+        {
+          "input": "care_for_household_member_injury",
+          "value": true
+        },
+        {
+          "input": "unexpected_emergency_for_member",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "notice_and_evidence_requirements",
+      "unmodeled_choice_between_paid_and_unpaid_leave"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "personal_illness"
+          },
+          {
+            "var": "personal_injury"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "care_for_family_member_illness"
+          },
+          {
+            "var": "care_for_family_member_injury"
+          },
+          {
+            "var": "care_for_household_member_illness"
+          },
+          {
+            "var": "care_for_household_member_injury"
+          },
+          {
+            "var": "unexpected_emergency_for_member"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 110,
+    "end": 232,
+    "sha256": "0290d59047eed041776c887ce34fe73d65a489c3e8766b449d2f106a7ff64e16"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 35,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106",
+  "provision_key": "v3:460d458190389a71c820e82ba7142e5785018acde72995e891d5b7ba617dc483",
+  "provision_sha256": "93d1602fd2202d610b282b1ce2c410bc4d445b14eb44d6228441be313cbfbab8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106": {
+      "start": 0,
+      "end": 384,
+      "sha256": "93d1602fd2202d610b282b1ce2c410bc4d445b14eb44d6228441be313cbfbab8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncasual",
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "leave_in_accordance"
+          }
+        ]
+      },
+      "review_note": "Non-casual employees receive base rate for ordinary hours during qualifying compassionate leave.",
+      "passage_ids": [
+        "106"
+      ]
+    }
+  ]
+}

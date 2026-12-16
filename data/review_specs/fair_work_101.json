@@ -1,0 +1,81 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "101",
+  "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+  "provision_sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 804,
+      "sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69"
+    },
+    "101(1)": {
+      "start": 114,
+      "end": 251,
+      "sha256": "71e2b2be3dec876cdcd39869aabd016383d2e58f419650320d1e90d79d409aa5"
+    },
+    "101(2)": {
+      "start": 252,
+      "end": 804,
+      "sha256": "599fc10bf9ad867abced4326ecf2b3c649c721659201c084ff2de8dd36faa96f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s101_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "modern_award_or_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_agreement"
+      },
+      "review_note": "A modern award or enterprise agreement may include cashout terms.",
+      "passage_ids": [
+        "101(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s101_minimum_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 15,
+      "unit": "days",
+      "review_note": "At least 15 days must remain after cashout under the terms.",
+      "passage_ids": [
+        "101(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s101_cashout_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "remaining_at_least_fifteen",
+        "separate_written",
+        "full_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remaining_at_least_fifteen"
+          },
+          {
+            "var": "separate_written"
+          },
+          {
+            "var": "full_amount"
+          }
+        ]
+      },
+      "review_note": "Terms must require the remaining balance, separate written agreement and full payment.",
+      "passage_ids": [
+        "101(2)"
+      ]
+    }
+  ]
+}

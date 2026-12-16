@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-98-2-retry",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2f88d24050799ef55612f35e358f0dbb5bd5ef5b444c5d24966e8d3fd30648d1",
+      "focus": "2",
+      "task": "Whether a paid family and domestic violence leave period is excluded from paid personal leave."
+    },
+    {
+      "name": "fair-work-107-2-retry",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "focus": "2",
+      "task": "Whether notice is timely and states the leave period or expected period."
+    }
+  ]
+}

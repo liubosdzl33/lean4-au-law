@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:40.872667+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "101",
+  "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision A — Paid personal/carer’s leave / section 101 Modern awards and enterprise agreements may include terms relating to cashing out paid personal/carer’s leave",
+  "extractor_version": 5,
+  "provision_sha256": "9cc27a2ad05ac2a64fa7e8629de34be8a520525bb04f8a0eaba105abae725a69",
+  "focus": "2",
+  "focus_span": {
+    "start": 252,
+    "end": 804,
+    "sha256": "599fc10bf9ad867abced4326ecf2b3c649c721659201c084ff2de8dd36faa96f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether cashout terms meet all statutory safeguards.",
+  "usage": {
+    "elapsed_ms": 2274.76,
+    "prompt_tokens": 443,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 223,
+    "load_duration_ns": 125876569
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2298.02,
+        "prompt_tokens": 426,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 125793825
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2274.76,
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 223,
+        "load_duration_ns": 125876569
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cashout_terms_meet_statutory_safeguards",
+    "meaning": "true means all statutory safeguards in subsection 2 are satisfied",
+    "inputs": [
+      "accrued_entitlement_not_less_than_15_days",
+      "written_separate_agreement_for_each_cashing_out",
+      "employee_paid_full_amount_as_if_leave_taken"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "accrued_entitlement_not_less_than_15_days",
+          "value": true
+        },
+        {
+          "input": "written_separate_agreement_for_each_cashing_out",
+          "value": true
+        },
+        {
+          "input": "employee_paid_full_amount_as_if_leave_taken",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal consequences of failing to meet safeguards",
+      "does not model the interaction with other statutory provisions",
+      "does not model the definition of 'cashing out' or 'paid personal/carer’s leave'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "accrued_entitlement_not_less_than_15_days"
+      },
+      {
+        "var": "written_separate_agreement_for_each_cashing_out"
+      },
+      {
+        "var": "employee_paid_full_amount_as_if_leave_taken"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 252,
+    "end": 284,
+    "sha256": "98944ab00bcff9fc4585f5280f23723bf2a07f9f1855da72d16d90cbcad99fa0"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

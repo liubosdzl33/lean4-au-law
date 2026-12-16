@@ -1,0 +1,94 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "103",
+  "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+  "provision_sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 633,
+      "sha256": "44626a64424d4f7844127b42831e70dc458856246574a4e575ae1bb67efa7d7c"
+    },
+    "103(1)": {
+      "start": 32,
+      "end": 195,
+      "sha256": "cb570212dca8eae06298ded8223f3dae7c37fd76366e63096b75ae4e9efae7b6"
+    },
+    "103(2)": {
+      "start": 196,
+      "end": 412,
+      "sha256": "304b607685037939203a325cd1b31b136efb422dbdba50ac92fa404e5f8709ca"
+    },
+    "103(3)": {
+      "start": 413,
+      "end": 633,
+      "sha256": "23ba705747db31a60bd6b5e5e4db8fa15ef260ab3b4143cb0ca656dbe9ad8de2"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s103_taking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "permissible_occasion",
+        "care_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permissible_occasion"
+          },
+          {
+            "var": "care_support"
+          }
+        ]
+      },
+      "review_note": "Leave must be taken for the section 102 care or support.",
+      "passage_ids": [
+        "103(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s103_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "single_up_to_two_days",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "single_up_to_two_days"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "review_note": "A single continuous period up to two days or separate agreed periods may be taken.",
+      "passage_ids": [
+        "103(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s103_paid_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "could_take_paid"
+      ],
+      "formula": {
+        "var": "could_take_paid"
+      },
+      "review_note": "Unpaid carer’s leave cannot be taken when paid personal/carer’s leave could be taken instead.",
+      "passage_ids": [
+        "103(3)"
+      ]
+    }
+  ]
+}

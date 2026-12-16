@@ -1,0 +1,132 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106C",
+  "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+  "provision_sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106C": {
+      "start": 0,
+      "end": 1005,
+      "sha256": "8d7f2eaa287e70dc3e9b4ed9d5792e2bb9125e6ffa73a04a65232e10d8c90bc3"
+    },
+    "106C(1)": {
+      "start": 21,
+      "end": 274,
+      "sha256": "c28b6fd3580f2f2ce1a4a2f8fb166d37aaadca819ca307daacd160f7ab723dac"
+    },
+    "106C(2)": {
+      "start": 275,
+      "end": 585,
+      "sha256": "ab422a1faec8c0afbb1a620006d45fb158fc2aaffb635d950a0e3c32a78bf32b"
+    },
+    "106C(3)": {
+      "start": 586,
+      "end": 642,
+      "sha256": "d11dc445dd8961823777ae14a939dcfbf122364b5d87e1bcfb0ae4781e1dfbfc"
+    },
+    "106C(4)": {
+      "start": 643,
+      "end": 1005,
+      "sha256": "8ee80829bb219f6f2ec927df69123e258c25101029fbafb09f219a19536874be"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106c_confidential_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notice_or_evidence",
+        "reasonably_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_or_evidence"
+          },
+          {
+            "var": "reasonably_practicable"
+          }
+        ]
+      },
+      "review_note": "Take steps to keep section 107 notice and evidence confidential as far as reasonably practicable.",
+      "passage_ids": [
+        "106C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106c_ordinary_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consent",
+        "entitlement_check"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consent"
+          },
+          {
+            "var": "entitlement_check"
+          }
+        ]
+      },
+      "review_note": "Use of information is limited to consent or checking entitlement, subject to subsection 4; adverse action is separately prohibited.",
+      "passage_ids": [
+        "106C(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106c_adverse_action_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "uses_information_for_adverse_action",
+        "subsection_4_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uses_information_for_adverse_action"
+          },
+          {
+            "not": {
+              "var": "subsection_4_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Information must not be used to take adverse action, subject to subsection 4.",
+      "passage_ids": [
+        "106C(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106c_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "required_by_australian_law",
+        "necessary_for_life_health_safety"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "required_by_australian_law"
+          },
+          {
+            "var": "necessary_for_life_health_safety"
+          }
+        ]
+      },
+      "review_note": "Handling required by Australian law or necessary to protect life, health or safety is preserved.",
+      "passage_ids": [
+        "106C(4)"
+      ]
+    }
+  ]
+}

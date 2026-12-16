@@ -1,0 +1,33 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "99",
+  "provision_key": "v3:c82ea10b17390f20a28497e7480ab428f3ee6194e8396c788d7e5128fad6e3b0",
+  "provision_sha256": "93463ff9017d51c8ea6901f1a26e59dfb951c992795bef8c243986cc19ce1edf",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "99": {
+      "start": 0,
+      "end": 269,
+      "sha256": "93463ff9017d51c8ea6901f1a26e59dfb951c992795bef8c243986cc19ce1edf"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s99_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "var": "leave_in_accordance"
+      },
+      "review_note": "Pay base rate for ordinary hours in a qualifying period.",
+      "passage_ids": [
+        "99"
+      ]
+    }
+  ]
+}

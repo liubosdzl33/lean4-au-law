@@ -1,0 +1,64 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "102",
+  "provision_key": "v3:b23e563ad26edce2641ef824dd5dba90c8a0cff7896c6cb8ae67df60ee162492",
+  "provision_sha256": "fb4934fee8f51484730d884864b2d20265f259825b08322633fffb5c40ccb731",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "102": {
+      "start": 0,
+      "end": 388,
+      "sha256": "fb4934fee8f51484730d884864b2d20265f259825b08322633fffb5c40ccb731"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s102_occasion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "family_or_household",
+        "needs_care",
+        "illness_or_injury",
+        "unexpected_emergency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "family_or_household"
+          },
+          {
+            "var": "needs_care"
+          },
+          {
+            "or": [
+              {
+                "var": "illness_or_injury"
+              },
+              {
+                "var": "unexpected_emergency"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A permissible occasion requires care or support for immediate family or household due to illness, injury or unexpected emergency.",
+      "passage_ids": [
+        "102"
+      ]
+    },
+    {
+      "id": "fair_work_s102_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "days",
+      "review_note": "Two days of unpaid carer’s leave per permissible occasion.",
+      "passage_ids": [
+        "102"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:54.486561+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "106A",
+  "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106A Entitlement to paid family and domestic violence leave",
+  "extractor_version": 5,
+  "provision_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+  "focus": "2",
+  "focus_span": {
+    "start": 164,
+    "end": 414,
+    "sha256": "0d386a91e6d644c81284a016461183248cdae130d868a454a814492cf6930cf7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether family violence leave is available and accumulates.",
+  "usage": {
+    "elapsed_ms": 1661.65,
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 128106945
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1704.01,
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 125862891
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1661.65,
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 128106945
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "family_violence_leave_available_and_accumulates",
+    "meaning": "true means the leave is both available and accumulates",
+    "inputs": [
+      "family_violence_leave_available",
+      "family_violence_leave_accumulates"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "family_violence_leave_available",
+          "value": true
+        },
+        {
+          "input": "family_violence_leave_accumulates",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "accumulates is explicitly stated as false in L3",
+      "availability is stated as true in L2",
+      "the gate combines two conditions not directly linked in the source"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "family_violence_leave_available"
+      },
+      {
+        "var": "family_violence_leave_accumulates"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 209,
+    "end": 304,
+    "sha256": "88aa68fff6e90500ea147c0609cebbcb767ec647cb5b573f263393b40f8833ad"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

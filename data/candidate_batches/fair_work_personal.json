@@ -1,0 +1,88 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-96-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:001762fba9188dbdbc6b9b4e5afd7d0ec5bfda1767de7c02b9fc0f96670f043f",
+      "focus": "1",
+      "task": "Whether the employee receives ten days of paid personal leave per year."
+    },
+    {
+      "name": "fair-work-97",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7b25d6a50b8fc37f6ae35b4e469748e11844631245ec5adb4b1c206bf79739c8",
+      "focus": "",
+      "task": "Whether a personal or caring reason permits paid personal leave."
+    },
+    {
+      "name": "fair-work-98-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2f88d24050799ef55612f35e358f0dbb5bd5ef5b444c5d24966e8d3fd30648d1",
+      "focus": "2",
+      "task": "Whether paid family violence leave excludes personal leave."
+    },
+    {
+      "name": "fair-work-101-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f5dc8760be5bb2514c2cb6ffae6b0b506aa281f964d81f36bc2c54bafbec8bea",
+      "focus": "2",
+      "task": "Whether cashout terms meet all statutory safeguards."
+    },
+    {
+      "name": "fair-work-103-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f747670d00ea6366887737ba0dd92f7ae9faa43526fc255e87471421334e5880",
+      "focus": "3",
+      "task": "Whether paid leave prevents unpaid carer leave."
+    },
+    {
+      "name": "fair-work-104-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+      "focus": "2",
+      "task": "Whether a miscarriage qualifies under subsection 1(c)."
+    },
+    {
+      "name": "fair-work-105-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+      "focus": "2",
+      "task": "Whether the proposed compassionate leave periods are permitted."
+    },
+    {
+      "name": "fair-work-106a-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+      "focus": "2",
+      "task": "Whether family violence leave is available and accumulates."
+    },
+    {
+      "name": "fair-work-106b-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+      "focus": "1",
+      "task": "Whether family violence leave may be taken."
+    },
+    {
+      "name": "fair-work-106c-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:05aee23f7fb7c31a90a5c6c6802036e5aa8f6d682afe6ec044cfdf75f533e83c",
+      "focus": "2",
+      "task": "Whether use of protected information is permitted."
+    },
+    {
+      "name": "fair-work-106ba-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+      "focus": "1",
+      "task": "Whether a casual employee is paid for the period."
+    },
+    {
+      "name": "fair-work-107-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+      "focus": "2",
+      "task": "Whether notice meets the timing and content requirements."
+    }
+  ]
+}

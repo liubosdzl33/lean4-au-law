@@ -1,0 +1,114 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106B",
+  "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+  "provision_sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106B": {
+      "start": 0,
+      "end": 1409,
+      "sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b"
+    },
+    "106B(1)": {
+      "start": 52,
+      "end": 842,
+      "sha256": "ae547974485065e8f057ca693f606a671f6f4d9ff494d2b52aa22b311a137c25"
+    },
+    "106B(2)": {
+      "start": 843,
+      "end": 1145,
+      "sha256": "024e4884f452dd088becc06fa370d7b7973afc3e5f2fa471179ea3ecd1fae534"
+    },
+    "106B(3)": {
+      "start": 1146,
+      "end": 1409,
+      "sha256": "64b2ba1ca7167751e333b85d1e41155b3cede0be3e35d624bc8b2a35fe22bb74"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106b_taking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "experiencing",
+        "needs_to_deal_with_impact",
+        "impractical_outside_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "experiencing"
+          },
+          {
+            "var": "needs_to_deal_with_impact"
+          },
+          {
+            "var": "impractical_outside_work"
+          }
+        ]
+      },
+      "review_note": "All three conditions are needed to take paid family and domestic violence leave.",
+      "passage_ids": [
+        "106B(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106b_violence_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "abusive_behaviour",
+        "qualifying_actor",
+        "seeks_control",
+        "causes_harm_or_fear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "abusive_behaviour"
+          },
+          {
+            "var": "qualifying_actor"
+          },
+          {
+            "var": "seeks_control"
+          },
+          {
+            "var": "causes_harm_or_fear"
+          }
+        ]
+      },
+      "review_note": "Violent, threatening or other abusive behaviour by a qualifying person seeks coercion or control and causes harm or fear.",
+      "passage_ids": [
+        "106B(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106b_close_relative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "immediate_family",
+        "aboriginal_or_torres_strait_kinship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immediate_family"
+          },
+          {
+            "var": "aboriginal_or_torres_strait_kinship"
+          }
+        ]
+      },
+      "review_note": "Close relative includes immediate family or a relation under Aboriginal or Torres Strait Islander kinship rules.",
+      "passage_ids": [
+        "106B(3)"
+      ]
+    }
+  ]
+}

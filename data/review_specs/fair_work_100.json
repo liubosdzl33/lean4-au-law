@@ -1,0 +1,33 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "100",
+  "provision_key": "v3:b55fc37455e582fa2bbceaf5883b20e6011ee8adc6f6b75c501171ae4a32c254",
+  "provision_sha256": "57b2b8192e5404648527f23d11cb83fc750e919e34be8e714cefd7c927e61fad",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "100": {
+      "start": 0,
+      "end": 274,
+      "sha256": "57b2b8192e5404648527f23d11cb83fc750e919e34be8e714cefd7c927e61fad"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s100_cashout",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permitted_instrument_terms"
+      ],
+      "formula": {
+        "var": "permitted_instrument_terms"
+      },
+      "review_note": "Cashout must accord with section 101 terms in a modern award or enterprise agreement.",
+      "passage_ids": [
+        "100"
+      ]
+    }
+  ]
+}

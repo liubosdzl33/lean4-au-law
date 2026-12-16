@@ -44,29 +44,37 @@ def main() -> int:
     env = dict(os.environ, LEAN_AU_LAW_SOURCE_DIR=str(directory))
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="lean-au-source-audit-") as tmp:
-        output = Path(tmp) / "ReviewedRules.lean"
+        output = Path(tmp)
         result = subprocess.run(
-            [sys.executable, str(ROOT / "tools/generate_reviewed_rules.py"), "--output", str(output)],
+            [sys.executable, str(ROOT / "tools/generate_reviewed_rules.py"), "--shard-dir", str(output)],
             cwd=ROOT, env=env, text=True, capture_output=True,
         )
         if result.returncode:
             print(result.stderr, file=sys.stderr)
             return result.returncode
-        verified = output.read_text()
-    checked_in = lean_path.read_text()
-    verified = verified.replace(
-        "Each entry's pinned source hash and full extracted provision hash were checked before generation.",
-        "Offline generation reused reviewed excerpt digests; source bytes were not fetched or rechecked.",
-        1,
-    )
-    if verified != checked_in:
-        print("Source-verified generation differs from checked-in Lean.", file=sys.stderr)
+        generated = {p.relative_to(output).as_posix(): p.read_text() for p in output.rglob("*.lean")}
+    directory = lean_path.parent
+    checked = {"ReviewedRules.lean": lean_path, **{
+        p.relative_to(directory).as_posix(): p for p in (directory / "Reviewed").glob("*.lean")
+    }}
+    if set(generated) != set(checked):
+        print("Source-verified generated module list differs from checked-in Lean.", file=sys.stderr)
         return 1
+    for relative, verified in generated.items():
+        verified = verified.replace(
+            "Each entry's pinned source hash and full extracted provision hash were checked before generation.",
+            "Offline generation reused reviewed excerpt digests; source bytes were not fetched or rechecked.",
+            1,
+        )
+        if verified != checked[relative].read_text():
+            print(f"Source-verified generation differs from {relative}.", file=sys.stderr)
+            return 1
     report = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "ledger_sha256": digest(ledger_bytes),
         "manifest_sha256": digest(manifest_bytes),
         "checked_in_lean_sha256": digest(lean_path.read_bytes()),
+        "checked_in_module_sha256": {name: digest(path.read_bytes()) for name, path in sorted(checked.items())},
         "rule_count": len(rules),
         "title_section_pairs": len({(r["source_key"], r["provision"]) for r in rules}),
         "sources": [{"key": key, "version_id": sources[key]["version_id"],

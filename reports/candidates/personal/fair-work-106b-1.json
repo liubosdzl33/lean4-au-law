@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:57.857806+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "106B",
+  "provision_key": "v3:afceef2c1cf659add7e8454e0bde98455e9698b12bb782532234e8f8fef5c148",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106B Taking paid family and domestic violence leave",
+  "extractor_version": 5,
+  "provision_sha256": "4d0e07045e999da82b444ef2960894cc26d6b492febcc811449428c7da52794b",
+  "focus": "1",
+  "focus_span": {
+    "start": 52,
+    "end": 843,
+    "sha256": "aebd0d383047d6d3c3a6af2fd3533846fd99e878ec3cae1e0e9659f10aedcc34"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether family violence leave may be taken.",
+  "usage": {
+    "elapsed_ms": 2223.83,
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 128339690
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2223.83,
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 128339690
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "family_violence_leave_allowed",
+    "meaning": "true means the employee meets all conditions to take paid family and domestic violence leave",
+    "inputs": [
+      "experiencing_family_and_domestic_violence",
+      "needs_to_do_something_to_deal_with_impact",
+      "impractical_outside_work_hours"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "experiencing_family_and_domestic_violence",
+          "value": true
+        },
+        {
+          "input": "needs_to_do_something_to_deal_with_impact",
+          "value": true
+        },
+        {
+          "input": "impractical_outside_work_hours",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "notice_and_evidence_requirements_not_modelled",
+      "examples_of_actions_not_modelled",
+      "specific_requirements_of_section_107_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "experiencing_family_and_domestic_violence"
+      },
+      {
+        "var": "needs_to_do_something_to_deal_with_impact"
+      },
+      {
+        "var": "impractical_outside_work_hours"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 121,
+    "sha256": "9a9ab335e4e6b603de1c818cdda4d427d18aca517bd75f19d3b97a92b498df0a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

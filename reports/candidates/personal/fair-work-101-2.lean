@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_cashout_terms_meet_statutory_safeguards (arg_accrued_entitlement_not_less_than_15_days arg_written_separate_agreement_for_each_cashing_out arg_employee_paid_full_amount_as_if_leave_taken : Bool) : Bool :=
+  (arg_accrued_entitlement_not_less_than_15_days && arg_written_separate_agreement_for_each_cashing_out && arg_employee_paid_full_amount_as_if_leave_taken)
+theorem candidate_cashout_terms_meet_statutory_safeguards_has_true_case : candidate_cashout_terms_meet_statutory_safeguards true true true = true := by decide
+theorem candidate_cashout_terms_meet_statutory_safeguards_has_false_case : candidate_cashout_terms_meet_statutory_safeguards false false false = false := by decide
+end LeanAuLawCandidate

@@ -1,0 +1,641 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/personal/fair-work-96-1.json",
+      "candidate_sha256": "e89b561798fffcebf12fff02e014b3c388f3d78d3a995afd265daaf8db471a5e",
+      "reviewed_rules": {
+        "fair_work_s96_accrual": "06dc65baa92c7ba96f1d7c4071aa4e2686f4e70e435d978a447d34f66e2c37a5"
+      },
+      "reference_formula": {
+        "var": "fair_work_s96_accrual"
+      },
+      "reference_variables": [
+        "fair_work_s96_accrual"
+      ],
+      "findings": "The draft requires a year of service and omits progressive accrual during the year.",
+      "assumptions": "Non-casual service with positive ordinary hours is in progress; the year may be incomplete.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "year_of_service_with_employer": false,
+            "not_casual_employee_period": true
+          },
+          "reviewed_inputs": {
+            "noncasual_service": true,
+            "ordinary_hours": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "year_of_service_with_employer": true,
+            "not_casual_employee_period": true
+          },
+          "reviewed_inputs": {
+            "noncasual_service": true,
+            "ordinary_hours": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-97.json",
+      "candidate_sha256": "4214eb990975eaa1c39361950807b39f3d3fe6be8d8635500b3f763c21d523d4",
+      "reviewed_rules": {
+        "fair_work_s97_taking": "9a21a06e463381e3cc095710db461f4d3a63c2fe33d9298fa7d77244839cd1b8"
+      },
+      "reference_formula": {
+        "var": "fair_work_s97_taking"
+      },
+      "reference_variables": [
+        "fair_work_s97_taking"
+      ],
+      "findings": "The draft requires both personal illness and injury, or all caring alternatives.",
+      "assumptions": "Personal illness or injury makes the employee unfit. Caring examples require care for a qualifying member.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "personal_illness": true,
+            "personal_injury": false,
+            "care_for_family_member_illness": false,
+            "care_for_family_member_injury": false,
+            "care_for_household_member_illness": false,
+            "care_for_household_member_injury": false,
+            "unexpected_emergency_for_member": false
+          },
+          "reviewed_inputs": {
+            "unfit": true,
+            "personal_illness_or_injury": true,
+            "family_or_household": false,
+            "needs_care": false,
+            "illness_or_injury": false,
+            "unexpected_emergency": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "personal_illness": false,
+            "personal_injury": true,
+            "care_for_family_member_illness": false,
+            "care_for_family_member_injury": false,
+            "care_for_household_member_illness": false,
+            "care_for_household_member_injury": false,
+            "unexpected_emergency_for_member": false
+          },
+          "reviewed_inputs": {
+            "unfit": true,
+            "personal_illness_or_injury": true,
+            "family_or_household": false,
+            "needs_care": false,
+            "illness_or_injury": false,
+            "unexpected_emergency": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "personal_illness": false,
+            "personal_injury": false,
+            "care_for_family_member_illness": true,
+            "care_for_family_member_injury": false,
+            "care_for_household_member_illness": false,
+            "care_for_household_member_injury": false,
+            "unexpected_emergency_for_member": false
+          },
+          "reviewed_inputs": {
+            "unfit": false,
+            "personal_illness_or_injury": false,
+            "family_or_household": true,
+            "needs_care": true,
+            "illness_or_injury": true,
+            "unexpected_emergency": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "personal_illness": false,
+            "personal_injury": false,
+            "care_for_family_member_illness": false,
+            "care_for_family_member_injury": false,
+            "care_for_household_member_illness": false,
+            "care_for_household_member_injury": false,
+            "unexpected_emergency_for_member": true
+          },
+          "reviewed_inputs": {
+            "unfit": false,
+            "personal_illness_or_injury": false,
+            "family_or_household": true,
+            "needs_care": true,
+            "illness_or_injury": false,
+            "unexpected_emergency": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-101-2.json",
+      "candidate_sha256": "ef3f227919b52e8cea4e796f72456345c462c1d0a31f0862e9bd6f2eba0fe604",
+      "reviewed_rules": {
+        "fair_work_s101_cashout_terms": "44d89b988f5a5d678275a0cff27a906006148c956b0fae8e496b8d2674c8ab30"
+      },
+      "reference_formula": {
+        "var": "fair_work_s101_cashout_terms"
+      },
+      "reference_variables": [
+        "fair_work_s101_cashout_terms"
+      ],
+      "findings": "The draft matches the three safeguards when the balance is measured after cashout.",
+      "assumptions": "The proposed terms require each safeguard; the balance input means the remaining entitlement.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "accrued_entitlement_not_less_than_15_days": true,
+            "written_separate_agreement_for_each_cashing_out": true,
+            "employee_paid_full_amount_as_if_leave_taken": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_fifteen": true,
+            "separate_written": true,
+            "full_amount": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "accrued_entitlement_not_less_than_15_days": false,
+            "written_separate_agreement_for_each_cashing_out": true,
+            "employee_paid_full_amount_as_if_leave_taken": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_fifteen": false,
+            "separate_written": true,
+            "full_amount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "accrued_entitlement_not_less_than_15_days": true,
+            "written_separate_agreement_for_each_cashing_out": false,
+            "employee_paid_full_amount_as_if_leave_taken": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_fifteen": true,
+            "separate_written": false,
+            "full_amount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "accrued_entitlement_not_less_than_15_days": true,
+            "written_separate_agreement_for_each_cashing_out": true,
+            "employee_paid_full_amount_as_if_leave_taken": false
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_fifteen": true,
+            "separate_written": true,
+            "full_amount": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-103-3.json",
+      "candidate_sha256": "fe231c56a7d888f9313d805a1dc7b6edac381781339a85bae9d88981e5c9fde3",
+      "reviewed_rules": {
+        "fair_work_s103_paid_exclusion": "dd464f6125d6e74cca058dbd69f82a8e388ca316a166ec6b0ce71092909aa6c2"
+      },
+      "reference_formula": {
+        "var": "fair_work_s103_paid_exclusion"
+      },
+      "reference_variables": [
+        "fair_work_s103_paid_exclusion"
+      ],
+      "findings": "The draft identifies the paid-leave exclusion when eligibility refers to the same period.",
+      "assumptions": "The output denotes exclusion of unpaid carer leave, not permission to take it.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "paid_personal_carer_leave_eligibility": false
+          },
+          "reviewed_inputs": {
+            "could_take_paid": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "paid_personal_carer_leave_eligibility": true
+          },
+          "reviewed_inputs": {
+            "could_take_paid": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-104-2.json",
+      "candidate_sha256": "836ad632c1298bda738ccb1dc06209e5810168f22ca1e00d1879b0978ee8eded",
+      "reviewed_rules": {
+        "fair_work_s104_miscarriage": "6445f07d64727775ffabbfd3620c89c2419b908f95809fab3f90039f96c546df"
+      },
+      "reference_formula": {
+        "var": "fair_work_s104_miscarriage"
+      },
+      "reference_variables": [
+        "fair_work_s104_miscarriage"
+      ],
+      "findings": "The draft omits the requirement for a miscarriage involving the employee or current partner.",
+      "assumptions": "A miscarriage is proposed; former partner and stillbirth exclusions are assessed separately.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "miscarriage_results_in_stillborn_child": false,
+            "recipient_is_former_spouse_or_de_facto_partner": false
+          },
+          "reviewed_inputs": {
+            "employee_or_current_partner_miscarriage": true,
+            "results_in_stillbirth": false,
+            "former_partner": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "miscarriage_results_in_stillborn_child": false,
+            "recipient_is_former_spouse_or_de_facto_partner": false
+          },
+          "reviewed_inputs": {
+            "employee_or_current_partner_miscarriage": false,
+            "results_in_stillbirth": false,
+            "former_partner": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "miscarriage_results_in_stillborn_child": true,
+            "recipient_is_former_spouse_or_de_facto_partner": false
+          },
+          "reviewed_inputs": {
+            "employee_or_current_partner_miscarriage": true,
+            "results_in_stillbirth": true,
+            "former_partner": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "miscarriage_results_in_stillborn_child": false,
+            "recipient_is_former_spouse_or_de_facto_partner": true
+          },
+          "reviewed_inputs": {
+            "employee_or_current_partner_miscarriage": false,
+            "results_in_stillbirth": false,
+            "former_partner": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-105-2.json",
+      "candidate_sha256": "c1c5abc760294bbb14fe7d15019b37f8b5e6b47ccbeba08c98e17722cdb5ed33",
+      "reviewed_rules": {
+        "fair_work_s105_period": "23842d8a6890be93d4bc1ea2bde0be6a1560283ffeadcdc0e7e120b08c6a85d5"
+      },
+      "reference_formula": {
+        "var": "fair_work_s105_period"
+      },
+      "reference_variables": [
+        "fair_work_s105_period"
+      ],
+      "findings": "The draft conjoins three alternative period formats.",
+      "assumptions": "Each flag describes a valid format for the same occasion.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "period_format_single_continuous_2_day": true,
+            "period_format_two_separate_1_day": false,
+            "period_format_agreed_by_employee_and_employer": false
+          },
+          "reviewed_inputs": {
+            "continuous_two": true,
+            "two_separate_one": false,
+            "separate_agreed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "period_format_single_continuous_2_day": false,
+            "period_format_two_separate_1_day": true,
+            "period_format_agreed_by_employee_and_employer": false
+          },
+          "reviewed_inputs": {
+            "continuous_two": false,
+            "two_separate_one": true,
+            "separate_agreed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "period_format_single_continuous_2_day": false,
+            "period_format_two_separate_1_day": false,
+            "period_format_agreed_by_employee_and_employer": true
+          },
+          "reviewed_inputs": {
+            "continuous_two": false,
+            "two_separate_one": false,
+            "separate_agreed": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "period_format_single_continuous_2_day": false,
+            "period_format_two_separate_1_day": false,
+            "period_format_agreed_by_employee_and_employer": false
+          },
+          "reviewed_inputs": {
+            "continuous_two": false,
+            "two_separate_one": false,
+            "separate_agreed": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-106a-2.json",
+      "candidate_sha256": "d1f33fe662b49024b1bdf6812706860b806e34e6cfd4450ccdf6535836765aed",
+      "reviewed_rules": {
+        "fair_work_s106a_availability": "7355561f8614f44e63d0a154fe732c985001edd69c02e2cbcccbd69554f17df0"
+      },
+      "reference_formula": {
+        "var": "fair_work_s106a_availability"
+      },
+      "reference_variables": [
+        "fair_work_s106a_availability"
+      ],
+      "findings": "The draft requires accumulation, whereas the entitlement does not accumulate.",
+      "assumptions": "Availability is evaluated at the start of a period for all employee types.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "family_violence_leave_available": true,
+            "family_violence_leave_accumulates": false
+          },
+          "reviewed_inputs": {
+            "start_of_period": true,
+            "nonaccumulating": true,
+            "full_part_time_and_casual": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "family_violence_leave_available": true,
+            "family_violence_leave_accumulates": true
+          },
+          "reviewed_inputs": {
+            "start_of_period": true,
+            "nonaccumulating": false,
+            "full_part_time_and_casual": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-106b-1.json",
+      "candidate_sha256": "098277e0058acefcdc342f09932542e00cb9e49b591a936cabc5c944b4ec75fb",
+      "reviewed_rules": {
+        "fair_work_s106b_taking": "783aebfd383fa455454fee4f5b76a3bebb42e089069018788ccbbc10ddb47523"
+      },
+      "reference_formula": {
+        "var": "fair_work_s106b_taking"
+      },
+      "reference_variables": [
+        "fair_work_s106b_taking"
+      ],
+      "findings": "The draft matches the three taking conditions.",
+      "assumptions": "Notice, available balance and other requirements are outside this comparison.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "experiencing_family_and_domestic_violence": true,
+            "needs_to_do_something_to_deal_with_impact": true,
+            "impractical_outside_work_hours": true
+          },
+          "reviewed_inputs": {
+            "experiencing": true,
+            "needs_to_deal_with_impact": true,
+            "impractical_outside_work": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "experiencing_family_and_domestic_violence": false,
+            "needs_to_do_something_to_deal_with_impact": true,
+            "impractical_outside_work_hours": true
+          },
+          "reviewed_inputs": {
+            "experiencing": false,
+            "needs_to_deal_with_impact": true,
+            "impractical_outside_work": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "experiencing_family_and_domestic_violence": true,
+            "needs_to_do_something_to_deal_with_impact": false,
+            "impractical_outside_work_hours": true
+          },
+          "reviewed_inputs": {
+            "experiencing": true,
+            "needs_to_deal_with_impact": false,
+            "impractical_outside_work": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "experiencing_family_and_domestic_violence": true,
+            "needs_to_do_something_to_deal_with_impact": true,
+            "impractical_outside_work_hours": false
+          },
+          "reviewed_inputs": {
+            "experiencing": true,
+            "needs_to_deal_with_impact": true,
+            "impractical_outside_work": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-106ba-1.json",
+      "candidate_sha256": "768bd3aebd0055ae70bc92d38ba89110dcd415f5dd2a12978deb4c2047c81e1f",
+      "reviewed_rules": {
+        "fair_work_s106ba_casual_pay": "d1b6b29a21f9e096c23872f22e94743275371cc88eb9ec04a3492aaf8418d6b6"
+      },
+      "reference_formula": {
+        "var": "fair_work_s106ba_casual_pay"
+      },
+      "reference_variables": [
+        "fair_work_s106ba_casual_pay"
+      ],
+      "findings": "Casual status alone does not establish payment for a period.",
+      "assumptions": "Qualifying leave and rostered hours are independently assessed.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "casual_employee": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "qualifying_leave": true,
+            "rostered_hours": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "casual_employee": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "qualifying_leave": false,
+            "rostered_hours": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "casual_employee": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "qualifying_leave": true,
+            "rostered_hours": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "casual_employee": false
+          },
+          "reviewed_inputs": {
+            "casual": false,
+            "qualifying_leave": true,
+            "rostered_hours": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/personal/fair-work-106c-2.json",
+      "candidate_sha256": "786d4b512d17392d841148ec65e7bd5821adca8008b974d18ff4ec678d77e185",
+      "reviewed_rules": {
+        "fair_work_s106c_ordinary_use": "55c5a156bbd11f224f27cb30cf616068e74ee5fb55d3169adb74fad32dddef74"
+      },
+      "reference_formula": {
+        "var": "fair_work_s106c_ordinary_use"
+      },
+      "reference_variables": [
+        "fair_work_s106c_ordinary_use"
+      ],
+      "findings": "Consent is one permitted ordinary use route; entitlement checking is another.",
+      "assumptions": "Adverse action and subsection 4 exceptions are excluded from these cases.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "consent_given": false
+          },
+          "reviewed_inputs": {
+            "consent": false,
+            "entitlement_check": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "consent_given": false
+          },
+          "reviewed_inputs": {
+            "consent": false,
+            "entitlement_check": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consent_given": true
+          },
+          "reviewed_inputs": {
+            "consent": true,
+            "entitlement_check": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "consent_given": true
+          },
+          "reviewed_inputs": {
+            "consent": true,
+            "entitlement_check": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

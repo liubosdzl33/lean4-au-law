@@ -44,6 +44,10 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Fair Work personal and related leave is documented in
+[`docs/FAIR_WORK_PERSONAL.md`](docs/FAIR_WORK_PERSONAL.md).
+Source-based incremental generation is documented in
+[`docs/REVIEWED_SOURCE_MODULES.md`](docs/REVIEWED_SOURCE_MODULES.md).
 Fair Work annual leave is documented in
 [`docs/FAIR_WORK_ANNUAL.md`](docs/FAIR_WORK_ANNUAL.md).
 Fair Work special leave and safe jobs are documented in

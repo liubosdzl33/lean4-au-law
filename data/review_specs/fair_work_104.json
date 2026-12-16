@@ -1,0 +1,128 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "104",
+  "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+  "provision_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "104": {
+      "start": 0,
+      "end": 928,
+      "sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96"
+    },
+    "104(1)": {
+      "start": 39,
+      "end": 696,
+      "sha256": "aeb37f2f8d9995d47ab5492b320c84827e1be16bd75720b976088d2f01addd19"
+    },
+    "104(2)": {
+      "start": 697,
+      "end": 928,
+      "sha256": "8d0be76056e59eb62fe04b3c8c7d00930ddc5eb5d83198eab92a9301ab55e42f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s104_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 2,
+      "unit": "days",
+      "review_note": "Two days of compassionate leave per permissible occasion.",
+      "passage_ids": [
+        "104(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s104_family_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "family_or_household",
+        "serious_life_illness",
+        "serious_life_injury",
+        "death"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "family_or_household"
+          },
+          {
+            "or": [
+              {
+                "var": "serious_life_illness"
+              },
+              {
+                "var": "serious_life_injury"
+              },
+              {
+                "var": "death"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A qualifying family or household illness or injury seriously threatens life, or the member dies.",
+      "passage_ids": [
+        "104(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s104_stillbirth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stillborn",
+        "child_would_be_family_or_household"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "child_would_be_family_or_household"
+          }
+        ]
+      },
+      "review_note": "Stillbirth qualifies if the child would have been immediate family or household member.",
+      "passage_ids": [
+        "104(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s104_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employee_or_current_partner_miscarriage",
+        "results_in_stillbirth",
+        "former_partner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee_or_current_partner_miscarriage"
+          },
+          {
+            "not": {
+              "var": "results_in_stillbirth"
+            }
+          },
+          {
+            "not": {
+              "var": "former_partner"
+            }
+          }
+        ]
+      },
+      "review_note": "Miscarriage route excludes stillbirth and former spouses or de facto partners.",
+      "passage_ids": [
+        "104(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "105",
+  "provision_key": "v3:1bd068697361531c5ea4a3450eac5c6e0c20c094ed145c9bbf99be23d89ca4c5",
+  "provision_sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "105": {
+      "start": 0,
+      "end": 1172,
+      "sha256": "2c291b124a490db66fc654d02978d88be3d59588287267693925fb20b71ee0de"
+    },
+    "105(1)": {
+      "start": 31,
+      "end": 601,
+      "sha256": "08cbcef6cce644f5d4b692d925a17586f7b4223c82bd2cb6bced26d513ca8741"
+    },
+    "105(2)": {
+      "start": 602,
+      "end": 848,
+      "sha256": "2303e2964d9b6c1ef690a6743b3bb47442dfd617eb6237aefabef6c6a891032b"
+    },
+    "105(3)": {
+      "start": 849,
+      "end": 1172,
+      "sha256": "28294c946fb1a04bafdf3f96531250c14f594c083d4a4f364c4de64b063b5d4f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s105_taking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "time_with_ill_or_injured",
+        "after_death_or_stillbirth",
+        "after_miscarriage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "time_with_ill_or_injured"
+          },
+          {
+            "var": "after_death_or_stillbirth"
+          },
+          {
+            "var": "after_miscarriage"
+          }
+        ]
+      },
+      "review_note": "Take leave for the qualifying occasion in the relevant circumstances.",
+      "passage_ids": [
+        "105(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s105_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "continuous_two",
+        "two_separate_one",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "continuous_two"
+          },
+          {
+            "var": "two_separate_one"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "review_note": "One continuous two-day period, two one-day periods, or agreed separate periods.",
+      "passage_ids": [
+        "105(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s105_while_persists",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "illness_or_injury",
+        "persists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "illness_or_injury"
+          },
+          {
+            "var": "persists"
+          }
+        ]
+      },
+      "review_note": "For an illness or injury occasion, leave may be taken while it persists.",
+      "passage_ids": [
+        "105(3)"
+      ]
+    }
+  ]
+}

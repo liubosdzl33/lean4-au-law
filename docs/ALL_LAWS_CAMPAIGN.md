@@ -4,6 +4,16 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Personal and related leave increment — 16 December 2026
+
+Sections 95–107, including 106A–106E and 106BA, add 48 records across
+19 sections. The ledger contains 1,521 records across 389 title-section pairs.
+The generator checks 1,391 Boolean tables over 105,926 assignments,
+including 73,158 rows in 1,390 Lean tables and 32,768 Python rows.
+The passage check verified 502 links across 509 passages. Ten saved drafts
+were compared in 34 cases. See [personal leave](FAIR_WORK_PERSONAL.md).
+Source-based generation is described in [incremental modules](REVIEWED_SOURCE_MODULES.md).
+
 ## Annual leave increment — 16 December 2026
 
 Sections 86–94 add 29 records across nine sections. The ledger contains

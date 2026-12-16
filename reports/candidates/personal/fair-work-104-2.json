@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:14:46.684689+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "104",
+  "provision_key": "v3:514eb5445c2e8aecaf796ce3267d4c90b90cae1c4e3bc3bfad1ee2177961ae33",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision C — Compassionate leave / section 104 Entitlement to compassionate leave",
+  "extractor_version": 5,
+  "provision_sha256": "dc03f2ada66ac97a6b55382f1ef5a9dd364ab9cbfbb6f798661d2e7279639f96",
+  "focus": "2",
+  "focus_span": {
+    "start": 697,
+    "end": 928,
+    "sha256": "8d0be76056e59eb62fe04b3c8c7d00930ddc5eb5d83198eab92a9301ab55e42f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a miscarriage qualifies under subsection 1(c).",
+  "usage": {
+    "elapsed_ms": 1898.0,
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 130459993
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1898.0,
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 130459993
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "miscarriage_qualifies",
+    "meaning": "true means the miscarriage does not result in a stillborn child and is not to a former spouse or former de facto partner of the employee",
+    "inputs": [
+      "miscarriage_results_in_stillborn_child",
+      "recipient_is_former_spouse_or_de_facto_partner"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "miscarriage_results_in_stillborn_child",
+          "value": false
+        },
+        {
+          "input": "recipient_is_former_spouse_or_de_facto_partner",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "definition_of_stillborn_child_not_modelled",
+      "context_of_compassionate_leave_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "miscarriage_results_in_stillborn_child"
+        }
+      },
+      {
+        "not": {
+          "var": "recipient_is_former_spouse_or_de_facto_partner"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 697,
+    "end": 733,
+    "sha256": "bd52e611a23c41cd3509c1cf055cafb1a43110353bd71e4853b46cdb59344180"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

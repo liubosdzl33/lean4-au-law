@@ -1,0 +1,94 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106D",
+  "provision_key": "v3:e39b265fccbc93a19e91560775bf09ea10f04f18ffb8181708b00102aa77a9fa",
+  "provision_sha256": "80702b6836496809ec223d04592aec9d58d82537329dc82e52de8bd699fe909e",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106D": {
+      "start": 0,
+      "end": 988,
+      "sha256": "80702b6836496809ec223d04592aec9d58d82537329dc82e52de8bd699fe909e"
+    },
+    "106D(1)": {
+      "start": 89,
+      "end": 331,
+      "sha256": "c7d99a3112967944ff5232e3568e8274e4ec9535c3fd32cc144c3fb9ce1a7741"
+    },
+    "106D(2)": {
+      "start": 332,
+      "end": 534,
+      "sha256": "1fc9c1c3620ba9f343de7acbbeb8216ad055fb90e24280a5859d1e3c535e5bf6"
+    },
+    "106D(3)": {
+      "start": 535,
+      "end": 988,
+      "sha256": "a57ec5765517daef50330c8bc4cfec4c01bd6263186b02d09ac213bb73ef29b6"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106d_state_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "state_or_territory_victim_leave"
+      ],
+      "formula": {
+        "var": "state_or_territory_victim_leave"
+      },
+      "review_note": "The subdivision does not exclude or limit state or territory victim-of-crime leave laws.",
+      "passage_ids": [
+        "106D(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106d_additional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "state_victim_entitlement",
+        "fdv_entitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_victim_entitlement"
+          },
+          {
+            "var": "fdv_entitlement"
+          }
+        ]
+      },
+      "review_note": "Where both entitlements apply the state or territory law applies in addition.",
+      "passage_ids": [
+        "106D(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106d_restricted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "national_only_30c_or_30m",
+        "constitutes_victim_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national_only_30c_or_30m"
+          },
+          {
+            "var": "constitutes_victim_leave"
+          }
+        ]
+      },
+      "review_note": "For employees national only by 30C or 30M, this subdivision applies only to the extent leave is not victim-of-crime leave.",
+      "passage_ids": [
+        "106D(3)"
+      ]
+    }
+  ]
+}

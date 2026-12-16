@@ -1,0 +1,152 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "107",
+  "provision_key": "v3:4d1bc5bff129b1472e4a9fc9f738b5a7789a8ae4afc1c1a8c85ba65fc46caeb4",
+  "provision_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "107": {
+      "start": 0,
+      "end": 1740,
+      "sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0"
+    },
+    "107(1)": {
+      "start": 44,
+      "end": 156,
+      "sha256": "bc5ca88e0263e48d1ab4edca1caaf74faaa921019237a6827787413e901b4470"
+    },
+    "107(2)": {
+      "start": 157,
+      "end": 371,
+      "sha256": "a1683118a4c15a128cbd721f81ece99ae76a28e1e97ed846beea8fb13f0a6667"
+    },
+    "107(3)": {
+      "start": 372,
+      "end": 1214,
+      "sha256": "70c8734eacb13b92d1f37be16e6fb64814e9135f9015f00eaddf5cefdf9499b0"
+    },
+    "107(4)": {
+      "start": 1215,
+      "end": 1402,
+      "sha256": "c4f7ad418df16b148db3b5374f8c5f049b4dadead376c1e6ce3e121dd1a2f7b6"
+    },
+    "107(5)": {
+      "start": 1403,
+      "end": 1740,
+      "sha256": "21ba2e38923da6a0db727154baab15284bca5450dc8375bdd85312856eca52b5"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s107_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notice_given"
+      ],
+      "formula": {
+        "var": "notice_given"
+      },
+      "review_note": "An employee must give notice of taking leave under this Division.",
+      "passage_ids": [
+        "107(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s107_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "as_soon_as_practicable",
+        "period_or_expected_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected_period"
+          }
+        ]
+      },
+      "review_note": "Notice must be as soon as practicable, possibly after starting, and state the period or expected period.",
+      "passage_ids": [
+        "107(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s107_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "evidence_required",
+        "reasonable_person_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "evidence_required"
+            }
+          },
+          {
+            "var": "reasonable_person_satisfied"
+          }
+        ]
+      },
+      "review_note": "If required, give evidence satisfying a reasonable person of the applicable statutory reason.",
+      "passage_ids": [
+        "107(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s107_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notice_compliant",
+        "evidence_compliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_compliant"
+          },
+          {
+            "var": "evidence_compliant"
+          }
+        ]
+      },
+      "review_note": "Entitlement requires compliance with this section.",
+      "passage_ids": [
+        "107(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s107_instrument_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "modern_award_or_agreement",
+        "paid_personal_unpaid_carer_or_compassionate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_or_agreement"
+          },
+          {
+            "var": "paid_personal_unpaid_carer_or_compassionate"
+          }
+        ]
+      },
+      "review_note": "Instruments may specify evidence kinds for paid personal, unpaid carer or compassionate leave.",
+      "passage_ids": [
+        "107(5)"
+      ]
+    }
+  ]
+}

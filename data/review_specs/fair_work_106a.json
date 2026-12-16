@@ -1,0 +1,131 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106A",
+  "provision_key": "v3:a37b2338db6815315b36882e2ca335869b7e61d6f0bb71589bbc7142029f63d9",
+  "provision_sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106A": {
+      "start": 0,
+      "end": 1270,
+      "sha256": "adc529d77a6ee982e35e176e1791276720109e3bdafc55d637a3a3d66954e869"
+    },
+    "106A(1)": {
+      "start": 60,
+      "end": 163,
+      "sha256": "09bf80aa0e0f33761e401c422ce50cb34a174074b20ca4efd1395e8b01a1feca"
+    },
+    "106A(2)": {
+      "start": 164,
+      "end": 413,
+      "sha256": "415c0199d96516ea1fa8de9ab6d7e2d8bae2f0f0d90534e3cbbdc46b656fd0bf"
+    },
+    "106A(3)": {
+      "start": 414,
+      "end": 754,
+      "sha256": "8122b52c73f25bbf77867ffd760a8c0b43c8e63278b21aaa2723c27d14b55911"
+    },
+    "106A(4)": {
+      "start": 755,
+      "end": 1027,
+      "sha256": "4de5f35256daf73f6ad4580db784dba46b63b897f1bee4db18b854494c135344"
+    },
+    "106A(5)": {
+      "start": 1028,
+      "end": 1270,
+      "sha256": "1352866ba21e18763847784e389e80313c67d7adf6e410f612b3a19cf5a2f1a8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106a_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 10,
+      "unit": "days",
+      "review_note": "Ten days of paid family and domestic violence leave per 12 months.",
+      "passage_ids": [
+        "106A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106a_availability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "start_of_period",
+        "nonaccumulating",
+        "full_part_time_and_casual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_of_period"
+          },
+          {
+            "var": "nonaccumulating"
+          },
+          {
+            "var": "full_part_time_and_casual"
+          }
+        ]
+      },
+      "review_note": "Available in full at each period start, nonaccumulating, including part-time and casual employees.",
+      "passage_ids": [
+        "106A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106a_first_employment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "casual",
+        "specified_period_task_or_season"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "specified_period_task_or_season"
+          }
+        ]
+      },
+      "review_note": "For these employment types the start is the first employment with that employer.",
+      "passage_ids": [
+        "106A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s106a_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "continuous_ten",
+        "separate_one_or_more",
+        "separate_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "continuous_ten"
+          },
+          {
+            "var": "separate_one_or_more"
+          },
+          {
+            "var": "separate_agreed"
+          }
+        ]
+      },
+      "review_note": "Leave may be continuous, in one or more day periods, or in agreed separate periods including part-days.",
+      "passage_ids": [
+        "106A(4)"
+      ]
+    }
+  ]
+}

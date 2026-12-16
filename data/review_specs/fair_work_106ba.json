@@ -1,0 +1,121 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "106BA",
+  "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+  "provision_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "106BA": {
+      "start": 0,
+      "end": 1020,
+      "sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860"
+    },
+    "106BA(1)": {
+      "start": 58,
+      "end": 553,
+      "sha256": "7230bcb08b53d7e0602ac1b02d3e21e69d292f2312afa4ad5df30859c85ffc6c"
+    },
+    "106BA(2)": {
+      "start": 554,
+      "end": 740,
+      "sha256": "2dda81dcc19421ca7a97f5a971c882065a072a6a0d5d7ac8ec8b43c79820e22d"
+    },
+    "106BA(3)": {
+      "start": 741,
+      "end": 1020,
+      "sha256": "8f0095e621d4bca852ed7d3cb61f01609d6698d4f382513701b1b127db85c7db"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s106ba_noncasual_pay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noncasual",
+        "qualifying_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "qualifying_leave"
+          }
+        ]
+      },
+      "review_note": "Pay full rate as if the employee had not taken qualifying leave.",
+      "passage_ids": [
+        "106BA(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106ba_casual_pay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "casual",
+        "qualifying_leave",
+        "rostered_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "qualifying_leave"
+          },
+          {
+            "var": "rostered_hours"
+          }
+        ]
+      },
+      "review_note": "For casuals pay full rate for rostered hours, including accepted offers.",
+      "passage_ids": [
+        "106BA(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s106ba_accepted_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "accepted_offer"
+      ],
+      "formula": {
+        "var": "accepted_offer"
+      },
+      "review_note": "Accepted offers count as rostered hours.",
+      "passage_ids": [
+        "106BA(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s106ba_unrostered",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "casual",
+        "no_rostered_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "no_rostered_hours"
+          }
+        ]
+      },
+      "review_note": "A casual may take leave without rostered hours but payment is not required for that period.",
+      "passage_ids": [
+        "106BA(3)"
+      ]
+    }
+  ]
+}

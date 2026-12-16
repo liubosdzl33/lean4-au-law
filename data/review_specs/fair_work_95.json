@@ -1,0 +1,33 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "95",
+  "provision_key": "v3:65db90685c7ba918ed96c3e60199e0c9c7e9ddefe9d05fbb7284d963b54ba8a5",
+  "provision_sha256": "271d915100666e90cfbfcf7dbce5f6df81bb1f2201c10bc6d88b86944dc13cd8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 131,
+      "sha256": "271d915100666e90cfbfcf7dbce5f6df81bb1f2201c10bc6d88b86944dc13cd8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s95_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncasual"
+      ],
+      "formula": {
+        "var": "noncasual"
+      },
+      "review_note": "Subdivision A applies to employees other than casual employees.",
+      "passage_ids": [
+        "95"
+      ]
+    }
+  ]
+}

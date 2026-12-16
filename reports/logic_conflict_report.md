@@ -1,24 +1,32 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work sections 62–94 review
+**Prepared:** 16 December 2026, after the Fair Work sections 62–107 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,473 source-reviewed
-Commonwealth rule records across 370 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,521 source-reviewed
+Commonwealth rule records across 389 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,348 Boolean truth tables. Lean's kernel checks 1,347
-exhaustive tables over 72,880 rows. The 15-input Migration Act section 46
+The generator checks 1,391 Boolean truth tables. Lean's kernel checks 1,390
+exhaustive tables over 73,158 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 15,035 public theorem declarations were audited.
-Together the tables cover 105,648 assignments. Each table has at least one
+The build passed and 15,440 public theorem declarations were audited.
+Together the tables cover 105,926 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Sections 95–107 check personal, carer’s, compassionate and family violence
+leave, including payment, notice, cashout and confidentiality. The composed
+tests reject unpaid carer’s leave when paid leave is available and adverse
+use of protected information absent an exception. No conflict was found in
+these tested combinations. The [draft comparisons](personal_candidate_comparisons.json)
+record missing conditions and incorrect alternatives. Facts and legal
+classifications remain caller inputs.
+
 Sections 86–94 check annual-leave accrual, overlap, termination,
 transfer and cashout safeguards. The composed tests cover four- and
 five-week accrual, the remaining-balance boundary and the service-counting

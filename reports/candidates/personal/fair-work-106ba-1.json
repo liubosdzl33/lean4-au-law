@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:15:05.220541+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "106BA",
+  "provision_key": "v3:e28cb93b7f3b609b0a5581ab3a35a90eb2c530cc95b0f13fbcc4f2e84bb820f6",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision CA — Paid family and domestic violence leave / section 106BA Payment for paid family and domestic violence leave",
+  "extractor_version": 5,
+  "provision_sha256": "88af6f1e94a12ff4733a170f759584bc4d9be027d39eedfbfbb0d952f8c0a860",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 554,
+    "sha256": "cb0376f253b59e01c9e3a868667ed4d8316df683b00726012e819c103c6a7d23"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a casual employee is paid for the period.",
+  "usage": {
+    "elapsed_ms": 1543.78,
+    "prompt_tokens": 402,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 126353481
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1543.78,
+        "prompt_tokens": 402,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 126353481
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "casual_employee_paid_for_period",
+    "meaning": "true means the casual employee is paid for the period as per subsection 1 of section 106BA",
+    "inputs": [
+      "casual_employee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "casual_employee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the calculation of full rate of pay",
+      "does not model the rostered hours",
+      "does not model the condition of taking a period of paid family and domestic violence leave"
+    ]
+  },
+  "formula": {
+    "var": "casual_employee"
+  },
+  "evidence_span": {
+    "start": 390,
+    "end": 553,
+    "sha256": "707ed690380ca23bfe23926b44a0e59f19758718291238eae367c404a5bd570d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

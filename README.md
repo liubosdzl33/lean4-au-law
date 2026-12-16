@@ -104,6 +104,8 @@ variation routes and duties are documented in
 Section 47B's high-support request routes, decision deadlines, covered support
 groups, and funding cap are documented in
 [`docs/NDIS_ACT_47B.md`](docs/NDIS_ACT_47B.md).
+Sections 48–52's reassessment, information-request, and change-notification
+rules are documented in [`docs/NDIS_ACT_48_52.md`](docs/NDIS_ACT_48_52.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)
@@ -238,7 +240,7 @@ Validation scope and the reviewed revisions are recorded in
 
 ## Status
 
-The repository now has 895 source-reviewed Commonwealth rule records across 259
+The repository now has 921 source-reviewed Commonwealth rule records across 267
 title-section pairs, plus narrow South Australian and Western Australian pilots. The
 Evidence Act 1995 increments cover section 4 and selected provisions from
 sections 135–197, with gaps recorded rather than treated as coverage. Other represented provisions include Governor-General Act 1974,
@@ -246,8 +248,8 @@ Acts Interpretation Act 1901, Income Tax Assessment Act 1997, NDIS Act and
 Rules, Corporations Act 2001, Fair Work Act 2009, Migration Act 1958,
 Competition and Consumer Act 2010 (Australian Consumer Law), Criminal Code
 Act 1995 (selected provisions through section 72.45), National Disability
-Insurance Scheme Act 2013 (selected provisions across sections 24-47B, with
-sections 33, 36, and 43-46B partial, sections 47A and 47B partially modeled, and section
+Insurance Scheme Act 2013 (selected provisions across sections 24-52, with
+sections 33, 36, and 43-46B partial, sections 47A-52 partially modeled, and section
 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
 not whole-Act formalizations. The ten-document local model benchmark is
 recorded separately.

@@ -6,7 +6,7 @@ set_option maxRecDepth 10000
 # National Disability Insurance Scheme access and support criteria
 
 Source A: National Disability Insurance Scheme Act 2013, compilation
-C2026C00517, sections 24-34 and selected rules in sections 36-47B.
+C2026C00517, sections 24-34 and selected rules in sections 36-52.
 
 Source B: National Disability Insurance Scheme (Supports for Participants)
 Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
@@ -1112,6 +1112,199 @@ theorem section_47b_determination_and_variation_flexibility_examples :
         true false false false = false ∧
       ndis_act_section_47b_subsection_13_high_support_classification_basis true true = true ∧
       ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false := by
+  decide
+
+/-- Section 49B's prohibition trigger, shared by the reassessment provisions. -/
+def section49bReassessmentProhibitionApplies
+    (oldFrameworkPlan noticeUnder32b2 noticeUnder32b2a : Bool) : Bool :=
+  oldFrameworkPlan && (noticeUnder32b2 || noticeUnder32b2a)
+
+theorem section_48a_significant_change_routes_compose :
+    ndis_act_section_48a_subsection_2_functional_capacity_condition
+      true true false true = true ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition
+        true false true false false = true ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+        true true true false true false = true ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+        true true false true false true = true ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+        true true true true true false = false := by
+  decide
+
+theorem section_48a_conditions_gate_the_request_and_90_day_decision :
+    ndis_act_section_48a_subsection_2_functional_capacity_condition
+      true true false true = true ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition
+        false false false false false = false ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+        true true true false
+        (ndis_act_section_48a_subsection_2_functional_capacity_condition
+          true true false true)
+        (ndis_act_section_48a_subsection_3_personal_environmental_condition
+          false false false false false) = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false
+        (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+          true true true false
+          (ndis_act_section_48a_subsection_2_functional_capacity_condition
+            true true false true)
+          (ndis_act_section_48a_subsection_3_personal_environmental_condition
+            false false false false false))
+        true false false false = true ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true
+        (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes
+          true true true false
+          (ndis_act_section_48a_subsection_2_functional_capacity_condition
+            true true false true)
+          (ndis_act_section_48a_subsection_3_personal_environmental_condition
+            false false false false false))
+        true false true true false false false = true := by
+  decide
+
+theorem section_48_requester_routes_and_request_requirements :
+    ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+      true false false false false false = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true true false false false = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true false false true true = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true false false true false = false ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information
+        true true true true true = true ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information
+        true true false true true = false ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information
+        true false false true true = true := by
+  decide
+
+theorem section_48_request_decisions_deadline_default_and_32b_notice :
+    ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+      true true true false true true false false false = true ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true true true false true false true false false = true ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true true true false true false true
+        (section49bReassessmentProhibitionApplies true false true) false = false ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true true true false true false false false true = true ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true true true false false true false false false = false ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days
+        true true true true false false false false false = true ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess
+        true true true false true true = true ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess
+        true true true false true false = false ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess
+        true true true true true false = true ∧
+      ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3
+        true false = true ∧
+      ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3
+        true true = false ∧
+      ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation
+        true true = true := by
+  decide
+
+theorem section_48_conditional_consideration_notification_and_outcome_duties :
+    ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative
+      true true true = true ∧
+      ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative
+        true true false = false ∧
+      ndis_act_section_48_subsection_5b_rules_matters_on_request_decision
+        true true true = true ∧
+      ndis_act_section_48_subsection_5b_rules_matters_on_request_decision
+        true true false = false ∧
+      ndis_act_section_48_subsection_6_required_notifications true false false true = true ∧
+      ndis_act_section_48_subsection_6_required_notifications true false false false = false ∧
+      ndis_act_section_48_subsection_6_required_notifications false false false false = true ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes
+        true true true false false = true ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes
+        true true false true true = true ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes
+        true true false true false = false ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes
+        false false false false false = true ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard
+        true true true false false = true ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard
+        true false false true true = true ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard
+        true false false true false = false := by
+  decide
+
+theorem sections_49_49a_and_49b_reassessment_prohibition_interact :
+    section49bReassessmentProhibitionApplies true false true = true ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition
+        true false true false = true ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition
+        true false true true = false ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition
+        false false true true = true ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment
+        true (section49bReassessmentProhibitionApplies true false true) false = true ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment
+        true true false = true ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment
+        true false false = false ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome
+        (section49bReassessmentProhibitionApplies true false true) false false false false = true ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome
+        false true true false false = true ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome
+        false false true false false = false ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period
+        (section49bReassessmentProhibitionApplies true false true) true false = true ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period false false false = true ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period false true false = false := by
+  decide
+
+theorem section_50_information_requests_and_early_action_safeguard :
+    ndis_act_section_50_subsection_2a_reasonably_necessary_information_request
+      true true true = true ∧
+      ndis_act_section_50_subsection_2a_reasonably_necessary_information_request
+        true true false = false ∧
+      ndis_act_section_50_subsection_2a_reasonably_necessary_information_request
+        false false false = true ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope
+        true true true true = true ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope
+        true true true false = false ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope
+        false false false false = true ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope
+        true true true true true true = true ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope
+        true true true true false true = false ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope
+        false false false false false false = true ∧
+      ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity
+        true true = true ∧
+      ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity
+        true false = false ∧
+      ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity
+        false false = true := by
+  decide
+
+theorem sections_51_and_52_change_notification_routes :
+    ndis_act_section_51_subsection_1_change_notification_trigger
+      true true true false true = true ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger
+        true false false true true = true ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger
+        true true true false false = false ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger
+        false false false false false = true ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification true true true = true ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification true true false = false ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification false false false = true ∧
+      ndis_act_section_52_subsection_1_approve_notification_manner true = true ∧
+      ndis_act_section_52_subsection_1_approve_notification_manner false = false ∧
+      ndis_act_section_52_subsection_2_written_notice_of_approved_manner true = true ∧
+      ndis_act_section_52_subsection_2_written_notice_of_approved_manner false = false := by
   decide
 
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/

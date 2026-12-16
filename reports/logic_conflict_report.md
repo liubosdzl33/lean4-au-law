@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot after NDIS Act section 47B
+**Prepared:** 16 December 2026; current snapshot after NDIS Act sections 48–52
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 895 source-reviewed
-Commonwealth rule records across 259 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 921 source-reviewed
+Commonwealth rule records across 267 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 856 predicates, Lean's kernel checks 855 exhaustive truth tables over
-63,408 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 882 predicates, Lean's kernel checks 881 exhaustive truth tables over
+64,496 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 96,176 assignments. Each predicate has at least one
+Together the tables cover 97,264 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -128,6 +128,18 @@ conditions. A Lean numerical witness accepts a total increase equal to the
 all 895 records; the build passed in 38 jobs and the axiom audit checked 9,908
 public declarations. These selected-rule examples do not constitute an
 exhaustive cross-provision search.
+
+Sections 48, 48A, 49, 49A, 49B, 50, 51, and 52 add 26 formulas over 1,088
+assignments for reassessment eligibility and outcomes, time limits, the
+old-framework prohibition, information requests, and change notifications.
+The full-text Qwen3 8B batch used 4,780 prompt and 1,280 generated tokens in
+13.798 seconds across eight untruncated source sections. Source review filled
+the detailed section 48A gates and rejected an invented consequence in the
+section 52 draft. Lean witnesses compose section 48A into the section 48
+request route and test the section 49B prohibition alongside sections 49 and
+49A. The current hash-checked ledger contains 921 records; the 38-job build
+passed and the axiom audit checked 10,203 public declarations. These witnesses
+do not establish consistency beyond the encoded routes and inputs.
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel
@@ -467,11 +479,11 @@ across Australian law or a proof that the models capture every legal condition.
 
 ## Checks performed
 
-After adding NDIS Act sections 47 through 47B, the source and full-provision hash
-generator regenerated all 895 reviewed records. The `LeanAuLaw` target built
-successfully in 38 jobs, and the axiom audit checked 9,908 public theorem
-declarations. The current Boolean inventory covers 856 predicates and 96,176
-assignments; 855 tables are kernel-checked in Lean over 63,408 rows, while the 15-input
+After adding NDIS Act sections 47 through 52, the source and full-provision hash
+generator regenerated all 921 reviewed records. The `LeanAuLaw` target built
+successfully in 38 jobs, and the axiom audit checked 10,203 public theorem
+declarations. The current Boolean inventory covers 882 predicates and 97,264
+assignments; 881 tables are kernel-checked in Lean over 64,496 rows, while the 15-input
 Migration Act section 46 table is exhaustively enumerated in Python. The audit
 found no `sorry`, `native_decide`, or unapproved project axiom dependencies.
 These checks establish properties of the encoded claims; they do not establish
@@ -1372,6 +1384,12 @@ axioms `propext`, `Quot.sound`, and `Classical.choice`; it found no `sorry`,
 46 truth-table counts remain Python results, while its listed precedence
 theorems are Lean-checked.
 
+The table below is a selected report listing of 516 predicates over 72,134
+assignments, not the full generated inventory. The complete current inventory
+contains 882 predicates over 97,264 assignments as summarized above; the
+generator emits the row, true-result, and false-result checks for every
+predicate.
+
 | Encoded predicate | Input assignments | True results | False results |
 | --- | ---: | ---: | ---: |
 | Governor-General Act section 4AA(1) scope | 8 | 3 | 5 |
@@ -1438,6 +1456,32 @@ theorems are Lean-checked.
 | NDIS Act section 47B(12) Ministerial instrument scope | 16 | 7 | 9 |
 | NDIS Act section 47B(12)(b) decision-determination categories | 16 | 15 | 1 |
 | NDIS Act section 47B(13) high-support class reference basis | 4 | 3 | 1 |
+| NDIS Act section 48A(1) significant support-needs change and causal routes | 64 | 5 | 59 |
+| NDIS Act section 48A(2) functional-capacity condition | 16 | 3 | 13 |
+| NDIS Act section 48A(3) personal/environmental alteration | 32 | 15 | 17 |
+| NDIS Act section 48(2) own-initiative or valid-request route | 64 | 45 | 19 |
+| NDIS Act section 48(2A) request form and required information | 32 | 25 | 7 |
+| NDIS Act section 48(3) request decision options within 90 days | 512 | 493 | 19 |
+| NDIS Act section 48(4) deemed decision not to reassess | 64 | 63 | 1 |
+| NDIS Act section 48(4A) written new-plan notice disapplies (3) | 4 | 3 | 1 |
+| NDIS Act section 48(4A) redirect to section 32 facilitation | 4 | 3 | 1 |
+| NDIS Act section 48(5)(a) Rules matters on own initiative | 8 | 7 | 1 |
+| NDIS Act section 48(5)(b) Rules matters on request decisions | 8 | 7 | 1 |
+| NDIS Act section 48(6) participant decision notification | 16 | 9 | 7 |
+| NDIS Act section 48(7) reassessment outcome routes | 32 | 21 | 11 |
+| NDIS Act section 48(8) completion period and section 50 regard | 32 | 22 | 10 |
+| NDIS Act section 49(1) reassessment before date and outcome | 32 | 21 | 11 |
+| NDIS Act section 49(2) start before Rules period | 8 | 7 | 1 |
+| NDIS Act section 49A plan-specified reassessment circumstances | 8 | 7 | 1 |
+| NDIS Act section 49B old-framework reassessment prohibition | 16 | 13 | 3 |
+| NDIS Act section 50(2)(a) reasonably necessary information request | 8 | 5 | 3 |
+| NDIS Act section 50(2)(b)(i) assessment and report request | 16 | 9 | 7 |
+| NDIS Act section 50(2)(b)(ii) qualified examination and report | 64 | 33 | 31 |
+| NDIS Act section 50(3) reasonable opportunity before early action | 4 | 3 | 1 |
+| NDIS Act section 51(1) change notification trigger | 32 | 27 | 5 |
+| NDIS Act section 51(2) manner and prompt notification | 8 | 5 | 3 |
+| NDIS Act section 52(1) CEO approval of notification manner | 2 | 1 | 1 |
+| NDIS Act section 52(2) written notice of approved manner | 2 | 1 | 1 |
 | NDIS Supports Rules section 5.1 exclusion predicate | 16 | 15 | 1 |
 | Corporations Act section 1041H scope | 32 | 1 | 31 |
 | Corporations Act section 530(a) liquidator authority | 8 | 1 | 7 |
@@ -2177,7 +2221,7 @@ The Western Australia source cache can be re-verified with
 `python3 tools/verify_western_australia_source.py`; source metadata, byte counts,
 and SHA-256 values are in `data/manifest_western_australia.json`. For a fully
 offline regeneration from already reviewed records, run
-`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 879
+`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 921
 records' stored full-provision digests without verifying current source bytes.
 To re-check source and provision hashes offline, set `LEAN_AU_LAW_SOURCE_DIR` to the local folder of
 hash-pinned documents and omit `--offline`; without that variable, the default
@@ -2186,7 +2230,7 @@ generator fetches from the Register. Then run
 the funding consistency theorem, the Family Law section 60I proof, generated
 scope proofs for sections 6-5, 6-10, 6-15, 8-1, 8-10, 25-10, and section
 530(a)-(b), NDIS screen
-compatibility checks, NDIS sections 47 and 47A witnesses, Migration Act
+compatibility checks, NDIS sections 47–52 witnesses, Migration Act
 sections 36, 36A, and 46-48 rules, the section 46-to-47 bridge, the Criminal
 Code sections 4.1, 5.1, and 5.2 rules,
 the Social Security Act sections 95, 96, 98, and 103 screens and the section

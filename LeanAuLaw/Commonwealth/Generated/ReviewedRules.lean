@@ -20901,6 +20901,633 @@ theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_dep
 theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_rejecting_assignment :
     ndis_act_section_47b_subsection_13_high_support_classification_basis true false = false := rfl
 
+/- Reviewed on 2026-12-16. Models subsection 48A(1): a significant change to ongoing support needs from an impairment meeting the disability or early-intervention requirements must result from one or both specified alteration types, and each applicable alteration must satisfy its own subsection (2) or (3) condition.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0. -/
+def ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes (participant_has_significant_change_to_ongoing_support_needs ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements change_results_from_functional_capacity_alteration change_results_from_personal_or_environmental_circumstances_alteration applicable_functional_capacity_condition_under_48a_2_is_satisfied applicable_personal_environmental_condition_under_48a_3_is_satisfied : Bool) : Bool :=
+  (participant_has_significant_change_to_ongoing_support_needs && ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements && (change_results_from_functional_capacity_alteration || change_results_from_personal_or_environmental_circumstances_alteration) && ((!change_results_from_functional_capacity_alteration) || applicable_functional_capacity_condition_under_48a_2_is_satisfied) && ((!change_results_from_personal_or_environmental_circumstances_alteration) || applicable_personal_environmental_condition_under_48a_3_is_satisfied))
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_satisfying_assignment :
+    ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false true = true := rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_participant_has_significant_change_to_ongoing_support_needs :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes false true false true false true = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true false false true false true = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_change_results_from_functional_capacity_alteration :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false false true false = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true true false true false = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_change_results_from_personal_or_environmental_circumstances_alteration :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false false false true = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_applicable_functional_capacity_condition_under_48a_2_is_satisfied :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true true false false false = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true true false true false = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_depends_on_applicable_personal_environmental_condition_under_48a_3_is_satisfied :
+    (ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false false = false) ∧
+      ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes true true false true false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_rejecting_assignment :
+    ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48A(2): the functional-capacity change is significant and ongoing, has either specified qualifying-impairment connection, and causes a substantial reduction in ability to perform daily activities.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0. -/
+def ndis_act_section_48a_subsection_2_functional_capacity_condition (functional_capacity_alteration_is_significant_and_ongoing alteration_directly_relates_to_change_in_existing_qualifying_impairment alteration_arises_from_new_or_acquired_qualifying_impairment participant_has_substantial_reduction_in_ability_to_perform_daily_activities : Bool) : Bool :=
+  (functional_capacity_alteration_is_significant_and_ongoing && (alteration_directly_relates_to_change_in_existing_qualifying_impairment || alteration_arises_from_new_or_acquired_qualifying_impairment) && participant_has_substantial_reduction_in_ability_to_perform_daily_activities)
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_satisfying_assignment :
+    ndis_act_section_48a_subsection_2_functional_capacity_condition true false true true = true := rfl
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_depends_on_functional_capacity_alteration_is_significant_and_ongoing :
+    (ndis_act_section_48a_subsection_2_functional_capacity_condition false false true true = false) ∧
+      ndis_act_section_48a_subsection_2_functional_capacity_condition true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_depends_on_alteration_directly_relates_to_change_in_existing_qualifying_impairment :
+    (ndis_act_section_48a_subsection_2_functional_capacity_condition true false false true = false) ∧
+      ndis_act_section_48a_subsection_2_functional_capacity_condition true true false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_depends_on_alteration_arises_from_new_or_acquired_qualifying_impairment :
+    (ndis_act_section_48a_subsection_2_functional_capacity_condition true false false true = false) ∧
+      ndis_act_section_48a_subsection_2_functional_capacity_condition true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_depends_on_participant_has_substantial_reduction_in_ability_to_perform_daily_activities :
+    (ndis_act_section_48a_subsection_2_functional_capacity_condition true false true false = false) ∧
+      ndis_act_section_48a_subsection_2_functional_capacity_condition true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_rejecting_assignment :
+    ndis_act_section_48a_subsection_2_functional_capacity_condition false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48A(3): the personal or environmental change is significant and ongoing and affects at least one of living, education, work, or informal-support arrangements.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0. -/
+def ndis_act_section_48a_subsection_3_personal_environmental_condition (personal_or_environmental_alteration_is_significant_and_ongoing living_arrangements_altered education_arrangements_altered work_arrangements_altered informal_support_network_altered : Bool) : Bool :=
+  (personal_or_environmental_alteration_is_significant_and_ongoing && (living_arrangements_altered || education_arrangements_altered || work_arrangements_altered || informal_support_network_altered))
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_satisfying_assignment :
+    ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false true = true := rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_depends_on_personal_or_environmental_alteration_is_significant_and_ongoing :
+    (ndis_act_section_48a_subsection_3_personal_environmental_condition false false false false true = false) ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_depends_on_living_arrangements_altered :
+    (ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false false = false) ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition true true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_depends_on_education_arrangements_altered :
+    (ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false false = false) ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition true false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_depends_on_work_arrangements_altered :
+    (ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false false = false) ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition true false false true false = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_depends_on_informal_support_network_altered :
+    (ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false false = false) ∧
+      ndis_act_section_48a_subsection_3_personal_environmental_condition true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_rejecting_assignment :
+    ndis_act_section_48a_subsection_3_personal_environmental_condition false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(2): the CEO may initiate reassessment; a request route is available only when section 48A is satisfied and the requester is the participant, plan nominee, or an authorized person for a child participant under section 74.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_2_initiative_or_valid_request_route (ceo_acts_on_own_initiative section_48a_conditions_are_satisfied requester_is_participant requester_is_plan_nominee participant_is_a_child requester_is_authorized_under_section_74_for_child : Bool) : Bool :=
+  (ceo_acts_on_own_initiative || (section_48a_conditions_are_satisfied && (requester_is_participant || requester_is_plan_nominee || (participant_is_a_child && requester_is_authorized_under_section_74_for_child))))
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_satisfying_assignment :
+    ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false true true = true := rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_ceo_acts_on_own_initiative :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false false false false false false = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_section_48a_conditions_are_satisfied :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false false false false true true = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_requester_is_participant :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false false false = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_requester_is_plan_nominee :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false false false = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_participant_is_a_child :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false false true = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_depends_on_requester_is_authorized_under_section_74_for_child :
+    (ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false true false = false) ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route false true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_rejecting_assignment :
+    ndis_act_section_48_subsection_2_initiative_or_valid_request_route false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(2A): any request uses the CEO-approved form if one exists and includes information or documents the CEO requires. The section 197 consequence is treated as a gate on the request-decision duty.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_2a_request_form_and_information (a_reassessment_request_is_made an_approved_request_form_exists request_uses_approved_form ceo_requires_information_or_documents_for_request request_includes_required_information_and_documents : Bool) : Bool :=
+  ((!a_reassessment_request_is_made) || (((!an_approved_request_form_exists) || request_uses_approved_form) && ((!ceo_requires_information_or_documents_for_request) || request_includes_required_information_and_documents)))
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_satisfying_assignment :
+    ndis_act_section_48_subsection_2a_request_form_and_information false false false false false = true := rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_depends_on_a_reassessment_request_is_made :
+    (ndis_act_section_48_subsection_2a_request_form_and_information false false false true false = true) ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information true false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_depends_on_an_approved_request_form_exists :
+    (ndis_act_section_48_subsection_2a_request_form_and_information true false false false false = true) ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information true true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_depends_on_request_uses_approved_form :
+    (ndis_act_section_48_subsection_2a_request_form_and_information true true false false false = false) ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information true true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_depends_on_ceo_requires_information_or_documents_for_request :
+    (ndis_act_section_48_subsection_2a_request_form_and_information true false false false false = true) ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information true false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_depends_on_request_includes_required_information_and_documents :
+    (ndis_act_section_48_subsection_2a_request_form_and_information true false false true false = false) ∧
+      ndis_act_section_48_subsection_2a_request_form_and_information true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_rejecting_assignment :
+    ndis_act_section_48_subsection_2a_request_form_and_information true false false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(3): a qualifying requester and section 48A condition, with subsection 48(2A) compliance, trigger one of three decisions within 90 days unless the written subsection 32B(2A) notice disapplies this subsection. The section 48 note about section 49B is represented as an explicit gate on the reassessment-decision branch.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_3_request_decision_options_within_90_days (request_is_made_under_section_48_2b section_48a_conditions_are_satisfied request_complies_with_section_48_2a written_new_framework_notice_under_32b_2a_given_before_90_days ceo_decides_within_90_days ceo_decides_plan_needs_variation_under_47a_1 ceo_decides_plan_needs_reassessment section_49b_prevents_decision_under_48_3b ceo_decides_not_to_conduct_reassessment : Bool) : Bool :=
+  ((!(request_is_made_under_section_48_2b && section_48a_conditions_are_satisfied && request_complies_with_section_48_2a && (!written_new_framework_notice_under_32b_2a_given_before_90_days))) || (ceo_decides_within_90_days && (ceo_decides_plan_needs_variation_under_47a_1 || (ceo_decides_plan_needs_reassessment && (!section_49b_prevents_decision_under_48_3b)) || ceo_decides_not_to_conduct_reassessment)))
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_satisfying_assignment :
+    ndis_act_section_48_subsection_3_request_decision_options_within_90_days false false false false false false false false false = true := rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_request_is_made_under_section_48_2b :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days false true true false false false false false false = true) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_section_48a_conditions_are_satisfied :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true false true false false false false false false = true) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_request_complies_with_section_48_2a :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true false false false false false false false = true) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_written_new_framework_notice_under_32b_2a_given_before_90_days :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false false = false) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_ceo_decides_within_90_days :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false true = false) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_ceo_decides_plan_needs_variation_under_47a_1 :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false false false false = false) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true true false false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_ceo_decides_plan_needs_reassessment :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false false false false = false) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_section_49b_prevents_decision_under_48_3b :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false true false false = true) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false true true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_depends_on_ceo_decides_not_to_conduct_reassessment :
+    (ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false false false false = false) ∧
+      ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false true false false false true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_rejecting_assignment :
+    ndis_act_section_48_subsection_3_request_decision_options_within_90_days true true true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(4): if the subsection 48(3) request route applies and the CEO makes none of its three decisions before the 90-day period ends, the CEO is taken to have decided not to conduct reassessment.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_4_default_decision_not_to_reassess (request_is_made_under_section_48_2b section_48a_conditions_are_satisfied request_complies_with_section_48_2a written_new_framework_notice_under_32b_2a_given_before_90_days ceo_makes_none_of_the_section_48_3_decisions_by_90_days ceo_is_taken_to_have_decided_not_to_conduct_reassessment : Bool) : Bool :=
+  ((!(request_is_made_under_section_48_2b && section_48a_conditions_are_satisfied && request_complies_with_section_48_2a && (!written_new_framework_notice_under_32b_2a_given_before_90_days) && ceo_makes_none_of_the_section_48_3_decisions_by_90_days)) || ceo_is_taken_to_have_decided_not_to_conduct_reassessment)
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_satisfying_assignment :
+    ndis_act_section_48_subsection_4_default_decision_not_to_reassess false false false false false false = true := rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_request_is_made_under_section_48_2b :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess false true true false true false = true) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_section_48a_conditions_are_satisfied :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess true false true false true false = true) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_request_complies_with_section_48_2a :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true false false true false = true) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_written_new_framework_notice_under_32b_2a_given_before_90_days :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true true true false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_ceo_makes_none_of_the_section_48_3_decisions_by_90_days :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false false false = true) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_depends_on_ceo_is_taken_to_have_decided_not_to_conduct_reassessment :
+    (ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false) ∧
+      ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_rejecting_assignment :
+    ndis_act_section_48_subsection_4_default_decision_not_to_reassess true true true false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(4A): a written notice under subsection 32B(2A) given before the 90-day period ends disapplies subsection 48(3).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 (written_new_framework_notice_under_32b_2a_given_before_90_days subsection_48_3_decision_duty_is_applied : Bool) : Bool :=
+  (!(written_new_framework_notice_under_32b_2a_given_before_90_days && subsection_48_3_decision_duty_is_applied))
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_satisfying_assignment :
+    ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 false false = true := rfl
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_depends_on_written_new_framework_notice_under_32b_2a_given_before_90_days :
+    (ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 false true = true) ∧
+      ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 true true = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_depends_on_subsection_48_3_decision_duty_is_applied :
+    (ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 true false = true) ∧
+      ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 true true = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_rejecting_assignment :
+    ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 true true = false := rfl
+
+/- Reviewed on 2026-12-16. Connects subsection 48(4A) note to the section 32(3)-(4) facilitation route for a new framework plan; the details of that separate route remain supplied as an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation (written_new_framework_notice_under_32b_2a_given_before_90_days ceo_facilitates_new_framework_plan_under_section_32_3_and_4 : Bool) : Bool :=
+  ((!written_new_framework_notice_under_32b_2a_given_before_90_days) || ceo_facilitates_new_framework_plan_under_section_32_3_and_4)
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_satisfying_assignment :
+    ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation false false = true := rfl
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_depends_on_written_new_framework_notice_under_32b_2a_given_before_90_days :
+    (ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation false false = true) ∧
+      ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_depends_on_ceo_facilitates_new_framework_plan_under_section_32_3_and_4 :
+    (ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation true false = false) ∧
+      ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_rejecting_assignment :
+    ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(5)(a): if the Rules specify matters for the own-initiative decision, the CEO must have regard to them.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative (rules_specify_matters_for_section_48_5a ceo_is_deciding_whether_to_reassess_on_own_initiative ceo_had_regard_to_the_specified_matters : Bool) : Bool :=
+  ((!(rules_specify_matters_for_section_48_5a && ceo_is_deciding_whether_to_reassess_on_own_initiative)) || ceo_had_regard_to_the_specified_matters)
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_satisfying_assignment :
+    ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative false false false = true := rfl
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_depends_on_rules_specify_matters_for_section_48_5a :
+    (ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative false true false = true) ∧
+      ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_depends_on_ceo_is_deciding_whether_to_reassess_on_own_initiative :
+    (ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true false false = true) ∧
+      ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_depends_on_ceo_had_regard_to_the_specified_matters :
+    (ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true true false = false) ∧
+      ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_rejecting_assignment :
+    ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(5)(b): if the Rules specify matters for a subsection 48(3)(a), (b), or (c) decision, the CEO must have regard to them.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_5b_rules_matters_on_request_decision (rules_specify_matters_for_section_48_5b ceo_is_making_a_section_48_3a_b_or_c_decision ceo_had_regard_to_the_specified_matters : Bool) : Bool :=
+  ((!(rules_specify_matters_for_section_48_5b && ceo_is_making_a_section_48_3a_b_or_c_decision)) || ceo_had_regard_to_the_specified_matters)
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_satisfying_assignment :
+    ndis_act_section_48_subsection_5b_rules_matters_on_request_decision false false false = true := rfl
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_depends_on_rules_specify_matters_for_section_48_5b :
+    (ndis_act_section_48_subsection_5b_rules_matters_on_request_decision false true false = true) ∧
+      ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_depends_on_ceo_is_making_a_section_48_3a_b_or_c_decision :
+    (ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true false false = true) ∧
+      ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_depends_on_ceo_had_regard_to_the_specified_matters :
+    (ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true true false = false) ∧
+      ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_rejecting_assignment :
+    ndis_act_section_48_subsection_5b_rules_matters_on_request_decision true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(6): the participant must be notified of an own-initiative reassessment decision and subsection 48(3)(a) or (b) decisions. Paragraph (3)(c) is omitted because subsection 100(1) supplies its notification rule.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_6_required_notifications (ceo_decides_on_own_initiative_to_conduct_reassessment ceo_decides_plan_needs_variation_under_48_3a ceo_decides_plan_needs_reassessment_under_48_3b ceo_notifies_participant_of_decision : Bool) : Bool :=
+  ((!(ceo_decides_on_own_initiative_to_conduct_reassessment || ceo_decides_plan_needs_variation_under_48_3a || ceo_decides_plan_needs_reassessment_under_48_3b)) || ceo_notifies_participant_of_decision)
+theorem ndis_act_section_48_subsection_6_required_notifications_satisfying_assignment :
+    ndis_act_section_48_subsection_6_required_notifications false false false false = true := rfl
+theorem ndis_act_section_48_subsection_6_required_notifications_depends_on_ceo_decides_on_own_initiative_to_conduct_reassessment :
+    (ndis_act_section_48_subsection_6_required_notifications false false false false = true) ∧
+      ndis_act_section_48_subsection_6_required_notifications true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_6_required_notifications_depends_on_ceo_decides_plan_needs_variation_under_48_3a :
+    (ndis_act_section_48_subsection_6_required_notifications false false false false = true) ∧
+      ndis_act_section_48_subsection_6_required_notifications false true false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_6_required_notifications_depends_on_ceo_decides_plan_needs_reassessment_under_48_3b :
+    (ndis_act_section_48_subsection_6_required_notifications false false false false = true) ∧
+      ndis_act_section_48_subsection_6_required_notifications false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_6_required_notifications_depends_on_ceo_notifies_participant_of_decision :
+    (ndis_act_section_48_subsection_6_required_notifications false false true false = false) ∧
+      ndis_act_section_48_subsection_6_required_notifications false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_6_required_notifications_rejecting_assignment :
+    ndis_act_section_48_subsection_6_required_notifications false false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(7): after conducting a reassessment, the CEO must complete it and either vary the plan as a result or prepare a new plan with the participant and approve its supports statement under subsection 32D(2) or 33(2).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_7_reassessment_outcome_routes (ceo_conducts_reassessment_under_section_48_1 ceo_completes_reassessment ceo_varies_plan_as_result_under_47a_1 ceo_prepares_new_plan_with_participant_under_division_2 ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2 : Bool) : Bool :=
+  ((!ceo_conducts_reassessment_under_section_48_1) || (ceo_completes_reassessment && (ceo_varies_plan_as_result_under_47a_1 || (ceo_prepares_new_plan_with_participant_under_division_2 && ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2))))
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_satisfying_assignment :
+    ndis_act_section_48_subsection_7_reassessment_outcome_routes false false false false false = true := rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_depends_on_ceo_conducts_reassessment_under_section_48_1 :
+    (ndis_act_section_48_subsection_7_reassessment_outcome_routes false false false false false = true) ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_depends_on_ceo_completes_reassessment :
+    (ndis_act_section_48_subsection_7_reassessment_outcome_routes true false false true true = false) ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_depends_on_ceo_varies_plan_as_result_under_47a_1 :
+    (ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false false false = false) ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes true true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_depends_on_ceo_prepares_new_plan_with_participant_under_division_2 :
+    (ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false false true = false) ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_depends_on_ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2 :
+    (ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false true false = false) ∧
+      ndis_act_section_48_subsection_7_reassessment_outcome_routes true true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_rejecting_assignment :
+    ndis_act_section_48_subsection_7_reassessment_outcome_routes true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 48(8): a Rules-prescribed period controls if present; otherwise the CEO must complete the subsection (7) work as soon as reasonably practicable, having regard to section 50. The actual prescribed period and calendar arithmetic are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e. -/
+def ndis_act_section_48_subsection_8_completion_period_and_section_50_regard (ceo_conducts_reassessment_under_section_48_1 rules_prescribe_a_reassessment_completion_period subsection_48_7_things_are_done_within_rules_period subsection_48_7_things_are_done_as_soon_as_reasonably_practicable ceo_has_regard_to_section_50_when_assessing_reasonable_practicability : Bool) : Bool :=
+  ((!ceo_conducts_reassessment_under_section_48_1) || (((!rules_prescribe_a_reassessment_completion_period) || subsection_48_7_things_are_done_within_rules_period) && ((!(!rules_prescribe_a_reassessment_completion_period)) || (subsection_48_7_things_are_done_as_soon_as_reasonably_practicable && ceo_has_regard_to_section_50_when_assessing_reasonable_practicability))))
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_satisfying_assignment :
+    ndis_act_section_48_subsection_8_completion_period_and_section_50_regard false false false false false = true := rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_depends_on_ceo_conducts_reassessment_under_section_48_1 :
+    (ndis_act_section_48_subsection_8_completion_period_and_section_50_regard false false false false false = true) ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_depends_on_rules_prescribe_a_reassessment_completion_period :
+    (ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false true true = true) ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true true false true true = false := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_depends_on_subsection_48_7_things_are_done_within_rules_period :
+    (ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true true false false false = false) ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_depends_on_subsection_48_7_things_are_done_as_soon_as_reasonably_practicable :
+    (ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false false true = false) ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_depends_on_ceo_has_regard_to_section_50_when_assessing_reasonable_practicability :
+    (ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false true false = false) ∧
+      ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_rejecting_assignment :
+    ndis_act_section_48_subsection_8_completion_period_and_section_50_regard true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 49(1), subject to section 49B: where no prohibition applies, complete reassessment before the plan date and either vary the plan as a result or prepare a new plan with the participant and approve its supports statement.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49 Reassessment of participant’s plan before plan’s reassessment date.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 949e0e635f645f0ce1a4b583a362fcf8a88df1932f87067efb75ec1eaf2c11f4. -/
+def ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome (section_49b_reassessment_prohibition_applies reassessment_and_required_outcome_are_completed_before_reassessment_date ceo_varies_plan_as_result_of_reassessment ceo_prepares_new_plan_with_participant_under_division_2 ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2 : Bool) : Bool :=
+  (section_49b_reassessment_prohibition_applies || (reassessment_and_required_outcome_are_completed_before_reassessment_date && (ceo_varies_plan_as_result_of_reassessment || (ceo_prepares_new_plan_with_participant_under_division_2 && ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2))))
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_satisfying_assignment :
+    ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false true true = true := rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_depends_on_section_49b_reassessment_prohibition_applies :
+    (ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false false false false false = false) ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome true false false false false = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_depends_on_reassessment_and_required_outcome_are_completed_before_reassessment_date :
+    (ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false false false true true = false) ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_depends_on_ceo_varies_plan_as_result_of_reassessment :
+    (ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false false false = false) ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true true false false = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_depends_on_ceo_prepares_new_plan_with_participant_under_division_2 :
+    (ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false false true = false) ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_depends_on_ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2 :
+    (ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false true false = false) ∧
+      ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false true false true true = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_rejecting_assignment :
+    ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 49(2), subject to section 49B: if the Rules prescribe a pre-date period for starting reassessment, the CEO must start before that period; if there is no such period, this particular timing requirement does not apply.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49 Reassessment of participant’s plan before plan’s reassessment date.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 949e0e635f645f0ce1a4b583a362fcf8a88df1932f87067efb75ec1eaf2c11f4. -/
+def ndis_act_section_49_subsection_2_start_before_rules_period (section_49b_reassessment_prohibition_applies rules_prescribe_period_before_reassessment_date_to_start ceo_starts_reassessment_before_rules_period : Bool) : Bool :=
+  (section_49b_reassessment_prohibition_applies || ((!rules_prescribe_period_before_reassessment_date_to_start) || ceo_starts_reassessment_before_rules_period))
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_satisfying_assignment :
+    ndis_act_section_49_subsection_2_start_before_rules_period false false false = true := rfl
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_depends_on_section_49b_reassessment_prohibition_applies :
+    (ndis_act_section_49_subsection_2_start_before_rules_period false true false = false) ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period true true false = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_depends_on_rules_prescribe_period_before_reassessment_date_to_start :
+    (ndis_act_section_49_subsection_2_start_before_rules_period false false false = true) ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period false true false = false := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_depends_on_ceo_starts_reassessment_before_rules_period :
+    (ndis_act_section_49_subsection_2_start_before_rules_period false true false = false) ∧
+      ndis_act_section_49_subsection_2_start_before_rules_period false true true = true := by constructor <;> rfl
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_rejecting_assignment :
+    ndis_act_section_49_subsection_2_start_before_rules_period false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 49A, subject to section 49B: circumstances specified in the plan require the CEO to conduct reassessment unless the section 49B prohibition applies.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49A Reassessment of participant’s plan in circumstances specified in plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 0fc6c93581db4f98c2ff82e94b8ccee8f83f9a3d30cd49f301c45f71514637a4. -/
+def ndis_act_section_49a_plan_circumstances_require_reassessment (circumstances_for_reassessment_are_specified_in_plan section_49b_reassessment_prohibition_applies ceo_conducts_reassessment : Bool) : Bool :=
+  ((!(circumstances_for_reassessment_are_specified_in_plan && (!section_49b_reassessment_prohibition_applies))) || ceo_conducts_reassessment)
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_satisfying_assignment :
+    ndis_act_section_49a_plan_circumstances_require_reassessment false false false = true := rfl
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_depends_on_circumstances_for_reassessment_are_specified_in_plan :
+    (ndis_act_section_49a_plan_circumstances_require_reassessment false false false = true) ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment true false false = false := by constructor <;> rfl
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_depends_on_section_49b_reassessment_prohibition_applies :
+    (ndis_act_section_49a_plan_circumstances_require_reassessment true false false = false) ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment true true false = true := by constructor <;> rfl
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_depends_on_ceo_conducts_reassessment :
+    (ndis_act_section_49a_plan_circumstances_require_reassessment true false false = false) ∧
+      ndis_act_section_49a_plan_circumstances_require_reassessment true false true = true := by constructor <;> rfl
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_rejecting_assignment :
+    ndis_act_section_49a_plan_circumstances_require_reassessment true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models section 49B: despite sections 48 to 49A, an old framework plan must not be reassessed after the participant has received a notice under subsection 32B(2) or (2A).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49B No reassessment of old framework plan if participant to have new framework plans.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 53de8f5a4da119faf9283b2fec6e6360e1b7314aa1c73bf82a29c4137ed64e01. -/
+def ndis_act_section_49b_old_framework_reassessment_prohibition (plan_is_old_framework_plan participant_received_notice_under_32b_2 participant_received_notice_under_32b_2a ceo_conducts_reassessment_of_that_plan : Bool) : Bool :=
+  ((!(plan_is_old_framework_plan && (participant_received_notice_under_32b_2 || participant_received_notice_under_32b_2a))) || (!ceo_conducts_reassessment_of_that_plan))
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_satisfying_assignment :
+    ndis_act_section_49b_old_framework_reassessment_prohibition false false false false = true := rfl
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_depends_on_plan_is_old_framework_plan :
+    (ndis_act_section_49b_old_framework_reassessment_prohibition false false true true = true) ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition true false true true = false := by constructor <;> rfl
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_depends_on_participant_received_notice_under_32b_2 :
+    (ndis_act_section_49b_old_framework_reassessment_prohibition true false false true = true) ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition true true false true = false := by constructor <;> rfl
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_depends_on_participant_received_notice_under_32b_2a :
+    (ndis_act_section_49b_old_framework_reassessment_prohibition true false false true = true) ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition true false true true = false := by constructor <;> rfl
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_depends_on_ceo_conducts_reassessment_of_that_plan :
+    (ndis_act_section_49b_old_framework_reassessment_prohibition true false true false = true) ∧
+      ndis_act_section_49b_old_framework_reassessment_prohibition true false true true = false := by constructor <;> rfl
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_rejecting_assignment :
+    ndis_act_section_49b_old_framework_reassessment_prohibition true false true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 50(2)(a): an information request to the participant or another person must be for varying or reassessing the participant’s plan and reasonably necessary for that purpose.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635. -/
+def ndis_act_section_50_subsection_2a_reasonably_necessary_information_request (ceo_requests_information_from_participant_or_another_person request_is_for_varying_or_reassessing_participant_plan information_is_reasonably_necessary_for_that_purpose : Bool) : Bool :=
+  ((!ceo_requests_information_from_participant_or_another_person) || (request_is_for_varying_or_reassessing_participant_plan && information_is_reasonably_necessary_for_that_purpose))
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_satisfying_assignment :
+    ndis_act_section_50_subsection_2a_reasonably_necessary_information_request false false false = true := rfl
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_depends_on_ceo_requests_information_from_participant_or_another_person :
+    (ndis_act_section_50_subsection_2a_reasonably_necessary_information_request false false false = true) ∧
+      ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true false false = false := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_depends_on_request_is_for_varying_or_reassessing_participant_plan :
+    (ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true false true = false) ∧
+      ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_depends_on_information_is_reasonably_necessary_for_that_purpose :
+    (ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true true false = false) ∧
+      ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_rejecting_assignment :
+    ndis_act_section_50_subsection_2a_reasonably_necessary_information_request true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 50(2)(b)(i): the CEO may request the participant to undergo an assessment and provide the assessor’s report in the approved form for plan variation or reassessment.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635. -/
+def ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope (ceo_requests_participant_assessment_under_50_2b_i request_is_for_varying_or_reassessing_participant_plan request_is_to_participant request_covers_undergoing_assessment_and_providing_approved_form_report : Bool) : Bool :=
+  ((!ceo_requests_participant_assessment_under_50_2b_i) || (request_is_for_varying_or_reassessing_participant_plan && request_is_to_participant && request_covers_undergoing_assessment_and_providing_approved_form_report))
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_satisfying_assignment :
+    ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope false false false false = true := rfl
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_depends_on_ceo_requests_participant_assessment_under_50_2b_i :
+    (ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope false false false false = true) ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true false false false = false := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_depends_on_request_is_for_varying_or_reassessing_participant_plan :
+    (ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true false true true = false) ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_depends_on_request_is_to_participant :
+    (ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true true false true = false) ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_depends_on_request_covers_undergoing_assessment_and_providing_approved_form_report :
+    (ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true true true false = false) ∧
+      ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_rejecting_assignment :
+    ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 50(2)(b)(ii): the CEO may request the participant to undergo a specified kind of examination by an appropriately qualified person and provide that person’s report in the approved form. The Act permits the examination to occur with or without a specified place.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635. -/
+def ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope (ceo_requests_participant_examination_under_50_2b_ii request_is_for_varying_or_reassessing_participant_plan request_is_to_participant examination_is_medical_psychiatric_psychological_or_other examination_is_conducted_by_appropriately_qualified_person request_covers_providing_approved_form_report : Bool) : Bool :=
+  ((!ceo_requests_participant_examination_under_50_2b_ii) || (request_is_for_varying_or_reassessing_participant_plan && request_is_to_participant && examination_is_medical_psychiatric_psychological_or_other && examination_is_conducted_by_appropriately_qualified_person && request_covers_providing_approved_form_report))
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_satisfying_assignment :
+    ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope false false false false false false = true := rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_ceo_requests_participant_examination_under_50_2b_ii :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope false false false false false false = true) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_request_is_for_varying_or_reassessing_participant_plan :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true false true true true true = false) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_request_is_to_participant :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true false true true true = false) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_examination_is_medical_psychiatric_psychological_or_other :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true false true true = false) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_examination_is_conducted_by_appropriately_qualified_person :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true false true = false) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_depends_on_request_covers_providing_approved_form_report :
+    (ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true false = false) ∧
+      ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_rejecting_assignment :
+    ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 50(3): the CEO may act before all requested material arrives, but must give the participant a reasonable opportunity to provide it.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635. -/
+def ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity (ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive ceo_gives_participant_reasonable_opportunity_to_provide_them : Bool) : Bool :=
+  ((!ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive) || ceo_gives_participant_reasonable_opportunity_to_provide_them)
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_satisfying_assignment :
+    ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity false false = true := rfl
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_depends_on_ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive :
+    (ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity false false = true) ∧
+      ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity true false = false := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_depends_on_ceo_gives_participant_reasonable_opportunity_to_provide_them :
+    (ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity true false = false) ∧
+      ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity true true = true := by constructor <;> rfl
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_rejecting_assignment :
+    ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 51(1): a participant or prospective participant must notify the CEO of an event or change that affects or might affect the access request, participant status or plan, or upon becoming aware that such an event or change is likely.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 51 Requirement to notify change of circumstances.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 0b2113959497911763eedbf82d2ceead42171ab70680925f9902c3ee1edaf25a. -/
+def ndis_act_section_51_subsection_1_change_notification_trigger (person_is_participant_or_prospective_participant event_or_change_has_happened event_or_change_affects_or_might_affect_access_status_or_plan person_becomes_aware_of_likely_event_or_change_with_that_effect person_notifies_ceo : Bool) : Bool :=
+  ((!(person_is_participant_or_prospective_participant && ((event_or_change_has_happened && event_or_change_affects_or_might_affect_access_status_or_plan) || person_becomes_aware_of_likely_event_or_change_with_that_effect))) || person_notifies_ceo)
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_satisfying_assignment :
+    ndis_act_section_51_subsection_1_change_notification_trigger false false false false false = true := rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_depends_on_person_is_participant_or_prospective_participant :
+    (ndis_act_section_51_subsection_1_change_notification_trigger false false false true false = true) ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger true false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_depends_on_event_or_change_has_happened :
+    (ndis_act_section_51_subsection_1_change_notification_trigger true false true false false = true) ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger true true true false false = false := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_depends_on_event_or_change_affects_or_might_affect_access_status_or_plan :
+    (ndis_act_section_51_subsection_1_change_notification_trigger true true false false false = true) ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger true true true false false = false := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_depends_on_person_becomes_aware_of_likely_event_or_change_with_that_effect :
+    (ndis_act_section_51_subsection_1_change_notification_trigger true false false false false = true) ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger true false false true false = false := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_depends_on_person_notifies_ceo :
+    (ndis_act_section_51_subsection_1_change_notification_trigger true false false true false = false) ∧
+      ndis_act_section_51_subsection_1_change_notification_trigger true false false true true = true := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_rejecting_assignment :
+    ndis_act_section_51_subsection_1_change_notification_trigger true false false true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 51(2): notification must use the manner set out in the CEO’s written subsection 52 notice and occur as soon as reasonably practicable after awareness that the event or change happened or is likely.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 51 Requirement to notify change of circumstances.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 0b2113959497911763eedbf82d2ceead42171ab70680925f9902c3ee1edaf25a. -/
+def ndis_act_section_51_subsection_2_manner_and_prompt_notification (person_has_notification_duty_under_section_51_1 person_notifies_in_manner_in_ceo_written_notice_under_52 person_notifies_as_soon_as_reasonably_practicable_after_awareness : Bool) : Bool :=
+  ((!person_has_notification_duty_under_section_51_1) || (person_notifies_in_manner_in_ceo_written_notice_under_52 && person_notifies_as_soon_as_reasonably_practicable_after_awareness))
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_satisfying_assignment :
+    ndis_act_section_51_subsection_2_manner_and_prompt_notification false false false = true := rfl
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_depends_on_person_has_notification_duty_under_section_51_1 :
+    (ndis_act_section_51_subsection_2_manner_and_prompt_notification false false false = true) ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification true false false = false := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_depends_on_person_notifies_in_manner_in_ceo_written_notice_under_52 :
+    (ndis_act_section_51_subsection_2_manner_and_prompt_notification true false true = false) ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification true true true = true := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_depends_on_person_notifies_as_soon_as_reasonably_practicable_after_awareness :
+    (ndis_act_section_51_subsection_2_manner_and_prompt_notification true true false = false) ∧
+      ndis_act_section_51_subsection_2_manner_and_prompt_notification true true true = true := by constructor <;> rfl
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_rejecting_assignment :
+    ndis_act_section_51_subsection_2_manner_and_prompt_notification true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 52(1): the CEO must approve the manner that participants and prospective participants are to use for section 51 notifications.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 52 Requirements relating to notices.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c1716f1c83298cfd0dbe32fedaaa4d64a64aca24f28caa79eecc4375ffa8c1d0. -/
+def ndis_act_section_52_subsection_1_approve_notification_manner (ceo_approves_manner_for_section_51_notifications : Bool) : Bool :=
+  ceo_approves_manner_for_section_51_notifications
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_satisfying_assignment :
+    ndis_act_section_52_subsection_1_approve_notification_manner true = true := rfl
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_depends_on_ceo_approves_manner_for_section_51_notifications :
+    (ndis_act_section_52_subsection_1_approve_notification_manner false = false) ∧
+      ndis_act_section_52_subsection_1_approve_notification_manner true = true := by constructor <;> rfl
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_rejecting_assignment :
+    ndis_act_section_52_subsection_1_approve_notification_manner false = false := rfl
+
+/- Reviewed on 2026-12-16. Models subsection 52(2): the CEO must notify the participant or prospective participant of the approved manner by written notice.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 52 Requirements relating to notices.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: c1716f1c83298cfd0dbe32fedaaa4d64a64aca24f28caa79eecc4375ffa8c1d0. -/
+def ndis_act_section_52_subsection_2_written_notice_of_approved_manner (ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner : Bool) : Bool :=
+  ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_satisfying_assignment :
+    ndis_act_section_52_subsection_2_written_notice_of_approved_manner true = true := rfl
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_depends_on_ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner :
+    (ndis_act_section_52_subsection_2_written_notice_of_approved_manner false = false) ∧
+      ndis_act_section_52_subsection_2_written_notice_of_approved_manner true = true := by constructor <;> rfl
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_rejecting_assignment :
+    ndis_act_section_52_subsection_2_written_notice_of_approved_manner false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -31168,6 +31795,318 @@ theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_inp
 theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table_true_count : booleanTrueCount ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table = 3 := by decide
 theorem ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table_false_count : booleanFalseCount ndis_act_section_47b_subsection_13_high_support_classification_basis_truth_table = 1 := by decide
+
+def ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [participant_has_significant_change_to_ongoing_support_needs, ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements, change_results_from_functional_capacity_alteration, change_results_from_personal_or_environmental_circumstances_alteration, applicable_functional_capacity_condition_under_48a_2_is_satisfied, applicable_personal_environmental_condition_under_48a_3_is_satisfied] =>
+        ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes participant_has_significant_change_to_ongoing_support_needs ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements change_results_from_functional_capacity_alteration change_results_from_personal_or_environmental_circumstances_alteration applicable_functional_capacity_condition_under_48a_2_is_satisfied applicable_personal_environmental_condition_under_48a_3_is_satisfied
+    | _ => false)
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table_row_count : ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table.length = 64 := by simp [ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table_true_count : booleanTrueCount ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table = 5 := by decide
+theorem ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table_false_count : booleanFalseCount ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes_truth_table = 59 := by decide
+
+def ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [functional_capacity_alteration_is_significant_and_ongoing, alteration_directly_relates_to_change_in_existing_qualifying_impairment, alteration_arises_from_new_or_acquired_qualifying_impairment, participant_has_substantial_reduction_in_ability_to_perform_daily_activities] =>
+        ndis_act_section_48a_subsection_2_functional_capacity_condition functional_capacity_alteration_is_significant_and_ongoing alteration_directly_relates_to_change_in_existing_qualifying_impairment alteration_arises_from_new_or_acquired_qualifying_impairment participant_has_substantial_reduction_in_ability_to_perform_daily_activities
+    | _ => false)
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table_row_count : ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table.length = 16 := by simp [ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table_true_count : booleanTrueCount ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table = 3 := by decide
+theorem ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table_false_count : booleanFalseCount ndis_act_section_48a_subsection_2_functional_capacity_condition_truth_table = 13 := by decide
+
+def ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [personal_or_environmental_alteration_is_significant_and_ongoing, living_arrangements_altered, education_arrangements_altered, work_arrangements_altered, informal_support_network_altered] =>
+        ndis_act_section_48a_subsection_3_personal_environmental_condition personal_or_environmental_alteration_is_significant_and_ongoing living_arrangements_altered education_arrangements_altered work_arrangements_altered informal_support_network_altered
+    | _ => false)
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table_row_count : ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table.length = 32 := by simp [ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table_true_count : booleanTrueCount ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table = 15 := by decide
+theorem ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table_false_count : booleanFalseCount ndis_act_section_48a_subsection_3_personal_environmental_condition_truth_table = 17 := by decide
+
+def ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [ceo_acts_on_own_initiative, section_48a_conditions_are_satisfied, requester_is_participant, requester_is_plan_nominee, participant_is_a_child, requester_is_authorized_under_section_74_for_child] =>
+        ndis_act_section_48_subsection_2_initiative_or_valid_request_route ceo_acts_on_own_initiative section_48a_conditions_are_satisfied requester_is_participant requester_is_plan_nominee participant_is_a_child requester_is_authorized_under_section_74_for_child
+    | _ => false)
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table_row_count : ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table.length = 64 := by simp [ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table = 45 := by decide
+theorem ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_2_initiative_or_valid_request_route_truth_table = 19 := by decide
+
+def ndis_act_section_48_subsection_2a_request_form_and_information_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [a_reassessment_request_is_made, an_approved_request_form_exists, request_uses_approved_form, ceo_requires_information_or_documents_for_request, request_includes_required_information_and_documents] =>
+        ndis_act_section_48_subsection_2a_request_form_and_information a_reassessment_request_is_made an_approved_request_form_exists request_uses_approved_form ceo_requires_information_or_documents_for_request request_includes_required_information_and_documents
+    | _ => false)
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_truth_table_row_count : ndis_act_section_48_subsection_2a_request_form_and_information_truth_table.length = 32 := by simp [ndis_act_section_48_subsection_2a_request_form_and_information_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_2a_request_form_and_information_truth_table = 25 := by decide
+theorem ndis_act_section_48_subsection_2a_request_form_and_information_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_2a_request_form_and_information_truth_table = 7 := by decide
+
+def ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [request_is_made_under_section_48_2b, section_48a_conditions_are_satisfied, request_complies_with_section_48_2a, written_new_framework_notice_under_32b_2a_given_before_90_days, ceo_decides_within_90_days, ceo_decides_plan_needs_variation_under_47a_1, ceo_decides_plan_needs_reassessment, section_49b_prevents_decision_under_48_3b, ceo_decides_not_to_conduct_reassessment] =>
+        ndis_act_section_48_subsection_3_request_decision_options_within_90_days request_is_made_under_section_48_2b section_48a_conditions_are_satisfied request_complies_with_section_48_2a written_new_framework_notice_under_32b_2a_given_before_90_days ceo_decides_within_90_days ceo_decides_plan_needs_variation_under_47a_1 ceo_decides_plan_needs_reassessment section_49b_prevents_decision_under_48_3b ceo_decides_not_to_conduct_reassessment
+    | _ => false)
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table_row_count : ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table.length = 512 := by simp [ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table = 493 := by decide
+theorem ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_3_request_decision_options_within_90_days_truth_table = 19 := by decide
+
+def ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [request_is_made_under_section_48_2b, section_48a_conditions_are_satisfied, request_complies_with_section_48_2a, written_new_framework_notice_under_32b_2a_given_before_90_days, ceo_makes_none_of_the_section_48_3_decisions_by_90_days, ceo_is_taken_to_have_decided_not_to_conduct_reassessment] =>
+        ndis_act_section_48_subsection_4_default_decision_not_to_reassess request_is_made_under_section_48_2b section_48a_conditions_are_satisfied request_complies_with_section_48_2a written_new_framework_notice_under_32b_2a_given_before_90_days ceo_makes_none_of_the_section_48_3_decisions_by_90_days ceo_is_taken_to_have_decided_not_to_conduct_reassessment
+    | _ => false)
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table_row_count : ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table.length = 64 := by simp [ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table = 63 := by decide
+theorem ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_4_default_decision_not_to_reassess_truth_table = 1 := by decide
+
+def ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written_new_framework_notice_under_32b_2a_given_before_90_days, subsection_48_3_decision_duty_is_applied] =>
+        ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3 written_new_framework_notice_under_32b_2a_given_before_90_days subsection_48_3_decision_duty_is_applied
+    | _ => false)
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table_row_count : ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table.length = 4 := by simp [ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table = 3 := by decide
+theorem ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3_truth_table = 1 := by decide
+
+def ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written_new_framework_notice_under_32b_2a_given_before_90_days, ceo_facilitates_new_framework_plan_under_section_32_3_and_4] =>
+        ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation written_new_framework_notice_under_32b_2a_given_before_90_days ceo_facilitates_new_framework_plan_under_section_32_3_and_4
+    | _ => false)
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table_row_count : ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table.length = 4 := by simp [ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table = 3 := by decide
+theorem ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation_truth_table = 1 := by decide
+
+def ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rules_specify_matters_for_section_48_5a, ceo_is_deciding_whether_to_reassess_on_own_initiative, ceo_had_regard_to_the_specified_matters] =>
+        ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative rules_specify_matters_for_section_48_5a ceo_is_deciding_whether_to_reassess_on_own_initiative ceo_had_regard_to_the_specified_matters
+    | _ => false)
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table_row_count : ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table.length = 8 := by simp [ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table = 7 := by decide
+theorem ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative_truth_table = 1 := by decide
+
+def ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rules_specify_matters_for_section_48_5b, ceo_is_making_a_section_48_3a_b_or_c_decision, ceo_had_regard_to_the_specified_matters] =>
+        ndis_act_section_48_subsection_5b_rules_matters_on_request_decision rules_specify_matters_for_section_48_5b ceo_is_making_a_section_48_3a_b_or_c_decision ceo_had_regard_to_the_specified_matters
+    | _ => false)
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table_row_count : ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table.length = 8 := by simp [ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table = 7 := by decide
+theorem ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_5b_rules_matters_on_request_decision_truth_table = 1 := by decide
+
+def ndis_act_section_48_subsection_6_required_notifications_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_decides_on_own_initiative_to_conduct_reassessment, ceo_decides_plan_needs_variation_under_48_3a, ceo_decides_plan_needs_reassessment_under_48_3b, ceo_notifies_participant_of_decision] =>
+        ndis_act_section_48_subsection_6_required_notifications ceo_decides_on_own_initiative_to_conduct_reassessment ceo_decides_plan_needs_variation_under_48_3a ceo_decides_plan_needs_reassessment_under_48_3b ceo_notifies_participant_of_decision
+    | _ => false)
+theorem ndis_act_section_48_subsection_6_required_notifications_truth_table_row_count : ndis_act_section_48_subsection_6_required_notifications_truth_table.length = 16 := by simp [ndis_act_section_48_subsection_6_required_notifications_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_6_required_notifications_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_48_subsection_6_required_notifications_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_48_subsection_6_required_notifications_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_6_required_notifications_truth_table = 9 := by decide
+theorem ndis_act_section_48_subsection_6_required_notifications_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_6_required_notifications_truth_table = 7 := by decide
+
+def ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ceo_conducts_reassessment_under_section_48_1, ceo_completes_reassessment, ceo_varies_plan_as_result_under_47a_1, ceo_prepares_new_plan_with_participant_under_division_2, ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2] =>
+        ndis_act_section_48_subsection_7_reassessment_outcome_routes ceo_conducts_reassessment_under_section_48_1 ceo_completes_reassessment ceo_varies_plan_as_result_under_47a_1 ceo_prepares_new_plan_with_participant_under_division_2 ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2
+    | _ => false)
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table_row_count : ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table.length = 32 := by simp [ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table = 21 := by decide
+theorem ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_7_reassessment_outcome_routes_truth_table = 11 := by decide
+
+def ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ceo_conducts_reassessment_under_section_48_1, rules_prescribe_a_reassessment_completion_period, subsection_48_7_things_are_done_within_rules_period, subsection_48_7_things_are_done_as_soon_as_reasonably_practicable, ceo_has_regard_to_section_50_when_assessing_reasonable_practicability] =>
+        ndis_act_section_48_subsection_8_completion_period_and_section_50_regard ceo_conducts_reassessment_under_section_48_1 rules_prescribe_a_reassessment_completion_period subsection_48_7_things_are_done_within_rules_period subsection_48_7_things_are_done_as_soon_as_reasonably_practicable ceo_has_regard_to_section_50_when_assessing_reasonable_practicability
+    | _ => false)
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table_row_count : ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table.length = 32 := by simp [ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table, booleanAssignments_length]
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table_true_count : booleanTrueCount ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table = 22 := by decide
+theorem ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table_false_count : booleanFalseCount ndis_act_section_48_subsection_8_completion_period_and_section_50_regard_truth_table = 10 := by decide
+
+def ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [section_49b_reassessment_prohibition_applies, reassessment_and_required_outcome_are_completed_before_reassessment_date, ceo_varies_plan_as_result_of_reassessment, ceo_prepares_new_plan_with_participant_under_division_2, ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2] =>
+        ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome section_49b_reassessment_prohibition_applies reassessment_and_required_outcome_are_completed_before_reassessment_date ceo_varies_plan_as_result_of_reassessment ceo_prepares_new_plan_with_participant_under_division_2 ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2
+    | _ => false)
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table_row_count : ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table.length = 32 := by simp [ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table, booleanAssignments_length]
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table_true_count : booleanTrueCount ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table = 21 := by decide
+theorem ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table_false_count : booleanFalseCount ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome_truth_table = 11 := by decide
+
+def ndis_act_section_49_subsection_2_start_before_rules_period_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section_49b_reassessment_prohibition_applies, rules_prescribe_period_before_reassessment_date_to_start, ceo_starts_reassessment_before_rules_period] =>
+        ndis_act_section_49_subsection_2_start_before_rules_period section_49b_reassessment_prohibition_applies rules_prescribe_period_before_reassessment_date_to_start ceo_starts_reassessment_before_rules_period
+    | _ => false)
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_truth_table_row_count : ndis_act_section_49_subsection_2_start_before_rules_period_truth_table.length = 8 := by simp [ndis_act_section_49_subsection_2_start_before_rules_period_truth_table, booleanAssignments_length]
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_truth_table_true_count : booleanTrueCount ndis_act_section_49_subsection_2_start_before_rules_period_truth_table = 7 := by decide
+theorem ndis_act_section_49_subsection_2_start_before_rules_period_truth_table_false_count : booleanFalseCount ndis_act_section_49_subsection_2_start_before_rules_period_truth_table = 1 := by decide
+
+def ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [circumstances_for_reassessment_are_specified_in_plan, section_49b_reassessment_prohibition_applies, ceo_conducts_reassessment] =>
+        ndis_act_section_49a_plan_circumstances_require_reassessment circumstances_for_reassessment_are_specified_in_plan section_49b_reassessment_prohibition_applies ceo_conducts_reassessment
+    | _ => false)
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table_row_count : ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table.length = 8 := by simp [ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table, booleanAssignments_length]
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table_true_count : booleanTrueCount ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table = 7 := by decide
+theorem ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table_false_count : booleanFalseCount ndis_act_section_49a_plan_circumstances_require_reassessment_truth_table = 1 := by decide
+
+def ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [plan_is_old_framework_plan, participant_received_notice_under_32b_2, participant_received_notice_under_32b_2a, ceo_conducts_reassessment_of_that_plan] =>
+        ndis_act_section_49b_old_framework_reassessment_prohibition plan_is_old_framework_plan participant_received_notice_under_32b_2 participant_received_notice_under_32b_2a ceo_conducts_reassessment_of_that_plan
+    | _ => false)
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table_row_count : ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table.length = 16 := by simp [ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table, booleanAssignments_length]
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table_true_count : booleanTrueCount ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table = 13 := by decide
+theorem ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table_false_count : booleanFalseCount ndis_act_section_49b_old_framework_reassessment_prohibition_truth_table = 3 := by decide
+
+def ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_requests_information_from_participant_or_another_person, request_is_for_varying_or_reassessing_participant_plan, information_is_reasonably_necessary_for_that_purpose] =>
+        ndis_act_section_50_subsection_2a_reasonably_necessary_information_request ceo_requests_information_from_participant_or_another_person request_is_for_varying_or_reassessing_participant_plan information_is_reasonably_necessary_for_that_purpose
+    | _ => false)
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table_row_count : ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table.length = 8 := by simp [ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table, booleanAssignments_length]
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table_true_count : booleanTrueCount ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table = 5 := by decide
+theorem ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table_false_count : booleanFalseCount ndis_act_section_50_subsection_2a_reasonably_necessary_information_request_truth_table = 3 := by decide
+
+def ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_requests_participant_assessment_under_50_2b_i, request_is_for_varying_or_reassessing_participant_plan, request_is_to_participant, request_covers_undergoing_assessment_and_providing_approved_form_report] =>
+        ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope ceo_requests_participant_assessment_under_50_2b_i request_is_for_varying_or_reassessing_participant_plan request_is_to_participant request_covers_undergoing_assessment_and_providing_approved_form_report
+    | _ => false)
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table_row_count : ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table.length = 16 := by simp [ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table_true_count : booleanTrueCount ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table = 9 := by decide
+theorem ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table_false_count : booleanFalseCount ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope_truth_table = 7 := by decide
+
+def ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [ceo_requests_participant_examination_under_50_2b_ii, request_is_for_varying_or_reassessing_participant_plan, request_is_to_participant, examination_is_medical_psychiatric_psychological_or_other, examination_is_conducted_by_appropriately_qualified_person, request_covers_providing_approved_form_report] =>
+        ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope ceo_requests_participant_examination_under_50_2b_ii request_is_for_varying_or_reassessing_participant_plan request_is_to_participant examination_is_medical_psychiatric_psychological_or_other examination_is_conducted_by_appropriately_qualified_person request_covers_providing_approved_form_report
+    | _ => false)
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table_row_count : ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table.length = 64 := by simp [ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table_true_count : booleanTrueCount ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table = 33 := by decide
+theorem ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table_false_count : booleanFalseCount ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope_truth_table = 31 := by decide
+
+def ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive, ceo_gives_participant_reasonable_opportunity_to_provide_them] =>
+        ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive ceo_gives_participant_reasonable_opportunity_to_provide_them
+    | _ => false)
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table_row_count : ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table.length = 4 := by simp [ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table, booleanAssignments_length]
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table_true_count : booleanTrueCount ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table = 3 := by decide
+theorem ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table_false_count : booleanFalseCount ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity_truth_table = 1 := by decide
+
+def ndis_act_section_51_subsection_1_change_notification_trigger_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [person_is_participant_or_prospective_participant, event_or_change_has_happened, event_or_change_affects_or_might_affect_access_status_or_plan, person_becomes_aware_of_likely_event_or_change_with_that_effect, person_notifies_ceo] =>
+        ndis_act_section_51_subsection_1_change_notification_trigger person_is_participant_or_prospective_participant event_or_change_has_happened event_or_change_affects_or_might_affect_access_status_or_plan person_becomes_aware_of_likely_event_or_change_with_that_effect person_notifies_ceo
+    | _ => false)
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_truth_table_row_count : ndis_act_section_51_subsection_1_change_notification_trigger_truth_table.length = 32 := by simp [ndis_act_section_51_subsection_1_change_notification_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_truth_table_true_count : booleanTrueCount ndis_act_section_51_subsection_1_change_notification_trigger_truth_table = 27 := by decide
+theorem ndis_act_section_51_subsection_1_change_notification_trigger_truth_table_false_count : booleanFalseCount ndis_act_section_51_subsection_1_change_notification_trigger_truth_table = 5 := by decide
+
+def ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_has_notification_duty_under_section_51_1, person_notifies_in_manner_in_ceo_written_notice_under_52, person_notifies_as_soon_as_reasonably_practicable_after_awareness] =>
+        ndis_act_section_51_subsection_2_manner_and_prompt_notification person_has_notification_duty_under_section_51_1 person_notifies_in_manner_in_ceo_written_notice_under_52 person_notifies_as_soon_as_reasonably_practicable_after_awareness
+    | _ => false)
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table_row_count : ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table.length = 8 := by simp [ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table, booleanAssignments_length]
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table_true_count : booleanTrueCount ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table = 5 := by decide
+theorem ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table_false_count : booleanFalseCount ndis_act_section_51_subsection_2_manner_and_prompt_notification_truth_table = 3 := by decide
+
+def ndis_act_section_52_subsection_1_approve_notification_manner_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceo_approves_manner_for_section_51_notifications] =>
+        ndis_act_section_52_subsection_1_approve_notification_manner ceo_approves_manner_for_section_51_notifications
+    | _ => false)
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_truth_table_row_count : ndis_act_section_52_subsection_1_approve_notification_manner_truth_table.length = 2 := by simp [ndis_act_section_52_subsection_1_approve_notification_manner_truth_table, booleanAssignments_length]
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_truth_table_true_count : booleanTrueCount ndis_act_section_52_subsection_1_approve_notification_manner_truth_table = 1 := by decide
+theorem ndis_act_section_52_subsection_1_approve_notification_manner_truth_table_false_count : booleanFalseCount ndis_act_section_52_subsection_1_approve_notification_manner_truth_table = 1 := by decide
+
+def ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner] =>
+        ndis_act_section_52_subsection_2_written_notice_of_approved_manner ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner
+    | _ => false)
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table_row_count : ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table.length = 2 := by simp [ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table, booleanAssignments_length]
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table_true_count : booleanTrueCount ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table = 1 := by decide
+theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table_false_count : booleanFalseCount ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

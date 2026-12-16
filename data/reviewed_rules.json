@@ -46472,6 +46472,1117 @@
         ]
       },
       "review_note": "Models subsection 47B(13): a subsection (12)(a) participant class may be specified by reference to matters about participants’ plans, participants, or both, including information in Agency records. The particular class rule is not supplied."
+    },
+    {
+      "id": "ndis_act_section_48a_subsection_1_change_in_ongoing_needs_and_causal_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request",
+      "provision_key": "v3:74f1fe48463f5feb52e0f9f806cbc369cac0e94180ad35d83d9dd79ac19afaa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "participant_has_significant_change_to_ongoing_support_needs",
+        "ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements",
+        "change_results_from_functional_capacity_alteration",
+        "change_results_from_personal_or_environmental_circumstances_alteration",
+        "applicable_functional_capacity_condition_under_48a_2_is_satisfied",
+        "applicable_personal_environmental_condition_under_48a_3_is_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_has_significant_change_to_ongoing_support_needs"
+          },
+          {
+            "var": "ongoing_support_needs_arise_from_impairment_meeting_disability_or_early_intervention_requirements"
+          },
+          {
+            "or": [
+              {
+                "var": "change_results_from_functional_capacity_alteration"
+              },
+              {
+                "var": "change_results_from_personal_or_environmental_circumstances_alteration"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "change_results_from_functional_capacity_alteration"
+                }
+              },
+              {
+                "var": "applicable_functional_capacity_condition_under_48a_2_is_satisfied"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "change_results_from_personal_or_environmental_circumstances_alteration"
+                }
+              },
+              {
+                "var": "applicable_personal_environmental_condition_under_48a_3_is_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48A(1): a significant change to ongoing support needs from an impairment meeting the disability or early-intervention requirements must result from one or both specified alteration types, and each applicable alteration must satisfy its own subsection (2) or (3) condition."
+    },
+    {
+      "id": "ndis_act_section_48a_subsection_2_functional_capacity_condition",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request",
+      "provision_key": "v3:74f1fe48463f5feb52e0f9f806cbc369cac0e94180ad35d83d9dd79ac19afaa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "functional_capacity_alteration_is_significant_and_ongoing",
+        "alteration_directly_relates_to_change_in_existing_qualifying_impairment",
+        "alteration_arises_from_new_or_acquired_qualifying_impairment",
+        "participant_has_substantial_reduction_in_ability_to_perform_daily_activities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "functional_capacity_alteration_is_significant_and_ongoing"
+          },
+          {
+            "or": [
+              {
+                "var": "alteration_directly_relates_to_change_in_existing_qualifying_impairment"
+              },
+              {
+                "var": "alteration_arises_from_new_or_acquired_qualifying_impairment"
+              }
+            ]
+          },
+          {
+            "var": "participant_has_substantial_reduction_in_ability_to_perform_daily_activities"
+          }
+        ]
+      },
+      "review_note": "Models subsection 48A(2): the functional-capacity change is significant and ongoing, has either specified qualifying-impairment connection, and causes a substantial reduction in ability to perform daily activities."
+    },
+    {
+      "id": "ndis_act_section_48a_subsection_3_personal_environmental_condition",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48A Conditions for conducting reassessment of participant’s plan on request",
+      "provision_key": "v3:74f1fe48463f5feb52e0f9f806cbc369cac0e94180ad35d83d9dd79ac19afaa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c461b2a9be60e7fff9731ebfc76a8551278ed81bcc80c30f69be50462f7e8b0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "personal_or_environmental_alteration_is_significant_and_ongoing",
+        "living_arrangements_altered",
+        "education_arrangements_altered",
+        "work_arrangements_altered",
+        "informal_support_network_altered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personal_or_environmental_alteration_is_significant_and_ongoing"
+          },
+          {
+            "or": [
+              {
+                "var": "living_arrangements_altered"
+              },
+              {
+                "var": "education_arrangements_altered"
+              },
+              {
+                "var": "work_arrangements_altered"
+              },
+              {
+                "var": "informal_support_network_altered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48A(3): the personal or environmental change is significant and ongoing and affects at least one of living, education, work, or informal-support arrangements."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_2_initiative_or_valid_request_route",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_acts_on_own_initiative",
+        "section_48a_conditions_are_satisfied",
+        "requester_is_participant",
+        "requester_is_plan_nominee",
+        "participant_is_a_child",
+        "requester_is_authorized_under_section_74_for_child"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ceo_acts_on_own_initiative"
+          },
+          {
+            "and": [
+              {
+                "var": "section_48a_conditions_are_satisfied"
+              },
+              {
+                "or": [
+                  {
+                    "var": "requester_is_participant"
+                  },
+                  {
+                    "var": "requester_is_plan_nominee"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "participant_is_a_child"
+                      },
+                      {
+                        "var": "requester_is_authorized_under_section_74_for_child"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(2): the CEO may initiate reassessment; a request route is available only when section 48A is satisfied and the requester is the participant, plan nominee, or an authorized person for a child participant under section 74."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_2a_request_form_and_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "a_reassessment_request_is_made",
+        "an_approved_request_form_exists",
+        "request_uses_approved_form",
+        "ceo_requires_information_or_documents_for_request",
+        "request_includes_required_information_and_documents"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "a_reassessment_request_is_made"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "an_approved_request_form_exists"
+                    }
+                  },
+                  {
+                    "var": "request_uses_approved_form"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "ceo_requires_information_or_documents_for_request"
+                    }
+                  },
+                  {
+                    "var": "request_includes_required_information_and_documents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(2A): any request uses the CEO-approved form if one exists and includes information or documents the CEO requires. The section 197 consequence is treated as a gate on the request-decision duty."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_3_request_decision_options_within_90_days",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "request_is_made_under_section_48_2b",
+        "section_48a_conditions_are_satisfied",
+        "request_complies_with_section_48_2a",
+        "written_new_framework_notice_under_32b_2a_given_before_90_days",
+        "ceo_decides_within_90_days",
+        "ceo_decides_plan_needs_variation_under_47a_1",
+        "ceo_decides_plan_needs_reassessment",
+        "section_49b_prevents_decision_under_48_3b",
+        "ceo_decides_not_to_conduct_reassessment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "request_is_made_under_section_48_2b"
+                },
+                {
+                  "var": "section_48a_conditions_are_satisfied"
+                },
+                {
+                  "var": "request_complies_with_section_48_2a"
+                },
+                {
+                  "not": {
+                    "var": "written_new_framework_notice_under_32b_2a_given_before_90_days"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "ceo_decides_within_90_days"
+              },
+              {
+                "or": [
+                  {
+                    "var": "ceo_decides_plan_needs_variation_under_47a_1"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "ceo_decides_plan_needs_reassessment"
+                      },
+                      {
+                        "not": {
+                          "var": "section_49b_prevents_decision_under_48_3b"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "var": "ceo_decides_not_to_conduct_reassessment"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(3): a qualifying requester and section 48A condition, with subsection 48(2A) compliance, trigger one of three decisions within 90 days unless the written subsection 32B(2A) notice disapplies this subsection. The section 48 note about section 49B is represented as an explicit gate on the reassessment-decision branch."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_4_default_decision_not_to_reassess",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "request_is_made_under_section_48_2b",
+        "section_48a_conditions_are_satisfied",
+        "request_complies_with_section_48_2a",
+        "written_new_framework_notice_under_32b_2a_given_before_90_days",
+        "ceo_makes_none_of_the_section_48_3_decisions_by_90_days",
+        "ceo_is_taken_to_have_decided_not_to_conduct_reassessment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "request_is_made_under_section_48_2b"
+                },
+                {
+                  "var": "section_48a_conditions_are_satisfied"
+                },
+                {
+                  "var": "request_complies_with_section_48_2a"
+                },
+                {
+                  "not": {
+                    "var": "written_new_framework_notice_under_32b_2a_given_before_90_days"
+                  }
+                },
+                {
+                  "var": "ceo_makes_none_of_the_section_48_3_decisions_by_90_days"
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_is_taken_to_have_decided_not_to_conduct_reassessment"
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(4): if the subsection 48(3) request route applies and the CEO makes none of its three decisions before the 90-day period ends, the CEO is taken to have decided not to conduct reassessment."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_4a_new_framework_notice_disapplies_subsection_3",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "written_new_framework_notice_under_32b_2a_given_before_90_days",
+        "subsection_48_3_decision_duty_is_applied"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "written_new_framework_notice_under_32b_2a_given_before_90_days"
+            },
+            {
+              "var": "subsection_48_3_decision_duty_is_applied"
+            }
+          ]
+        }
+      },
+      "review_note": "Models subsection 48(4A): a written notice under subsection 32B(2A) given before the 90-day period ends disapplies subsection 48(3)."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_4a_redirects_to_section_32_plan_facilitation",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "written_new_framework_notice_under_32b_2a_given_before_90_days",
+        "ceo_facilitates_new_framework_plan_under_section_32_3_and_4"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "written_new_framework_notice_under_32b_2a_given_before_90_days"
+            }
+          },
+          {
+            "var": "ceo_facilitates_new_framework_plan_under_section_32_3_and_4"
+          }
+        ]
+      },
+      "review_note": "Connects subsection 48(4A) note to the section 32(3)-(4) facilitation route for a new framework plan; the details of that separate route remain supplied as an input."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_5a_rules_matters_on_own_initiative",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "rules_specify_matters_for_section_48_5a",
+        "ceo_is_deciding_whether_to_reassess_on_own_initiative",
+        "ceo_had_regard_to_the_specified_matters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "rules_specify_matters_for_section_48_5a"
+                },
+                {
+                  "var": "ceo_is_deciding_whether_to_reassess_on_own_initiative"
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_had_regard_to_the_specified_matters"
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(5)(a): if the Rules specify matters for the own-initiative decision, the CEO must have regard to them."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_5b_rules_matters_on_request_decision",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "rules_specify_matters_for_section_48_5b",
+        "ceo_is_making_a_section_48_3a_b_or_c_decision",
+        "ceo_had_regard_to_the_specified_matters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "rules_specify_matters_for_section_48_5b"
+                },
+                {
+                  "var": "ceo_is_making_a_section_48_3a_b_or_c_decision"
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_had_regard_to_the_specified_matters"
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(5)(b): if the Rules specify matters for a subsection 48(3)(a), (b), or (c) decision, the CEO must have regard to them."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_6_required_notifications",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_decides_on_own_initiative_to_conduct_reassessment",
+        "ceo_decides_plan_needs_variation_under_48_3a",
+        "ceo_decides_plan_needs_reassessment_under_48_3b",
+        "ceo_notifies_participant_of_decision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ceo_decides_on_own_initiative_to_conduct_reassessment"
+                },
+                {
+                  "var": "ceo_decides_plan_needs_variation_under_48_3a"
+                },
+                {
+                  "var": "ceo_decides_plan_needs_reassessment_under_48_3b"
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_notifies_participant_of_decision"
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(6): the participant must be notified of an own-initiative reassessment decision and subsection 48(3)(a) or (b) decisions. Paragraph (3)(c) is omitted because subsection 100(1) supplies its notification rule."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_7_reassessment_outcome_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_conducts_reassessment_under_section_48_1",
+        "ceo_completes_reassessment",
+        "ceo_varies_plan_as_result_under_47a_1",
+        "ceo_prepares_new_plan_with_participant_under_division_2",
+        "ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_conducts_reassessment_under_section_48_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "ceo_completes_reassessment"
+              },
+              {
+                "or": [
+                  {
+                    "var": "ceo_varies_plan_as_result_under_47a_1"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "ceo_prepares_new_plan_with_participant_under_division_2"
+                      },
+                      {
+                        "var": "ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(7): after conducting a reassessment, the CEO must complete it and either vary the plan as a result or prepare a new plan with the participant and approve its supports statement under subsection 32D(2) or 33(2)."
+    },
+    {
+      "id": "ndis_act_section_48_subsection_8_completion_period_and_section_50_regard",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "48",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 48 Reassessment of participant’s plan on request of participant or CEO’s own initiative",
+      "provision_key": "v3:ed41ee83f6ebf3d23e6f515fa71f6624d4473b9fdfa20bc06ea69119d8b6b9ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff8c03efa44a1d466665b11ee78a580dca26fdd4caebc1e20a8fc303f838b26e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_conducts_reassessment_under_section_48_1",
+        "rules_prescribe_a_reassessment_completion_period",
+        "subsection_48_7_things_are_done_within_rules_period",
+        "subsection_48_7_things_are_done_as_soon_as_reasonably_practicable",
+        "ceo_has_regard_to_section_50_when_assessing_reasonable_practicability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_conducts_reassessment_under_section_48_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "rules_prescribe_a_reassessment_completion_period"
+                    }
+                  },
+                  {
+                    "var": "subsection_48_7_things_are_done_within_rules_period"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "not": {
+                        "var": "rules_prescribe_a_reassessment_completion_period"
+                      }
+                    }
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "subsection_48_7_things_are_done_as_soon_as_reasonably_practicable"
+                      },
+                      {
+                        "var": "ceo_has_regard_to_section_50_when_assessing_reasonable_practicability"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 48(8): a Rules-prescribed period controls if present; otherwise the CEO must complete the subsection (7) work as soon as reasonably practicable, having regard to section 50. The actual prescribed period and calendar arithmetic are inputs."
+    },
+    {
+      "id": "ndis_act_section_49_subsection_1_reassessment_before_date_and_outcome",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "49",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49 Reassessment of participant’s plan before plan’s reassessment date",
+      "provision_key": "v3:15a64f3393e52038b6ecedabf4da2c09926794b0e7d801145f47ff525850b143",
+      "extractor_version": 5,
+      "excerpt_sha256": "949e0e635f645f0ce1a4b583a362fcf8a88df1932f87067efb75ec1eaf2c11f4",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "section_49b_reassessment_prohibition_applies",
+        "reassessment_and_required_outcome_are_completed_before_reassessment_date",
+        "ceo_varies_plan_as_result_of_reassessment",
+        "ceo_prepares_new_plan_with_participant_under_division_2",
+        "ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section_49b_reassessment_prohibition_applies"
+          },
+          {
+            "and": [
+              {
+                "var": "reassessment_and_required_outcome_are_completed_before_reassessment_date"
+              },
+              {
+                "or": [
+                  {
+                    "var": "ceo_varies_plan_as_result_of_reassessment"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "ceo_prepares_new_plan_with_participant_under_division_2"
+                      },
+                      {
+                        "var": "ceo_approves_new_plan_supports_statement_under_32d_2_or_33_2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models section 49(1), subject to section 49B: where no prohibition applies, complete reassessment before the plan date and either vary the plan as a result or prepare a new plan with the participant and approve its supports statement."
+    },
+    {
+      "id": "ndis_act_section_49_subsection_2_start_before_rules_period",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "49",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49 Reassessment of participant’s plan before plan’s reassessment date",
+      "provision_key": "v3:15a64f3393e52038b6ecedabf4da2c09926794b0e7d801145f47ff525850b143",
+      "extractor_version": 5,
+      "excerpt_sha256": "949e0e635f645f0ce1a4b583a362fcf8a88df1932f87067efb75ec1eaf2c11f4",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "section_49b_reassessment_prohibition_applies",
+        "rules_prescribe_period_before_reassessment_date_to_start",
+        "ceo_starts_reassessment_before_rules_period"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section_49b_reassessment_prohibition_applies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "rules_prescribe_period_before_reassessment_date_to_start"
+                }
+              },
+              {
+                "var": "ceo_starts_reassessment_before_rules_period"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models section 49(2), subject to section 49B: if the Rules prescribe a pre-date period for starting reassessment, the CEO must start before that period; if there is no such period, this particular timing requirement does not apply."
+    },
+    {
+      "id": "ndis_act_section_49a_plan_circumstances_require_reassessment",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "49A",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49A Reassessment of participant’s plan in circumstances specified in plan",
+      "provision_key": "v3:1e3afd8bcd11378bfa04a106149f5310d8873594d7623fd33da30533e84ea5ae",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc6c93581db4f98c2ff82e94b8ccee8f83f9a3d30cd49f301c45f71514637a4",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "circumstances_for_reassessment_are_specified_in_plan",
+        "section_49b_reassessment_prohibition_applies",
+        "ceo_conducts_reassessment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "circumstances_for_reassessment_are_specified_in_plan"
+                },
+                {
+                  "not": {
+                    "var": "section_49b_reassessment_prohibition_applies"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_conducts_reassessment"
+          }
+        ]
+      },
+      "review_note": "Models section 49A, subject to section 49B: circumstances specified in the plan require the CEO to conduct reassessment unless the section 49B prohibition applies."
+    },
+    {
+      "id": "ndis_act_section_49b_old_framework_reassessment_prohibition",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "49B",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 49B No reassessment of old framework plan if participant to have new framework plans",
+      "provision_key": "v3:a4fbf40a34a5f1aa34e546104e35fc23be559822c32cd53d95a176d62794b56b",
+      "extractor_version": 5,
+      "excerpt_sha256": "53de8f5a4da119faf9283b2fec6e6360e1b7314aa1c73bf82a29c4137ed64e01",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "plan_is_old_framework_plan",
+        "participant_received_notice_under_32b_2",
+        "participant_received_notice_under_32b_2a",
+        "ceo_conducts_reassessment_of_that_plan"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "plan_is_old_framework_plan"
+                },
+                {
+                  "or": [
+                    {
+                      "var": "participant_received_notice_under_32b_2"
+                    },
+                    {
+                      "var": "participant_received_notice_under_32b_2a"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "ceo_conducts_reassessment_of_that_plan"
+            }
+          }
+        ]
+      },
+      "review_note": "Models section 49B: despite sections 48 to 49A, an old framework plan must not be reassessed after the participant has received a notice under subsection 32B(2) or (2A)."
+    },
+    {
+      "id": "ndis_act_section_50_subsection_2a_reasonably_necessary_information_request",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "50",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan",
+      "provision_key": "v3:6a8f1d5b5442dbd368885364569b99962ab3901bd0a3f4ea06fc56da16a4279d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_requests_information_from_participant_or_another_person",
+        "request_is_for_varying_or_reassessing_participant_plan",
+        "information_is_reasonably_necessary_for_that_purpose"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_requests_information_from_participant_or_another_person"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "request_is_for_varying_or_reassessing_participant_plan"
+              },
+              {
+                "var": "information_is_reasonably_necessary_for_that_purpose"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 50(2)(a): an information request to the participant or another person must be for varying or reassessing the participant’s plan and reasonably necessary for that purpose."
+    },
+    {
+      "id": "ndis_act_section_50_subsection_2bi_assessment_and_report_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "50",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan",
+      "provision_key": "v3:6a8f1d5b5442dbd368885364569b99962ab3901bd0a3f4ea06fc56da16a4279d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_requests_participant_assessment_under_50_2b_i",
+        "request_is_for_varying_or_reassessing_participant_plan",
+        "request_is_to_participant",
+        "request_covers_undergoing_assessment_and_providing_approved_form_report"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_requests_participant_assessment_under_50_2b_i"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "request_is_for_varying_or_reassessing_participant_plan"
+              },
+              {
+                "var": "request_is_to_participant"
+              },
+              {
+                "var": "request_covers_undergoing_assessment_and_providing_approved_form_report"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 50(2)(b)(i): the CEO may request the participant to undergo an assessment and provide the assessor’s report in the approved form for plan variation or reassessment."
+    },
+    {
+      "id": "ndis_act_section_50_subsection_2bii_qualified_examination_and_report_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "50",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan",
+      "provision_key": "v3:6a8f1d5b5442dbd368885364569b99962ab3901bd0a3f4ea06fc56da16a4279d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_requests_participant_examination_under_50_2b_ii",
+        "request_is_for_varying_or_reassessing_participant_plan",
+        "request_is_to_participant",
+        "examination_is_medical_psychiatric_psychological_or_other",
+        "examination_is_conducted_by_appropriately_qualified_person",
+        "request_covers_providing_approved_form_report"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_requests_participant_examination_under_50_2b_ii"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "request_is_for_varying_or_reassessing_participant_plan"
+              },
+              {
+                "var": "request_is_to_participant"
+              },
+              {
+                "var": "examination_is_medical_psychiatric_psychological_or_other"
+              },
+              {
+                "var": "examination_is_conducted_by_appropriately_qualified_person"
+              },
+              {
+                "var": "request_covers_providing_approved_form_report"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 50(2)(b)(ii): the CEO may request the participant to undergo a specified kind of examination by an appropriately qualified person and provide that person’s report in the approved form. The Act permits the examination to occur with or without a specified place."
+    },
+    {
+      "id": "ndis_act_section_50_subsection_3_early_action_requires_reasonable_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "50",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 4 — Varying and replacing participants’ plans / section 50 Information and reports for the purposes of varying or reassessing a participant’s plan",
+      "provision_key": "v3:6a8f1d5b5442dbd368885364569b99962ab3901bd0a3f4ea06fc56da16a4279d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b097cdf80d6065569850a943d316e41ad8ff480a61d584d01a8877bc3a1e8635",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive",
+        "ceo_gives_participant_reasonable_opportunity_to_provide_them"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_varies_or_reassesses_before_all_requested_information_and_reports_arrive"
+            }
+          },
+          {
+            "var": "ceo_gives_participant_reasonable_opportunity_to_provide_them"
+          }
+        ]
+      },
+      "review_note": "Models subsection 50(3): the CEO may act before all requested material arrives, but must give the participant a reasonable opportunity to provide it."
+    },
+    {
+      "id": "ndis_act_section_51_subsection_1_change_notification_trigger",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "51",
+      "locator": "Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 51 Requirement to notify change of circumstances",
+      "provision_key": "v3:94c3042271904fcfd6d6d01969c990737baff9e654cd7a0305928fc7dabb0a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b2113959497911763eedbf82d2ceead42171ab70680925f9902c3ee1edaf25a",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_participant_or_prospective_participant",
+        "event_or_change_has_happened",
+        "event_or_change_affects_or_might_affect_access_status_or_plan",
+        "person_becomes_aware_of_likely_event_or_change_with_that_effect",
+        "person_notifies_ceo"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "person_is_participant_or_prospective_participant"
+                },
+                {
+                  "or": [
+                    {
+                      "and": [
+                        {
+                          "var": "event_or_change_has_happened"
+                        },
+                        {
+                          "var": "event_or_change_affects_or_might_affect_access_status_or_plan"
+                        }
+                      ]
+                    },
+                    {
+                      "var": "person_becomes_aware_of_likely_event_or_change_with_that_effect"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "var": "person_notifies_ceo"
+          }
+        ]
+      },
+      "review_note": "Models subsection 51(1): a participant or prospective participant must notify the CEO of an event or change that affects or might affect the access request, participant status or plan, or upon becoming aware that such an event or change is likely."
+    },
+    {
+      "id": "ndis_act_section_51_subsection_2_manner_and_prompt_notification",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "51",
+      "locator": "Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 51 Requirement to notify change of circumstances",
+      "provision_key": "v3:94c3042271904fcfd6d6d01969c990737baff9e654cd7a0305928fc7dabb0a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b2113959497911763eedbf82d2ceead42171ab70680925f9902c3ee1edaf25a",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_has_notification_duty_under_section_51_1",
+        "person_notifies_in_manner_in_ceo_written_notice_under_52",
+        "person_notifies_as_soon_as_reasonably_practicable_after_awareness"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "person_has_notification_duty_under_section_51_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_notifies_in_manner_in_ceo_written_notice_under_52"
+              },
+              {
+                "var": "person_notifies_as_soon_as_reasonably_practicable_after_awareness"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models subsection 51(2): notification must use the manner set out in the CEO’s written subsection 52 notice and occur as soon as reasonably practicable after awareness that the event or change happened or is likely."
+    },
+    {
+      "id": "ndis_act_section_52_subsection_1_approve_notification_manner",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "52",
+      "locator": "Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 52 Requirements relating to notices",
+      "provision_key": "v3:4575e5794218574450e125315c56c861edb8868fab81a3af4cc96221eb719a68",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1716f1c83298cfd0dbe32fedaaa4d64a64aca24f28caa79eecc4375ffa8c1d0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_approves_manner_for_section_51_notifications"
+      ],
+      "formula": {
+        "var": "ceo_approves_manner_for_section_51_notifications"
+      },
+      "review_note": "Models subsection 52(1): the CEO must approve the manner that participants and prospective participants are to use for section 51 notifications."
+    },
+    {
+      "id": "ndis_act_section_52_subsection_2_written_notice_of_approved_manner",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "52",
+      "locator": "Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 52 Requirements relating to notices",
+      "provision_key": "v3:4575e5794218574450e125315c56c861edb8868fab81a3af4cc96221eb719a68",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1716f1c83298cfd0dbe32fedaaa4d64a64aca24f28caa79eecc4375ffa8c1d0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner"
+      ],
+      "formula": {
+        "var": "ceo_notifies_participant_or_prospective_participant_by_written_notice_of_approved_manner"
+      },
+      "review_note": "Models subsection 52(2): the CEO must notify the participant or prospective participant of the approved manner by written notice."
     }
   ]
 }

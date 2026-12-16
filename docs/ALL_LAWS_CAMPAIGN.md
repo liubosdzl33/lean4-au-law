@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 11:59 AEDT
+## Live status: 16 December 2026, runtime and validation check at 12:22 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,25 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 12:22 AEDT, sections 48, 48A, 49, 49A, 49B, 50, 51, and 52 added 26
+source-reviewed formulas over 1,088 Boolean assignments. Resident Qwen3 8B
+processed all eight complete excerpts sequentially from the verified local
+cache: 4,780 prompt and 1,280 generated tokens in 13.798 seconds total, with
+valid JSON for every provision. Ollama reported 0.125–0.138 seconds of
+model-load time per request; cached-token counts were unavailable. Source
+review added the detailed section 48A change criteria, the separate 90-day
+decision and notice routes, the section 49B old-plan prohibition, the section
+50 request safeguards, and the sections 51–52 notification requirements. It
+rejected the section 52 draft's invented administrative consequence. The
+current ledger contains 921 records across 267 title-section pairs. The
+38-job Lean build passed; the axiom audit checked 10,203 public declarations.
+The bounded Commonwealth logic inventory contains 882 predicates over 97,264
+assignments: 881 Lean tables check 64,496 rows, and the Migration Act section
+46 table's 32,768 rows remain Python-enumerated. Selected witnesses found no
+contradiction; a nationwide cross-provision search remains incomplete. Qwen3
+remained at 100% GPU placement, with 0% utilization and 7,505 MiB of 10,240
+MiB in use; the queue service was active.
 
 At 11:59 AEDT, section 47B added 16 source-reviewed formulas over 288 Boolean
 assignments. Resident Qwen3 8B processed the complete 4,786-character source

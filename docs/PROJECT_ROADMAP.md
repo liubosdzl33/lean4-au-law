@@ -123,17 +123,18 @@ conditional scale scenarios.
 ## Current boundary
 
 The repository has fifteen source versions in the reviewed-rule manifest, a
-schedule-aware parser, proposal and reviewed-rule generators, 895 reviewed rule
-records across 259 title-section pairs, and source-linked Lean pilots. The
+schedule-aware parser, proposal and reviewed-rule generators, 921 reviewed rule
+records across 267 title-section pairs, and source-linked Lean pilots. The
 Commonwealth scope includes NDIS Act sections 24-34 and selected rules from
-sections 36-47B. This includes selected rules from sections 33, 43-45A, 46,
+sections 36-52. This includes selected rules from sections 33, 43-45A, 46,
 46A(1), 46B(1)-(2), 47(1)-(3), and 47A(1)-(6),(8)-(11): section 33 subsections
 (1)-(6), (8), (2A), (2B), (2C), (2D)(a)-(e), and selected (2E)-(2H) rules.
 Section 47A(1AB), (1A), and (2A)-(3) use explicit route or requirement inputs;
 cross-referenced criteria are not resolved here. Section 35 remains outside
-the encoded scope. Section 47B(1)-(13) is represented by selected request,
-decision, support-group, funding-cap, and determination rules with statutory
-facts supplied as inputs. Also included are selected Supports Rules
+the encoded scope. Section 47B(1)-(13) and selected rules from sections 48,
+48A, 49, 49A, 49B, 50, 51, and 52 are represented by request, reassessment,
+timing, plan-outcome, information, and notice rules with statutory facts
+supplied as inputs. Also included are selected Supports Rules
 section 5.1 criteria. The active logic report also checks narrow
 South Australian sections
 15/15A/15C/15D/15E and Western Australian Interpretation Act 1984 section 41

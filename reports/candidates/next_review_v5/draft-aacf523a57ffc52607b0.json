@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:21:26.550023+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "2",
+  "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+  "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 2 Commencement",
+  "extractor_version": 5,
+  "provision_sha256": "a24ed82545950a3e185548519c511d8c547a7e746cb2ef03fd94b27737f27edc",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 49,
+    "sha256": "a24ed82545950a3e185548519c511d8c547a7e746cb2ef03fd94b27737f27edc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aacf523a57ffc52607b0.",
+  "usage": {
+    "elapsed_ms": 1456.23,
+    "prompt_sha256": "999caf86d293a9163458a4a785fe826f86cecdada8591fd028aeed9bc9e5a2f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 312,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 137970826
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1456.23,
+        "prompt_sha256": "999caf86d293a9163458a4a785fe826f86cecdada8591fd028aeed9bc9e5a2f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 312,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 137970826
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_aacf523a57ffc52607b0",
+    "meaning": "the act begins on 1 july 1991",
+    "inputs": [
+      "act_commences"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_commences",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "exact date not modeled",
+      "no modeling of legal effect of commencement",
+      "no modeling of exceptions to commencement"
+    ]
+  },
+  "formula": {
+    "var": "act_commences"
+  },
+  "evidence_span": {
+    "start": 15,
+    "end": 49,
+    "sha256": "90acb9f5073d99c93d83529025b84f5c52ac2a1a471032db9fcbd0a348efaacd"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

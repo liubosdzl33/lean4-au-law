@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:21:39.606767+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2A",
+  "provision_key": "v3:6f9e894cb489b2fe10a6c5573578a2008ed064f2ab229664d18270c8e0458358",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2A Application of Act to Commonwealth and Commonwealth authorities",
+  "extractor_version": 5,
+  "provision_sha256": "510aeebb655fc63b2abb17bc305ec67f0f04edde017606a3506fbd0081b78d0e",
+  "focus": "1",
+  "focus_span": {
+    "start": 67,
+    "end": 312,
+    "sha256": "bfa02e6890829ff8d97c411e2df91bf344510fbac7a312d8e1dcbe9715a9fb4e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0584a148162aea2759a4.",
+  "usage": {
+    "elapsed_ms": 3020.76,
+    "prompt_sha256": "1d117778e34e1003cb93d7b05a9f4ac1b4c00afce7e5b4f1ce4aeed72a0f8817",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 296,
+    "load_duration_ns": 128646879
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3020.76,
+        "prompt_sha256": "1d117778e34e1003cb93d7b05a9f4ac1b4c00afce7e5b4f1ce4aeed72a0f8817",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 296,
+        "load_duration_ns": 128646879
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0584a148162aea2759a4",
+    "meaning": "the act binds the crown in right of the commonwealth when it carries on a business",
+    "inputs": [
+      "crown_in_right_of_commonwealth",
+      "carries_on_business",
+      "not_subject_to_44ac",
+      "not_subject_to_44e",
+      "not_subject_to_95d"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "crown_in_right_of_commonwealth",
+          "value": true
+        },
+        {
+          "input": "carries_on_business",
+          "value": true
+        },
+        {
+          "input": "not_subject_to_44ac",
+          "value": true
+        },
+        {
+          "input": "not_subject_to_44e",
+          "value": true
+        },
+        {
+          "input": "not_subject_to_95d",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the act does not bind the crown in right of the commonwealth if subject to sections 44AC, 44E or 95D",
+      "the condition of carrying on a business is not explicitly defined in this source",
+      "the term 'crown in right of the commonwealth' is not explicitly defined in this source"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "crown_in_right_of_commonwealth"
+      },
+      {
+        "var": "carries_on_business"
+      },
+      {
+        "var": "not_subject_to_44ac"
+      },
+      {
+        "var": "not_subject_to_44e"
+      },
+      {
+        "var": "not_subject_to_95d"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 311,
+    "sha256": "65c33784d65da44abbd8494255f07777d84b2e82a07698403214304e0367bca5"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

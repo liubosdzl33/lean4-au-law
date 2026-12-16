@@ -1477,6 +1477,273 @@ theorem social_expectancy_determination_guidelines_depends_on_guidelinesInForce 
 theorem social_expectancy_determination_guidelines_rejecting_assignment :
     social_expectancy_determination_guidelines false false = false := rfl
 
+/- Reviewed on 2026-12-17. The general pathway requires all five criteria in paragraph (1)(a).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_criteria (commencedInSpecifiedWindow beneficiaryOrReversionaryPartner meetsContractRequirements negativeDetermination secretarySatisfiedRequirementsImplemented : Bool) : Bool :=
+  (commencedInSpecifiedWindow && beneficiaryOrReversionaryPartner && meetsContractRequirements && (!negativeDetermination) && secretarySatisfiedRequirementsImplemented)
+theorem social_market_linked_criteria_satisfying_assignment :
+    social_market_linked_criteria true true true false true = true := rfl
+theorem social_market_linked_criteria_depends_on_commencedInSpecifiedWindow :
+    (social_market_linked_criteria false true true false true = false) ∧
+      social_market_linked_criteria true true true false true = true := by constructor <;> rfl
+theorem social_market_linked_criteria_depends_on_beneficiaryOrReversionaryPartner :
+    (social_market_linked_criteria true false true false true = false) ∧
+      social_market_linked_criteria true true true false true = true := by constructor <;> rfl
+theorem social_market_linked_criteria_depends_on_meetsContractRequirements :
+    (social_market_linked_criteria true true false false true = false) ∧
+      social_market_linked_criteria true true true false true = true := by constructor <;> rfl
+theorem social_market_linked_criteria_depends_on_negativeDetermination :
+    (social_market_linked_criteria true true true false true = true) ∧
+      social_market_linked_criteria true true true true true = false := by constructor <;> rfl
+theorem social_market_linked_criteria_depends_on_secretarySatisfiedRequirementsImplemented :
+    (social_market_linked_criteria true true true false false = false) ∧
+      social_market_linked_criteria true true true false true = true := by constructor <;> rfl
+theorem social_market_linked_criteria_rejecting_assignment :
+    social_market_linked_criteria false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A subsection (11) determination is an alternative pathway.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_determination (positiveDeterminationUnder11 : Bool) : Bool :=
+  positiveDeterminationUnder11
+theorem social_market_linked_determination_satisfying_assignment :
+    social_market_linked_determination true = true := rfl
+theorem social_market_linked_determination_depends_on_positiveDeterminationUnder11 :
+    (social_market_linked_determination false = false) ∧
+      social_market_linked_determination true = true := by constructor <;> rfl
+theorem social_market_linked_determination_rejecting_assignment :
+    social_market_linked_determination false = false := rfl
+
+/- Reviewed on 2026-12-17. Either paragraph (1)(a) or (b) establishes the specified exemption.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_exempt (generalCriteria positiveDeterminationUnder11 : Bool) : Bool :=
+  (generalCriteria || positiveDeterminationUnder11)
+theorem social_market_linked_exempt_satisfying_assignment :
+    social_market_linked_exempt false true = true := rfl
+theorem social_market_linked_exempt_depends_on_generalCriteria :
+    (social_market_linked_exempt false false = false) ∧
+      social_market_linked_exempt true false = true := by constructor <;> rfl
+theorem social_market_linked_exempt_depends_on_positiveDeterminationUnder11 :
+    (social_market_linked_exempt false false = false) ∧
+      social_market_linked_exempt false true = true := by constructor <;> rfl
+theorem social_market_linked_exempt_rejecting_assignment :
+    social_market_linked_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-17. The single-beneficiary term must satisfy the whole-year, start and life-expectancy bounds.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_single_term (wholeYears startsOnCommencement atLeastRoundedLifeExpectancy atMostStatutoryMaximum : Bool) : Bool :=
+  (wholeYears && startsOnCommencement && atLeastRoundedLifeExpectancy && atMostStatutoryMaximum)
+theorem social_market_linked_single_term_satisfying_assignment :
+    social_market_linked_single_term true true true true = true := rfl
+theorem social_market_linked_single_term_depends_on_wholeYears :
+    (social_market_linked_single_term false true true true = false) ∧
+      social_market_linked_single_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_single_term_depends_on_startsOnCommencement :
+    (social_market_linked_single_term true false true true = false) ∧
+      social_market_linked_single_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_single_term_depends_on_atLeastRoundedLifeExpectancy :
+    (social_market_linked_single_term true true false true = false) ∧
+      social_market_linked_single_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_single_term_depends_on_atMostStatutoryMaximum :
+    (social_market_linked_single_term true true true false = false) ∧
+      social_market_linked_single_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_single_term_rejecting_assignment :
+    social_market_linked_single_term false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The joint term must satisfy the whole-year, start and combined bounds.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_joint_term (wholeYears startsOnCommencement atLeastBothRoundedExpectancies atMostJointMaximum : Bool) : Bool :=
+  (wholeYears && startsOnCommencement && atLeastBothRoundedExpectancies && atMostJointMaximum)
+theorem social_market_linked_joint_term_satisfying_assignment :
+    social_market_linked_joint_term true true true true = true := rfl
+theorem social_market_linked_joint_term_depends_on_wholeYears :
+    (social_market_linked_joint_term false true true true = false) ∧
+      social_market_linked_joint_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_joint_term_depends_on_startsOnCommencement :
+    (social_market_linked_joint_term true false true true = false) ∧
+      social_market_linked_joint_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_joint_term_depends_on_atLeastBothRoundedExpectancies :
+    (social_market_linked_joint_term true true false true = false) ∧
+      social_market_linked_joint_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_joint_term_depends_on_atMostJointMaximum :
+    (social_market_linked_joint_term true true true false = false) ∧
+      social_market_linked_joint_term true true true true = true := by constructor <;> rfl
+theorem social_market_linked_joint_term_rejecting_assignment :
+    social_market_linked_joint_term false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The annual amount is within 90% to 110% of the statutory calculation, subject to exceptions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_payment_band (totalAtLeastNinetyPercent totalAtMostOneTenPercent : Bool) : Bool :=
+  (totalAtLeastNinetyPercent && totalAtMostOneTenPercent)
+theorem social_market_linked_payment_band_satisfying_assignment :
+    social_market_linked_payment_band true true = true := rfl
+theorem social_market_linked_payment_band_depends_on_totalAtLeastNinetyPercent :
+    (social_market_linked_payment_band false true = false) ∧
+      social_market_linked_payment_band true true = true := by constructor <;> rfl
+theorem social_market_linked_payment_band_depends_on_totalAtMostOneTenPercent :
+    (social_market_linked_payment_band true false = false) ∧
+      social_market_linked_payment_band true true = true := by constructor <;> rfl
+theorem social_market_linked_payment_band_rejecting_assignment :
+    social_market_linked_payment_band false false = false := rfl
+
+/- Reviewed on 2026-12-17. The first financial year total is reduced pro rata by days on or after commencement.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_prorata (commencementNotJulyFirst : Bool) : Bool :=
+  commencementNotJulyFirst
+theorem social_market_linked_prorata_satisfying_assignment :
+    social_market_linked_prorata true = true := rfl
+theorem social_market_linked_prorata_depends_on_commencementNotJulyFirst :
+    (social_market_linked_prorata false = false) ∧
+      social_market_linked_prorata true = true := by constructor <;> rfl
+theorem social_market_linked_prorata_rejecting_assignment :
+    social_market_linked_prorata false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (5) and (6) do not apply for that financial year in the specified case.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_june_exception (commencementInJune noPaymentInFirstFinancialYear : Bool) : Bool :=
+  (commencementInJune && noPaymentInFirstFinancialYear)
+theorem social_market_linked_june_exception_satisfying_assignment :
+    social_market_linked_june_exception true true = true := rfl
+theorem social_market_linked_june_exception_depends_on_commencementInJune :
+    (social_market_linked_june_exception false true = false) ∧
+      social_market_linked_june_exception true true = true := by constructor <;> rfl
+theorem social_market_linked_june_exception_depends_on_noPaymentInFirstFinancialYear :
+    (social_market_linked_june_exception true false = false) ∧
+      social_market_linked_june_exception true true = true := by constructor <;> rfl
+theorem social_market_linked_june_exception_rejecting_assignment :
+    social_market_linked_june_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. The account balance must be paid instead and the total reduced by the excess.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_balance_payment (testAmountBasedOnStatutoryTotal testAmountExceedsBalance : Bool) : Bool :=
+  (testAmountBasedOnStatutoryTotal && testAmountExceedsBalance)
+theorem social_market_linked_balance_payment_satisfying_assignment :
+    social_market_linked_balance_payment true true = true := rfl
+theorem social_market_linked_balance_payment_depends_on_testAmountBasedOnStatutoryTotal :
+    (social_market_linked_balance_payment false true = false) ∧
+      social_market_linked_balance_payment true true = true := by constructor <;> rfl
+theorem social_market_linked_balance_payment_depends_on_testAmountExceedsBalance :
+    (social_market_linked_balance_payment true false = false) ∧
+      social_market_linked_balance_payment true true = true := by constructor <;> rfl
+theorem social_market_linked_balance_payment_rejecting_assignment :
+    social_market_linked_balance_payment false false = false := rfl
+
+/- Reviewed on 2026-12-17. The positive balance must be paid within 28 days after the end of the term.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_final_balance (positiveBalanceAtTermEnd : Bool) : Bool :=
+  positiveBalanceAtTermEnd
+theorem social_market_linked_final_balance_satisfying_assignment :
+    social_market_linked_final_balance true = true := rfl
+theorem social_market_linked_final_balance_depends_on_positiveBalanceAtTermEnd :
+    (social_market_linked_final_balance false = false) ∧
+      social_market_linked_final_balance true = true := by constructor <;> rfl
+theorem social_market_linked_final_balance_rejecting_assignment :
+    social_market_linked_final_balance false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may determine non-exemption on the specified repeated commutation grounds.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_negative (secretarySatisfied atLeastThreeCommutations atLeastThreeWithinSixMonths sinceFirstSocialSecurityPayment : Bool) : Bool :=
+  (secretarySatisfied && atLeastThreeCommutations && atLeastThreeWithinSixMonths && sinceFirstSocialSecurityPayment)
+theorem social_market_linked_negative_satisfying_assignment :
+    social_market_linked_negative true true true true = true := rfl
+theorem social_market_linked_negative_depends_on_secretarySatisfied :
+    (social_market_linked_negative false true true true = false) ∧
+      social_market_linked_negative true true true true = true := by constructor <;> rfl
+theorem social_market_linked_negative_depends_on_atLeastThreeCommutations :
+    (social_market_linked_negative true false true true = false) ∧
+      social_market_linked_negative true true true true = true := by constructor <;> rfl
+theorem social_market_linked_negative_depends_on_atLeastThreeWithinSixMonths :
+    (social_market_linked_negative true true false true = false) ∧
+      social_market_linked_negative true true true true = true := by constructor <;> rfl
+theorem social_market_linked_negative_depends_on_sinceFirstSocialSecurityPayment :
+    (social_market_linked_negative true true true false = false) ∧
+      social_market_linked_negative true true true true = true := by constructor <;> rfl
+theorem social_market_linked_negative_rejecting_assignment :
+    social_market_linked_negative false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination under subsection (11) may be made regardless of commencement day.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (11A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd. -/
+def social_market_linked_any_date (positiveDeterminationUnder11 : Bool) : Bool :=
+  positiveDeterminationUnder11
+theorem social_market_linked_any_date_satisfying_assignment :
+    social_market_linked_any_date true = true := rfl
+theorem social_market_linked_any_date_depends_on_positiveDeterminationUnder11 :
+    (social_market_linked_any_date false = false) ∧
+      social_market_linked_any_date true = true := by constructor <;> rfl
+theorem social_market_linked_any_date_rejecting_assignment :
+    social_market_linked_any_date false = false := rfl
+
+/- Reviewed on 2026-12-17. A military invalidity pension income stream is asset-test exempt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BB Meaning of asset ‑ test exempt income stream—military invalidity pension income stream.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf. -/
+def social_military_invalidity_exempt (militaryInvalidityPensionStream : Bool) : Bool :=
+  militaryInvalidityPensionStream
+theorem social_military_invalidity_exempt_satisfying_assignment :
+    social_military_invalidity_exempt true = true := rfl
+theorem social_military_invalidity_exempt_depends_on_militaryInvalidityPensionStream :
+    (social_military_invalidity_exempt false = false) ∧
+      social_military_invalidity_exempt true = true := by constructor <;> rfl
+theorem social_military_invalidity_exempt_rejecting_assignment :
+    social_military_invalidity_exempt false = false := rfl
+
+/- Reviewed on 2026-12-17. The relevant ongoing payments to the non-member and remaining payments to the member are family law affected streams.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9C Family law affected income streams.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e. -/
+def social_fla_streams (originalStreamAcquired partnerEntitledUnderSplitOrOrder ongoingSeriesPaid : Bool) : Bool :=
+  (originalStreamAcquired && partnerEntitledUnderSplitOrOrder && ongoingSeriesPaid)
+theorem social_fla_streams_satisfying_assignment :
+    social_fla_streams true true true = true := rfl
+theorem social_fla_streams_depends_on_originalStreamAcquired :
+    (social_fla_streams false true true = false) ∧
+      social_fla_streams true true true = true := by constructor <;> rfl
+theorem social_fla_streams_depends_on_partnerEntitledUnderSplitOrOrder :
+    (social_fla_streams true false true = false) ∧
+      social_fla_streams true true true = true := by constructor <;> rfl
+theorem social_fla_streams_depends_on_ongoingSeriesPaid :
+    (social_fla_streams true true false = false) ∧
+      social_fla_streams true true true = true := by constructor <;> rfl
+theorem social_fla_streams_rejecting_assignment :
+    social_fla_streams false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -2208,5 +2475,173 @@ theorem social_expectancy_determination_guidelines_input_assignments_are_distinc
 theorem social_expectancy_determination_guidelines_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem social_expectancy_determination_guidelines_truth_table_true_count : booleanTrueCount social_expectancy_determination_guidelines_truth_table = 1 := by decide
 theorem social_expectancy_determination_guidelines_truth_table_false_count : booleanFalseCount social_expectancy_determination_guidelines_truth_table = 3 := by decide
+
+def social_market_linked_criteria_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commencedInSpecifiedWindow, beneficiaryOrReversionaryPartner, meetsContractRequirements, negativeDetermination, secretarySatisfiedRequirementsImplemented] =>
+        social_market_linked_criteria commencedInSpecifiedWindow beneficiaryOrReversionaryPartner meetsContractRequirements negativeDetermination secretarySatisfiedRequirementsImplemented
+    | _ => false)
+theorem social_market_linked_criteria_truth_table_row_count : social_market_linked_criteria_truth_table.length = 32 := by simp [social_market_linked_criteria_truth_table, booleanAssignments_length]
+theorem social_market_linked_criteria_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_market_linked_criteria_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_market_linked_criteria_truth_table_true_count : booleanTrueCount social_market_linked_criteria_truth_table = 1 := by decide
+theorem social_market_linked_criteria_truth_table_false_count : booleanFalseCount social_market_linked_criteria_truth_table = 31 := by decide
+
+def social_market_linked_determination_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [positiveDeterminationUnder11] =>
+        social_market_linked_determination positiveDeterminationUnder11
+    | _ => false)
+theorem social_market_linked_determination_truth_table_row_count : social_market_linked_determination_truth_table.length = 2 := by simp [social_market_linked_determination_truth_table, booleanAssignments_length]
+theorem social_market_linked_determination_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_market_linked_determination_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_market_linked_determination_truth_table_true_count : booleanTrueCount social_market_linked_determination_truth_table = 1 := by decide
+theorem social_market_linked_determination_truth_table_false_count : booleanFalseCount social_market_linked_determination_truth_table = 1 := by decide
+
+def social_market_linked_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [generalCriteria, positiveDeterminationUnder11] =>
+        social_market_linked_exempt generalCriteria positiveDeterminationUnder11
+    | _ => false)
+theorem social_market_linked_exempt_truth_table_row_count : social_market_linked_exempt_truth_table.length = 4 := by simp [social_market_linked_exempt_truth_table, booleanAssignments_length]
+theorem social_market_linked_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_market_linked_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_market_linked_exempt_truth_table_true_count : booleanTrueCount social_market_linked_exempt_truth_table = 3 := by decide
+theorem social_market_linked_exempt_truth_table_false_count : booleanFalseCount social_market_linked_exempt_truth_table = 1 := by decide
+
+def social_market_linked_single_term_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [wholeYears, startsOnCommencement, atLeastRoundedLifeExpectancy, atMostStatutoryMaximum] =>
+        social_market_linked_single_term wholeYears startsOnCommencement atLeastRoundedLifeExpectancy atMostStatutoryMaximum
+    | _ => false)
+theorem social_market_linked_single_term_truth_table_row_count : social_market_linked_single_term_truth_table.length = 16 := by simp [social_market_linked_single_term_truth_table, booleanAssignments_length]
+theorem social_market_linked_single_term_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_market_linked_single_term_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_market_linked_single_term_truth_table_true_count : booleanTrueCount social_market_linked_single_term_truth_table = 1 := by decide
+theorem social_market_linked_single_term_truth_table_false_count : booleanFalseCount social_market_linked_single_term_truth_table = 15 := by decide
+
+def social_market_linked_joint_term_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [wholeYears, startsOnCommencement, atLeastBothRoundedExpectancies, atMostJointMaximum] =>
+        social_market_linked_joint_term wholeYears startsOnCommencement atLeastBothRoundedExpectancies atMostJointMaximum
+    | _ => false)
+theorem social_market_linked_joint_term_truth_table_row_count : social_market_linked_joint_term_truth_table.length = 16 := by simp [social_market_linked_joint_term_truth_table, booleanAssignments_length]
+theorem social_market_linked_joint_term_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_market_linked_joint_term_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_market_linked_joint_term_truth_table_true_count : booleanTrueCount social_market_linked_joint_term_truth_table = 1 := by decide
+theorem social_market_linked_joint_term_truth_table_false_count : booleanFalseCount social_market_linked_joint_term_truth_table = 15 := by decide
+
+def social_market_linked_payment_band_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [totalAtLeastNinetyPercent, totalAtMostOneTenPercent] =>
+        social_market_linked_payment_band totalAtLeastNinetyPercent totalAtMostOneTenPercent
+    | _ => false)
+theorem social_market_linked_payment_band_truth_table_row_count : social_market_linked_payment_band_truth_table.length = 4 := by simp [social_market_linked_payment_band_truth_table, booleanAssignments_length]
+theorem social_market_linked_payment_band_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_market_linked_payment_band_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_market_linked_payment_band_truth_table_true_count : booleanTrueCount social_market_linked_payment_band_truth_table = 1 := by decide
+theorem social_market_linked_payment_band_truth_table_false_count : booleanFalseCount social_market_linked_payment_band_truth_table = 3 := by decide
+
+def social_market_linked_prorata_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [commencementNotJulyFirst] =>
+        social_market_linked_prorata commencementNotJulyFirst
+    | _ => false)
+theorem social_market_linked_prorata_truth_table_row_count : social_market_linked_prorata_truth_table.length = 2 := by simp [social_market_linked_prorata_truth_table, booleanAssignments_length]
+theorem social_market_linked_prorata_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_market_linked_prorata_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_market_linked_prorata_truth_table_true_count : booleanTrueCount social_market_linked_prorata_truth_table = 1 := by decide
+theorem social_market_linked_prorata_truth_table_false_count : booleanFalseCount social_market_linked_prorata_truth_table = 1 := by decide
+
+def social_market_linked_june_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commencementInJune, noPaymentInFirstFinancialYear] =>
+        social_market_linked_june_exception commencementInJune noPaymentInFirstFinancialYear
+    | _ => false)
+theorem social_market_linked_june_exception_truth_table_row_count : social_market_linked_june_exception_truth_table.length = 4 := by simp [social_market_linked_june_exception_truth_table, booleanAssignments_length]
+theorem social_market_linked_june_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_market_linked_june_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_market_linked_june_exception_truth_table_true_count : booleanTrueCount social_market_linked_june_exception_truth_table = 1 := by decide
+theorem social_market_linked_june_exception_truth_table_false_count : booleanFalseCount social_market_linked_june_exception_truth_table = 3 := by decide
+
+def social_market_linked_balance_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [testAmountBasedOnStatutoryTotal, testAmountExceedsBalance] =>
+        social_market_linked_balance_payment testAmountBasedOnStatutoryTotal testAmountExceedsBalance
+    | _ => false)
+theorem social_market_linked_balance_payment_truth_table_row_count : social_market_linked_balance_payment_truth_table.length = 4 := by simp [social_market_linked_balance_payment_truth_table, booleanAssignments_length]
+theorem social_market_linked_balance_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_market_linked_balance_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_market_linked_balance_payment_truth_table_true_count : booleanTrueCount social_market_linked_balance_payment_truth_table = 1 := by decide
+theorem social_market_linked_balance_payment_truth_table_false_count : booleanFalseCount social_market_linked_balance_payment_truth_table = 3 := by decide
+
+def social_market_linked_final_balance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [positiveBalanceAtTermEnd] =>
+        social_market_linked_final_balance positiveBalanceAtTermEnd
+    | _ => false)
+theorem social_market_linked_final_balance_truth_table_row_count : social_market_linked_final_balance_truth_table.length = 2 := by simp [social_market_linked_final_balance_truth_table, booleanAssignments_length]
+theorem social_market_linked_final_balance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_market_linked_final_balance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_market_linked_final_balance_truth_table_true_count : booleanTrueCount social_market_linked_final_balance_truth_table = 1 := by decide
+theorem social_market_linked_final_balance_truth_table_false_count : booleanFalseCount social_market_linked_final_balance_truth_table = 1 := by decide
+
+def social_market_linked_negative_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [secretarySatisfied, atLeastThreeCommutations, atLeastThreeWithinSixMonths, sinceFirstSocialSecurityPayment] =>
+        social_market_linked_negative secretarySatisfied atLeastThreeCommutations atLeastThreeWithinSixMonths sinceFirstSocialSecurityPayment
+    | _ => false)
+theorem social_market_linked_negative_truth_table_row_count : social_market_linked_negative_truth_table.length = 16 := by simp [social_market_linked_negative_truth_table, booleanAssignments_length]
+theorem social_market_linked_negative_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_market_linked_negative_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_market_linked_negative_truth_table_true_count : booleanTrueCount social_market_linked_negative_truth_table = 1 := by decide
+theorem social_market_linked_negative_truth_table_false_count : booleanFalseCount social_market_linked_negative_truth_table = 15 := by decide
+
+def social_market_linked_any_date_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [positiveDeterminationUnder11] =>
+        social_market_linked_any_date positiveDeterminationUnder11
+    | _ => false)
+theorem social_market_linked_any_date_truth_table_row_count : social_market_linked_any_date_truth_table.length = 2 := by simp [social_market_linked_any_date_truth_table, booleanAssignments_length]
+theorem social_market_linked_any_date_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_market_linked_any_date_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_market_linked_any_date_truth_table_true_count : booleanTrueCount social_market_linked_any_date_truth_table = 1 := by decide
+theorem social_market_linked_any_date_truth_table_false_count : booleanFalseCount social_market_linked_any_date_truth_table = 1 := by decide
+
+def social_military_invalidity_exempt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [militaryInvalidityPensionStream] =>
+        social_military_invalidity_exempt militaryInvalidityPensionStream
+    | _ => false)
+theorem social_military_invalidity_exempt_truth_table_row_count : social_military_invalidity_exempt_truth_table.length = 2 := by simp [social_military_invalidity_exempt_truth_table, booleanAssignments_length]
+theorem social_military_invalidity_exempt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_military_invalidity_exempt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_military_invalidity_exempt_truth_table_true_count : booleanTrueCount social_military_invalidity_exempt_truth_table = 1 := by decide
+theorem social_military_invalidity_exempt_truth_table_false_count : booleanFalseCount social_military_invalidity_exempt_truth_table = 1 := by decide
+
+def social_fla_streams_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [originalStreamAcquired, partnerEntitledUnderSplitOrOrder, ongoingSeriesPaid] =>
+        social_fla_streams originalStreamAcquired partnerEntitledUnderSplitOrOrder ongoingSeriesPaid
+    | _ => false)
+theorem social_fla_streams_truth_table_row_count : social_fla_streams_truth_table.length = 8 := by simp [social_fla_streams_truth_table, booleanAssignments_length]
+theorem social_fla_streams_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_fla_streams_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_fla_streams_truth_table_true_count : booleanTrueCount social_fla_streams_truth_table = 1 := by decide
+theorem social_fla_streams_truth_table_false_count : booleanFalseCount social_fla_streams_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

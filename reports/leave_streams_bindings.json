@@ -1,0 +1,289 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-900240c49a5fbe491121.json",
+      "candidate_sha256": "5e837a089249f445dbde43e887ea0039242e28686a3993e539bd29d30e6ee296",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:0209f371bf07d00d074f21a29a2f5807935bd8e5d1f0c7d9e7a4b7eb0e0c8d7a",
+      "reviewed_rule": "cca_definition_scope_exception",
+      "reviewed_formula_sha256": "965a3a9512055905aacfa416e62748a525f7774854cb440afb891c764de3ae21",
+      "assumptions": "The output is the default definition exclusion. Part XI and Schedule 2 are alternative locations. Contrary intention is an independent finding.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "part": false,
+            "schedule": true,
+            "contrary": false
+          },
+          "candidate_inputs": {
+            "part_xi_used": false,
+            "schedule_2_used": true,
+            "contrary_intention_appears": false
+          },
+          "reviewed_inputs": {
+            "expressionInPartXIOrSchedule2": true,
+            "contraryIntention": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "part": true,
+            "schedule": false,
+            "contrary": false
+          },
+          "candidate_inputs": {
+            "part_xi_used": true,
+            "schedule_2_used": false,
+            "contrary_intention_appears": false
+          },
+          "reviewed_inputs": {
+            "expressionInPartXIOrSchedule2": true,
+            "contraryIntention": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "part": true,
+            "schedule": true,
+            "contrary": false
+          },
+          "candidate_inputs": {
+            "part_xi_used": true,
+            "schedule_2_used": true,
+            "contrary_intention_appears": false
+          },
+          "reviewed_inputs": {
+            "expressionInPartXIOrSchedule2": true,
+            "contraryIntention": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "part": true,
+            "schedule": true,
+            "contrary": true
+          },
+          "candidate_inputs": {
+            "part_xi_used": true,
+            "schedule_2_used": true,
+            "contrary_intention_appears": true
+          },
+          "reviewed_inputs": {
+            "expressionInPartXIOrSchedule2": true,
+            "contraryIntention": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-59db3ff8591c44f3f4f6.json",
+      "candidate_sha256": "e74a6c15dd01bc533f96bc16cd3cb3bc781bfe37a4d0e86e7442fac909b441d4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:b51d0238d6480be4c1959f3ab91cb7851fa4c19680b94ad12f42938845ff9abe",
+      "reviewed_rule": "fair_parental_leave_no_extension",
+      "reviewed_formula_sha256": "5c1fc1dca79555ba49fc031a17c4ead9d507781385754108fd704825ce860131",
+      "assumptions": "The draft describes the non-extension result for events during unpaid parental leave. The comparison is restricted to that context.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "duringLeave": true,
+            "paid": false,
+            "keeping": true
+          },
+          "candidate_inputs": {
+            "paid_leave_taken": false,
+            "keeping_in_touch_work_performed": true
+          },
+          "reviewed_inputs": {
+            "duringUnpaidParentalLeave": true,
+            "takesPaidLeave": false,
+            "worksKeepingInTouchDay": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "duringLeave": true,
+            "paid": true,
+            "keeping": false
+          },
+          "candidate_inputs": {
+            "paid_leave_taken": true,
+            "keeping_in_touch_work_performed": false
+          },
+          "reviewed_inputs": {
+            "duringUnpaidParentalLeave": true,
+            "takesPaidLeave": true,
+            "worksKeepingInTouchDay": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-0d5886d2649ab5b23e29.json",
+      "candidate_sha256": "d68f61ef55daa9bffd1f2d665294f281be967cc18d09a4641f1022dae95ee4dc",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "reviewed_rule": "social_market_linked_exempt",
+      "reviewed_formula_sha256": "17462a5775b1ec2792f6f343840366372cdc9eb0257b125185fc7c41fe36c00e",
+      "assumptions": "The contract and Secretary findings are supplied independently. The two section 9BA(1) paths are alternatives.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-aa33ed8ff9265bfab870.json",
+      "candidate_sha256": "fa8d85a47cd5ad83881b54bb7a211b77afa1a497fe2bc137ecb8cb5247551222",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:be282f0da5b73eeab4b8a33cffdbaca9a8c72ee024d4c98c3018570f0960c5b8",
+      "reviewed_rule": "social_military_invalidity_exempt",
+      "reviewed_formula_sha256": "52d8eb31f805de72b9d8b1b492baedc19a13aaca51418c31227ba763e2751f5a",
+      "assumptions": "The military invalidity pension stream finding is supplied independently.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-0bd671ce4afadd2f684a.json",
+      "candidate_sha256": "f4a2a19d18e6ce14dfa5e71d2f18ddcc996e6c2eba9cf71f4fd859485bea8b53",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:e65c5468a93f9f6b175b2f7f03ec1471edd62aa41325e7fc80e88aaddfdec6b6",
+      "reviewed_rule": "social_fla_streams",
+      "reviewed_formula_sha256": "351122f7b32300e99db4e3bcb8844224030b78353e21b41649893d4b2150d96a",
+      "assumptions": "Restrict to ongoing series and treat entitlement under a qualifying split or order as an independent finding. The reviewed output classifies the stream.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acquired": true,
+            "entitled": true,
+            "splitB": false,
+            "splitC": false,
+            "order": true,
+            "ongoing": true
+          },
+          "candidate_inputs": {
+            "income_stream_acquired": true,
+            "partner_entitled": true,
+            "payment_split_part_viiib": false,
+            "payment_split_part_viiic": false,
+            "order_part_viiiaa": true
+          },
+          "reviewed_inputs": {
+            "originalStreamAcquired": true,
+            "partnerEntitledUnderSplitOrOrder": true,
+            "ongoingSeriesPaid": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquired": true,
+            "entitled": true,
+            "splitB": false,
+            "splitC": true,
+            "order": false,
+            "ongoing": true
+          },
+          "candidate_inputs": {
+            "income_stream_acquired": true,
+            "partner_entitled": true,
+            "payment_split_part_viiib": false,
+            "payment_split_part_viiic": true,
+            "order_part_viiiaa": false
+          },
+          "reviewed_inputs": {
+            "originalStreamAcquired": true,
+            "partnerEntitledUnderSplitOrOrder": true,
+            "ongoingSeriesPaid": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquired": true,
+            "entitled": true,
+            "splitB": true,
+            "splitC": false,
+            "order": false,
+            "ongoing": true
+          },
+          "candidate_inputs": {
+            "income_stream_acquired": true,
+            "partner_entitled": true,
+            "payment_split_part_viiib": true,
+            "payment_split_part_viiic": false,
+            "order_part_viiiaa": false
+          },
+          "reviewed_inputs": {
+            "originalStreamAcquired": true,
+            "partnerEntitledUnderSplitOrOrder": true,
+            "ongoingSeriesPaid": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquired": true,
+            "entitled": true,
+            "splitB": true,
+            "splitC": true,
+            "order": false,
+            "ongoing": true
+          },
+          "candidate_inputs": {
+            "income_stream_acquired": true,
+            "partner_entitled": true,
+            "payment_split_part_viiib": true,
+            "payment_split_part_viiic": true,
+            "order_part_viiiaa": false
+          },
+          "reviewed_inputs": {
+            "originalStreamAcquired": true,
+            "partnerEntitledUnderSplitOrOrder": true,
+            "ongoingSeriesPaid": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d2ea4873fba96029d821f5700c8ffac8aabb651ce8d88213845797b40daa7230"
+}

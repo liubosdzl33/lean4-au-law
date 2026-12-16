@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5fdeaf98322e72fc42c542705323b864070fe817e0430eede61d53451e157eb5",
+  "scenarios_sha256": "eb140e1acb536a88a56f11c2bca223bebbab4163b20b86386f476e54c02a702f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -6073,6 +6073,303 @@
           "source_key": "social-security-act-1991",
           "provision": "9A",
           "sha256": "b1477cd6d23e61f09fc14b1ffdc33bf0b7484ddb22505cb6a16f73b5d7de2116"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-definition-exception",
+      "interpretation": "The Part XI and Schedule 2 exclusion yields to contrary intention.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_definition_scope_exception",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4KA",
+          "sha256": "a8564c7d8280fb5caa77ba63dd499d69ebe664251d9f5137ecccc65eb6cb655c"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-severability-order",
+      "interpretation": "The severability protection is subject to the specified orders.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_severable_remainder",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4L",
+          "sha256": "4349bfb75e8bb261be98ed94664bff4e7922e30d11ae8e2b8a8c01f466d60254"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-restraint-concurrent",
+      "interpretation": "The restraint-of-trade saving requires concurrent operation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_restraint_saving",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4M",
+          "sha256": "11a06c7e08c1097ff15ef0e8b13a7a777a953f3ff483871fca2c68d45f0e918f"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-confidence-exception",
+      "interpretation": "The confidence saving excludes the purposes of section 57CD.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_confidence_saving",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4M",
+          "sha256": "a752ffb77f56de584bb0d5aa8261fcbdce6ed20352a0506dcfc17960a1a99786"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-leave-not-extended",
+      "interpretation": "The non-extension rule concerns events during unpaid parental leave.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_parental_leave_no_extension",
+          "source_key": "fair-work-act-2009",
+          "provision": "79B",
+          "sha256": "0fd63a230c5ec9fb64e01af68a6fc19d94b915e3f9d94a00d6103910c4f3dbee"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-replacement-exception",
+      "interpretation": "Flexible unpaid parental leave is excluded from the replacement notice rule.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_replacement_notice",
+          "source_key": "fair-work-act-2009",
+          "provision": "84A",
+          "sha256": "6d60fadfeebf0da6efc93fde8d3d56ec249bac921676162fe0878e9c4b2cfd2c"
+        },
+        {
+          "id": "fair_replacement_notice_exclusion",
+          "source_key": "fair-work-act-2009",
+          "provision": "84A",
+          "sha256": "b434b6ca0c906e0cd686a3d529a6cbede01146ce1e3c9e3168d16c3f11044ad0"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-market-linked-general",
+      "interpretation": "A negative determination defeats the general criteria pathway.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_criteria",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "7e7113c6b2b1739dbf3cac442c2bc3b9287accf407e7b1710de215b6c6f336fe"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-market-linked-alternative",
+      "interpretation": "Grounds for a possible negative determination do not establish that one has been made.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "beneficiaryOrReversionaryPartner": true,
+          "commencedInSpecifiedWindow": true,
+          "meetsContractRequirements": true,
+          "negativeDetermination": false,
+          "secretarySatisfiedRequirementsImplemented": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_criteria",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "7e7113c6b2b1739dbf3cac442c2bc3b9287accf407e7b1710de215b6c6f336fe"
+        },
+        {
+          "id": "social_market_linked_exempt",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "16a5f3bdb4144502146924914e862c3825623b0f5ffe30d82b9b8e69004c4ee3"
+        },
+        {
+          "id": "social_market_linked_negative",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "e53790229b77396c7d4a6e10aefd6337719d55de87864f09160eb18abea2ba62"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-market-linked-determination",
+      "interpretation": "The alternative pathway requires a positive determination.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_determination",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "d8e1c47c906938fe71d089d53ad745c1aa118031844e3f998bde9f675d100607"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-single-term-start",
+      "interpretation": "The single-beneficiary term must start on the commencement day.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_single_term",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "4a0d028e5965ee3758872ad8105cc75397c87cbba94a41ff5b3a49c9b321abdf"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-joint-term-lower",
+      "interpretation": "The joint term must meet both rounded life expectancies.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_joint_term",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "2ba4286869945bbebcb79b9fe7ce40f4d37f3fca96ffc26406142c77e88b65b6"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-june-exception",
+      "interpretation": "The first-year exception requires June commencement and no payment.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "commencementInJune": true,
+          "noPaymentInFirstFinancialYear": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_june_exception",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "9aa0b6eec3d49938e99816d8eba7add1ed8c25132542c250cd1d220af45564fd"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-balance-excess",
+      "interpretation": "The balance-payment adjustment requires an excess over the balance.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_market_linked_balance_payment",
+          "source_key": "social-security-act-1991",
+          "provision": "9BA",
+          "sha256": "2806a31b94be5478335482bb9ba46379267e35dc3497be9d4ef8462311eed6e4"
+        }
+      ]
+    },
+    {
+      "id": "leave-stream-military-stream",
+      "interpretation": "The military invalidity pathway requires that kind of income stream.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_military_invalidity_exempt",
+          "source_key": "social-security-act-1991",
+          "provision": "9BB",
+          "sha256": "71f475524492d92d3f7cfc3732fb8064e9a93ceb659befae0ebd5f9833b8a3e0"
         }
       ]
     }

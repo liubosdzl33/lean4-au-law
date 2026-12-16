@@ -85,3 +85,5 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/directors_compliance.json --output reports/directors_compliance_bindings.json --check
           python3 tools/audit_federal_version_inventory.py --first data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-16.json --second data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json --output reports/federal_version_inventory_2026-12-17.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/limits_cancellation.json --output reports/limits_cancellation_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/leave_streams.json --output reports/leave_streams_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/next_review_v5_drafts.json,reports/candidates/next_review_v5 --output reports/next_review_v5_usage.json --include-reused --check

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:19:49.086854+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "9BB",
+  "provision_key": "v3:be282f0da5b73eeab4b8a33cffdbaca9a8c72ee024d4c98c3018570f0960c5b8",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BB Meaning of asset ‑ test exempt income stream—military invalidity pension income stream",
+  "extractor_version": 5,
+  "provision_sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 266,
+    "sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aa33ed8ff9265bfab870.",
+  "usage": {
+    "elapsed_ms": 1795.93,
+    "prompt_sha256": "1bd51a6054a983f456867d39e3096c679f9e77183cf17303b2bff7049e3f7cb2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 165,
+    "load_duration_ns": 135102314
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1795.93,
+        "prompt_sha256": "1bd51a6054a983f456867d39e3096c679f9e77183cf17303b2bff7049e3f7cb2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 135102314
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_aa33ed8ff9265bfab870",
+    "meaning": "true means the income stream is a military invalidity pension income stream",
+    "inputs": [
+      "income_stream_is_military_invalidity_pension"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_stream_is_military_invalidity_pension",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model other types of income streams or exceptions",
+      "does not model the definition of 'military invalidity pension income stream'",
+      "does not model the broader context of 'asset - test exempt income stream'"
+    ]
+  },
+  "formula": {
+    "var": "income_stream_is_military_invalidity_pension"
+  },
+  "evidence_span": {
+    "start": 91,
+    "end": 266,
+    "sha256": "f7c160049b825e17408414441e58727de31e0fb17515724ce1766ea5815aea9f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

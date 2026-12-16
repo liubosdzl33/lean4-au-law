@@ -1,0 +1,51 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4L",
+  "provision_key": "v3:381c630a92412cc5c73e9b670a693d1fb02ca11367de02ae719bebf764ec70fc",
+  "provision_sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4L": {
+      "start": 0,
+      "end": 400,
+      "sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_severable_remainder",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractAfterCommencement",
+        "contraventionByIncludedProvision",
+        "provisionSeverable",
+        "controllingOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractAfterCommencement"
+          },
+          {
+            "var": "contraventionByIncludedProvision"
+          },
+          {
+            "var": "provisionSeverable"
+          },
+          {
+            "not": {
+              "var": "controllingOrder"
+            }
+          }
+        ]
+      },
+      "review_note": "Subject to the specified orders, the Act does not affect the remainder of a contract where the offending provision is severable.",
+      "passage_ids": [
+        "4L"
+      ]
+    }
+  ]
+}

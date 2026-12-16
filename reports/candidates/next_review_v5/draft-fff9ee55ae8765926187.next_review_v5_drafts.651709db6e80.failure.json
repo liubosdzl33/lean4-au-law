@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "fair-work-act-2009",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision_key": "v3:ff1efa0cddc3c12d75246ec174adc0bbcb502ee22d361339d420298d4a6dad20",
+  "focus": "1",
+  "focus_sha256": "7fca753a94b4bad8a0928478b05d9693afb8b189287d8dd495bf0188f17180c0",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3075.91,
+        "prompt_sha256": "ceee17af46211bff4926528c773c6b880385e9c839e0bf6b6f8417321b3a1237",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1232,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 278,
+        "load_duration_ns": 131387207
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3045.92,
+        "prompt_sha256": "86fc059f58293df89d749e00bac220f60e9313189c441e8d55296a5798950a8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1497,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 269,
+        "load_duration_ns": 131742333
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3037.27,
+        "prompt_sha256": "86fc059f58293df89d749e00bac220f60e9313189c441e8d55296a5798950a8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1497,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 269,
+        "load_duration_ns": 140669975
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    }
+  ]
+}

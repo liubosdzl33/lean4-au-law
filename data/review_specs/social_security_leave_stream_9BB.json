@@ -1,0 +1,33 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "9BB",
+  "provision_key": "v3:be282f0da5b73eeab4b8a33cffdbaca9a8c72ee024d4c98c3018570f0960c5b8",
+  "provision_sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9BB": {
+      "start": 0,
+      "end": 266,
+      "sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_military_invalidity_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "militaryInvalidityPensionStream"
+      ],
+      "formula": {
+        "var": "militaryInvalidityPensionStream"
+      },
+      "review_note": "A military invalidity pension income stream is asset-test exempt.",
+      "passage_ids": [
+        "9BB"
+      ]
+    }
+  ]
+}

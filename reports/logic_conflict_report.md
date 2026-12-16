@@ -1,9 +1,16 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the joint ventures and employee choice increment
+**Prepared:** 17 December 2026, after the leave and market-linked streams increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Leave and market-linked streams
+
+The [new increment](../docs/LEAVE_AND_MARKET_STREAMS.md) adds 14 checks
+covering statutory construction, leave notice exceptions, and selected
+income-stream conditions. Separate Lean arithmetic checks cover the annual
+payment band and term bounds using supplied inputs.
 
 ## Joint ventures and employee choice
 

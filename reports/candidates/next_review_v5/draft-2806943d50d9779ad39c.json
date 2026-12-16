@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:21:19.626179+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "4",
+  "provision_key": "v3:fd0961b09dff5c80a30bd446acbe6fbad214d96291f97a8c54bb7c9c2386e748",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 3 — Guide to this Act / section 4 Guide to this Act",
+  "extractor_version": 5,
+  "provision_sha256": "9631ebd70b1b91fc84fdda5e1123f597f00bb1fc507ea4350dc2b691c8b83f3c",
+  "focus": "1",
+  "focus_span": {
+    "start": 41,
+    "end": 908,
+    "sha256": "26224fdbed7a3b697490c1a877cf8c7d58f2ec13efa29f8f28e866aa2f5320a9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2806943d50d9779ad39c.",
+  "usage": {
+    "elapsed_ms": 1779.09,
+    "prompt_sha256": "0a216e115e39165d0419274f9389c5d6638fb40e642e4ddcef1b329e10b67aca",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 532,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 143532000
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1779.09,
+        "prompt_sha256": "0a216e115e39165d0419274f9389c5d6638fb40e642e4ddcef1b329e10b67aca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 532,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 143532000
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_2806943d50d9779ad39c",
+    "meaning": "true means the Act is about workplace relations",
+    "inputs": [
+      "act_about_workplace_relations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_about_workplace_relations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify what constitutes 'workplace relations' for the purposes of this Act",
+      "the text does not address exceptions to the Act's scope",
+      "the text does not define 'terms and conditions of employment'"
+    ]
+  },
+  "formula": {
+    "var": "act_about_workplace_relations"
+  },
+  "evidence_span": {
+    "start": 41,
+    "end": 87,
+    "sha256": "d761eb43aa254636f4d5729a645a18db27bedca0abfca0b0e19ad366686d8ea1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:20:06.163709+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "4M",
+  "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence",
+  "extractor_version": 5,
+  "provision_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+  "focus": "1",
+  "focus_span": {
+    "start": 75,
+    "end": 389,
+    "sha256": "0118f1f0b5bd437d8603d838ca928bded874ac6807dbb588da0b8b27ea7db636"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c0f821c0e921d4a00160.",
+  "usage": {
+    "elapsed_ms": 1935.32,
+    "prompt_sha256": "d46035e357db8b073dd8f34b37fa3419771a16898e7caa88309a804d1c956bb9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 384,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 132808103
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1935.32,
+        "prompt_sha256": "d46035e357db8b073dd8f34b37fa3419771a16898e7caa88309a804d1c956bb9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 384,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 132808103
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c0f821c0e921d4a00160",
+    "meaning": "true means the law relating to restraint of trade or breaches of confidence is not affected by this Act",
+    "inputs": [
+      "law_restraint_trade",
+      "law_breaches_confidence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "law_restraint_trade",
+          "value": true
+        },
+        {
+          "input": "law_breaches_confidence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the concurrent operation of law relating to restraint of trade is not modeled",
+      "the interpretation of this Act by law referred to in (a) or (b) is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "law_restraint_trade"
+      },
+      {
+        "var": "law_breaches_confidence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 75,
+    "end": 121,
+    "sha256": "0716ec8659746104f843e9e81881fd258bf3f1b04abcc1cc98cde291fa398457"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,150 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:20:23.007958+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "9C",
+  "provision_key": "v3:e65c5468a93f9f6b175b2f7f03ec1471edd62aa41325e7fc80e88aaddfdec6b6",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9C Family law affected income streams",
+  "extractor_version": 5,
+  "provision_sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 743,
+    "sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0bd671ce4afadd2f684a.",
+  "usage": {
+    "elapsed_ms": 3118.95,
+    "prompt_sha256": "825c40088d2ff18c73ec1f14aac5a0a77d480a69ac24a2f54f8834dce6f28e63",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 494,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 305,
+    "load_duration_ns": 134770163
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3118.95,
+        "prompt_sha256": "825c40088d2ff18c73ec1f14aac5a0a77d480a69ac24a2f54f8834dce6f28e63",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 494,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 305,
+        "load_duration_ns": 134770163
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0bd671ce4afadd2f684a",
+    "meaning": "true means the non-member is entitled to a portion of the income stream under specified family law orders",
+    "inputs": [
+      "income_stream_acquired",
+      "partner_entitled",
+      "payment_split_part_viiib",
+      "payment_split_part_viiic",
+      "order_part_viiiaa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_stream_acquired",
+          "value": true
+        },
+        {
+          "input": "partner_entitled",
+          "value": true
+        },
+        {
+          "input": "payment_split_part_viiib",
+          "value": true
+        },
+        {
+          "input": "order_part_viiiaa",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "income_stream_acquired",
+          "value": true
+        },
+        {
+          "input": "partner_entitled",
+          "value": true
+        },
+        {
+          "input": "payment_split_part_viiic",
+          "value": true
+        },
+        {
+          "input": "order_part_viiiaa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "does not model the exact nature of the income stream",
+      "does not model the legal definitions of 'income stream'",
+      "does not model the conditions under which the income stream is paid as a series of ongoing payments"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "income_stream_acquired"
+          },
+          {
+            "var": "partner_entitled"
+          },
+          {
+            "var": "payment_split_part_viiib"
+          },
+          {
+            "var": "order_part_viiiaa"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "income_stream_acquired"
+          },
+          {
+            "var": "partner_entitled"
+          },
+          {
+            "var": "payment_split_part_viiic"
+          },
+          {
+            "var": "order_part_viiiaa"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 440,
+    "end": 743,
+    "sha256": "844cb0dfaf5f7e350a9bb780df9bc7c0467be6f4a43b225c2e985722bfac7a8f"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

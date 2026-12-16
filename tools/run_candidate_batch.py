@@ -27,6 +27,21 @@ from tools.propose_sections import extract_provisions  # noqa: E402
 from tools.source_files import fetch_or_load_source  # noqa: E402
 
 
+
+class ModelBusyError(RuntimeError):
+    pass
+
+
+def run_model_command(command: list[str], *, wait_for_model: bool):
+    """Let the proposal process own the inference lock."""
+    if not wait_for_model:
+        probe = acquire_model_workload_lock(blocking=False)
+        if probe is None:
+            raise ModelBusyError("local model is busy; retry later or use --wait-for-model")
+        probe.close()
+        command = [*command, "--no-wait-for-model"]
+    return subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+
 def failure_artifact_path(output: Path, checkpoint: Path, jobs_sha: str) -> Path:
     """Keep failure evidence from separate batches at distinct paths."""
     return output.with_suffix(f".{checkpoint.stem}.{jobs_sha[:12]}.failure.json")
@@ -171,12 +186,6 @@ def main() -> int:
                 elif args.max_new is not None and attempted >= args.max_new:
                     result["status"] = "pending"
                 else:
-                    model_lock = acquire_model_workload_lock(blocking=False)
-                    if model_lock is None and args.wait_for_model:
-                        print("Waiting for the shared local model lock", flush=True)
-                        model_lock = acquire_model_workload_lock()
-                    if model_lock is None:
-                        parser.error("local model is busy; retry later or use --wait-for-model")
                     attempted += 1
                     command = [sys.executable, str(ROOT / "tools/propose_boolean_rule.py"),
                                "--manifest", str(args.manifest.resolve()), "--source-key", key,
@@ -185,8 +194,10 @@ def main() -> int:
                                "--output", str(output.resolve()), "--check-lean",
                                "--failure-report", str(failure_report.resolve())]
                     previous_failure = failure_report.stat().st_mtime_ns if failure_report.is_file() else None
-                    with model_lock:
-                        run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+                    try:
+                        run = run_model_command(command, wait_for_model=args.wait_for_model)
+                    except ModelBusyError as exc:
+                        parser.error(str(exc))
                     failure_report_written = (failure_report.is_file()
                                               and failure_report.stat().st_mtime_ns != previous_failure)
                     if run.returncode:

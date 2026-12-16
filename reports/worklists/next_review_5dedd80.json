@@ -1,0 +1,304 @@
+{
+  "source_summaries": [
+    {
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "unmatched_headings": 1842,
+      "matched_headings": 71
+    },
+    {
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "unmatched_headings": 1596,
+      "matched_headings": 100
+    },
+    {
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "unmatched_headings": 1286,
+      "matched_headings": 13
+    }
+  ],
+  "items": [
+    {
+      "id": "54efe66e55325b5883c79b3a592eaa87d770e500cb5a9cb732003d72a9349607",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "4KA",
+      "provision_key": "v3:0209f371bf07d00d074f21a29a2f5807935bd8e5d1f0c7d9e7a4b7eb0e0c8d7a",
+      "provision_sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4KA Definitions etc. that do not apply in Part XI or Schedule 2",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "90670f5bda134b5b6f36ecb9dd1e281142ce0b3487977ae16d32f63e154ae177",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "79B",
+      "provision_key": "v3:b51d0238d6480be4c1959f3ab91cb7851fa4c19680b94ad12f42938845ff9abe",
+      "provision_sha256": "9b97fdd51fb3bb643745cfecc36b2f22ffbb07db539b32d764c82dcce11930b2",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79B Unpaid parental leave not extended by paid leave or keeping in touch days",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "234e129397b8d1d9e6d21c4493fb3123113cd82411817b6da8998ba291cd20ff",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "provision_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "9fca134306c3ecb7764f0ac1622337ea55b1ccff8694984d2708dfaef8c92ac5",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "4L",
+      "provision_key": "v3:381c630a92412cc5c73e9b670a693d1fb02ca11367de02ae719bebf764ec70fc",
+      "provision_sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4L Severability",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "821f38be7132a6fbf4db2e35f0f6efe42ef577469d3057cb382535e6613e1877",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "84A",
+      "provision_key": "v3:5eb54cc930dd1091f729292ca6625fda517654bd671a4da13e29f33c882aeb16",
+      "provision_sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "49aff8cb4686c34fc4ba798bf96cc1cdf8e57d6e7516a3d52ebe7b1fe0aaa652",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "9BB",
+      "provision_key": "v3:be282f0da5b73eeab4b8a33cffdbaca9a8c72ee024d4c98c3018570f0960c5b8",
+      "provision_sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BB Meaning of asset ‑ test exempt income stream—military invalidity pension income stream",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "dba7d02b296c473a8ef884c7c46528d0f37ea6b5fa76ac4e7325ad65e6406327",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "4M",
+      "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+      "provision_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "33a6cdeb24b653a762db697de4d60a73626263204ab54a0ed04a6785fc50ffb1",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:c61c533c98da9df148b86fa443785dc34178d777eab5623143e5b8bd8fb35181",
+      "provision_sha256": "c05856129bc57e33f32ad4d17be64abcb41f182fc545d8e1c9840517c3679725",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6251d473843d33e1897eed5ebb39a11cb808f4407524571e6de0fcd680eade3e",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "9C",
+      "provision_key": "v3:e65c5468a93f9f6b175b2f7f03ec1471edd62aa41325e7fc80e88aaddfdec6b6",
+      "provision_sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9C Family law affected income streams",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6b5ac9222aef6c7785a1125cd1ad8025d2556de00ace25f4a02e0c684982b144",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:939918e8efdf64112ba1a701886b46043031e10119ce12b0cb313d78aad97d90",
+      "provision_sha256": "d2b016c6901780b8613c2ed83f2dcc262466e44bd276f258c7c4559e8316f96e",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "3612e0f21f70201129d2216cbce765c7a6c559d20e92456d1d928f50812c2803",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:ff1efa0cddc3c12d75246ec174adc0bbcb502ee22d361339d420298d4a6dad20",
+      "provision_sha256": "5a79d7d32499f075ee97b1822268f9f095d6747324e938962a2c3b46861c5cb9",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "22631317c9e48e89e27a7d404213fc0faf0f8c23bd6b6bdafce35841aea40713",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+      "provision_sha256": "17a0b4eb47a1e668604a3e6aaff3ebc6eb169a9c88eb0dbc43e0f1aaeebc650b",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "68858885907c70623dabd477a0f798b8b843580504d45920cce12fb1c268c479",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:b66cb1cad7114750375993885545a16a8719e6a122c56d2edb00ebc4e0b07055",
+      "provision_sha256": "19410d457fee85b691333364448a3425ab7d9fb4d69b11d3f2f3e297db528a33",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2 Object of this Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "776da590d8cff8f569b82f9626b376c5ffdc49fae61426538c41aa5005aba541",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "4",
+      "provision_key": "v3:fd0961b09dff5c80a30bd446acbe6fbad214d96291f97a8c54bb7c9c2386e748",
+      "provision_sha256": "9631ebd70b1b91fc84fdda5e1123f597f00bb1fc507ea4350dc2b691c8b83f3c",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 3 — Guide to this Act / section 4 Guide to this Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "b1b696daa5e763c4f0a9fcece6a3aeb33556bf5e6afa8f2cc1a056361bb91aaa",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+      "provision_sha256": "a24ed82545950a3e185548519c511d8c547a7e746cb2ef03fd94b27737f27edc",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "b92da19ee03d5cd65e16544b63aa27f8b7782ef5c63b9807358c773ae1a81852",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "2A",
+      "provision_key": "v3:6f9e894cb489b2fe10a6c5573578a2008ed064f2ab229664d18270c8e0458358",
+      "provision_sha256": "510aeebb655fc63b2abb17bc305ec67f0f04edde017606a3506fbd0081b78d0e",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2A Application of Act to Commonwealth and Commonwealth authorities",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "c31dec0b0cd84e4e6428b9a971f1ad1cf271e8200be81fa20db2afa0618f9eac",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "5",
+      "provision_key": "v3:1556b0c77851b3e25c4d5ef7f4d43698f53e4854f457a2872fd0c90f37e58d03",
+      "provision_sha256": "848dd96e8c5fc81c7410e26f48cca5ee220d136542f0fc18a08d7c022670b4ad",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 3 — Guide to this Act / section 5 Terms and conditions of employment (Chapter 2)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "aab57dded8112295f5408ce216310a1e8a035036a8fb7996f678fa716c064fef",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "source_url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:d8fe87025e9159e74dab7cb0bbf03a3142dc642cb34cca2be85e261ecd7da369",
+      "provision_sha256": "e6dcb933e4061c35be776881a3be5954504b8121687d4d4d175dc0f32ddfdb75",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 3 Application of the Criminal Code",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "a64ca3d58c80c1a92ba0f8c7163fc38273f3cfb58b46808e1c7f51b709413e10",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+      "provision": "2B",
+      "provision_key": "v3:c1b2b0f5d887de317f29474273f0f85e153575d48e5c5ba870db4c9bfaf7f30e",
+      "provision_sha256": "231c526771bcca0683355a3c69e5bdec240552d5928234ca63bda4831e6928fa",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2B Application of Act to States and Territories",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "341d98b55bb5b572b1015eea67899ed85da6a5220c7af6bc914cbb563f2de4c3",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "source_url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+      "provision": "6",
+      "provision_key": "v3:bab81a1c3dd3b3b0c945ff991d60319852221b8b990b80b48c99638d4b963c32",
+      "provision_sha256": "46374b70d6bac7bf7c750f422b30374fe8740d934284e9d3e70a48661321b9c8",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 3 — Guide to this Act / section 6 Rights and responsibilities of employees, employers, organisations etc. (Chapter 3)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    }
+  ],
+  "extractor_version": 5,
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "d53f5cdcafde172ea3fa99f25e651308f877e69d42f73466956745712537ac0c",
+  "preferred": {
+    "competition-consumer-act-2010": [
+      "4KA",
+      "4L",
+      "4M"
+    ],
+    "fair-work-act-2009": [
+      "79B",
+      "84A"
+    ],
+    "social-security-act-1991": [
+      "9BA",
+      "9BB",
+      "9C"
+    ]
+  },
+  "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."
+}

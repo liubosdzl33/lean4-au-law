@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:19:44.524687+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "84A",
+  "provision_key": "v3:5eb54cc930dd1091f729292ca6625fda517654bd671a4da13e29f33c882aeb16",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees",
+  "extractor_version": 5,
+  "provision_sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 799,
+    "sha256": "fc747aa5d6682d7dd15bc4f88820d2fe25ade22d2052f31c4f7227dcb9a6d38d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_97dd433b6de4477bdca9.",
+  "usage": {
+    "elapsed_ms": 2528.64,
+    "prompt_sha256": "75cce70581a92eeebc67df6a7e371ee96dcdb6324123712221816fb431fed1cd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 515,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 241,
+    "load_duration_ns": 126623069
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2528.64,
+        "prompt_sha256": "75cce70581a92eeebc67df6a7e371ee96dcdb6324123712221816fb431fed1cd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 515,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 241,
+        "load_duration_ns": 126623069
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_97dd433b6de4477bdca9",
+    "meaning": "true means the employer must notify the replacement employee of the temporary nature of the engagement and the rights of the employee on unpaid parental leave",
+    "inputs": [
+      "notice_given",
+      "engagement_temporary",
+      "rights_informed",
+      "return_to_work_rights_informed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "engagement_temporary",
+          "value": true
+        },
+        {
+          "input": "rights_informed",
+          "value": true
+        },
+        {
+          "input": "return_to_work_rights_informed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific content of the rights under subsections 77A(4) and (5) and section 84 are not modeled",
+      "the effect of section 78 is not fully modeled",
+      "the obligation to notify is not modeled as a separate condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "engagement_temporary"
+      },
+      {
+        "var": "rights_informed"
+      },
+      {
+        "var": "return_to_work_rights_informed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 218,
+    "sha256": "1afdd1b9a5ffe3826a68523a36534b2e89295c2e5dfc894af7797eb0c3b59610"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

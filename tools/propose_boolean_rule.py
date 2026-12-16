@@ -277,6 +277,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True, help="new candidate JSON path")
     parser.add_argument("--check-lean", action="store_true")
     parser.add_argument("--failure-report", type=Path, help="save usage for exhausted draft attempts")
+    parser.add_argument("--no-wait-for-model", action="store_true", help="fail immediately if the local model is busy")
     parser.add_argument("--attempts", type=int, default=3, choices=(1, 2, 3))
     args = parser.parse_args()
     if args.output.suffix != ".json":
@@ -309,7 +310,9 @@ def main() -> int:
     attempts = []
     feedback = ""
     previous_candidate = None
-    lock = acquire_model_workload_lock()
+    lock = acquire_model_workload_lock(blocking=not args.no_wait_for_model)
+    if lock is None:
+        parser.error("local model is busy; retry later")
     try:
         for _ in range(args.attempts):
             candidate, telemetry = request_candidate(

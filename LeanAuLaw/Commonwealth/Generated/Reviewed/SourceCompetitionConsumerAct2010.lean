@@ -6502,6 +6502,99 @@ theorem cca_amount_injury_damages_depends_on_damagesForInjury :
 theorem cca_amount_injury_damages_rejecting_assignment :
     cca_amount_injury_damages false false = false := rfl
 
+/- Reviewed on 2026-12-17. Sections 4 to 4K do not affect the meaning of an expression in Part XI or Schedule 2 unless a contrary intention appears.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4KA Definitions etc. that do not apply in Part XI or Schedule 2.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c. -/
+def cca_definition_scope_exception (expressionInPartXIOrSchedule2 contraryIntention : Bool) : Bool :=
+  (expressionInPartXIOrSchedule2 && (!contraryIntention))
+theorem cca_definition_scope_exception_satisfying_assignment :
+    cca_definition_scope_exception true false = true := rfl
+theorem cca_definition_scope_exception_depends_on_expressionInPartXIOrSchedule2 :
+    (cca_definition_scope_exception false false = false) ∧
+      cca_definition_scope_exception true false = true := by constructor <;> rfl
+theorem cca_definition_scope_exception_depends_on_contraryIntention :
+    (cca_definition_scope_exception true false = true) ∧
+      cca_definition_scope_exception true true = false := by constructor <;> rfl
+theorem cca_definition_scope_exception_rejecting_assignment :
+    cca_definition_scope_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subject to the specified orders, the Act does not affect the remainder of a contract where the offending provision is severable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4L Severability.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03. -/
+def cca_severable_remainder (contractAfterCommencement contraventionByIncludedProvision provisionSeverable controllingOrder : Bool) : Bool :=
+  (contractAfterCommencement && contraventionByIncludedProvision && provisionSeverable && (!controllingOrder))
+theorem cca_severable_remainder_satisfying_assignment :
+    cca_severable_remainder true true true false = true := rfl
+theorem cca_severable_remainder_depends_on_contractAfterCommencement :
+    (cca_severable_remainder false true true false = false) ∧
+      cca_severable_remainder true true true false = true := by constructor <;> rfl
+theorem cca_severable_remainder_depends_on_contraventionByIncludedProvision :
+    (cca_severable_remainder true false true false = false) ∧
+      cca_severable_remainder true true true false = true := by constructor <;> rfl
+theorem cca_severable_remainder_depends_on_provisionSeverable :
+    (cca_severable_remainder true true false false = false) ∧
+      cca_severable_remainder true true true false = true := by constructor <;> rfl
+theorem cca_severable_remainder_depends_on_controllingOrder :
+    (cca_severable_remainder true true true false = true) ∧
+      cca_severable_remainder true true true true = false := by constructor <;> rfl
+theorem cca_severable_remainder_rejecting_assignment :
+    cca_severable_remainder false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Act preserves restraint-of-trade law to the extent it can operate concurrently.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5. -/
+def cca_restraint_saving (restraintLaw capableOfConcurrentOperation : Bool) : Bool :=
+  (restraintLaw && capableOfConcurrentOperation)
+theorem cca_restraint_saving_satisfying_assignment :
+    cca_restraint_saving true true = true := rfl
+theorem cca_restraint_saving_depends_on_restraintLaw :
+    (cca_restraint_saving false true = false) ∧
+      cca_restraint_saving true true = true := by constructor <;> rfl
+theorem cca_restraint_saving_depends_on_capableOfConcurrentOperation :
+    (cca_restraint_saving true false = false) ∧
+      cca_restraint_saving true true = true := by constructor <;> rfl
+theorem cca_restraint_saving_rejecting_assignment :
+    cca_restraint_saving false false = false := rfl
+
+/- Reviewed on 2026-12-17. The confidence-law saving does not apply for section 57CD.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5. -/
+def cca_confidence_saving (confidenceLaw forSection57CD : Bool) : Bool :=
+  (confidenceLaw && (!forSection57CD))
+theorem cca_confidence_saving_satisfying_assignment :
+    cca_confidence_saving true false = true := rfl
+theorem cca_confidence_saving_depends_on_confidenceLaw :
+    (cca_confidence_saving false false = false) ∧
+      cca_confidence_saving true false = true := by constructor <;> rfl
+theorem cca_confidence_saving_depends_on_forSection57CD :
+    (cca_confidence_saving true false = true) ∧
+      cca_confidence_saving true true = false := by constructor <;> rfl
+theorem cca_confidence_saving_rejecting_assignment :
+    cca_confidence_saving false false = false := rfl
+
+/- Reviewed on 2026-12-17. The saved laws do not affect interpretation of this Act.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5. -/
+def cca_saving_interpretation_limit (externalRestraintOrConfidenceLaw : Bool) : Bool :=
+  externalRestraintOrConfidenceLaw
+theorem cca_saving_interpretation_limit_satisfying_assignment :
+    cca_saving_interpretation_limit true = true := rfl
+theorem cca_saving_interpretation_limit_depends_on_externalRestraintOrConfidenceLaw :
+    (cca_saving_interpretation_limit false = false) ∧
+      cca_saving_interpretation_limit true = true := by constructor <;> rfl
+theorem cca_saving_interpretation_limit_rejecting_assignment :
+    cca_saving_interpretation_limit false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10293,5 +10386,65 @@ theorem cca_amount_injury_damages_input_assignments_are_distinct : (booleanAssig
 theorem cca_amount_injury_damages_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem cca_amount_injury_damages_truth_table_true_count : booleanTrueCount cca_amount_injury_damages_truth_table = 1 := by decide
 theorem cca_amount_injury_damages_truth_table_false_count : booleanFalseCount cca_amount_injury_damages_truth_table = 3 := by decide
+
+def cca_definition_scope_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [expressionInPartXIOrSchedule2, contraryIntention] =>
+        cca_definition_scope_exception expressionInPartXIOrSchedule2 contraryIntention
+    | _ => false)
+theorem cca_definition_scope_exception_truth_table_row_count : cca_definition_scope_exception_truth_table.length = 4 := by simp [cca_definition_scope_exception_truth_table, booleanAssignments_length]
+theorem cca_definition_scope_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_definition_scope_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_definition_scope_exception_truth_table_true_count : booleanTrueCount cca_definition_scope_exception_truth_table = 1 := by decide
+theorem cca_definition_scope_exception_truth_table_false_count : booleanFalseCount cca_definition_scope_exception_truth_table = 3 := by decide
+
+def cca_severable_remainder_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [contractAfterCommencement, contraventionByIncludedProvision, provisionSeverable, controllingOrder] =>
+        cca_severable_remainder contractAfterCommencement contraventionByIncludedProvision provisionSeverable controllingOrder
+    | _ => false)
+theorem cca_severable_remainder_truth_table_row_count : cca_severable_remainder_truth_table.length = 16 := by simp [cca_severable_remainder_truth_table, booleanAssignments_length]
+theorem cca_severable_remainder_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem cca_severable_remainder_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem cca_severable_remainder_truth_table_true_count : booleanTrueCount cca_severable_remainder_truth_table = 1 := by decide
+theorem cca_severable_remainder_truth_table_false_count : booleanFalseCount cca_severable_remainder_truth_table = 15 := by decide
+
+def cca_restraint_saving_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [restraintLaw, capableOfConcurrentOperation] =>
+        cca_restraint_saving restraintLaw capableOfConcurrentOperation
+    | _ => false)
+theorem cca_restraint_saving_truth_table_row_count : cca_restraint_saving_truth_table.length = 4 := by simp [cca_restraint_saving_truth_table, booleanAssignments_length]
+theorem cca_restraint_saving_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_restraint_saving_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_restraint_saving_truth_table_true_count : booleanTrueCount cca_restraint_saving_truth_table = 1 := by decide
+theorem cca_restraint_saving_truth_table_false_count : booleanFalseCount cca_restraint_saving_truth_table = 3 := by decide
+
+def cca_confidence_saving_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [confidenceLaw, forSection57CD] =>
+        cca_confidence_saving confidenceLaw forSection57CD
+    | _ => false)
+theorem cca_confidence_saving_truth_table_row_count : cca_confidence_saving_truth_table.length = 4 := by simp [cca_confidence_saving_truth_table, booleanAssignments_length]
+theorem cca_confidence_saving_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_confidence_saving_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_confidence_saving_truth_table_true_count : booleanTrueCount cca_confidence_saving_truth_table = 1 := by decide
+theorem cca_confidence_saving_truth_table_false_count : booleanFalseCount cca_confidence_saving_truth_table = 3 := by decide
+
+def cca_saving_interpretation_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [externalRestraintOrConfidenceLaw] =>
+        cca_saving_interpretation_limit externalRestraintOrConfidenceLaw
+    | _ => false)
+theorem cca_saving_interpretation_limit_truth_table_row_count : cca_saving_interpretation_limit_truth_table.length = 2 := by simp [cca_saving_interpretation_limit_truth_table, booleanAssignments_length]
+theorem cca_saving_interpretation_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem cca_saving_interpretation_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem cca_saving_interpretation_limit_truth_table_true_count : booleanTrueCount cca_saving_interpretation_limit_truth_table = 1 := by decide
+theorem cca_saving_interpretation_limit_truth_table_false_count : booleanFalseCount cca_saving_interpretation_limit_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

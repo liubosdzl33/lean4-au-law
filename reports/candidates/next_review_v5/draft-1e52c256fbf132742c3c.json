@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:21:59.218185+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "3",
+  "provision_key": "v3:d8fe87025e9159e74dab7cb0bbf03a3142dc642cb34cca2be85e261ecd7da369",
+  "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 3 Application of the Criminal Code",
+  "extractor_version": 5,
+  "provision_sha256": "e6dcb933e4061c35be776881a3be5954504b8121687d4d4d175dc0f32ddfdb75",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 107,
+    "sha256": "e6dcb933e4061c35be776881a3be5954504b8121687d4d4d175dc0f32ddfdb75"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1e52c256fbf132742c3c.",
+  "usage": {
+    "elapsed_ms": 1653.53,
+    "prompt_sha256": "15bed183ec548410549cf3f330d1d7e1655b7be2119f030caed55cb192821abe",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 321,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 126659276
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1653.53,
+        "prompt_sha256": "15bed183ec548410549cf3f330d1d7e1655b7be2119f030caed55cb192821abe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 321,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 126659276
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_1e52c256fbf132742c3c",
+    "meaning": "true means that Chapter 2 of the Criminal Code applies to an offence against this Act",
+    "inputs": [
+      "criminal_code_chapter_2_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "criminal_code_chapter_2_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model exceptions to the application of Chapter 2",
+      "does not model the definition of 'offence against this Act'"
+    ]
+  },
+  "formula": {
+    "var": "criminal_code_chapter_2_applies"
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 107,
+    "sha256": "17dad9e8b9fa798650e71b5fca1e82350b4e0aa7669adf51a800d4ad72bd84ed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

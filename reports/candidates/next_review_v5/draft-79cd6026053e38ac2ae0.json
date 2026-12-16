@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:19:32.445909+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "4L",
+  "provision_key": "v3:381c630a92412cc5c73e9b670a693d1fb02ca11367de02ae719bebf764ec70fc",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4L Severability",
+  "extractor_version": 5,
+  "provision_sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 400,
+    "sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_79cd6026053e38ac2ae0.",
+  "usage": {
+    "elapsed_ms": 1814.02,
+    "prompt_sha256": "68baa0eb3579af9c30418bee4da007e841fe017c71c41f23e69caf59fde0cd83",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 127399676
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1814.02,
+        "prompt_sha256": "68baa0eb3579af9c30418bee4da007e841fe017c71c41f23e69caf59fde0cd83",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 127399676
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_79cd6026053e38ac2ae0",
+    "meaning": "true means the contract remains valid and enforceable except for the severable provision",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the severable provision must be identified",
+      "the contract must not contravene the Act by reason of the inclusion of the provision",
+      "no order under section 51ADB, 53ZO or 87 applies"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 400,
+    "sha256": "c9e294652b43919726fd1c245d9469b209b46effc383af009319b966bc3de4ee"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

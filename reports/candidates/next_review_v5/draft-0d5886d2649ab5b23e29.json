@@ -1,0 +1,134 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:19:23.226763+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "9BA",
+  "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams",
+  "extractor_version": 5,
+  "provision_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+  "focus": "1",
+  "focus_span": {
+    "start": 102,
+    "end": 1162,
+    "sha256": "23d03f9d6e96e35dd40562c4106033d8889ad94f6dbace82f74ec11b91f9545b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0d5886d2649ab5b23e29.",
+  "usage": {
+    "elapsed_ms": 3608.01,
+    "prompt_sha256": "b169c909738ee74de1c051b7e43a82aa1007f4674316e64d743b256e1c6fa8d7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 567,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 305,
+    "load_duration_ns": 129046797
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3608.01,
+        "prompt_sha256": "b169c909738ee74de1c051b7e43a82aa1007f4674316e64d743b256e1c6fa8d7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 567,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 305,
+        "load_duration_ns": 129046797
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0d5886d2649ab5b223e29",
+    "meaning": "true means the income stream meets the conditions in subsection (1) of section 9BA",
+    "inputs": [
+      "commencement_day_in_period",
+      "person_primary_beneficiary_or_reversionary",
+      "contract_meets_requirements",
+      "secretary_no_determination",
+      "secretary_satisfied_requirements",
+      "secretary_determination_subsection_11"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commencement_day_in_period",
+          "value": true
+        },
+        {
+          "input": "person_primary_beneficiary_or_reversionary",
+          "value": true
+        },
+        {
+          "input": "contract_meets_requirements",
+          "value": true
+        },
+        {
+          "input": "secretary_no_determination",
+          "value": true
+        },
+        {
+          "input": "secretary_satisfied_requirements",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "secretary_determination_subsection_11",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes other subsections not referenced",
+      "does not model the exact nature of the income stream or contract",
+      "does not model the Secretary’s satisfaction process",
+      "does not model the exact requirements of subsection (2)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "commencement_day_in_period"
+          },
+          {
+            "var": "person_primary_beneficiary_or_reversionary"
+          },
+          {
+            "var": "contract_meets_requirements"
+          },
+          {
+            "var": "secretary_no_determination"
+          },
+          {
+            "var": "secretary_satisfied_requirements"
+          }
+        ]
+      },
+      {
+        "var": "secretary_determination_subsection_11"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 102,
+    "end": 221,
+    "sha256": "76ecc7da6dbda99429c566d358d82a1853b16047934c1f1fc18bd62af4a8491b"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 33,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

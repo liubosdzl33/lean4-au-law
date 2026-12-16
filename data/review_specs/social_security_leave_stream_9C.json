@@ -1,0 +1,45 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "9C",
+  "provision_key": "v3:e65c5468a93f9f6b175b2f7f03ec1471edd62aa41325e7fc80e88aaddfdec6b6",
+  "provision_sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9C": {
+      "start": 0,
+      "end": 743,
+      "sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_fla_streams",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "originalStreamAcquired",
+        "partnerEntitledUnderSplitOrOrder",
+        "ongoingSeriesPaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalStreamAcquired"
+          },
+          {
+            "var": "partnerEntitledUnderSplitOrOrder"
+          },
+          {
+            "var": "ongoingSeriesPaid"
+          }
+        ]
+      },
+      "review_note": "The relevant ongoing payments to the non-member and remaining payments to the member are family law affected streams.",
+      "passage_ids": [
+        "9C"
+      ]
+    }
+  ]
+}

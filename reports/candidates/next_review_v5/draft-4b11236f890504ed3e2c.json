@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:21:44.574280+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "5",
+  "provision_key": "v3:1556b0c77851b3e25c4d5ef7f4d43698f53e4854f457a2872fd0c90f37e58d03",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 3 — Guide to this Act / section 5 Terms and conditions of employment (Chapter 2)",
+  "extractor_version": 5,
+  "provision_sha256": "848dd96e8c5fc81c7410e26f48cca5ee220d136542f0fc18a08d7c022670b4ad",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 141,
+    "sha256": "38efbec003f76762fce43dbb1737131d447327b6d4c071dba824e90dea778530"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4b11236f890504ed3e2c.",
+  "usage": {
+    "elapsed_ms": 1765.31,
+    "prompt_sha256": "4a8cefafc61a2c52609c3d1a3394faae22fd571c689c7e36d277c3619dbd5872",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 326,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 133180841
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1765.31,
+        "prompt_sha256": "4a8cefafc61a2c52609c3d1a3394faae22fd571c689c7e36d277c3619dbd5872",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 326,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 133180841
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_4b11236f890504ed3e2c",
+    "meaning": "the terms and conditions of employment of national system employees are provided for by chapter 2",
+    "inputs": [
+      "chapter_2_provides_terms_conditions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "chapter_2_provides_terms_conditions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific terms and conditions covered",
+      "does not model the definition of national system employees",
+      "does not model the scope of chapter 2 beyond terms and conditions"
+    ]
+  },
+  "formula": {
+    "var": "chapter_2_provides_terms_conditions"
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 140,
+    "sha256": "80ddf1765bfbebcbfd77f33e5269625e69f62b44e5306772d908e4bccf626342"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

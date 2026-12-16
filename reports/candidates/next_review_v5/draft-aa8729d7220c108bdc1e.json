@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:22:08.002586+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2B",
+  "provision_key": "v3:c1b2b0f5d887de317f29474273f0f85e153575d48e5c5ba870db4c9bfaf7f30e",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 2B Application of Act to States and Territories",
+  "extractor_version": 5,
+  "provision_sha256": "231c526771bcca0683355a3c69e5bdec240552d5928234ca63bda4831e6928fa",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 498,
+    "sha256": "415b43acb4baefa9bd19fb2795fd1752c94725c9bf59e012d42c48edc87c8af7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aa8729d7220c108bdc1e.",
+  "usage": {
+    "elapsed_ms": 2881.9,
+    "prompt_sha256": "6da0fe5f2f4a47dafa5af486049a4d51bdf267abbfaeb4770e8939555fc7a0a2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 428,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 273,
+    "load_duration_ns": 136174257
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2881.9,
+        "prompt_sha256": "6da0fe5f2f4a47dafa5af486049a4d51bdf267abbfaeb4770e8939555fc7a0a2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 428,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 273,
+        "load_duration_ns": 136174257
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_aa8729d7220c108bdc1e",
+    "meaning": "true means the Crown in right of each State, Northern Territory, or Australian Capital Territory carries on a business, either directly or by an authority of the State or Territory",
+    "inputs": [
+      "crown_in_right_of_state",
+      "crown_carries_on_business_directly",
+      "crown_carries_on_business_via_authority"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "crown_in_right_of_state",
+          "value": true
+        },
+        {
+          "input": "crown_carries_on_business_directly",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "crown_in_right_of_state",
+          "value": true
+        },
+        {
+          "input": "crown_carries_on_business_via_authority",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific parts of the Act (Part IV, IVBA, V, XIB, XICA, etc.)",
+      "does not model the relationship to 'other provisions' or 'acquisitions provisions'",
+      "does not model the legal effect of the binding provisions"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "crown_in_right_of_state"
+          },
+          {
+            "var": "crown_carries_on_business_directly"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "crown_in_right_of_state"
+          },
+          {
+            "var": "crown_carries_on_business_via_authority"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 307,
+    "sha256": "e2aaf60f5e3213448297b5ff58ab96b458fda5bf8caa075c6e389ab4e555f5fc"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

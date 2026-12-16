@@ -2,14 +2,14 @@
 
 ## Current measured pace — 17 December 2026
 
-The [joint ventures and employee choice increment](JOINT_VENTURES_AND_EMPLOYEE_CHOICE.md) brings
-the ledger to 2,890 rules and 777 matched headings out of 21,601 in 16 pinned
-Commonwealth sources. That leaves 20,824 unmatched. A matched heading may
+The [leave and market-linked streams increment](LEAVE_AND_MARKET_STREAMS.md) brings
+the ledger to 2,912 rules and 785 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,816 unmatched. A matched heading may
 still be partly modeled.
 
 Committed snapshots increased from 535 to 760 headings between 23:07 and
 03:52 AEDT, about 47 per hour. From 01:43 to 03:52 the count rose from 600
-to 760, about 74 per hour. At those rates, 20,824 remaining headings imply
+to 760, about 74 per hour. At those rates, 20,816 remaining headings imply
 about 12–19 days of uninterrupted first-pass matching. These rates are
 based on short periods of reviewed work and may change with complexity.
 

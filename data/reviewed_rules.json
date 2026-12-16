@@ -103476,6 +103476,588 @@
       "excerpt_sha256": "3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9B Meaning of asset ‑ test exempt income stream —life expectancy income streams / subsection (4)"
+    },
+    {
+      "id": "cca_definition_scope_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 4 to 4K do not affect the meaning of an expression in Part XI or Schedule 2 unless a contrary intention appears.",
+      "boolean_inputs": [
+        "expressionInPartXIOrSchedule2",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expressionInPartXIOrSchedule2"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4KA",
+      "provision_key": "v3:0209f371bf07d00d074f21a29a2f5807935bd8e5d1f0c7d9e7a4b7eb0e0c8d7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4KA Definitions etc. that do not apply in Part XI or Schedule 2"
+    },
+    {
+      "id": "cca_severable_remainder",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the specified orders, the Act does not affect the remainder of a contract where the offending provision is severable.",
+      "boolean_inputs": [
+        "contractAfterCommencement",
+        "contraventionByIncludedProvision",
+        "provisionSeverable",
+        "controllingOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractAfterCommencement"
+          },
+          {
+            "var": "contraventionByIncludedProvision"
+          },
+          {
+            "var": "provisionSeverable"
+          },
+          {
+            "not": {
+              "var": "controllingOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4L",
+      "provision_key": "v3:381c630a92412cc5c73e9b670a693d1fb02ca11367de02ae719bebf764ec70fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "716c351e1573035d33a7b6f25a0b33ee7dc6c8e624dde117669d58d4f4857a03",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4L Severability"
+    },
+    {
+      "id": "cca_restraint_saving",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act preserves restraint-of-trade law to the extent it can operate concurrently.",
+      "boolean_inputs": [
+        "restraintLaw",
+        "capableOfConcurrentOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restraintLaw"
+          },
+          {
+            "var": "capableOfConcurrentOperation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4M",
+      "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1)"
+    },
+    {
+      "id": "cca_confidence_saving",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The confidence-law saving does not apply for section 57CD.",
+      "boolean_inputs": [
+        "confidenceLaw",
+        "forSection57CD"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidenceLaw"
+          },
+          {
+            "not": {
+              "var": "forSection57CD"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4M",
+      "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1)"
+    },
+    {
+      "id": "cca_saving_interpretation_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The saved laws do not affect interpretation of this Act.",
+      "boolean_inputs": [
+        "externalRestraintOrConfidenceLaw"
+      ],
+      "formula": {
+        "var": "externalRestraintOrConfidenceLaw"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4M",
+      "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4M Saving of law relating to restraint of trade and breaches of confidence / subsection (1)"
+    },
+    {
+      "id": "fair_parental_leave_no_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Taking paid leave or working a keeping-in-touch day does not extend unpaid parental leave.",
+      "boolean_inputs": [
+        "duringUnpaidParentalLeave",
+        "takesPaidLeave",
+        "worksKeepingInTouchDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringUnpaidParentalLeave"
+          },
+          {
+            "or": [
+              {
+                "var": "takesPaidLeave"
+              },
+              {
+                "var": "worksKeepingInTouchDay"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79B",
+      "provision_key": "v3:b51d0238d6480be4c1959f3ab91cb7851fa4c19680b94ad12f42938845ff9abe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b97fdd51fb3bb643745cfecc36b2f22ffbb07db539b32d764c82dcce11930b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79B Unpaid parental leave not extended by paid leave or keeping in touch days"
+    },
+    {
+      "id": "fair_replacement_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before engaging a replacement the employer must give the specified notices, except for flexible unpaid parental leave.",
+      "boolean_inputs": [
+        "engagingReplacementForParentalLeave",
+        "flexibleUnpaidParentalLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "engagingReplacementForParentalLeave"
+          },
+          {
+            "not": {
+              "var": "flexibleUnpaidParentalLeave"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "84A",
+      "provision_key": "v3:5eb54cc930dd1091f729292ca6625fda517654bd671a4da13e29f33c882aeb16",
+      "extractor_version": 5,
+      "excerpt_sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees / subsection (1)"
+    },
+    {
+      "id": "fair_replacement_notice_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to the taking of flexible unpaid parental leave.",
+      "boolean_inputs": [
+        "flexibleUnpaidParentalLeave"
+      ],
+      "formula": {
+        "var": "flexibleUnpaidParentalLeave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "84A",
+      "provision_key": "v3:5eb54cc930dd1091f729292ca6625fda517654bd671a4da13e29f33c882aeb16",
+      "extractor_version": 5,
+      "excerpt_sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees / subsection (2)"
+    },
+    {
+      "id": "social_market_linked_criteria",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general pathway requires all five criteria in paragraph (1)(a).",
+      "boolean_inputs": [
+        "commencedInSpecifiedWindow",
+        "beneficiaryOrReversionaryPartner",
+        "meetsContractRequirements",
+        "negativeDetermination",
+        "secretarySatisfiedRequirementsImplemented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commencedInSpecifiedWindow"
+          },
+          {
+            "var": "beneficiaryOrReversionaryPartner"
+          },
+          {
+            "var": "meetsContractRequirements"
+          },
+          {
+            "not": {
+              "var": "negativeDetermination"
+            }
+          },
+          {
+            "var": "secretarySatisfiedRequirementsImplemented"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1)"
+    },
+    {
+      "id": "social_market_linked_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A subsection (11) determination is an alternative pathway.",
+      "boolean_inputs": [
+        "positiveDeterminationUnder11"
+      ],
+      "formula": {
+        "var": "positiveDeterminationUnder11"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1)"
+    },
+    {
+      "id": "social_market_linked_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either paragraph (1)(a) or (b) establishes the specified exemption.",
+      "boolean_inputs": [
+        "generalCriteria",
+        "positiveDeterminationUnder11"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "generalCriteria"
+          },
+          {
+            "var": "positiveDeterminationUnder11"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (1)"
+    },
+    {
+      "id": "social_market_linked_single_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The single-beneficiary term must satisfy the whole-year, start and life-expectancy bounds.",
+      "boolean_inputs": [
+        "wholeYears",
+        "startsOnCommencement",
+        "atLeastRoundedLifeExpectancy",
+        "atMostStatutoryMaximum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeYears"
+          },
+          {
+            "var": "startsOnCommencement"
+          },
+          {
+            "var": "atLeastRoundedLifeExpectancy"
+          },
+          {
+            "var": "atMostStatutoryMaximum"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (3)"
+    },
+    {
+      "id": "social_market_linked_joint_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The joint term must satisfy the whole-year, start and combined bounds.",
+      "boolean_inputs": [
+        "wholeYears",
+        "startsOnCommencement",
+        "atLeastBothRoundedExpectancies",
+        "atMostJointMaximum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wholeYears"
+          },
+          {
+            "var": "startsOnCommencement"
+          },
+          {
+            "var": "atLeastBothRoundedExpectancies"
+          },
+          {
+            "var": "atMostJointMaximum"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (4)"
+    },
+    {
+      "id": "social_market_linked_payment_band",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The annual amount is within 90% to 110% of the statutory calculation, subject to exceptions.",
+      "boolean_inputs": [
+        "totalAtLeastNinetyPercent",
+        "totalAtMostOneTenPercent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "totalAtLeastNinetyPercent"
+          },
+          {
+            "var": "totalAtMostOneTenPercent"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (5)"
+    },
+    {
+      "id": "social_market_linked_prorata",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first financial year total is reduced pro rata by days on or after commencement.",
+      "boolean_inputs": [
+        "commencementNotJulyFirst"
+      ],
+      "formula": {
+        "var": "commencementNotJulyFirst"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (6)"
+    },
+    {
+      "id": "social_market_linked_june_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (5) and (6) do not apply for that financial year in the specified case.",
+      "boolean_inputs": [
+        "commencementInJune",
+        "noPaymentInFirstFinancialYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commencementInJune"
+          },
+          {
+            "var": "noPaymentInFirstFinancialYear"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (7)"
+    },
+    {
+      "id": "social_market_linked_balance_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The account balance must be paid instead and the total reduced by the excess.",
+      "boolean_inputs": [
+        "testAmountBasedOnStatutoryTotal",
+        "testAmountExceedsBalance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "testAmountBasedOnStatutoryTotal"
+          },
+          {
+            "var": "testAmountExceedsBalance"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (8)"
+    },
+    {
+      "id": "social_market_linked_final_balance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The positive balance must be paid within 28 days after the end of the term.",
+      "boolean_inputs": [
+        "positiveBalanceAtTermEnd"
+      ],
+      "formula": {
+        "var": "positiveBalanceAtTermEnd"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (9)"
+    },
+    {
+      "id": "social_market_linked_negative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine non-exemption on the specified repeated commutation grounds.",
+      "boolean_inputs": [
+        "secretarySatisfied",
+        "atLeastThreeCommutations",
+        "atLeastThreeWithinSixMonths",
+        "sinceFirstSocialSecurityPayment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secretarySatisfied"
+          },
+          {
+            "var": "atLeastThreeCommutations"
+          },
+          {
+            "var": "atLeastThreeWithinSixMonths"
+          },
+          {
+            "var": "sinceFirstSocialSecurityPayment"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (10)"
+    },
+    {
+      "id": "social_market_linked_any_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination under subsection (11) may be made regardless of commencement day.",
+      "boolean_inputs": [
+        "positiveDeterminationUnder11"
+      ],
+      "formula": {
+        "var": "positiveDeterminationUnder11"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BA",
+      "provision_key": "v3:c6b7c15388c0f0ab97b78cb479d6ba57fa60c6381e99bbf7aaa1957e1884c88f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e028db8cedb6892e8e7ca4446353303021bc15ee7831093bf7e27a6a70b03bdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BA Meaning of asset ‑ test exempt income stream —market ‑ linked income streams / subsection (11A)"
+    },
+    {
+      "id": "social_military_invalidity_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A military invalidity pension income stream is asset-test exempt.",
+      "boolean_inputs": [
+        "militaryInvalidityPensionStream"
+      ],
+      "formula": {
+        "var": "militaryInvalidityPensionStream"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9BB",
+      "provision_key": "v3:be282f0da5b73eeab4b8a33cffdbaca9a8c72ee024d4c98c3018570f0960c5b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "98692b7a34ea3cefd014799bb95c8bf4c033fb446f5d1d23b431fa2184294dbf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9BB Meaning of asset ‑ test exempt income stream—military invalidity pension income stream"
+    },
+    {
+      "id": "social_fla_streams",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relevant ongoing payments to the non-member and remaining payments to the member are family law affected streams.",
+      "boolean_inputs": [
+        "originalStreamAcquired",
+        "partnerEntitledUnderSplitOrOrder",
+        "ongoingSeriesPaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalStreamAcquired"
+          },
+          {
+            "var": "partnerEntitledUnderSplitOrOrder"
+          },
+          {
+            "var": "ongoingSeriesPaid"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9C",
+      "provision_key": "v3:e65c5468a93f9f6b175b2f7f03ec1471edd62aa41325e7fc80e88aaddfdec6b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9C Family law affected income streams"
     }
   ]
 }

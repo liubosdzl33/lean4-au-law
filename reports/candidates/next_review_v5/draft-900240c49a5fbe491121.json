@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:19:07.928448+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "4KA",
+  "provision_key": "v3:0209f371bf07d00d074f21a29a2f5807935bd8e5d1f0c7d9e7a4b7eb0e0c8d7a",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4KA Definitions etc. that do not apply in Part XI or Schedule 2",
+  "extractor_version": 5,
+  "provision_sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 233,
+    "sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_900240c49a5fbe491121.",
+  "usage": {
+    "elapsed_ms": 2464.88,
+    "prompt_sha256": "799c02c258bc5e440665ea3a66f14c97f3a8e0b4cf00f48ac25fe14dbccd362c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 137238196
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2464.88,
+        "prompt_sha256": "799c02c258bc5e440665ea3a66f14c97f3a8e0b4cf00f48ac25fe14dbccd362c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 137238196
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_900240c49a5fbe491121",
+    "meaning": "true means that the definitions in sections 4 to 4K do not affect the meaning of any expression used in Part XI or Schedule 2, unless a contrary intention appears.",
+    "inputs": [
+      "part_xi_used",
+      "schedule_2_used",
+      "contrary_intention_appears"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "part_xi_used",
+          "value": true
+        },
+        {
+          "input": "schedule_2_used",
+          "value": true
+        },
+        {
+          "input": "contrary_intention_appears",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the effect of other provisions of the Act",
+      "does not model the specific definitions in sections 4 to 4K",
+      "does not model the full scope of Part XI or Schedule 2"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "part_xi_used"
+      },
+      {
+        "var": "schedule_2_used"
+      },
+      {
+        "var": "contrary_intention_appears"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 233,
+    "sha256": "7c4f4e373f36e6ac64add314f973ec0dc137a3090a31c1e57f9a1239a338fef0"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,49 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "79B",
+  "provision_key": "v3:b51d0238d6480be4c1959f3ab91cb7851fa4c19680b94ad12f42938845ff9abe",
+  "provision_sha256": "9b97fdd51fb3bb643745cfecc36b2f22ffbb07db539b32d764c82dcce11930b2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "79B": {
+      "start": 0,
+      "end": 351,
+      "sha256": "9b97fdd51fb3bb643745cfecc36b2f22ffbb07db539b32d764c82dcce11930b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_parental_leave_no_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "duringUnpaidParentalLeave",
+        "takesPaidLeave",
+        "worksKeepingInTouchDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringUnpaidParentalLeave"
+          },
+          {
+            "or": [
+              {
+                "var": "takesPaidLeave"
+              },
+              {
+                "var": "worksKeepingInTouchDay"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Taking paid leave or working a keeping-in-touch day does not extend unpaid parental leave.",
+      "passage_ids": [
+        "79B"
+      ]
+    }
+  ]
+}

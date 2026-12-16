@@ -1,0 +1,43 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4KA",
+  "provision_key": "v3:0209f371bf07d00d074f21a29a2f5807935bd8e5d1f0c7d9e7a4b7eb0e0c8d7a",
+  "provision_sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4KA": {
+      "start": 0,
+      "end": 233,
+      "sha256": "31da4a7b1e58c4449c2bd71d78147c8cc3aa3d2564e370b63e11d9695558d09c"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_definition_scope_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "expressionInPartXIOrSchedule2",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expressionInPartXIOrSchedule2"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "review_note": "Sections 4 to 4K do not affect the meaning of an expression in Part XI or Schedule 2 unless a contrary intention appears.",
+      "passage_ids": [
+        "4KA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:20:15.479146+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "1",
+  "provision_key": "v3:c61c533c98da9df148b86fa443785dc34178d777eab5623143e5b8bd8fb35181",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 1 — Introduction / Division 1 — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "c05856129bc57e33f32ad4d17be64abcb41f182fc545d8e1c9840517c3679725",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 63,
+    "sha256": "c05856129bc57e33f32ad4d17be64abcb41f182fc545d8e1c9840517c3679725"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c27902f25a8474753b07.",
+  "usage": {
+    "elapsed_ms": 1660.04,
+    "prompt_sha256": "86e15511e9f19e710c857984d3b7baa1ac93ec7c76bae2d0a44fd70699390543",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 323,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 138596108
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1660.04,
+        "prompt_sha256": "86e15511e9f19e710c857984d3b7baa1ac93ec7c76bae2d0a44fd70699390543",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 323,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 138596108
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c27902f25a8474753b07",
+    "meaning": "the act is cited with the short title 'fair work act 2009'",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the act's full title is not modeled",
+      "the act's long title is not modeled",
+      "the act's citation in other contexts is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 63,
+    "sha256": "8ecb143af02c0412a2dd0351e03a6a3990bca0fbfa405edaa073b267a9731c03"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

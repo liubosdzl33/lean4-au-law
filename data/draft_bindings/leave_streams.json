@@ -1,0 +1,208 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-900240c49a5fbe491121.json",
+      "reviewed_rule": "cca_definition_scope_exception",
+      "variables": [
+        "part",
+        "schedule",
+        "contrary"
+      ],
+      "candidate_bindings": {
+        "part_xi_used": {
+          "var": "part"
+        },
+        "schedule_2_used": {
+          "var": "schedule"
+        },
+        "contrary_intention_appears": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "expressionInPartXIOrSchedule2": {
+          "or": [
+            {
+              "var": "part"
+            },
+            {
+              "var": "schedule"
+            }
+          ]
+        },
+        "contraryIntention": {
+          "var": "contrary"
+        }
+      },
+      "assumptions": "The output is the default definition exclusion. Part XI and Schedule 2 are alternative locations. Contrary intention is an independent finding."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-59db3ff8591c44f3f4f6.json",
+      "reviewed_rule": "fair_parental_leave_no_extension",
+      "variables": [
+        "duringLeave",
+        "paid",
+        "keeping"
+      ],
+      "candidate_bindings": {
+        "paid_leave_taken": {
+          "var": "paid"
+        },
+        "keeping_in_touch_work_performed": {
+          "var": "keeping"
+        }
+      },
+      "reviewed_bindings": {
+        "duringUnpaidParentalLeave": {
+          "var": "duringLeave"
+        },
+        "takesPaidLeave": {
+          "var": "paid"
+        },
+        "worksKeepingInTouchDay": {
+          "var": "keeping"
+        }
+      },
+      "domain": {
+        "var": "duringLeave"
+      },
+      "assumptions": "The draft describes the non-extension result for events during unpaid parental leave. The comparison is restricted to that context."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-0d5886d2649ab5b23e29.json",
+      "reviewed_rule": "social_market_linked_exempt",
+      "variables": [
+        "period",
+        "beneficiary",
+        "contract",
+        "noNegative",
+        "satisfied",
+        "positive"
+      ],
+      "candidate_bindings": {
+        "commencement_day_in_period": {
+          "var": "period"
+        },
+        "person_primary_beneficiary_or_reversionary": {
+          "var": "beneficiary"
+        },
+        "contract_meets_requirements": {
+          "var": "contract"
+        },
+        "secretary_no_determination": {
+          "var": "noNegative"
+        },
+        "secretary_satisfied_requirements": {
+          "var": "satisfied"
+        },
+        "secretary_determination_subsection_11": {
+          "var": "positive"
+        }
+      },
+      "reviewed_bindings": {
+        "generalCriteria": {
+          "and": [
+            {
+              "var": "period"
+            },
+            {
+              "var": "beneficiary"
+            },
+            {
+              "var": "contract"
+            },
+            {
+              "var": "noNegative"
+            },
+            {
+              "var": "satisfied"
+            }
+          ]
+        },
+        "positiveDeterminationUnder11": {
+          "var": "positive"
+        }
+      },
+      "assumptions": "The contract and Secretary findings are supplied independently. The two section 9BA(1) paths are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-aa33ed8ff9265bfab870.json",
+      "reviewed_rule": "social_military_invalidity_exempt",
+      "variables": [
+        "militaryStream"
+      ],
+      "candidate_bindings": {
+        "income_stream_is_military_invalidity_pension": {
+          "var": "militaryStream"
+        }
+      },
+      "reviewed_bindings": {
+        "militaryInvalidityPensionStream": {
+          "var": "militaryStream"
+        }
+      },
+      "assumptions": "The military invalidity pension stream finding is supplied independently."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v5/draft-0bd671ce4afadd2f684a.json",
+      "reviewed_rule": "social_fla_streams",
+      "variables": [
+        "acquired",
+        "entitled",
+        "splitB",
+        "splitC",
+        "order",
+        "ongoing"
+      ],
+      "candidate_bindings": {
+        "income_stream_acquired": {
+          "var": "acquired"
+        },
+        "partner_entitled": {
+          "var": "entitled"
+        },
+        "payment_split_part_viiib": {
+          "var": "splitB"
+        },
+        "payment_split_part_viiic": {
+          "var": "splitC"
+        },
+        "order_part_viiiaa": {
+          "var": "order"
+        }
+      },
+      "reviewed_bindings": {
+        "originalStreamAcquired": {
+          "var": "acquired"
+        },
+        "partnerEntitledUnderSplitOrOrder": {
+          "and": [
+            {
+              "var": "entitled"
+            },
+            {
+              "or": [
+                {
+                  "var": "splitB"
+                },
+                {
+                  "var": "splitC"
+                },
+                {
+                  "var": "order"
+                }
+              ]
+            }
+          ]
+        },
+        "ongoingSeriesPaid": {
+          "var": "ongoing"
+        }
+      },
+      "domain": {
+        "var": "ongoing"
+      },
+      "assumptions": "Restrict to ongoing series and treat entitlement under a qualifying split or order as an independent finding. The reviewed output classifies the stream."
+    }
+  ]
+}

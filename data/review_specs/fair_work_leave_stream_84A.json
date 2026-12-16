@@ -1,0 +1,68 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "84A",
+  "provision_key": "v3:5eb54cc930dd1091f729292ca6625fda517654bd671a4da13e29f33c882aeb16",
+  "provision_sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84A": {
+      "start": 0,
+      "end": 893,
+      "sha256": "9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23"
+    },
+    "84A(1)": {
+      "start": 26,
+      "end": 799,
+      "sha256": "fc747aa5d6682d7dd15bc4f88820d2fe25ade22d2052f31c4f7227dcb9a6d38d"
+    },
+    "84A(2)": {
+      "start": 799,
+      "end": 893,
+      "sha256": "d32f953f16c60717563d386ebeca1f8638848e39ae10a2f87ba21fbd9bbe2400"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_replacement_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "engagingReplacementForParentalLeave",
+        "flexibleUnpaidParentalLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "engagingReplacementForParentalLeave"
+          },
+          {
+            "not": {
+              "var": "flexibleUnpaidParentalLeave"
+            }
+          }
+        ]
+      },
+      "review_note": "Before engaging a replacement the employer must give the specified notices, except for flexible unpaid parental leave.",
+      "passage_ids": [
+        "84A(1)"
+      ]
+    },
+    {
+      "id": "fair_replacement_notice_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "flexibleUnpaidParentalLeave"
+      ],
+      "formula": {
+        "var": "flexibleUnpaidParentalLeave"
+      },
+      "review_note": "Subsection (1) does not apply to the taking of flexible unpaid parental leave.",
+      "passage_ids": [
+        "84A(2)"
+      ]
+    }
+  ]
+}

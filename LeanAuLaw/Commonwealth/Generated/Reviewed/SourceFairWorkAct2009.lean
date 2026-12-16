@@ -7973,6 +7973,60 @@ theorem fair_choice_order_breach_depends_on_personContravenesOrderUnderSection :
 theorem fair_choice_order_breach_rejecting_assignment :
     fair_choice_order_breach false = false := rfl
 
+/- Reviewed on 2026-12-17. Taking paid leave or working a keeping-in-touch day does not extend unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79B Unpaid parental leave not extended by paid leave or keeping in touch days.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9b97fdd51fb3bb643745cfecc36b2f22ffbb07db539b32d764c82dcce11930b2. -/
+def fair_parental_leave_no_extension (duringUnpaidParentalLeave takesPaidLeave worksKeepingInTouchDay : Bool) : Bool :=
+  (duringUnpaidParentalLeave && (takesPaidLeave || worksKeepingInTouchDay))
+theorem fair_parental_leave_no_extension_satisfying_assignment :
+    fair_parental_leave_no_extension true false true = true := rfl
+theorem fair_parental_leave_no_extension_depends_on_duringUnpaidParentalLeave :
+    (fair_parental_leave_no_extension false false true = false) ∧
+      fair_parental_leave_no_extension true false true = true := by constructor <;> rfl
+theorem fair_parental_leave_no_extension_depends_on_takesPaidLeave :
+    (fair_parental_leave_no_extension true false false = false) ∧
+      fair_parental_leave_no_extension true true false = true := by constructor <;> rfl
+theorem fair_parental_leave_no_extension_depends_on_worksKeepingInTouchDay :
+    (fair_parental_leave_no_extension true false false = false) ∧
+      fair_parental_leave_no_extension true false true = true := by constructor <;> rfl
+theorem fair_parental_leave_no_extension_rejecting_assignment :
+    fair_parental_leave_no_extension false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Before engaging a replacement the employer must give the specified notices, except for flexible unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23. -/
+def fair_replacement_notice (engagingReplacementForParentalLeave flexibleUnpaidParentalLeave : Bool) : Bool :=
+  (engagingReplacementForParentalLeave && (!flexibleUnpaidParentalLeave))
+theorem fair_replacement_notice_satisfying_assignment :
+    fair_replacement_notice true false = true := rfl
+theorem fair_replacement_notice_depends_on_engagingReplacementForParentalLeave :
+    (fair_replacement_notice false false = false) ∧
+      fair_replacement_notice true false = true := by constructor <;> rfl
+theorem fair_replacement_notice_depends_on_flexibleUnpaidParentalLeave :
+    (fair_replacement_notice true false = true) ∧
+      fair_replacement_notice true true = false := by constructor <;> rfl
+theorem fair_replacement_notice_rejecting_assignment :
+    fair_replacement_notice false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not apply to the taking of flexible unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84A Replacement employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9698fe2a834650e8bc343671fc405871a4e41de30953221952b302ef682cce23. -/
+def fair_replacement_notice_exclusion (flexibleUnpaidParentalLeave : Bool) : Bool :=
+  flexibleUnpaidParentalLeave
+theorem fair_replacement_notice_exclusion_satisfying_assignment :
+    fair_replacement_notice_exclusion true = true := rfl
+theorem fair_replacement_notice_exclusion_depends_on_flexibleUnpaidParentalLeave :
+    (fair_replacement_notice_exclusion false = false) ∧
+      fair_replacement_notice_exclusion true = true := by constructor <;> rfl
+theorem fair_replacement_notice_exclusion_rejecting_assignment :
+    fair_replacement_notice_exclusion false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -12544,5 +12598,41 @@ theorem fair_choice_order_breach_input_assignments_are_distinct : (booleanAssign
 theorem fair_choice_order_breach_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_choice_order_breach_truth_table_true_count : booleanTrueCount fair_choice_order_breach_truth_table = 1 := by decide
 theorem fair_choice_order_breach_truth_table_false_count : booleanFalseCount fair_choice_order_breach_truth_table = 1 := by decide
+
+def fair_parental_leave_no_extension_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [duringUnpaidParentalLeave, takesPaidLeave, worksKeepingInTouchDay] =>
+        fair_parental_leave_no_extension duringUnpaidParentalLeave takesPaidLeave worksKeepingInTouchDay
+    | _ => false)
+theorem fair_parental_leave_no_extension_truth_table_row_count : fair_parental_leave_no_extension_truth_table.length = 8 := by simp [fair_parental_leave_no_extension_truth_table, booleanAssignments_length]
+theorem fair_parental_leave_no_extension_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_parental_leave_no_extension_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_parental_leave_no_extension_truth_table_true_count : booleanTrueCount fair_parental_leave_no_extension_truth_table = 3 := by decide
+theorem fair_parental_leave_no_extension_truth_table_false_count : booleanFalseCount fair_parental_leave_no_extension_truth_table = 5 := by decide
+
+def fair_replacement_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [engagingReplacementForParentalLeave, flexibleUnpaidParentalLeave] =>
+        fair_replacement_notice engagingReplacementForParentalLeave flexibleUnpaidParentalLeave
+    | _ => false)
+theorem fair_replacement_notice_truth_table_row_count : fair_replacement_notice_truth_table.length = 4 := by simp [fair_replacement_notice_truth_table, booleanAssignments_length]
+theorem fair_replacement_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_replacement_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_replacement_notice_truth_table_true_count : booleanTrueCount fair_replacement_notice_truth_table = 1 := by decide
+theorem fair_replacement_notice_truth_table_false_count : booleanFalseCount fair_replacement_notice_truth_table = 3 := by decide
+
+def fair_replacement_notice_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [flexibleUnpaidParentalLeave] =>
+        fair_replacement_notice_exclusion flexibleUnpaidParentalLeave
+    | _ => false)
+theorem fair_replacement_notice_exclusion_truth_table_row_count : fair_replacement_notice_exclusion_truth_table.length = 2 := by simp [fair_replacement_notice_exclusion_truth_table, booleanAssignments_length]
+theorem fair_replacement_notice_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_replacement_notice_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_replacement_notice_exclusion_truth_table_true_count : booleanTrueCount fair_replacement_notice_exclusion_truth_table = 1 := by decide
+theorem fair_replacement_notice_exclusion_truth_table_false_count : booleanFalseCount fair_replacement_notice_exclusion_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

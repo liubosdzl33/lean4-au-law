@@ -1,0 +1,86 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4M",
+  "provision_key": "v3:8c9eb808fffc294100c446e5d8c40cb8f63ada58cb6d90f14e3a3ff0bcd6e60f",
+  "provision_sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4M": {
+      "start": 0,
+      "end": 458,
+      "sha256": "e618ac80f7b8dcdb2cec7be63fbe64d316b165db02e6e12eabca1fff44a93ae5"
+    },
+    "4M(1)": {
+      "start": 75,
+      "end": 389,
+      "sha256": "0118f1f0b5bd437d8603d838ca928bded874ac6807dbb588da0b8b27ea7db636"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_restraint_saving",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "restraintLaw",
+        "capableOfConcurrentOperation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restraintLaw"
+          },
+          {
+            "var": "capableOfConcurrentOperation"
+          }
+        ]
+      },
+      "review_note": "The Act preserves restraint-of-trade law to the extent it can operate concurrently.",
+      "passage_ids": [
+        "4M(1)"
+      ]
+    },
+    {
+      "id": "cca_confidence_saving",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "confidenceLaw",
+        "forSection57CD"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "confidenceLaw"
+          },
+          {
+            "not": {
+              "var": "forSection57CD"
+            }
+          }
+        ]
+      },
+      "review_note": "The confidence-law saving does not apply for section 57CD.",
+      "passage_ids": [
+        "4M(1)"
+      ]
+    },
+    {
+      "id": "cca_saving_interpretation_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "externalRestraintOrConfidenceLaw"
+      ],
+      "formula": {
+        "var": "externalRestraintOrConfidenceLaw"
+      },
+      "review_note": "The saved laws do not affect interpretation of this Act.",
+      "passage_ids": [
+        "4M(1)"
+      ]
+    }
+  ]
+}

@@ -9862,6 +9862,437 @@
       },
       "expect": "disjoint",
       "interpretation": "The specified repeated early commutations are required for the subsection 9A(4) determination pathway."
+    },
+    {
+      "id": "leave-stream-definition-exception",
+      "variables": [
+        "contraryIntention",
+        "expressionInPartXIOrSchedule2"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_definition_scope_exception",
+          "inputs": {
+            "expressionInPartXIOrSchedule2": {
+              "var": "expressionInPartXIOrSchedule2"
+            },
+            "contraryIntention": {
+              "var": "contraryIntention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryIntention"
+      },
+      "expect": "disjoint",
+      "interpretation": "The Part XI and Schedule 2 exclusion yields to contrary intention."
+    },
+    {
+      "id": "leave-stream-severability-order",
+      "variables": [
+        "contractAfterCommencement",
+        "contraventionByIncludedProvision",
+        "controllingOrder",
+        "provisionSeverable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_severable_remainder",
+          "inputs": {
+            "contractAfterCommencement": {
+              "var": "contractAfterCommencement"
+            },
+            "contraventionByIncludedProvision": {
+              "var": "contraventionByIncludedProvision"
+            },
+            "provisionSeverable": {
+              "var": "provisionSeverable"
+            },
+            "controllingOrder": {
+              "var": "controllingOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "controllingOrder"
+      },
+      "expect": "disjoint",
+      "interpretation": "The severability protection is subject to the specified orders."
+    },
+    {
+      "id": "leave-stream-restraint-concurrent",
+      "variables": [
+        "capableOfConcurrentOperation",
+        "restraintLaw"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_restraint_saving",
+          "inputs": {
+            "restraintLaw": {
+              "var": "restraintLaw"
+            },
+            "capableOfConcurrentOperation": {
+              "var": "capableOfConcurrentOperation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "capableOfConcurrentOperation"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The restraint-of-trade saving requires concurrent operation."
+    },
+    {
+      "id": "leave-stream-confidence-exception",
+      "variables": [
+        "confidenceLaw",
+        "forSection57CD"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_confidence_saving",
+          "inputs": {
+            "confidenceLaw": {
+              "var": "confidenceLaw"
+            },
+            "forSection57CD": {
+              "var": "forSection57CD"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "forSection57CD"
+      },
+      "expect": "disjoint",
+      "interpretation": "The confidence saving excludes the purposes of section 57CD."
+    },
+    {
+      "id": "leave-stream-leave-not-extended",
+      "variables": [
+        "duringUnpaidParentalLeave",
+        "takesPaidLeave",
+        "worksKeepingInTouchDay"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_parental_leave_no_extension",
+          "inputs": {
+            "duringUnpaidParentalLeave": {
+              "var": "duringUnpaidParentalLeave"
+            },
+            "takesPaidLeave": {
+              "var": "takesPaidLeave"
+            },
+            "worksKeepingInTouchDay": {
+              "var": "worksKeepingInTouchDay"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "duringUnpaidParentalLeave"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-extension rule concerns events during unpaid parental leave."
+    },
+    {
+      "id": "leave-stream-replacement-exception",
+      "variables": [
+        "engagingReplacementForParentalLeave",
+        "flexibleUnpaidParentalLeave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_replacement_notice",
+          "inputs": {
+            "engagingReplacementForParentalLeave": {
+              "var": "engagingReplacementForParentalLeave"
+            },
+            "flexibleUnpaidParentalLeave": {
+              "var": "flexibleUnpaidParentalLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_replacement_notice_exclusion",
+          "inputs": {
+            "flexibleUnpaidParentalLeave": {
+              "var": "flexibleUnpaidParentalLeave"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Flexible unpaid parental leave is excluded from the replacement notice rule."
+    },
+    {
+      "id": "leave-stream-market-linked-general",
+      "variables": [
+        "beneficiaryOrReversionaryPartner",
+        "commencedInSpecifiedWindow",
+        "meetsContractRequirements",
+        "negativeDetermination",
+        "secretarySatisfiedRequirementsImplemented"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_criteria",
+          "inputs": {
+            "commencedInSpecifiedWindow": {
+              "var": "commencedInSpecifiedWindow"
+            },
+            "beneficiaryOrReversionaryPartner": {
+              "var": "beneficiaryOrReversionaryPartner"
+            },
+            "meetsContractRequirements": {
+              "var": "meetsContractRequirements"
+            },
+            "negativeDetermination": {
+              "var": "negativeDetermination"
+            },
+            "secretarySatisfiedRequirementsImplemented": {
+              "var": "secretarySatisfiedRequirementsImplemented"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "negativeDetermination"
+      },
+      "expect": "disjoint",
+      "interpretation": "A negative determination defeats the general criteria pathway."
+    },
+    {
+      "id": "leave-stream-market-linked-alternative",
+      "variables": [
+        "beneficiaryOrReversionaryPartner",
+        "commencedInSpecifiedWindow",
+        "meetsContractRequirements",
+        "negativeDetermination",
+        "secretarySatisfiedRequirementsImplemented"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_exempt",
+          "inputs": {
+            "generalCriteria": {
+              "rule": {
+                "id": "social_market_linked_criteria",
+                "inputs": {
+                  "commencedInSpecifiedWindow": {
+                    "var": "commencedInSpecifiedWindow"
+                  },
+                  "beneficiaryOrReversionaryPartner": {
+                    "var": "beneficiaryOrReversionaryPartner"
+                  },
+                  "meetsContractRequirements": {
+                    "var": "meetsContractRequirements"
+                  },
+                  "negativeDetermination": {
+                    "var": "negativeDetermination"
+                  },
+                  "secretarySatisfiedRequirementsImplemented": {
+                    "var": "secretarySatisfiedRequirementsImplemented"
+                  }
+                }
+              }
+            },
+            "positiveDeterminationUnder11": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_market_linked_negative",
+          "inputs": {
+            "secretarySatisfied": true,
+            "atLeastThreeCommutations": true,
+            "atLeastThreeWithinSixMonths": true,
+            "sinceFirstSocialSecurityPayment": true
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Grounds for a possible negative determination do not establish that one has been made."
+    },
+    {
+      "id": "leave-stream-market-linked-determination",
+      "variables": [
+        "positiveDeterminationUnder11"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_determination",
+          "inputs": {
+            "positiveDeterminationUnder11": {
+              "var": "positiveDeterminationUnder11"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "positiveDeterminationUnder11"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The alternative pathway requires a positive determination."
+    },
+    {
+      "id": "leave-stream-single-term-start",
+      "variables": [
+        "atLeastRoundedLifeExpectancy",
+        "atMostStatutoryMaximum",
+        "startsOnCommencement",
+        "wholeYears"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_single_term",
+          "inputs": {
+            "wholeYears": {
+              "var": "wholeYears"
+            },
+            "startsOnCommencement": {
+              "var": "startsOnCommencement"
+            },
+            "atLeastRoundedLifeExpectancy": {
+              "var": "atLeastRoundedLifeExpectancy"
+            },
+            "atMostStatutoryMaximum": {
+              "var": "atMostStatutoryMaximum"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "startsOnCommencement"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The single-beneficiary term must start on the commencement day."
+    },
+    {
+      "id": "leave-stream-joint-term-lower",
+      "variables": [
+        "atLeastBothRoundedExpectancies",
+        "atMostJointMaximum",
+        "startsOnCommencement",
+        "wholeYears"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_joint_term",
+          "inputs": {
+            "wholeYears": {
+              "var": "wholeYears"
+            },
+            "startsOnCommencement": {
+              "var": "startsOnCommencement"
+            },
+            "atLeastBothRoundedExpectancies": {
+              "var": "atLeastBothRoundedExpectancies"
+            },
+            "atMostJointMaximum": {
+              "var": "atMostJointMaximum"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "atLeastBothRoundedExpectancies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The joint term must meet both rounded life expectancies."
+    },
+    {
+      "id": "leave-stream-june-exception",
+      "variables": [
+        "commencementInJune",
+        "noPaymentInFirstFinancialYear"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_june_exception",
+          "inputs": {
+            "commencementInJune": {
+              "var": "commencementInJune"
+            },
+            "noPaymentInFirstFinancialYear": {
+              "var": "noPaymentInFirstFinancialYear"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "commencementInJune"
+      },
+      "expect": "overlap",
+      "interpretation": "The first-year exception requires June commencement and no payment."
+    },
+    {
+      "id": "leave-stream-balance-excess",
+      "variables": [
+        "testAmountBasedOnStatutoryTotal",
+        "testAmountExceedsBalance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_market_linked_balance_payment",
+          "inputs": {
+            "testAmountBasedOnStatutoryTotal": {
+              "var": "testAmountBasedOnStatutoryTotal"
+            },
+            "testAmountExceedsBalance": {
+              "var": "testAmountExceedsBalance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "testAmountExceedsBalance"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The balance-payment adjustment requires an excess over the balance."
+    },
+    {
+      "id": "leave-stream-military-stream",
+      "variables": [
+        "militaryInvalidityPensionStream"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_military_invalidity_exempt",
+          "inputs": {
+            "militaryInvalidityPensionStream": {
+              "var": "militaryInvalidityPensionStream"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "militaryInvalidityPensionStream"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The military invalidity pathway requires that kind of income stream."
     }
   ]
 }

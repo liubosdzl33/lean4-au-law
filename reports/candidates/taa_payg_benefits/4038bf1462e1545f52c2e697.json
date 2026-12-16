@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-115",
+  "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+  "provision_sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317",
+  "extractor_version": 5,
+  "segment": {
+    "id": "764eefa111b14f647ee828a1f0437fcc099adb0f1de6057adc1051cc88a2e67c",
+    "provision": "12-115",
+    "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-115 Commonwealth education or training payment",
+    "provision_sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317",
+    "start": 0,
+    "end": 343,
+    "sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_amount",
+    "meaning": "true means the entity must withhold an amount from the Commonwealth education or training payment",
+    "inputs": [
+      "entity_exists",
+      "payment_made_to_individual",
+      "payment_is_commonwealth_education_or_training"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_exists",
+          "value": true
+        },
+        {
+          "input": "payment_made_to_individual",
+          "value": true
+        },
+        {
+          "input": "payment_is_commonwealth_education_or_training",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "exempt_income_not_accounted_for",
+      "exceptions_in_subsection_2_not_specified",
+      "definition_of_commonwealth_education_or_training_payment_not_given"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entity_exists"
+      },
+      {
+        "var": "payment_made_to_individual"
+      },
+      {
+        "var": "payment_is_commonwealth_education_or_training"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 168,
+    "sha256": "aee27b72efbd08aca31f867ed3e4ee42470d926bc9b305bf722cdc73b3ebdfcd"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2029.57,
+        "prompt_sha256": "5dda0b5263e79441a7c0da5a419b76ae78dbd6e4ec5a995114bc29dcca9bc76c",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 402,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 127840793
+      }
+    }
+  ]
+}

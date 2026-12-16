@@ -21,4 +21,21 @@ theorem voluntary_excludes_other_duty
 theorem termination_and_retention_can_coexist :
     (taa_12_55_retention true true && taa_12_55_termination true true) = true := rfl
 
+-- The assessability limit applies to long service leave.
+theorem long_service_requires_assessability (payer annual longService exception : Bool) :
+    taa_12_90_leave payer annual longService false exception =
+      taa_12_90_leave payer annual false false exception := by
+  simp [taa_12_90_leave]
+
+-- Insurance payments to the policy owner are excluded from section 12-120.
+theorem insurance_excludes_compensation
+    (payer compensation incapacity periodic exception : Bool) :
+    taa_12_120_compensation payer compensation incapacity periodic true exception = false := by
+  simp [taa_12_120_compensation]
+
+-- A disregard of an amount can coexist with a benefit withholding screen.
+theorem benefit_and_disregard_can_coexist :
+    (taa_12_110_benefit true true false false false false &&
+      taa_12_110_disregard true true) = true := rfl
+
 end LeanAuLaw.Commonwealth.PaygWithholding

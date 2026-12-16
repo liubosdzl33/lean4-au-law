@@ -1,0 +1,61 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-120",
+  "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+  "provision_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-120": {
+      "start": 0,
+      "end": 421,
+      "sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_120_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_compensation_sickness_or_accident_pay",
+        "because_of_individuals_incapacity_for_work",
+        "calculated_at_periodical_rate",
+        "insurance_policy_payment_to_policy_owner",
+        "applicable_12_1_nonassessable_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_is_compensation_sickness_or_accident_pay"
+          },
+          {
+            "var": "because_of_individuals_incapacity_for_work"
+          },
+          {
+            "var": "calculated_at_periodical_rate"
+          },
+          {
+            "not": {
+              "var": "insurance_policy_payment_to_policy_owner"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_nonassessable_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-120 requires incapacity for work and a periodical rate, and excludes insurance-policy payments to the policy owner. Section 12-1(1A) may remove the duty.",
+      "passage_ids": [
+        "12-120"
+      ]
+    }
+  ]
+}

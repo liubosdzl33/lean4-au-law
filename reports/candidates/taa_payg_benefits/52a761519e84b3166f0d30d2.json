@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-90",
+  "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+  "provision_sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1",
+  "extractor_version": 5,
+  "segment": {
+    "id": "93987c3cc1ae3ec6e819a96aa3b75e623fc1bea23a2258f840f4dc1159cfab3a",
+    "provision": "12-90",
+    "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-90 Unused leave payments",
+    "provision_sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1",
+    "start": 0,
+    "end": 325,
+    "sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "must_withhold_from_unused_leave_payment",
+    "meaning": "true means the entity is required to withhold tax from the payment",
+    "inputs": [
+      "payment_is_unused_annual_leave",
+      "payment_is_unused_long_service_leave",
+      "payment_includes_in_assessable_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_is_unused_annual_leave",
+          "value": true
+        },
+        {
+          "input": "payment_includes_in_assessable_income",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payment_is_unused_long_service_leave",
+          "value": true
+        },
+        {
+          "input": "payment_includes_in_assessable_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "no information on what constitutes 'unused annual leave' or 'unused long service leave'",
+      "no information on what qualifies as 'included in the individual’s assessable income'",
+      "no information on exceptions referenced in section 12-1"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "payment_is_unused_annual_leave"
+          },
+          {
+            "var": "payment_includes_in_assessable_income"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "payment_is_unused_long_service_leave"
+          },
+          {
+            "var": "payment_includes_in_assessable_income"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 125,
+    "sha256": "478ae6f607752dba55cd11c8baee924d62131e99df3fd02205404ed0552c61d2"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2669.16,
+        "prompt_sha256": "23df821edb7d71b1f2d08bb22c7b92d8894f55b3367a4343f2607eab15445820",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 127963088
+      }
+    }
+  ]
+}

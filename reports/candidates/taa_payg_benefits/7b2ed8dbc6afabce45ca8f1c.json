@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-80",
+  "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+  "provision_sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "d3ed13c5c32080dfe6bf17acfe745267d0bee5012c165aeaafbd85893d2a32ef",
+    "provision": "12-80",
+    "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-80 Superannuation income streams and annuities",
+    "provision_sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f",
+    "start": 0,
+    "end": 239,
+    "sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_superannuation_income_stream",
+    "meaning": "true means the entity must withhold an amount from a superannuation income stream payment",
+    "inputs": [
+      "payment_type_superannuation_income_stream",
+      "entity_makes_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_type_superannuation_income_stream",
+          "value": true
+        },
+        {
+          "input": "entity_makes_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes a superannuation income stream",
+      "missing context on what qualifies as an entity",
+      "missing context on exceptions referenced in section 12-1"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "payment_type_superannuation_income_stream"
+      },
+      {
+        "var": "entity_makes_payment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 147,
+    "sha256": "478ae6f607752dba55cd11c8baee924d62131e99df3fd02205404ed0552c61d2"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1904.6,
+        "prompt_sha256": "766b5419cfea47cfc0fc53e03312cb99c25d1a4955f7bfa4890ea81332c45fb7",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 131337399
+      }
+    }
+  ]
+}

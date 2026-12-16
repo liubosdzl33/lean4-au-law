@@ -1,0 +1,55 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-80",
+  "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+  "provision_sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-80": {
+      "start": 0,
+      "end": 239,
+      "sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_80_stream",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_superannuation_income_stream",
+        "payment_is_annuity",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "payment_is_superannuation_income_stream"
+              },
+              {
+                "var": "payment_is_annuity"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-80 covers both superannuation income streams and annuities, subject to section 12-1.",
+      "passage_ids": [
+        "12-80"
+      ]
+    }
+  ]
+}

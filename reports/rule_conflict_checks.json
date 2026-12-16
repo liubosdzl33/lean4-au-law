@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "796f810985dbdf20fcc4307dbc01b0ed94119e49150ba449438f375445afad25",
+  "scenarios_sha256": "87f2756d9edc57cfa29827a311b988057cee27358ab241a0e2701468037ecee3",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8239,6 +8239,105 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-55",
           "sha256": "cbed6ac67d237a9f13d70b9cbdb87d3ab94a2c9daece2932a086d858ac6dd340"
+        }
+      ]
+    },
+    {
+      "id": "taa-long-service-assessability",
+      "interpretation": "For long service leave alone, the relevant amount must be assessable.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_90_leave",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-90",
+          "sha256": "c037bc95761b43c6f2570db4de075d6e47be321a05c8d8231c67b405078c53d0"
+        }
+      ]
+    },
+    {
+      "id": "taa-compensation-insurance-excluded",
+      "interpretation": "The section 12-120 duty excludes a policy payment to the policy owner.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_120_compensation",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-120",
+          "sha256": "a515337bd9ba112e86040c6e4e991235d999a5b833f81d43a6996c1ca07de58e"
+        }
+      ]
+    },
+    {
+      "id": "taa-benefit-exempt-part-overlap",
+      "interpretation": "A benefit within section 12-110 can contain an exempt part that is disregarded in calculating the amount.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 32,
+      "barred": 16,
+      "overlap": 16,
+      "witnesses": [
+        {
+          "amount_is_exempt_income_of_individual": true,
+          "specified_in_itaa_52_65_table": false,
+          "specified_in_itaa_52_114_table": false,
+          "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+          "payment_is_parental_leave_pay": false
+        },
+        {
+          "amount_is_exempt_income_of_individual": true,
+          "specified_in_itaa_52_65_table": false,
+          "specified_in_itaa_52_114_table": false,
+          "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+          "payment_is_parental_leave_pay": true
+        },
+        {
+          "amount_is_exempt_income_of_individual": true,
+          "specified_in_itaa_52_65_table": false,
+          "specified_in_itaa_52_114_table": false,
+          "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+          "payment_is_parental_leave_pay": false
+        },
+        {
+          "amount_is_exempt_income_of_individual": true,
+          "specified_in_itaa_52_65_table": false,
+          "specified_in_itaa_52_114_table": false,
+          "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+          "payment_is_parental_leave_pay": true
+        },
+        {
+          "amount_is_exempt_income_of_individual": true,
+          "specified_in_itaa_52_65_table": false,
+          "specified_in_itaa_52_114_table": true,
+          "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+          "payment_is_parental_leave_pay": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_110_benefit",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-110",
+          "sha256": "40728e0bcd12bceb38a53287244743fb691fc6d1074a61b274a29310ccc232e1"
+        },
+        {
+          "id": "taa_12_110_disregard",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-110",
+          "sha256": "1486e89f026ccd48e8256bfa1c9a40d729f751bc882b88db8776f57281d8a54b"
         }
       ]
     }

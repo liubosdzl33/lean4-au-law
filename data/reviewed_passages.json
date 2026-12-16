@@ -22737,6 +22737,82 @@
               "sha256": "ba276cae2d878f071c6bfc3ac017d9dbf513fe131edab7aa5c3922aa4c292405"
             }
           }
+        },
+        "12-80": {
+          "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+          "text_sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f",
+          "passages": {
+            "12-80": {
+              "start": 0,
+              "end": 239,
+              "sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f"
+            }
+          }
+        },
+        "12-85": {
+          "provision_key": "v3:845b19140c777672d96eb16257bcba6e8be5d0bcd626be9d7fe0b342bf4f076b",
+          "text_sha256": "4e8a8a293d1c029408a098708458c4e1b6a9a506a13b6a19423c99125967c541",
+          "passages": {
+            "12-85": {
+              "start": 0,
+              "end": 394,
+              "sha256": "4e8a8a293d1c029408a098708458c4e1b6a9a506a13b6a19423c99125967c541"
+            }
+          }
+        },
+        "12-90": {
+          "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+          "text_sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1",
+          "passages": {
+            "12-90": {
+              "start": 0,
+              "end": 325,
+              "sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1"
+            }
+          }
+        },
+        "12-110": {
+          "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+          "text_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+          "passages": {
+            "12-110(1)": {
+              "start": 50,
+              "end": 737,
+              "sha256": "08cec0f2cd59280a844826929a00d9a6347b37d19100bb11212fa86ce4c7d9dc"
+            },
+            "12-110(2)": {
+              "start": 737,
+              "end": 856,
+              "sha256": "5be0ef8d95aeacfa2bcb07aa3bf409479f7867fc91fc4f2b680c4aa0589f6d43"
+            }
+          }
+        },
+        "12-115": {
+          "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+          "text_sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317",
+          "passages": {
+            "12-115(1)": {
+              "start": 52,
+              "end": 224,
+              "sha256": "026b44e07a9cafd391a95cf834baa4b63d6681fa95804e0db35d62ae03898796"
+            },
+            "12-115(2)": {
+              "start": 224,
+              "end": 343,
+              "sha256": "5be0ef8d95aeacfa2bcb07aa3bf409479f7867fc91fc4f2b680c4aa0589f6d43"
+            }
+          }
+        },
+        "12-120": {
+          "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+          "text_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
+          "passages": {
+            "12-120": {
+              "start": 0,
+              "end": 421,
+              "sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -22781,6 +22857,30 @@
         ],
         "taa_12_60_prescribed": [
           "12-60(2)"
+        ],
+        "taa_12_80_stream": [
+          "12-80"
+        ],
+        "taa_12_85_lump_sum": [
+          "12-85"
+        ],
+        "taa_12_90_leave": [
+          "12-90"
+        ],
+        "taa_12_110_benefit": [
+          "12-110(1)"
+        ],
+        "taa_12_110_disregard": [
+          "12-110(2)"
+        ],
+        "taa_12_115_education": [
+          "12-115(1)"
+        ],
+        "taa_12_115_disregard": [
+          "12-115(2)"
+        ],
+        "taa_12_120_compensation": [
+          "12-120"
         ]
       }
     }

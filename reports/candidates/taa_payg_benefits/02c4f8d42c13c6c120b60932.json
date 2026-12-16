@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-110",
+  "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+  "provision_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+  "extractor_version": 5,
+  "segment": {
+    "id": "0ff163135c4a6b71739252a57d56efc406d2b5b36ee63f84168b21873b93e04c",
+    "provision": "12-110",
+    "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-110 Social Security or other benefit payment",
+    "provision_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+    "start": 0,
+    "end": 856,
+    "sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_social_security_payment",
+    "meaning": "true means the payment is specified in an item of the table in section 52-10 of the Income Tax Assessment Act 1997 (Social Security payments)",
+    "inputs": [
+      "payment_specified_in_52_10",
+      "payment_specified_in_52_65",
+      "payment_specified_in_52_114",
+      "payment_specified_in_52_105_53_10_55_5_55_10",
+      "payment_exempt_income_disregarded"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_specified_in_52_10",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payment_specified_in_52_65",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payment_specified_in_52_114",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payment_specified_in_52_105_53_10_55_5_55_10",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payment_exempt_income_disregarded",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exact definition of 'exempt income' is not modeled",
+      "the reference to 'parental leave pay' in L8 is not modeled as a condition",
+      "the note in L7 about payments under various Commonwealth laws is not modeled as a condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "payment_specified_in_52_10"
+      },
+      {
+        "var": "payment_specified_in_52_65"
+      },
+      {
+        "var": "payment_specified_in_52_114"
+      },
+      {
+        "var": "payment_specified_in_52_105_53_10_55_5_55_10"
+      },
+      {
+        "var": "payment_exempt_income_disregarded"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 50,
+    "end": 147,
+    "sha256": "a99c3481511c770ca8efbf65467335f43b02a3068d123a72318c38a37261961c"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4569.75,
+        "prompt_sha256": "2ed0ab2122ee8dc9a3997e90477106437aaa4ce20905bbd677e5e891d41e9246",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 584,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 388,
+        "load_duration_ns": 126514835
+      }
+    }
+  ]
+}

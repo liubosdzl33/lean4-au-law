@@ -1,0 +1,63 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-90",
+  "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+  "provision_sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-90": {
+      "start": 0,
+      "end": 325,
+      "sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_90_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_unused_annual_leave",
+        "payment_is_unused_long_service_leave",
+        "amount_included_in_assessable_income",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "payment_is_unused_annual_leave"
+              },
+              {
+                "and": [
+                  {
+                    "var": "payment_is_unused_long_service_leave"
+                  },
+                  {
+                    "var": "amount_included_in_assessable_income"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-90 applies the assessability limit to unused long service leave. The screen is for the relevant amount of the payment.",
+      "passage_ids": [
+        "12-90"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-110",
+  "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+  "provision_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-110(1)": {
+      "start": 50,
+      "end": 737,
+      "sha256": "08cec0f2cd59280a844826929a00d9a6347b37d19100bb11212fa86ce4c7d9dc"
+    },
+    "12-110(2)": {
+      "start": 737,
+      "end": 856,
+      "sha256": "5be0ef8d95aeacfa2bcb07aa3bf409479f7867fc91fc4f2b680c4aa0589f6d43"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_110_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "specified_in_itaa_52_10_table",
+        "specified_in_itaa_52_65_table",
+        "specified_in_itaa_52_114_table",
+        "specified_in_itaa_52_105_53_10_55_5_or_55_10",
+        "payment_is_parental_leave_pay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "specified_in_itaa_52_10_table"
+              },
+              {
+                "var": "specified_in_itaa_52_65_table"
+              },
+              {
+                "var": "specified_in_itaa_52_114_table"
+              },
+              {
+                "var": "specified_in_itaa_52_105_53_10_55_5_or_55_10"
+              },
+              {
+                "var": "payment_is_parental_leave_pay"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) lists alternative benefit categories. Classification under the referenced income tax provisions is supplied.",
+      "passage_ids": [
+        "12-110(1)"
+      ]
+    },
+    {
+      "id": "taa_12_110_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "payment_under_12_110",
+        "amount_is_exempt_income_of_individual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_12_110"
+          },
+          {
+            "var": "amount_is_exempt_income_of_individual"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) disregards the exempt part when calculating withholding under this section.",
+      "passage_ids": [
+        "12-110(2)"
+      ]
+    }
+  ]
+}

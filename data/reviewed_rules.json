@@ -111809,6 +111809,308 @@
       "excerpt_sha256": "0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-60 Payment under labour hire arrangement, or specified by regulations / subsection (2)"
+    },
+    {
+      "id": "taa_12_80_stream",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-80 covers both superannuation income streams and annuities, subject to section 12-1.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_superannuation_income_stream",
+        "payment_is_annuity",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "payment_is_superannuation_income_stream"
+              },
+              {
+                "var": "payment_is_annuity"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-80",
+      "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-80 Superannuation income streams and annuities"
+    },
+    {
+      "id": "taa_12_85_lump_sum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-85 includes a payment that would be an employment termination payment except for receipt more than 12 months after termination. The classification is supplied.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_superannuation_lump_sum",
+        "payment_is_employment_termination_payment",
+        "payment_would_be_etp_except_received_after_twelve_months",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "payment_is_superannuation_lump_sum"
+              },
+              {
+                "var": "payment_is_employment_termination_payment"
+              },
+              {
+                "var": "payment_would_be_etp_except_received_after_twelve_months"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-85",
+      "provision_key": "v3:845b19140c777672d96eb16257bcba6e8be5d0bcd626be9d7fe0b342bf4f076b",
+      "extractor_version": 5,
+      "excerpt_sha256": "4e8a8a293d1c029408a098708458c4e1b6a9a506a13b6a19423c99125967c541",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-85 Superannuation lump sums and payments for termination of employment"
+    },
+    {
+      "id": "taa_12_90_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-90 applies the assessability limit to unused long service leave. The screen is for the relevant amount of the payment.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_unused_annual_leave",
+        "payment_is_unused_long_service_leave",
+        "amount_included_in_assessable_income",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "payment_is_unused_annual_leave"
+              },
+              {
+                "and": [
+                  {
+                    "var": "payment_is_unused_long_service_leave"
+                  },
+                  {
+                    "var": "amount_included_in_assessable_income"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-90",
+      "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+      "extractor_version": 5,
+      "excerpt_sha256": "423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-90 Unused leave payments"
+    },
+    {
+      "id": "taa_12_110_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) lists alternative benefit categories. Classification under the referenced income tax provisions is supplied.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "specified_in_itaa_52_10_table",
+        "specified_in_itaa_52_65_table",
+        "specified_in_itaa_52_114_table",
+        "specified_in_itaa_52_105_53_10_55_5_or_55_10",
+        "payment_is_parental_leave_pay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "or": [
+              {
+                "var": "specified_in_itaa_52_10_table"
+              },
+              {
+                "var": "specified_in_itaa_52_65_table"
+              },
+              {
+                "var": "specified_in_itaa_52_114_table"
+              },
+              {
+                "var": "specified_in_itaa_52_105_53_10_55_5_or_55_10"
+              },
+              {
+                "var": "payment_is_parental_leave_pay"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-110",
+      "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-110 Social Security or other benefit payment / subsection (1)"
+    },
+    {
+      "id": "taa_12_110_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) disregards the exempt part when calculating withholding under this section.",
+      "boolean_inputs": [
+        "payment_under_12_110",
+        "amount_is_exempt_income_of_individual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_12_110"
+          },
+          {
+            "var": "amount_is_exempt_income_of_individual"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-110",
+      "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-110 Social Security or other benefit payment / subsection (2)"
+    },
+    {
+      "id": "taa_12_115_education",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers Commonwealth education or training payments. Section 12-1 may affect amounts where its particular provisions apply.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_commonwealth_education_or_training_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_is_commonwealth_education_or_training_payment"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-115",
+      "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+      "extractor_version": 5,
+      "excerpt_sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-115 Commonwealth education or training payment / subsection (1)"
+    },
+    {
+      "id": "taa_12_115_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) disregards the exempt part when calculating withholding under this section.",
+      "boolean_inputs": [
+        "payment_under_12_115",
+        "amount_is_exempt_income_of_individual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_12_115"
+          },
+          {
+            "var": "amount_is_exempt_income_of_individual"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-115",
+      "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+      "extractor_version": 5,
+      "excerpt_sha256": "34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-115 Commonwealth education or training payment / subsection (2)"
+    },
+    {
+      "id": "taa_12_120_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-120 requires incapacity for work and a periodical rate, and excludes insurance-policy payments to the policy owner. Section 12-1(1A) may remove the duty.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_compensation_sickness_or_accident_pay",
+        "because_of_individuals_incapacity_for_work",
+        "calculated_at_periodical_rate",
+        "insurance_policy_payment_to_policy_owner",
+        "applicable_12_1_nonassessable_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_is_compensation_sickness_or_accident_pay"
+          },
+          {
+            "var": "because_of_individuals_incapacity_for_work"
+          },
+          {
+            "var": "calculated_at_periodical_rate"
+          },
+          {
+            "not": {
+              "var": "insurance_policy_payment_to_policy_owner"
+            }
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_nonassessable_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-120",
+      "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+      "extractor_version": 5,
+      "excerpt_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-120 Compensation, sickness or accident payment"
     }
   ]
 }

@@ -346,6 +346,198 @@ theorem taa_12_60_prescribed_depends_on_applicable_12_1_exception :
 theorem taa_12_60_prescribed_rejecting_assignment :
     taa_12_60_prescribed false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Section 12-80 covers both superannuation income streams and annuities, subject to section 12-1.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-80 Superannuation income streams and annuities.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8c05bd26aa7a67c600c0def30138a80bff05af4bb51790d72e26f43e2d08280f. -/
+def taa_12_80_stream (entity_pays_individual payment_is_superannuation_income_stream payment_is_annuity applicable_12_1_whole_payment_exception : Bool) : Bool :=
+  (entity_pays_individual && (payment_is_superannuation_income_stream || payment_is_annuity) && (!applicable_12_1_whole_payment_exception))
+theorem taa_12_80_stream_satisfying_assignment :
+    taa_12_80_stream true false true false = true := rfl
+theorem taa_12_80_stream_depends_on_entity_pays_individual :
+    (taa_12_80_stream false false true false = false) ∧
+      taa_12_80_stream true false true false = true := by constructor <;> rfl
+theorem taa_12_80_stream_depends_on_payment_is_superannuation_income_stream :
+    (taa_12_80_stream true false false false = false) ∧
+      taa_12_80_stream true true false false = true := by constructor <;> rfl
+theorem taa_12_80_stream_depends_on_payment_is_annuity :
+    (taa_12_80_stream true false false false = false) ∧
+      taa_12_80_stream true false true false = true := by constructor <;> rfl
+theorem taa_12_80_stream_depends_on_applicable_12_1_whole_payment_exception :
+    (taa_12_80_stream true false true false = true) ∧
+      taa_12_80_stream true false true true = false := by constructor <;> rfl
+theorem taa_12_80_stream_rejecting_assignment :
+    taa_12_80_stream false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-85 includes a payment that would be an employment termination payment except for receipt more than 12 months after termination. The classification is supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-85 Superannuation lump sums and payments for termination of employment.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4e8a8a293d1c029408a098708458c4e1b6a9a506a13b6a19423c99125967c541. -/
+def taa_12_85_lump_sum (entity_pays_individual payment_is_superannuation_lump_sum payment_is_employment_termination_payment payment_would_be_etp_except_received_after_twelve_months applicable_12_1_whole_payment_exception : Bool) : Bool :=
+  (entity_pays_individual && (payment_is_superannuation_lump_sum || payment_is_employment_termination_payment || payment_would_be_etp_except_received_after_twelve_months) && (!applicable_12_1_whole_payment_exception))
+theorem taa_12_85_lump_sum_satisfying_assignment :
+    taa_12_85_lump_sum true false false true false = true := rfl
+theorem taa_12_85_lump_sum_depends_on_entity_pays_individual :
+    (taa_12_85_lump_sum false false false true false = false) ∧
+      taa_12_85_lump_sum true false false true false = true := by constructor <;> rfl
+theorem taa_12_85_lump_sum_depends_on_payment_is_superannuation_lump_sum :
+    (taa_12_85_lump_sum true false false false false = false) ∧
+      taa_12_85_lump_sum true true false false false = true := by constructor <;> rfl
+theorem taa_12_85_lump_sum_depends_on_payment_is_employment_termination_payment :
+    (taa_12_85_lump_sum true false false false false = false) ∧
+      taa_12_85_lump_sum true false true false false = true := by constructor <;> rfl
+theorem taa_12_85_lump_sum_depends_on_payment_would_be_etp_except_received_after_twelve_months :
+    (taa_12_85_lump_sum true false false false false = false) ∧
+      taa_12_85_lump_sum true false false true false = true := by constructor <;> rfl
+theorem taa_12_85_lump_sum_depends_on_applicable_12_1_whole_payment_exception :
+    (taa_12_85_lump_sum true false false true false = true) ∧
+      taa_12_85_lump_sum true false false true true = false := by constructor <;> rfl
+theorem taa_12_85_lump_sum_rejecting_assignment :
+    taa_12_85_lump_sum false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-90 applies the assessability limit to unused long service leave. The screen is for the relevant amount of the payment.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ C — Payments for retirement or because of termination of employment / section 12-90 Unused leave payments.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 423f29b3fead01166a1c52de3f3b46af1149fe97393c6252da1a2456418c87d1. -/
+def taa_12_90_leave (entity_pays_individual payment_is_unused_annual_leave payment_is_unused_long_service_leave amount_included_in_assessable_income applicable_12_1_whole_payment_exception : Bool) : Bool :=
+  (entity_pays_individual && (payment_is_unused_annual_leave || (payment_is_unused_long_service_leave && amount_included_in_assessable_income)) && (!applicable_12_1_whole_payment_exception))
+theorem taa_12_90_leave_satisfying_assignment :
+    taa_12_90_leave true false true true false = true := rfl
+theorem taa_12_90_leave_depends_on_entity_pays_individual :
+    (taa_12_90_leave false false true true false = false) ∧
+      taa_12_90_leave true false true true false = true := by constructor <;> rfl
+theorem taa_12_90_leave_depends_on_payment_is_unused_annual_leave :
+    (taa_12_90_leave true false false false false = false) ∧
+      taa_12_90_leave true true false false false = true := by constructor <;> rfl
+theorem taa_12_90_leave_depends_on_payment_is_unused_long_service_leave :
+    (taa_12_90_leave true false false true false = false) ∧
+      taa_12_90_leave true false true true false = true := by constructor <;> rfl
+theorem taa_12_90_leave_depends_on_amount_included_in_assessable_income :
+    (taa_12_90_leave true false true false false = false) ∧
+      taa_12_90_leave true false true true false = true := by constructor <;> rfl
+theorem taa_12_90_leave_depends_on_applicable_12_1_whole_payment_exception :
+    (taa_12_90_leave true false true true false = true) ∧
+      taa_12_90_leave true false true true true = false := by constructor <;> rfl
+theorem taa_12_90_leave_rejecting_assignment :
+    taa_12_90_leave false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) lists alternative benefit categories. Classification under the referenced income tax provisions is supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-110 Social Security or other benefit payment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd. -/
+def taa_12_110_benefit (entity_pays_individual specified_in_itaa_52_10_table specified_in_itaa_52_65_table specified_in_itaa_52_114_table specified_in_itaa_52_105_53_10_55_5_or_55_10 payment_is_parental_leave_pay : Bool) : Bool :=
+  (entity_pays_individual && (specified_in_itaa_52_10_table || specified_in_itaa_52_65_table || specified_in_itaa_52_114_table || specified_in_itaa_52_105_53_10_55_5_or_55_10 || payment_is_parental_leave_pay))
+theorem taa_12_110_benefit_satisfying_assignment :
+    taa_12_110_benefit true false false false false true = true := rfl
+theorem taa_12_110_benefit_depends_on_entity_pays_individual :
+    (taa_12_110_benefit false false false false false true = false) ∧
+      taa_12_110_benefit true false false false false true = true := by constructor <;> rfl
+theorem taa_12_110_benefit_depends_on_specified_in_itaa_52_10_table :
+    (taa_12_110_benefit true false false false false false = false) ∧
+      taa_12_110_benefit true true false false false false = true := by constructor <;> rfl
+theorem taa_12_110_benefit_depends_on_specified_in_itaa_52_65_table :
+    (taa_12_110_benefit true false false false false false = false) ∧
+      taa_12_110_benefit true false true false false false = true := by constructor <;> rfl
+theorem taa_12_110_benefit_depends_on_specified_in_itaa_52_114_table :
+    (taa_12_110_benefit true false false false false false = false) ∧
+      taa_12_110_benefit true false false true false false = true := by constructor <;> rfl
+theorem taa_12_110_benefit_depends_on_specified_in_itaa_52_105_53_10_55_5_or_55_10 :
+    (taa_12_110_benefit true false false false false false = false) ∧
+      taa_12_110_benefit true false false false true false = true := by constructor <;> rfl
+theorem taa_12_110_benefit_depends_on_payment_is_parental_leave_pay :
+    (taa_12_110_benefit true false false false false false = false) ∧
+      taa_12_110_benefit true false false false false true = true := by constructor <;> rfl
+theorem taa_12_110_benefit_rejecting_assignment :
+    taa_12_110_benefit false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) disregards the exempt part when calculating withholding under this section.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-110 Social Security or other benefit payment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: ad85b91a15c9d797a79534b67adaab637a50a1dd46d7633e88fe5f5a1d31e3cd. -/
+def taa_12_110_disregard (payment_under_12_110 amount_is_exempt_income_of_individual : Bool) : Bool :=
+  (payment_under_12_110 && amount_is_exempt_income_of_individual)
+theorem taa_12_110_disregard_satisfying_assignment :
+    taa_12_110_disregard true true = true := rfl
+theorem taa_12_110_disregard_depends_on_payment_under_12_110 :
+    (taa_12_110_disregard false true = false) ∧
+      taa_12_110_disregard true true = true := by constructor <;> rfl
+theorem taa_12_110_disregard_depends_on_amount_is_exempt_income_of_individual :
+    (taa_12_110_disregard true false = false) ∧
+      taa_12_110_disregard true true = true := by constructor <;> rfl
+theorem taa_12_110_disregard_rejecting_assignment :
+    taa_12_110_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers Commonwealth education or training payments. Section 12-1 may affect amounts where its particular provisions apply.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-115 Commonwealth education or training payment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317. -/
+def taa_12_115_education (entity_pays_individual payment_is_commonwealth_education_or_training_payment : Bool) : Bool :=
+  (entity_pays_individual && payment_is_commonwealth_education_or_training_payment)
+theorem taa_12_115_education_satisfying_assignment :
+    taa_12_115_education true true = true := rfl
+theorem taa_12_115_education_depends_on_entity_pays_individual :
+    (taa_12_115_education false true = false) ∧
+      taa_12_115_education true true = true := by constructor <;> rfl
+theorem taa_12_115_education_depends_on_payment_is_commonwealth_education_or_training_payment :
+    (taa_12_115_education true false = false) ∧
+      taa_12_115_education true true = true := by constructor <;> rfl
+theorem taa_12_115_education_rejecting_assignment :
+    taa_12_115_education false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) disregards the exempt part when calculating withholding under this section.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-115 Commonwealth education or training payment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 34624737c808f81beddafb2a7b9a837d0c20fcfe98642df3e1dab842f5037317. -/
+def taa_12_115_disregard (payment_under_12_115 amount_is_exempt_income_of_individual : Bool) : Bool :=
+  (payment_under_12_115 && amount_is_exempt_income_of_individual)
+theorem taa_12_115_disregard_satisfying_assignment :
+    taa_12_115_disregard true true = true := rfl
+theorem taa_12_115_disregard_depends_on_payment_under_12_115 :
+    (taa_12_115_disregard false true = false) ∧
+      taa_12_115_disregard true true = true := by constructor <;> rfl
+theorem taa_12_115_disregard_depends_on_amount_is_exempt_income_of_individual :
+    (taa_12_115_disregard true false = false) ∧
+      taa_12_115_disregard true true = true := by constructor <;> rfl
+theorem taa_12_115_disregard_rejecting_assignment :
+    taa_12_115_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-120 requires incapacity for work and a periodical rate, and excludes insurance-policy payments to the policy owner. Section 12-1(1A) may remove the duty.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-120 Compensation, sickness or accident payment.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108. -/
+def taa_12_120_compensation (entity_pays_individual payment_is_compensation_sickness_or_accident_pay because_of_individuals_incapacity_for_work calculated_at_periodical_rate insurance_policy_payment_to_policy_owner applicable_12_1_nonassessable_exception : Bool) : Bool :=
+  (entity_pays_individual && payment_is_compensation_sickness_or_accident_pay && because_of_individuals_incapacity_for_work && calculated_at_periodical_rate && (!insurance_policy_payment_to_policy_owner) && (!applicable_12_1_nonassessable_exception))
+theorem taa_12_120_compensation_satisfying_assignment :
+    taa_12_120_compensation true true true true false false = true := rfl
+theorem taa_12_120_compensation_depends_on_entity_pays_individual :
+    (taa_12_120_compensation false true true true false false = false) ∧
+      taa_12_120_compensation true true true true false false = true := by constructor <;> rfl
+theorem taa_12_120_compensation_depends_on_payment_is_compensation_sickness_or_accident_pay :
+    (taa_12_120_compensation true false true true false false = false) ∧
+      taa_12_120_compensation true true true true false false = true := by constructor <;> rfl
+theorem taa_12_120_compensation_depends_on_because_of_individuals_incapacity_for_work :
+    (taa_12_120_compensation true true false true false false = false) ∧
+      taa_12_120_compensation true true true true false false = true := by constructor <;> rfl
+theorem taa_12_120_compensation_depends_on_calculated_at_periodical_rate :
+    (taa_12_120_compensation true true true false false false = false) ∧
+      taa_12_120_compensation true true true true false false = true := by constructor <;> rfl
+theorem taa_12_120_compensation_depends_on_insurance_policy_payment_to_policy_owner :
+    (taa_12_120_compensation true true true true false false = true) ∧
+      taa_12_120_compensation true true true true true false = false := by constructor <;> rfl
+theorem taa_12_120_compensation_depends_on_applicable_12_1_nonassessable_exception :
+    (taa_12_120_compensation true true true true false false = true) ∧
+      taa_12_120_compensation true true true true false true = false := by constructor <;> rfl
+theorem taa_12_120_compensation_rejecting_assignment :
+    taa_12_120_compensation false false false false false false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -513,5 +705,101 @@ theorem taa_12_60_prescribed_input_assignments_are_distinct : (booleanAssignment
 theorem taa_12_60_prescribed_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem taa_12_60_prescribed_truth_table_true_count : booleanTrueCount taa_12_60_prescribed_truth_table = 1 := by decide
 theorem taa_12_60_prescribed_truth_table_false_count : booleanFalseCount taa_12_60_prescribed_truth_table = 31 := by decide
+
+def taa_12_80_stream_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_superannuation_income_stream, payment_is_annuity, applicable_12_1_whole_payment_exception] =>
+        taa_12_80_stream entity_pays_individual payment_is_superannuation_income_stream payment_is_annuity applicable_12_1_whole_payment_exception
+    | _ => false)
+theorem taa_12_80_stream_truth_table_row_count : taa_12_80_stream_truth_table.length = 16 := by simp [taa_12_80_stream_truth_table, booleanAssignments_length]
+theorem taa_12_80_stream_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_80_stream_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_80_stream_truth_table_true_count : booleanTrueCount taa_12_80_stream_truth_table = 3 := by decide
+theorem taa_12_80_stream_truth_table_false_count : booleanFalseCount taa_12_80_stream_truth_table = 13 := by decide
+
+def taa_12_85_lump_sum_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_superannuation_lump_sum, payment_is_employment_termination_payment, payment_would_be_etp_except_received_after_twelve_months, applicable_12_1_whole_payment_exception] =>
+        taa_12_85_lump_sum entity_pays_individual payment_is_superannuation_lump_sum payment_is_employment_termination_payment payment_would_be_etp_except_received_after_twelve_months applicable_12_1_whole_payment_exception
+    | _ => false)
+theorem taa_12_85_lump_sum_truth_table_row_count : taa_12_85_lump_sum_truth_table.length = 32 := by simp [taa_12_85_lump_sum_truth_table, booleanAssignments_length]
+theorem taa_12_85_lump_sum_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_85_lump_sum_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_85_lump_sum_truth_table_true_count : booleanTrueCount taa_12_85_lump_sum_truth_table = 7 := by decide
+theorem taa_12_85_lump_sum_truth_table_false_count : booleanFalseCount taa_12_85_lump_sum_truth_table = 25 := by decide
+
+def taa_12_90_leave_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_unused_annual_leave, payment_is_unused_long_service_leave, amount_included_in_assessable_income, applicable_12_1_whole_payment_exception] =>
+        taa_12_90_leave entity_pays_individual payment_is_unused_annual_leave payment_is_unused_long_service_leave amount_included_in_assessable_income applicable_12_1_whole_payment_exception
+    | _ => false)
+theorem taa_12_90_leave_truth_table_row_count : taa_12_90_leave_truth_table.length = 32 := by simp [taa_12_90_leave_truth_table, booleanAssignments_length]
+theorem taa_12_90_leave_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_90_leave_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_90_leave_truth_table_true_count : booleanTrueCount taa_12_90_leave_truth_table = 5 := by decide
+theorem taa_12_90_leave_truth_table_false_count : booleanFalseCount taa_12_90_leave_truth_table = 27 := by decide
+
+def taa_12_110_benefit_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, specified_in_itaa_52_10_table, specified_in_itaa_52_65_table, specified_in_itaa_52_114_table, specified_in_itaa_52_105_53_10_55_5_or_55_10, payment_is_parental_leave_pay] =>
+        taa_12_110_benefit entity_pays_individual specified_in_itaa_52_10_table specified_in_itaa_52_65_table specified_in_itaa_52_114_table specified_in_itaa_52_105_53_10_55_5_or_55_10 payment_is_parental_leave_pay
+    | _ => false)
+theorem taa_12_110_benefit_truth_table_row_count : taa_12_110_benefit_truth_table.length = 64 := by simp [taa_12_110_benefit_truth_table, booleanAssignments_length]
+theorem taa_12_110_benefit_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_110_benefit_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_110_benefit_truth_table_true_count : booleanTrueCount taa_12_110_benefit_truth_table = 31 := by decide
+theorem taa_12_110_benefit_truth_table_false_count : booleanFalseCount taa_12_110_benefit_truth_table = 33 := by decide
+
+def taa_12_110_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payment_under_12_110, amount_is_exempt_income_of_individual] =>
+        taa_12_110_disregard payment_under_12_110 amount_is_exempt_income_of_individual
+    | _ => false)
+theorem taa_12_110_disregard_truth_table_row_count : taa_12_110_disregard_truth_table.length = 4 := by simp [taa_12_110_disregard_truth_table, booleanAssignments_length]
+theorem taa_12_110_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_110_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_110_disregard_truth_table_true_count : booleanTrueCount taa_12_110_disregard_truth_table = 1 := by decide
+theorem taa_12_110_disregard_truth_table_false_count : booleanFalseCount taa_12_110_disregard_truth_table = 3 := by decide
+
+def taa_12_115_education_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_commonwealth_education_or_training_payment] =>
+        taa_12_115_education entity_pays_individual payment_is_commonwealth_education_or_training_payment
+    | _ => false)
+theorem taa_12_115_education_truth_table_row_count : taa_12_115_education_truth_table.length = 4 := by simp [taa_12_115_education_truth_table, booleanAssignments_length]
+theorem taa_12_115_education_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_115_education_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_115_education_truth_table_true_count : booleanTrueCount taa_12_115_education_truth_table = 1 := by decide
+theorem taa_12_115_education_truth_table_false_count : booleanFalseCount taa_12_115_education_truth_table = 3 := by decide
+
+def taa_12_115_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payment_under_12_115, amount_is_exempt_income_of_individual] =>
+        taa_12_115_disregard payment_under_12_115 amount_is_exempt_income_of_individual
+    | _ => false)
+theorem taa_12_115_disregard_truth_table_row_count : taa_12_115_disregard_truth_table.length = 4 := by simp [taa_12_115_disregard_truth_table, booleanAssignments_length]
+theorem taa_12_115_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_115_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_115_disregard_truth_table_true_count : booleanTrueCount taa_12_115_disregard_truth_table = 1 := by decide
+theorem taa_12_115_disregard_truth_table_false_count : booleanFalseCount taa_12_115_disregard_truth_table = 3 := by decide
+
+def taa_12_120_compensation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_compensation_sickness_or_accident_pay, because_of_individuals_incapacity_for_work, calculated_at_periodical_rate, insurance_policy_payment_to_policy_owner, applicable_12_1_nonassessable_exception] =>
+        taa_12_120_compensation entity_pays_individual payment_is_compensation_sickness_or_accident_pay because_of_individuals_incapacity_for_work calculated_at_periodical_rate insurance_policy_payment_to_policy_owner applicable_12_1_nonassessable_exception
+    | _ => false)
+theorem taa_12_120_compensation_truth_table_row_count : taa_12_120_compensation_truth_table.length = 64 := by simp [taa_12_120_compensation_truth_table, booleanAssignments_length]
+theorem taa_12_120_compensation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_120_compensation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_120_compensation_truth_table_true_count : booleanTrueCount taa_12_120_compensation_truth_table = 1 := by decide
+theorem taa_12_120_compensation_truth_table_false_count : booleanFalseCount taa_12_120_compensation_truth_table = 63 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

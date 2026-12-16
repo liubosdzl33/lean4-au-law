@@ -1,0 +1,210 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/7b2ed8dbc6afabce45ca8f1c.json",
+      "reviewed_rule": "taa_12_80_stream",
+      "variables": [
+        "stream",
+        "annuity",
+        "payer",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "payment_type_superannuation_income_stream": {
+          "var": "stream"
+        },
+        "entity_makes_payment": {
+          "var": "payer"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "payer"
+        },
+        "payment_is_superannuation_income_stream": {
+          "var": "stream"
+        },
+        "payment_is_annuity": {
+          "var": "annuity"
+        },
+        "applicable_12_1_whole_payment_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Assume the entity makes the payment to an individual. The draft omits annuities and whole-payment exceptions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/52a761519e84b3166f0d30d2.json",
+      "reviewed_rule": "taa_12_90_leave",
+      "variables": [
+        "annual",
+        "service",
+        "assessable",
+        "payer",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "payment_is_unused_annual_leave": {
+          "var": "annual"
+        },
+        "payment_is_unused_long_service_leave": {
+          "var": "service"
+        },
+        "payment_includes_in_assessable_income": {
+          "var": "assessable"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "payer"
+        },
+        "payment_is_unused_annual_leave": {
+          "var": "annual"
+        },
+        "payment_is_unused_long_service_leave": {
+          "var": "service"
+        },
+        "amount_included_in_assessable_income": {
+          "var": "assessable"
+        },
+        "applicable_12_1_whole_payment_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Treat assessability as applying to the amount screened. The draft incorrectly requires assessability for annual leave and omits exceptions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/02c4f8d42c13c6c120b60932.json",
+      "reviewed_rule": "taa_12_110_benefit",
+      "variables": [
+        "s10",
+        "s65",
+        "s114",
+        "other",
+        "parental",
+        "exempt",
+        "payer"
+      ],
+      "candidate_bindings": {
+        "payment_specified_in_52_10": {
+          "var": "s10"
+        },
+        "payment_specified_in_52_65": {
+          "var": "s65"
+        },
+        "payment_specified_in_52_114": {
+          "var": "s114"
+        },
+        "payment_specified_in_52_105_53_10_55_5_55_10": {
+          "var": "other"
+        },
+        "payment_exempt_income_disregarded": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "payer"
+        },
+        "specified_in_itaa_52_10_table": {
+          "var": "s10"
+        },
+        "specified_in_itaa_52_65_table": {
+          "var": "s65"
+        },
+        "specified_in_itaa_52_114_table": {
+          "var": "s114"
+        },
+        "specified_in_itaa_52_105_53_10_55_5_or_55_10": {
+          "var": "other"
+        },
+        "payment_is_parental_leave_pay": {
+          "var": "parental"
+        }
+      },
+      "assumptions": "Assume the payer pays an individual. Exempt income affects the amount under subsection (2), and is not an alternative benefit category under subsection (1)."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/4038bf1462e1545f52c2e697.json",
+      "reviewed_rule": "taa_12_115_education",
+      "variables": [
+        "payer",
+        "individual",
+        "education"
+      ],
+      "candidate_bindings": {
+        "entity_exists": {
+          "var": "payer"
+        },
+        "payment_made_to_individual": {
+          "var": "individual"
+        },
+        "payment_is_commonwealth_education_or_training": {
+          "var": "education"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "and": [
+            {
+              "var": "payer"
+            },
+            {
+              "var": "individual"
+            }
+          ]
+        },
+        "payment_is_commonwealth_education_or_training_payment": {
+          "var": "education"
+        }
+      },
+      "assumptions": "Assume the entity makes the payment. The amount disregarded under subsection (2) is a separate screen."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/e1d584690cbed8784210a3aa.json",
+      "reviewed_rule": "taa_12_120_compensation",
+      "variables": [
+        "incapacity",
+        "periodic",
+        "notInsurance",
+        "payer",
+        "compensation",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "is_made_because_of_incapacity": {
+          "var": "incapacity"
+        },
+        "is_calculated_at_periodical_rate": {
+          "var": "periodic"
+        },
+        "is_not_insurance_policy_payment": {
+          "var": "notInsurance"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "payer"
+        },
+        "payment_is_compensation_sickness_or_accident_pay": {
+          "var": "compensation"
+        },
+        "because_of_individuals_incapacity_for_work": {
+          "var": "incapacity"
+        },
+        "calculated_at_periodical_rate": {
+          "var": "periodic"
+        },
+        "insurance_policy_payment_to_policy_owner": {
+          "not": {
+            "var": "notInsurance"
+          }
+        },
+        "applicable_12_1_nonassessable_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Interpret incapacity and insurance inputs as the section 12-120 findings. The draft omits payment scope and the section 12-1(1A) exception."
+    }
+  ]
+}

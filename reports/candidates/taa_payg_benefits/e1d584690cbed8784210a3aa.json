@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-120",
+  "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+  "provision_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
+  "extractor_version": 5,
+  "segment": {
+    "id": "6edcd1176c7cabb8cfb59f76bd277c054a9dd4a8d88f112e093987b1dedf6730",
+    "provision": "12-120",
+    "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-120 Compensation, sickness or accident payment",
+    "provision_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
+    "start": 0,
+    "end": 421,
+    "sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_compensation_payment",
+    "meaning": "true means the entity must withhold an amount from a payment of compensation, or of sickness or accident pay, it makes to an individual",
+    "inputs": [
+      "is_made_because_of_incapacity",
+      "is_calculated_at_periodical_rate",
+      "is_not_insurance_policy_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_made_because_of_incapacity",
+          "value": true
+        },
+        {
+          "input": "is_calculated_at_periodical_rate",
+          "value": true
+        },
+        {
+          "input": "is_not_insurance_policy_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'incapacity for work'",
+      "missing context on what defines 'periodical rate'",
+      "missing context on what qualifies as 'insurance policy to the policy owner'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_made_because_of_incapacity"
+      },
+      {
+        "var": "is_calculated_at_periodical_rate"
+      },
+      {
+        "var": "is_not_insurance_policy_payment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 191,
+    "sha256": "1678eeeefcd653db02ea78fae2912c02a0ff3213cdc372d8044ab5d74df7cb6a"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2165.61,
+        "prompt_sha256": "03746f44beb0cc84c98409399d0dab3105b2599b51d8b03b0ffe23d941a576c3",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 129612923
+      }
+    }
+  ]
+}

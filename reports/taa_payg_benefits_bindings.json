@@ -1,0 +1,1134 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/7b2ed8dbc6afabce45ca8f1c.json",
+      "candidate_sha256": "ec598aa649d0241e2486b75d93d57094b70e3e5ed745d8fbd02cd5f8a3038165",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:4a19603d415d97a482e0b35026f38427db7c2e3d49a6237770e5d02fb69b2d32",
+      "reviewed_rule": "taa_12_80_stream",
+      "reviewed_formula_sha256": "8c859f2d96be1c0f105201d08ca2c4d177e7ede79b4fd390994e80132f8a2eb9",
+      "assumptions": "Assume the entity makes the payment to an individual. The draft omits annuities and whole-payment exceptions.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "stream": false,
+            "annuity": true,
+            "payer": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_type_superannuation_income_stream": false,
+            "entity_makes_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_superannuation_income_stream": false,
+            "payment_is_annuity": true,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stream": true,
+            "annuity": false,
+            "payer": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_type_superannuation_income_stream": true,
+            "entity_makes_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_superannuation_income_stream": true,
+            "payment_is_annuity": false,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "stream": true,
+            "annuity": true,
+            "payer": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_type_superannuation_income_stream": true,
+            "entity_makes_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_superannuation_income_stream": true,
+            "payment_is_annuity": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/52a761519e84b3166f0d30d2.json",
+      "candidate_sha256": "a1284f7f98a716044a5c64ab73b648d4d8678d8d22754288f3250726f117bb92",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:ba867befc00f79197c70cd8f677db78be5673a6ef91446fda5bfa5fbd52b9ce9",
+      "reviewed_rule": "taa_12_90_leave",
+      "reviewed_formula_sha256": "179f97e45213d63de21bb172eb31e89d1390ca491c99eb679d55cf0b49b391b8",
+      "assumptions": "Treat assessability as applying to the amount screened. The draft incorrectly requires assessability for annual leave and omits exceptions.",
+      "assignments": 32,
+      "differences": 11,
+      "counterexamples": [
+        {
+          "assignment": {
+            "annual": false,
+            "service": true,
+            "assessable": true,
+            "payer": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": false,
+            "service": true,
+            "assessable": true,
+            "payer": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": false,
+            "service": true,
+            "assessable": true,
+            "payer": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_unused_annual_leave": false,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": false,
+            "assessable": false,
+            "payer": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "payment_includes_in_assessable_income": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "amount_included_in_assessable_income": false,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": false,
+            "assessable": true,
+            "payer": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": false,
+            "assessable": true,
+            "payer": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": false,
+            "assessable": true,
+            "payer": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": false,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": true,
+            "assessable": false,
+            "payer": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": false,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": true,
+            "assessable": true,
+            "payer": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": true,
+            "assessable": true,
+            "payer": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "annual": true,
+            "service": true,
+            "assessable": true,
+            "payer": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "payment_includes_in_assessable_income": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_unused_annual_leave": true,
+            "payment_is_unused_long_service_leave": true,
+            "amount_included_in_assessable_income": true,
+            "applicable_12_1_whole_payment_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/02c4f8d42c13c6c120b60932.json",
+      "candidate_sha256": "8fe320ebf570130470a9bf6e3bfe5ccb7395b1030c5eafb539c88013b639a323",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:b5ceb7b3a82c5db7bf5e765cf9056203be060680e29609661789b60b98a02489",
+      "reviewed_rule": "taa_12_110_benefit",
+      "reviewed_formula_sha256": "841500009c6df1ce2b087032febd7438f1b77164012cbb93b17bf1bbc99583a1",
+      "assumptions": "Assume the payer pays an individual. Exempt income affects the amount under subsection (2), and is not an alternative benefit category under subsection (1).",
+      "assignments": 128,
+      "differences": 64,
+      "counterexamples": [
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": false,
+            "parental": false,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": false,
+            "parental": false,
+            "exempt": true,
+            "payer": true
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": false,
+            "parental": true,
+            "exempt": false,
+            "payer": true
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": false,
+            "parental": true,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": true,
+            "parental": false,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": true,
+            "parental": false,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": true,
+            "parental": true,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": false,
+            "other": true,
+            "parental": true,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": false,
+            "parental": false,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": false,
+            "parental": false,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": false,
+            "parental": true,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": false,
+            "parental": true,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": true,
+            "parental": false,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": true,
+            "parental": false,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": true,
+            "parental": true,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": false,
+            "s114": true,
+            "other": true,
+            "parental": true,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": false,
+            "payment_specified_in_52_114": true,
+            "payment_specified_in_52_105_53_10_55_5_55_10": true,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": false,
+            "specified_in_itaa_52_114_table": true,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": true,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": true,
+            "s114": false,
+            "other": false,
+            "parental": false,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": true,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": true,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": true,
+            "s114": false,
+            "other": false,
+            "parental": false,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": true,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": true,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": true,
+            "s114": false,
+            "other": false,
+            "parental": true,
+            "exempt": false,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": true,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": true,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "s10": false,
+            "s65": true,
+            "s114": false,
+            "other": false,
+            "parental": true,
+            "exempt": true,
+            "payer": false
+          },
+          "candidate_inputs": {
+            "payment_specified_in_52_10": false,
+            "payment_specified_in_52_65": true,
+            "payment_specified_in_52_114": false,
+            "payment_specified_in_52_105_53_10_55_5_55_10": false,
+            "payment_exempt_income_disregarded": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "specified_in_itaa_52_10_table": false,
+            "specified_in_itaa_52_65_table": true,
+            "specified_in_itaa_52_114_table": false,
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": false,
+            "payment_is_parental_leave_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/4038bf1462e1545f52c2e697.json",
+      "candidate_sha256": "f9f1bcf8644b57970effcb53a74dda6f57d920604c7f268ccc14270913285273",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:cc15f35f4b0c606259d58aed4febe018650af4b5f8d98c06e018df66242b2bed",
+      "reviewed_rule": "taa_12_115_education",
+      "reviewed_formula_sha256": "1a56f537ed75b9951681144fbb0d1b3b311c3e9aed6413e55f11f530fa5da9e8",
+      "assumptions": "Assume the entity makes the payment. The amount disregarded under subsection (2) is a separate screen.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg_benefits/e1d584690cbed8784210a3aa.json",
+      "candidate_sha256": "31867597b39f3e771c4bab19349db3109fbe653ddb72e7fd65a61439214f9c1f",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:4c17680f72c9126db4136db5511f1fc359909883ab2f11aa7ad30cfdba03d65b",
+      "reviewed_rule": "taa_12_120_compensation",
+      "reviewed_formula_sha256": "4736d534357057ede691470ac63d503c041458d68b08c66ae3e3b2e2569f3164",
+      "assumptions": "Interpret incapacity and insurance inputs as the section 12-120 findings. The draft omits payment scope and the section 12-1(1A) exception.",
+      "assignments": 64,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": false,
+            "compensation": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_compensation_sickness_or_accident_pay": false,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": false,
+            "compensation": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_compensation_sickness_or_accident_pay": false,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": false,
+            "compensation": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_compensation_sickness_or_accident_pay": true,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": false,
+            "compensation": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_is_compensation_sickness_or_accident_pay": true,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": true,
+            "compensation": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_compensation_sickness_or_accident_pay": false,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": true,
+            "compensation": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_compensation_sickness_or_accident_pay": false,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incapacity": true,
+            "periodic": true,
+            "notInsurance": true,
+            "payer": true,
+            "compensation": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_made_because_of_incapacity": true,
+            "is_calculated_at_periodical_rate": true,
+            "is_not_insurance_policy_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_compensation_sickness_or_accident_pay": true,
+            "because_of_individuals_incapacity_for_work": true,
+            "calculated_at_periodical_rate": true,
+            "insurance_policy_payment_to_policy_owner": false,
+            "applicable_12_1_nonassessable_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "7c039d4b01051a8446e7a5d04fe45f62b6f40c88c459e239647b85fa1d128b12"
+}

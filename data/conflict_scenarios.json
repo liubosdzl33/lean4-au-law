@@ -13477,6 +13477,137 @@
       },
       "expect": "overlap",
       "interpretation": "Written termination can occur while the copy retention period continues. The two effects can coexist."
+    },
+    {
+      "id": "taa-long-service-assessability",
+      "variables": [
+        "entity_pays_individual",
+        "payment_is_unused_annual_leave",
+        "payment_is_unused_long_service_leave",
+        "amount_included_in_assessable_income",
+        "applicable_12_1_whole_payment_exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_90_leave",
+          "inputs": {
+            "entity_pays_individual": {
+              "var": "entity_pays_individual"
+            },
+            "payment_is_unused_annual_leave": {
+              "var": "payment_is_unused_annual_leave"
+            },
+            "payment_is_unused_long_service_leave": {
+              "var": "payment_is_unused_long_service_leave"
+            },
+            "amount_included_in_assessable_income": {
+              "var": "amount_included_in_assessable_income"
+            },
+            "applicable_12_1_whole_payment_exception": {
+              "var": "applicable_12_1_whole_payment_exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "amount_included_in_assessable_income"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For long service leave alone, the relevant amount must be assessable.",
+      "domain": {
+        "not": {
+          "var": "payment_is_unused_annual_leave"
+        }
+      }
+    },
+    {
+      "id": "taa-compensation-insurance-excluded",
+      "variables": [
+        "entity_pays_individual",
+        "payment_is_compensation_sickness_or_accident_pay",
+        "because_of_individuals_incapacity_for_work",
+        "calculated_at_periodical_rate",
+        "insurance_policy_payment_to_policy_owner",
+        "applicable_12_1_nonassessable_exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_120_compensation",
+          "inputs": {
+            "entity_pays_individual": {
+              "var": "entity_pays_individual"
+            },
+            "payment_is_compensation_sickness_or_accident_pay": {
+              "var": "payment_is_compensation_sickness_or_accident_pay"
+            },
+            "because_of_individuals_incapacity_for_work": {
+              "var": "because_of_individuals_incapacity_for_work"
+            },
+            "calculated_at_periodical_rate": {
+              "var": "calculated_at_periodical_rate"
+            },
+            "insurance_policy_payment_to_policy_owner": {
+              "var": "insurance_policy_payment_to_policy_owner"
+            },
+            "applicable_12_1_nonassessable_exception": {
+              "var": "applicable_12_1_nonassessable_exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "insurance_policy_payment_to_policy_owner"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 12-120 duty excludes a policy payment to the policy owner.",
+      "domain": true
+    },
+    {
+      "id": "taa-benefit-exempt-part-overlap",
+      "variables": [
+        "amount_is_exempt_income_of_individual",
+        "specified_in_itaa_52_65_table",
+        "specified_in_itaa_52_114_table",
+        "specified_in_itaa_52_105_53_10_55_5_or_55_10",
+        "payment_is_parental_leave_pay"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_110_benefit",
+          "inputs": {
+            "entity_pays_individual": true,
+            "specified_in_itaa_52_10_table": true,
+            "specified_in_itaa_52_65_table": {
+              "var": "specified_in_itaa_52_65_table"
+            },
+            "specified_in_itaa_52_114_table": {
+              "var": "specified_in_itaa_52_114_table"
+            },
+            "specified_in_itaa_52_105_53_10_55_5_or_55_10": {
+              "var": "specified_in_itaa_52_105_53_10_55_5_or_55_10"
+            },
+            "payment_is_parental_leave_pay": {
+              "var": "payment_is_parental_leave_pay"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_110_disregard",
+          "inputs": {
+            "payment_under_12_110": true,
+            "amount_is_exempt_income_of_individual": {
+              "var": "amount_is_exempt_income_of_individual"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A benefit within section 12-110 can contain an exempt part that is disregarded in calculating the amount.",
+      "domain": true
     }
   ]
 }

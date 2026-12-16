@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-16T06:32:38.699638+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "migration-regulations-1994",
+    "title": "Migration Regulations 1994",
+    "version_id": "F2026C01289",
+    "version_date": "2026-11-28",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+    "sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 2429,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": true
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "1.04",
+      "title": "Adoption",
+      "source_key": "migration-regulations-1994",
+      "version_id": "F2026C01289",
+      "source_url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "excerpt_chars": 1700,
+      "source_section_chars": 1700,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_passage": {
+        "citation": "Migration Regulations 1994, section 1.04, F2026C01289",
+        "source_url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+        "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+        "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+        "text_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "1.04 Adoption\n(1) A person (in this regulation called the adoptee ) is taken to have been adopted by a person (in this regulation called the adopter ) if, before the adoptee attained the age of 18 years, the adopter assumed a parental role in relation to the adoptee under:\n(a) formal adoption arrangements made in accordance with, or recognised under, the law of a State or Territory of Australia relating to the adoption of children; or\n(b) formal adoption arrangements made in accordance with the law of another country, being arrangements under which the persons who were recognised by law as the parents of the adoptee before those arrangements took effect ceased to be so recognised and the adopter became so recognised; or\n(c) other arrangements entered into outside Australia that, under subregulation (2), are taken to be in the nature of adoption.\n(2) For the purposes of paragraph (1)(c), arrangements are taken to be in the nature of adoption if:\n(a) the arrangements were made in accordance with the usual practice, or a recognised custom, in the culture or cultures of the adoptee and the adopter; and\n(b) the child ‑ parent relationship between the adoptee and the adopter is significantly closer than any such relationship between the adoptee and any other person or persons, having regard to the nature and duration of the arrangements; and\n(c) the Minister is satisfied that:\n(i) formal adoption of the kind referred to in paragraph (1)(b):\n(A) was not available under the law of the place where the arrangements were made; or\n(B) was not reasonably practicable in the circumstances; and\n(ii) the arrangements have not been contrived to circumvent Australian migration requirements."
+      },
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2302.31,
+      "load_duration_ns": 135974553,
+      "total_duration_ns": 2301662173,
+      "prompt_tokens": 662,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 136681000,
+      "generated_tokens": 211,
+      "eval_duration_ns": 1965659000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption\"],\n  \"conditions\": [\"Adopter assumed parental role before adoptee turned 18\", \"Arrangements must be formal under Australian or foreign law or other recognized customs\"],\n  \"consequence\": [\"Adoptee is legally considered adopted by adopter for migration purposes\"],\n  \"exceptions_or_limits\": [\"Minister's satisfaction required for non-traditional adoption arrangements\", \"Arrangements must not circumvent migration requirements\"],\n  \"unresolved_terms\": [\"'Significantly closer relationship' is not defined\", \"'Usual practice' or 'recognised custom' lacks specific criteria\"],\n  \"lean_model_sketch\": \"The section defines adoption for migration purposes, specifying conditions under which an adoptee is legally recognized as adopted, with ministerial approval for non-traditional cases.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2302.31,
+          "prompt_tokens": 662,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 136681000,
+          "generated_tokens": 211,
+          "eval_duration_ns": 1965659000,
+          "load_duration_ns": 135974553,
+          "total_duration_ns": 2301662173,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption\"],\n  \"conditions\": [\"Adopter assumed parental role before adoptee turned 18\", \"Arrangements must be formal under Australian or foreign law or other recognized customs\"],\n  \"consequence\": [\"Adoptee is legally considered adopted by adopter for migration purposes\"],\n  \"exceptions_or_limits\": [\"Minister's satisfaction required for non-traditional adoption arrangements\", \"Arrangements must not circumvent migration requirements\"],\n  \"unresolved_terms\": [\"'Significantly closer relationship' is not defined\", \"'Usual practice' or 'recognised custom' lacks specific criteria\"],\n  \"lean_model_sketch\": \"The section defines adoption for migration purposes, specifying conditions under which an adoptee is legally recognized as adopted, with ministerial approval for non-traditional cases.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 2429,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 662,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 211,
+    "prompt_eval_duration_ns_total": 136681000,
+    "eval_duration_ns_total": 1965659000,
+    "model_elapsed_ms_total": 2302.31,
+    "wall_elapsed_ms": 2302.41,
+    "wall_elapsed_ms_total": 2302.42
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "Source passages use normalized extractor text and carry attribution."
+  ]
+}

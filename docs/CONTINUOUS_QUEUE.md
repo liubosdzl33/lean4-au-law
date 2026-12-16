@@ -5,6 +5,13 @@ installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
 intake and proposal worker; it does not approve legal interpretations or mark
 law as formally verified.
 
+The separate full-text benchmark runs for Migration Regulations 1.04,
+Corporations Act 5A and Corporations Regulations 1.0.02AA took 2.302,
+1.937 and 1.434 seconds with the resident Qwen3 8B model. Reported load
+times were 0.136, 0.134 and 0.131 seconds. Cached-token counts were
+unavailable. These runs did not change the 25-version queue. See
+[benchmark samples](BENCHMARK_SAMPLES.md).
+
 ## Current queue and operation
 
 The campaign inbox is [`data/campaign_manifests/`](../data/campaign_manifests/).

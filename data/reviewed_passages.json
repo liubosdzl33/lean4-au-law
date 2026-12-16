@@ -1381,6 +1381,226 @@
           "87(1)"
         ]
       }
+    },
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "migration-regulations-1994",
+      "version_id": "F2026C01289",
+      "source_sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f",
+      "extractor_version": 5,
+      "provisions": {
+        "1.04": {
+          "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+          "text_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+          "passages": {
+            "1.04(1)": {
+              "start": 14,
+              "end": 857,
+              "sha256": "655d95c7bc2d4097a9548027645e61635bb57fa895271b626e1bd9d61609752c"
+            },
+            "1.04(1)(a)": {
+              "start": 274,
+              "end": 438,
+              "sha256": "7f8b35a7fba7064ed4e032f0dd592f0f157d8be6ac38def0a0be5d3b9c227462"
+            },
+            "1.04(1)(b)": {
+              "start": 439,
+              "end": 729,
+              "sha256": "7d1c6bded1f66d438575516e593e92e23ef10eaf44e167d90baf06ffb7c8f575"
+            },
+            "1.04(1)(c)": {
+              "start": 730,
+              "end": 857,
+              "sha256": "b44edc437ff9d08f1c2a69273b5013385088672cd3e8c84e080a0dafeb019713"
+            },
+            "1.04(2)": {
+              "start": 858,
+              "end": 1700,
+              "sha256": "cc7e1e38075ec5265528428f546eda0e0fa3757ba3bb8c7a2389487a99e94396"
+            },
+            "1.04(2)(a)": {
+              "start": 959,
+              "end": 1115,
+              "sha256": "f55fe89d0c3d666e5118f2017b3b9ea6db1a05305897e3067f92b70893ab0967"
+            },
+            "1.04(2)(b)": {
+              "start": 1116,
+              "end": 1357,
+              "sha256": "d49d694ef49478fe4207418a782b3827c7ad63a1b770147caf6a1e706fd43e76"
+            },
+            "1.04(2)(c)": {
+              "start": 1358,
+              "end": 1700,
+              "sha256": "62f4bde20488179a827969a606cc2a8a08d7a421fd54f48ae2998625919ed4b4"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "migration_reg_1_04_subreg_1a_australian_route": [
+          "1.04(1)(a)"
+        ],
+        "migration_reg_1_04_subreg_1b_foreign_route": [
+          "1.04(1)(b)"
+        ],
+        "migration_reg_1_04_subreg_1c_other_route": [
+          "1.04(1)(c)",
+          "1.04(2)"
+        ],
+        "migration_reg_1_04_subreg_2a_cultural_practice": [
+          "1.04(2)(a)"
+        ],
+        "migration_reg_1_04_subreg_2b_relationship": [
+          "1.04(2)(b)"
+        ],
+        "migration_reg_1_04_subreg_2c_minister_satisfaction": [
+          "1.04(2)(c)"
+        ],
+        "migration_reg_1_04_subreg_2_nature_of_adoption": [
+          "1.04(2)(a)",
+          "1.04(2)(b)",
+          "1.04(2)(c)"
+        ],
+        "migration_reg_1_04_adoptee_age_limit_years": [
+          "1.04(1)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "extractor_version": 5,
+      "provisions": {
+        "5A": {
+          "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+          "text_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+          "passages": {
+            "5A(1)": {
+              "start": 28,
+              "end": 225,
+              "sha256": "d00a303984c3590cad3c69c754d8e10a460662b9f6a58b7d613b345a40f28462"
+            },
+            "5A(2)": {
+              "start": 226,
+              "end": 393,
+              "sha256": "73ee84ef1f2f761c6d00e57c16f4adec3bb389c2fe8711f3ca2171b8ae769d6a"
+            },
+            "5A(3)": {
+              "start": 394,
+              "end": 596,
+              "sha256": "44fde29dda41d5eef45275e7f6bbf5432b7ae38137615ecfc3c7ffc20a02a90a"
+            },
+            "5A(4)": {
+              "start": 597,
+              "end": 738,
+              "sha256": "68ff084e411e05e66c74be8d50eb060a52d3e4e68a6c1e9503caebc1357ee486"
+            },
+            "5A(5)": {
+              "start": 739,
+              "end": 857,
+              "sha256": "3d8367fe42570416253a384c09d0b7b26514d723a15282324394cf534ef4478e"
+            },
+            "5A(3)(a)": {
+              "start": 429,
+              "end": 481,
+              "sha256": "f90d1a7359adc95fcadb487d1615c7d5a86327db4e8f14e93a6b0fc923ad5816"
+            },
+            "5A(3)(b)": {
+              "start": 482,
+              "end": 596,
+              "sha256": "b01695b49d541cc02d22414f252d3c5cfe7fde418755dece745681efbaddb708"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "corporations_act_s5a_subsection_1_crown_reference": [
+          "5A(1)"
+        ],
+        "corporations_act_s5a_subsection_2_binding_scope": [
+          "5A(2)"
+        ],
+        "corporations_act_s5a_subsection_3a_commonwealth_binding": [
+          "5A(3)(a)"
+        ],
+        "corporations_act_s5a_subsection_3b_state_territory_nonbinding": [
+          "5A(3)(b)"
+        ],
+        "corporations_act_s5a_subsection_4_regulated_binding_limit": [
+          "5A(4)"
+        ],
+        "corporations_act_s5a_subsection_5_penalty_and_prosecution_limit": [
+          "5A(5)"
+        ]
+      }
+    },
+    {
+      "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+      "source_key": "corporations-regulations-2001",
+      "version_id": "F2026C00854",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "extractor_version": 5,
+      "provisions": {
+        "1.0.02AA": {
+          "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+          "text_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+          "passages": {
+            "1.0.02AA(1)": {
+              "start": 84,
+              "end": 220,
+              "sha256": "36cf858ee17f8e53a08cc34a2dad793ab2e8e5cbc5f6574edb95d68da28572a3"
+            },
+            "1.0.02AA(2)": {
+              "start": 221,
+              "end": 445,
+              "sha256": "cdac546249df372b206f679571e00660f1512ea592dc8231b5ca13666b84ed81"
+            },
+            "1.0.02AA(3)": {
+              "start": 446,
+              "end": 679,
+              "sha256": "39082f00a551de65dde3561046c69f99371c53d9edee009df3b8a721d8cc1e35"
+            },
+            "1.0.02AA(3)(a)": {
+              "start": 593,
+              "end": 610,
+              "sha256": "eeb7a82321c11268ec5d9abfe72299bd2f26438ad610336ce43eed99f92b9179"
+            },
+            "1.0.02AA(3)(b)": {
+              "start": 611,
+              "end": 630,
+              "sha256": "d67e12f5eea76c651811142e0ab78e561332f07ca6dbc8cc65dc442933e85e92"
+            },
+            "1.0.02AA(3)(c)": {
+              "start": 631,
+              "end": 657,
+              "sha256": "bdf8ddf87388efa13a51334ca45176be06d7aed8e5c0a88e19187701bd09bff3"
+            },
+            "1.0.02AA(3)(d)": {
+              "start": 658,
+              "end": 679,
+              "sha256": "4e352c1bc46e6f0d7e7b8c94be23b1c281c6e6811c8d4b3bc5831a2b447168e6"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "corporations_reg_1_0_02aa_subreg_3_adi_class": [
+          "1.0.02AA(3)(a)",
+          "1.0.02AA(3)(b)",
+          "1.0.02AA(3)(c)",
+          "1.0.02AA(3)(d)"
+        ],
+        "corporations_reg_1_0_02aa_subreg_2_prior_notice": [
+          "1.0.02AA(1)",
+          "1.0.02AA(2)",
+          "1.0.02AA(3)"
+        ],
+        "corporations_reg_1_0_02aa_maximum_notice_days": [
+          "1.0.02AA(2)"
+        ]
+      }
     }
   ]
 }

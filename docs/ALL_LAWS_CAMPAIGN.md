@@ -4,7 +4,18 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 16:49 AEDT
+## Latest benchmark increment — 16 December 2026
+
+Selected Migration Regulations 1.04, Corporations Act 5A and Corporations
+Regulations 1.0.02AA add 17 records across three title-section pairs.
+The ledger now contains 1,207 records across 322 pairs. The generator checks
+1,125 Boolean tables over 103,960 assignments, including 71,192 rows in
+1,124 Lean tables and 32,768 Python-enumerated rows. The 40-job build passed,
+and the axiom audit checked 12,841 public theorems. The passage verifier checked
+177 rule links across 160 passages and four sources. See
+[benchmark samples](BENCHMARK_SAMPLES.md) for scope and model timings.
+
+## Earlier status — 16 December 2026, 16:49 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has

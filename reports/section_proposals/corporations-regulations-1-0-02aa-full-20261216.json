@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-16T06:32:42.113714+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "corporations-regulations-2001",
+    "title": "Corporations Regulations 2001",
+    "version_id": "F2026C00854",
+    "version_date": "2026-09-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+    "sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 1449,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": true
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "1.0.02AA",
+      "title": "Meaning of basic deposit product— prescription of prior notice requirement",
+      "source_key": "corporations-regulations-2001",
+      "version_id": "F2026C00854",
+      "source_url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+      "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "excerpt_chars": 679,
+      "source_section_chars": 679,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+      "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_passage": {
+        "citation": "Corporations Regulations 2001, section 1.0.02AA, F2026C00854",
+        "source_url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+        "source_sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340",
+        "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+        "text_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement\n(1) This regulation is made for the purposes of subparagraph (d)(ii) of the definition of basic deposit product in section 9 of the Act.\n(2) The prior notice requirement for an ADI included in the class of ADIs specified in subregulation (3) is a period of not more than 7 days before a withdrawal or transfer of funds from a facility made available by the ADI.\n(3) The class of ADIs is ADIs entitled under the Banking Act 1959 to use any of the following expressions in relation to their financial business:\n(a) credit union;\n(b) credit society;\n(c) credit co ‑ operative;\n(d) building society."
+      },
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1433.66,
+      "load_duration_ns": 130552865,
+      "total_duration_ns": 1433035131,
+      "prompt_tokens": 474,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 92402000,
+      "generated_tokens": 126,
+      "eval_duration_ns": 1146604000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Corporations Regulations 2001, F2026C00854\"],\n  \"conditions\": [\"ADI included in class specified in subregulation (3)\"],\n  \"consequence\": [\"Prior notice requirement of not more than 7 days\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits mentioned\"],\n  \"unresolved_terms\": [\"'basic deposit product' defined elsewhere\"],\n  \"lean_model_sketch\": \"Regulation defines prior notice period for ADIs in specified class, tied to 'basic deposit product' definition in the Act.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1433.66,
+          "prompt_tokens": 474,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 92402000,
+          "generated_tokens": 126,
+          "eval_duration_ns": 1146604000,
+          "load_duration_ns": 130552865,
+          "total_duration_ns": 1433035131,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Corporations Regulations 2001, F2026C00854\"],\n  \"conditions\": [\"ADI included in class specified in subregulation (3)\"],\n  \"consequence\": [\"Prior notice requirement of not more than 7 days\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits mentioned\"],\n  \"unresolved_terms\": [\"'basic deposit product' defined elsewhere\"],\n  \"lean_model_sketch\": \"Regulation defines prior notice period for ADIs in specified class, tied to 'basic deposit product' definition in the Act.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 1449,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 474,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 126,
+    "prompt_eval_duration_ns_total": 92402000,
+    "eval_duration_ns_total": 1146604000,
+    "model_elapsed_ms_total": 1433.66,
+    "wall_elapsed_ms": 1433.75,
+    "wall_elapsed_ms_total": 1433.76
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "Source passages use normalized extractor text and carry attribution."
+  ]
+}

@@ -1,12 +1,22 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 17:26 AEDT. The ledger covers 1,190
-Commonwealth rule records across 319 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,207
+Commonwealth rule records across 322 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Three additional benchmark samples
+
+The complete Qwen3 8B proposals for Migration Regulations 1.04, Corporations
+Act 5A and Corporations Regulations 1.0.02AA took 2.302, 1.937 and 1.434
+seconds respectively. Cached-token counts were unavailable. Source review
+added 15 Boolean predicates and two constants. The build passed, the axiom
+audit checked 12,841 public theorems, and the passage verifier checked 177
+links across 160 passages. These selected models do not establish a national
+completion date. See [benchmark samples](BENCHMARK_SAMPLES.md).
 
 ## Sections 87–92 local run
 

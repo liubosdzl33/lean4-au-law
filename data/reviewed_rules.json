@@ -56383,6 +56383,506 @@
         ]
       },
       "review_note": "During a suspension under section 90 or 91 the CEO may appoint another person under section 86 or 87 for a period specified in the instrument."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_1a_australian_route",
+      "boolean_inputs": [
+        "before_adoptee_turned_18",
+        "adopter_assumed_parental_role",
+        "formal_arrangements_under_or_recognised_by_australian_state_or_territory_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "before_adoptee_turned_18"
+          },
+          {
+            "var": "adopter_assumed_parental_role"
+          },
+          {
+            "var": "formal_arrangements_under_or_recognised_by_australian_state_or_territory_law"
+          }
+        ]
+      },
+      "review_note": "The Australian formal adoption route requires parental role before age 18 and arrangements made under or recognised by State or Territory adoption law."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_1b_foreign_route",
+      "boolean_inputs": [
+        "before_adoptee_turned_18",
+        "adopter_assumed_parental_role",
+        "formal_arrangements_under_foreign_law",
+        "former_parents_ceased_to_be_legally_recognised",
+        "adopter_became_legally_recognised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "before_adoptee_turned_18"
+          },
+          {
+            "var": "adopter_assumed_parental_role"
+          },
+          {
+            "var": "formal_arrangements_under_foreign_law"
+          },
+          {
+            "var": "former_parents_ceased_to_be_legally_recognised"
+          },
+          {
+            "var": "adopter_became_legally_recognised"
+          }
+        ]
+      },
+      "review_note": "The foreign formal route requires the change in legal recognition of parents and adopter as well as the age and parental-role conditions."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_1c_other_route",
+      "boolean_inputs": [
+        "before_adoptee_turned_18",
+        "adopter_assumed_parental_role",
+        "other_arrangements_entered_outside_australia",
+        "arrangements_in_nature_of_adoption_under_subreg_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "before_adoptee_turned_18"
+          },
+          {
+            "var": "adopter_assumed_parental_role"
+          },
+          {
+            "var": "other_arrangements_entered_outside_australia"
+          },
+          {
+            "var": "arrangements_in_nature_of_adoption_under_subreg_2"
+          }
+        ]
+      },
+      "review_note": "The other-arrangements route requires arrangements outside Australia that satisfy subregulation (2), with the common age and parental-role conditions."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_2a_cultural_practice",
+      "boolean_inputs": [
+        "usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter"
+      ],
+      "formula": {
+        "var": "usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter"
+      },
+      "review_note": "The arrangements must accord with the usual practice or recognised custom in the culture or cultures of the adoptee and adopter."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_2b_relationship",
+      "boolean_inputs": [
+        "child_parent_relationship_significantly_closer_than_with_any_other_person",
+        "nature_and_duration_of_arrangements_taken_into_account"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "child_parent_relationship_significantly_closer_than_with_any_other_person"
+          },
+          {
+            "var": "nature_and_duration_of_arrangements_taken_into_account"
+          }
+        ]
+      },
+      "review_note": "The child-parent relationship must be significantly closer than with any other person or persons, having regard to nature and duration."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_2c_minister_satisfaction",
+      "boolean_inputs": [
+        "minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable",
+        "minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable"
+          },
+          {
+            "var": "minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements"
+          }
+        ]
+      },
+      "review_note": "The Minister must be satisfied of both the formal adoption alternative and the absence of contrivance to circumvent migration requirements."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "id": "migration_reg_1_04_subreg_2_nature_of_adoption",
+      "boolean_inputs": [
+        "cultural_practice_condition",
+        "relationship_condition",
+        "minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable",
+        "minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cultural_practice_condition"
+          },
+          {
+            "var": "relationship_condition"
+          },
+          {
+            "var": "minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable"
+          },
+          {
+            "var": "minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements"
+          }
+        ]
+      },
+      "review_note": "The three subregulation (2) conditions must all hold for the other arrangements to be in the nature of adoption."
+    },
+    {
+      "id": "migration_reg_1_04_adoptee_age_limit_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "migration-regulations-1994",
+      "provision": "1.04",
+      "locator": "Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption",
+      "provision_key": "v3:964c1637d4f3b789a3efc18ad8baef15c6b09212ea4fcb2c73fb9768270d980c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599",
+      "reviewed_on": "2026-12-16",
+      "value": 18,
+      "unit": "years",
+      "review_note": "The parental role must be assumed before the adoptee attains 18 years."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_1_crown_reference",
+      "boolean_inputs": [
+        "reference_to_crown_in_section_in_particular_right",
+        "entity_is_instrumentality_or_agency_of_crown_in_that_right"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reference_to_crown_in_section_in_particular_right"
+          },
+          {
+            "var": "entity_is_instrumentality_or_agency_of_crown_in_that_right"
+          }
+        ]
+      },
+      "review_note": "A reference to the Crown in a particular right includes its instrumentality or agency in that right, whether incorporated or not."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_2_binding_scope",
+      "boolean_inputs": [
+        "provision_in_chapter_5",
+        "provision_in_part_5_8",
+        "crown_in_right_of_commonwealth_state_act_or_nt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provision_in_chapter_5"
+          },
+          {
+            "not": {
+              "var": "provision_in_part_5_8"
+            }
+          },
+          {
+            "var": "crown_in_right_of_commonwealth_state_act_or_nt"
+          }
+        ]
+      },
+      "review_note": "Chapter 5 binds the listed Crown rights except Part 5.8."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_3a_commonwealth_binding",
+      "boolean_inputs": [
+        "provision_in_chapter_6_6a_6b_6c_or_6d",
+        "crown_in_right_of_commonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provision_in_chapter_6_6a_6b_6c_or_6d"
+          },
+          {
+            "var": "crown_in_right_of_commonwealth"
+          }
+        ]
+      },
+      "review_note": "Chapters 6, 6A, 6B, 6C and 6D bind the Crown in right of the Commonwealth."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_3b_state_territory_nonbinding",
+      "boolean_inputs": [
+        "provision_in_chapter_6_6a_6b_6c_or_6d",
+        "crown_in_right_of_state_act_or_nt",
+        "provision_binds_that_crown"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "provision_in_chapter_6_6a_6b_6c_or_6d"
+                },
+                {
+                  "var": "crown_in_right_of_state_act_or_nt"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "provision_binds_that_crown"
+            }
+          }
+        ]
+      },
+      "review_note": "The listed chapters do not bind the Crown in right of a State, the ACT or the NT."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_4_regulated_binding_limit",
+      "boolean_inputs": [
+        "provision_in_chapter_5d_6ca_or_7",
+        "provision_binds_crown_in_particular_capacity",
+        "circumstances_specified_in_regulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "provision_in_chapter_5d_6ca_or_7"
+                },
+                {
+                  "var": "provision_binds_crown_in_particular_capacity"
+                }
+              ]
+            }
+          },
+          {
+            "var": "circumstances_specified_in_regulations"
+          }
+        ]
+      },
+      "review_note": "A provision of Chapter 5D, 6CA or 7 binds the Crown in a particular capacity only in circumstances specified by regulations."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-act-2001",
+      "provision": "5A",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "extractor_version": 5,
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_act_s5a_subsection_5_penalty_and_prosecution_limit",
+      "boolean_inputs": [
+        "subject_is_crown_in_any_right",
+        "crown_liable_to_pecuniary_penalty_under_act",
+        "crown_prosecuted_for_offence_under_act"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "subject_is_crown_in_any_right"
+            }
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "crown_liable_to_pecuniary_penalty_under_act"
+                }
+              },
+              {
+                "not": {
+                  "var": "crown_prosecuted_for_offence_under_act"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Act does not make the Crown in any right liable to a pecuniary penalty or prosecution for an offence."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-regulations-2001",
+      "provision": "1.0.02AA",
+      "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement",
+      "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_reg_1_0_02aa_subreg_3_adi_class",
+      "boolean_inputs": [
+        "adi_entitled_under_banking_act_to_use_credit_union",
+        "adi_entitled_under_banking_act_to_use_credit_society",
+        "adi_entitled_under_banking_act_to_use_credit_cooperative",
+        "adi_entitled_under_banking_act_to_use_building_society"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "adi_entitled_under_banking_act_to_use_credit_union"
+          },
+          {
+            "var": "adi_entitled_under_banking_act_to_use_credit_society"
+          },
+          {
+            "var": "adi_entitled_under_banking_act_to_use_credit_cooperative"
+          },
+          {
+            "var": "adi_entitled_under_banking_act_to_use_building_society"
+          }
+        ]
+      },
+      "review_note": "The class comprises ADIs entitled under the Banking Act to use at least one listed expression for their financial business."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "corporations-regulations-2001",
+      "provision": "1.0.02AA",
+      "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement",
+      "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "reviewed_on": "2026-12-16",
+      "id": "corporations_reg_1_0_02aa_subreg_2_prior_notice",
+      "boolean_inputs": [
+        "adi_in_subreg_3_class",
+        "facility_made_available_by_adi",
+        "prior_notice_before_withdrawal_or_transfer",
+        "notice_period_at_most_7_days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adi_in_subreg_3_class"
+          },
+          {
+            "var": "facility_made_available_by_adi"
+          },
+          {
+            "var": "prior_notice_before_withdrawal_or_transfer"
+          },
+          {
+            "var": "notice_period_at_most_7_days"
+          }
+        ]
+      },
+      "review_note": "For the specified ADI class, the prescribed prior notice is no more than seven days before withdrawal or transfer from a facility it provides."
+    },
+    {
+      "id": "corporations_reg_1_0_02aa_maximum_notice_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "corporations-regulations-2001",
+      "provision": "1.0.02AA",
+      "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement",
+      "provision_key": "v3:4f2828bdffa3eb10f02b27bd8bbab02bbf9733382f4adea3fb52c4c712a10643",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be",
+      "reviewed_on": "2026-12-16",
+      "value": 7,
+      "unit": "days",
+      "review_note": "The prior notice period under subregulation (2) is no more than seven days."
     }
   ]
 }

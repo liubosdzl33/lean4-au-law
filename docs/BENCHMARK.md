@@ -139,12 +139,15 @@ checks use cached files and recheck their hashes and sample excerpts. The
 reported reference counts are structural candidates across each document.
 They do not establish that a model extracted every reference correctly.
 
-Only the Income Tax Assessment Act sample has a reviewed rule with the same
-excerpt hash. The Governor-General Act and section 15AA of the Acts
-Interpretation Act also have separate Lean pilot theorems. Related rules and
-matching text hashes do not prove that a model's response is legally correct.
-The other samples still need a direct comparison of the proposed claims with
-the source and their Lean statements. Luna runs and usage readings remain absent.
+Four samples have reviewed rules with the same excerpt hash. They are the
+Income Tax Assessment Act, Migration Regulations, Corporations Act and
+Corporations Regulations. The Governor-General Act and section 15AA of the Acts
+Interpretation Act also have separate Lean pilot theorems. See
+[benchmark samples](BENCHMARK_SAMPLES.md) for the three latest reviews.
+Related rules and matching text hashes do not prove that a model's response is
+legally correct. The remaining samples still need a direct comparison of the
+proposed claims with the source and their Lean statements. Luna runs and
+usage readings remain absent.
 
 Reproduce the audit with the pinned source files cached locally.
 

@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-16T06:32:46.251611+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 4355,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": true
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "5A",
+      "title": "Application to the Crown",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "excerpt_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+      "excerpt_chars": 857,
+      "source_section_chars": 857,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_passage": {
+        "citation": "Corporations Act 2001, section 5A, C2026C00545",
+        "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+        "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+        "text_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "5A Application to the Crown\n(1) To avoid doubt, a reference in this section to the Crown in a particular right includes a reference to an instrumentality or agency (whether a body corporate or not) of the Crown in that right.\n(2) Chapter 5 (except Part 5.8) binds the Crown in right of the Commonwealth, of each of the States, of the Australian Capital Territory and of the Northern Territory.\n(3) Chapters 6, 6A, 6B, 6C and 6D:\n(a) bind the Crown in right of the Commonwealth; and\n(b) do not bind the Crown in right of any State, of the Australian Capital Territory or of the Northern Territory.\n(4) A provision of Chapter 5D, 6CA or 7 only binds the Crown in a particular capacity in circumstances (if any) specified in the regulations.\n(5) Nothing in this Act makes the Crown in any right liable to a pecuniary penalty or to be prosecuted for an offence."
+      },
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1936.87,
+      "load_duration_ns": 134290741,
+      "total_duration_ns": 1936217829,
+      "prompt_tokens": 516,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 104694000,
+      "generated_tokens": 165,
+      "eval_duration_ns": 1523008000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"Corporations Act 2001, section 5A\"],\n  \"conditions\": [\"Reference to Crown includes instrumentalities or agencies of the Crown in that right\"],\n  \"consequence\": [\"Chapter 5 binds Crown in right of Commonwealth, States, ACT, NT (except Part 5.8)\"],\n  \"exceptions_or_limits\": [\"Chapters 6, 6A, 6B, 6C, 6D do not bind Crown in right of States, ACT, NT\"],\n  \"unresolved_terms\": [\"'Crown in a particular right' not defined\"],\n  \"lean_model_sketch\": \"Section 5A defines Crown references and binds Crown in various rights, with exceptions for certain chapters and no pecuniary liability.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1936.87,
+          "prompt_tokens": 516,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 104694000,
+          "generated_tokens": 165,
+          "eval_duration_ns": 1523008000,
+          "load_duration_ns": 134290741,
+          "total_duration_ns": 1936217829,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"Corporations Act 2001, section 5A\"],\n  \"conditions\": [\"Reference to Crown includes instrumentalities or agencies of the Crown in that right\"],\n  \"consequence\": [\"Chapter 5 binds Crown in right of Commonwealth, States, ACT, NT (except Part 5.8)\"],\n  \"exceptions_or_limits\": [\"Chapters 6, 6A, 6B, 6C, 6D do not bind Crown in right of States, ACT, NT\"],\n  \"unresolved_terms\": [\"'Crown in a particular right' not defined\"],\n  \"lean_model_sketch\": \"Section 5A defines Crown references and binds Crown in various rights, with exceptions for certain chapters and no pecuniary liability.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 4355,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 516,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 165,
+    "prompt_eval_duration_ns_total": 104694000,
+    "eval_duration_ns_total": 1523008000,
+    "model_elapsed_ms_total": 1936.87,
+    "wall_elapsed_ms": 1936.96,
+    "wall_elapsed_ms_total": 1936.96
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "Source passages use normalized extractor text and carry attribution."
+  ]
+}

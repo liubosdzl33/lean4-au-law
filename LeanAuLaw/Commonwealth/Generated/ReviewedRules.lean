@@ -27015,6 +27015,339 @@ theorem ndis_act_s92_subsection_3_replacement_appointment_depends_on_replacement
 theorem ndis_act_s92_subsection_3_replacement_appointment_rejecting_assignment :
     ndis_act_s92_subsection_3_replacement_appointment false false false = false := rfl
 
+/- Reviewed on 2026-12-16. The Australian formal adoption route requires parental role before age 18 and arrangements made under or recognised by State or Territory adoption law.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_1a_australian_route (before_adoptee_turned_18 adopter_assumed_parental_role formal_arrangements_under_or_recognised_by_australian_state_or_territory_law : Bool) : Bool :=
+  (before_adoptee_turned_18 && adopter_assumed_parental_role && formal_arrangements_under_or_recognised_by_australian_state_or_territory_law)
+theorem migration_reg_1_04_subreg_1a_australian_route_satisfying_assignment :
+    migration_reg_1_04_subreg_1a_australian_route true true true = true := rfl
+theorem migration_reg_1_04_subreg_1a_australian_route_depends_on_before_adoptee_turned_18 :
+    (migration_reg_1_04_subreg_1a_australian_route false true true = false) ∧
+      migration_reg_1_04_subreg_1a_australian_route true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1a_australian_route_depends_on_adopter_assumed_parental_role :
+    (migration_reg_1_04_subreg_1a_australian_route true false true = false) ∧
+      migration_reg_1_04_subreg_1a_australian_route true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1a_australian_route_depends_on_formal_arrangements_under_or_recognised_by_australian_state_or_territory_law :
+    (migration_reg_1_04_subreg_1a_australian_route true true false = false) ∧
+      migration_reg_1_04_subreg_1a_australian_route true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1a_australian_route_rejecting_assignment :
+    migration_reg_1_04_subreg_1a_australian_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The foreign formal route requires the change in legal recognition of parents and adopter as well as the age and parental-role conditions.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_1b_foreign_route (before_adoptee_turned_18 adopter_assumed_parental_role formal_arrangements_under_foreign_law former_parents_ceased_to_be_legally_recognised adopter_became_legally_recognised : Bool) : Bool :=
+  (before_adoptee_turned_18 && adopter_assumed_parental_role && formal_arrangements_under_foreign_law && former_parents_ceased_to_be_legally_recognised && adopter_became_legally_recognised)
+theorem migration_reg_1_04_subreg_1b_foreign_route_satisfying_assignment :
+    migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_depends_on_before_adoptee_turned_18 :
+    (migration_reg_1_04_subreg_1b_foreign_route false true true true true = false) ∧
+      migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_depends_on_adopter_assumed_parental_role :
+    (migration_reg_1_04_subreg_1b_foreign_route true false true true true = false) ∧
+      migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_depends_on_formal_arrangements_under_foreign_law :
+    (migration_reg_1_04_subreg_1b_foreign_route true true false true true = false) ∧
+      migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_depends_on_former_parents_ceased_to_be_legally_recognised :
+    (migration_reg_1_04_subreg_1b_foreign_route true true true false true = false) ∧
+      migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_depends_on_adopter_became_legally_recognised :
+    (migration_reg_1_04_subreg_1b_foreign_route true true true true false = false) ∧
+      migration_reg_1_04_subreg_1b_foreign_route true true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1b_foreign_route_rejecting_assignment :
+    migration_reg_1_04_subreg_1b_foreign_route false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The other-arrangements route requires arrangements outside Australia that satisfy subregulation (2), with the common age and parental-role conditions.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_1c_other_route (before_adoptee_turned_18 adopter_assumed_parental_role other_arrangements_entered_outside_australia arrangements_in_nature_of_adoption_under_subreg_2 : Bool) : Bool :=
+  (before_adoptee_turned_18 && adopter_assumed_parental_role && other_arrangements_entered_outside_australia && arrangements_in_nature_of_adoption_under_subreg_2)
+theorem migration_reg_1_04_subreg_1c_other_route_satisfying_assignment :
+    migration_reg_1_04_subreg_1c_other_route true true true true = true := rfl
+theorem migration_reg_1_04_subreg_1c_other_route_depends_on_before_adoptee_turned_18 :
+    (migration_reg_1_04_subreg_1c_other_route false true true true = false) ∧
+      migration_reg_1_04_subreg_1c_other_route true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1c_other_route_depends_on_adopter_assumed_parental_role :
+    (migration_reg_1_04_subreg_1c_other_route true false true true = false) ∧
+      migration_reg_1_04_subreg_1c_other_route true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1c_other_route_depends_on_other_arrangements_entered_outside_australia :
+    (migration_reg_1_04_subreg_1c_other_route true true false true = false) ∧
+      migration_reg_1_04_subreg_1c_other_route true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1c_other_route_depends_on_arrangements_in_nature_of_adoption_under_subreg_2 :
+    (migration_reg_1_04_subreg_1c_other_route true true true false = false) ∧
+      migration_reg_1_04_subreg_1c_other_route true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_1c_other_route_rejecting_assignment :
+    migration_reg_1_04_subreg_1c_other_route false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The arrangements must accord with the usual practice or recognised custom in the culture or cultures of the adoptee and adopter.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_2a_cultural_practice (usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter : Bool) : Bool :=
+  usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter
+theorem migration_reg_1_04_subreg_2a_cultural_practice_satisfying_assignment :
+    migration_reg_1_04_subreg_2a_cultural_practice true = true := rfl
+theorem migration_reg_1_04_subreg_2a_cultural_practice_depends_on_usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter :
+    (migration_reg_1_04_subreg_2a_cultural_practice false = false) ∧
+      migration_reg_1_04_subreg_2a_cultural_practice true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2a_cultural_practice_rejecting_assignment :
+    migration_reg_1_04_subreg_2a_cultural_practice false = false := rfl
+
+/- Reviewed on 2026-12-16. The child-parent relationship must be significantly closer than with any other person or persons, having regard to nature and duration.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_2b_relationship (child_parent_relationship_significantly_closer_than_with_any_other_person nature_and_duration_of_arrangements_taken_into_account : Bool) : Bool :=
+  (child_parent_relationship_significantly_closer_than_with_any_other_person && nature_and_duration_of_arrangements_taken_into_account)
+theorem migration_reg_1_04_subreg_2b_relationship_satisfying_assignment :
+    migration_reg_1_04_subreg_2b_relationship true true = true := rfl
+theorem migration_reg_1_04_subreg_2b_relationship_depends_on_child_parent_relationship_significantly_closer_than_with_any_other_person :
+    (migration_reg_1_04_subreg_2b_relationship false true = false) ∧
+      migration_reg_1_04_subreg_2b_relationship true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2b_relationship_depends_on_nature_and_duration_of_arrangements_taken_into_account :
+    (migration_reg_1_04_subreg_2b_relationship true false = false) ∧
+      migration_reg_1_04_subreg_2b_relationship true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2b_relationship_rejecting_assignment :
+    migration_reg_1_04_subreg_2b_relationship false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Minister must be satisfied of both the formal adoption alternative and the absence of contrivance to circumvent migration requirements.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_2c_minister_satisfaction (minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements : Bool) : Bool :=
+  (minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable && minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements)
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_satisfying_assignment :
+    migration_reg_1_04_subreg_2c_minister_satisfaction true true = true := rfl
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_depends_on_minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable :
+    (migration_reg_1_04_subreg_2c_minister_satisfaction false true = false) ∧
+      migration_reg_1_04_subreg_2c_minister_satisfaction true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_depends_on_minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements :
+    (migration_reg_1_04_subreg_2c_minister_satisfaction true false = false) ∧
+      migration_reg_1_04_subreg_2c_minister_satisfaction true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_rejecting_assignment :
+    migration_reg_1_04_subreg_2c_minister_satisfaction false false = false := rfl
+
+/- Reviewed on 2026-12-16. The three subregulation (2) conditions must all hold for the other arrangements to be in the nature of adoption.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+def migration_reg_1_04_subreg_2_nature_of_adoption (cultural_practice_condition relationship_condition minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements : Bool) : Bool :=
+  (cultural_practice_condition && relationship_condition && minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable && minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements)
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_satisfying_assignment :
+    migration_reg_1_04_subreg_2_nature_of_adoption true true true true = true := rfl
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_depends_on_cultural_practice_condition :
+    (migration_reg_1_04_subreg_2_nature_of_adoption false true true true = false) ∧
+      migration_reg_1_04_subreg_2_nature_of_adoption true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_depends_on_relationship_condition :
+    (migration_reg_1_04_subreg_2_nature_of_adoption true false true true = false) ∧
+      migration_reg_1_04_subreg_2_nature_of_adoption true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_depends_on_minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable :
+    (migration_reg_1_04_subreg_2_nature_of_adoption true true false true = false) ∧
+      migration_reg_1_04_subreg_2_nature_of_adoption true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_depends_on_minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements :
+    (migration_reg_1_04_subreg_2_nature_of_adoption true true true false = false) ∧
+      migration_reg_1_04_subreg_2_nature_of_adoption true true true true = true := by constructor <;> rfl
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_rejecting_assignment :
+    migration_reg_1_04_subreg_2_nature_of_adoption false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The parental role must be assumed before the adoptee attains 18 years.
+   Source: Migration Regulations 1994, F2026C01289, Part 1 — Preliminary / Division 1.2 — Interpretation / section 1.04 Adoption.
+   Source URL: https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub
+   Source SHA-256: becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f
+   Extracted provision SHA-256: a7e2ee66f57bf674b53d65b1120b7b65829f3ed3d2c7da177a43b455947d5599. -/
+/-- The source amount is expressed in years. -/
+def migration_reg_1_04_adoptee_age_limit_years : Nat := 18
+theorem migration_reg_1_04_adoptee_age_limit_years_equals_18 : migration_reg_1_04_adoptee_age_limit_years = 18 := rfl
+
+/- Reviewed on 2026-12-16. A reference to the Crown in a particular right includes its instrumentality or agency in that right, whether incorporated or not.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_1_crown_reference (reference_to_crown_in_section_in_particular_right entity_is_instrumentality_or_agency_of_crown_in_that_right : Bool) : Bool :=
+  (reference_to_crown_in_section_in_particular_right && entity_is_instrumentality_or_agency_of_crown_in_that_right)
+theorem corporations_act_s5a_subsection_1_crown_reference_satisfying_assignment :
+    corporations_act_s5a_subsection_1_crown_reference true true = true := rfl
+theorem corporations_act_s5a_subsection_1_crown_reference_depends_on_reference_to_crown_in_section_in_particular_right :
+    (corporations_act_s5a_subsection_1_crown_reference false true = false) ∧
+      corporations_act_s5a_subsection_1_crown_reference true true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_1_crown_reference_depends_on_entity_is_instrumentality_or_agency_of_crown_in_that_right :
+    (corporations_act_s5a_subsection_1_crown_reference true false = false) ∧
+      corporations_act_s5a_subsection_1_crown_reference true true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_1_crown_reference_rejecting_assignment :
+    corporations_act_s5a_subsection_1_crown_reference false false = false := rfl
+
+/- Reviewed on 2026-12-16. Chapter 5 binds the listed Crown rights except Part 5.8.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_2_binding_scope (provision_in_chapter_5 provision_in_part_5_8 crown_in_right_of_commonwealth_state_act_or_nt : Bool) : Bool :=
+  (provision_in_chapter_5 && (!provision_in_part_5_8) && crown_in_right_of_commonwealth_state_act_or_nt)
+theorem corporations_act_s5a_subsection_2_binding_scope_satisfying_assignment :
+    corporations_act_s5a_subsection_2_binding_scope true false true = true := rfl
+theorem corporations_act_s5a_subsection_2_binding_scope_depends_on_provision_in_chapter_5 :
+    (corporations_act_s5a_subsection_2_binding_scope false false true = false) ∧
+      corporations_act_s5a_subsection_2_binding_scope true false true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_2_binding_scope_depends_on_provision_in_part_5_8 :
+    (corporations_act_s5a_subsection_2_binding_scope true false true = true) ∧
+      corporations_act_s5a_subsection_2_binding_scope true true true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_2_binding_scope_depends_on_crown_in_right_of_commonwealth_state_act_or_nt :
+    (corporations_act_s5a_subsection_2_binding_scope true false false = false) ∧
+      corporations_act_s5a_subsection_2_binding_scope true false true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_2_binding_scope_rejecting_assignment :
+    corporations_act_s5a_subsection_2_binding_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Chapters 6, 6A, 6B, 6C and 6D bind the Crown in right of the Commonwealth.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_3a_commonwealth_binding (provision_in_chapter_6_6a_6b_6c_or_6d crown_in_right_of_commonwealth : Bool) : Bool :=
+  (provision_in_chapter_6_6a_6b_6c_or_6d && crown_in_right_of_commonwealth)
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_satisfying_assignment :
+    corporations_act_s5a_subsection_3a_commonwealth_binding true true = true := rfl
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_depends_on_provision_in_chapter_6_6a_6b_6c_or_6d :
+    (corporations_act_s5a_subsection_3a_commonwealth_binding false true = false) ∧
+      corporations_act_s5a_subsection_3a_commonwealth_binding true true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_depends_on_crown_in_right_of_commonwealth :
+    (corporations_act_s5a_subsection_3a_commonwealth_binding true false = false) ∧
+      corporations_act_s5a_subsection_3a_commonwealth_binding true true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_rejecting_assignment :
+    corporations_act_s5a_subsection_3a_commonwealth_binding false false = false := rfl
+
+/- Reviewed on 2026-12-16. The listed chapters do not bind the Crown in right of a State, the ACT or the NT.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_3b_state_territory_nonbinding (provision_in_chapter_6_6a_6b_6c_or_6d crown_in_right_of_state_act_or_nt provision_binds_that_crown : Bool) : Bool :=
+  ((!(provision_in_chapter_6_6a_6b_6c_or_6d && crown_in_right_of_state_act_or_nt)) || (!provision_binds_that_crown))
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_satisfying_assignment :
+    corporations_act_s5a_subsection_3b_state_territory_nonbinding false false false = true := rfl
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_depends_on_provision_in_chapter_6_6a_6b_6c_or_6d :
+    (corporations_act_s5a_subsection_3b_state_territory_nonbinding false true true = true) ∧
+      corporations_act_s5a_subsection_3b_state_territory_nonbinding true true true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_depends_on_crown_in_right_of_state_act_or_nt :
+    (corporations_act_s5a_subsection_3b_state_territory_nonbinding true false true = true) ∧
+      corporations_act_s5a_subsection_3b_state_territory_nonbinding true true true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_depends_on_provision_binds_that_crown :
+    (corporations_act_s5a_subsection_3b_state_territory_nonbinding true true false = true) ∧
+      corporations_act_s5a_subsection_3b_state_territory_nonbinding true true true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_rejecting_assignment :
+    corporations_act_s5a_subsection_3b_state_territory_nonbinding true true true = false := rfl
+
+/- Reviewed on 2026-12-16. A provision of Chapter 5D, 6CA or 7 binds the Crown in a particular capacity only in circumstances specified by regulations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_4_regulated_binding_limit (provision_in_chapter_5d_6ca_or_7 provision_binds_crown_in_particular_capacity circumstances_specified_in_regulations : Bool) : Bool :=
+  ((!(provision_in_chapter_5d_6ca_or_7 && provision_binds_crown_in_particular_capacity)) || circumstances_specified_in_regulations)
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_satisfying_assignment :
+    corporations_act_s5a_subsection_4_regulated_binding_limit false false false = true := rfl
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_depends_on_provision_in_chapter_5d_6ca_or_7 :
+    (corporations_act_s5a_subsection_4_regulated_binding_limit false true false = true) ∧
+      corporations_act_s5a_subsection_4_regulated_binding_limit true true false = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_depends_on_provision_binds_crown_in_particular_capacity :
+    (corporations_act_s5a_subsection_4_regulated_binding_limit true false false = true) ∧
+      corporations_act_s5a_subsection_4_regulated_binding_limit true true false = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_depends_on_circumstances_specified_in_regulations :
+    (corporations_act_s5a_subsection_4_regulated_binding_limit true true false = false) ∧
+      corporations_act_s5a_subsection_4_regulated_binding_limit true true true = true := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_rejecting_assignment :
+    corporations_act_s5a_subsection_4_regulated_binding_limit true true false = false := rfl
+
+/- Reviewed on 2026-12-16. The Act does not make the Crown in any right liable to a pecuniary penalty or prosecution for an offence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607. -/
+def corporations_act_s5a_subsection_5_penalty_and_prosecution_limit (subject_is_crown_in_any_right crown_liable_to_pecuniary_penalty_under_act crown_prosecuted_for_offence_under_act : Bool) : Bool :=
+  ((!subject_is_crown_in_any_right) || ((!crown_liable_to_pecuniary_penalty_under_act) && (!crown_prosecuted_for_offence_under_act)))
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_satisfying_assignment :
+    corporations_act_s5a_subsection_5_penalty_and_prosecution_limit false false false = true := rfl
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_depends_on_subject_is_crown_in_any_right :
+    (corporations_act_s5a_subsection_5_penalty_and_prosecution_limit false false true = true) ∧
+      corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_depends_on_crown_liable_to_pecuniary_penalty_under_act :
+    (corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false false = true) ∧
+      corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true true false = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_depends_on_crown_prosecuted_for_offence_under_act :
+    (corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false false = true) ∧
+      corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false true = false := by constructor <;> rfl
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_rejecting_assignment :
+    corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false true = false := rfl
+
+/- Reviewed on 2026-12-16. The class comprises ADIs entitled under the Banking Act to use at least one listed expression for their financial business.
+   Source: Corporations Regulations 2001, F2026C00854, Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement.
+   Source URL: https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub
+   Source SHA-256: daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340
+   Extracted provision SHA-256: 5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be. -/
+def corporations_reg_1_0_02aa_subreg_3_adi_class (adi_entitled_under_banking_act_to_use_credit_union adi_entitled_under_banking_act_to_use_credit_society adi_entitled_under_banking_act_to_use_credit_cooperative adi_entitled_under_banking_act_to_use_building_society : Bool) : Bool :=
+  (adi_entitled_under_banking_act_to_use_credit_union || adi_entitled_under_banking_act_to_use_credit_society || adi_entitled_under_banking_act_to_use_credit_cooperative || adi_entitled_under_banking_act_to_use_building_society)
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_satisfying_assignment :
+    corporations_reg_1_0_02aa_subreg_3_adi_class false false false true = true := rfl
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_depends_on_adi_entitled_under_banking_act_to_use_credit_union :
+    (corporations_reg_1_0_02aa_subreg_3_adi_class false false false false = false) ∧
+      corporations_reg_1_0_02aa_subreg_3_adi_class true false false false = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_depends_on_adi_entitled_under_banking_act_to_use_credit_society :
+    (corporations_reg_1_0_02aa_subreg_3_adi_class false false false false = false) ∧
+      corporations_reg_1_0_02aa_subreg_3_adi_class false true false false = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_depends_on_adi_entitled_under_banking_act_to_use_credit_cooperative :
+    (corporations_reg_1_0_02aa_subreg_3_adi_class false false false false = false) ∧
+      corporations_reg_1_0_02aa_subreg_3_adi_class false false true false = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_depends_on_adi_entitled_under_banking_act_to_use_building_society :
+    (corporations_reg_1_0_02aa_subreg_3_adi_class false false false false = false) ∧
+      corporations_reg_1_0_02aa_subreg_3_adi_class false false false true = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_rejecting_assignment :
+    corporations_reg_1_0_02aa_subreg_3_adi_class false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For the specified ADI class, the prescribed prior notice is no more than seven days before withdrawal or transfer from a facility it provides.
+   Source: Corporations Regulations 2001, F2026C00854, Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement.
+   Source URL: https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub
+   Source SHA-256: daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340
+   Extracted provision SHA-256: 5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be. -/
+def corporations_reg_1_0_02aa_subreg_2_prior_notice (adi_in_subreg_3_class facility_made_available_by_adi prior_notice_before_withdrawal_or_transfer notice_period_at_most_7_days : Bool) : Bool :=
+  (adi_in_subreg_3_class && facility_made_available_by_adi && prior_notice_before_withdrawal_or_transfer && notice_period_at_most_7_days)
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_satisfying_assignment :
+    corporations_reg_1_0_02aa_subreg_2_prior_notice true true true true = true := rfl
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_depends_on_adi_in_subreg_3_class :
+    (corporations_reg_1_0_02aa_subreg_2_prior_notice false true true true = false) ∧
+      corporations_reg_1_0_02aa_subreg_2_prior_notice true true true true = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_depends_on_facility_made_available_by_adi :
+    (corporations_reg_1_0_02aa_subreg_2_prior_notice true false true true = false) ∧
+      corporations_reg_1_0_02aa_subreg_2_prior_notice true true true true = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_depends_on_prior_notice_before_withdrawal_or_transfer :
+    (corporations_reg_1_0_02aa_subreg_2_prior_notice true true false true = false) ∧
+      corporations_reg_1_0_02aa_subreg_2_prior_notice true true true true = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_depends_on_notice_period_at_most_7_days :
+    (corporations_reg_1_0_02aa_subreg_2_prior_notice true true true false = false) ∧
+      corporations_reg_1_0_02aa_subreg_2_prior_notice true true true true = true := by constructor <;> rfl
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_rejecting_assignment :
+    corporations_reg_1_0_02aa_subreg_2_prior_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The prior notice period under subregulation (2) is no more than seven days.
+   Source: Corporations Regulations 2001, F2026C00854, Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.02AA Meaning of basic deposit product— prescription of prior notice requirement.
+   Source URL: https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub
+   Source SHA-256: daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340
+   Extracted provision SHA-256: 5fb1c14bbb0a243decff45e96c6d75d333a9525384ffe067f7358cb8d041d1be. -/
+/-- The source amount is expressed in days. -/
+def corporations_reg_1_0_02aa_maximum_notice_days : Nat := 7
+theorem corporations_reg_1_0_02aa_maximum_notice_days_equals_7 : corporations_reg_1_0_02aa_maximum_notice_days = 7 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -40330,6 +40663,186 @@ theorem ndis_act_s92_subsection_3_replacement_appointment_input_assignments_are_
 theorem ndis_act_s92_subsection_3_replacement_appointment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s92_subsection_3_replacement_appointment_truth_table_true_count : booleanTrueCount ndis_act_s92_subsection_3_replacement_appointment_truth_table = 1 := by decide
 theorem ndis_act_s92_subsection_3_replacement_appointment_truth_table_false_count : booleanFalseCount ndis_act_s92_subsection_3_replacement_appointment_truth_table = 7 := by decide
+
+def migration_reg_1_04_subreg_1a_australian_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [before_adoptee_turned_18, adopter_assumed_parental_role, formal_arrangements_under_or_recognised_by_australian_state_or_territory_law] =>
+        migration_reg_1_04_subreg_1a_australian_route before_adoptee_turned_18 adopter_assumed_parental_role formal_arrangements_under_or_recognised_by_australian_state_or_territory_law
+    | _ => false)
+theorem migration_reg_1_04_subreg_1a_australian_route_truth_table_row_count : migration_reg_1_04_subreg_1a_australian_route_truth_table.length = 8 := by simp [migration_reg_1_04_subreg_1a_australian_route_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_1a_australian_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_reg_1_04_subreg_1a_australian_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_reg_1_04_subreg_1a_australian_route_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_1a_australian_route_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_1a_australian_route_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_1a_australian_route_truth_table = 7 := by decide
+
+def migration_reg_1_04_subreg_1b_foreign_route_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [before_adoptee_turned_18, adopter_assumed_parental_role, formal_arrangements_under_foreign_law, former_parents_ceased_to_be_legally_recognised, adopter_became_legally_recognised] =>
+        migration_reg_1_04_subreg_1b_foreign_route before_adoptee_turned_18 adopter_assumed_parental_role formal_arrangements_under_foreign_law former_parents_ceased_to_be_legally_recognised adopter_became_legally_recognised
+    | _ => false)
+theorem migration_reg_1_04_subreg_1b_foreign_route_truth_table_row_count : migration_reg_1_04_subreg_1b_foreign_route_truth_table.length = 32 := by simp [migration_reg_1_04_subreg_1b_foreign_route_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_1b_foreign_route_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_reg_1_04_subreg_1b_foreign_route_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_reg_1_04_subreg_1b_foreign_route_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_1b_foreign_route_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_1b_foreign_route_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_1b_foreign_route_truth_table = 31 := by decide
+
+def migration_reg_1_04_subreg_1c_other_route_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [before_adoptee_turned_18, adopter_assumed_parental_role, other_arrangements_entered_outside_australia, arrangements_in_nature_of_adoption_under_subreg_2] =>
+        migration_reg_1_04_subreg_1c_other_route before_adoptee_turned_18 adopter_assumed_parental_role other_arrangements_entered_outside_australia arrangements_in_nature_of_adoption_under_subreg_2
+    | _ => false)
+theorem migration_reg_1_04_subreg_1c_other_route_truth_table_row_count : migration_reg_1_04_subreg_1c_other_route_truth_table.length = 16 := by simp [migration_reg_1_04_subreg_1c_other_route_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_1c_other_route_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_reg_1_04_subreg_1c_other_route_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_reg_1_04_subreg_1c_other_route_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_1c_other_route_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_1c_other_route_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_1c_other_route_truth_table = 15 := by decide
+
+def migration_reg_1_04_subreg_2a_cultural_practice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter] =>
+        migration_reg_1_04_subreg_2a_cultural_practice usual_practice_or_recognised_custom_in_culture_of_adoptee_and_adopter
+    | _ => false)
+theorem migration_reg_1_04_subreg_2a_cultural_practice_truth_table_row_count : migration_reg_1_04_subreg_2a_cultural_practice_truth_table.length = 2 := by simp [migration_reg_1_04_subreg_2a_cultural_practice_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_2a_cultural_practice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_reg_1_04_subreg_2a_cultural_practice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_reg_1_04_subreg_2a_cultural_practice_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_2a_cultural_practice_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_2a_cultural_practice_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_2a_cultural_practice_truth_table = 1 := by decide
+
+def migration_reg_1_04_subreg_2b_relationship_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [child_parent_relationship_significantly_closer_than_with_any_other_person, nature_and_duration_of_arrangements_taken_into_account] =>
+        migration_reg_1_04_subreg_2b_relationship child_parent_relationship_significantly_closer_than_with_any_other_person nature_and_duration_of_arrangements_taken_into_account
+    | _ => false)
+theorem migration_reg_1_04_subreg_2b_relationship_truth_table_row_count : migration_reg_1_04_subreg_2b_relationship_truth_table.length = 4 := by simp [migration_reg_1_04_subreg_2b_relationship_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_2b_relationship_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_reg_1_04_subreg_2b_relationship_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_reg_1_04_subreg_2b_relationship_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_2b_relationship_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_2b_relationship_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_2b_relationship_truth_table = 3 := by decide
+
+def migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable, minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements] =>
+        migration_reg_1_04_subreg_2c_minister_satisfaction minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements
+    | _ => false)
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table_row_count : migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table.length = 4 := by simp [migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_2c_minister_satisfaction_truth_table = 3 := by decide
+
+def migration_reg_1_04_subreg_2_nature_of_adoption_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [cultural_practice_condition, relationship_condition, minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable, minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements] =>
+        migration_reg_1_04_subreg_2_nature_of_adoption cultural_practice_condition relationship_condition minister_satisfied_formal_adoption_unavailable_or_not_reasonably_practicable minister_satisfied_arrangements_not_contrived_to_circumvent_migration_requirements
+    | _ => false)
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_truth_table_row_count : migration_reg_1_04_subreg_2_nature_of_adoption_truth_table.length = 16 := by simp [migration_reg_1_04_subreg_2_nature_of_adoption_truth_table, booleanAssignments_length]
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_truth_table_true_count : booleanTrueCount migration_reg_1_04_subreg_2_nature_of_adoption_truth_table = 1 := by decide
+theorem migration_reg_1_04_subreg_2_nature_of_adoption_truth_table_false_count : booleanFalseCount migration_reg_1_04_subreg_2_nature_of_adoption_truth_table = 15 := by decide
+
+def corporations_act_s5a_subsection_1_crown_reference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reference_to_crown_in_section_in_particular_right, entity_is_instrumentality_or_agency_of_crown_in_that_right] =>
+        corporations_act_s5a_subsection_1_crown_reference reference_to_crown_in_section_in_particular_right entity_is_instrumentality_or_agency_of_crown_in_that_right
+    | _ => false)
+theorem corporations_act_s5a_subsection_1_crown_reference_truth_table_row_count : corporations_act_s5a_subsection_1_crown_reference_truth_table.length = 4 := by simp [corporations_act_s5a_subsection_1_crown_reference_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_1_crown_reference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporations_act_s5a_subsection_1_crown_reference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporations_act_s5a_subsection_1_crown_reference_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_1_crown_reference_truth_table = 1 := by decide
+theorem corporations_act_s5a_subsection_1_crown_reference_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_1_crown_reference_truth_table = 3 := by decide
+
+def corporations_act_s5a_subsection_2_binding_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [provision_in_chapter_5, provision_in_part_5_8, crown_in_right_of_commonwealth_state_act_or_nt] =>
+        corporations_act_s5a_subsection_2_binding_scope provision_in_chapter_5 provision_in_part_5_8 crown_in_right_of_commonwealth_state_act_or_nt
+    | _ => false)
+theorem corporations_act_s5a_subsection_2_binding_scope_truth_table_row_count : corporations_act_s5a_subsection_2_binding_scope_truth_table.length = 8 := by simp [corporations_act_s5a_subsection_2_binding_scope_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_2_binding_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_act_s5a_subsection_2_binding_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_act_s5a_subsection_2_binding_scope_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_2_binding_scope_truth_table = 1 := by decide
+theorem corporations_act_s5a_subsection_2_binding_scope_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_2_binding_scope_truth_table = 7 := by decide
+
+def corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provision_in_chapter_6_6a_6b_6c_or_6d, crown_in_right_of_commonwealth] =>
+        corporations_act_s5a_subsection_3a_commonwealth_binding provision_in_chapter_6_6a_6b_6c_or_6d crown_in_right_of_commonwealth
+    | _ => false)
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table_row_count : corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table.length = 4 := by simp [corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table = 1 := by decide
+theorem corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_3a_commonwealth_binding_truth_table = 3 := by decide
+
+def corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [provision_in_chapter_6_6a_6b_6c_or_6d, crown_in_right_of_state_act_or_nt, provision_binds_that_crown] =>
+        corporations_act_s5a_subsection_3b_state_territory_nonbinding provision_in_chapter_6_6a_6b_6c_or_6d crown_in_right_of_state_act_or_nt provision_binds_that_crown
+    | _ => false)
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table_row_count : corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table.length = 8 := by simp [corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table = 7 := by decide
+theorem corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_3b_state_territory_nonbinding_truth_table = 1 := by decide
+
+def corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [provision_in_chapter_5d_6ca_or_7, provision_binds_crown_in_particular_capacity, circumstances_specified_in_regulations] =>
+        corporations_act_s5a_subsection_4_regulated_binding_limit provision_in_chapter_5d_6ca_or_7 provision_binds_crown_in_particular_capacity circumstances_specified_in_regulations
+    | _ => false)
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table_row_count : corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table.length = 8 := by simp [corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table = 7 := by decide
+theorem corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_4_regulated_binding_limit_truth_table = 1 := by decide
+
+def corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subject_is_crown_in_any_right, crown_liable_to_pecuniary_penalty_under_act, crown_prosecuted_for_offence_under_act] =>
+        corporations_act_s5a_subsection_5_penalty_and_prosecution_limit subject_is_crown_in_any_right crown_liable_to_pecuniary_penalty_under_act crown_prosecuted_for_offence_under_act
+    | _ => false)
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table_row_count : corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table.length = 8 := by simp [corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table, booleanAssignments_length]
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table = 5 := by decide
+theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table = 3 := by decide
+
+def corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [adi_entitled_under_banking_act_to_use_credit_union, adi_entitled_under_banking_act_to_use_credit_society, adi_entitled_under_banking_act_to_use_credit_cooperative, adi_entitled_under_banking_act_to_use_building_society] =>
+        corporations_reg_1_0_02aa_subreg_3_adi_class adi_entitled_under_banking_act_to_use_credit_union adi_entitled_under_banking_act_to_use_credit_society adi_entitled_under_banking_act_to_use_credit_cooperative adi_entitled_under_banking_act_to_use_building_society
+    | _ => false)
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table_row_count : corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table.length = 16 := by simp [corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table, booleanAssignments_length]
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table_true_count : booleanTrueCount corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table = 15 := by decide
+theorem corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table_false_count : booleanFalseCount corporations_reg_1_0_02aa_subreg_3_adi_class_truth_table = 1 := by decide
+
+def corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [adi_in_subreg_3_class, facility_made_available_by_adi, prior_notice_before_withdrawal_or_transfer, notice_period_at_most_7_days] =>
+        corporations_reg_1_0_02aa_subreg_2_prior_notice adi_in_subreg_3_class facility_made_available_by_adi prior_notice_before_withdrawal_or_transfer notice_period_at_most_7_days
+    | _ => false)
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table_row_count : corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table.length = 16 := by simp [corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table, booleanAssignments_length]
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table_true_count : booleanTrueCount corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table = 1 := by decide
+theorem corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table_false_count : booleanFalseCount corporations_reg_1_0_02aa_subreg_2_prior_notice_truth_table = 15 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

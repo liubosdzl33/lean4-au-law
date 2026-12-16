@@ -1,23 +1,32 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 17:26 AEDT, after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–92
+**Prepared:** 16 December 2026, after the three additional Commonwealth benchmark samples
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,190 source-reviewed
-Commonwealth rule records across 319 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,207 source-reviewed
+Commonwealth rule records across 322 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,110 Boolean truth tables. Lean's kernel checks 1,109
-exhaustive tables over 71,038 rows. The 15-input Migration Act section 46
+The generator checks 1,125 Boolean truth tables. Lean's kernel checks 1,124
+exhaustive tables over 71,192 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 103,806 assignments. Each table has at least one
+Together the tables cover 103,960 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The new Migration Regulations 1.04 models check the age boundary and the
+separate adoption routes, including both Minister-satisfaction conditions for
+other arrangements. Corporations Act 5A checks the different Crown binding
+scopes and penalty protection. Corporations Regulations 1.0.02AA checks the
+seven-day boundary for the specified ADI class and notice requirement. These
+witnesses found no conflict in the tested combinations. The classifications
+and legal judgments are inputs, and the tests do not decide actual cases.
+See [benchmark samples](../docs/BENCHMARK_SAMPLES.md).
+
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
 section 33 increment adds fifteen formulas over 1,944 assignments for plan

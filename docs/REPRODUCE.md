@@ -38,8 +38,9 @@ python3 tools/generate_reviewed_rules.py --offline
 lake build
 ```
 
-For the sections 73B–73F and 74–92 passage bindings, place the pinned NDIS Act EPUB in
-the local source cache (or set `LEAN_AU_LAW_SOURCE_DIR` as below), then run:
+For the reviewed passage bindings, place the pinned NDIS Act, Migration
+Regulations, Corporations Act and Corporations Regulations EPUBs in the local
+source cache (or set `LEAN_AU_LAW_SOURCE_DIR` as below), then run:
 
 ```sh
 python3 tools/verify_reviewed_passages.py

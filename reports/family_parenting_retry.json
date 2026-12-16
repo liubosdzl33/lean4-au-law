@@ -1,0 +1,22 @@
+{
+  "updated_at_utc": "2026-12-16T14:56:48.536411+00:00",
+  "jobs_sha256": "4a734014f9bb77df33b031638a13de4c7025360b02d4a321071c611a4748879c",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "safety",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bc3f7078a9900775480695ce99efe5dd2588fad4f7d78740cf2fa8700ed52db8"
+    },
+    {
+      "name": "parent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9f74d0d9b7f86702c2b02f666fb67f3fc15e79e063f956e06b3b0a3ae5885ecc"
+    },
+    {
+      "name": "joint",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7995cc3f4af49723bbdf5d1c27e812622e5f30d4a77a6cab431086ea10878e07"
+    }
+  ]
+}

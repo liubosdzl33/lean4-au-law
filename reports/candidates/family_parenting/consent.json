@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:55:44.383765+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "60CC",
+  "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+  "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests",
+  "extractor_version": 5,
+  "provision_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+  "focus": "4",
+  "focus_span": {
+    "start": 2494,
+    "end": 2720,
+    "sha256": "4a488b275ecc4453f296cece85e33f15eab4e90af7c58184f201a3a0a25aa472"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What changes for orders consented to by all parties? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1621.68,
+    "prompt_sha256": "7bced9a307eafb2b9ffdb78d19ee5c79843359394e472e8300db80c5ee42eb52",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 343,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 135,
+    "load_duration_ns": 134224227
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1621.68,
+        "prompt_sha256": "7bced9a307eafb2b9ffdb78d19ee5c79843359394e472e8300db80c5ee42eb52",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 343,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 135,
+        "load_duration_ns": 134224227
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_may_consider_matters",
+    "meaning": "true means the court is allowed to take into account the matters listed in subsection (2) or (3) when making an order with the consent of all parties",
+    "inputs": [
+      "court_considering_order",
+      "consent_all_parties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_considering_order",
+          "value": true
+        },
+        {
+          "input": "consent_all_parties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court is not required to consider the matters",
+      "the specific matters are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "court_considering_order"
+      },
+      {
+        "var": "consent_all_parties"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2494,
+    "end": 2720,
+    "sha256": "4a488b275ecc4453f296cece85e33f15eab4e90af7c58184f201a3a0a25aa472"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

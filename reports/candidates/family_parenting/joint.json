@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:56:48.522246+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "61DAA",
+  "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+  "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAA Effect of parenting order that provides for joint decision ‑ making about major long ‑ term issues",
+  "extractor_version": 5,
+  "provision_sha256": "9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6",
+  "focus": "1",
+  "focus_span": {
+    "start": 105,
+    "end": 498,
+    "sha256": "81ddc448c93c04c7681e416a90242ed08aef1b42fd0bfda4237cfb24d053b1cc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when consultation is required. Name the rule consult.",
+  "usage": {
+    "elapsed_ms": 2068.42,
+    "prompt_sha256": "0807bed7b2aadab090b3d420ed9305192b525745bbdb779b6352cde15004a800",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 375,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 133755689
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2068.42,
+        "prompt_sha256": "0807bed7b2aadab090b3d420ed9305192b525745bbdb779b6352cde15004a800",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 133755689
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consult",
+    "meaning": "true means consultation is required by the parenting order",
+    "inputs": [
+      "parenting_order_provides_joint_decision_making",
+      "major_long_term_issues_specified",
+      "order_does_not_otherwise_specify"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parenting_order_provides_joint_decision_making",
+          "value": true
+        },
+        {
+          "input": "major_long_term_issues_specified",
+          "value": true
+        },
+        {
+          "input": "order_does_not_otherwise_specify",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the major long-term issues",
+      "does not model the content of the parenting order",
+      "does not model the definition of 'genuine effort'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "parenting_order_provides_joint_decision_making"
+      },
+      {
+        "var": "major_long_term_issues_specified"
+      },
+      {
+        "var": "order_does_not_otherwise_specify"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 105,
+    "end": 367,
+    "sha256": "401059bd779f9ed9370ee52601a2e64579ea3d4bdf5749a5ad3b2188d218be87"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,81 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CD",
+  "provision_key": "v3:2a93831bb4f43c19fb6985619a93e14cdb5b53b19e503b02b5c30ea89fe04ee5",
+  "provision_sha256": "fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CD": {
+      "start": 0,
+      "end": 1019,
+      "sha256": "fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e"
+    },
+    "60CD(1)": {
+      "start": 44,
+      "end": 298,
+      "sha256": "f7ed29612ce92c6de964383db0d85dfbd88a747c3c6872bc9e794496b484db47"
+    },
+    "60CD(2)": {
+      "start": 298,
+      "end": 1019,
+      "sha256": "3ab5f07fbb0ccbf215daacc17b59b1596fc2175c9f96b4cf6eb29b0e5b90a0ff"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_child_views_report",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reportUnder62G"
+      ],
+      "formula": {
+        "var": "reportUnder62G"
+      },
+      "review_note": "The court may inform itself of the child\u2019s views through a report under subsection 62G(2).",
+      "passage_ids": [
+        "60CD(2)"
+      ]
+    },
+    {
+      "id": "family_child_views_lawyer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderUnder68L"
+      ],
+      "formula": {
+        "var": "orderUnder68L"
+      },
+      "review_note": "The court may inform itself by ordering independent representation under section 68L.",
+      "passage_ids": [
+        "60CD(2)"
+      ]
+    },
+    {
+      "id": "family_child_views_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherMeansAppropriate",
+        "rulesPermit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherMeansAppropriate"
+          },
+          {
+            "var": "rulesPermit"
+          }
+        ]
+      },
+      "review_note": "Other means may be used as the court thinks appropriate subject to applicable Rules of Court.",
+      "passage_ids": [
+        "60CD(2)"
+      ]
+    }
+  ]
+}

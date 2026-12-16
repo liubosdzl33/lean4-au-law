@@ -88875,6 +88875,786 @@
       "excerpt_sha256": "b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 190 Responsibility for actions of delegate / subsection (2)"
+    },
+    {
+      "id": "family_parenting_best_interests",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In deciding a particular parenting order, the court must regard the child’s best interests as paramount.",
+      "boolean_inputs": [
+        "decidingParentingOrder"
+      ],
+      "formula": {
+        "var": "decidingParentingOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CA",
+      "provision_key": "v3:71dc16997a4ae447fc5c8f82a0880b8e2e9e3d2470240b966e01bc2bad1ec51b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3040b39aebeb780bedd297cd4a6bb73efc9493ab1bd3d628fe738339f6e389f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CA Child’s best interests paramount consideration in making a parenting order"
+    },
+    {
+      "id": "family_general_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (4), the court must consider the subsection (2) matters.",
+      "boolean_inputs": [
+        "determiningBestInterests",
+        "consentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningBestInterests"
+          },
+          {
+            "not": {
+              "var": "consentOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (1)"
+    },
+    {
+      "id": "family_cultural_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an Aboriginal or Torres Strait Islander child, subsection (3) matters are also mandatory subject to subsection (4).",
+      "boolean_inputs": [
+        "determiningBestInterests",
+        "aboriginalOrTorresStraitIslander",
+        "consentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningBestInterests"
+          },
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "not": {
+              "var": "consentOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (1)"
+    },
+    {
+      "id": "family_consent_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an order consented to by all parties, the court may consider all or any of the subsection (2) or (3) matters.",
+      "boolean_inputs": [
+        "consideringOrder",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringOrder"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (4)"
+    },
+    {
+      "id": "family_safety_history",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Safety considerations include arrangements promoting safety of the child and each person caring for the child.",
+      "boolean_inputs": [
+        "consideringSafety"
+      ],
+      "formula": {
+        "var": "consideringSafety"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (2)"
+    },
+    {
+      "id": "family_safety_history_detail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) requires consideration of relevant history of family violence, abuse or neglect and applicable past or present family violence orders.",
+      "boolean_inputs": [
+        "consideringSafety"
+      ],
+      "formula": {
+        "var": "consideringSafety"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests"
+    },
+    {
+      "id": "family_relationship_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consider the benefit of relationships with parents and other significant people where it is safe to do so.",
+      "boolean_inputs": [
+        "relationshipBenefit",
+        "safeToDoSo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relationshipBenefit"
+          },
+          {
+            "var": "safeToDoSo"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (2)"
+    },
+    {
+      "id": "family_cultural_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) concerns the child’s cultural right and the likely impact of the proposed order on that right, subject to subsection (4).",
+      "boolean_inputs": [
+        "aboriginalOrTorresStraitIslander",
+        "determiningBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "var": "determiningBestInterests"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CC",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "extractor_version": 5,
+      "excerpt_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (3)"
+    },
+    {
+      "id": "family_child_views_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may inform itself of the child’s views through a report under subsection 62G(2).",
+      "boolean_inputs": [
+        "reportUnder62G"
+      ],
+      "formula": {
+        "var": "reportUnder62G"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CD",
+      "provision_key": "v3:2a93831bb4f43c19fb6985619a93e14cdb5b53b19e503b02b5c30ea89fe04ee5",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2)"
+    },
+    {
+      "id": "family_child_views_lawyer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may inform itself by ordering independent representation under section 68L.",
+      "boolean_inputs": [
+        "orderUnder68L"
+      ],
+      "formula": {
+        "var": "orderUnder68L"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CD",
+      "provision_key": "v3:2a93831bb4f43c19fb6985619a93e14cdb5b53b19e503b02b5c30ea89fe04ee5",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2)"
+    },
+    {
+      "id": "family_child_views_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other means may be used as the court thinks appropriate subject to applicable Rules of Court.",
+      "boolean_inputs": [
+        "otherMeansAppropriate",
+        "rulesPermit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherMeansAppropriate"
+          },
+          {
+            "var": "rulesPermit"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CD",
+      "provision_key": "v3:2a93831bb4f43c19fb6985619a93e14cdb5b53b19e503b02b5c30ea89fe04ee5",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2)"
+    },
+    {
+      "id": "family_order_safety",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "To the extent possible consistently with paramount best interests, ensure consistency with any family violence order and no unacceptable risk of family violence.",
+      "boolean_inputs": [
+        "consistentWithBestInterests",
+        "possible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consistentWithBestInterests"
+          },
+          {
+            "var": "possible"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CG",
+      "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (1)"
+    },
+    {
+      "id": "family_order_safeguards",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may include safeguards it considers necessary for the safety of those affected for paragraph (1)(b).",
+      "boolean_inputs": [
+        "consideredNecessaryForSafety"
+      ],
+      "formula": {
+        "var": "consideredNecessaryForSafety"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CG",
+      "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (2)"
+    },
+    {
+      "id": "family_adviser_obligation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An adviser giving advice or assistance about a child and this Part must inform the person of paramount best interests and encourage application of the specified considerations.",
+      "boolean_inputs": [
+        "isAdviser",
+        "givesRelevantAdviceOrAssistance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isAdviser"
+          },
+          {
+            "var": "givesRelevantAdviceOrAssistance"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60D",
+      "provision_key": "v3:fc00a36e0c793bba4c3ada631785907d6d87910b25bdfe101f6ca4f68d125845",
+      "extractor_version": 5,
+      "excerpt_sha256": "91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BB — Best interests of the child: adviser’s obligations / section 60D Adviser’s obligations in relation to best interests of the child / subsection (1)"
+    },
+    {
+      "id": "family_adviser_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section defines adviser by these five professional categories.",
+      "boolean_inputs": [
+        "legalPractitioner",
+        "familyCounsellor",
+        "disputeResolutionPractitioner",
+        "familyConsultant",
+        "ccsPractitioner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalPractitioner"
+          },
+          {
+            "var": "familyCounsellor"
+          },
+          {
+            "var": "disputeResolutionPractitioner"
+          },
+          {
+            "var": "familyConsultant"
+          },
+          {
+            "var": "ccsPractitioner"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60D",
+      "provision_key": "v3:fc00a36e0c793bba4c3ada631785907d6d87910b25bdfe101f6ca4f68d125845",
+      "extractor_version": 5,
+      "excerpt_sha256": "91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BB — Best interests of the child: adviser’s obligations / section 60D Adviser’s obligations in relation to best interests of the child / subsection (2)"
+    },
+    {
+      "id": "family_parent_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each parent of a child under 18 has parental responsibility, subject to court orders and other applicable law.",
+      "boolean_inputs": [
+        "parent",
+        "childUnder18"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "childUnder18"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61C",
+      "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+      "extractor_version": 5,
+      "excerpt_sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (1)"
+    },
+    {
+      "id": "family_parent_order_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default in subsection (1) is subject to an order of a court for the time being in force.",
+      "boolean_inputs": [
+        "parentDefault",
+        "orderDisplacesResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDefault"
+          },
+          {
+            "not": {
+              "var": "orderDisplacesResponsibility"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61C",
+      "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+      "extractor_version": 5,
+      "excerpt_sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (3)"
+    },
+    {
+      "id": "family_parent_relationship_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Changes in the parents’ relationship do not of themselves displace subsection (1).",
+      "boolean_inputs": [
+        "parentDefault",
+        "relationshipChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDefault"
+          },
+          {
+            "var": "relationshipChanged"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61C",
+      "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+      "extractor_version": 5,
+      "excerpt_sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (2)"
+    },
+    {
+      "id": "family_order_confers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order confers responsibility only to the extent that it confers duties, powers, responsibilities or authority.",
+      "boolean_inputs": [
+        "parentingOrder",
+        "confersAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "confersAuthority"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61D",
+      "provision_key": "v3:0d809c1a205ce20885af78ae2a4b2b82e667c759d80c9356135a2b282cb835ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (1)"
+    },
+    {
+      "id": "family_order_diminishes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order diminishes existing responsibility only to the extent expressly provided or necessary to give effect to it.",
+      "boolean_inputs": [
+        "parentingOrder",
+        "expresslyProvided",
+        "necessaryToGiveEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "expresslyProvided"
+              },
+              {
+                "var": "necessaryToGiveEffect"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61D",
+      "provision_key": "v3:0d809c1a205ce20885af78ae2a4b2b82e667c759d80c9356135a2b282cb835ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (2)"
+    },
+    {
+      "id": "family_order_decision_allocation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order dealing with allocation of decisions about major long-term issues may provide joint or sole decision-making for all or specified issues.",
+      "boolean_inputs": [
+        "parentingOrder",
+        "majorLongTermIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "majorLongTermIssue"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61D",
+      "provision_key": "v3:0d809c1a205ce20885af78ae2a4b2b82e667c759d80c9356135a2b282cb835ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (3)"
+    },
+    {
+      "id": "family_joint_consult",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unless the order otherwise specifies, joint decision-making requires consultation on each covered decision and genuine effort to reach a joint decision.",
+      "boolean_inputs": [
+        "jointOrder",
+        "issueCovered",
+        "orderOtherwiseSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "jointOrder"
+          },
+          {
+            "var": "issueCovered"
+          },
+          {
+            "not": {
+              "var": "orderOtherwiseSpecifies"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61DAA",
+      "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAA Effect of parenting order that provides for joint decision ‑ making about major long ‑ term issues / subsection (1)"
+    },
+    {
+      "id": "family_third_party_no_proof",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This section does not require another person to establish joint decision-making before acting on a decision communicated by one of the persons.",
+      "boolean_inputs": [
+        "otherPerson",
+        "communicatedDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherPerson"
+          },
+          {
+            "var": "communicatedDecision"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61DAA",
+      "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAA Effect of parenting order that provides for joint decision ‑ making about major long ‑ term issues / subsection (2)"
+    },
+    {
+      "id": "family_subdivision_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision applies to Part VII proceedings in which the child’s best interests are paramount.",
+      "boolean_inputs": [
+        "proceedingsUnderPart",
+        "bestInterestsParamount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsUnderPart"
+          },
+          {
+            "var": "bestInterestsParamount"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CB",
+      "provision_key": "v3:1f09755432e97832e3df0774c723eef211fa487a5975b4d5e9e640ad24bc0806",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CB Proceedings to which Subdivision applies / subsection (1)"
+    },
+    {
+      "id": "family_subdivision_specified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Subdivision also applies to child-related proceedings under the provisions listed in subsection (2).",
+      "boolean_inputs": [
+        "proceedingsInRelationToChild",
+        "specifiedProvisionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsInRelationToChild"
+          },
+          {
+            "var": "specifiedProvisionApplies"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CB",
+      "provision_key": "v3:1f09755432e97832e3df0774c723eef211fa487a5975b4d5e9e640ad24bc0806",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CB Proceedings to which Subdivision applies / subsection (2)"
+    },
+    {
+      "id": "family_no_compelled_views",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Nothing in Part VII permits requiring a child to express views on any matter.",
+      "boolean_inputs": [
+        "underThisPart"
+      ],
+      "formula": {
+        "var": "underThisPart"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CE",
+      "provision_key": "v3:d91d033fce6803d4f7fd986750268d3c639c10739a4f39990881a32779e44c0c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20d5fdb910e71faadda24e1b7949fa6325b7b206e90dc92d2a222bf274b351e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CE Children not required to express views"
+    },
+    {
+      "id": "family_notify_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party aware of an applicable family violence order must inform the court.",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "orderAppliesToChildOrFamily"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "orderAppliesToChildOrFamily"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CF",
+      "provision_key": "v3:6434fdc43bd9bce6744fa0df2f2349b627eff48d6a2f9c79e5a0342e73026465",
+      "extractor_version": 5,
+      "excerpt_sha256": "86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (1)"
+    },
+    {
+      "id": "family_notify_permitted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-party aware of such an order may inform the court.",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "orderAppliesToChildOrFamily"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "party"
+            }
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "orderAppliesToChildOrFamily"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CF",
+      "provision_key": "v3:6434fdc43bd9bce6744fa0df2f2349b627eff48d6a2f9c79e5a0342e73026465",
+      "extractor_version": 5,
+      "excerpt_sha256": "86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (2)"
+    },
+    {
+      "id": "family_notify_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to inform does not affect the validity of an order made by the court.",
+      "boolean_inputs": [
+        "failureToInform"
+      ],
+      "formula": {
+        "var": "failureToInform"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CF",
+      "provision_key": "v3:6434fdc43bd9bce6744fa0df2f2349b627eff48d6a2f9c79e5a0342e73026465",
+      "extractor_version": 5,
+      "excerpt_sha256": "86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (3)"
+    },
+    {
+      "id": "family_order_safety_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the qualified safety objective is possible consistently with paramount best interests, the order must be consistent with applicable family violence orders and avoid unacceptable risk. The screen tests the two outcomes together.",
+      "boolean_inputs": [
+        "consistentWithBestInterests",
+        "possible",
+        "orderConsistent",
+        "noUnacceptableRisk"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "consistentWithBestInterests"
+                },
+                {
+                  "var": "possible"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "orderConsistent"
+              },
+              {
+                "var": "noUnacceptableRisk"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "60CG",
+      "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (1)"
     }
   ]
 }

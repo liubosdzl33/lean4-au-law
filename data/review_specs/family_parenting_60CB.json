@@ -1,0 +1,74 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CB",
+  "provision_key": "v3:1f09755432e97832e3df0774c723eef211fa487a5975b4d5e9e640ad24bc0806",
+  "provision_sha256": "5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CB": {
+      "start": 0,
+      "end": 550,
+      "sha256": "5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb"
+    },
+    "60CB(1)": {
+      "start": 46,
+      "end": 408,
+      "sha256": "bec7cbb8362d4ba0976e71a85a2f435cfc4deda5334b342b9ec5285f8669aa54"
+    },
+    "60CB(2)": {
+      "start": 408,
+      "end": 550,
+      "sha256": "6bc29786a7c723df8c1c591f8de01a42a50de6e822c97b330015d301c1ac83f3"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_subdivision_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proceedingsUnderPart",
+        "bestInterestsParamount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsUnderPart"
+          },
+          {
+            "var": "bestInterestsParamount"
+          }
+        ]
+      },
+      "review_note": "The Subdivision applies to Part VII proceedings in which the child\u2019s best interests are paramount.",
+      "passage_ids": [
+        "60CB(1)"
+      ]
+    },
+    {
+      "id": "family_subdivision_specified",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proceedingsInRelationToChild",
+        "specifiedProvisionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsInRelationToChild"
+          },
+          {
+            "var": "specifiedProvisionApplies"
+          }
+        ]
+      },
+      "review_note": "The Subdivision also applies to child-related proceedings under the provisions listed in subsection (2).",
+      "passage_ids": [
+        "60CB(2)"
+      ]
+    }
+  ]
+}

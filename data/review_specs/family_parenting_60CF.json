@@ -1,0 +1,104 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CF",
+  "provision_key": "v3:6434fdc43bd9bce6744fa0df2f2349b627eff48d6a2f9c79e5a0342e73026465",
+  "provision_sha256": "86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CF": {
+      "start": 0,
+      "end": 581,
+      "sha256": "86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13"
+    },
+    "60CF(1)": {
+      "start": 56,
+      "end": 248,
+      "sha256": "a8a735c459c89c4804a073a7947c1ed262c1427b14f6a5f0e19c2a475ed722ed"
+    },
+    "60CF(2)": {
+      "start": 248,
+      "end": 460,
+      "sha256": "dbbc228901065e37b5faff6264acd2f16b5790ddd556b158ff41a4371f6317f3"
+    },
+    "60CF(3)": {
+      "start": 460,
+      "end": 581,
+      "sha256": "1fcf9eb9cddf71e064af294271c4842a1e88a1bb0028555866ef48b9d3931cbe"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_notify_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "orderAppliesToChildOrFamily"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "orderAppliesToChildOrFamily"
+          }
+        ]
+      },
+      "review_note": "A party aware of an applicable family violence order must inform the court.",
+      "passage_ids": [
+        "60CF(1)"
+      ]
+    },
+    {
+      "id": "family_notify_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "orderAppliesToChildOrFamily"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "party"
+            }
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "orderAppliesToChildOrFamily"
+          }
+        ]
+      },
+      "review_note": "A non-party aware of such an order may inform the court.",
+      "passage_ids": [
+        "60CF(2)"
+      ]
+    },
+    {
+      "id": "family_notify_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failureToInform"
+      ],
+      "formula": {
+        "var": "failureToInform"
+      },
+      "review_note": "Failure to inform does not affect the validity of an order made by the court.",
+      "passage_ids": [
+        "60CF(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61DAA",
+  "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+  "provision_sha256": "9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61DAA": {
+      "start": 0,
+      "end": 701,
+      "sha256": "9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6"
+    },
+    "61DAA(1)": {
+      "start": 105,
+      "end": 498,
+      "sha256": "81ddc448c93c04c7681e416a90242ed08aef1b42fd0bfda4237cfb24d053b1cc"
+    },
+    "61DAA(2)": {
+      "start": 498,
+      "end": 701,
+      "sha256": "a5a4bffe8af39f465b714ac1063ad405e3731429d0ebaf6f4c3ccbb97ff3dffa"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_joint_consult",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "jointOrder",
+        "issueCovered",
+        "orderOtherwiseSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "jointOrder"
+          },
+          {
+            "var": "issueCovered"
+          },
+          {
+            "not": {
+              "var": "orderOtherwiseSpecifies"
+            }
+          }
+        ]
+      },
+      "review_note": "Unless the order otherwise specifies, joint decision-making requires consultation on each covered decision and genuine effort to reach a joint decision.",
+      "passage_ids": [
+        "61DAA(1)"
+      ]
+    },
+    {
+      "id": "family_third_party_no_proof",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherPerson",
+        "communicatedDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherPerson"
+          },
+          {
+            "var": "communicatedDecision"
+          }
+        ]
+      },
+      "review_note": "This section does not require another person to establish joint decision-making before acting on a decision communicated by one of the persons.",
+      "passage_ids": [
+        "61DAA(2)"
+      ]
+    }
+  ]
+}

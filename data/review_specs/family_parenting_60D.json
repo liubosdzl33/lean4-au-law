@@ -1,0 +1,86 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60D",
+  "provision_key": "v3:fc00a36e0c793bba4c3ada631785907d6d87910b25bdfe101f6ca4f68d125845",
+  "provision_sha256": "91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60D": {
+      "start": 0,
+      "end": 654,
+      "sha256": "91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859"
+    },
+    "60D(1)": {
+      "start": 69,
+      "end": 445,
+      "sha256": "cf33f161383a5ff5841a91bad77612ebe70930ae96fa54cbd661e59353c6807e"
+    },
+    "60D(2)": {
+      "start": 445,
+      "end": 654,
+      "sha256": "ad20a0d8b8424beef2c31bd554528228aabd729a3993df8d23e0d2018d8111c4"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_adviser_obligation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "isAdviser",
+        "givesRelevantAdviceOrAssistance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isAdviser"
+          },
+          {
+            "var": "givesRelevantAdviceOrAssistance"
+          }
+        ]
+      },
+      "review_note": "An adviser giving advice or assistance about a child and this Part must inform the person of paramount best interests and encourage application of the specified considerations.",
+      "passage_ids": [
+        "60D(1)"
+      ]
+    },
+    {
+      "id": "family_adviser_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "legalPractitioner",
+        "familyCounsellor",
+        "disputeResolutionPractitioner",
+        "familyConsultant",
+        "ccsPractitioner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalPractitioner"
+          },
+          {
+            "var": "familyCounsellor"
+          },
+          {
+            "var": "disputeResolutionPractitioner"
+          },
+          {
+            "var": "familyConsultant"
+          },
+          {
+            "var": "ccsPractitioner"
+          }
+        ]
+      },
+      "review_note": "The section defines adviser by these five professional categories.",
+      "passage_ids": [
+        "60D(2)"
+      ]
+    }
+  ]
+}

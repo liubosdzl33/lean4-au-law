@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:55:27.204396+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "60CA",
+  "provision_key": "v3:71dc16997a4ae447fc5c8f82a0880b8e2e9e3d2470240b966e01bc2bad1ec51b",
+  "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CA Child’s best interests paramount consideration in making a parenting order",
+  "extractor_version": 5,
+  "provision_sha256": "c3040b39aebeb780bedd297cd4a6bb73efc9493ab1bd3d628fe738339f6e389f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 244,
+    "sha256": "c3040b39aebeb780bedd297cd4a6bb73efc9493ab1bd3d628fe738339f6e389f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What is paramount when deciding a parenting order? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1352.27,
+    "prompt_sha256": "2c068d2c4086207e6ff223c81b30cea45a313ddf6ac5d669f63d6f6e19d1789a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 335,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 115,
+    "load_duration_ns": 135072413
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1352.27,
+        "prompt_sha256": "2c068d2c4086207e6ff223c81b30cea45a313ddf6ac5d669f63d6f6e19d1789a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 115,
+        "load_duration_ns": 135072413
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "paramount_consideration",
+    "meaning": "the best interests of the child",
+    "inputs": [
+      "court_must_regard"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_must_regard",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the specific factors considered in the best interests are not modeled",
+      "the application of the principle to particular cases is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "court_must_regard"
+  },
+  "evidence_span": {
+    "start": 80,
+    "end": 244,
+    "sha256": "937eaa2ddfc4db3f9641182be8921aca2bdc86bcb0424038e87ee4ce44bbd86b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

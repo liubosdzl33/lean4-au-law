@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-16T14:50:37.728118+00:00",
-  "ledger_sha256": "e3be10590ac4aaf42fcf5568376eb386af5c204a94b513aa86bdecb13bf02e87",
+  "created_at_utc": "2026-12-16T14:59:41.174988+00:00",
+  "ledger_sha256": "1061cdc3c54ec050dd7133ad373f1b5f45e567ac4f57be3f51f2f7474b16636d",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
   "checked_in_lean_sha256": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b",
   "checked_in_module_sha256": {
@@ -13,7 +13,7 @@
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
     "Reviewed/SourceEvidenceAct1995.lean": "9e861b308b7ed8a38b94d6738c255bb320854efb1d1257778b975054b9a01bed",
     "Reviewed/SourceFairWorkAct2009.lean": "65acbaafa03ff369f0959efc3b2f4c1c4cf08b7e561bb2f7788fcaa071aad67f",
-    "Reviewed/SourceFamilyLawAct1975.lean": "48b8e52f25f5918fd1c7aaaf81a19dcad3953ffb6133854d651ba9b0e5dd90e7",
+    "Reviewed/SourceFamilyLawAct1975.lean": "3524e1b15667e8d55a1b5c721a58b95fcb0f5947d152c4f8c27ec6a16d73a2ec",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "532a609082ffd24f821e401acb85ded3a17694e0b6de40a2ff6f868cccbcfcd5",
     "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "461a02e47ab80bfa943a238814297390486f1c463c00d5f5615ded16b4065e46",
     "Reviewed/SourceMigrationAct1958.lean": "0194548ca525a52c0ef655cb69217e8ec139f8c000482caaedb81cd58726c100",
@@ -23,8 +23,8 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "4085fe4b638581f89c453998891b263aa58cd6e75f14183933b000a63dd93ee5",
     "ReviewedRules.lean": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b"
   },
-  "rule_count": 2352,
-  "title_section_pairs": 603,
+  "rule_count": 2382,
+  "title_section_pairs": 614,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -109,6 +109,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 36.339,
+  "elapsed_seconds": 36.91,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

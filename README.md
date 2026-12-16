@@ -127,8 +127,8 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **604 of 21,601 extracted
-heading candidates**, with **2,352** source-linked rule records. These
+The pinned-source audit currently matches **615 of 21,601 extracted
+heading candidates**, with **2,382** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. See the
@@ -138,6 +138,7 @@ conditions. National coverage is incomplete. See the
 ## Contribute
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the review and test workflow.
+Use the [review worklist](docs/REVIEW_WORKLIST.md) to plan the next batch.
 Useful contributions include a source-linked rule, a counterexample to a
 model, parser fixtures and clearer documentation. Include the official
 compilation and explain the interpretation or uncertainty. Run the checks

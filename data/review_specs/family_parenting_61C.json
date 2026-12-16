@@ -1,0 +1,104 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61C",
+  "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+  "provision_sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61C": {
+      "start": 0,
+      "end": 1209,
+      "sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172"
+    },
+    "61C(1)": {
+      "start": 70,
+      "end": 700,
+      "sha256": "d4c0962a162da9dd2301c62ffd67345d82da4bd91b86216ff48f3d740843ec32"
+    },
+    "61C(2)": {
+      "start": 700,
+      "end": 929,
+      "sha256": "e5ac717c7b24600a11511e055962b081193a42b6d54477cb21861772a8857907"
+    },
+    "61C(3)": {
+      "start": 929,
+      "end": 1209,
+      "sha256": "319ba9ab58a86e876e91cb25da6407fd2efbee337a87ec7ed717772e86739241"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parent_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parent",
+        "childUnder18"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "childUnder18"
+          }
+        ]
+      },
+      "review_note": "Each parent of a child under 18 has parental responsibility, subject to court orders and other applicable law.",
+      "passage_ids": [
+        "61C(1)"
+      ]
+    },
+    {
+      "id": "family_parent_order_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parentDefault",
+        "orderDisplacesResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDefault"
+          },
+          {
+            "not": {
+              "var": "orderDisplacesResponsibility"
+            }
+          }
+        ]
+      },
+      "review_note": "The default in subsection (1) is subject to an order of a court for the time being in force.",
+      "passage_ids": [
+        "61C(3)"
+      ]
+    },
+    {
+      "id": "family_parent_relationship_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentDefault",
+        "relationshipChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentDefault"
+          },
+          {
+            "var": "relationshipChanged"
+          }
+        ]
+      },
+      "review_note": "Changes in the parents\u2019 relationship do not of themselves displace subsection (1).",
+      "passage_ids": [
+        "61C(2)"
+      ]
+    }
+  ]
+}

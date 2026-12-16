@@ -1,0 +1,189 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_parenting/paramount.json",
+      "reviewed_rule": "family_parenting_best_interests",
+      "variables": [
+        "deciding"
+      ],
+      "candidate_bindings": {
+        "court_must_regard": {
+          "var": "deciding"
+        }
+      },
+      "reviewed_bindings": {
+        "decidingParentingOrder": {
+          "var": "deciding"
+        }
+      },
+      "assumptions": "The decision concerns a particular parenting order and the child\u2019s best interests."
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/general.json",
+      "reviewed_rule": "family_general_mandatory",
+      "variables": [
+        "required",
+        "indigenous"
+      ],
+      "candidate_bindings": {
+        "matters_set_out_in_subsection_2": {
+          "var": "required"
+        },
+        "child_is_aboriginal_or_torres_strait_islander": {
+          "var": "indigenous"
+        }
+      },
+      "reviewed_bindings": {
+        "determiningBestInterests": {
+          "var": "required"
+        },
+        "consentOrder": false
+      },
+      "assumptions": "The general list applies in a non-consent proceeding within the subdivision. Indigenous status is independent of the general-list obligation."
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/consent.json",
+      "reviewed_rule": "family_consent_discretion",
+      "variables": [
+        "considering",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "court_considering_order": {
+          "var": "considering"
+        },
+        "consent_all_parties": {
+          "var": "consent"
+        }
+      },
+      "reviewed_bindings": {
+        "consideringOrder": {
+          "var": "considering"
+        },
+        "allPartiesConsent": {
+          "var": "consent"
+        }
+      },
+      "assumptions": "Consent means consent of all parties to the order under consideration."
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/safety.json",
+      "reviewed_rule": "family_order_safety_compliance",
+      "variables": [
+        "consistent",
+        "noRisk"
+      ],
+      "candidate_bindings": {
+        "order_consistent_with_family_violence_order": {
+          "var": "consistent"
+        },
+        "order_does_not_expose_to_unacceptable_risk": {
+          "var": "noRisk"
+        }
+      },
+      "reviewed_bindings": {
+        "consistentWithBestInterests": true,
+        "possible": true,
+        "orderConsistent": {
+          "var": "consistent"
+        },
+        "noUnacceptableRisk": {
+          "var": "noRisk"
+        }
+      },
+      "assumptions": "Assume the objectives can be achieved consistently with paramount best interests and the court is considering the order."
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/parent.json",
+      "reviewed_rule": "family_parent_order_limit",
+      "variables": [
+        "exists",
+        "displaces"
+      ],
+      "candidate_bindings": {
+        "court_order_exists": {
+          "var": "exists"
+        }
+      },
+      "reviewed_bindings": {
+        "parentDefault": true,
+        "orderDisplacesResponsibility": {
+          "var": "displaces"
+        }
+      },
+      "assumptions": "Assume a parent of a child under 18. Displacement implies an order in force, but an order can exist without displacing the relevant responsibility.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "displaces"
+            }
+          },
+          {
+            "var": "exists"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/diminish.json",
+      "reviewed_rule": "family_order_diminishes",
+      "variables": [
+        "express",
+        "necessary"
+      ],
+      "candidate_bindings": {
+        "order_expressly_provides": {
+          "var": "express"
+        },
+        "necessary_to_give_effect": {
+          "var": "necessary"
+        }
+      },
+      "reviewed_bindings": {
+        "parentingOrder": true,
+        "expresslyProvided": {
+          "var": "express"
+        },
+        "necessaryToGiveEffect": {
+          "var": "necessary"
+        }
+      },
+      "assumptions": "Assume a parenting order and assess the relevant extent of responsibility. The statutory alternatives can each suffice."
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/joint.json",
+      "reviewed_rule": "family_joint_consult",
+      "variables": [
+        "joint",
+        "issue",
+        "otherwise"
+      ],
+      "candidate_bindings": {
+        "parenting_order_provides_joint_decision_making": {
+          "var": "joint"
+        },
+        "major_long_term_issues_specified": {
+          "var": "issue"
+        },
+        "order_does_not_otherwise_specify": {
+          "not": {
+            "var": "otherwise"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "jointOrder": {
+          "var": "joint"
+        },
+        "issueCovered": {
+          "var": "issue"
+        },
+        "orderOtherwiseSpecifies": {
+          "var": "otherwise"
+        }
+      },
+      "assumptions": "The issue is covered by the joint order and otherwise refers to the relevant consultation requirement."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CC",
+  "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+  "provision_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CC": {
+      "start": 0,
+      "end": 2720,
+      "sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455"
+    },
+    "60CC(1)": {
+      "start": 99,
+      "end": 398,
+      "sha256": "40997687cdea67d28f2f5bddb77034ff5486629c19361e2b96b4425d6146a912"
+    },
+    "60CC(2)": {
+      "start": 398,
+      "end": 1334,
+      "sha256": "18a76907c79eb8ea0d032c20431ba73c26c7a6c88deddea12780238e173b3af9"
+    },
+    "60CC(2A)": {
+      "start": 1334,
+      "end": 1809,
+      "sha256": "8a9a9bba89409ffd2fdbd55a75d6c941eaaf3b3dadc9893943c22904655af4c6"
+    },
+    "60CC(3)": {
+      "start": 1809,
+      "end": 2494,
+      "sha256": "e81eeeeb49b5883943093a5eed4b9cc13b0ac58c67c008458cf008e5ca122f80"
+    },
+    "60CC(4)": {
+      "start": 2494,
+      "end": 2720,
+      "sha256": "4a488b275ecc4453f296cece85e33f15eab4e90af7c58184f201a3a0a25aa472"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_general_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "determiningBestInterests",
+        "consentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningBestInterests"
+          },
+          {
+            "not": {
+              "var": "consentOrder"
+            }
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (4), the court must consider the subsection (2) matters.",
+      "passage_ids": [
+        "60CC(1)"
+      ]
+    },
+    {
+      "id": "family_cultural_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "determiningBestInterests",
+        "aboriginalOrTorresStraitIslander",
+        "consentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determiningBestInterests"
+          },
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "not": {
+              "var": "consentOrder"
+            }
+          }
+        ]
+      },
+      "review_note": "For an Aboriginal or Torres Strait Islander child, subsection (3) matters are also mandatory subject to subsection (4).",
+      "passage_ids": [
+        "60CC(1)"
+      ]
+    },
+    {
+      "id": "family_consent_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "consideringOrder",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringOrder"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "review_note": "For an order consented to by all parties, the court may consider all or any of the subsection (2) or (3) matters.",
+      "passage_ids": [
+        "60CC(4)"
+      ]
+    },
+    {
+      "id": "family_safety_history",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consideringSafety"
+      ],
+      "formula": {
+        "var": "consideringSafety"
+      },
+      "review_note": "Safety considerations include arrangements promoting safety of the child and each person caring for the child.",
+      "passage_ids": [
+        "60CC(2)"
+      ]
+    },
+    {
+      "id": "family_safety_history_detail",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consideringSafety"
+      ],
+      "formula": {
+        "var": "consideringSafety"
+      },
+      "review_note": "Subsection (2A) requires consideration of relevant history of family violence, abuse or neglect and applicable past or present family violence orders.",
+      "passage_ids": [
+        "60CC"
+      ]
+    },
+    {
+      "id": "family_relationship_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relationshipBenefit",
+        "safeToDoSo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relationshipBenefit"
+          },
+          {
+            "var": "safeToDoSo"
+          }
+        ]
+      },
+      "review_note": "Consider the benefit of relationships with parents and other significant people where it is safe to do so.",
+      "passage_ids": [
+        "60CC(2)"
+      ]
+    },
+    {
+      "id": "family_cultural_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "aboriginalOrTorresStraitIslander",
+        "determiningBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "var": "determiningBestInterests"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) concerns the child\u2019s cultural right and the likely impact of the proposed order on that right, subject to subsection (4).",
+      "passage_ids": [
+        "60CC(3)"
+      ]
+    }
+  ]
+}

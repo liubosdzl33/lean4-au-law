@@ -3522,6 +3522,382 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 190(2) exception removes responsibility under section 190(1)."
+    },
+    {
+      "id": "family-consent-general",
+      "variables": [
+        "determiningBestInterests",
+        "consentOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_general_mandatory",
+          "inputs": {
+            "determiningBestInterests": {
+              "var": "determiningBestInterests"
+            },
+            "consentOrder": {
+              "var": "consentOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consentOrder"
+      },
+      "expect": "disjoint",
+      "interpretation": "Consent removes the subsection 60CC(1) mandatory list under subsection (4)."
+    },
+    {
+      "id": "family-consent-cultural",
+      "variables": [
+        "determiningBestInterests",
+        "aboriginalOrTorresStraitIslander",
+        "consentOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_cultural_mandatory",
+          "inputs": {
+            "determiningBestInterests": {
+              "var": "determiningBestInterests"
+            },
+            "aboriginalOrTorresStraitIslander": {
+              "var": "aboriginalOrTorresStraitIslander"
+            },
+            "consentOrder": {
+              "var": "consentOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consentOrder"
+      },
+      "expect": "disjoint",
+      "interpretation": "The additional cultural list is also discretionary for an all-party consent order."
+    },
+    {
+      "id": "family-consent-paramount",
+      "variables": [
+        "decidingParentingOrder",
+        "consideringOrder",
+        "allPartiesConsent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_parenting_best_interests",
+          "inputs": {
+            "decidingParentingOrder": {
+              "var": "decidingParentingOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_consent_discretion",
+          "inputs": {
+            "consideringOrder": {
+              "var": "consideringOrder"
+            },
+            "allPartiesConsent": {
+              "var": "allPartiesConsent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The consent discretion does not displace the paramount consideration in section 60CA."
+    },
+    {
+      "id": "family-unsafe-relationship",
+      "variables": [
+        "relationshipBenefit",
+        "safeToDoSo"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_relationship_benefit",
+          "inputs": {
+            "relationshipBenefit": {
+              "var": "relationshipBenefit"
+            },
+            "safeToDoSo": {
+              "var": "safeToDoSo"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "safeToDoSo"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The relationship benefit consideration is qualified by safety."
+    },
+    {
+      "id": "family-parent-displaced",
+      "variables": [
+        "parent",
+        "childUnder18",
+        "orderDisplacesResponsibility"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_parent_order_limit",
+          "inputs": {
+            "parentDefault": {
+              "rule": {
+                "id": "family_parent_default",
+                "inputs": {
+                  "parent": {
+                    "var": "parent"
+                  },
+                  "childUnder18": {
+                    "var": "childUnder18"
+                  }
+                }
+              }
+            },
+            "orderDisplacesResponsibility": {
+              "var": "orderDisplacesResponsibility"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "orderDisplacesResponsibility"
+      },
+      "expect": "disjoint",
+      "interpretation": "The default does not operate to the extent displaced by a court order in force."
+    },
+    {
+      "id": "family-joint-otherwise",
+      "variables": [
+        "jointOrder",
+        "issueCovered",
+        "orderOtherwiseSpecifies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_joint_consult",
+          "inputs": {
+            "jointOrder": {
+              "var": "jointOrder"
+            },
+            "issueCovered": {
+              "var": "issueCovered"
+            },
+            "orderOtherwiseSpecifies": {
+              "var": "orderOtherwiseSpecifies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "orderOtherwiseSpecifies"
+      },
+      "expect": "disjoint",
+      "interpretation": "The joint decision default applies only to the extent the order does not otherwise specify."
+    },
+    {
+      "id": "family-order-diminution-no-basis",
+      "variables": [
+        "parentingOrder",
+        "expresslyProvided",
+        "necessaryToGiveEffect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_order_diminishes",
+          "inputs": {
+            "parentingOrder": {
+              "var": "parentingOrder"
+            },
+            "expresslyProvided": {
+              "var": "expresslyProvided"
+            },
+            "necessaryToGiveEffect": {
+              "var": "necessaryToGiveEffect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "var": "expresslyProvided"
+            },
+            {
+              "var": "necessaryToGiveEffect"
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Diminution requires express provision or necessity to give effect to the parenting order."
+    },
+    {
+      "id": "family-scope-specified",
+      "variables": [
+        "proceedingsUnderPart",
+        "bestInterestsParamount",
+        "proceedingsInRelationToChild",
+        "specifiedProvisionApplies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_subdivision_specified",
+          "inputs": {
+            "proceedingsInRelationToChild": {
+              "var": "proceedingsInRelationToChild"
+            },
+            "specifiedProvisionApplies": {
+              "var": "specifiedProvisionApplies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_subdivision_part",
+            "inputs": {
+              "proceedingsUnderPart": {
+                "var": "proceedingsUnderPart"
+              },
+              "bestInterestsParamount": {
+                "var": "bestInterestsParamount"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Specified child-related proceedings may be within the subdivision independently of subsection 60CB(1)."
+    },
+    {
+      "id": "family-notification-duties",
+      "variables": [
+        "party",
+        "aware",
+        "orderAppliesToChildOrFamily"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_notify_required",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "orderAppliesToChildOrFamily": {
+              "var": "orderAppliesToChildOrFamily"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_notify_permitted",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "orderAppliesToChildOrFamily": {
+              "var": "orderAppliesToChildOrFamily"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The party duty and non-party permission have distinct scopes."
+    },
+    {
+      "id": "family-safety-compliance-risk",
+      "variables": [
+        "consistentWithBestInterests",
+        "possible",
+        "orderConsistent",
+        "noUnacceptableRisk"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_order_safety_compliance",
+          "inputs": {
+            "consistentWithBestInterests": {
+              "var": "consistentWithBestInterests"
+            },
+            "possible": {
+              "var": "possible"
+            },
+            "orderConsistent": true,
+            "noUnacceptableRisk": {
+              "var": "noUnacceptableRisk"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noUnacceptableRisk"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Where the qualified objective is not possible, the compliance screen does not require the outcome. Feasibility is an external legal assessment."
+    },
+    {
+      "id": "family-safety-required-risk",
+      "variables": [
+        "consistentWithBestInterests",
+        "possible",
+        "orderConsistent",
+        "noUnacceptableRisk"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_order_safety",
+          "inputs": {
+            "consistentWithBestInterests": {
+              "var": "consistentWithBestInterests"
+            },
+            "possible": {
+              "var": "possible"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_order_safety_compliance",
+            "inputs": {
+              "consistentWithBestInterests": {
+                "var": "consistentWithBestInterests"
+              },
+              "possible": {
+                "var": "possible"
+              },
+              "orderConsistent": {
+                "var": "orderConsistent"
+              },
+              "noUnacceptableRisk": {
+                "var": "noUnacceptableRisk"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The qualified safety objective can apply while the order fails its modeled requirements."
     }
   ]
 }

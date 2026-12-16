@@ -1,0 +1,110 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61D",
+  "provision_key": "v3:0d809c1a205ce20885af78ae2a4b2b82e667c759d80c9356135a2b282cb835ca",
+  "provision_sha256": "d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61D": {
+      "start": 0,
+      "end": 805,
+      "sha256": "d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38"
+    },
+    "61D(1)": {
+      "start": 49,
+      "end": 264,
+      "sha256": "aa79f409c99a573e4500606b84228a5bb7349535b65cbd95bc08e5d100a23c53"
+    },
+    "61D(2)": {
+      "start": 264,
+      "end": 528,
+      "sha256": "9d78274d40e9dc91c6bbf64b857a562791e185edda2fe45237ce98dfa1d5cf6a"
+    },
+    "61D(3)": {
+      "start": 528,
+      "end": 805,
+      "sha256": "bca98858d60c6c0299cde4467945bdcc1e6d7e94f9acead4720060c183e67d13"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_order_confers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingOrder",
+        "confersAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "confersAuthority"
+          }
+        ]
+      },
+      "review_note": "A parenting order confers responsibility only to the extent that it confers duties, powers, responsibilities or authority.",
+      "passage_ids": [
+        "61D(1)"
+      ]
+    },
+    {
+      "id": "family_order_diminishes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentingOrder",
+        "expresslyProvided",
+        "necessaryToGiveEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "expresslyProvided"
+              },
+              {
+                "var": "necessaryToGiveEffect"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A parenting order diminishes existing responsibility only to the extent expressly provided or necessary to give effect to it.",
+      "passage_ids": [
+        "61D(2)"
+      ]
+    },
+    {
+      "id": "family_order_decision_allocation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parentingOrder",
+        "majorLongTermIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "majorLongTermIssue"
+          }
+        ]
+      },
+      "review_note": "An order dealing with allocation of decisions about major long-term issues may provide joint or sole decision-making for all or specified issues.",
+      "passage_ids": [
+        "61D(3)"
+      ]
+    }
+  ]
+}

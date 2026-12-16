@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:56:37.277005+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "60CG",
+  "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+  "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence",
+  "extractor_version": 5,
+  "provision_sha256": "c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 375,
+    "sha256": "9521ff46d05181ed331d6606a649c282f9d26a39975cfbdc512d217b93e8f073"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the safety duty conditions. Name the rule safety.",
+  "usage": {
+    "elapsed_ms": 1970.43,
+    "prompt_sha256": "088648a75edebab234a926b6c4da31212d49b6e23356b03a6db32662b60bd6ab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 134686213
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1970.43,
+        "prompt_sha256": "088648a75edebab234a926b6c4da31212d49b6e23356b03a6db32662b60bd6ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 134686213
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "safety",
+    "meaning": "true means the court order does not expose a person to an unacceptable risk of family violence",
+    "inputs": [
+      "order_consistent_with_family_violence_order",
+      "order_does_not_expose_to_unacceptable_risk"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_consistent_with_family_violence_order",
+          "value": true
+        },
+        {
+          "input": "order_does_not_expose_to_unacceptable_risk",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the court's assessment of 'unacceptable risk' is not modeled",
+      "the interaction between 'best interests' and 'safety' is not modeled",
+      "the definition of 'family violence order' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_consistent_with_family_violence_order"
+      },
+      {
+        "var": "order_does_not_expose_to_unacceptable_risk"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 302,
+    "end": 374,
+    "sha256": "c58de93e94c9934a49ed017a10d1803234dd01e4a36f34e18d11162786c7cb9c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

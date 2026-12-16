@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:55:40.155809+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "60CC",
+  "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+  "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests",
+  "extractor_version": 5,
+  "provision_sha256": "30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455",
+  "focus": "1",
+  "focus_span": {
+    "start": 99,
+    "end": 398,
+    "sha256": "40997687cdea67d28f2f5bddb77034ff5486629c19361e2b96b4425d6146a912"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the court consider the general and cultural matters? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 2187.5,
+    "prompt_sha256": "7d920f8c516e9a457dafaa6c6722422cf671c1bb8d316a787995fe6991188b0e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 133500484
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2187.5,
+        "prompt_sha256": "7d920f8c516e9a457dafaa6c6722422cf671c1bb8d316a787995fe6991188b0e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 133500484
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_must_consider_matters",
+    "meaning": "true means the court must consider the general and cultural matters as per subsection (2) and (3) when the child is an Aboriginal or Torres Strait Islander child",
+    "inputs": [
+      "matters_set_out_in_subsection_2",
+      "child_is_aboriginal_or_torres_strait_islander"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "matters_set_out_in_subsection_2",
+          "value": true
+        },
+        {
+          "input": "child_is_aboriginal_or_torres_strait_islander",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "matters_set_out_in_subsection_2",
+          "value": true
+        },
+        {
+          "input": "child_is_aboriginal_or_torres_strait_islander",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court must also consider subsection (4) which may override subsection (2) and (3)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "matters_set_out_in_subsection_2"
+          },
+          {
+            "var": "child_is_aboriginal_or_torres_strait_islander"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "matters_set_out_in_subsection_2"
+          },
+          {
+            "var": "child_is_aboriginal_or_torres_strait_islander"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 99,
+    "end": 199,
+    "sha256": "c7777af6a1398dceb285e674744c4ed36417c9e4f9ef2f8210c2792a18c37ea7"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

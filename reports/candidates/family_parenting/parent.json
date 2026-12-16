@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:56:44.075489+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "61C",
+  "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+  "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders)",
+  "extractor_version": 5,
+  "provision_sha256": "5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172",
+  "focus": "3",
+  "focus_span": {
+    "start": 929,
+    "end": 1209,
+    "sha256": "319ba9ab58a86e876e91cb25da6407fd2efbee337a87ec7ed717772e86739241"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the parental responsibility default. Name the rule parent.",
+  "usage": {
+    "elapsed_ms": 1194.82,
+    "prompt_sha256": "943ffae1d27bbe31cd266ac63d69986ebcfb8684b06a82793d4aa9d8b1ac3c68",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 335,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 99,
+    "load_duration_ns": 130029690
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1194.82,
+        "prompt_sha256": "943ffae1d27bbe31cd266ac63d69986ebcfb8684b06a82793d4aa9d8b1ac3c68",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 99,
+        "load_duration_ns": 130029690
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "parent",
+    "meaning": "true means the court has not made an order affecting parental responsibility",
+    "inputs": [
+      "court_order_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_order_exists",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "court_order_content",
+      "section_111cs_application"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "court_order_exists"
+    }
+  },
+  "evidence_span": {
+    "start": 929,
+    "end": 1122,
+    "sha256": "e9c9a2ccaa9bbfabcbf5f926c9d9a7e7578b5564cffbf24c9abb259d3a5a03cd"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

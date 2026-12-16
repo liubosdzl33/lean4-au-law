@@ -64,3 +64,5 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/group_rollover_drafts.json,reports/candidates/group_rollover --batch reports/group_rollover_retry.json,reports/candidates/group_rollover --output reports/group_rollover_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporations_care.json --output reports/corporations_care_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/corporations_care_drafts.json,reports/candidates/corporations_care --output reports/corporations_care_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/family_parenting.json --output reports/family_parenting_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/family_parenting_drafts.json,reports/candidates/family_parenting --batch reports/family_parenting_retry.json,reports/candidates/family_parenting --output reports/family_parenting_usage.json --include-reused --check

@@ -1,0 +1,48 @@
+{
+  "updated_at_utc": "2026-12-16T14:56:10.425355+00:00",
+  "jobs_sha256": "350a858872fa4700f684c195df962ba766b4ee26941170833f72dac9f361d8f8",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "paramount",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d9b2a1568fba99d523ba42b4b8508605248e197405e1a4bb2e31a30ba0bd4c1c"
+    },
+    {
+      "name": "general",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4207556b66f94f772ee3034e6a830171b63460dc9e4cb3df0e8fdbd1a382b279"
+    },
+    {
+      "name": "consent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "32190ed3d79e9d1156835af89dcd6868f5f77ba116ef744018df5a1d71be23a5"
+    },
+    {
+      "name": "safety",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/family_parenting/safety.failure.json",
+      "failure_report_sha256": "b59306e0da9f7d9ba24d653e2b106676a4cf5148f6d1b792a8c51622a666c94d"
+    },
+    {
+      "name": "parent",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/family_parenting/parent.failure.json",
+      "failure_report_sha256": "fe2b5268afc74811fe8293477441903f40c0e1b04d2564506d570f3ac81f12fc"
+    },
+    {
+      "name": "diminish",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f4a0e30574bb2b899e960ef0a0d6d2956e67d4a390cd84c459feb23b4512f3f0"
+    },
+    {
+      "name": "joint",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/family_parenting/joint.failure.json",
+      "failure_report_sha256": "1cb68b21d7f070a2f08ef886b06a32a26c26de811db0a3c297ecc063b0251a7a"
+    }
+  ]
+}

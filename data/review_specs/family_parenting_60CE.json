@@ -1,0 +1,33 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CE",
+  "provision_key": "v3:d91d033fce6803d4f7fd986750268d3c639c10739a4f39990881a32779e44c0c",
+  "provision_sha256": "a20d5fdb910e71faadda24e1b7949fa6325b7b206e90dc92d2a222bf274b351e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CE": {
+      "start": 0,
+      "end": 172,
+      "sha256": "a20d5fdb910e71faadda24e1b7949fa6325b7b206e90dc92d2a222bf274b351e"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_no_compelled_views",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "underThisPart"
+      ],
+      "formula": {
+        "var": "underThisPart"
+      },
+      "review_note": "Nothing in Part VII permits requiring a child to express views on any matter.",
+      "passage_ids": [
+        "60CE"
+      ]
+    }
+  ]
+}

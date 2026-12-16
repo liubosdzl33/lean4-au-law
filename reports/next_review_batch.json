@@ -1,0 +1,302 @@
+{
+  "source_summaries": [
+    {
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "unmatched_headings": 4328,
+      "matched_headings": 27
+    },
+    {
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "unmatched_headings": 708,
+      "matched_headings": 12
+    },
+    {
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "unmatched_headings": 953,
+      "matched_headings": 6
+    }
+  ],
+  "items": [
+    {
+      "id": "74c7f21fc41ba830bf198d38ea89b3492789ab52214d16ee1c6d35782e2aa1e5",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "191",
+      "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+      "provision_sha256": "ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "48cfcc1327989cf94e363c61a308af3c32e70187fd8ecc73da7149267c300a3a",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "60CH",
+      "provision_key": "v3:a4abc48e92391a1b1b079ec0d1c6c6cc218be2fe264491e85b456281b536efa3",
+      "provision_sha256": "7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CH Informing court of care arrangements under child welfare laws",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "4c34bc1cfbe35c683aee41241eba079c6fcd62b39fc68e8dcc85ee1bd3160b32",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501",
+      "provision_key": "v3:d3659f7452f3becea2867194ce12261a97127ae5ea365996987e56963967080f",
+      "provision_sha256": "b8cb47ad9d2f097773e4a37bf74ce92332281b444b0fbf86be51749538edd62d",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501 Refusal or cancellation of visa on character grounds",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "201746643cf3e137fae2e48c7879bed504e8b68f0d86c0acf11ca9f7a95fef79",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "192",
+      "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+      "provision_sha256": "d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "0e1e29761d21367d1ec50b357af270fbec9f3739c5aac47da1b4736c03b91c7c",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "60CI",
+      "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+      "provision_sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240",
+      "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "fcc29afbb827fa1cc820edf4fbe60de89287692f479c0f2c138153e23436e254",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "485db4cd385ab54b1a8a350cc2cbeb2acc48eea6a6c6045f35618f9786911a52",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+      "provision_sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2d7122aaeebdddc80ffde51f110bb558705f34663fe4fdc17cc58abef825ceed",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:07a1f5e4cf64564894f6164b3540db70b79f454c4b2d1d6493512f1a336adf48",
+      "provision_sha256": "a4238ebf2e1d33e9914c954cbb80ffe685ecc55286336673219a1a7adaf8de5d",
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2a313085302b3dab0015308cbea91d01dff28be93b0ac99d596bdefd3b7e983a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
+      "locator": "Part 1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "db64f6b55731bba8e56517c4470cff99441241d67dd8af4168b7cbba1dbeab37",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:08502c0607f64e4475214ef6d80a1030f72faf84510e5ca482abeea4684e1633",
+      "provision_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "ee80b34564fe9fb78383f751be1f108ecfc3b40e67938d47dd8ce7fdb803c322",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:fb193b639fa0cd08328b2b018263e25a3fa7828f42c87a6aa7ca14fab540efc5",
+      "provision_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+      "locator": "Part I — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "9d8002d1310ddcc4450d8bdb837fde4c23e4a711a6c82220f197fbb32db6c9d7",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
+      "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
+      "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "b749e529729baf724dbfb77b1e9c1fa828cd552c3b6e47512d434a0689777124",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:c16886202f9be97034f451ca47e4592d793d4b4f88fa536367aad7b489c8f210",
+      "provision_sha256": "93c83dee1757049bfe2a3f9ec411f4e6cd438457427a7ce9642d65d4ceb473c1",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 3 Constitutional basis for this Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "75451fe1c2a0d81a89c661bc5ef1ab109a32b43312820335e83265383f05fa0e",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:20f91ef095dc0779da0410ad7c02cb1d413e442258855f2c9ff7b4746d59cd00",
+      "provision_sha256": "2f91f6b46f57d965d1614540e3ac2cabab77efe2a2384d10fabe76bc637e1fd8",
+      "locator": "Part I — Preliminary / section 3 Repeal and saving",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6436eb6ad6875c1e803ba4e4d61c6c99599561b096b82b6e8961c18dbf37c08b",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "3B",
+      "provision_key": "v3:c4e59ca4d9198b7d202640a70ad1bf80da9ea648a792a9ee759bec1ef6d5ee41",
+      "provision_sha256": "e729a26617a07d8d4510ac279e3146188ef9eaf9e2912fbbfc783764ca48138d",
+      "locator": "Part 1 — Preliminary / section 3B Compensation for acquisition of property",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2c52641e1f6d07311806689b0635078fa0bba90548af164e7bcc1cec75ef0ba6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "4",
+      "provision_key": "v3:cdf6da7da02cd5c32e1bca71e1285aac7683ddfbc84123d7430c22be7263a403",
+      "provision_sha256": "29d09d48adf29ef9572d7030cf0d57e890da6663d9deee7c2396dedd2db0558a",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 4 Referring States",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "a551f43c5d5149b8d3c03d4cd5004684fdb147f6423314f60c8e1dfe2c328ca1",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "4",
+      "provision_key": "v3:b4dcba028f7142a775fa99e17b415e7e1bd21a3364ee1abbacc139b9cf9b32f6",
+      "provision_sha256": "a779c3f93b644a9ef95934c28741a64dfd53f8d30578ffce8e384d8c92da3883",
+      "locator": "Part I — Preliminary / section 4 Interpretation",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6c5c420a3e3c23cafb59b9e0ac3467d571119a4b60132b90c4dc570e4f7fa296",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "4",
+      "provision_key": "v3:23778fa85fecbe92d2ddcc149bc6709f97655620b1d6c992fe5d096e26da7e6e",
+      "provision_sha256": "e5643a34e9b7e2330256769fc4549627265048b8ff46189f891453bcdd61e063",
+      "locator": "Part 1 — Preliminary / section 4 Object of Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "085352c85cd8f716f753af460bc82f40ee33b08bdbbc0875e9564a844711e187",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "5",
+      "provision_key": "v3:68f3547237396e9c5b9ba7d16667e3424c0348c3c2740f6a358ca588c0c2b462",
+      "provision_sha256": "8fb0d0b4d47ae0ad34dcbac68bf86b71944522b4a3c8781b46e3a20218367b47",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5 General territorial application of Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "cd2d1b4932cb53a8336d2212e62d4b7f2c4a8c0705992eefcedece15dc19ec26",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "4AA",
+      "provision_key": "v3:020222e8690b3c4c912973b88802e4a4db1738592d587fce8217361da85ad292",
+      "provision_sha256": "4e0515306518a7f3a6851074d95a18434a45e3460664bc49e511b4f034c32cdf",
+      "locator": "Part I — Preliminary / section 4AA De facto relationships",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    }
+  ],
+  "extractor_version": 5,
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "1061cdc3c54ec050dd7133ad373f1b5f45e567ac4f57be3f51f2f7474b16636d",
+  "preferred": {
+    "family-law-act-1975": [
+      "60CH",
+      "60CI"
+    ],
+    "corporations-act-2001": [
+      "191",
+      "192"
+    ],
+    "migration-act-1958": [
+      "36",
+      "501"
+    ]
+  },
+  "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."
+}

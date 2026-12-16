@@ -28,6 +28,552 @@ theorem family_law_act_1975_s60i_fdr_filing_bar_depends_on_validSubsection8AExem
 theorem family_law_act_1975_s60i_fdr_filing_bar_rejecting_assignment :
     family_law_act_1975_s60i_fdr_filing_bar false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. In deciding a particular parenting order, the court must regard the child’s best interests as paramount.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CA Child’s best interests paramount consideration in making a parenting order.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c3040b39aebeb780bedd297cd4a6bb73efc9493ab1bd3d628fe738339f6e389f. -/
+def family_parenting_best_interests (decidingParentingOrder : Bool) : Bool :=
+  decidingParentingOrder
+theorem family_parenting_best_interests_satisfying_assignment :
+    family_parenting_best_interests true = true := rfl
+theorem family_parenting_best_interests_depends_on_decidingParentingOrder :
+    (family_parenting_best_interests false = false) ∧
+      family_parenting_best_interests true = true := by constructor <;> rfl
+theorem family_parenting_best_interests_rejecting_assignment :
+    family_parenting_best_interests false = false := rfl
+
+/- Reviewed on 2026-12-17. Subject to subsection (4), the court must consider the subsection (2) matters.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_general_mandatory (determiningBestInterests consentOrder : Bool) : Bool :=
+  (determiningBestInterests && (!consentOrder))
+theorem family_general_mandatory_satisfying_assignment :
+    family_general_mandatory true false = true := rfl
+theorem family_general_mandatory_depends_on_determiningBestInterests :
+    (family_general_mandatory false false = false) ∧
+      family_general_mandatory true false = true := by constructor <;> rfl
+theorem family_general_mandatory_depends_on_consentOrder :
+    (family_general_mandatory true false = true) ∧
+      family_general_mandatory true true = false := by constructor <;> rfl
+theorem family_general_mandatory_rejecting_assignment :
+    family_general_mandatory false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an Aboriginal or Torres Strait Islander child, subsection (3) matters are also mandatory subject to subsection (4).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_cultural_mandatory (determiningBestInterests aboriginalOrTorresStraitIslander consentOrder : Bool) : Bool :=
+  (determiningBestInterests && aboriginalOrTorresStraitIslander && (!consentOrder))
+theorem family_cultural_mandatory_satisfying_assignment :
+    family_cultural_mandatory true true false = true := rfl
+theorem family_cultural_mandatory_depends_on_determiningBestInterests :
+    (family_cultural_mandatory false true false = false) ∧
+      family_cultural_mandatory true true false = true := by constructor <;> rfl
+theorem family_cultural_mandatory_depends_on_aboriginalOrTorresStraitIslander :
+    (family_cultural_mandatory true false false = false) ∧
+      family_cultural_mandatory true true false = true := by constructor <;> rfl
+theorem family_cultural_mandatory_depends_on_consentOrder :
+    (family_cultural_mandatory true true false = true) ∧
+      family_cultural_mandatory true true true = false := by constructor <;> rfl
+theorem family_cultural_mandatory_rejecting_assignment :
+    family_cultural_mandatory false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an order consented to by all parties, the court may consider all or any of the subsection (2) or (3) matters.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_consent_discretion (consideringOrder allPartiesConsent : Bool) : Bool :=
+  (consideringOrder && allPartiesConsent)
+theorem family_consent_discretion_satisfying_assignment :
+    family_consent_discretion true true = true := rfl
+theorem family_consent_discretion_depends_on_consideringOrder :
+    (family_consent_discretion false true = false) ∧
+      family_consent_discretion true true = true := by constructor <;> rfl
+theorem family_consent_discretion_depends_on_allPartiesConsent :
+    (family_consent_discretion true false = false) ∧
+      family_consent_discretion true true = true := by constructor <;> rfl
+theorem family_consent_discretion_rejecting_assignment :
+    family_consent_discretion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Safety considerations include arrangements promoting safety of the child and each person caring for the child.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_safety_history (consideringSafety : Bool) : Bool :=
+  consideringSafety
+theorem family_safety_history_satisfying_assignment :
+    family_safety_history true = true := rfl
+theorem family_safety_history_depends_on_consideringSafety :
+    (family_safety_history false = false) ∧
+      family_safety_history true = true := by constructor <;> rfl
+theorem family_safety_history_rejecting_assignment :
+    family_safety_history false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2A) requires consideration of relevant history of family violence, abuse or neglect and applicable past or present family violence orders.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_safety_history_detail (consideringSafety : Bool) : Bool :=
+  consideringSafety
+theorem family_safety_history_detail_satisfying_assignment :
+    family_safety_history_detail true = true := rfl
+theorem family_safety_history_detail_depends_on_consideringSafety :
+    (family_safety_history_detail false = false) ∧
+      family_safety_history_detail true = true := by constructor <;> rfl
+theorem family_safety_history_detail_rejecting_assignment :
+    family_safety_history_detail false = false := rfl
+
+/- Reviewed on 2026-12-17. Consider the benefit of relationships with parents and other significant people where it is safe to do so.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_relationship_benefit (relationshipBenefit safeToDoSo : Bool) : Bool :=
+  (relationshipBenefit && safeToDoSo)
+theorem family_relationship_benefit_satisfying_assignment :
+    family_relationship_benefit true true = true := rfl
+theorem family_relationship_benefit_depends_on_relationshipBenefit :
+    (family_relationship_benefit false true = false) ∧
+      family_relationship_benefit true true = true := by constructor <;> rfl
+theorem family_relationship_benefit_depends_on_safeToDoSo :
+    (family_relationship_benefit true false = false) ∧
+      family_relationship_benefit true true = true := by constructor <;> rfl
+theorem family_relationship_benefit_rejecting_assignment :
+    family_relationship_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) concerns the child’s cultural right and the likely impact of the proposed order on that right, subject to subsection (4).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CC How a court determines what is in a child’s best interests / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 30747c72469ae01af118b02d65af6355c784b704a1807cafeaedf0fe54558455. -/
+def family_cultural_right (aboriginalOrTorresStraitIslander determiningBestInterests : Bool) : Bool :=
+  (aboriginalOrTorresStraitIslander && determiningBestInterests)
+theorem family_cultural_right_satisfying_assignment :
+    family_cultural_right true true = true := rfl
+theorem family_cultural_right_depends_on_aboriginalOrTorresStraitIslander :
+    (family_cultural_right false true = false) ∧
+      family_cultural_right true true = true := by constructor <;> rfl
+theorem family_cultural_right_depends_on_determiningBestInterests :
+    (family_cultural_right true false = false) ∧
+      family_cultural_right true true = true := by constructor <;> rfl
+theorem family_cultural_right_rejecting_assignment :
+    family_cultural_right false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may inform itself of the child’s views through a report under subsection 62G(2).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e. -/
+def family_child_views_report (reportUnder62G : Bool) : Bool :=
+  reportUnder62G
+theorem family_child_views_report_satisfying_assignment :
+    family_child_views_report true = true := rfl
+theorem family_child_views_report_depends_on_reportUnder62G :
+    (family_child_views_report false = false) ∧
+      family_child_views_report true = true := by constructor <;> rfl
+theorem family_child_views_report_rejecting_assignment :
+    family_child_views_report false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may inform itself by ordering independent representation under section 68L.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e. -/
+def family_child_views_lawyer (orderUnder68L : Bool) : Bool :=
+  orderUnder68L
+theorem family_child_views_lawyer_satisfying_assignment :
+    family_child_views_lawyer true = true := rfl
+theorem family_child_views_lawyer_depends_on_orderUnder68L :
+    (family_child_views_lawyer false = false) ∧
+      family_child_views_lawyer true = true := by constructor <;> rfl
+theorem family_child_views_lawyer_rejecting_assignment :
+    family_child_views_lawyer false = false := rfl
+
+/- Reviewed on 2026-12-17. Other means may be used as the court thinks appropriate subject to applicable Rules of Court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CD How the views of a child are expressed / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: fa6874c9846f2b3e2c575d578902cf6e3334cc636fe6f973ef5fee6d7c18798e. -/
+def family_child_views_other (otherMeansAppropriate rulesPermit : Bool) : Bool :=
+  (otherMeansAppropriate && rulesPermit)
+theorem family_child_views_other_satisfying_assignment :
+    family_child_views_other true true = true := rfl
+theorem family_child_views_other_depends_on_otherMeansAppropriate :
+    (family_child_views_other false true = false) ∧
+      family_child_views_other true true = true := by constructor <;> rfl
+theorem family_child_views_other_depends_on_rulesPermit :
+    (family_child_views_other true false = false) ∧
+      family_child_views_other true true = true := by constructor <;> rfl
+theorem family_child_views_other_rejecting_assignment :
+    family_child_views_other false false = false := rfl
+
+/- Reviewed on 2026-12-17. To the extent possible consistently with paramount best interests, ensure consistency with any family violence order and no unacceptable risk of family violence.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c. -/
+def family_order_safety (consistentWithBestInterests possible : Bool) : Bool :=
+  (consistentWithBestInterests && possible)
+theorem family_order_safety_satisfying_assignment :
+    family_order_safety true true = true := rfl
+theorem family_order_safety_depends_on_consistentWithBestInterests :
+    (family_order_safety false true = false) ∧
+      family_order_safety true true = true := by constructor <;> rfl
+theorem family_order_safety_depends_on_possible :
+    (family_order_safety true false = false) ∧
+      family_order_safety true true = true := by constructor <;> rfl
+theorem family_order_safety_rejecting_assignment :
+    family_order_safety false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may include safeguards it considers necessary for the safety of those affected for paragraph (1)(b).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c. -/
+def family_order_safeguards (consideredNecessaryForSafety : Bool) : Bool :=
+  consideredNecessaryForSafety
+theorem family_order_safeguards_satisfying_assignment :
+    family_order_safeguards true = true := rfl
+theorem family_order_safeguards_depends_on_consideredNecessaryForSafety :
+    (family_order_safeguards false = false) ∧
+      family_order_safeguards true = true := by constructor <;> rfl
+theorem family_order_safeguards_rejecting_assignment :
+    family_order_safeguards false = false := rfl
+
+/- Reviewed on 2026-12-17. An adviser giving advice or assistance about a child and this Part must inform the person of paramount best interests and encourage application of the specified considerations.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BB — Best interests of the child: adviser’s obligations / section 60D Adviser’s obligations in relation to best interests of the child / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859. -/
+def family_adviser_obligation (isAdviser givesRelevantAdviceOrAssistance : Bool) : Bool :=
+  (isAdviser && givesRelevantAdviceOrAssistance)
+theorem family_adviser_obligation_satisfying_assignment :
+    family_adviser_obligation true true = true := rfl
+theorem family_adviser_obligation_depends_on_isAdviser :
+    (family_adviser_obligation false true = false) ∧
+      family_adviser_obligation true true = true := by constructor <;> rfl
+theorem family_adviser_obligation_depends_on_givesRelevantAdviceOrAssistance :
+    (family_adviser_obligation true false = false) ∧
+      family_adviser_obligation true true = true := by constructor <;> rfl
+theorem family_adviser_obligation_rejecting_assignment :
+    family_adviser_obligation false false = false := rfl
+
+/- Reviewed on 2026-12-17. The section defines adviser by these five professional categories.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BB — Best interests of the child: adviser’s obligations / section 60D Adviser’s obligations in relation to best interests of the child / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 91b76b13189ededde51061ec317da7474411273622efb1e9c63110f50e6a2859. -/
+def family_adviser_definition (legalPractitioner familyCounsellor disputeResolutionPractitioner familyConsultant ccsPractitioner : Bool) : Bool :=
+  (legalPractitioner || familyCounsellor || disputeResolutionPractitioner || familyConsultant || ccsPractitioner)
+theorem family_adviser_definition_satisfying_assignment :
+    family_adviser_definition false false false false true = true := rfl
+theorem family_adviser_definition_depends_on_legalPractitioner :
+    (family_adviser_definition false false false false false = false) ∧
+      family_adviser_definition true false false false false = true := by constructor <;> rfl
+theorem family_adviser_definition_depends_on_familyCounsellor :
+    (family_adviser_definition false false false false false = false) ∧
+      family_adviser_definition false true false false false = true := by constructor <;> rfl
+theorem family_adviser_definition_depends_on_disputeResolutionPractitioner :
+    (family_adviser_definition false false false false false = false) ∧
+      family_adviser_definition false false true false false = true := by constructor <;> rfl
+theorem family_adviser_definition_depends_on_familyConsultant :
+    (family_adviser_definition false false false false false = false) ∧
+      family_adviser_definition false false false true false = true := by constructor <;> rfl
+theorem family_adviser_definition_depends_on_ccsPractitioner :
+    (family_adviser_definition false false false false false = false) ∧
+      family_adviser_definition false false false false true = true := by constructor <;> rfl
+theorem family_adviser_definition_rejecting_assignment :
+    family_adviser_definition false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Each parent of a child under 18 has parental responsibility, subject to court orders and other applicable law.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172. -/
+def family_parent_default (parent childUnder18 : Bool) : Bool :=
+  (parent && childUnder18)
+theorem family_parent_default_satisfying_assignment :
+    family_parent_default true true = true := rfl
+theorem family_parent_default_depends_on_parent :
+    (family_parent_default false true = false) ∧
+      family_parent_default true true = true := by constructor <;> rfl
+theorem family_parent_default_depends_on_childUnder18 :
+    (family_parent_default true false = false) ∧
+      family_parent_default true true = true := by constructor <;> rfl
+theorem family_parent_default_rejecting_assignment :
+    family_parent_default false false = false := rfl
+
+/- Reviewed on 2026-12-17. The default in subsection (1) is subject to an order of a court for the time being in force.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172. -/
+def family_parent_order_limit (parentDefault orderDisplacesResponsibility : Bool) : Bool :=
+  (parentDefault && (!orderDisplacesResponsibility))
+theorem family_parent_order_limit_satisfying_assignment :
+    family_parent_order_limit true false = true := rfl
+theorem family_parent_order_limit_depends_on_parentDefault :
+    (family_parent_order_limit false false = false) ∧
+      family_parent_order_limit true false = true := by constructor <;> rfl
+theorem family_parent_order_limit_depends_on_orderDisplacesResponsibility :
+    (family_parent_order_limit true false = true) ∧
+      family_parent_order_limit true true = false := by constructor <;> rfl
+theorem family_parent_order_limit_rejecting_assignment :
+    family_parent_order_limit false false = false := rfl
+
+/- Reviewed on 2026-12-17. Changes in the parents’ relationship do not of themselves displace subsection (1).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61C Each parent has parental responsibility (subject to court orders) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5850f6b048f4852079ded7182ac7dbd57d75bfa6362db52850d8c2223845a172. -/
+def family_parent_relationship_change (parentDefault relationshipChanged : Bool) : Bool :=
+  (parentDefault && relationshipChanged)
+theorem family_parent_relationship_change_satisfying_assignment :
+    family_parent_relationship_change true true = true := rfl
+theorem family_parent_relationship_change_depends_on_parentDefault :
+    (family_parent_relationship_change false true = false) ∧
+      family_parent_relationship_change true true = true := by constructor <;> rfl
+theorem family_parent_relationship_change_depends_on_relationshipChanged :
+    (family_parent_relationship_change true false = false) ∧
+      family_parent_relationship_change true true = true := by constructor <;> rfl
+theorem family_parent_relationship_change_rejecting_assignment :
+    family_parent_relationship_change false false = false := rfl
+
+/- Reviewed on 2026-12-17. A parenting order confers responsibility only to the extent that it confers duties, powers, responsibilities or authority.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38. -/
+def family_order_confers (parentingOrder confersAuthority : Bool) : Bool :=
+  (parentingOrder && confersAuthority)
+theorem family_order_confers_satisfying_assignment :
+    family_order_confers true true = true := rfl
+theorem family_order_confers_depends_on_parentingOrder :
+    (family_order_confers false true = false) ∧
+      family_order_confers true true = true := by constructor <;> rfl
+theorem family_order_confers_depends_on_confersAuthority :
+    (family_order_confers true false = false) ∧
+      family_order_confers true true = true := by constructor <;> rfl
+theorem family_order_confers_rejecting_assignment :
+    family_order_confers false false = false := rfl
+
+/- Reviewed on 2026-12-17. A parenting order diminishes existing responsibility only to the extent expressly provided or necessary to give effect to it.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38. -/
+def family_order_diminishes (parentingOrder expresslyProvided necessaryToGiveEffect : Bool) : Bool :=
+  (parentingOrder && (expresslyProvided || necessaryToGiveEffect))
+theorem family_order_diminishes_satisfying_assignment :
+    family_order_diminishes true false true = true := rfl
+theorem family_order_diminishes_depends_on_parentingOrder :
+    (family_order_diminishes false false true = false) ∧
+      family_order_diminishes true false true = true := by constructor <;> rfl
+theorem family_order_diminishes_depends_on_expresslyProvided :
+    (family_order_diminishes true false false = false) ∧
+      family_order_diminishes true true false = true := by constructor <;> rfl
+theorem family_order_diminishes_depends_on_necessaryToGiveEffect :
+    (family_order_diminishes true false false = false) ∧
+      family_order_diminishes true false true = true := by constructor <;> rfl
+theorem family_order_diminishes_rejecting_assignment :
+    family_order_diminishes false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order dealing with allocation of decisions about major long-term issues may provide joint or sole decision-making for all or specified issues.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61D Parenting orders and parental responsibility / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: d2b43457047c0b00f505beeaf0403cde806e1103974b899ee62eee763b6d4e38. -/
+def family_order_decision_allocation (parentingOrder majorLongTermIssue : Bool) : Bool :=
+  (parentingOrder && majorLongTermIssue)
+theorem family_order_decision_allocation_satisfying_assignment :
+    family_order_decision_allocation true true = true := rfl
+theorem family_order_decision_allocation_depends_on_parentingOrder :
+    (family_order_decision_allocation false true = false) ∧
+      family_order_decision_allocation true true = true := by constructor <;> rfl
+theorem family_order_decision_allocation_depends_on_majorLongTermIssue :
+    (family_order_decision_allocation true false = false) ∧
+      family_order_decision_allocation true true = true := by constructor <;> rfl
+theorem family_order_decision_allocation_rejecting_assignment :
+    family_order_decision_allocation false false = false := rfl
+
+/- Reviewed on 2026-12-17. Unless the order otherwise specifies, joint decision-making requires consultation on each covered decision and genuine effort to reach a joint decision.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61DAA Effect of parenting order that provides for joint decision ‑ making about major long ‑ term issues / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6. -/
+def family_joint_consult (jointOrder issueCovered orderOtherwiseSpecifies : Bool) : Bool :=
+  (jointOrder && issueCovered && (!orderOtherwiseSpecifies))
+theorem family_joint_consult_satisfying_assignment :
+    family_joint_consult true true false = true := rfl
+theorem family_joint_consult_depends_on_jointOrder :
+    (family_joint_consult false true false = false) ∧
+      family_joint_consult true true false = true := by constructor <;> rfl
+theorem family_joint_consult_depends_on_issueCovered :
+    (family_joint_consult true false false = false) ∧
+      family_joint_consult true true false = true := by constructor <;> rfl
+theorem family_joint_consult_depends_on_orderOtherwiseSpecifies :
+    (family_joint_consult true true false = true) ∧
+      family_joint_consult true true true = false := by constructor <;> rfl
+theorem family_joint_consult_rejecting_assignment :
+    family_joint_consult false false false = false := rfl
+
+/- Reviewed on 2026-12-17. This section does not require another person to establish joint decision-making before acting on a decision communicated by one of the persons.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61DAA Effect of parenting order that provides for joint decision ‑ making about major long ‑ term issues / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9eb4cf2f96ee36ec019c619fd31a402217b336e9a6e825ebc5a748c0529af3e6. -/
+def family_third_party_no_proof (otherPerson communicatedDecision : Bool) : Bool :=
+  (otherPerson && communicatedDecision)
+theorem family_third_party_no_proof_satisfying_assignment :
+    family_third_party_no_proof true true = true := rfl
+theorem family_third_party_no_proof_depends_on_otherPerson :
+    (family_third_party_no_proof false true = false) ∧
+      family_third_party_no_proof true true = true := by constructor <;> rfl
+theorem family_third_party_no_proof_depends_on_communicatedDecision :
+    (family_third_party_no_proof true false = false) ∧
+      family_third_party_no_proof true true = true := by constructor <;> rfl
+theorem family_third_party_no_proof_rejecting_assignment :
+    family_third_party_no_proof false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Subdivision applies to Part VII proceedings in which the child’s best interests are paramount.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CB Proceedings to which Subdivision applies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb. -/
+def family_subdivision_part (proceedingsUnderPart bestInterestsParamount : Bool) : Bool :=
+  (proceedingsUnderPart && bestInterestsParamount)
+theorem family_subdivision_part_satisfying_assignment :
+    family_subdivision_part true true = true := rfl
+theorem family_subdivision_part_depends_on_proceedingsUnderPart :
+    (family_subdivision_part false true = false) ∧
+      family_subdivision_part true true = true := by constructor <;> rfl
+theorem family_subdivision_part_depends_on_bestInterestsParamount :
+    (family_subdivision_part true false = false) ∧
+      family_subdivision_part true true = true := by constructor <;> rfl
+theorem family_subdivision_part_rejecting_assignment :
+    family_subdivision_part false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Subdivision also applies to child-related proceedings under the provisions listed in subsection (2).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CB Proceedings to which Subdivision applies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5dfa15311a0525608447b3d1e8824e31cfd3660522107eae64e1fc4e0c0bb1bb. -/
+def family_subdivision_specified (proceedingsInRelationToChild specifiedProvisionApplies : Bool) : Bool :=
+  (proceedingsInRelationToChild && specifiedProvisionApplies)
+theorem family_subdivision_specified_satisfying_assignment :
+    family_subdivision_specified true true = true := rfl
+theorem family_subdivision_specified_depends_on_proceedingsInRelationToChild :
+    (family_subdivision_specified false true = false) ∧
+      family_subdivision_specified true true = true := by constructor <;> rfl
+theorem family_subdivision_specified_depends_on_specifiedProvisionApplies :
+    (family_subdivision_specified true false = false) ∧
+      family_subdivision_specified true true = true := by constructor <;> rfl
+theorem family_subdivision_specified_rejecting_assignment :
+    family_subdivision_specified false false = false := rfl
+
+/- Reviewed on 2026-12-17. Nothing in Part VII permits requiring a child to express views on any matter.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CE Children not required to express views.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: a20d5fdb910e71faadda24e1b7949fa6325b7b206e90dc92d2a222bf274b351e. -/
+def family_no_compelled_views (underThisPart : Bool) : Bool :=
+  underThisPart
+theorem family_no_compelled_views_satisfying_assignment :
+    family_no_compelled_views true = true := rfl
+theorem family_no_compelled_views_depends_on_underThisPart :
+    (family_no_compelled_views false = false) ∧
+      family_no_compelled_views true = true := by constructor <;> rfl
+theorem family_no_compelled_views_rejecting_assignment :
+    family_no_compelled_views false = false := rfl
+
+/- Reviewed on 2026-12-17. A party aware of an applicable family violence order must inform the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13. -/
+def family_notify_required (party aware orderAppliesToChildOrFamily : Bool) : Bool :=
+  (party && aware && orderAppliesToChildOrFamily)
+theorem family_notify_required_satisfying_assignment :
+    family_notify_required true true true = true := rfl
+theorem family_notify_required_depends_on_party :
+    (family_notify_required false true true = false) ∧
+      family_notify_required true true true = true := by constructor <;> rfl
+theorem family_notify_required_depends_on_aware :
+    (family_notify_required true false true = false) ∧
+      family_notify_required true true true = true := by constructor <;> rfl
+theorem family_notify_required_depends_on_orderAppliesToChildOrFamily :
+    (family_notify_required true true false = false) ∧
+      family_notify_required true true true = true := by constructor <;> rfl
+theorem family_notify_required_rejecting_assignment :
+    family_notify_required false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-party aware of such an order may inform the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13. -/
+def family_notify_permitted (party aware orderAppliesToChildOrFamily : Bool) : Bool :=
+  ((!party) && aware && orderAppliesToChildOrFamily)
+theorem family_notify_permitted_satisfying_assignment :
+    family_notify_permitted false true true = true := rfl
+theorem family_notify_permitted_depends_on_party :
+    (family_notify_permitted false true true = true) ∧
+      family_notify_permitted true true true = false := by constructor <;> rfl
+theorem family_notify_permitted_depends_on_aware :
+    (family_notify_permitted false false true = false) ∧
+      family_notify_permitted false true true = true := by constructor <;> rfl
+theorem family_notify_permitted_depends_on_orderAppliesToChildOrFamily :
+    (family_notify_permitted false true false = false) ∧
+      family_notify_permitted false true true = true := by constructor <;> rfl
+theorem family_notify_permitted_rejecting_assignment :
+    family_notify_permitted false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to inform does not affect the validity of an order made by the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CF Informing court of relevant family violence orders / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 86b700a52e7340623ce43958aa2786a1529123065fd20199fe56210757e57b13. -/
+def family_notify_validity (failureToInform : Bool) : Bool :=
+  failureToInform
+theorem family_notify_validity_satisfying_assignment :
+    family_notify_validity true = true := rfl
+theorem family_notify_validity_depends_on_failureToInform :
+    (family_notify_validity false = false) ∧
+      family_notify_validity true = true := by constructor <;> rfl
+theorem family_notify_validity_rejecting_assignment :
+    family_notify_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. Where the qualified safety objective is possible consistently with paramount best interests, the order must be consistent with applicable family violence orders and avoid unacceptable risk. The screen tests the two outcomes together.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CG Court to consider risk of family violence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c97b09c150f6d1a89d3ce593c071bdf8028f85a41341d35282a75c5587e6005c. -/
+def family_order_safety_compliance (consistentWithBestInterests possible orderConsistent noUnacceptableRisk : Bool) : Bool :=
+  ((!(consistentWithBestInterests && possible)) || (orderConsistent && noUnacceptableRisk))
+theorem family_order_safety_compliance_satisfying_assignment :
+    family_order_safety_compliance false false false false = true := rfl
+theorem family_order_safety_compliance_depends_on_consistentWithBestInterests :
+    (family_order_safety_compliance false true false false = true) ∧
+      family_order_safety_compliance true true false false = false := by constructor <;> rfl
+theorem family_order_safety_compliance_depends_on_possible :
+    (family_order_safety_compliance true false false false = true) ∧
+      family_order_safety_compliance true true false false = false := by constructor <;> rfl
+theorem family_order_safety_compliance_depends_on_orderConsistent :
+    (family_order_safety_compliance true true false true = false) ∧
+      family_order_safety_compliance true true true true = true := by constructor <;> rfl
+theorem family_order_safety_compliance_depends_on_noUnacceptableRisk :
+    (family_order_safety_compliance true true true false = false) ∧
+      family_order_safety_compliance true true true true = true := by constructor <;> rfl
+theorem family_order_safety_compliance_rejecting_assignment :
+    family_order_safety_compliance true true false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -39,5 +585,365 @@ theorem family_law_act_1975_s60i_fdr_filing_bar_input_assignments_are_distinct :
 theorem family_law_act_1975_s60i_fdr_filing_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem family_law_act_1975_s60i_fdr_filing_bar_truth_table_true_count : booleanTrueCount family_law_act_1975_s60i_fdr_filing_bar_truth_table = 1 := by decide
 theorem family_law_act_1975_s60i_fdr_filing_bar_truth_table_false_count : booleanFalseCount family_law_act_1975_s60i_fdr_filing_bar_truth_table = 15 := by decide
+
+def family_parenting_best_interests_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decidingParentingOrder] =>
+        family_parenting_best_interests decidingParentingOrder
+    | _ => false)
+theorem family_parenting_best_interests_truth_table_row_count : family_parenting_best_interests_truth_table.length = 2 := by simp [family_parenting_best_interests_truth_table, booleanAssignments_length]
+theorem family_parenting_best_interests_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_parenting_best_interests_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_parenting_best_interests_truth_table_true_count : booleanTrueCount family_parenting_best_interests_truth_table = 1 := by decide
+theorem family_parenting_best_interests_truth_table_false_count : booleanFalseCount family_parenting_best_interests_truth_table = 1 := by decide
+
+def family_general_mandatory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determiningBestInterests, consentOrder] =>
+        family_general_mandatory determiningBestInterests consentOrder
+    | _ => false)
+theorem family_general_mandatory_truth_table_row_count : family_general_mandatory_truth_table.length = 4 := by simp [family_general_mandatory_truth_table, booleanAssignments_length]
+theorem family_general_mandatory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_general_mandatory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_general_mandatory_truth_table_true_count : booleanTrueCount family_general_mandatory_truth_table = 1 := by decide
+theorem family_general_mandatory_truth_table_false_count : booleanFalseCount family_general_mandatory_truth_table = 3 := by decide
+
+def family_cultural_mandatory_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [determiningBestInterests, aboriginalOrTorresStraitIslander, consentOrder] =>
+        family_cultural_mandatory determiningBestInterests aboriginalOrTorresStraitIslander consentOrder
+    | _ => false)
+theorem family_cultural_mandatory_truth_table_row_count : family_cultural_mandatory_truth_table.length = 8 := by simp [family_cultural_mandatory_truth_table, booleanAssignments_length]
+theorem family_cultural_mandatory_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_cultural_mandatory_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_cultural_mandatory_truth_table_true_count : booleanTrueCount family_cultural_mandatory_truth_table = 1 := by decide
+theorem family_cultural_mandatory_truth_table_false_count : booleanFalseCount family_cultural_mandatory_truth_table = 7 := by decide
+
+def family_consent_discretion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consideringOrder, allPartiesConsent] =>
+        family_consent_discretion consideringOrder allPartiesConsent
+    | _ => false)
+theorem family_consent_discretion_truth_table_row_count : family_consent_discretion_truth_table.length = 4 := by simp [family_consent_discretion_truth_table, booleanAssignments_length]
+theorem family_consent_discretion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_consent_discretion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_consent_discretion_truth_table_true_count : booleanTrueCount family_consent_discretion_truth_table = 1 := by decide
+theorem family_consent_discretion_truth_table_false_count : booleanFalseCount family_consent_discretion_truth_table = 3 := by decide
+
+def family_safety_history_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consideringSafety] =>
+        family_safety_history consideringSafety
+    | _ => false)
+theorem family_safety_history_truth_table_row_count : family_safety_history_truth_table.length = 2 := by simp [family_safety_history_truth_table, booleanAssignments_length]
+theorem family_safety_history_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_safety_history_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_safety_history_truth_table_true_count : booleanTrueCount family_safety_history_truth_table = 1 := by decide
+theorem family_safety_history_truth_table_false_count : booleanFalseCount family_safety_history_truth_table = 1 := by decide
+
+def family_safety_history_detail_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consideringSafety] =>
+        family_safety_history_detail consideringSafety
+    | _ => false)
+theorem family_safety_history_detail_truth_table_row_count : family_safety_history_detail_truth_table.length = 2 := by simp [family_safety_history_detail_truth_table, booleanAssignments_length]
+theorem family_safety_history_detail_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_safety_history_detail_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_safety_history_detail_truth_table_true_count : booleanTrueCount family_safety_history_detail_truth_table = 1 := by decide
+theorem family_safety_history_detail_truth_table_false_count : booleanFalseCount family_safety_history_detail_truth_table = 1 := by decide
+
+def family_relationship_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relationshipBenefit, safeToDoSo] =>
+        family_relationship_benefit relationshipBenefit safeToDoSo
+    | _ => false)
+theorem family_relationship_benefit_truth_table_row_count : family_relationship_benefit_truth_table.length = 4 := by simp [family_relationship_benefit_truth_table, booleanAssignments_length]
+theorem family_relationship_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_relationship_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_relationship_benefit_truth_table_true_count : booleanTrueCount family_relationship_benefit_truth_table = 1 := by decide
+theorem family_relationship_benefit_truth_table_false_count : booleanFalseCount family_relationship_benefit_truth_table = 3 := by decide
+
+def family_cultural_right_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [aboriginalOrTorresStraitIslander, determiningBestInterests] =>
+        family_cultural_right aboriginalOrTorresStraitIslander determiningBestInterests
+    | _ => false)
+theorem family_cultural_right_truth_table_row_count : family_cultural_right_truth_table.length = 4 := by simp [family_cultural_right_truth_table, booleanAssignments_length]
+theorem family_cultural_right_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_cultural_right_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_cultural_right_truth_table_true_count : booleanTrueCount family_cultural_right_truth_table = 1 := by decide
+theorem family_cultural_right_truth_table_false_count : booleanFalseCount family_cultural_right_truth_table = 3 := by decide
+
+def family_child_views_report_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reportUnder62G] =>
+        family_child_views_report reportUnder62G
+    | _ => false)
+theorem family_child_views_report_truth_table_row_count : family_child_views_report_truth_table.length = 2 := by simp [family_child_views_report_truth_table, booleanAssignments_length]
+theorem family_child_views_report_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_child_views_report_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_child_views_report_truth_table_true_count : booleanTrueCount family_child_views_report_truth_table = 1 := by decide
+theorem family_child_views_report_truth_table_false_count : booleanFalseCount family_child_views_report_truth_table = 1 := by decide
+
+def family_child_views_lawyer_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [orderUnder68L] =>
+        family_child_views_lawyer orderUnder68L
+    | _ => false)
+theorem family_child_views_lawyer_truth_table_row_count : family_child_views_lawyer_truth_table.length = 2 := by simp [family_child_views_lawyer_truth_table, booleanAssignments_length]
+theorem family_child_views_lawyer_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_child_views_lawyer_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_child_views_lawyer_truth_table_true_count : booleanTrueCount family_child_views_lawyer_truth_table = 1 := by decide
+theorem family_child_views_lawyer_truth_table_false_count : booleanFalseCount family_child_views_lawyer_truth_table = 1 := by decide
+
+def family_child_views_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherMeansAppropriate, rulesPermit] =>
+        family_child_views_other otherMeansAppropriate rulesPermit
+    | _ => false)
+theorem family_child_views_other_truth_table_row_count : family_child_views_other_truth_table.length = 4 := by simp [family_child_views_other_truth_table, booleanAssignments_length]
+theorem family_child_views_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_child_views_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_child_views_other_truth_table_true_count : booleanTrueCount family_child_views_other_truth_table = 1 := by decide
+theorem family_child_views_other_truth_table_false_count : booleanFalseCount family_child_views_other_truth_table = 3 := by decide
+
+def family_order_safety_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consistentWithBestInterests, possible] =>
+        family_order_safety consistentWithBestInterests possible
+    | _ => false)
+theorem family_order_safety_truth_table_row_count : family_order_safety_truth_table.length = 4 := by simp [family_order_safety_truth_table, booleanAssignments_length]
+theorem family_order_safety_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_order_safety_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_order_safety_truth_table_true_count : booleanTrueCount family_order_safety_truth_table = 1 := by decide
+theorem family_order_safety_truth_table_false_count : booleanFalseCount family_order_safety_truth_table = 3 := by decide
+
+def family_order_safeguards_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consideredNecessaryForSafety] =>
+        family_order_safeguards consideredNecessaryForSafety
+    | _ => false)
+theorem family_order_safeguards_truth_table_row_count : family_order_safeguards_truth_table.length = 2 := by simp [family_order_safeguards_truth_table, booleanAssignments_length]
+theorem family_order_safeguards_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_order_safeguards_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_order_safeguards_truth_table_true_count : booleanTrueCount family_order_safeguards_truth_table = 1 := by decide
+theorem family_order_safeguards_truth_table_false_count : booleanFalseCount family_order_safeguards_truth_table = 1 := by decide
+
+def family_adviser_obligation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [isAdviser, givesRelevantAdviceOrAssistance] =>
+        family_adviser_obligation isAdviser givesRelevantAdviceOrAssistance
+    | _ => false)
+theorem family_adviser_obligation_truth_table_row_count : family_adviser_obligation_truth_table.length = 4 := by simp [family_adviser_obligation_truth_table, booleanAssignments_length]
+theorem family_adviser_obligation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_adviser_obligation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_adviser_obligation_truth_table_true_count : booleanTrueCount family_adviser_obligation_truth_table = 1 := by decide
+theorem family_adviser_obligation_truth_table_false_count : booleanFalseCount family_adviser_obligation_truth_table = 3 := by decide
+
+def family_adviser_definition_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [legalPractitioner, familyCounsellor, disputeResolutionPractitioner, familyConsultant, ccsPractitioner] =>
+        family_adviser_definition legalPractitioner familyCounsellor disputeResolutionPractitioner familyConsultant ccsPractitioner
+    | _ => false)
+theorem family_adviser_definition_truth_table_row_count : family_adviser_definition_truth_table.length = 32 := by simp [family_adviser_definition_truth_table, booleanAssignments_length]
+theorem family_adviser_definition_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_adviser_definition_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_adviser_definition_truth_table_true_count : booleanTrueCount family_adviser_definition_truth_table = 31 := by decide
+theorem family_adviser_definition_truth_table_false_count : booleanFalseCount family_adviser_definition_truth_table = 1 := by decide
+
+def family_parent_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parent, childUnder18] =>
+        family_parent_default parent childUnder18
+    | _ => false)
+theorem family_parent_default_truth_table_row_count : family_parent_default_truth_table.length = 4 := by simp [family_parent_default_truth_table, booleanAssignments_length]
+theorem family_parent_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_default_truth_table_true_count : booleanTrueCount family_parent_default_truth_table = 1 := by decide
+theorem family_parent_default_truth_table_false_count : booleanFalseCount family_parent_default_truth_table = 3 := by decide
+
+def family_parent_order_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentDefault, orderDisplacesResponsibility] =>
+        family_parent_order_limit parentDefault orderDisplacesResponsibility
+    | _ => false)
+theorem family_parent_order_limit_truth_table_row_count : family_parent_order_limit_truth_table.length = 4 := by simp [family_parent_order_limit_truth_table, booleanAssignments_length]
+theorem family_parent_order_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_order_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_order_limit_truth_table_true_count : booleanTrueCount family_parent_order_limit_truth_table = 1 := by decide
+theorem family_parent_order_limit_truth_table_false_count : booleanFalseCount family_parent_order_limit_truth_table = 3 := by decide
+
+def family_parent_relationship_change_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentDefault, relationshipChanged] =>
+        family_parent_relationship_change parentDefault relationshipChanged
+    | _ => false)
+theorem family_parent_relationship_change_truth_table_row_count : family_parent_relationship_change_truth_table.length = 4 := by simp [family_parent_relationship_change_truth_table, booleanAssignments_length]
+theorem family_parent_relationship_change_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_parent_relationship_change_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_parent_relationship_change_truth_table_true_count : booleanTrueCount family_parent_relationship_change_truth_table = 1 := by decide
+theorem family_parent_relationship_change_truth_table_false_count : booleanFalseCount family_parent_relationship_change_truth_table = 3 := by decide
+
+def family_order_confers_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentingOrder, confersAuthority] =>
+        family_order_confers parentingOrder confersAuthority
+    | _ => false)
+theorem family_order_confers_truth_table_row_count : family_order_confers_truth_table.length = 4 := by simp [family_order_confers_truth_table, booleanAssignments_length]
+theorem family_order_confers_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_order_confers_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_order_confers_truth_table_true_count : booleanTrueCount family_order_confers_truth_table = 1 := by decide
+theorem family_order_confers_truth_table_false_count : booleanFalseCount family_order_confers_truth_table = 3 := by decide
+
+def family_order_diminishes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parentingOrder, expresslyProvided, necessaryToGiveEffect] =>
+        family_order_diminishes parentingOrder expresslyProvided necessaryToGiveEffect
+    | _ => false)
+theorem family_order_diminishes_truth_table_row_count : family_order_diminishes_truth_table.length = 8 := by simp [family_order_diminishes_truth_table, booleanAssignments_length]
+theorem family_order_diminishes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_order_diminishes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_order_diminishes_truth_table_true_count : booleanTrueCount family_order_diminishes_truth_table = 3 := by decide
+theorem family_order_diminishes_truth_table_false_count : booleanFalseCount family_order_diminishes_truth_table = 5 := by decide
+
+def family_order_decision_allocation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentingOrder, majorLongTermIssue] =>
+        family_order_decision_allocation parentingOrder majorLongTermIssue
+    | _ => false)
+theorem family_order_decision_allocation_truth_table_row_count : family_order_decision_allocation_truth_table.length = 4 := by simp [family_order_decision_allocation_truth_table, booleanAssignments_length]
+theorem family_order_decision_allocation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_order_decision_allocation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_order_decision_allocation_truth_table_true_count : booleanTrueCount family_order_decision_allocation_truth_table = 1 := by decide
+theorem family_order_decision_allocation_truth_table_false_count : booleanFalseCount family_order_decision_allocation_truth_table = 3 := by decide
+
+def family_joint_consult_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [jointOrder, issueCovered, orderOtherwiseSpecifies] =>
+        family_joint_consult jointOrder issueCovered orderOtherwiseSpecifies
+    | _ => false)
+theorem family_joint_consult_truth_table_row_count : family_joint_consult_truth_table.length = 8 := by simp [family_joint_consult_truth_table, booleanAssignments_length]
+theorem family_joint_consult_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_joint_consult_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_joint_consult_truth_table_true_count : booleanTrueCount family_joint_consult_truth_table = 1 := by decide
+theorem family_joint_consult_truth_table_false_count : booleanFalseCount family_joint_consult_truth_table = 7 := by decide
+
+def family_third_party_no_proof_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherPerson, communicatedDecision] =>
+        family_third_party_no_proof otherPerson communicatedDecision
+    | _ => false)
+theorem family_third_party_no_proof_truth_table_row_count : family_third_party_no_proof_truth_table.length = 4 := by simp [family_third_party_no_proof_truth_table, booleanAssignments_length]
+theorem family_third_party_no_proof_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_third_party_no_proof_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_third_party_no_proof_truth_table_true_count : booleanTrueCount family_third_party_no_proof_truth_table = 1 := by decide
+theorem family_third_party_no_proof_truth_table_false_count : booleanFalseCount family_third_party_no_proof_truth_table = 3 := by decide
+
+def family_subdivision_part_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsUnderPart, bestInterestsParamount] =>
+        family_subdivision_part proceedingsUnderPart bestInterestsParamount
+    | _ => false)
+theorem family_subdivision_part_truth_table_row_count : family_subdivision_part_truth_table.length = 4 := by simp [family_subdivision_part_truth_table, booleanAssignments_length]
+theorem family_subdivision_part_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_subdivision_part_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_subdivision_part_truth_table_true_count : booleanTrueCount family_subdivision_part_truth_table = 1 := by decide
+theorem family_subdivision_part_truth_table_false_count : booleanFalseCount family_subdivision_part_truth_table = 3 := by decide
+
+def family_subdivision_specified_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsInRelationToChild, specifiedProvisionApplies] =>
+        family_subdivision_specified proceedingsInRelationToChild specifiedProvisionApplies
+    | _ => false)
+theorem family_subdivision_specified_truth_table_row_count : family_subdivision_specified_truth_table.length = 4 := by simp [family_subdivision_specified_truth_table, booleanAssignments_length]
+theorem family_subdivision_specified_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_subdivision_specified_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_subdivision_specified_truth_table_true_count : booleanTrueCount family_subdivision_specified_truth_table = 1 := by decide
+theorem family_subdivision_specified_truth_table_false_count : booleanFalseCount family_subdivision_specified_truth_table = 3 := by decide
+
+def family_no_compelled_views_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [underThisPart] =>
+        family_no_compelled_views underThisPart
+    | _ => false)
+theorem family_no_compelled_views_truth_table_row_count : family_no_compelled_views_truth_table.length = 2 := by simp [family_no_compelled_views_truth_table, booleanAssignments_length]
+theorem family_no_compelled_views_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_no_compelled_views_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_no_compelled_views_truth_table_true_count : booleanTrueCount family_no_compelled_views_truth_table = 1 := by decide
+theorem family_no_compelled_views_truth_table_false_count : booleanFalseCount family_no_compelled_views_truth_table = 1 := by decide
+
+def family_notify_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [party, aware, orderAppliesToChildOrFamily] =>
+        family_notify_required party aware orderAppliesToChildOrFamily
+    | _ => false)
+theorem family_notify_required_truth_table_row_count : family_notify_required_truth_table.length = 8 := by simp [family_notify_required_truth_table, booleanAssignments_length]
+theorem family_notify_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_notify_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_notify_required_truth_table_true_count : booleanTrueCount family_notify_required_truth_table = 1 := by decide
+theorem family_notify_required_truth_table_false_count : booleanFalseCount family_notify_required_truth_table = 7 := by decide
+
+def family_notify_permitted_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [party, aware, orderAppliesToChildOrFamily] =>
+        family_notify_permitted party aware orderAppliesToChildOrFamily
+    | _ => false)
+theorem family_notify_permitted_truth_table_row_count : family_notify_permitted_truth_table.length = 8 := by simp [family_notify_permitted_truth_table, booleanAssignments_length]
+theorem family_notify_permitted_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_notify_permitted_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_notify_permitted_truth_table_true_count : booleanTrueCount family_notify_permitted_truth_table = 1 := by decide
+theorem family_notify_permitted_truth_table_false_count : booleanFalseCount family_notify_permitted_truth_table = 7 := by decide
+
+def family_notify_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureToInform] =>
+        family_notify_validity failureToInform
+    | _ => false)
+theorem family_notify_validity_truth_table_row_count : family_notify_validity_truth_table.length = 2 := by simp [family_notify_validity_truth_table, booleanAssignments_length]
+theorem family_notify_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_notify_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_notify_validity_truth_table_true_count : booleanTrueCount family_notify_validity_truth_table = 1 := by decide
+theorem family_notify_validity_truth_table_false_count : booleanFalseCount family_notify_validity_truth_table = 1 := by decide
+
+def family_order_safety_compliance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [consistentWithBestInterests, possible, orderConsistent, noUnacceptableRisk] =>
+        family_order_safety_compliance consistentWithBestInterests possible orderConsistent noUnacceptableRisk
+    | _ => false)
+theorem family_order_safety_compliance_truth_table_row_count : family_order_safety_compliance_truth_table.length = 16 := by simp [family_order_safety_compliance_truth_table, booleanAssignments_length]
+theorem family_order_safety_compliance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_order_safety_compliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_order_safety_compliance_truth_table_true_count : booleanTrueCount family_order_safety_compliance_truth_table = 13 := by decide
+theorem family_order_safety_compliance_truth_table_false_count : booleanFalseCount family_order_safety_compliance_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

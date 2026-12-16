@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [parenting increment](FAMILY_PARENTING.md) adds 30 rules across eleven Family Law Act headings. The ledger has 2,382 rules and the pinned-source audit matches 615 headings, with 20,986 unmatched. The [review worklist](REVIEW_WORKLIST.md) plans bounded source-linked batches.
+
 The [corporate care increment](CORPORATIONS_CARE.md) adds 17 rules across sections 180, 185, 189 and 190. The ledger has 2,352 rules and the pinned-source audit matches 604 headings, with 20,997 unmatched.
 
 The [group rollover increment](GROUP_ROLLOVER_CGT.md) adds 11 rules across sections 104-175, 104-180 and 104-182. The ledger has 2,335 rules and the pinned-source audit matches 600 headings, with 21,001 unmatched.

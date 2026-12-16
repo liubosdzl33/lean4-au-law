@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the corporate care review
+**Prepared:** 17 December 2026, after the parenting review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Parenting considerations and responsibility
+
+The [parenting model](../docs/FAMILY_PARENTING.md) checks consent discretion,
+paramount best interests, safety objectives, notification duties and the
+extent of parental responsibility. Eleven additional scenarios pass. The
+[local comparisons](family_parenting_bindings.json) differ for general
+considerations, the parental default and diminution under the stated bindings.
+The safety checks depend on external assessments of feasibility and risk.
 
 ## Corporate care and delegation
 
@@ -84,7 +93,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate fifty-eight
+The [automated interaction checks](rule_conflict_checks.json) enumerate sixty-nine
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

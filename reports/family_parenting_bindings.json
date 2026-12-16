@@ -1,0 +1,180 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_parenting/paramount.json",
+      "candidate_sha256": "d9b2a1568fba99d523ba42b4b8508605248e197405e1a4bb2e31a30ba0bd4c1c",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:71dc16997a4ae447fc5c8f82a0880b8e2e9e3d2470240b966e01bc2bad1ec51b",
+      "reviewed_rule": "family_parenting_best_interests",
+      "reviewed_formula_sha256": "b517a8f3c21fa14342e27b40cc65f3d062e5e510c057a1226c9fbcdaba5d604c",
+      "assumptions": "The decision concerns a particular parenting order and the child’s best interests.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/general.json",
+      "candidate_sha256": "4207556b66f94f772ee3034e6a830171b63460dc9e4cb3df0e8fdbd1a382b279",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "reviewed_rule": "family_general_mandatory",
+      "reviewed_formula_sha256": "b197513c9bb32018dda06cd5c2371c94dcefd174842dd4215bfd2743e65d8b9f",
+      "assumptions": "The general list applies in a non-consent proceeding within the subdivision. Indigenous status is independent of the general-list obligation.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "required": true,
+            "indigenous": false
+          },
+          "candidate_inputs": {
+            "matters_set_out_in_subsection_2": true,
+            "child_is_aboriginal_or_torres_strait_islander": false
+          },
+          "reviewed_inputs": {
+            "determiningBestInterests": true,
+            "consentOrder": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/consent.json",
+      "candidate_sha256": "32190ed3d79e9d1156835af89dcd6868f5f77ba116ef744018df5a1d71be23a5",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:3ec3808f51de85cb4b04fe10cbfb342d38cd83ef7a04f5a5b19778456cd84061",
+      "reviewed_rule": "family_consent_discretion",
+      "reviewed_formula_sha256": "56527a94d571036fc32981770ad7bd02392a98e39ea07870a4f1f6d9604feb6b",
+      "assumptions": "Consent means consent of all parties to the order under consideration.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/safety.json",
+      "candidate_sha256": "bc3f7078a9900775480695ce99efe5dd2588fad4f7d78740cf2fa8700ed52db8",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+      "reviewed_rule": "family_order_safety_compliance",
+      "reviewed_formula_sha256": "e83cd1a4d2aea33a28ddf4ecc0f257f414a24d0d880f36e817a5e1283a264eb7",
+      "assumptions": "Assume the objectives can be achieved consistently with paramount best interests and the court is considering the order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/parent.json",
+      "candidate_sha256": "9f74d0d9b7f86702c2b02f666fb67f3fc15e79e063f956e06b3b0a3ae5885ecc",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+      "reviewed_rule": "family_parent_order_limit",
+      "reviewed_formula_sha256": "429b375282410841585410f90d30ab79bd8f48f70d1f0d3c585b8ca16d6a962b",
+      "assumptions": "Assume a parent of a child under 18. Displacement implies an order in force, but an order can exist without displacing the relevant responsibility.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exists": true,
+            "displaces": false
+          },
+          "candidate_inputs": {
+            "court_order_exists": true
+          },
+          "reviewed_inputs": {
+            "parentDefault": true,
+            "orderDisplacesResponsibility": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/diminish.json",
+      "candidate_sha256": "f4a0e30574bb2b899e960ef0a0d6d2956e67d4a390cd84c459feb23b4512f3f0",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:0d809c1a205ce20885af78ae2a4b2b82e667c759d80c9356135a2b282cb835ca",
+      "reviewed_rule": "family_order_diminishes",
+      "reviewed_formula_sha256": "8c49c65a33914580ad1918bd849ca73e146ca87ddc7e54f3741f620690bb7784",
+      "assumptions": "Assume a parenting order and assess the relevant extent of responsibility. The statutory alternatives can each suffice.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "express": false,
+            "necessary": true
+          },
+          "candidate_inputs": {
+            "order_expressly_provides": false,
+            "necessary_to_give_effect": true
+          },
+          "reviewed_inputs": {
+            "parentingOrder": true,
+            "expresslyProvided": false,
+            "necessaryToGiveEffect": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "express": true,
+            "necessary": false
+          },
+          "candidate_inputs": {
+            "order_expressly_provides": true,
+            "necessary_to_give_effect": false
+          },
+          "reviewed_inputs": {
+            "parentingOrder": true,
+            "expresslyProvided": true,
+            "necessaryToGiveEffect": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_parenting/joint.json",
+      "candidate_sha256": "7995cc3f4af49723bbdf5d1c27e812622e5f30d4a77a6cab431086ea10878e07",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+      "reviewed_rule": "family_joint_consult",
+      "reviewed_formula_sha256": "60d8879f6378742d0c76ccc28848804c7c7a540f48b748cd52abdccc59e873e3",
+      "assumptions": "The issue is covered by the joint order and otherwise refers to the relevant consultation requirement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "7c7f64e536dfa50d649dc8b5e3a20ec8e567fec74320f5250ede498eaf26feeb"
+}

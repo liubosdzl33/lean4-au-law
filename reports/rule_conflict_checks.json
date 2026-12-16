@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b8574391d19e29f8d940d19bc1284aefce5e7e37391162d736e604708b71263b",
+  "scenarios_sha256": "e06b4ab0f9643e129a1555cdb1d80f5bfbe79671f9a2e70c3794f8b1153d5454",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -2036,6 +2036,320 @@
           "source_key": "corporations-act-2001",
           "provision": "190",
           "sha256": "a6b52e1fdb86999913fb97975c7410da67c1eb2858b4832104f9df5ea19b2570"
+        }
+      ]
+    },
+    {
+      "id": "family-consent-general",
+      "interpretation": "Consent removes the subsection 60CC(1) mandatory list under subsection (4).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_general_mandatory",
+          "source_key": "family-law-act-1975",
+          "provision": "60CC",
+          "sha256": "98f30b1d709b171ca6af3a89f4261866a43bb662e91cbb3a932e7cf18d7fb450"
+        }
+      ]
+    },
+    {
+      "id": "family-consent-cultural",
+      "interpretation": "The additional cultural list is also discretionary for an all-party consent order.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_cultural_mandatory",
+          "source_key": "family-law-act-1975",
+          "provision": "60CC",
+          "sha256": "1f9e0d6ed86ac279c54fbd76012369514e077a1c4ea32d300c96c3f91c9802dc"
+        }
+      ]
+    },
+    {
+      "id": "family-consent-paramount",
+      "interpretation": "The consent discretion does not displace the paramount consideration in section 60CA.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "decidingParentingOrder": true,
+          "consideringOrder": true,
+          "allPartiesConsent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_consent_discretion",
+          "source_key": "family-law-act-1975",
+          "provision": "60CC",
+          "sha256": "c89b3e7abd266f0d853633731ccc384633276ecc31740df76c86eb222b671f7e"
+        },
+        {
+          "id": "family_parenting_best_interests",
+          "source_key": "family-law-act-1975",
+          "provision": "60CA",
+          "sha256": "99b0927e8082775192cfa261954731223ae8469711d6cece6b7a5c174303de49"
+        }
+      ]
+    },
+    {
+      "id": "family-unsafe-relationship",
+      "interpretation": "The relationship benefit consideration is qualified by safety.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_relationship_benefit",
+          "source_key": "family-law-act-1975",
+          "provision": "60CC",
+          "sha256": "3673b47fb97dbb458fdf6851d41882b717a495cdcfca4ec5d53b94e1153c4d23"
+        }
+      ]
+    },
+    {
+      "id": "family-parent-displaced",
+      "interpretation": "The default does not operate to the extent displaced by a court order in force.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_parent_default",
+          "source_key": "family-law-act-1975",
+          "provision": "61C",
+          "sha256": "af47383faa9a9d86f801b1a9a243fd5cd01a66583662fbd0147158f6438ad252"
+        },
+        {
+          "id": "family_parent_order_limit",
+          "source_key": "family-law-act-1975",
+          "provision": "61C",
+          "sha256": "3030b1751a4f1027cdda2ae7d273b358b60eca595e04e219f00a5926eca886d8"
+        }
+      ]
+    },
+    {
+      "id": "family-joint-otherwise",
+      "interpretation": "The joint decision default applies only to the extent the order does not otherwise specify.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_joint_consult",
+          "source_key": "family-law-act-1975",
+          "provision": "61DAA",
+          "sha256": "af921cb7e56a3d301198ed8939ea2a5a90bd39935627d3c531705a5bbb0467ad"
+        }
+      ]
+    },
+    {
+      "id": "family-order-diminution-no-basis",
+      "interpretation": "Diminution requires express provision or necessity to give effect to the parenting order.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_order_diminishes",
+          "source_key": "family-law-act-1975",
+          "provision": "61D",
+          "sha256": "86490511e288fef7ea113916a776f3aba738a0b53e25254ad129a9b37b1d55aa"
+        }
+      ]
+    },
+    {
+      "id": "family-scope-specified",
+      "interpretation": "Specified child-related proceedings may be within the subdivision independently of subsection 60CB(1).",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "proceedingsUnderPart": false,
+          "bestInterestsParamount": false,
+          "proceedingsInRelationToChild": true,
+          "specifiedProvisionApplies": true
+        },
+        {
+          "proceedingsUnderPart": false,
+          "bestInterestsParamount": true,
+          "proceedingsInRelationToChild": true,
+          "specifiedProvisionApplies": true
+        },
+        {
+          "proceedingsUnderPart": true,
+          "bestInterestsParamount": false,
+          "proceedingsInRelationToChild": true,
+          "specifiedProvisionApplies": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_subdivision_part",
+          "source_key": "family-law-act-1975",
+          "provision": "60CB",
+          "sha256": "8e5e143bdac67f81f0fb5ceedf77ef3ca1db91cf798b329a280370cf40f5a621"
+        },
+        {
+          "id": "family_subdivision_specified",
+          "source_key": "family-law-act-1975",
+          "provision": "60CB",
+          "sha256": "285212c0fadcbbf5ffa25ffa1173bca2b1a94f0ab9fa82b1cc2110e0affb6d17"
+        }
+      ]
+    },
+    {
+      "id": "family-notification-duties",
+      "interpretation": "The party duty and non-party permission have distinct scopes.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_notify_permitted",
+          "source_key": "family-law-act-1975",
+          "provision": "60CF",
+          "sha256": "04a2dabb715efac0a8959be7fb60ef889d41175b72ceca1d7fcbff036504f23e"
+        },
+        {
+          "id": "family_notify_required",
+          "source_key": "family-law-act-1975",
+          "provision": "60CF",
+          "sha256": "caeec2659898758ae353a8d0497acb16da2c168eabdc3ef684d6791174166dc9"
+        }
+      ]
+    },
+    {
+      "id": "family-safety-compliance-risk",
+      "interpretation": "Where the qualified objective is not possible, the compliance screen does not require the outcome. Feasibility is an external legal assessment.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 14,
+      "barred": 8,
+      "overlap": 6,
+      "witnesses": [
+        {
+          "consistentWithBestInterests": false,
+          "possible": false,
+          "orderConsistent": false,
+          "noUnacceptableRisk": false
+        },
+        {
+          "consistentWithBestInterests": false,
+          "possible": false,
+          "orderConsistent": true,
+          "noUnacceptableRisk": false
+        },
+        {
+          "consistentWithBestInterests": false,
+          "possible": true,
+          "orderConsistent": false,
+          "noUnacceptableRisk": false
+        },
+        {
+          "consistentWithBestInterests": false,
+          "possible": true,
+          "orderConsistent": true,
+          "noUnacceptableRisk": false
+        },
+        {
+          "consistentWithBestInterests": true,
+          "possible": false,
+          "orderConsistent": false,
+          "noUnacceptableRisk": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_order_safety_compliance",
+          "source_key": "family-law-act-1975",
+          "provision": "60CG",
+          "sha256": "47d1a5eed2a4742b5efa87fe2377f0ffda6d0125c6997b0949c1259a79e2b70d"
+        }
+      ]
+    },
+    {
+      "id": "family-safety-required-risk",
+      "interpretation": "The qualified safety objective can apply while the order fails its modeled requirements.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 3,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "consistentWithBestInterests": true,
+          "possible": true,
+          "orderConsistent": false,
+          "noUnacceptableRisk": false
+        },
+        {
+          "consistentWithBestInterests": true,
+          "possible": true,
+          "orderConsistent": false,
+          "noUnacceptableRisk": true
+        },
+        {
+          "consistentWithBestInterests": true,
+          "possible": true,
+          "orderConsistent": true,
+          "noUnacceptableRisk": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_order_safety",
+          "source_key": "family-law-act-1975",
+          "provision": "60CG",
+          "sha256": "0b859a994b36627f2d9931b7b772aeec091bdd52409af3a1ea602b29dd931332"
+        },
+        {
+          "id": "family_order_safety_compliance",
+          "source_key": "family-law-act-1975",
+          "provision": "60CG",
+          "sha256": "47d1a5eed2a4742b5efa87fe2377f0ffda6d0125c6997b0949c1259a79e2b70d"
         }
       ]
     }

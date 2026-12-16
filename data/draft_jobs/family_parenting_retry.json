@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "name": "safety",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:0e1b9bbe7ba41994bdfe6a5e4f3b19ee2ded52f3ebf7d40bba494674252525f0",
+      "focus": "1",
+      "task": "Identify the safety duty conditions. Name the rule safety."
+    },
+    {
+      "name": "parent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:26ff56f8384b9c74219a960c4aea6f75ef707d517346669207d8a3cadbbed403",
+      "focus": "3",
+      "task": "Identify the parental responsibility default. Name the rule parent."
+    },
+    {
+      "name": "joint",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:5ae13ea26cca7ac179f8a1f65dc32b922f1cc673a092e1b485e4ef5614eb75d4",
+      "focus": "1",
+      "task": "Identify when consultation is required. Name the rule consult."
+    }
+  ]
+}

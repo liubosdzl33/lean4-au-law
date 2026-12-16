@@ -1,0 +1,258 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "43",
+  "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+  "provision_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "43": {
+      "start": 0,
+      "end": 3109,
+      "sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a"
+    },
+    "43(1)": {
+      "start": 76,
+      "end": 534,
+      "sha256": "2c3b46a09bc99a60a681e246692e5c5bca9d4c6734134515cfc8a088106c6647"
+    },
+    "43(2)": {
+      "start": 535,
+      "end": 1163,
+      "sha256": "454d576ee4e563ee84ee7a8d5cb4e6e23b5645f0cc905821936c0999d1ef2ae7"
+    },
+    "43(3)": {
+      "start": 1164,
+      "end": 1703,
+      "sha256": "cc7bb09ffe4897c1b509f8a131437ba66a8457696f23139fcc28c8a0ba7545fd"
+    },
+    "43(4)": {
+      "start": 1704,
+      "end": 2072,
+      "sha256": "d99eff0a11860aed8049b1cf2b0dc2d8e78bfe4d0b4c474f8cbf81db6f27bf3c"
+    },
+    "43(5)": {
+      "start": 2073,
+      "end": 2812,
+      "sha256": "45def7eb8887cab3f047dd58326122f39bc809b5313985ccf31f89d37bec0987"
+    },
+    "43(6)": {
+      "start": 2813,
+      "end": 3109,
+      "sha256": "5ba6d59cb385e576d02987f2cf9f9a113dba6ab6987caca177409429b0df3e9b"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s43_assertion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asserts_payment",
+        "publication_entry_relating_to_person_or_occupation",
+        "knows_authorised",
+        "reasonable_cause_authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asserts_payment"
+          },
+          {
+            "var": "publication_entry_relating_to_person_or_occupation"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "knows_authorised"
+                },
+                {
+                  "var": "reasonable_cause_authorised"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An assertion for a relevant entry requires knowledge or reasonable cause of authorisation, subject to subsection (3).",
+      "passage_ids": [
+        "43(1)"
+      ]
+    },
+    {
+      "id": "acl_s43_invoice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sends_document",
+        "states_entry_charge",
+        "relates_to_person_or_occupation",
+        "compliant_warning",
+        "knows_authorised",
+        "reasonable_cause_authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sends_document"
+          },
+          {
+            "var": "states_entry_charge"
+          },
+          {
+            "var": "relates_to_person_or_occupation"
+          },
+          {
+            "not": {
+              "var": "compliant_warning"
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "knows_authorised"
+                },
+                {
+                  "var": "reasonable_cause_authorised"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A charge document without the required warning is prohibited absent knowledge or reasonable cause, subject to subsection (3).",
+      "passage_ids": [
+        "43(2)"
+      ]
+    },
+    {
+      "id": "acl_s43_publisher_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "audited_circulation_at_least_10000",
+        "latest_audit_by_specified_body",
+        "is_publisher",
+        "related_to_qualifying_publisher",
+        "government_or_authority",
+        "person_specified_in_regulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "audited_circulation_at_least_10000"
+              },
+              {
+                "var": "latest_audit_by_specified_body"
+              },
+              {
+                "var": "is_publisher"
+              }
+            ]
+          },
+          {
+            "var": "related_to_qualifying_publisher"
+          },
+          {
+            "var": "government_or_authority"
+          },
+          {
+            "var": "person_specified_in_regulations"
+          }
+        ]
+      },
+      "review_note": "The first two subsections exclude specified publishers, related bodies, governments and prescribed persons.",
+      "passage_ids": [
+        "43(3)"
+      ]
+    },
+    {
+      "id": "acl_s43_payment_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "charge_for_placing_entry",
+        "authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "charge_for_placing_entry"
+          },
+          {
+            "not": {
+              "var": "authorised"
+            }
+          }
+        ]
+      },
+      "review_note": "A person without authorisation is not liable and may recover payments made toward the charge.",
+      "passage_ids": [
+        "43(4)"
+      ]
+    },
+    {
+      "id": "acl_s43_authorisation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "signed_by_person_or_authorised_agent",
+        "copy_given_before_assertion",
+        "specifies_publisher_name_and_address",
+        "specifies_entry_particulars",
+        "specifies_charge",
+        "specifies_charge_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "signed_by_person_or_authorised_agent"
+          },
+          {
+            "var": "copy_given_before_assertion"
+          },
+          {
+            "var": "specifies_publisher_name_and_address"
+          },
+          {
+            "var": "specifies_entry_particulars"
+          },
+          {
+            "or": [
+              {
+                "var": "specifies_charge"
+              },
+              {
+                "var": "specifies_charge_basis"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Authorisation requires a signed document, prior copy and all specified details.",
+      "passage_ids": [
+        "43(5)"
+      ]
+    },
+    {
+      "id": "acl_s43_onus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "proceeding_against_person"
+      ],
+      "formula": {
+        "var": "proceeding_against_person"
+      },
+      "review_note": "In proceedings the person must prove knowledge or reasonable cause of authorisation.",
+      "passage_ids": [
+        "43(6)"
+      ]
+    }
+  ]
+}

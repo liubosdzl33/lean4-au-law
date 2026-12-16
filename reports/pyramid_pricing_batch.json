@@ -1,0 +1,49 @@
+{
+  "updated_at_utc": "2026-12-16T10:09:15.934555+00:00",
+  "jobs_sha256": "09b5da37be5cb5c6563bf0057005afc956b1ce0dbb374135c429d12f9a7caa26",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-43-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2e369627e870c1a3e40dffb92c6a8fd54ff08dba18e35537a9ea6bc3f6ae78e7"
+    },
+    {
+      "name": "acl-44-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d3bcb3411c57d524113fd0013e2b66e5be6dec14c67bf464dceade2c37b6858b"
+    },
+    {
+      "name": "acl-45-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ec8c291bc0a2f442b5a33c88f3a446ba96c3dd50d5aa4dc2af4e0053f38339de"
+    },
+    {
+      "name": "acl-46-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a305b0ab011830fa24d1a630bf52c77b20adb0a5b2ed3d24fc6f495b8ae15406"
+    },
+    {
+      "name": "acl-47-4",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/pyramid_pricing/acl-47-4.failure.json",
+      "failure_report_sha256": "f6828ef853363de91e00b94703181d887e3a44ba0b16db6683062e6adf18fffb"
+    },
+    {
+      "name": "acl-48-7",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50c5b18b8ce9cfc4902229df48335fa7ad385504f8209a5f1ce49f5bfd63cc85"
+    },
+    {
+      "name": "acl-49",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bc42d1ff84680cb0ea7669b3552f5991eae578c78a3f0d79c84ac3402c7d5eab"
+    },
+    {
+      "name": "acl-50-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "380a9023585bb7d32e823f8ead1e8dee5445ce6ca7749fda870bcf037ea6cd6a"
+    }
+  ]
+}

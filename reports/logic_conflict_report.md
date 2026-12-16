@@ -1,11 +1,35 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the false-representations review
+**Prepared:** 16 December 2026, after the pricing and WA subsidiary-legislation review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Western Australian subsidiary legislation
+
+The [section 41–42 model](../docs/WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md)
+checks the sitting-day boundaries, disallowance, failure to lay, and revival.
+A cessation event preserves the status of prior acts and omissions. Calendar
+and parliamentary counts are supplied findings. The
+[WA draft comparisons](wa_interpretation_comparisons.json) identify four
+counterexamples across eleven cases; two drafts failed validation.
+
 ## Current check
+
+The current ledger has 1,902 source-bound records across 489 title-section
+pairs. The generator checks 1,764 Boolean tables over 110,802 assignments.
+Lean checks 1,763 tables over 78,034 rows. The build and axiom audit passed
+for 19,092 public theorem declarations. The 32,768-row Migration Act section
+46 table is checked in Python with Lean precedence examples.
+
+The ACL sections 43–50 checks cover authorisation and publisher boundaries,
+recruitment inducement, display exclusions, optional charges and referral
+connections. The [draft comparisons](pyramid_pricing_comparisons.json) found
+counterexamples in five compared drafts. Two other drafts could not be
+faithfully mapped. The [model notes](../docs/PYRAMID_AND_PRICING.md) identify
+the unresolved interpretation of prices below every displayed price.
+
+## Previous check
 
 The current ledger has 1,872 source-bound records across 481 title-section
 pairs. The generator checks 1,734 Boolean tables over 110,220 assignments.

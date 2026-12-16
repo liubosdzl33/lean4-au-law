@@ -1,0 +1,200 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "47",
+  "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+  "provision_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "47": {
+      "start": 0,
+      "end": 3058,
+      "sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155"
+    },
+    "47(1)": {
+      "start": 20,
+      "end": 314,
+      "sha256": "b6a2785c547ff25ea8e57d71c8f7317445b413ac1d15540c1643c383b74f5d98"
+    },
+    "47(2)": {
+      "start": 315,
+      "end": 1547,
+      "sha256": "7fd33704fdacb8c38cba9abd996cf287595da50f5570e3168778f481bbc1aa1a"
+    },
+    "47(3)": {
+      "start": 1548,
+      "end": 1936,
+      "sha256": "6aa0f457e6bd299ac6c845bb388e60f6bde500e89405699a3342d338c1d5f157"
+    },
+    "47(4)": {
+      "start": 1937,
+      "end": 2692,
+      "sha256": "29d95be87b0f9e1ef7a1a23bed54b1229decc2f32abe9b2158893da36c7206c9"
+    },
+    "47(5)": {
+      "start": 2693,
+      "end": 3058,
+      "sha256": "7568dd25a50e19260242e5c7b2e408e73959fb27902758808d79952e0567a80a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s47_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "supplies_goods",
+        "multiple_displayed_prices",
+        "supplied_at_lowest_displayed_price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "supplies_goods"
+          },
+          {
+            "var": "multiple_displayed_prices"
+          },
+          {
+            "not": {
+              "var": "supplied_at_lowest_displayed_price"
+            }
+          }
+        ]
+      },
+      "review_note": "Supply in trade above the lowest displayed price is prohibited where multiple prices are displayed.",
+      "passage_ids": [
+        "47(1)"
+      ]
+    },
+    {
+      "id": "acl_s47_display_source",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "on_goods_or_covering",
+        "connected_display",
+        "encoded",
+        "valid_public_catalogue",
+        "other_reasonably_applicable_representation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "on_goods_or_covering"
+          },
+          {
+            "var": "connected_display"
+          },
+          {
+            "var": "encoded"
+          },
+          {
+            "var": "valid_public_catalogue"
+          },
+          {
+            "var": "other_reasonably_applicable_representation"
+          }
+        ]
+      },
+      "review_note": "A displayed price requires one of the listed display sources, including qualifying catalogues.",
+      "passage_ids": [
+        "47(2)"
+      ]
+    },
+    {
+      "id": "acl_s47_catalogue_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "catalogue_location_restricted",
+        "different_location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "catalogue_location_restricted"
+          },
+          {
+            "var": "different_location"
+          }
+        ]
+      },
+      "review_note": "A location-restricted catalogue is not a display for a different location.",
+      "passage_ids": [
+        "47(3)"
+      ]
+    },
+    {
+      "id": "acl_s47_excluded_display",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "wholly_obscured",
+        "unit_price",
+        "alternative_to_displayed_price",
+        "foreign_currency",
+        "unlikely_aud_interpretation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wholly_obscured"
+          },
+          {
+            "and": [
+              {
+                "var": "unit_price"
+              },
+              {
+                "var": "alternative_to_displayed_price"
+              }
+            ]
+          },
+          {
+            "var": "foreign_currency"
+          },
+          {
+            "var": "unlikely_aud_interpretation"
+          }
+        ]
+      },
+      "review_note": "The specified exclusions override display status.",
+      "passage_ids": [
+        "47(4)"
+      ]
+    },
+    {
+      "id": "acl_s47_retraction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "catalogue_or_advertisement",
+        "retracted",
+        "similar_or_greater_audience"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "catalogue_or_advertisement"
+          },
+          {
+            "var": "retracted"
+          },
+          {
+            "var": "similar_or_greater_audience"
+          }
+        ]
+      },
+      "review_note": "Retraction with comparable circulation ends display status for catalogue or advertisement prices.",
+      "passage_ids": [
+        "47(5)"
+      ]
+    }
+  ]
+}

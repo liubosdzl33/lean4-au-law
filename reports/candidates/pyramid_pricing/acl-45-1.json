@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:08:44.798676+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "45",
+  "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme",
+  "extractor_version": 5,
+  "provision_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+  "focus": "1",
+  "focus_span": {
+    "start": 29,
+    "end": 1088,
+    "sha256": "49f29560d11057b9e64b03d51fcae6c035e2dc808465b2623629e767c1a3ac8b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What makes a scheme a pyramid scheme?",
+  "usage": {
+    "elapsed_ms": 1951.97,
+    "prompt_tokens": 498,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 124806348
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1951.97,
+        "prompt_tokens": 498,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 124806348
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_pyramid_scheme",
+    "meaning": "true means the scheme has both characteristics described in subsection (1) of section 45",
+    "inputs": [
+      "has_participation_payments",
+      "has_recruitment_payments"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_participation_payments",
+          "value": true
+        },
+        {
+          "input": "has_recruitment_payments",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the financial or non-financial benefits",
+      "does not model the legal definition of 'participation payment' or 'recruitment payment'",
+      "does not model the legal definition of 'scheme'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "has_participation_payments"
+      },
+      {
+        "var": "has_recruitment_payments"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 29,
+    "end": 105,
+    "sha256": "9914ab2b25ba237dc0c8c554ecf021a7b1c6d492f16bd3ed3c2e8c78c6f744c0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

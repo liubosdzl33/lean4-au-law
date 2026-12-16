@@ -1,0 +1,92 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "45",
+  "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+  "provision_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "45": {
+      "start": 0,
+      "end": 2098,
+      "sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7"
+    },
+    "45(1)": {
+      "start": 29,
+      "end": 1087,
+      "sha256": "ba886a4b8575f3ab313f0076ed759bed57a79bd3e45505b2578d7f0d798c4012"
+    },
+    "45(2)": {
+      "start": 1088,
+      "end": 1191,
+      "sha256": "e0dd251924b1d5225cf7ca7390d0d48f2a51b8a61717893bdefa0ada10467364"
+    },
+    "45(3)": {
+      "start": 1192,
+      "end": 1495,
+      "sha256": "7a16ee3b0e7d557694ec3d329f87eb8b300ee8a27df76dcd2a06c981e0929bac"
+    },
+    "45(4)": {
+      "start": 1496,
+      "end": 2098,
+      "sha256": "c348042806a0609c2cddc91c9695c1146e1609115bb583b480d90da7bd52939a"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s45_scheme",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "new_participants_must_make_benefit_to_existing_participant",
+        "payments_entirely_or_substantially_induced_by_recruitment_prospect",
+        "prospect_of_benefit_for_introducing_further_participants"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "new_participants_must_make_benefit_to_existing_participant"
+          },
+          {
+            "var": "payments_entirely_or_substantially_induced_by_recruitment_prospect"
+          },
+          {
+            "var": "prospect_of_benefit_for_introducing_further_participants"
+          }
+        ]
+      },
+      "review_note": "The scheme requires both participation benefits and substantial recruitment-based inducement.",
+      "passage_ids": [
+        "45(1)"
+      ]
+    },
+    {
+      "id": "acl_s45_new_participant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "is_participant",
+        "applied",
+        "invited"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "is_participant"
+          },
+          {
+            "var": "applied"
+          },
+          {
+            "var": "invited"
+          }
+        ]
+      },
+      "review_note": "A new participant includes an applicant or invitee.",
+      "passage_ids": [
+        "45(2)"
+      ]
+    }
+  ]
+}

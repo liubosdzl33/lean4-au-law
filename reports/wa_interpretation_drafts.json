@@ -1,0 +1,458 @@
+{
+  "config": {
+    "source_key": "wa-interpretation-act-1984",
+    "version_id": "07-k0-00",
+    "source_sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+    "model": "qwen3:8b",
+    "jobs": [
+      [
+        "41",
+        "1",
+        "When does the default publication-day commencement apply?"
+      ],
+      [
+        "42",
+        "1",
+        "When is the six-sitting-day laying obligation applicable?"
+      ],
+      [
+        "42",
+        "2",
+        "When does disallowance or failure to lay end operation?"
+      ],
+      [
+        "42",
+        "4",
+        "When do amended or substituted regulations take effect?"
+      ],
+      [
+        "42",
+        "6",
+        "When are previous regulations revived?"
+      ],
+      [
+        "42",
+        "7",
+        "When does the confirmation requirement limit laying?"
+      ]
+    ]
+  },
+  "drafts": {
+    "41(1)": {
+      "binding": {
+        "section": "41",
+        "subsection": "1",
+        "start": 67,
+        "end": 555,
+        "text_sha256": "f52aff8986961765f8f6040bdf132048ff51fa68c49b95ee61c1b0bdf598b776"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2006.57,
+            "prompt_tokens": 335,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 130912007
+          }
+        }
+      ],
+      "candidate": {
+        "name": "default_publication_day_commencement",
+        "meaning": "true means the subsidiary legislation comes into operation on the day of publication, as specified in the source text",
+        "inputs": [
+          "publication_in_gazette",
+          "no_specified_day_in_sub_legislation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "publication_in_gazette",
+              "value": true
+            },
+            {
+              "input": "no_specified_day_in_sub_legislation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "does not model the effect of section 42",
+          "does not model the requirement to publish in the Gazette or on the WA legislation website",
+          "does not model the condition for specifying another day"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "publication_in_gazette"
+          },
+          {
+            "var": "no_specified_day_in_sub_legislation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 264,
+        "end": 338,
+        "sha256": "8b125001931bfff14e0c5903db80c9004ccc32e097c3b1af759b92fdb21520d7",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_default_publication_day_commencement (arg_publication_in_gazette arg_no_specified_day_in_sub_legislation : Bool) : Bool :=\n  (arg_publication_in_gazette && arg_no_specified_day_in_sub_legislation)\ntheorem candidate_default_publication_day_commencement_has_true_case : candidate_default_publication_day_commencement true true = true := by decide\ntheorem candidate_default_publication_day_commencement_has_false_case : candidate_default_publication_day_commencement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42(1)": {
+      "binding": {
+        "section": "42",
+        "subsection": "1",
+        "start": 110,
+        "end": 351,
+        "text_sha256": "1c37aff2c37a47d6b128d7f3ae3504e02e10edeac1bb82546c49359cf35b6d89"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2068.32,
+            "prompt_tokens": 277,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 130620318
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1388.82,
+            "prompt_tokens": 294,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 126,
+            "load_duration_ns": 131968806
+          }
+        }
+      ],
+      "candidate": {
+        "name": "six_sitting_day_laying_obligation_applicable",
+        "meaning": "the six-sitting-day laying obligation applies",
+        "inputs": [
+          "notice_given",
+          "publication_in_gazette",
+          "publication_on_website"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "publication_in_gazette",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "publication_on_website",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the obligation applies only to regulations",
+          "the obligation is subject to other statutory provisions"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "publication_in_gazette"
+              }
+            ]
+          },
+          {
+            "var": "publication_on_website"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 73,
+        "sha256": "6c83129c7717301dbbea52e0b686995a3b98bd3a36c181a4569178997c1158a3",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_six_sitting_day_laying_obligation_applicable (arg_notice_given arg_publication_in_gazette arg_publication_on_website : Bool) : Bool :=\n  ((arg_notice_given && arg_publication_in_gazette) || arg_publication_on_website)\ntheorem candidate_six_sitting_day_laying_obligation_applicable_has_true_case : candidate_six_sitting_day_laying_obligation_applicable false false true = true := by decide\ntheorem candidate_six_sitting_day_laying_obligation_applicable_has_false_case : candidate_six_sitting_day_laying_obligation_applicable false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42(2)": {
+      "binding": {
+        "section": "42",
+        "subsection": "2",
+        "start": 351,
+        "end": 1425,
+        "text_sha256": "dcb75cef9cd207351a628e137549683efaf57f65f19a507c04eb095b4137f0cd"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2497.7,
+            "prompt_tokens": 460,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 129323908
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2750.1,
+            "prompt_tokens": 479,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 130706127
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1640.38,
+            "prompt_tokens": 477,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 127995451
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        }
+      ]
+    },
+    "42(4)": {
+      "binding": {
+        "section": "42",
+        "subsection": "4",
+        "start": 1751,
+        "end": 2898,
+        "text_sha256": "8d8664104b1912d1ae2d3871b9c34d69e65087fceb87c43ea16d97f5f4de648e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3268.05,
+            "prompt_tokens": 482,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 308,
+            "load_duration_ns": 131465945
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2761.2,
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 135084546
+          }
+        }
+      ],
+      "candidate": {
+        "name": "amended_or_substituted_regulations_take_effect",
+        "meaning": "true means the regulations are in force after the 7-day period following publication of the notice",
+        "inputs": [
+          "both_houses_pass_resolution",
+          "resolution_originates_in_either_house",
+          "resolution_amends_or_substitutes_regulations",
+          "notice_published_in_gazette_or_website",
+          "publication_occurs_after_disallowance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "both_houses_pass_resolution",
+              "value": true
+            },
+            {
+              "input": "resolution_originates_in_either_house",
+              "value": true
+            },
+            {
+              "input": "resolution_amends_or_substitutes_regulations",
+              "value": true
+            },
+            {
+              "input": "notice_published_in_gazette_or_website",
+              "value": true
+            },
+            {
+              "input": "publication_occurs_after_disallowance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "disallowance_process_not_modeled",
+          "exact_conditions_for_disallowance_not_specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "both_houses_pass_resolution"
+          },
+          {
+            "var": "resolution_originates_in_either_house"
+          },
+          {
+            "var": "resolution_amends_or_substitutes_regulations"
+          },
+          {
+            "var": "notice_published_in_gazette_or_website"
+          },
+          {
+            "var": "publication_occurs_after_disallowance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 71,
+        "sha256": "dcf5465a609df84fffcd51f6effb8e0da7ef9cae2249e031b47fec9d2fbe93b2",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_amended_or_substituted_regulations_take_effect (arg_both_houses_pass_resolution arg_resolution_originates_in_either_house arg_resolution_amends_or_substitutes_regulations arg_notice_published_in_gazette_or_website arg_publication_occurs_after_disallowance : Bool) : Bool :=\n  (arg_both_houses_pass_resolution && arg_resolution_originates_in_either_house && arg_resolution_amends_or_substitutes_regulations && arg_notice_published_in_gazette_or_website && arg_publication_occurs_after_disallowance)\ntheorem candidate_amended_or_substituted_regulations_take_effect_has_true_case : candidate_amended_or_substituted_regulations_take_effect true true true true true = true := by decide\ntheorem candidate_amended_or_substituted_regulations_take_effect_has_false_case : candidate_amended_or_substituted_regulations_take_effect false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42(6)": {
+      "binding": {
+        "section": "42",
+        "subsection": "6",
+        "start": 3369,
+        "end": 4147,
+        "text_sha256": "557fd862cb5a8205269d8e58a537ea39dedb1f60897510d301785838306e9458"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3054.13,
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 130803186
+          }
+        }
+      ],
+      "candidate": {
+        "name": "revive_previous_regulations",
+        "meaning": "true means the disallowance or failure to comply with subsection (1) revives the previous regulations on and after the day of the disallowance or, in the case of failure to comply with subsection (1), on and after the day next following the last day for compliance with subsection (1)",
+        "inputs": [
+          "regulations_disallowed_or_not_laid",
+          "previous_regulations_amended_or_repealed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "regulations_disallowed_or_not_laid",
+              "value": true
+            },
+            {
+              "input": "previous_regulations_amended_or_repealed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the exact timing of revival is dependent on the disallowance or compliance failure",
+          "the revival applies only to regulations that were in operation immediately before the first-mentioned regulations came into operation",
+          "the revival is conditional on the disallowance or failure to comply with subsection (1)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "regulations_disallowed_or_not_laid"
+          },
+          {
+            "var": "previous_regulations_amended_or_repealed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 513,
+        "end": 585,
+        "sha256": "9a723f426e33c89ae5cf13ab2faf83d8a38bf39f64acfd03056210e37ff74647",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_revive_previous_regulations (arg_regulations_disallowed_or_not_laid arg_previous_regulations_amended_or_repealed : Bool) : Bool :=\n  (arg_regulations_disallowed_or_not_laid && arg_previous_regulations_amended_or_repealed)\ntheorem candidate_revive_previous_regulations_has_true_case : candidate_revive_previous_regulations true true = true := by decide\ntheorem candidate_revive_previous_regulations_has_false_case : candidate_revive_previous_regulations false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "42(7)": {
+      "binding": {
+        "section": "42",
+        "subsection": "7",
+        "start": 4147,
+        "end": 4571,
+        "text_sha256": "d59777e38fda0ffa0684120ac5ded472eb1e04b5ccdcebcc379a7870b466f867"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2937.93,
+            "prompt_tokens": 315,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 266,
+            "load_duration_ns": 129659235
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2868.81,
+            "prompt_tokens": 332,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 128758032
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3552.82,
+            "prompt_tokens": 334,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 239,
+            "load_duration_ns": 131026309
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    }
+  }
+}

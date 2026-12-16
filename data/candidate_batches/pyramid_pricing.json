@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "acl-43-5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "focus": "5",
+      "task": "When is a placement authorised under the document requirements?"
+    },
+    {
+      "name": "acl-44-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:228bd611f66edcf61a8eb1edcf40d85a03f262d96d7c205ff55fb0ad08acda10",
+      "focus": "2",
+      "task": "When is inducement to participate prohibited?"
+    },
+    {
+      "name": "acl-45-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+      "focus": "1",
+      "task": "What makes a scheme a pyramid scheme?"
+    },
+    {
+      "name": "acl-46-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:93dc5f335e2eb1bb252e832ac5bbaa47b3e5d6326d54900ca8ad4744a196fbe0",
+      "focus": "1",
+      "task": "What must the court consider for marketing schemes?"
+    },
+    {
+      "name": "acl-47-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "focus": "4",
+      "task": "When is a price excluded from displayed prices?"
+    },
+    {
+      "name": "acl-48-7",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "focus": "7",
+      "task": "What amounts are included in the single price?"
+    },
+    {
+      "name": "acl-49",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d26a5dc5ce137c9d87608717fce69cfbd0d796288660c47d920c277bffb2506c",
+      "focus": "",
+      "task": "When is referral selling prohibited?"
+    },
+    {
+      "name": "acl-50-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:4504e8ce5f7b9f38d85bf95009b501784400eb69f0a63c9c67345f3326d4c6dc",
+      "focus": "1",
+      "task": "When is force or undue harassment or coercion prohibited?"
+    }
+  ]
+}

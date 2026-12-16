@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:08:37.843136+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "43",
+  "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements",
+  "extractor_version": 5,
+  "provision_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+  "focus": "5",
+  "focus_span": {
+    "start": 2073,
+    "end": 2813,
+    "sha256": "331f4ee0b38efc4eb4259a427577ca27911047385abe8ba4c314518cb55743c2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a placement authorised under the document requirements?",
+  "usage": {
+    "elapsed_ms": 2260.94,
+    "prompt_tokens": 467,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 128376859
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2766.74,
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 262,
+        "load_duration_ns": 139180969
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2260.94,
+        "prompt_tokens": 467,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 128376859
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "placement_authorised",
+    "meaning": "true means the placement is authorised under the document requirements",
+    "inputs": [
+      "document_signed",
+      "copy_given",
+      "document_specifies_name_address",
+      "document_specifies_particulars",
+      "document_specifies_charge"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "document_signed",
+          "value": true
+        },
+        {
+          "input": "copy_given",
+          "value": true
+        },
+        {
+          "input": "document_specifies_name_address",
+          "value": true
+        },
+        {
+          "input": "document_specifies_particulars",
+          "value": true
+        },
+        {
+          "input": "document_specifies_charge",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal interpretation of 'authorised' is not fully modeled",
+      "the interaction with other sections of the Act is not modeled",
+      "the definition of 'document' is not modeled",
+      "the definition of 'charge' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "document_signed"
+      },
+      {
+        "var": "copy_given"
+      },
+      {
+        "var": "document_specifies_name_address"
+      },
+      {
+        "var": "document_specifies_particulars"
+      },
+      {
+        "var": "document_specifies_charge"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2073,
+    "end": 2201,
+    "sha256": "edb9d2a01d9cca5443e9e02526b370d18000307824166820309e3aefbf9cc184"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

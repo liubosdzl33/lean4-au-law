@@ -59,3 +59,6 @@ instruments or consistency between this Act and other legislation.
 The model compiles as part of `LeanAuLaw`; its theorems establish properties of
 the encoded Boolean abstraction, not a proof that the abstraction is a complete
 translation of the Act.
+
+The next increment covers section 41(1)(b) and section 42 in
+[subsidiary legislation](WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md).

@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-16T10:02:35.426393+00:00",
+  "created_at_utc": "2026-12-16T10:26:43.850002+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "ca292deeb0f82679817cd750507d77984f21e8b3b284077ae48bc73893c4f1c1",
+  "ledger_sha256": "0adc2f40a471679b8332bf4ccea3337912b6af60594cb11265ef4d9c9a18bbb1",
   "sources": [
     {
       "key": "governor-general-act-1974",
@@ -15,7 +15,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 534.86,
+        "analysis_ms": 548.29,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -184,7 +184,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 84.98,
+        "analysis_ms": 86.79,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -350,7 +350,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 26.58,
+        "analysis_ms": 26.23,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -515,7 +515,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 237.07,
+        "analysis_ms": 250.24,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -681,7 +681,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 693.58,
+        "analysis_ms": 734.13,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -849,7 +849,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1687.42,
+        "analysis_ms": 1707.84,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1021,7 +1021,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2497.8,
+        "analysis_ms": 2650.58,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1191,7 +1191,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 977.32,
+        "analysis_ms": 1006.46,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1358,7 +1358,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 807.81,
+        "analysis_ms": 837.15,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1527,7 +1527,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 3967.24,
+        "analysis_ms": 4179.7,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1688,8 +1688,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.396,
-      "output": "Build completed successfully (118 jobs).\n"
+      "elapsed_seconds": 0.403,
+      "output": "Build completed successfully (122 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1697,8 +1697,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 3.862,
-      "output": "Audited 18766 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1750 theorem(s)\n  Quot.sound: 3497 theorem(s)\n  propext: 8776 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 3.984,
+      "output": "Audited 19092 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1780 theorem(s)\n  Quot.sound: 3558 theorem(s)\n  propext: 8929 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

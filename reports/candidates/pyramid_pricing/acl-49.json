@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:09:11.603716+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "49",
+  "provision_key": "v3:d26a5dc5ce137c9d87608717fce69cfbd0d796288660c47d920c277bffb2506c",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 49 Referral selling",
+  "extractor_version": 5,
+  "provision_sha256": "5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 622,
+    "sha256": "5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is referral selling prohibited?",
+  "usage": {
+    "elapsed_ms": 2338.96,
+    "prompt_tokens": 399,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 224,
+    "load_duration_ns": 126786662
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2338.96,
+        "prompt_tokens": 399,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 126786662
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "referral_selling_prohibited",
+    "meaning": "true means the person is inducing a consumer to acquire goods or services by representing a rebate, commission or other benefit is contingent on an event occurring after the contract is made",
+    "inputs": [
+      "induce_consumer_acquire_goods_services",
+      "represent_rebate_commission_other_benefit",
+      "receipt_benefit_contingent_event_after_contract"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "induce_consumer_acquire_goods_services",
+          "value": true
+        },
+        {
+          "input": "represent_rebate_commission_other_benefit",
+          "value": true
+        },
+        {
+          "input": "receipt_benefit_contingent_event_after_contract",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the nature of the benefit (rebate, commission, other benefit)",
+      "does not model the specific type of event that must occur",
+      "does not model the context of 'in trade or commerce'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "induce_consumer_acquire_goods_services"
+      },
+      {
+        "var": "represent_rebate_commission_other_benefit"
+      },
+      {
+        "var": "receipt_benefit_contingent_event_after_contract"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 20,
+    "end": 281,
+    "sha256": "a4300e9ee70959beab0d8d936c766e8d56b20aa864a967a29586b69206a408df"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

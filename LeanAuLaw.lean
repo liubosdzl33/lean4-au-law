@@ -43,3 +43,7 @@ import LeanAuLaw.Commonwealth.UnfairContractTerms
 import LeanAuLaw.Commonwealth.FalseRepresentations
 
 import LeanAuLaw.Commonwealth.UnsolicitedSupply
+
+import LeanAuLaw.Commonwealth.PyramidAndPricing
+
+import LeanAuLaw.WesternAustralia.SubsidiaryLegislation

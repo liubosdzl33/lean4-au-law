@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:08:41.262677+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "44",
+  "provision_key": "v3:228bd611f66edcf61a8eb1edcf40d85a03f262d96d7c205ff55fb0ad08acda10",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 44 Participation in pyramid schemes",
+  "extractor_version": 5,
+  "provision_sha256": "1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee",
+  "focus": "2",
+  "focus_span": {
+    "start": 172,
+    "end": 356,
+    "sha256": "3fdcf3275ce7cab5fd7e7000efdad2c66467131128fca2190902940c896ad45b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is inducement to participate prohibited?",
+  "usage": {
+    "elapsed_ms": 1826.33,
+    "prompt_tokens": 303,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 145764538
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1826.33,
+        "prompt_tokens": 303,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 145764538
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "inducement_to_participate_prohibited",
+    "meaning": "true means the act of inducing or attempting to induce another person to participate in a pyramid scheme is not permitted",
+    "inputs": [
+      "inducement_attempted",
+      "participation_in_pyramid_scheme"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "inducement_attempted",
+          "value": true
+        },
+        {
+          "input": "participation_in_pyramid_scheme",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the intent behind the inducement",
+      "does not model the definition of a pyramid scheme",
+      "does not model the application of the pecuniary penalty"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "inducement_attempted"
+      },
+      {
+        "var": "participation_in_pyramid_scheme"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 172,
+    "end": 274,
+    "sha256": "57a955a3ded4b4b29dd1c0a18df4706fa1ef205fae5c7322df8965b3eb259ab5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

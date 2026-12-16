@@ -1,0 +1,326 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "48",
+  "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+  "provision_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "48": {
+      "start": 0,
+      "end": 5053,
+      "sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324"
+    },
+    "48(1)": {
+      "start": 57,
+      "end": 839,
+      "sha256": "535dc2fc63c36c1976d7d9c5511836ac6ef158835d99102a4288bd79b5b84bb4"
+    },
+    "48(2)": {
+      "start": 840,
+      "end": 1008,
+      "sha256": "b9d09650a8123856f945e2d5b13019d3694b2f075e490d27f28f359cef6b7f33"
+    },
+    "48(3)": {
+      "start": 1009,
+      "end": 1585,
+      "sha256": "7bdd28a9dbef8cddf255da0e3f1fa141b6407e41f59286fba4af352fc3bde1a6"
+    },
+    "48(4)": {
+      "start": 1586,
+      "end": 1682,
+      "sha256": "a8a7056dc8833880a6ca27959b7b4a2f2d3ae82f29aa790f3cde8e5687a5c4a5"
+    },
+    "48(4A)": {
+      "start": 1683,
+      "end": 2202,
+      "sha256": "205eb51382eae2c2465b72dae26750a8f3d8dc261734481cb7ddbd92d7797afd"
+    },
+    "48(5)": {
+      "start": 2203,
+      "end": 2465,
+      "sha256": "93e25a5d5ef19bf966f286cd0d195ad655aa35ed3ae997b7ffa87e24f0de3f7e"
+    },
+    "48(6)": {
+      "start": 2466,
+      "end": 2883,
+      "sha256": "8e944a170743d8b5e067551c73a43e3c3af4a4ea8d494b8f1f935d0e8184ddb9"
+    },
+    "48(7)": {
+      "start": 2884,
+      "end": 5053,
+      "sha256": "9679f844bcebd97cc747058765107f6d86042abe832970295111015caa2b3a57"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s48_single_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "household_kind",
+        "supply_or_promotion_connection",
+        "represents_part_consideration",
+        "prominent_single_price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "household_kind"
+          },
+          {
+            "var": "supply_or_promotion_connection"
+          },
+          {
+            "var": "represents_part_consideration"
+          },
+          {
+            "not": {
+              "var": "prominent_single_price"
+            }
+          }
+        ]
+      },
+      "review_note": "A part-price representation in the specified consumer context requires a prominent single price, subject to exceptions.",
+      "passage_ids": [
+        "48(1)"
+      ]
+    },
+    {
+      "id": "acl_s48_delivery_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "charge_for_sending_goods"
+      ],
+      "formula": {
+        "var": "charge_for_sending_goods"
+      },
+      "review_note": "Delivery charges need not be included in the single price.",
+      "passage_ids": [
+        "48(2)"
+      ]
+    },
+    {
+      "id": "acl_s48_delivery_minimum",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "representation_under_subsection_one",
+        "omitted_delivery_charge",
+        "knows_minimum_delivery",
+        "specifies_minimum_delivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representation_under_subsection_one"
+          },
+          {
+            "var": "omitted_delivery_charge"
+          },
+          {
+            "var": "knows_minimum_delivery"
+          },
+          {
+            "not": {
+              "var": "specifies_minimum_delivery"
+            }
+          }
+        ]
+      },
+      "review_note": "A known minimum delivery charge must also be specified if omitted.",
+      "passage_ids": [
+        "48(3)"
+      ]
+    },
+    {
+      "id": "acl_s48_corporate_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exclusively_to_body_corporate"
+      ],
+      "formula": {
+        "var": "exclusively_to_body_corporate"
+      },
+      "review_note": "Subsection (1) does not apply to representations exclusively to a body corporate.",
+      "passage_ids": [
+        "48(4)"
+      ]
+    },
+    {
+      "id": "acl_s48_prescribed_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "prescribed_class",
+        "prescribed_conditions_met"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed_class"
+          },
+          {
+            "var": "prescribed_conditions_met"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not apply to prescribed classes meeting prescribed conditions.",
+      "passage_ids": [
+        "48(4A)"
+      ]
+    },
+    {
+      "id": "acl_s48_prominence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "single_at_least_as_prominent_as_largest_part"
+      ],
+      "formula": {
+        "var": "single_at_least_as_prominent_as_largest_part"
+      },
+      "review_note": "A single price must be at least as prominent as the most prominent part.",
+      "passage_ids": [
+        "48(5)"
+      ]
+    },
+    {
+      "id": "acl_s48_prominence_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "services_under_contract",
+        "supply_for_contract_term",
+        "periodic_payments",
+        "no_goods",
+        "goods_directly_related"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services_under_contract"
+          },
+          {
+            "var": "supply_for_contract_term"
+          },
+          {
+            "var": "periodic_payments"
+          },
+          {
+            "or": [
+              {
+                "var": "no_goods"
+              },
+              {
+                "var": "goods_directly_related"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The prominence comparison does not apply to qualifying periodic service contracts.",
+      "passage_ids": [
+        "48(6)"
+      ]
+    },
+    {
+      "id": "acl_s48_optional_charge_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "optional_charge",
+        "deselected_or_not_requested_at_or_before_representation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "optional_charge"
+          },
+          {
+            "var": "deselected_or_not_requested_at_or_before_representation"
+          }
+        ]
+      },
+      "review_note": "An optional charge is excluded if deselected or not expressly requested by the time of representation.",
+      "passage_ids": [
+        "48(7)"
+      ]
+    },
+    {
+      "id": "acl_s48_charge_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "quantifiable",
+        "payable_to_representer",
+        "optional_charge",
+        "deselected_or_not_requested_at_or_before_representation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quantifiable"
+          },
+          {
+            "var": "payable_to_representer"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "optional_charge"
+                },
+                {
+                  "var": "deselected_or_not_requested_at_or_before_representation"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Quantifiable charges payable to the representer are included unless the optional-charge exception applies.",
+      "passage_ids": [
+        "48(7)"
+      ]
+    },
+    {
+      "id": "acl_s48_tax_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "quantifiable",
+        "tax_imposed_on_representer",
+        "statutory_arrangement_pays_another_person_tax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quantifiable"
+          },
+          {
+            "or": [
+              {
+                "var": "tax_imposed_on_representer"
+              },
+              {
+                "var": "statutory_arrangement_pays_another_person_tax"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Quantifiable qualifying taxes, duties, fees, levies and charges enter the single price.",
+      "passage_ids": [
+        "48(7)"
+      ]
+    }
+  ]
+}

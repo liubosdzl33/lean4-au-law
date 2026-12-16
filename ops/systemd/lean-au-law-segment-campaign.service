@@ -1,0 +1,17 @@
+[Unit]
+Description=Lean AU Law source-segment drafting campaign
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/lean-au-law
+Environment=PATH=%h/.elan/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env python3 tools/run_segment_campaign.py --watch
+Restart=on-failure
+RestartSec=30
+Nice=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

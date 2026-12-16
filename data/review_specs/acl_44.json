@@ -1,0 +1,79 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "44",
+  "provision_key": "v3:228bd611f66edcf61a8eb1edcf40d85a03f262d96d7c205ff55fb0ad08acda10",
+  "provision_sha256": "1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "44": {
+      "start": 0,
+      "end": 672,
+      "sha256": "1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee"
+    },
+    "44(1)": {
+      "start": 36,
+      "end": 171,
+      "sha256": "4003958f0840b71b565d4cfd9b0b19d6a7bebcb61cd050f05b0f237dae37ae63"
+    },
+    "44(2)": {
+      "start": 172,
+      "end": 355,
+      "sha256": "f540698cc5b4f0bcd928fa28a62f28a4251566c8863e0ba5ec7400cc7ea2d27f"
+    },
+    "44(3)": {
+      "start": 356,
+      "end": 672,
+      "sha256": "7b46ade39625ba82716512f981a0848aed3f5cbcbff4ef9a748200d8a0f0e42f"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s44_participates",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "establishes_or_promotes",
+        "takes_part_in_any_capacity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "establishes_or_promotes"
+          },
+          {
+            "var": "takes_part_in_any_capacity"
+          }
+        ]
+      },
+      "review_note": "Participation includes establishing, promoting or taking part in any capacity.",
+      "passage_ids": [
+        "44(1)"
+      ]
+    },
+    {
+      "id": "acl_s44_inducement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "induces",
+        "attempts_to_induce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "induces"
+          },
+          {
+            "var": "attempts_to_induce"
+          }
+        ]
+      },
+      "review_note": "Inducement includes attempts to induce another person to participate.",
+      "passage_ids": [
+        "44(2)"
+      ]
+    }
+  ]
+}

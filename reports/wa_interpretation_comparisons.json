@@ -1,0 +1,199 @@
+{
+  "draft_report_sha256": "2fbfeb112da0c81dd4a0db0d43bfd87e74029cc8d0afb3b5afe75fa32aac5e80",
+  "lean_model_sha256": "1b0e8402af0dcfab35be67757980f6104ebd1eb64f02220ab45377bfe5c0d49f",
+  "source_sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+  "comparisons": [
+    {
+      "subsection": "41(1)",
+      "finding": "The draft omits publication on the WA legislation website.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "publication_in_gazette": true,
+            "no_specified_day_in_sub_legislation": true
+          },
+          "model_inputs": {
+            "gazette": true,
+            "website": false,
+            "no_specified_day": true
+          },
+          "candidate_result": true,
+          "model_result": true
+        },
+        {
+          "candidate_inputs": {
+            "publication_in_gazette": false,
+            "no_specified_day_in_sub_legislation": true
+          },
+          "model_inputs": {
+            "gazette": false,
+            "website": true,
+            "no_specified_day": true
+          },
+          "candidate_result": false,
+          "model_result": true
+        },
+        {
+          "candidate_inputs": {
+            "publication_in_gazette": true,
+            "no_specified_day_in_sub_legislation": false
+          },
+          "model_inputs": {
+            "gazette": true,
+            "website": false,
+            "no_specified_day": false
+          },
+          "candidate_result": false,
+          "model_result": false
+        }
+      ]
+    },
+    {
+      "subsection": "42(1)",
+      "finding": "Notice is not a prerequisite for the laying obligation. The draft omits confirmation and sitting-day conditions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "publication_in_gazette": true,
+            "publication_on_website": false
+          },
+          "model_inputs": {
+            "notice": false,
+            "gazette": true,
+            "website": false
+          },
+          "candidate_result": false,
+          "model_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "publication_in_gazette": true,
+            "publication_on_website": false
+          },
+          "model_inputs": {
+            "notice": true,
+            "gazette": true,
+            "website": false
+          },
+          "candidate_result": true,
+          "model_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "publication_in_gazette": false,
+            "publication_on_website": true
+          },
+          "model_inputs": {
+            "notice": false,
+            "gazette": false,
+            "website": true
+          },
+          "candidate_result": true,
+          "model_result": true
+        }
+      ]
+    },
+    {
+      "subsection": "42(4)",
+      "finding": "The draft does not test expiry of seven days after notice publication.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "both_houses_pass_resolution": true,
+            "resolution_originates_in_either_house": true,
+            "resolution_amends_or_substitutes_regulations": true,
+            "notice_published_in_gazette_or_website": true,
+            "publication_occurs_after_disallowance": true
+          },
+          "model_inputs": {
+            "both_houses": true,
+            "amends_or_substitutes": true,
+            "disallowed": true,
+            "notice_published": true,
+            "seven_days_expired": false
+          },
+          "candidate_result": true,
+          "model_result": false
+        },
+        {
+          "candidate_inputs": {
+            "both_houses_pass_resolution": true,
+            "resolution_originates_in_either_house": true,
+            "resolution_amends_or_substitutes_regulations": true,
+            "notice_published_in_gazette_or_website": true,
+            "publication_occurs_after_disallowance": true
+          },
+          "model_inputs": {
+            "both_houses": true,
+            "amends_or_substitutes": true,
+            "disallowed": true,
+            "notice_published": true,
+            "seven_days_expired": true
+          },
+          "candidate_result": true,
+          "model_result": true
+        }
+      ]
+    },
+    {
+      "subsection": "42(6)",
+      "finding": "Revival requires the earlier regulations to have been in operation immediately before commencement.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "regulations_disallowed_or_not_laid": true,
+            "previous_regulations_amended_or_repealed": true
+          },
+          "model_inputs": {
+            "cessation_event": true,
+            "amended_or_repealed": true,
+            "previously_in_operation": true
+          },
+          "candidate_result": true,
+          "model_result": true
+        },
+        {
+          "candidate_inputs": {
+            "regulations_disallowed_or_not_laid": true,
+            "previous_regulations_amended_or_repealed": true
+          },
+          "model_inputs": {
+            "cessation_event": true,
+            "amended_or_repealed": true,
+            "previously_in_operation": false
+          },
+          "candidate_result": true,
+          "model_result": false
+        },
+        {
+          "candidate_inputs": {
+            "regulations_disallowed_or_not_laid": false,
+            "previous_regulations_amended_or_repealed": true
+          },
+          "model_inputs": {
+            "cessation_event": false,
+            "amended_or_repealed": true,
+            "previously_in_operation": true
+          },
+          "candidate_result": false,
+          "model_result": false
+        }
+      ]
+    }
+  ],
+  "failed_jobs": [
+    "42(2)",
+    "42(7)"
+  ],
+  "usage": {
+    "attempts": 12,
+    "prompt_tokens": 4686,
+    "generated_tokens": 2536,
+    "elapsed_ms": 30794.83,
+    "attempts_without_usage": 0
+  },
+  "limits": "Model results are supplied interpretations of selected cases, not a proof of source fidelity."
+}

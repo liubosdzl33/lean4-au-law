@@ -3239,6 +3239,657 @@ theorem acl_s42_scope_depends_on_purports_to_supply_but_does_not :
 theorem acl_s42_scope_rejecting_assignment :
     acl_s42_scope false false false false = false := rfl
 
+/- Reviewed on 2026-12-16. An assertion for a relevant entry requires knowledge or reasonable cause of authorisation, subject to subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_assertion (asserts_payment publication_entry_relating_to_person_or_occupation knows_authorised reasonable_cause_authorised : Bool) : Bool :=
+  (asserts_payment && publication_entry_relating_to_person_or_occupation && (!(knows_authorised || reasonable_cause_authorised)))
+theorem acl_s43_assertion_satisfying_assignment :
+    acl_s43_assertion true true false false = true := rfl
+theorem acl_s43_assertion_depends_on_asserts_payment :
+    (acl_s43_assertion false true false false = false) ∧
+      acl_s43_assertion true true false false = true := by constructor <;> rfl
+theorem acl_s43_assertion_depends_on_publication_entry_relating_to_person_or_occupation :
+    (acl_s43_assertion true false false false = false) ∧
+      acl_s43_assertion true true false false = true := by constructor <;> rfl
+theorem acl_s43_assertion_depends_on_knows_authorised :
+    (acl_s43_assertion true true false false = true) ∧
+      acl_s43_assertion true true true false = false := by constructor <;> rfl
+theorem acl_s43_assertion_depends_on_reasonable_cause_authorised :
+    (acl_s43_assertion true true false false = true) ∧
+      acl_s43_assertion true true false true = false := by constructor <;> rfl
+theorem acl_s43_assertion_rejecting_assignment :
+    acl_s43_assertion false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A charge document without the required warning is prohibited absent knowledge or reasonable cause, subject to subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_invoice (sends_document states_entry_charge relates_to_person_or_occupation compliant_warning knows_authorised reasonable_cause_authorised : Bool) : Bool :=
+  (sends_document && states_entry_charge && relates_to_person_or_occupation && (!compliant_warning) && (!(knows_authorised || reasonable_cause_authorised)))
+theorem acl_s43_invoice_satisfying_assignment :
+    acl_s43_invoice true true true false false false = true := rfl
+theorem acl_s43_invoice_depends_on_sends_document :
+    (acl_s43_invoice false true true false false false = false) ∧
+      acl_s43_invoice true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_invoice_depends_on_states_entry_charge :
+    (acl_s43_invoice true false true false false false = false) ∧
+      acl_s43_invoice true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_invoice_depends_on_relates_to_person_or_occupation :
+    (acl_s43_invoice true true false false false false = false) ∧
+      acl_s43_invoice true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_invoice_depends_on_compliant_warning :
+    (acl_s43_invoice true true true false false false = true) ∧
+      acl_s43_invoice true true true true false false = false := by constructor <;> rfl
+theorem acl_s43_invoice_depends_on_knows_authorised :
+    (acl_s43_invoice true true true false false false = true) ∧
+      acl_s43_invoice true true true false true false = false := by constructor <;> rfl
+theorem acl_s43_invoice_depends_on_reasonable_cause_authorised :
+    (acl_s43_invoice true true true false false false = true) ∧
+      acl_s43_invoice true true true false false true = false := by constructor <;> rfl
+theorem acl_s43_invoice_rejecting_assignment :
+    acl_s43_invoice false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The first two subsections exclude specified publishers, related bodies, governments and prescribed persons.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_publisher_exception (audited_circulation_at_least_10000 latest_audit_by_specified_body is_publisher related_to_qualifying_publisher government_or_authority person_specified_in_regulations : Bool) : Bool :=
+  ((audited_circulation_at_least_10000 && latest_audit_by_specified_body && is_publisher) || related_to_qualifying_publisher || government_or_authority || person_specified_in_regulations)
+theorem acl_s43_publisher_exception_satisfying_assignment :
+    acl_s43_publisher_exception false false false false false true = true := rfl
+theorem acl_s43_publisher_exception_depends_on_audited_circulation_at_least_10000 :
+    (acl_s43_publisher_exception false true true false false false = false) ∧
+      acl_s43_publisher_exception true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_depends_on_latest_audit_by_specified_body :
+    (acl_s43_publisher_exception true false true false false false = false) ∧
+      acl_s43_publisher_exception true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_depends_on_is_publisher :
+    (acl_s43_publisher_exception true true false false false false = false) ∧
+      acl_s43_publisher_exception true true true false false false = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_depends_on_related_to_qualifying_publisher :
+    (acl_s43_publisher_exception false false false false false false = false) ∧
+      acl_s43_publisher_exception false false false true false false = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_depends_on_government_or_authority :
+    (acl_s43_publisher_exception false false false false false false = false) ∧
+      acl_s43_publisher_exception false false false false true false = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_depends_on_person_specified_in_regulations :
+    (acl_s43_publisher_exception false false false false false false = false) ∧
+      acl_s43_publisher_exception false false false false false true = true := by constructor <;> rfl
+theorem acl_s43_publisher_exception_rejecting_assignment :
+    acl_s43_publisher_exception false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A person without authorisation is not liable and may recover payments made toward the charge.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_payment_protection (charge_for_placing_entry authorised : Bool) : Bool :=
+  (charge_for_placing_entry && (!authorised))
+theorem acl_s43_payment_protection_satisfying_assignment :
+    acl_s43_payment_protection true false = true := rfl
+theorem acl_s43_payment_protection_depends_on_charge_for_placing_entry :
+    (acl_s43_payment_protection false false = false) ∧
+      acl_s43_payment_protection true false = true := by constructor <;> rfl
+theorem acl_s43_payment_protection_depends_on_authorised :
+    (acl_s43_payment_protection true false = true) ∧
+      acl_s43_payment_protection true true = false := by constructor <;> rfl
+theorem acl_s43_payment_protection_rejecting_assignment :
+    acl_s43_payment_protection false false = false := rfl
+
+/- Reviewed on 2026-12-16. Authorisation requires a signed document, prior copy and all specified details.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_authorisation (signed_by_person_or_authorised_agent copy_given_before_assertion specifies_publisher_name_and_address specifies_entry_particulars specifies_charge specifies_charge_basis : Bool) : Bool :=
+  (signed_by_person_or_authorised_agent && copy_given_before_assertion && specifies_publisher_name_and_address && specifies_entry_particulars && (specifies_charge || specifies_charge_basis))
+theorem acl_s43_authorisation_satisfying_assignment :
+    acl_s43_authorisation true true true true false true = true := rfl
+theorem acl_s43_authorisation_depends_on_signed_by_person_or_authorised_agent :
+    (acl_s43_authorisation false true true true false true = false) ∧
+      acl_s43_authorisation true true true true false true = true := by constructor <;> rfl
+theorem acl_s43_authorisation_depends_on_copy_given_before_assertion :
+    (acl_s43_authorisation true false true true false true = false) ∧
+      acl_s43_authorisation true true true true false true = true := by constructor <;> rfl
+theorem acl_s43_authorisation_depends_on_specifies_publisher_name_and_address :
+    (acl_s43_authorisation true true false true false true = false) ∧
+      acl_s43_authorisation true true true true false true = true := by constructor <;> rfl
+theorem acl_s43_authorisation_depends_on_specifies_entry_particulars :
+    (acl_s43_authorisation true true true false false true = false) ∧
+      acl_s43_authorisation true true true true false true = true := by constructor <;> rfl
+theorem acl_s43_authorisation_depends_on_specifies_charge :
+    (acl_s43_authorisation true true true true false false = false) ∧
+      acl_s43_authorisation true true true true true false = true := by constructor <;> rfl
+theorem acl_s43_authorisation_depends_on_specifies_charge_basis :
+    (acl_s43_authorisation true true true true false false = false) ∧
+      acl_s43_authorisation true true true true false true = true := by constructor <;> rfl
+theorem acl_s43_authorisation_rejecting_assignment :
+    acl_s43_authorisation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In proceedings the person must prove knowledge or reasonable cause of authorisation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a. -/
+def acl_s43_onus (proceeding_against_person : Bool) : Bool :=
+  proceeding_against_person
+theorem acl_s43_onus_satisfying_assignment :
+    acl_s43_onus true = true := rfl
+theorem acl_s43_onus_depends_on_proceeding_against_person :
+    (acl_s43_onus false = false) ∧
+      acl_s43_onus true = true := by constructor <;> rfl
+theorem acl_s43_onus_rejecting_assignment :
+    acl_s43_onus false = false := rfl
+
+/- Reviewed on 2026-12-16. Participation includes establishing, promoting or taking part in any capacity.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 44 Participation in pyramid schemes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee. -/
+def acl_s44_participates (establishes_or_promotes takes_part_in_any_capacity : Bool) : Bool :=
+  (establishes_or_promotes || takes_part_in_any_capacity)
+theorem acl_s44_participates_satisfying_assignment :
+    acl_s44_participates false true = true := rfl
+theorem acl_s44_participates_depends_on_establishes_or_promotes :
+    (acl_s44_participates false false = false) ∧
+      acl_s44_participates true false = true := by constructor <;> rfl
+theorem acl_s44_participates_depends_on_takes_part_in_any_capacity :
+    (acl_s44_participates false false = false) ∧
+      acl_s44_participates false true = true := by constructor <;> rfl
+theorem acl_s44_participates_rejecting_assignment :
+    acl_s44_participates false false = false := rfl
+
+/- Reviewed on 2026-12-16. Inducement includes attempts to induce another person to participate.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 44 Participation in pyramid schemes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee. -/
+def acl_s44_inducement (induces attempts_to_induce : Bool) : Bool :=
+  (induces || attempts_to_induce)
+theorem acl_s44_inducement_satisfying_assignment :
+    acl_s44_inducement false true = true := rfl
+theorem acl_s44_inducement_depends_on_induces :
+    (acl_s44_inducement false false = false) ∧
+      acl_s44_inducement true false = true := by constructor <;> rfl
+theorem acl_s44_inducement_depends_on_attempts_to_induce :
+    (acl_s44_inducement false false = false) ∧
+      acl_s44_inducement false true = true := by constructor <;> rfl
+theorem acl_s44_inducement_rejecting_assignment :
+    acl_s44_inducement false false = false := rfl
+
+/- Reviewed on 2026-12-16. The scheme requires both participation benefits and substantial recruitment-based inducement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7. -/
+def acl_s45_scheme (new_participants_must_make_benefit_to_existing_participant payments_entirely_or_substantially_induced_by_recruitment_prospect prospect_of_benefit_for_introducing_further_participants : Bool) : Bool :=
+  (new_participants_must_make_benefit_to_existing_participant && payments_entirely_or_substantially_induced_by_recruitment_prospect && prospect_of_benefit_for_introducing_further_participants)
+theorem acl_s45_scheme_satisfying_assignment :
+    acl_s45_scheme true true true = true := rfl
+theorem acl_s45_scheme_depends_on_new_participants_must_make_benefit_to_existing_participant :
+    (acl_s45_scheme false true true = false) ∧
+      acl_s45_scheme true true true = true := by constructor <;> rfl
+theorem acl_s45_scheme_depends_on_payments_entirely_or_substantially_induced_by_recruitment_prospect :
+    (acl_s45_scheme true false true = false) ∧
+      acl_s45_scheme true true true = true := by constructor <;> rfl
+theorem acl_s45_scheme_depends_on_prospect_of_benefit_for_introducing_further_participants :
+    (acl_s45_scheme true true false = false) ∧
+      acl_s45_scheme true true true = true := by constructor <;> rfl
+theorem acl_s45_scheme_rejecting_assignment :
+    acl_s45_scheme false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A new participant includes an applicant or invitee.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7. -/
+def acl_s45_new_participant (is_participant applied invited : Bool) : Bool :=
+  (is_participant || applied || invited)
+theorem acl_s45_new_participant_satisfying_assignment :
+    acl_s45_new_participant false false true = true := rfl
+theorem acl_s45_new_participant_depends_on_is_participant :
+    (acl_s45_new_participant false false false = false) ∧
+      acl_s45_new_participant true false false = true := by constructor <;> rfl
+theorem acl_s45_new_participant_depends_on_applied :
+    (acl_s45_new_participant false false false = false) ∧
+      acl_s45_new_participant false true false = true := by constructor <;> rfl
+theorem acl_s45_new_participant_depends_on_invited :
+    (acl_s45_new_participant false false false = false) ∧
+      acl_s45_new_participant false false true = true := by constructor <;> rfl
+theorem acl_s45_new_participant_rejecting_assignment :
+    acl_s45_new_participant false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Whether participation payments reasonably relate to the value of entitlements is a mandatory consideration for a marketing scheme.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec. -/
+def acl_s46_value_factor (payment_reasonably_related_to_value : Bool) : Bool :=
+  payment_reasonably_related_to_value
+theorem acl_s46_value_factor_satisfying_assignment :
+    acl_s46_value_factor true = true := rfl
+theorem acl_s46_value_factor_depends_on_payment_reasonably_related_to_value :
+    (acl_s46_value_factor false = false) ∧
+      acl_s46_value_factor true = true := by constructor <;> rfl
+theorem acl_s46_value_factor_rejecting_assignment :
+    acl_s46_value_factor false = false := rfl
+
+/- Reviewed on 2026-12-16. The comparative promotional emphasis on goods and recruitment is a mandatory consideration for a marketing scheme.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec. -/
+def acl_s46_emphasis_factor (promotion_emphasises_goods_over_recruitment : Bool) : Bool :=
+  promotion_emphasises_goods_over_recruitment
+theorem acl_s46_emphasis_factor_satisfying_assignment :
+    acl_s46_emphasis_factor true = true := rfl
+theorem acl_s46_emphasis_factor_depends_on_promotion_emphasises_goods_over_recruitment :
+    (acl_s46_emphasis_factor false = false) ∧
+      acl_s46_emphasis_factor true = true := by constructor <;> rfl
+theorem acl_s46_emphasis_factor_rejecting_assignment :
+    acl_s46_emphasis_factor false = false := rfl
+
+/- Reviewed on 2026-12-16. The listed matters do not limit other relevant considerations.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec. -/
+def acl_s46_other_factors (other_relevant_matter : Bool) : Bool :=
+  other_relevant_matter
+theorem acl_s46_other_factors_satisfying_assignment :
+    acl_s46_other_factors true = true := rfl
+theorem acl_s46_other_factors_depends_on_other_relevant_matter :
+    (acl_s46_other_factors false = false) ∧
+      acl_s46_other_factors true = true := by constructor <;> rfl
+theorem acl_s46_other_factors_rejecting_assignment :
+    acl_s46_other_factors false = false := rfl
+
+/- Reviewed on 2026-12-16. Supply in trade above the lowest displayed price is prohibited where multiple prices are displayed.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155. -/
+def acl_s47_supply (in_trade supplies_goods multiple_displayed_prices supplied_at_lowest_displayed_price : Bool) : Bool :=
+  (in_trade && supplies_goods && multiple_displayed_prices && (!supplied_at_lowest_displayed_price))
+theorem acl_s47_supply_satisfying_assignment :
+    acl_s47_supply true true true false = true := rfl
+theorem acl_s47_supply_depends_on_in_trade :
+    (acl_s47_supply false true true false = false) ∧
+      acl_s47_supply true true true false = true := by constructor <;> rfl
+theorem acl_s47_supply_depends_on_supplies_goods :
+    (acl_s47_supply true false true false = false) ∧
+      acl_s47_supply true true true false = true := by constructor <;> rfl
+theorem acl_s47_supply_depends_on_multiple_displayed_prices :
+    (acl_s47_supply true true false false = false) ∧
+      acl_s47_supply true true true false = true := by constructor <;> rfl
+theorem acl_s47_supply_depends_on_supplied_at_lowest_displayed_price :
+    (acl_s47_supply true true true false = true) ∧
+      acl_s47_supply true true true true = false := by constructor <;> rfl
+theorem acl_s47_supply_rejecting_assignment :
+    acl_s47_supply false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A displayed price requires one of the listed display sources, including qualifying catalogues.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155. -/
+def acl_s47_display_source (on_goods_or_covering connected_display encoded valid_public_catalogue other_reasonably_applicable_representation : Bool) : Bool :=
+  (on_goods_or_covering || connected_display || encoded || valid_public_catalogue || other_reasonably_applicable_representation)
+theorem acl_s47_display_source_satisfying_assignment :
+    acl_s47_display_source false false false false true = true := rfl
+theorem acl_s47_display_source_depends_on_on_goods_or_covering :
+    (acl_s47_display_source false false false false false = false) ∧
+      acl_s47_display_source true false false false false = true := by constructor <;> rfl
+theorem acl_s47_display_source_depends_on_connected_display :
+    (acl_s47_display_source false false false false false = false) ∧
+      acl_s47_display_source false true false false false = true := by constructor <;> rfl
+theorem acl_s47_display_source_depends_on_encoded :
+    (acl_s47_display_source false false false false false = false) ∧
+      acl_s47_display_source false false true false false = true := by constructor <;> rfl
+theorem acl_s47_display_source_depends_on_valid_public_catalogue :
+    (acl_s47_display_source false false false false false = false) ∧
+      acl_s47_display_source false false false true false = true := by constructor <;> rfl
+theorem acl_s47_display_source_depends_on_other_reasonably_applicable_representation :
+    (acl_s47_display_source false false false false false = false) ∧
+      acl_s47_display_source false false false false true = true := by constructor <;> rfl
+theorem acl_s47_display_source_rejecting_assignment :
+    acl_s47_display_source false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A location-restricted catalogue is not a display for a different location.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155. -/
+def acl_s47_catalogue_location (catalogue_location_restricted different_location : Bool) : Bool :=
+  (catalogue_location_restricted && different_location)
+theorem acl_s47_catalogue_location_satisfying_assignment :
+    acl_s47_catalogue_location true true = true := rfl
+theorem acl_s47_catalogue_location_depends_on_catalogue_location_restricted :
+    (acl_s47_catalogue_location false true = false) ∧
+      acl_s47_catalogue_location true true = true := by constructor <;> rfl
+theorem acl_s47_catalogue_location_depends_on_different_location :
+    (acl_s47_catalogue_location true false = false) ∧
+      acl_s47_catalogue_location true true = true := by constructor <;> rfl
+theorem acl_s47_catalogue_location_rejecting_assignment :
+    acl_s47_catalogue_location false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified exclusions override display status.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155. -/
+def acl_s47_excluded_display (wholly_obscured unit_price alternative_to_displayed_price foreign_currency unlikely_aud_interpretation : Bool) : Bool :=
+  (wholly_obscured || (unit_price && alternative_to_displayed_price) || foreign_currency || unlikely_aud_interpretation)
+theorem acl_s47_excluded_display_satisfying_assignment :
+    acl_s47_excluded_display false false false false true = true := rfl
+theorem acl_s47_excluded_display_depends_on_wholly_obscured :
+    (acl_s47_excluded_display false false false false false = false) ∧
+      acl_s47_excluded_display true false false false false = true := by constructor <;> rfl
+theorem acl_s47_excluded_display_depends_on_unit_price :
+    (acl_s47_excluded_display false false true false false = false) ∧
+      acl_s47_excluded_display false true true false false = true := by constructor <;> rfl
+theorem acl_s47_excluded_display_depends_on_alternative_to_displayed_price :
+    (acl_s47_excluded_display false true false false false = false) ∧
+      acl_s47_excluded_display false true true false false = true := by constructor <;> rfl
+theorem acl_s47_excluded_display_depends_on_foreign_currency :
+    (acl_s47_excluded_display false false false false false = false) ∧
+      acl_s47_excluded_display false false false true false = true := by constructor <;> rfl
+theorem acl_s47_excluded_display_depends_on_unlikely_aud_interpretation :
+    (acl_s47_excluded_display false false false false false = false) ∧
+      acl_s47_excluded_display false false false false true = true := by constructor <;> rfl
+theorem acl_s47_excluded_display_rejecting_assignment :
+    acl_s47_excluded_display false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Retraction with comparable circulation ends display status for catalogue or advertisement prices.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155. -/
+def acl_s47_retraction (catalogue_or_advertisement retracted similar_or_greater_audience : Bool) : Bool :=
+  (catalogue_or_advertisement && retracted && similar_or_greater_audience)
+theorem acl_s47_retraction_satisfying_assignment :
+    acl_s47_retraction true true true = true := rfl
+theorem acl_s47_retraction_depends_on_catalogue_or_advertisement :
+    (acl_s47_retraction false true true = false) ∧
+      acl_s47_retraction true true true = true := by constructor <;> rfl
+theorem acl_s47_retraction_depends_on_retracted :
+    (acl_s47_retraction true false true = false) ∧
+      acl_s47_retraction true true true = true := by constructor <;> rfl
+theorem acl_s47_retraction_depends_on_similar_or_greater_audience :
+    (acl_s47_retraction true true false = false) ∧
+      acl_s47_retraction true true true = true := by constructor <;> rfl
+theorem acl_s47_retraction_rejecting_assignment :
+    acl_s47_retraction false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A part-price representation in the specified consumer context requires a prominent single price, subject to exceptions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_single_required (in_trade household_kind supply_or_promotion_connection represents_part_consideration prominent_single_price : Bool) : Bool :=
+  (in_trade && household_kind && supply_or_promotion_connection && represents_part_consideration && (!prominent_single_price))
+theorem acl_s48_single_required_satisfying_assignment :
+    acl_s48_single_required true true true true false = true := rfl
+theorem acl_s48_single_required_depends_on_in_trade :
+    (acl_s48_single_required false true true true false = false) ∧
+      acl_s48_single_required true true true true false = true := by constructor <;> rfl
+theorem acl_s48_single_required_depends_on_household_kind :
+    (acl_s48_single_required true false true true false = false) ∧
+      acl_s48_single_required true true true true false = true := by constructor <;> rfl
+theorem acl_s48_single_required_depends_on_supply_or_promotion_connection :
+    (acl_s48_single_required true true false true false = false) ∧
+      acl_s48_single_required true true true true false = true := by constructor <;> rfl
+theorem acl_s48_single_required_depends_on_represents_part_consideration :
+    (acl_s48_single_required true true true false false = false) ∧
+      acl_s48_single_required true true true true false = true := by constructor <;> rfl
+theorem acl_s48_single_required_depends_on_prominent_single_price :
+    (acl_s48_single_required true true true true false = true) ∧
+      acl_s48_single_required true true true true true = false := by constructor <;> rfl
+theorem acl_s48_single_required_rejecting_assignment :
+    acl_s48_single_required false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Delivery charges need not be included in the single price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_delivery_permission (charge_for_sending_goods : Bool) : Bool :=
+  charge_for_sending_goods
+theorem acl_s48_delivery_permission_satisfying_assignment :
+    acl_s48_delivery_permission true = true := rfl
+theorem acl_s48_delivery_permission_depends_on_charge_for_sending_goods :
+    (acl_s48_delivery_permission false = false) ∧
+      acl_s48_delivery_permission true = true := by constructor <;> rfl
+theorem acl_s48_delivery_permission_rejecting_assignment :
+    acl_s48_delivery_permission false = false := rfl
+
+/- Reviewed on 2026-12-16. A known minimum delivery charge must also be specified if omitted.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_delivery_minimum (representation_under_subsection_one omitted_delivery_charge knows_minimum_delivery specifies_minimum_delivery : Bool) : Bool :=
+  (representation_under_subsection_one && omitted_delivery_charge && knows_minimum_delivery && (!specifies_minimum_delivery))
+theorem acl_s48_delivery_minimum_satisfying_assignment :
+    acl_s48_delivery_minimum true true true false = true := rfl
+theorem acl_s48_delivery_minimum_depends_on_representation_under_subsection_one :
+    (acl_s48_delivery_minimum false true true false = false) ∧
+      acl_s48_delivery_minimum true true true false = true := by constructor <;> rfl
+theorem acl_s48_delivery_minimum_depends_on_omitted_delivery_charge :
+    (acl_s48_delivery_minimum true false true false = false) ∧
+      acl_s48_delivery_minimum true true true false = true := by constructor <;> rfl
+theorem acl_s48_delivery_minimum_depends_on_knows_minimum_delivery :
+    (acl_s48_delivery_minimum true true false false = false) ∧
+      acl_s48_delivery_minimum true true true false = true := by constructor <;> rfl
+theorem acl_s48_delivery_minimum_depends_on_specifies_minimum_delivery :
+    (acl_s48_delivery_minimum true true true false = true) ∧
+      acl_s48_delivery_minimum true true true true = false := by constructor <;> rfl
+theorem acl_s48_delivery_minimum_rejecting_assignment :
+    acl_s48_delivery_minimum false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (1) does not apply to representations exclusively to a body corporate.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_corporate_exception (exclusively_to_body_corporate : Bool) : Bool :=
+  exclusively_to_body_corporate
+theorem acl_s48_corporate_exception_satisfying_assignment :
+    acl_s48_corporate_exception true = true := rfl
+theorem acl_s48_corporate_exception_depends_on_exclusively_to_body_corporate :
+    (acl_s48_corporate_exception false = false) ∧
+      acl_s48_corporate_exception true = true := by constructor <;> rfl
+theorem acl_s48_corporate_exception_rejecting_assignment :
+    acl_s48_corporate_exception false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (1) does not apply to prescribed classes meeting prescribed conditions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_prescribed_exception (prescribed_class prescribed_conditions_met : Bool) : Bool :=
+  (prescribed_class && prescribed_conditions_met)
+theorem acl_s48_prescribed_exception_satisfying_assignment :
+    acl_s48_prescribed_exception true true = true := rfl
+theorem acl_s48_prescribed_exception_depends_on_prescribed_class :
+    (acl_s48_prescribed_exception false true = false) ∧
+      acl_s48_prescribed_exception true true = true := by constructor <;> rfl
+theorem acl_s48_prescribed_exception_depends_on_prescribed_conditions_met :
+    (acl_s48_prescribed_exception true false = false) ∧
+      acl_s48_prescribed_exception true true = true := by constructor <;> rfl
+theorem acl_s48_prescribed_exception_rejecting_assignment :
+    acl_s48_prescribed_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. A single price must be at least as prominent as the most prominent part.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_prominence (single_at_least_as_prominent_as_largest_part : Bool) : Bool :=
+  single_at_least_as_prominent_as_largest_part
+theorem acl_s48_prominence_satisfying_assignment :
+    acl_s48_prominence true = true := rfl
+theorem acl_s48_prominence_depends_on_single_at_least_as_prominent_as_largest_part :
+    (acl_s48_prominence false = false) ∧
+      acl_s48_prominence true = true := by constructor <;> rfl
+theorem acl_s48_prominence_rejecting_assignment :
+    acl_s48_prominence false = false := rfl
+
+/- Reviewed on 2026-12-16. The prominence comparison does not apply to qualifying periodic service contracts.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_prominence_exception (services_under_contract supply_for_contract_term periodic_payments no_goods goods_directly_related : Bool) : Bool :=
+  (services_under_contract && supply_for_contract_term && periodic_payments && (no_goods || goods_directly_related))
+theorem acl_s48_prominence_exception_satisfying_assignment :
+    acl_s48_prominence_exception true true true false true = true := rfl
+theorem acl_s48_prominence_exception_depends_on_services_under_contract :
+    (acl_s48_prominence_exception false true true false true = false) ∧
+      acl_s48_prominence_exception true true true false true = true := by constructor <;> rfl
+theorem acl_s48_prominence_exception_depends_on_supply_for_contract_term :
+    (acl_s48_prominence_exception true false true false true = false) ∧
+      acl_s48_prominence_exception true true true false true = true := by constructor <;> rfl
+theorem acl_s48_prominence_exception_depends_on_periodic_payments :
+    (acl_s48_prominence_exception true true false false true = false) ∧
+      acl_s48_prominence_exception true true true false true = true := by constructor <;> rfl
+theorem acl_s48_prominence_exception_depends_on_no_goods :
+    (acl_s48_prominence_exception true true true false false = false) ∧
+      acl_s48_prominence_exception true true true true false = true := by constructor <;> rfl
+theorem acl_s48_prominence_exception_depends_on_goods_directly_related :
+    (acl_s48_prominence_exception true true true false false = false) ∧
+      acl_s48_prominence_exception true true true false true = true := by constructor <;> rfl
+theorem acl_s48_prominence_exception_rejecting_assignment :
+    acl_s48_prominence_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An optional charge is excluded if deselected or not expressly requested by the time of representation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_optional_charge_excluded (optional_charge deselected_or_not_requested_at_or_before_representation : Bool) : Bool :=
+  (optional_charge && deselected_or_not_requested_at_or_before_representation)
+theorem acl_s48_optional_charge_excluded_satisfying_assignment :
+    acl_s48_optional_charge_excluded true true = true := rfl
+theorem acl_s48_optional_charge_excluded_depends_on_optional_charge :
+    (acl_s48_optional_charge_excluded false true = false) ∧
+      acl_s48_optional_charge_excluded true true = true := by constructor <;> rfl
+theorem acl_s48_optional_charge_excluded_depends_on_deselected_or_not_requested_at_or_before_representation :
+    (acl_s48_optional_charge_excluded true false = false) ∧
+      acl_s48_optional_charge_excluded true true = true := by constructor <;> rfl
+theorem acl_s48_optional_charge_excluded_rejecting_assignment :
+    acl_s48_optional_charge_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. Quantifiable charges payable to the representer are included unless the optional-charge exception applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_charge_included (quantifiable payable_to_representer optional_charge deselected_or_not_requested_at_or_before_representation : Bool) : Bool :=
+  (quantifiable && payable_to_representer && (!(optional_charge && deselected_or_not_requested_at_or_before_representation)))
+theorem acl_s48_charge_included_satisfying_assignment :
+    acl_s48_charge_included true true false false = true := rfl
+theorem acl_s48_charge_included_depends_on_quantifiable :
+    (acl_s48_charge_included false true false false = false) ∧
+      acl_s48_charge_included true true false false = true := by constructor <;> rfl
+theorem acl_s48_charge_included_depends_on_payable_to_representer :
+    (acl_s48_charge_included true false false false = false) ∧
+      acl_s48_charge_included true true false false = true := by constructor <;> rfl
+theorem acl_s48_charge_included_depends_on_optional_charge :
+    (acl_s48_charge_included true true false true = true) ∧
+      acl_s48_charge_included true true true true = false := by constructor <;> rfl
+theorem acl_s48_charge_included_depends_on_deselected_or_not_requested_at_or_before_representation :
+    (acl_s48_charge_included true true true false = true) ∧
+      acl_s48_charge_included true true true true = false := by constructor <;> rfl
+theorem acl_s48_charge_included_rejecting_assignment :
+    acl_s48_charge_included false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Quantifiable qualifying taxes, duties, fees, levies and charges enter the single price.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324. -/
+def acl_s48_tax_included (quantifiable tax_imposed_on_representer statutory_arrangement_pays_another_person_tax : Bool) : Bool :=
+  (quantifiable && (tax_imposed_on_representer || statutory_arrangement_pays_another_person_tax))
+theorem acl_s48_tax_included_satisfying_assignment :
+    acl_s48_tax_included true false true = true := rfl
+theorem acl_s48_tax_included_depends_on_quantifiable :
+    (acl_s48_tax_included false false true = false) ∧
+      acl_s48_tax_included true false true = true := by constructor <;> rfl
+theorem acl_s48_tax_included_depends_on_tax_imposed_on_representer :
+    (acl_s48_tax_included true false false = false) ∧
+      acl_s48_tax_included true true false = true := by constructor <;> rfl
+theorem acl_s48_tax_included_depends_on_statutory_arrangement_pays_another_person_tax :
+    (acl_s48_tax_included true false false = false) ∧
+      acl_s48_tax_included true false true = true := by constructor <;> rfl
+theorem acl_s48_tax_included_rejecting_assignment :
+    acl_s48_tax_included false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Referral selling requires inducement through a later benefit contingent on a post-contract event.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 49 Referral selling.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711. -/
+def acl_s49_referral (in_trade induces_consumer_acquisition represents_later_benefit names_of_prospects otherwise_assists_supply_to_consumers contingent_on_post_contract_event : Bool) : Bool :=
+  (in_trade && induces_consumer_acquisition && represents_later_benefit && (names_of_prospects || otherwise_assists_supply_to_consumers) && contingent_on_post_contract_event)
+theorem acl_s49_referral_satisfying_assignment :
+    acl_s49_referral true true true false true true = true := rfl
+theorem acl_s49_referral_depends_on_in_trade :
+    (acl_s49_referral false true true false true true = false) ∧
+      acl_s49_referral true true true false true true = true := by constructor <;> rfl
+theorem acl_s49_referral_depends_on_induces_consumer_acquisition :
+    (acl_s49_referral true false true false true true = false) ∧
+      acl_s49_referral true true true false true true = true := by constructor <;> rfl
+theorem acl_s49_referral_depends_on_represents_later_benefit :
+    (acl_s49_referral true true false false true true = false) ∧
+      acl_s49_referral true true true false true true = true := by constructor <;> rfl
+theorem acl_s49_referral_depends_on_names_of_prospects :
+    (acl_s49_referral true true true false false true = false) ∧
+      acl_s49_referral true true true true false true = true := by constructor <;> rfl
+theorem acl_s49_referral_depends_on_otherwise_assists_supply_to_consumers :
+    (acl_s49_referral true true true false false true = false) ∧
+      acl_s49_referral true true true false true true = true := by constructor <;> rfl
+theorem acl_s49_referral_depends_on_contingent_on_post_contract_event :
+    (acl_s49_referral true true true false true false = false) ∧
+      acl_s49_referral true true true false true true = true := by constructor <;> rfl
+theorem acl_s49_referral_rejecting_assignment :
+    acl_s49_referral false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Physical force or undue harassment or coercion is prohibited in the listed connections.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 50 Harassment and coercion / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 4c01cb08cf7396e9004c487cdb8bd030f1355fb2dd7b8d74f4ac15670ae80182. -/
+def acl_s50_conduct (physical_force undue_harassment_or_coercion goods_services_supply_or_possible goods_services_payment land_sale_grant_or_possible land_payment : Bool) : Bool :=
+  ((physical_force || undue_harassment_or_coercion) && (goods_services_supply_or_possible || goods_services_payment || land_sale_grant_or_possible || land_payment))
+theorem acl_s50_conduct_satisfying_assignment :
+    acl_s50_conduct false true false false false true = true := rfl
+theorem acl_s50_conduct_depends_on_physical_force :
+    (acl_s50_conduct false false false false false true = false) ∧
+      acl_s50_conduct true false false false false true = true := by constructor <;> rfl
+theorem acl_s50_conduct_depends_on_undue_harassment_or_coercion :
+    (acl_s50_conduct false false false false false true = false) ∧
+      acl_s50_conduct false true false false false true = true := by constructor <;> rfl
+theorem acl_s50_conduct_depends_on_goods_services_supply_or_possible :
+    (acl_s50_conduct false true false false false false = false) ∧
+      acl_s50_conduct false true true false false false = true := by constructor <;> rfl
+theorem acl_s50_conduct_depends_on_goods_services_payment :
+    (acl_s50_conduct false true false false false false = false) ∧
+      acl_s50_conduct false true false true false false = true := by constructor <;> rfl
+theorem acl_s50_conduct_depends_on_land_sale_grant_or_possible :
+    (acl_s50_conduct false true false false false false = false) ∧
+      acl_s50_conduct false true false false true false = true := by constructor <;> rfl
+theorem acl_s50_conduct_depends_on_land_payment :
+    (acl_s50_conduct false true false false false false = false) ∧
+      acl_s50_conduct false true false false false true = true := by constructor <;> rfl
+theorem acl_s50_conduct_rejecting_assignment :
+    acl_s50_conduct false false false false false false = false := rfl
+
 def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -5194,5 +5845,365 @@ theorem acl_s42_scope_input_assignments_are_distinct : (booleanAssignments 4).No
 theorem acl_s42_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem acl_s42_scope_truth_table_true_count : booleanTrueCount acl_s42_scope_truth_table = 3 := by decide
 theorem acl_s42_scope_truth_table_false_count : booleanFalseCount acl_s42_scope_truth_table = 13 := by decide
+
+def acl_s43_assertion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [asserts_payment, publication_entry_relating_to_person_or_occupation, knows_authorised, reasonable_cause_authorised] =>
+        acl_s43_assertion asserts_payment publication_entry_relating_to_person_or_occupation knows_authorised reasonable_cause_authorised
+    | _ => false)
+theorem acl_s43_assertion_truth_table_row_count : acl_s43_assertion_truth_table.length = 16 := by simp [acl_s43_assertion_truth_table, booleanAssignments_length]
+theorem acl_s43_assertion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s43_assertion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s43_assertion_truth_table_true_count : booleanTrueCount acl_s43_assertion_truth_table = 1 := by decide
+theorem acl_s43_assertion_truth_table_false_count : booleanFalseCount acl_s43_assertion_truth_table = 15 := by decide
+
+def acl_s43_invoice_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [sends_document, states_entry_charge, relates_to_person_or_occupation, compliant_warning, knows_authorised, reasonable_cause_authorised] =>
+        acl_s43_invoice sends_document states_entry_charge relates_to_person_or_occupation compliant_warning knows_authorised reasonable_cause_authorised
+    | _ => false)
+theorem acl_s43_invoice_truth_table_row_count : acl_s43_invoice_truth_table.length = 64 := by simp [acl_s43_invoice_truth_table, booleanAssignments_length]
+theorem acl_s43_invoice_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s43_invoice_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s43_invoice_truth_table_true_count : booleanTrueCount acl_s43_invoice_truth_table = 1 := by decide
+theorem acl_s43_invoice_truth_table_false_count : booleanFalseCount acl_s43_invoice_truth_table = 63 := by decide
+
+def acl_s43_publisher_exception_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [audited_circulation_at_least_10000, latest_audit_by_specified_body, is_publisher, related_to_qualifying_publisher, government_or_authority, person_specified_in_regulations] =>
+        acl_s43_publisher_exception audited_circulation_at_least_10000 latest_audit_by_specified_body is_publisher related_to_qualifying_publisher government_or_authority person_specified_in_regulations
+    | _ => false)
+theorem acl_s43_publisher_exception_truth_table_row_count : acl_s43_publisher_exception_truth_table.length = 64 := by simp [acl_s43_publisher_exception_truth_table, booleanAssignments_length]
+theorem acl_s43_publisher_exception_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s43_publisher_exception_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s43_publisher_exception_truth_table_true_count : booleanTrueCount acl_s43_publisher_exception_truth_table = 57 := by decide
+theorem acl_s43_publisher_exception_truth_table_false_count : booleanFalseCount acl_s43_publisher_exception_truth_table = 7 := by decide
+
+def acl_s43_payment_protection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [charge_for_placing_entry, authorised] =>
+        acl_s43_payment_protection charge_for_placing_entry authorised
+    | _ => false)
+theorem acl_s43_payment_protection_truth_table_row_count : acl_s43_payment_protection_truth_table.length = 4 := by simp [acl_s43_payment_protection_truth_table, booleanAssignments_length]
+theorem acl_s43_payment_protection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s43_payment_protection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s43_payment_protection_truth_table_true_count : booleanTrueCount acl_s43_payment_protection_truth_table = 1 := by decide
+theorem acl_s43_payment_protection_truth_table_false_count : booleanFalseCount acl_s43_payment_protection_truth_table = 3 := by decide
+
+def acl_s43_authorisation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [signed_by_person_or_authorised_agent, copy_given_before_assertion, specifies_publisher_name_and_address, specifies_entry_particulars, specifies_charge, specifies_charge_basis] =>
+        acl_s43_authorisation signed_by_person_or_authorised_agent copy_given_before_assertion specifies_publisher_name_and_address specifies_entry_particulars specifies_charge specifies_charge_basis
+    | _ => false)
+theorem acl_s43_authorisation_truth_table_row_count : acl_s43_authorisation_truth_table.length = 64 := by simp [acl_s43_authorisation_truth_table, booleanAssignments_length]
+theorem acl_s43_authorisation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s43_authorisation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s43_authorisation_truth_table_true_count : booleanTrueCount acl_s43_authorisation_truth_table = 3 := by decide
+theorem acl_s43_authorisation_truth_table_false_count : booleanFalseCount acl_s43_authorisation_truth_table = 61 := by decide
+
+def acl_s43_onus_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proceeding_against_person] =>
+        acl_s43_onus proceeding_against_person
+    | _ => false)
+theorem acl_s43_onus_truth_table_row_count : acl_s43_onus_truth_table.length = 2 := by simp [acl_s43_onus_truth_table, booleanAssignments_length]
+theorem acl_s43_onus_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s43_onus_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s43_onus_truth_table_true_count : booleanTrueCount acl_s43_onus_truth_table = 1 := by decide
+theorem acl_s43_onus_truth_table_false_count : booleanFalseCount acl_s43_onus_truth_table = 1 := by decide
+
+def acl_s44_participates_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [establishes_or_promotes, takes_part_in_any_capacity] =>
+        acl_s44_participates establishes_or_promotes takes_part_in_any_capacity
+    | _ => false)
+theorem acl_s44_participates_truth_table_row_count : acl_s44_participates_truth_table.length = 4 := by simp [acl_s44_participates_truth_table, booleanAssignments_length]
+theorem acl_s44_participates_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s44_participates_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s44_participates_truth_table_true_count : booleanTrueCount acl_s44_participates_truth_table = 3 := by decide
+theorem acl_s44_participates_truth_table_false_count : booleanFalseCount acl_s44_participates_truth_table = 1 := by decide
+
+def acl_s44_inducement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [induces, attempts_to_induce] =>
+        acl_s44_inducement induces attempts_to_induce
+    | _ => false)
+theorem acl_s44_inducement_truth_table_row_count : acl_s44_inducement_truth_table.length = 4 := by simp [acl_s44_inducement_truth_table, booleanAssignments_length]
+theorem acl_s44_inducement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s44_inducement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s44_inducement_truth_table_true_count : booleanTrueCount acl_s44_inducement_truth_table = 3 := by decide
+theorem acl_s44_inducement_truth_table_false_count : booleanFalseCount acl_s44_inducement_truth_table = 1 := by decide
+
+def acl_s45_scheme_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [new_participants_must_make_benefit_to_existing_participant, payments_entirely_or_substantially_induced_by_recruitment_prospect, prospect_of_benefit_for_introducing_further_participants] =>
+        acl_s45_scheme new_participants_must_make_benefit_to_existing_participant payments_entirely_or_substantially_induced_by_recruitment_prospect prospect_of_benefit_for_introducing_further_participants
+    | _ => false)
+theorem acl_s45_scheme_truth_table_row_count : acl_s45_scheme_truth_table.length = 8 := by simp [acl_s45_scheme_truth_table, booleanAssignments_length]
+theorem acl_s45_scheme_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s45_scheme_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s45_scheme_truth_table_true_count : booleanTrueCount acl_s45_scheme_truth_table = 1 := by decide
+theorem acl_s45_scheme_truth_table_false_count : booleanFalseCount acl_s45_scheme_truth_table = 7 := by decide
+
+def acl_s45_new_participant_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [is_participant, applied, invited] =>
+        acl_s45_new_participant is_participant applied invited
+    | _ => false)
+theorem acl_s45_new_participant_truth_table_row_count : acl_s45_new_participant_truth_table.length = 8 := by simp [acl_s45_new_participant_truth_table, booleanAssignments_length]
+theorem acl_s45_new_participant_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s45_new_participant_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s45_new_participant_truth_table_true_count : booleanTrueCount acl_s45_new_participant_truth_table = 7 := by decide
+theorem acl_s45_new_participant_truth_table_false_count : booleanFalseCount acl_s45_new_participant_truth_table = 1 := by decide
+
+def acl_s46_value_factor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [payment_reasonably_related_to_value] =>
+        acl_s46_value_factor payment_reasonably_related_to_value
+    | _ => false)
+theorem acl_s46_value_factor_truth_table_row_count : acl_s46_value_factor_truth_table.length = 2 := by simp [acl_s46_value_factor_truth_table, booleanAssignments_length]
+theorem acl_s46_value_factor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s46_value_factor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s46_value_factor_truth_table_true_count : booleanTrueCount acl_s46_value_factor_truth_table = 1 := by decide
+theorem acl_s46_value_factor_truth_table_false_count : booleanFalseCount acl_s46_value_factor_truth_table = 1 := by decide
+
+def acl_s46_emphasis_factor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [promotion_emphasises_goods_over_recruitment] =>
+        acl_s46_emphasis_factor promotion_emphasises_goods_over_recruitment
+    | _ => false)
+theorem acl_s46_emphasis_factor_truth_table_row_count : acl_s46_emphasis_factor_truth_table.length = 2 := by simp [acl_s46_emphasis_factor_truth_table, booleanAssignments_length]
+theorem acl_s46_emphasis_factor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s46_emphasis_factor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s46_emphasis_factor_truth_table_true_count : booleanTrueCount acl_s46_emphasis_factor_truth_table = 1 := by decide
+theorem acl_s46_emphasis_factor_truth_table_false_count : booleanFalseCount acl_s46_emphasis_factor_truth_table = 1 := by decide
+
+def acl_s46_other_factors_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_relevant_matter] =>
+        acl_s46_other_factors other_relevant_matter
+    | _ => false)
+theorem acl_s46_other_factors_truth_table_row_count : acl_s46_other_factors_truth_table.length = 2 := by simp [acl_s46_other_factors_truth_table, booleanAssignments_length]
+theorem acl_s46_other_factors_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s46_other_factors_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s46_other_factors_truth_table_true_count : booleanTrueCount acl_s46_other_factors_truth_table = 1 := by decide
+theorem acl_s46_other_factors_truth_table_false_count : booleanFalseCount acl_s46_other_factors_truth_table = 1 := by decide
+
+def acl_s47_supply_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [in_trade, supplies_goods, multiple_displayed_prices, supplied_at_lowest_displayed_price] =>
+        acl_s47_supply in_trade supplies_goods multiple_displayed_prices supplied_at_lowest_displayed_price
+    | _ => false)
+theorem acl_s47_supply_truth_table_row_count : acl_s47_supply_truth_table.length = 16 := by simp [acl_s47_supply_truth_table, booleanAssignments_length]
+theorem acl_s47_supply_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s47_supply_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s47_supply_truth_table_true_count : booleanTrueCount acl_s47_supply_truth_table = 1 := by decide
+theorem acl_s47_supply_truth_table_false_count : booleanFalseCount acl_s47_supply_truth_table = 15 := by decide
+
+def acl_s47_display_source_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [on_goods_or_covering, connected_display, encoded, valid_public_catalogue, other_reasonably_applicable_representation] =>
+        acl_s47_display_source on_goods_or_covering connected_display encoded valid_public_catalogue other_reasonably_applicable_representation
+    | _ => false)
+theorem acl_s47_display_source_truth_table_row_count : acl_s47_display_source_truth_table.length = 32 := by simp [acl_s47_display_source_truth_table, booleanAssignments_length]
+theorem acl_s47_display_source_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s47_display_source_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s47_display_source_truth_table_true_count : booleanTrueCount acl_s47_display_source_truth_table = 31 := by decide
+theorem acl_s47_display_source_truth_table_false_count : booleanFalseCount acl_s47_display_source_truth_table = 1 := by decide
+
+def acl_s47_catalogue_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [catalogue_location_restricted, different_location] =>
+        acl_s47_catalogue_location catalogue_location_restricted different_location
+    | _ => false)
+theorem acl_s47_catalogue_location_truth_table_row_count : acl_s47_catalogue_location_truth_table.length = 4 := by simp [acl_s47_catalogue_location_truth_table, booleanAssignments_length]
+theorem acl_s47_catalogue_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s47_catalogue_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s47_catalogue_location_truth_table_true_count : booleanTrueCount acl_s47_catalogue_location_truth_table = 1 := by decide
+theorem acl_s47_catalogue_location_truth_table_false_count : booleanFalseCount acl_s47_catalogue_location_truth_table = 3 := by decide
+
+def acl_s47_excluded_display_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [wholly_obscured, unit_price, alternative_to_displayed_price, foreign_currency, unlikely_aud_interpretation] =>
+        acl_s47_excluded_display wholly_obscured unit_price alternative_to_displayed_price foreign_currency unlikely_aud_interpretation
+    | _ => false)
+theorem acl_s47_excluded_display_truth_table_row_count : acl_s47_excluded_display_truth_table.length = 32 := by simp [acl_s47_excluded_display_truth_table, booleanAssignments_length]
+theorem acl_s47_excluded_display_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s47_excluded_display_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s47_excluded_display_truth_table_true_count : booleanTrueCount acl_s47_excluded_display_truth_table = 29 := by decide
+theorem acl_s47_excluded_display_truth_table_false_count : booleanFalseCount acl_s47_excluded_display_truth_table = 3 := by decide
+
+def acl_s47_retraction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [catalogue_or_advertisement, retracted, similar_or_greater_audience] =>
+        acl_s47_retraction catalogue_or_advertisement retracted similar_or_greater_audience
+    | _ => false)
+theorem acl_s47_retraction_truth_table_row_count : acl_s47_retraction_truth_table.length = 8 := by simp [acl_s47_retraction_truth_table, booleanAssignments_length]
+theorem acl_s47_retraction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s47_retraction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s47_retraction_truth_table_true_count : booleanTrueCount acl_s47_retraction_truth_table = 1 := by decide
+theorem acl_s47_retraction_truth_table_false_count : booleanFalseCount acl_s47_retraction_truth_table = 7 := by decide
+
+def acl_s48_single_required_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, household_kind, supply_or_promotion_connection, represents_part_consideration, prominent_single_price] =>
+        acl_s48_single_required in_trade household_kind supply_or_promotion_connection represents_part_consideration prominent_single_price
+    | _ => false)
+theorem acl_s48_single_required_truth_table_row_count : acl_s48_single_required_truth_table.length = 32 := by simp [acl_s48_single_required_truth_table, booleanAssignments_length]
+theorem acl_s48_single_required_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s48_single_required_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s48_single_required_truth_table_true_count : booleanTrueCount acl_s48_single_required_truth_table = 1 := by decide
+theorem acl_s48_single_required_truth_table_false_count : booleanFalseCount acl_s48_single_required_truth_table = 31 := by decide
+
+def acl_s48_delivery_permission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [charge_for_sending_goods] =>
+        acl_s48_delivery_permission charge_for_sending_goods
+    | _ => false)
+theorem acl_s48_delivery_permission_truth_table_row_count : acl_s48_delivery_permission_truth_table.length = 2 := by simp [acl_s48_delivery_permission_truth_table, booleanAssignments_length]
+theorem acl_s48_delivery_permission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s48_delivery_permission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s48_delivery_permission_truth_table_true_count : booleanTrueCount acl_s48_delivery_permission_truth_table = 1 := by decide
+theorem acl_s48_delivery_permission_truth_table_false_count : booleanFalseCount acl_s48_delivery_permission_truth_table = 1 := by decide
+
+def acl_s48_delivery_minimum_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [representation_under_subsection_one, omitted_delivery_charge, knows_minimum_delivery, specifies_minimum_delivery] =>
+        acl_s48_delivery_minimum representation_under_subsection_one omitted_delivery_charge knows_minimum_delivery specifies_minimum_delivery
+    | _ => false)
+theorem acl_s48_delivery_minimum_truth_table_row_count : acl_s48_delivery_minimum_truth_table.length = 16 := by simp [acl_s48_delivery_minimum_truth_table, booleanAssignments_length]
+theorem acl_s48_delivery_minimum_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s48_delivery_minimum_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s48_delivery_minimum_truth_table_true_count : booleanTrueCount acl_s48_delivery_minimum_truth_table = 1 := by decide
+theorem acl_s48_delivery_minimum_truth_table_false_count : booleanFalseCount acl_s48_delivery_minimum_truth_table = 15 := by decide
+
+def acl_s48_corporate_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exclusively_to_body_corporate] =>
+        acl_s48_corporate_exception exclusively_to_body_corporate
+    | _ => false)
+theorem acl_s48_corporate_exception_truth_table_row_count : acl_s48_corporate_exception_truth_table.length = 2 := by simp [acl_s48_corporate_exception_truth_table, booleanAssignments_length]
+theorem acl_s48_corporate_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s48_corporate_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s48_corporate_exception_truth_table_true_count : booleanTrueCount acl_s48_corporate_exception_truth_table = 1 := by decide
+theorem acl_s48_corporate_exception_truth_table_false_count : booleanFalseCount acl_s48_corporate_exception_truth_table = 1 := by decide
+
+def acl_s48_prescribed_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribed_class, prescribed_conditions_met] =>
+        acl_s48_prescribed_exception prescribed_class prescribed_conditions_met
+    | _ => false)
+theorem acl_s48_prescribed_exception_truth_table_row_count : acl_s48_prescribed_exception_truth_table.length = 4 := by simp [acl_s48_prescribed_exception_truth_table, booleanAssignments_length]
+theorem acl_s48_prescribed_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s48_prescribed_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s48_prescribed_exception_truth_table_true_count : booleanTrueCount acl_s48_prescribed_exception_truth_table = 1 := by decide
+theorem acl_s48_prescribed_exception_truth_table_false_count : booleanFalseCount acl_s48_prescribed_exception_truth_table = 3 := by decide
+
+def acl_s48_prominence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [single_at_least_as_prominent_as_largest_part] =>
+        acl_s48_prominence single_at_least_as_prominent_as_largest_part
+    | _ => false)
+theorem acl_s48_prominence_truth_table_row_count : acl_s48_prominence_truth_table.length = 2 := by simp [acl_s48_prominence_truth_table, booleanAssignments_length]
+theorem acl_s48_prominence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s48_prominence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s48_prominence_truth_table_true_count : booleanTrueCount acl_s48_prominence_truth_table = 1 := by decide
+theorem acl_s48_prominence_truth_table_false_count : booleanFalseCount acl_s48_prominence_truth_table = 1 := by decide
+
+def acl_s48_prominence_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [services_under_contract, supply_for_contract_term, periodic_payments, no_goods, goods_directly_related] =>
+        acl_s48_prominence_exception services_under_contract supply_for_contract_term periodic_payments no_goods goods_directly_related
+    | _ => false)
+theorem acl_s48_prominence_exception_truth_table_row_count : acl_s48_prominence_exception_truth_table.length = 32 := by simp [acl_s48_prominence_exception_truth_table, booleanAssignments_length]
+theorem acl_s48_prominence_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s48_prominence_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s48_prominence_exception_truth_table_true_count : booleanTrueCount acl_s48_prominence_exception_truth_table = 3 := by decide
+theorem acl_s48_prominence_exception_truth_table_false_count : booleanFalseCount acl_s48_prominence_exception_truth_table = 29 := by decide
+
+def acl_s48_optional_charge_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [optional_charge, deselected_or_not_requested_at_or_before_representation] =>
+        acl_s48_optional_charge_excluded optional_charge deselected_or_not_requested_at_or_before_representation
+    | _ => false)
+theorem acl_s48_optional_charge_excluded_truth_table_row_count : acl_s48_optional_charge_excluded_truth_table.length = 4 := by simp [acl_s48_optional_charge_excluded_truth_table, booleanAssignments_length]
+theorem acl_s48_optional_charge_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s48_optional_charge_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s48_optional_charge_excluded_truth_table_true_count : booleanTrueCount acl_s48_optional_charge_excluded_truth_table = 1 := by decide
+theorem acl_s48_optional_charge_excluded_truth_table_false_count : booleanFalseCount acl_s48_optional_charge_excluded_truth_table = 3 := by decide
+
+def acl_s48_charge_included_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [quantifiable, payable_to_representer, optional_charge, deselected_or_not_requested_at_or_before_representation] =>
+        acl_s48_charge_included quantifiable payable_to_representer optional_charge deselected_or_not_requested_at_or_before_representation
+    | _ => false)
+theorem acl_s48_charge_included_truth_table_row_count : acl_s48_charge_included_truth_table.length = 16 := by simp [acl_s48_charge_included_truth_table, booleanAssignments_length]
+theorem acl_s48_charge_included_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s48_charge_included_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s48_charge_included_truth_table_true_count : booleanTrueCount acl_s48_charge_included_truth_table = 3 := by decide
+theorem acl_s48_charge_included_truth_table_false_count : booleanFalseCount acl_s48_charge_included_truth_table = 13 := by decide
+
+def acl_s48_tax_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [quantifiable, tax_imposed_on_representer, statutory_arrangement_pays_another_person_tax] =>
+        acl_s48_tax_included quantifiable tax_imposed_on_representer statutory_arrangement_pays_another_person_tax
+    | _ => false)
+theorem acl_s48_tax_included_truth_table_row_count : acl_s48_tax_included_truth_table.length = 8 := by simp [acl_s48_tax_included_truth_table, booleanAssignments_length]
+theorem acl_s48_tax_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s48_tax_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s48_tax_included_truth_table_true_count : booleanTrueCount acl_s48_tax_included_truth_table = 3 := by decide
+theorem acl_s48_tax_included_truth_table_false_count : booleanFalseCount acl_s48_tax_included_truth_table = 5 := by decide
+
+def acl_s49_referral_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [in_trade, induces_consumer_acquisition, represents_later_benefit, names_of_prospects, otherwise_assists_supply_to_consumers, contingent_on_post_contract_event] =>
+        acl_s49_referral in_trade induces_consumer_acquisition represents_later_benefit names_of_prospects otherwise_assists_supply_to_consumers contingent_on_post_contract_event
+    | _ => false)
+theorem acl_s49_referral_truth_table_row_count : acl_s49_referral_truth_table.length = 64 := by simp [acl_s49_referral_truth_table, booleanAssignments_length]
+theorem acl_s49_referral_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s49_referral_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s49_referral_truth_table_true_count : booleanTrueCount acl_s49_referral_truth_table = 3 := by decide
+theorem acl_s49_referral_truth_table_false_count : booleanFalseCount acl_s49_referral_truth_table = 61 := by decide
+
+def acl_s50_conduct_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [physical_force, undue_harassment_or_coercion, goods_services_supply_or_possible, goods_services_payment, land_sale_grant_or_possible, land_payment] =>
+        acl_s50_conduct physical_force undue_harassment_or_coercion goods_services_supply_or_possible goods_services_payment land_sale_grant_or_possible land_payment
+    | _ => false)
+theorem acl_s50_conduct_truth_table_row_count : acl_s50_conduct_truth_table.length = 64 := by simp [acl_s50_conduct_truth_table, booleanAssignments_length]
+theorem acl_s50_conduct_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_s50_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_s50_conduct_truth_table_true_count : booleanTrueCount acl_s50_conduct_truth_table = 45 := by decide
+theorem acl_s50_conduct_truth_table_false_count : booleanFalseCount acl_s50_conduct_truth_table = 19 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

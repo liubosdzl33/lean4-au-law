@@ -1,12 +1,19 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,872
-Commonwealth rule records across 481 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,902
+Commonwealth rule records across 489 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Authorisation, pyramid schemes and pricing
+
+ACL sections 43–50 add 30 records. Thirteen local attempts used 6,210 prompt
+and 3,088 generated tokens in 32.019 seconds. Five drafts were compared in
+17 cases. Luna remains unmeasured. The [segment campaign](SEGMENT_CAMPAIGN.md)
+now processes pinned Commonwealth sources serially. Its drafts require review.
 
 ## Payment acceptance and unsolicited supply
 

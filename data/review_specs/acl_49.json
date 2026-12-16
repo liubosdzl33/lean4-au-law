@@ -1,0 +1,61 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "49",
+  "provision_key": "v3:d26a5dc5ce137c9d87608717fce69cfbd0d796288660c47d920c277bffb2506c",
+  "provision_sha256": "5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "49": {
+      "start": 0,
+      "end": 622,
+      "sha256": "5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s49_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "in_trade",
+        "induces_consumer_acquisition",
+        "represents_later_benefit",
+        "names_of_prospects",
+        "otherwise_assists_supply_to_consumers",
+        "contingent_on_post_contract_event"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "induces_consumer_acquisition"
+          },
+          {
+            "var": "represents_later_benefit"
+          },
+          {
+            "or": [
+              {
+                "var": "names_of_prospects"
+              },
+              {
+                "var": "otherwise_assists_supply_to_consumers"
+              }
+            ]
+          },
+          {
+            "var": "contingent_on_post_contract_event"
+          }
+        ]
+      },
+      "review_note": "Referral selling requires inducement through a later benefit contingent on a post-contract event.",
+      "passage_ids": [
+        "49"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "method": "Selected source-bound cases with explicit input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-43-5.json",
+      "candidate_sha256": "2e369627e870c1a3e40dffb92c6a8fd54ff08dba18e35537a9ea6bc3f6ae78e7",
+      "reviewed_rule": "acl_s43_authorisation",
+      "reviewed_formula_sha256": "e018e8dd366ad2585371125b92030097f977987a03df5ee1fc10fa5d130d3064",
+      "findings": "Assumes signature by the person or authorised agent and copy before assertion. A charge basis is sufficient.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "document_signed": true,
+            "copy_given": true,
+            "document_specifies_name_address": true,
+            "document_specifies_particulars": true,
+            "document_specifies_charge": true
+          },
+          "reviewed_inputs": {
+            "signed_by_person_or_authorised_agent": true,
+            "copy_given_before_assertion": true,
+            "specifies_publisher_name_and_address": true,
+            "specifies_entry_particulars": true,
+            "specifies_charge": true,
+            "specifies_charge_basis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "document_signed": true,
+            "copy_given": true,
+            "document_specifies_name_address": true,
+            "document_specifies_particulars": true,
+            "document_specifies_charge": false
+          },
+          "reviewed_inputs": {
+            "signed_by_person_or_authorised_agent": true,
+            "copy_given_before_assertion": true,
+            "specifies_publisher_name_and_address": true,
+            "specifies_entry_particulars": true,
+            "specifies_charge": false,
+            "specifies_charge_basis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "document_signed": true,
+            "copy_given": false,
+            "document_specifies_name_address": true,
+            "document_specifies_particulars": true,
+            "document_specifies_charge": true
+          },
+          "reviewed_inputs": {
+            "signed_by_person_or_authorised_agent": true,
+            "copy_given_before_assertion": false,
+            "specifies_publisher_name_and_address": true,
+            "specifies_entry_particulars": true,
+            "specifies_charge": true,
+            "specifies_charge_basis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-45-1.json",
+      "candidate_sha256": "ec8c291bc0a2f442b5a33c88f3a446ba96c3dd50d5aa4dc2af4e0053f38339de",
+      "reviewed_rule": "acl_s45_scheme",
+      "reviewed_formula_sha256": "6b23ecd3b9741551fc0b5876cf793d3eeb19529366efa20c6cd369a92576b245",
+      "findings": "Payment labels alone do not establish mandatory payment or substantial inducement. The comparison assumes the participation label means a mandatory benefit to another participant.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "has_participation_payments": true,
+            "has_recruitment_payments": true
+          },
+          "reviewed_inputs": {
+            "new_participants_must_make_benefit_to_existing_participant": true,
+            "payments_entirely_or_substantially_induced_by_recruitment_prospect": true,
+            "prospect_of_benefit_for_introducing_further_participants": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "has_participation_payments": true,
+            "has_recruitment_payments": true
+          },
+          "reviewed_inputs": {
+            "new_participants_must_make_benefit_to_existing_participant": true,
+            "payments_entirely_or_substantially_induced_by_recruitment_prospect": false,
+            "prospect_of_benefit_for_introducing_further_participants": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "has_participation_payments": false,
+            "has_recruitment_payments": true
+          },
+          "reviewed_inputs": {
+            "new_participants_must_make_benefit_to_existing_participant": false,
+            "payments_entirely_or_substantially_induced_by_recruitment_prospect": true,
+            "prospect_of_benefit_for_introducing_further_participants": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-48-7.json",
+      "candidate_sha256": "50c5b18b8ce9cfc4902229df48335fa7ad385504f8209a5f1ce49f5bfd63cc85",
+      "reviewed_rule": "acl_s48_charge_included",
+      "reviewed_formula_sha256": "230f915c196076c52f29c81d2da2fa79fe7d1eb5edd9585ac7a5960cae139096",
+      "findings": "Assumes deselection occurred before representation. The draft omits the optional and express-request distinctions.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "charge_payable_to_representative": true,
+            "charge_not_deselected_before_representation": true,
+            "charge_quantifiable_at_time_of_representation": true
+          },
+          "reviewed_inputs": {
+            "quantifiable": true,
+            "payable_to_representer": true,
+            "optional_charge": false,
+            "deselected_or_not_requested_at_or_before_representation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "charge_payable_to_representative": true,
+            "charge_not_deselected_before_representation": true,
+            "charge_quantifiable_at_time_of_representation": true
+          },
+          "reviewed_inputs": {
+            "quantifiable": true,
+            "payable_to_representer": true,
+            "optional_charge": true,
+            "deselected_or_not_requested_at_or_before_representation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "charge_payable_to_representative": true,
+            "charge_not_deselected_before_representation": true,
+            "charge_quantifiable_at_time_of_representation": true
+          },
+          "reviewed_inputs": {
+            "quantifiable": true,
+            "payable_to_representer": true,
+            "optional_charge": true,
+            "deselected_or_not_requested_at_or_before_representation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "charge_payable_to_representative": true,
+            "charge_not_deselected_before_representation": false,
+            "charge_quantifiable_at_time_of_representation": true
+          },
+          "reviewed_inputs": {
+            "quantifiable": true,
+            "payable_to_representer": true,
+            "optional_charge": true,
+            "deselected_or_not_requested_at_or_before_representation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-49.json",
+      "candidate_sha256": "bc42d1ff84680cb0ea7669b3552f5991eae578c78a3f0d79c84ac3402c7d5eab",
+      "reviewed_rule": "acl_s49_referral",
+      "reviewed_formula_sha256": "42ee9052c74483dbaca34c49c1e9279d84f8ed6426cfec17a5717900cbbe9da5",
+      "findings": "Trade is assumed. The draft omits the required referral or assistance connection.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "induce_consumer_acquire_goods_services": true,
+            "represent_rebate_commission_other_benefit": true,
+            "receipt_benefit_contingent_event_after_contract": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "induces_consumer_acquisition": true,
+            "represents_later_benefit": true,
+            "names_of_prospects": true,
+            "otherwise_assists_supply_to_consumers": false,
+            "contingent_on_post_contract_event": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "induce_consumer_acquire_goods_services": true,
+            "represent_rebate_commission_other_benefit": true,
+            "receipt_benefit_contingent_event_after_contract": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "induces_consumer_acquisition": true,
+            "represents_later_benefit": true,
+            "names_of_prospects": false,
+            "otherwise_assists_supply_to_consumers": false,
+            "contingent_on_post_contract_event": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "induce_consumer_acquire_goods_services": true,
+            "represent_rebate_commission_other_benefit": false,
+            "receipt_benefit_contingent_event_after_contract": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "induces_consumer_acquisition": true,
+            "represents_later_benefit": false,
+            "names_of_prospects": true,
+            "otherwise_assists_supply_to_consumers": false,
+            "contingent_on_post_contract_event": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-50-1.json",
+      "candidate_sha256": "380a9023585bb7d32e823f8ead1e8dee5445ce6ca7749fda870bcf037ea6cd6a",
+      "reviewed_rule": "acl_s50_conduct",
+      "reviewed_formula_sha256": "d18cd9439dcef47eb5f0acabff3c7153c149bd581d343641c221987227452568",
+      "findings": "The draft negates all conduct and omits the connection requirement. Its result is compared to prohibited conduct.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "physical_force_used": true,
+            "undue_harassment_occurred": false,
+            "coercion_applied": false
+          },
+          "reviewed_inputs": {
+            "physical_force": true,
+            "undue_harassment_or_coercion": false,
+            "goods_services_supply_or_possible": true,
+            "goods_services_payment": false,
+            "land_sale_grant_or_possible": false,
+            "land_payment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "physical_force_used": false,
+            "undue_harassment_occurred": true,
+            "coercion_applied": false
+          },
+          "reviewed_inputs": {
+            "physical_force": false,
+            "undue_harassment_or_coercion": true,
+            "goods_services_supply_or_possible": true,
+            "goods_services_payment": false,
+            "land_sale_grant_or_possible": false,
+            "land_payment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "physical_force_used": false,
+            "undue_harassment_occurred": false,
+            "coercion_applied": false
+          },
+          "reviewed_inputs": {
+            "physical_force": false,
+            "undue_harassment_or_coercion": false,
+            "goods_services_supply_or_possible": true,
+            "goods_services_payment": false,
+            "land_sale_grant_or_possible": false,
+            "land_payment": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "physical_force_used": true,
+            "undue_harassment_occurred": false,
+            "coercion_applied": false
+          },
+          "reviewed_inputs": {
+            "physical_force": true,
+            "undue_harassment_or_coercion": false,
+            "goods_services_supply_or_possible": false,
+            "goods_services_payment": false,
+            "land_sale_grant_or_possible": false,
+            "land_payment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ],
+  "unmapped": [
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-44-2.json",
+      "candidate_sha256": "d3bcb3411c57d524113fd0013e2b66e5be6dec14c67bf464dceade2c37b6858b",
+      "reason": "The draft's participation input cannot distinguish actual participation from the scheme being the intended target."
+    },
+    {
+      "candidate": "reports/candidates/pyramid_pricing/acl-46-1.json",
+      "candidate_sha256": "a305b0ab011830fa24d1a630bf52c77b20adb0a5b2ed3d24fc6f495b8ae15406",
+      "reason": "A conjunction of factor findings cannot represent the duty to consider both factors without determining the outcome."
+    }
+  ]
+}

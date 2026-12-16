@@ -169,14 +169,18 @@ def main() -> int:
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--max-new", type=int, default=1)
     parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument("--max-retry-rounds", type=int, help="cap retries per failed segment")
     parser.add_argument("--check-lean", action="store_true")
     args = parser.parse_args()
-    if not 100 <= args.max_chars <= 12000 or args.max_new < 1:
+    if (not 100 <= args.max_chars <= 12000 or args.max_new < 1
+            or (args.max_retry_rounds is not None and args.max_retry_rounds < 1)):
         parser.error("invalid character or job limit")
     if (args.drafts or args.provision_key) and (not args.source_key or len(args.source_key) != 1):
         parser.error("drafting requires exactly one source")
     if (args.provision_key or args.check_drafts) and not args.drafts:
         parser.error("--provision-key and --check-drafts require --drafts")
+    if args.max_retry_rounds is not None and not args.retry_failed:
+        parser.error("--max-retry-rounds requires --retry-failed")
     if args.check_plan and args.drafts:
         parser.error("--check-plan cannot be combined with drafting")
     if args.check_drafts and not args.drafts.is_file():
@@ -244,8 +248,12 @@ def main() -> int:
                 previous = results.get(seg["id"])
                 if previous and not (args.retry_failed and previous["status"] == "failed"):
                     continue
+                if (previous and args.max_retry_rounds is not None
+                        and previous.get("retry_round", 0) >= args.max_retry_rounds):
+                    continue
                 result = draft_segment(source, by_key[seg["provision_key"]], seg, args.model, args.check_lean)
                 if previous:
+                    result["retry_round"] = previous.get("retry_round", 0) + 1
                     result["previous_attempts"] = previous.get("previous_attempts", []) + previous["attempts"]
                 record = {"segment": seg, **result}
                 append_checkpoint(args.drafts, record)

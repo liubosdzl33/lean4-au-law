@@ -1,0 +1,73 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "46",
+  "provision_key": "v3:93dc5f335e2eb1bb252e832ac5bbaa47b3e5d6326d54900ca8ad4744a196fbe0",
+  "provision_sha256": "8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "46": {
+      "start": 0,
+      "end": 1165,
+      "sha256": "8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec"
+    },
+    "46(1)": {
+      "start": 40,
+      "end": 915,
+      "sha256": "5e6ff795e0d2636d93955bd23e821d8c032b34e48493c4b6cde54fe78f28f928"
+    },
+    "46(2)": {
+      "start": 916,
+      "end": 1165,
+      "sha256": "3b12a5686ada9609811b77f6ac39457aa354414d5e54302b3fee72068760bd1c"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s46_value_factor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payment_reasonably_related_to_value"
+      ],
+      "formula": {
+        "var": "payment_reasonably_related_to_value"
+      },
+      "review_note": "Whether participation payments reasonably relate to the value of entitlements is a mandatory consideration for a marketing scheme.",
+      "passage_ids": [
+        "46(1)"
+      ]
+    },
+    {
+      "id": "acl_s46_emphasis_factor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "promotion_emphasises_goods_over_recruitment"
+      ],
+      "formula": {
+        "var": "promotion_emphasises_goods_over_recruitment"
+      },
+      "review_note": "The comparative promotional emphasis on goods and recruitment is a mandatory consideration for a marketing scheme.",
+      "passage_ids": [
+        "46(1)"
+      ]
+    },
+    {
+      "id": "acl_s46_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_relevant_matter"
+      ],
+      "formula": {
+        "var": "other_relevant_matter"
+      },
+      "review_note": "The listed matters do not limit other relevant considerations.",
+      "passage_ids": [
+        "46(2)"
+      ]
+    }
+  ]
+}

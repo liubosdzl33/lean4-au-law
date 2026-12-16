@@ -74455,6 +74455,966 @@
       "excerpt_sha256": "f1b449770e372e52aa1f0e32c10d8f22d10e457a5a290def3f96a99a693abd0e",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 42 Liability of recipient for unsolicited services"
+    },
+    {
+      "id": "acl_s43_assertion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An assertion for a relevant entry requires knowledge or reasonable cause of authorisation, subject to subsection (3).",
+      "boolean_inputs": [
+        "asserts_payment",
+        "publication_entry_relating_to_person_or_occupation",
+        "knows_authorised",
+        "reasonable_cause_authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asserts_payment"
+          },
+          {
+            "var": "publication_entry_relating_to_person_or_occupation"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "knows_authorised"
+                },
+                {
+                  "var": "reasonable_cause_authorised"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (1)"
+    },
+    {
+      "id": "acl_s43_invoice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A charge document without the required warning is prohibited absent knowledge or reasonable cause, subject to subsection (3).",
+      "boolean_inputs": [
+        "sends_document",
+        "states_entry_charge",
+        "relates_to_person_or_occupation",
+        "compliant_warning",
+        "knows_authorised",
+        "reasonable_cause_authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sends_document"
+          },
+          {
+            "var": "states_entry_charge"
+          },
+          {
+            "var": "relates_to_person_or_occupation"
+          },
+          {
+            "not": {
+              "var": "compliant_warning"
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "knows_authorised"
+                },
+                {
+                  "var": "reasonable_cause_authorised"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (2)"
+    },
+    {
+      "id": "acl_s43_publisher_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first two subsections exclude specified publishers, related bodies, governments and prescribed persons.",
+      "boolean_inputs": [
+        "audited_circulation_at_least_10000",
+        "latest_audit_by_specified_body",
+        "is_publisher",
+        "related_to_qualifying_publisher",
+        "government_or_authority",
+        "person_specified_in_regulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "audited_circulation_at_least_10000"
+              },
+              {
+                "var": "latest_audit_by_specified_body"
+              },
+              {
+                "var": "is_publisher"
+              }
+            ]
+          },
+          {
+            "var": "related_to_qualifying_publisher"
+          },
+          {
+            "var": "government_or_authority"
+          },
+          {
+            "var": "person_specified_in_regulations"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (3)"
+    },
+    {
+      "id": "acl_s43_payment_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person without authorisation is not liable and may recover payments made toward the charge.",
+      "boolean_inputs": [
+        "charge_for_placing_entry",
+        "authorised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "charge_for_placing_entry"
+          },
+          {
+            "not": {
+              "var": "authorised"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (4)"
+    },
+    {
+      "id": "acl_s43_authorisation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Authorisation requires a signed document, prior copy and all specified details.",
+      "boolean_inputs": [
+        "signed_by_person_or_authorised_agent",
+        "copy_given_before_assertion",
+        "specifies_publisher_name_and_address",
+        "specifies_entry_particulars",
+        "specifies_charge",
+        "specifies_charge_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "signed_by_person_or_authorised_agent"
+          },
+          {
+            "var": "copy_given_before_assertion"
+          },
+          {
+            "var": "specifies_publisher_name_and_address"
+          },
+          {
+            "var": "specifies_entry_particulars"
+          },
+          {
+            "or": [
+              {
+                "var": "specifies_charge"
+              },
+              {
+                "var": "specifies_charge_basis"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (5)"
+    },
+    {
+      "id": "acl_s43_onus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In proceedings the person must prove knowledge or reasonable cause of authorisation.",
+      "boolean_inputs": [
+        "proceeding_against_person"
+      ],
+      "formula": {
+        "var": "proceeding_against_person"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "43",
+      "provision_key": "v3:8552604e3ea27e94235a507a7b0bbd8958f1bfeab6cffc9ca4c16d91df34d2c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4bf27ce98e160ea5c9b80ff0b8e627bd0f899fc952479f8a0bb65482b53acf7a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 43 Assertion of right to payment for unauthorised entries or advertisements / subsection (6)"
+    },
+    {
+      "id": "acl_s44_participates",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Participation includes establishing, promoting or taking part in any capacity.",
+      "boolean_inputs": [
+        "establishes_or_promotes",
+        "takes_part_in_any_capacity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "establishes_or_promotes"
+          },
+          {
+            "var": "takes_part_in_any_capacity"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "44",
+      "provision_key": "v3:228bd611f66edcf61a8eb1edcf40d85a03f262d96d7c205ff55fb0ad08acda10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 44 Participation in pyramid schemes / subsection (1)"
+    },
+    {
+      "id": "acl_s44_inducement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Inducement includes attempts to induce another person to participate.",
+      "boolean_inputs": [
+        "induces",
+        "attempts_to_induce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "induces"
+          },
+          {
+            "var": "attempts_to_induce"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "44",
+      "provision_key": "v3:228bd611f66edcf61a8eb1edcf40d85a03f262d96d7c205ff55fb0ad08acda10",
+      "extractor_version": 5,
+      "excerpt_sha256": "1eaf9a820425824a0acb848cc9b6ef6b91760452b870e479caa09ce63d88dbee",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 44 Participation in pyramid schemes / subsection (2)"
+    },
+    {
+      "id": "acl_s45_scheme",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The scheme requires both participation benefits and substantial recruitment-based inducement.",
+      "boolean_inputs": [
+        "new_participants_must_make_benefit_to_existing_participant",
+        "payments_entirely_or_substantially_induced_by_recruitment_prospect",
+        "prospect_of_benefit_for_introducing_further_participants"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "new_participants_must_make_benefit_to_existing_participant"
+          },
+          {
+            "var": "payments_entirely_or_substantially_induced_by_recruitment_prospect"
+          },
+          {
+            "var": "prospect_of_benefit_for_introducing_further_participants"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "45",
+      "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+      "extractor_version": 5,
+      "excerpt_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme / subsection (1)"
+    },
+    {
+      "id": "acl_s45_new_participant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A new participant includes an applicant or invitee.",
+      "boolean_inputs": [
+        "is_participant",
+        "applied",
+        "invited"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "is_participant"
+          },
+          {
+            "var": "applied"
+          },
+          {
+            "var": "invited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "45",
+      "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+      "extractor_version": 5,
+      "excerpt_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme / subsection (2)"
+    },
+    {
+      "id": "acl_s46_value_factor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Whether participation payments reasonably relate to the value of entitlements is a mandatory consideration for a marketing scheme.",
+      "boolean_inputs": [
+        "payment_reasonably_related_to_value"
+      ],
+      "formula": {
+        "var": "payment_reasonably_related_to_value"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "46",
+      "provision_key": "v3:93dc5f335e2eb1bb252e832ac5bbaa47b3e5d6326d54900ca8ad4744a196fbe0",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (1)"
+    },
+    {
+      "id": "acl_s46_emphasis_factor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The comparative promotional emphasis on goods and recruitment is a mandatory consideration for a marketing scheme.",
+      "boolean_inputs": [
+        "promotion_emphasises_goods_over_recruitment"
+      ],
+      "formula": {
+        "var": "promotion_emphasises_goods_over_recruitment"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "46",
+      "provision_key": "v3:93dc5f335e2eb1bb252e832ac5bbaa47b3e5d6326d54900ca8ad4744a196fbe0",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (1)"
+    },
+    {
+      "id": "acl_s46_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed matters do not limit other relevant considerations.",
+      "boolean_inputs": [
+        "other_relevant_matter"
+      ],
+      "formula": {
+        "var": "other_relevant_matter"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "46",
+      "provision_key": "v3:93dc5f335e2eb1bb252e832ac5bbaa47b3e5d6326d54900ca8ad4744a196fbe0",
+      "extractor_version": 5,
+      "excerpt_sha256": "8ef86698d559ff60c46e0fe389f11ceae0e5f6d5b38fa7e5bde76ebee8b791ec",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 46 Marketing schemes as pyramid schemes / subsection (2)"
+    },
+    {
+      "id": "acl_s47_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Supply in trade above the lowest displayed price is prohibited where multiple prices are displayed.",
+      "boolean_inputs": [
+        "in_trade",
+        "supplies_goods",
+        "multiple_displayed_prices",
+        "supplied_at_lowest_displayed_price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "supplies_goods"
+          },
+          {
+            "var": "multiple_displayed_prices"
+          },
+          {
+            "not": {
+              "var": "supplied_at_lowest_displayed_price"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "47",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (1)"
+    },
+    {
+      "id": "acl_s47_display_source",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A displayed price requires one of the listed display sources, including qualifying catalogues.",
+      "boolean_inputs": [
+        "on_goods_or_covering",
+        "connected_display",
+        "encoded",
+        "valid_public_catalogue",
+        "other_reasonably_applicable_representation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "on_goods_or_covering"
+          },
+          {
+            "var": "connected_display"
+          },
+          {
+            "var": "encoded"
+          },
+          {
+            "var": "valid_public_catalogue"
+          },
+          {
+            "var": "other_reasonably_applicable_representation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "47",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (2)"
+    },
+    {
+      "id": "acl_s47_catalogue_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A location-restricted catalogue is not a display for a different location.",
+      "boolean_inputs": [
+        "catalogue_location_restricted",
+        "different_location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "catalogue_location_restricted"
+          },
+          {
+            "var": "different_location"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "47",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (3)"
+    },
+    {
+      "id": "acl_s47_excluded_display",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified exclusions override display status.",
+      "boolean_inputs": [
+        "wholly_obscured",
+        "unit_price",
+        "alternative_to_displayed_price",
+        "foreign_currency",
+        "unlikely_aud_interpretation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "wholly_obscured"
+          },
+          {
+            "and": [
+              {
+                "var": "unit_price"
+              },
+              {
+                "var": "alternative_to_displayed_price"
+              }
+            ]
+          },
+          {
+            "var": "foreign_currency"
+          },
+          {
+            "var": "unlikely_aud_interpretation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "47",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (4)"
+    },
+    {
+      "id": "acl_s47_retraction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retraction with comparable circulation ends display status for catalogue or advertisement prices.",
+      "boolean_inputs": [
+        "catalogue_or_advertisement",
+        "retracted",
+        "similar_or_greater_audience"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "catalogue_or_advertisement"
+          },
+          {
+            "var": "retracted"
+          },
+          {
+            "var": "similar_or_greater_audience"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "47",
+      "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing / subsection (5)"
+    },
+    {
+      "id": "acl_s48_single_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A part-price representation in the specified consumer context requires a prominent single price, subject to exceptions.",
+      "boolean_inputs": [
+        "in_trade",
+        "household_kind",
+        "supply_or_promotion_connection",
+        "represents_part_consideration",
+        "prominent_single_price"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "household_kind"
+          },
+          {
+            "var": "supply_or_promotion_connection"
+          },
+          {
+            "var": "represents_part_consideration"
+          },
+          {
+            "not": {
+              "var": "prominent_single_price"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "acl_s48_delivery_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delivery charges need not be included in the single price.",
+      "boolean_inputs": [
+        "charge_for_sending_goods"
+      ],
+      "formula": {
+        "var": "charge_for_sending_goods"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (2)"
+    },
+    {
+      "id": "acl_s48_delivery_minimum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A known minimum delivery charge must also be specified if omitted.",
+      "boolean_inputs": [
+        "representation_under_subsection_one",
+        "omitted_delivery_charge",
+        "knows_minimum_delivery",
+        "specifies_minimum_delivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representation_under_subsection_one"
+          },
+          {
+            "var": "omitted_delivery_charge"
+          },
+          {
+            "var": "knows_minimum_delivery"
+          },
+          {
+            "not": {
+              "var": "specifies_minimum_delivery"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (3)"
+    },
+    {
+      "id": "acl_s48_corporate_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to representations exclusively to a body corporate.",
+      "boolean_inputs": [
+        "exclusively_to_body_corporate"
+      ],
+      "formula": {
+        "var": "exclusively_to_body_corporate"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (4)"
+    },
+    {
+      "id": "acl_s48_prescribed_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to prescribed classes meeting prescribed conditions.",
+      "boolean_inputs": [
+        "prescribed_class",
+        "prescribed_conditions_met"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed_class"
+          },
+          {
+            "var": "prescribed_conditions_met"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (4A)"
+    },
+    {
+      "id": "acl_s48_prominence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single price must be at least as prominent as the most prominent part.",
+      "boolean_inputs": [
+        "single_at_least_as_prominent_as_largest_part"
+      ],
+      "formula": {
+        "var": "single_at_least_as_prominent_as_largest_part"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (5)"
+    },
+    {
+      "id": "acl_s48_prominence_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prominence comparison does not apply to qualifying periodic service contracts.",
+      "boolean_inputs": [
+        "services_under_contract",
+        "supply_for_contract_term",
+        "periodic_payments",
+        "no_goods",
+        "goods_directly_related"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "services_under_contract"
+          },
+          {
+            "var": "supply_for_contract_term"
+          },
+          {
+            "var": "periodic_payments"
+          },
+          {
+            "or": [
+              {
+                "var": "no_goods"
+              },
+              {
+                "var": "goods_directly_related"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (6)"
+    },
+    {
+      "id": "acl_s48_optional_charge_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An optional charge is excluded if deselected or not expressly requested by the time of representation.",
+      "boolean_inputs": [
+        "optional_charge",
+        "deselected_or_not_requested_at_or_before_representation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "optional_charge"
+          },
+          {
+            "var": "deselected_or_not_requested_at_or_before_representation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7)"
+    },
+    {
+      "id": "acl_s48_charge_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Quantifiable charges payable to the representer are included unless the optional-charge exception applies.",
+      "boolean_inputs": [
+        "quantifiable",
+        "payable_to_representer",
+        "optional_charge",
+        "deselected_or_not_requested_at_or_before_representation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quantifiable"
+          },
+          {
+            "var": "payable_to_representer"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "optional_charge"
+                },
+                {
+                  "var": "deselected_or_not_requested_at_or_before_representation"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7)"
+    },
+    {
+      "id": "acl_s48_tax_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Quantifiable qualifying taxes, duties, fees, levies and charges enter the single price.",
+      "boolean_inputs": [
+        "quantifiable",
+        "tax_imposed_on_representer",
+        "statutory_arrangement_pays_another_person_tax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "quantifiable"
+          },
+          {
+            "or": [
+              {
+                "var": "tax_imposed_on_representer"
+              },
+              {
+                "var": "statutory_arrangement_pays_another_person_tax"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "48",
+      "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances / subsection (7)"
+    },
+    {
+      "id": "acl_s49_referral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Referral selling requires inducement through a later benefit contingent on a post-contract event.",
+      "boolean_inputs": [
+        "in_trade",
+        "induces_consumer_acquisition",
+        "represents_later_benefit",
+        "names_of_prospects",
+        "otherwise_assists_supply_to_consumers",
+        "contingent_on_post_contract_event"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "induces_consumer_acquisition"
+          },
+          {
+            "var": "represents_later_benefit"
+          },
+          {
+            "or": [
+              {
+                "var": "names_of_prospects"
+              },
+              {
+                "var": "otherwise_assists_supply_to_consumers"
+              }
+            ]
+          },
+          {
+            "var": "contingent_on_post_contract_event"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "49",
+      "provision_key": "v3:d26a5dc5ce137c9d87608717fce69cfbd0d796288660c47d920c277bffb2506c",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e3bf9f36f5821db45d3f2b5ab6792eb501aa5f129ff02349f9287521af24711",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 49 Referral selling"
+    },
+    {
+      "id": "acl_s50_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Physical force or undue harassment or coercion is prohibited in the listed connections.",
+      "boolean_inputs": [
+        "physical_force",
+        "undue_harassment_or_coercion",
+        "goods_services_supply_or_possible",
+        "goods_services_payment",
+        "land_sale_grant_or_possible",
+        "land_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "physical_force"
+              },
+              {
+                "var": "undue_harassment_or_coercion"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "goods_services_supply_or_possible"
+              },
+              {
+                "var": "goods_services_payment"
+              },
+              {
+                "var": "land_sale_grant_or_possible"
+              },
+              {
+                "var": "land_payment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "50",
+      "provision_key": "v3:4504e8ce5f7b9f38d85bf95009b501784400eb69f0a63c9c67345f3326d4c6dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c01cb08cf7396e9004c487cdb8bd030f1355fb2dd7b8d74f4ac15670ae80182",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 50 Harassment and coercion / subsection (1)"
     }
   ]
 }

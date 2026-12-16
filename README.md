@@ -44,6 +44,12 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Western Australian subsidiary legislation is documented in
+[`docs/WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md`](docs/WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md).
+Authorisation, pyramid schemes and pricing are documented in
+[`docs/PYRAMID_AND_PRICING.md`](docs/PYRAMID_AND_PRICING.md).
+Continuous source-segment drafting is documented in
+[`docs/SEGMENT_CAMPAIGN.md`](docs/SEGMENT_CAMPAIGN.md).
 Payment acceptance and unsolicited supply are documented in
 [`docs/UNSOLICITED_SUPPLY.md`](docs/UNSOLICITED_SUPPLY.md).
 Australian Consumer Law guarantees are documented in

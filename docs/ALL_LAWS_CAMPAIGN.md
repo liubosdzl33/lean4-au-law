@@ -1,5 +1,21 @@
 # Australia-wide legislation campaign
 
+## Western Australian subsidiary legislation
+
+The [WA increment](WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md) extends
+Interpretation Act section 41 through section 42. Its state-law proofs are
+separate from the Commonwealth ledger counts below.
+
+## Authorisation, pyramid schemes and pricing — 16 December 2026
+
+ACL sections 43–50 add 30 records. The ledger contains 1,902 records across
+489 title-section pairs. The generator checks 1,764 Boolean tables over
+110,802 assignments, including 78,034 Lean rows. Passage checks verified
+884 links across 968 passages. Five local drafts were compared in 17 cases.
+See [the increment](PYRAMID_AND_PRICING.md) and
+[continuous segment drafting](SEGMENT_CAMPAIGN.md).
+
+
 ## Payment acceptance and unsolicited supply increment — 16 December 2026
 
 ACL sections 36–42 and Acts Interpretation Act section 2G add 33 records.

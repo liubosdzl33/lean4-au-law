@@ -33,7 +33,9 @@
       "source_bytes": 568504,
       "source_provisions": [
         "41(1)(a)",
-        "41(2)"
+        "41(1)(b)",
+        "41(2)",
+        "42(1)-(8)"
       ],
       "local_cache_path": "~/.cache/lean-au-law/sources/western-australia/interpretation-act-1984/07-k0-00.pdf",
       "source_text_in_repository": false,

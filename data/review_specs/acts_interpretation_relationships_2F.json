@@ -1,0 +1,109 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2F",
+  "provision_key": "v3:143e13d5a36d5ed16dd1a65d17262549f8e505ee8a20d87a6e1e18177821b589",
+  "provision_sha256": "a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "2F(1)": {
+      "start": 26,
+      "end": 326,
+      "sha256": "4d60a30bf287cac94011693f862cf56390c0c72b13a75d5045af96269e05ee10"
+    },
+    "2F(4)": {
+      "start": 1221,
+      "end": 1515,
+      "sha256": "9b4f91b46c5fcf66e50585de4291aba2bbb80bedfc02eb93434c622a3417c527"
+    },
+    "2F(6)": {
+      "start": 1779,
+      "end": 2235,
+      "sha256": "1557196c4af08a75356018d42e22c529f6af3aba481fa90b69da77f206005edb"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_interpretation_s2f_de_facto",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "not_married_to_each_other",
+        "not_related_by_family",
+        "couple_relationship",
+        "living_on_genuine_domestic_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_married_to_each_other"
+          },
+          {
+            "var": "not_related_by_family"
+          },
+          {
+            "var": "couple_relationship"
+          },
+          {
+            "var": "living_on_genuine_domestic_basis"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) joins paragraphs (a), (b) and (c). Assess the couple relationship on all circumstances under (2) and (3); subsection (4) can deem the living condition satisfied and (5) permits other relationships.",
+      "passage_ids": [
+        "2F(1)"
+      ]
+    },
+    {
+      "id": "acts_interpretation_s2f_deemed_living",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "only_temporary_absence",
+        "only_illness_or_infirmity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_temporary_absence"
+          },
+          {
+            "var": "only_illness_or_infirmity"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) deems genuine domestic living where the persons are not so living only because of temporary absence or illness or infirmity of either or both. Inputs include the absence of genuine domestic living and the exclusive cause.",
+      "passage_ids": [
+        "2F(4)"
+      ]
+    },
+    {
+      "id": "acts_interpretation_s2f_family",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "child_including_adopted",
+        "other_descendant_including_adoptive_trace",
+        "common_parent_including_adoptive"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "child_including_adopted"
+          },
+          {
+            "var": "other_descendant_including_adoptive_trace"
+          },
+          {
+            "var": "common_parent_including_adoptive"
+          }
+        ]
+      },
+      "review_note": "Subsection (6) lists child, other descendant or common parent, including the stated adoptive relationships. Disregard whether an adoption is void or has ceased, and apply the definition in (7).",
+      "passage_ids": [
+        "2F(6)"
+      ]
+    }
+  ]
+}

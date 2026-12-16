@@ -1,0 +1,45 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2M",
+  "provision_key": "v3:827cfaea2147354373637480d240071839f16a502eafaa86749f01cfd1cb97a9",
+  "provision_sha256": "91a1de2ce39ff6df7dd3d813c1c507899e22b03d4bef2d57336b2c717c5cc76c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "2M(3)": {
+      "start": 1080,
+      "end": 1294,
+      "sha256": "cb77f0b8a607fe9a0e9d53b0e2e6207c0a81ca9db71b09b0b2356e2ab7007280"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_interpretation_s2m_deemed_adjournment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parliament_prorogued",
+        "house_dissolved",
+        "representatives_house_expired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parliament_prorogued"
+          },
+          {
+            "var": "house_dissolved"
+          },
+          {
+            "var": "representatives_house_expired"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) deems adjournment for prorogation, dissolution, or expiry of the House of Representatives. Ordinary adjournment remains possible.",
+      "passage_ids": [
+        "2M(3)"
+      ]
+    }
+  ]
+}

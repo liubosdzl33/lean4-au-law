@@ -568,6 +568,123 @@ theorem interpret_number_s23_depends_on_wordPlural :
 theorem interpret_number_s23_rejecting_assignment :
     interpret_number_s23 false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) includes a legally married person as spouse. Subsection (2) preserves additional meanings in other Acts.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2CA References to spouses / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 35667f191d96e8b153647597050014fc50b6162aa852ff8702ee67310d9e1ea7. -/
+def acts_interpretation_s2ca_legal_spouse (legally_married_to_other : Bool) : Bool :=
+  legally_married_to_other
+theorem acts_interpretation_s2ca_legal_spouse_satisfying_assignment :
+    acts_interpretation_s2ca_legal_spouse true = true := rfl
+theorem acts_interpretation_s2ca_legal_spouse_depends_on_legally_married_to_other :
+    (acts_interpretation_s2ca_legal_spouse false = false) ∧
+      acts_interpretation_s2ca_legal_spouse true = true := by constructor <;> rfl
+theorem acts_interpretation_s2ca_legal_spouse_rejecting_assignment :
+    acts_interpretation_s2ca_legal_spouse false = false := rfl
+
+/- Reviewed on 2026-12-17. For paragraph 2D(a), registration under a prescribed State or Territory law as a prescribed kind is the stated test. The prescriptions are external inputs.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2E Registered relationships.
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50. -/
+def acts_interpretation_s2e_registered_relationship (registered_under_prescribed_law registered_as_prescribed_kind : Bool) : Bool :=
+  (registered_under_prescribed_law && registered_as_prescribed_kind)
+theorem acts_interpretation_s2e_registered_relationship_satisfying_assignment :
+    acts_interpretation_s2e_registered_relationship true true = true := rfl
+theorem acts_interpretation_s2e_registered_relationship_depends_on_registered_under_prescribed_law :
+    (acts_interpretation_s2e_registered_relationship false true = false) ∧
+      acts_interpretation_s2e_registered_relationship true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2e_registered_relationship_depends_on_registered_as_prescribed_kind :
+    (acts_interpretation_s2e_registered_relationship true false = false) ∧
+      acts_interpretation_s2e_registered_relationship true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2e_registered_relationship_rejecting_assignment :
+    acts_interpretation_s2e_registered_relationship false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) joins paragraphs (a), (b) and (c). Assess the couple relationship on all circumstances under (2) and (3); subsection (4) can deem the living condition satisfied and (5) permits other relationships.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2F De facto relationships / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc. -/
+def acts_interpretation_s2f_de_facto (not_married_to_each_other not_related_by_family couple_relationship living_on_genuine_domestic_basis : Bool) : Bool :=
+  (not_married_to_each_other && not_related_by_family && couple_relationship && living_on_genuine_domestic_basis)
+theorem acts_interpretation_s2f_de_facto_satisfying_assignment :
+    acts_interpretation_s2f_de_facto true true true true = true := rfl
+theorem acts_interpretation_s2f_de_facto_depends_on_not_married_to_each_other :
+    (acts_interpretation_s2f_de_facto false true true true = false) ∧
+      acts_interpretation_s2f_de_facto true true true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_de_facto_depends_on_not_related_by_family :
+    (acts_interpretation_s2f_de_facto true false true true = false) ∧
+      acts_interpretation_s2f_de_facto true true true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_de_facto_depends_on_couple_relationship :
+    (acts_interpretation_s2f_de_facto true true false true = false) ∧
+      acts_interpretation_s2f_de_facto true true true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_de_facto_depends_on_living_on_genuine_domestic_basis :
+    (acts_interpretation_s2f_de_facto true true true false = false) ∧
+      acts_interpretation_s2f_de_facto true true true true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_de_facto_rejecting_assignment :
+    acts_interpretation_s2f_de_facto false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) deems genuine domestic living where the persons are not so living only because of temporary absence or illness or infirmity of either or both. Inputs include the absence of genuine domestic living and the exclusive cause.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2F De facto relationships / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc. -/
+def acts_interpretation_s2f_deemed_living (only_temporary_absence only_illness_or_infirmity : Bool) : Bool :=
+  (only_temporary_absence || only_illness_or_infirmity)
+theorem acts_interpretation_s2f_deemed_living_satisfying_assignment :
+    acts_interpretation_s2f_deemed_living false true = true := rfl
+theorem acts_interpretation_s2f_deemed_living_depends_on_only_temporary_absence :
+    (acts_interpretation_s2f_deemed_living false false = false) ∧
+      acts_interpretation_s2f_deemed_living true false = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_deemed_living_depends_on_only_illness_or_infirmity :
+    (acts_interpretation_s2f_deemed_living false false = false) ∧
+      acts_interpretation_s2f_deemed_living false true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_deemed_living_rejecting_assignment :
+    acts_interpretation_s2f_deemed_living false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) lists child, other descendant or common parent, including the stated adoptive relationships. Disregard whether an adoption is void or has ceased, and apply the definition in (7).
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2F De facto relationships / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc. -/
+def acts_interpretation_s2f_family (child_including_adopted other_descendant_including_adoptive_trace common_parent_including_adoptive : Bool) : Bool :=
+  (child_including_adopted || other_descendant_including_adoptive_trace || common_parent_including_adoptive)
+theorem acts_interpretation_s2f_family_satisfying_assignment :
+    acts_interpretation_s2f_family false false true = true := rfl
+theorem acts_interpretation_s2f_family_depends_on_child_including_adopted :
+    (acts_interpretation_s2f_family false false false = false) ∧
+      acts_interpretation_s2f_family true false false = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_family_depends_on_other_descendant_including_adoptive_trace :
+    (acts_interpretation_s2f_family false false false = false) ∧
+      acts_interpretation_s2f_family false true false = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_family_depends_on_common_parent_including_adoptive :
+    (acts_interpretation_s2f_family false false false = false) ∧
+      acts_interpretation_s2f_family false false true = true := by constructor <;> rfl
+theorem acts_interpretation_s2f_family_rejecting_assignment :
+    acts_interpretation_s2f_family false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) deems adjournment for prorogation, dissolution, or expiry of the House of Representatives. Ordinary adjournment remains possible.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 2 — Definitions / section 2M Sitting day / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 91a1de2ce39ff6df7dd3d813c1c507899e22b03d4bef2d57336b2c717c5cc76c. -/
+def acts_interpretation_s2m_deemed_adjournment (parliament_prorogued house_dissolved representatives_house_expired : Bool) : Bool :=
+  (parliament_prorogued || house_dissolved || representatives_house_expired)
+theorem acts_interpretation_s2m_deemed_adjournment_satisfying_assignment :
+    acts_interpretation_s2m_deemed_adjournment false false true = true := rfl
+theorem acts_interpretation_s2m_deemed_adjournment_depends_on_parliament_prorogued :
+    (acts_interpretation_s2m_deemed_adjournment false false false = false) ∧
+      acts_interpretation_s2m_deemed_adjournment true false false = true := by constructor <;> rfl
+theorem acts_interpretation_s2m_deemed_adjournment_depends_on_house_dissolved :
+    (acts_interpretation_s2m_deemed_adjournment false false false = false) ∧
+      acts_interpretation_s2m_deemed_adjournment false true false = true := by constructor <;> rfl
+theorem acts_interpretation_s2m_deemed_adjournment_depends_on_representatives_house_expired :
+    (acts_interpretation_s2m_deemed_adjournment false false false = false) ∧
+      acts_interpretation_s2m_deemed_adjournment false false true = true := by constructor <;> rfl
+theorem acts_interpretation_s2m_deemed_adjournment_rejecting_assignment :
+    acts_interpretation_s2m_deemed_adjournment false false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -951,5 +1068,77 @@ theorem interpret_number_s23_input_assignments_are_distinct : (booleanAssignment
 theorem interpret_number_s23_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem interpret_number_s23_truth_table_true_count : booleanTrueCount interpret_number_s23_truth_table = 3 := by decide
 theorem interpret_number_s23_truth_table_false_count : booleanFalseCount interpret_number_s23_truth_table = 1 := by decide
+
+def acts_interpretation_s2ca_legal_spouse_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [legally_married_to_other] =>
+        acts_interpretation_s2ca_legal_spouse legally_married_to_other
+    | _ => false)
+theorem acts_interpretation_s2ca_legal_spouse_truth_table_row_count : acts_interpretation_s2ca_legal_spouse_truth_table.length = 2 := by simp [acts_interpretation_s2ca_legal_spouse_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2ca_legal_spouse_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acts_interpretation_s2ca_legal_spouse_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acts_interpretation_s2ca_legal_spouse_truth_table_true_count : booleanTrueCount acts_interpretation_s2ca_legal_spouse_truth_table = 1 := by decide
+theorem acts_interpretation_s2ca_legal_spouse_truth_table_false_count : booleanFalseCount acts_interpretation_s2ca_legal_spouse_truth_table = 1 := by decide
+
+def acts_interpretation_s2e_registered_relationship_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [registered_under_prescribed_law, registered_as_prescribed_kind] =>
+        acts_interpretation_s2e_registered_relationship registered_under_prescribed_law registered_as_prescribed_kind
+    | _ => false)
+theorem acts_interpretation_s2e_registered_relationship_truth_table_row_count : acts_interpretation_s2e_registered_relationship_truth_table.length = 4 := by simp [acts_interpretation_s2e_registered_relationship_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2e_registered_relationship_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_interpretation_s2e_registered_relationship_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_interpretation_s2e_registered_relationship_truth_table_true_count : booleanTrueCount acts_interpretation_s2e_registered_relationship_truth_table = 1 := by decide
+theorem acts_interpretation_s2e_registered_relationship_truth_table_false_count : booleanFalseCount acts_interpretation_s2e_registered_relationship_truth_table = 3 := by decide
+
+def acts_interpretation_s2f_de_facto_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [not_married_to_each_other, not_related_by_family, couple_relationship, living_on_genuine_domestic_basis] =>
+        acts_interpretation_s2f_de_facto not_married_to_each_other not_related_by_family couple_relationship living_on_genuine_domestic_basis
+    | _ => false)
+theorem acts_interpretation_s2f_de_facto_truth_table_row_count : acts_interpretation_s2f_de_facto_truth_table.length = 16 := by simp [acts_interpretation_s2f_de_facto_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2f_de_facto_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acts_interpretation_s2f_de_facto_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acts_interpretation_s2f_de_facto_truth_table_true_count : booleanTrueCount acts_interpretation_s2f_de_facto_truth_table = 1 := by decide
+theorem acts_interpretation_s2f_de_facto_truth_table_false_count : booleanFalseCount acts_interpretation_s2f_de_facto_truth_table = 15 := by decide
+
+def acts_interpretation_s2f_deemed_living_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [only_temporary_absence, only_illness_or_infirmity] =>
+        acts_interpretation_s2f_deemed_living only_temporary_absence only_illness_or_infirmity
+    | _ => false)
+theorem acts_interpretation_s2f_deemed_living_truth_table_row_count : acts_interpretation_s2f_deemed_living_truth_table.length = 4 := by simp [acts_interpretation_s2f_deemed_living_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2f_deemed_living_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acts_interpretation_s2f_deemed_living_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acts_interpretation_s2f_deemed_living_truth_table_true_count : booleanTrueCount acts_interpretation_s2f_deemed_living_truth_table = 3 := by decide
+theorem acts_interpretation_s2f_deemed_living_truth_table_false_count : booleanFalseCount acts_interpretation_s2f_deemed_living_truth_table = 1 := by decide
+
+def acts_interpretation_s2f_family_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [child_including_adopted, other_descendant_including_adoptive_trace, common_parent_including_adoptive] =>
+        acts_interpretation_s2f_family child_including_adopted other_descendant_including_adoptive_trace common_parent_including_adoptive
+    | _ => false)
+theorem acts_interpretation_s2f_family_truth_table_row_count : acts_interpretation_s2f_family_truth_table.length = 8 := by simp [acts_interpretation_s2f_family_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2f_family_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_interpretation_s2f_family_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_interpretation_s2f_family_truth_table_true_count : booleanTrueCount acts_interpretation_s2f_family_truth_table = 7 := by decide
+theorem acts_interpretation_s2f_family_truth_table_false_count : booleanFalseCount acts_interpretation_s2f_family_truth_table = 1 := by decide
+
+def acts_interpretation_s2m_deemed_adjournment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parliament_prorogued, house_dissolved, representatives_house_expired] =>
+        acts_interpretation_s2m_deemed_adjournment parliament_prorogued house_dissolved representatives_house_expired
+    | _ => false)
+theorem acts_interpretation_s2m_deemed_adjournment_truth_table_row_count : acts_interpretation_s2m_deemed_adjournment_truth_table.length = 8 := by simp [acts_interpretation_s2m_deemed_adjournment_truth_table, booleanAssignments_length]
+theorem acts_interpretation_s2m_deemed_adjournment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acts_interpretation_s2m_deemed_adjournment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acts_interpretation_s2m_deemed_adjournment_truth_table_true_count : booleanTrueCount acts_interpretation_s2m_deemed_adjournment_truth_table = 7 := by decide
+theorem acts_interpretation_s2m_deemed_adjournment_truth_table_false_count : booleanFalseCount acts_interpretation_s2m_deemed_adjournment_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

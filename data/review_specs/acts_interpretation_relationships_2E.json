@@ -1,0 +1,41 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2E",
+  "provision_key": "v3:ae20de1c7aba79765fa634e3a0f5fc2064f7830ca2e6395e3d68c36a5320c5dc",
+  "provision_sha256": "1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "2E": {
+      "start": 0,
+      "end": 264,
+      "sha256": "1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_interpretation_s2e_registered_relationship",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "registered_under_prescribed_law",
+        "registered_as_prescribed_kind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registered_under_prescribed_law"
+          },
+          {
+            "var": "registered_as_prescribed_kind"
+          }
+        ]
+      },
+      "review_note": "For paragraph 2D(a), registration under a prescribed State or Territory law as a prescribed kind is the stated test. The prescriptions are external inputs.",
+      "passage_ids": [
+        "2E"
+      ]
+    }
+  ]
+}

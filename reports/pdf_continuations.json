@@ -1,0 +1,159 @@
+{
+  "extractors": [
+    5,
+    6
+  ],
+  "ledger_sha256": "efadcc361cd6046a3c21218dd208070550a960b2dadd2536ca2b6c3cab1cc980",
+  "sources": [
+    {
+      "source_key": "governor-general-act-1974",
+      "version_id": "C2026C00257",
+      "source_sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f",
+      "headings": 34,
+      "changed": 13,
+      "changes": [
+        {
+          "provision": "2A",
+          "provision_key": "v3:14938d69ce17ed6dfa200f50bee58a598c29b79d87fd74a119d539ff2d35079c",
+          "locator": "PDF line 155, section 2A Interpretation",
+          "v5_sha256": "23c16e3bd676d9a309464b25254f1115feb326b81bb93233065646775e8d871d",
+          "v6_sha256": "c480d6a1825728a197fa6afc9e946a494b95e62368ad865c470d83ce056eeba4",
+          "v5_chars": 493,
+          "v6_chars": 4941,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "2B",
+          "provision_key": "v3:042c5d9aa2ced2d9ac674d8d28dba70a488ad18150be714138531a1657b1a137",
+          "locator": "PDF line 331, section 2B Marital or couple relationship",
+          "v5_sha256": "a10a56f360c1047ef9bcc6b83601f8e93ac1d7c002d4dfb5ee7a07d7bcdc3476",
+          "v6_sha256": "527b643c014a00d489bdb962569ac37181e1c48874c6ca8cd67b47ffcc19f925",
+          "v5_chars": 1175,
+          "v6_chars": 2850,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4",
+          "provision_key": "v3:e1e8dd0a67f17bc92b93671f798723ec57de877a7772189d2224e65019454fa5",
+          "locator": "PDF line 431, section 4 Allowances",
+          "v5_sha256": "a59a07f634ad560b7e81af571e2882165256b43392c98036bcb8d6c95e5a06f8",
+          "v6_sha256": "45986963f3a74fbca1f586bb689812088ee95679e7803ca2672a9c35354e3f20",
+          "v5_chars": 765,
+          "v6_chars": 737,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4AA",
+          "provision_key": "v3:9cf7556d7eaca8f7b8916eea8e5fceae046c49f6485810453008e3eb8dda9907",
+          "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse",
+          "v5_sha256": "662e011f14c9df4bc0f07195aae966bb9ecfb284de626e2f109a47f761d62b09",
+          "v6_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
+          "v5_chars": 1491,
+          "v6_chars": 2905,
+          "affected_legacy_rule_ids": [
+            "governor_general_section_4aa_1_scope"
+          ]
+        },
+        {
+          "provision": "4AB",
+          "provision_key": "v3:91001678cc56c49e6d8971660bfb594153e14da750b0acb441585da3a6da9b3e",
+          "locator": "PDF line 620, section 4AB Associate allowance for non-member spouse",
+          "v5_sha256": "3d1d4c23aa3bc97b4ad038fc67def5f7a4192f419ad89b39699c791e590069ad",
+          "v6_sha256": "50f86be3be78071cda3e3fb1bb9f2d9535d443642ef191b70ef5b6ee9164f5ee",
+          "v5_chars": 656,
+          "v6_chars": 627,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4AD",
+          "provision_key": "v3:f2fdbc499a5d93508ebdd3388f3f91763faba3cdf109f958af632c9d8a73b8dc",
+          "locator": "PDF line 719, section 4AD Application for payment of associate deferred allowance",
+          "v5_sha256": "a541fb9316061c4dda2dc552cb853af062cca979235c7467901f4c4d7470534e",
+          "v6_sha256": "715fb3c610a406666164be5e7e16c4e2bd63d1e95f614671ddab254bc7f2f836",
+          "v5_chars": 391,
+          "v6_chars": 362,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4AG",
+          "provision_key": "v3:297f3fd867352622a114a7b6947a184ea9f46d180c85f86c7128405bb62b4854",
+          "locator": "PDF line 817, section 4AG Reduction of standard allowance payable at operative time",
+          "v5_sha256": "414894189e986dd1577d2bf525fdc4abd727c020ca101b457f865e85b97682c5",
+          "v6_sha256": "2ac944c41cb6066e9f4f53d61a1280cbfbb9a34f348beafc0ff62fa37d7ab6bf",
+          "v5_chars": 211,
+          "v6_chars": 182,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4B",
+          "provision_key": "v3:1f22bac25cf1464780745c9b9bba18ca3c431e348a8e66f01d1aa85880ae431a",
+          "locator": "PDF line 898, section 4B Application for review",
+          "v5_sha256": "d80407bade1d059d70b284ff4127cafbca99163115bdfdeed3b3e8b282162d39",
+          "v6_sha256": "8f307970a560411cc45a6554a6dae43aab7b8f6408c5fe217600bce64feeb5ba",
+          "v5_chars": 377,
+          "v6_chars": 348,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4BA",
+          "provision_key": "v3:3a98ec8ea900f36a80fb658c147a03e871aab3dde15446e6b90b106272ed782a",
+          "locator": "PDF line 923, section 4BA Release of money to meet deferred Division 293 or 296 tax",
+          "v5_sha256": "c8712d60cf3207df7c07876b398da0f7ef683647d4276075d670ac950e4e03b1",
+          "v6_sha256": "3dcfd783ba494b200ad42b229f789ea824286c5696faf12cb5da87cacde679ee",
+          "v5_chars": 1599,
+          "v6_chars": 4498,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4C",
+          "provision_key": "v3:8d2d648f4cb67595d3cae3d4bb707587d9fa57b199ed4836773baa598f4c4ef1",
+          "locator": "PDF line 1063, section 4C Recoverable payments",
+          "v5_sha256": "b6c128411ea41d7e8732eaed1083ffd68253a4adcee938e97888ec14fe787ba0",
+          "v6_sha256": "2ae0d4d208409e54125640b26f34e12ec7a6f054ddda14941b9fa6bd28e5ef64",
+          "v5_chars": 1377,
+          "v6_chars": 1348,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "4E",
+          "provision_key": "v3:e8e0fd7bc6cb6b623d7291d824006d96d91d86f5c18188976cbadfdbe27853c8",
+          "locator": "PDF line 1178, section 4E Reports about recoverable payments and recoverable death",
+          "v5_sha256": "350bf8ccd7c9dc1260daa182d3045dd38aef3051a5347e1981c245ddee650012",
+          "v6_sha256": "cf25a5aba9b09c1a3fd4c3356a80b7c4225b96b31c3616f4f5ae21a2177c88c2",
+          "v5_chars": 451,
+          "v6_chars": 3559,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "8",
+          "provision_key": "v3:6d2c47def73a6e68a4f7b17ead662282d9999bd18edd907170a115646e420022",
+          "locator": "PDF line 1364, section 8 Remuneration of Official Secretary",
+          "v5_sha256": "11c447c837fcac222207d8167a6bbf54441ce348ddb14171fed3ccd8d3bd799e",
+          "v6_sha256": "2864d5f0b49e17cd36c301c8d2cdb3e87daaea7fa5663684c3fe60be9fa9257a",
+          "v5_chars": 412,
+          "v6_chars": 383,
+          "affected_legacy_rule_ids": []
+        },
+        {
+          "provision": "20",
+          "provision_key": "v3:49650d46c3e1e2ef606da929483b20dbbaba77a0b753df04743aa497bd013cce",
+          "locator": "PDF line 1449, section 20 Regulations",
+          "v5_sha256": "f2ad27276e8fb416de56992e1037e1400a1ebbe9d5193c352f454df4a1f66cec",
+          "v6_sha256": "5af71e4a6116390ec21bf5dab4f98ec82a93b7aba54abf415ae312c36cd8488e",
+          "v5_chars": 290,
+          "v6_chars": 261,
+          "affected_legacy_rule_ids": []
+        }
+      ]
+    },
+    {
+      "source_key": "ndis-supports-for-participants-rules-2013",
+      "version_id": "F2025C00323",
+      "source_sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9",
+      "headings": 59,
+      "changed": 0,
+      "changes": []
+    }
+  ],
+  "limits": "Changed blocks need source review. Recovery does not establish complete extraction or legal fidelity."
+}

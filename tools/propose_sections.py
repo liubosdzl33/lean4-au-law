@@ -48,7 +48,7 @@ from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.source_passages import source_passage  # noqa: E402
 DEFAULT_CHAR_LIMIT = 3_000
 PROVISION_EXTRACTOR_VERSION = 4
-SUPPORTED_EXTRACTOR_VERSIONS = (2, 3, 4, 5)
+SUPPORTED_EXTRACTOR_VERSIONS = (2, 3, 4, 5, 6)
 PDF_PAGE_SECTION = re.compile(r"^Section\s+\d+[A-Z]{0,3}$", re.IGNORECASE)
 PDF_COMPILATION_HEADER = re.compile(r"^(?:Compilation No\.|Authorised Version )", re.IGNORECASE)
 PDF_TOC_LEADER = re.compile(r"(?:\.{3,}|(?:\s+\.){3,})")
@@ -324,6 +324,38 @@ def collect_pdf_provisions_v3(payload: bytes, source: dict) -> list[dict[str, An
     return provisions
 
 
+def collect_pdf_provisions_v6(payload: bytes, source: dict) -> list[dict[str, Any]]:
+    """Restore continuation pages cut off by v3's running section headers.
+
+    Retain v3 heading identities. A different running section number ends the
+    block because the next heading may have been missed by the extractor.
+    """
+    provisions = collect_pdf_provisions_v3(payload, source)
+    lines = read_pdf_lines(payload)
+    title = re.escape(normalize_text(source["title"]))
+    for index, provision in enumerate(provisions):
+        start = provision["_line"]
+        end = provisions[index + 1]["_line"] if index + 1 < len(provisions) else len(lines)
+        block = []
+        for raw in lines[start:end]:
+            line = normalize_text(raw)
+            if not line:
+                continue
+            if PDF_ENDNOTES.fullmatch(line):
+                break
+            if PDF_PAGE_SECTION.fullmatch(line):
+                if normalize_label(line.split()[-1]) != provision["label"]:
+                    break
+                continue
+            if (line.casefold() == normalize_text(source["title"]).casefold()
+                    or re.fullmatch(rf"(?:\d+\s+{title}|{title}\s+\d+)", line, re.IGNORECASE)
+                    or PDF_COMPILATION_HEADER.match(line)):
+                continue
+            block.append(line)
+        provision["text"] = "\n".join(block).strip()
+    return provisions
+
+
 def extract_provisions(source: dict, payload: bytes, extractor_version: int = PROVISION_EXTRACTOR_VERSION) -> list[dict[str, Any]]:
     if extractor_version == 2:
         if source["format"] == "pdf":
@@ -345,6 +377,11 @@ def extract_provisions(source: dict, payload: bytes, extractor_version: int = PR
             provisions = collect_pdf_provisions_v3(payload, source)
         else:
             provisions = collect_epub_provisions_v5(payload, source)
+    elif extractor_version == 6:
+        if source["format"] == "pdf":
+            provisions = collect_pdf_provisions_v6(payload, source)
+        else:
+            provisions = collect_epub_provisions_v5(payload, source)
     else:
         raise ValueError(f"unsupported provision extractor version: {extractor_version}")
     for provision in provisions:
@@ -352,7 +389,7 @@ def extract_provisions(source: dict, payload: bytes, extractor_version: int = PR
         provision["excerpt"] = provision["text"][:DEFAULT_CHAR_LIMIT]
         provision["truncated"] = len(provision["text"]) > DEFAULT_CHAR_LIMIT
         provision["excerpt_sha256"] = sha256(provision["excerpt"].encode("utf-8")).hexdigest()
-    if extractor_version in (3, 4, 5):
+    if extractor_version in (3, 4, 5, 6):
         keys = [item["provision_key"] for item in provisions]
         if len(keys) != len(set(keys)):
             raise ValueError(f"extractor v{extractor_version} generated duplicate provision keys")
@@ -361,7 +398,7 @@ def extract_provisions(source: dict, payload: bytes, extractor_version: int = PR
 
 def provision_identity(provision: dict, extractor_version: int) -> str:
     """Return the same stable identity used by saved proposal rows."""
-    value = provision["provision_key"] if extractor_version in (3, 4, 5) else provision["label"]
+    value = provision["provision_key"] if extractor_version in (3, 4, 5, 6) else provision["label"]
     if not isinstance(value, str) or not value:
         raise ValueError("extracted provision has no identity")
     return value.casefold()
@@ -576,13 +613,13 @@ def main() -> int:
             "candidate_provisions": len(provisions),
             "identity_scheme": (
                 "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash"
-                if args.extractor_version in (3, 4, 5)
+                if args.extractor_version in (3, 4, 5, 6)
                 else "normalized-section-label"
             ),
-            "pdf_page_section_markers_stop_prior_provision_blocks": True,
-            "pdf_wrapped_toc_leaders_excluded": args.extractor_version in (3, 4, 5),
-            "pdf_endnotes_stop_prior_provision_blocks": args.extractor_version in (3, 4, 5),
-            "epub_endnotes_stop_prior_provision_blocks": args.extractor_version == 5,
+            "pdf_page_section_markers_stop_prior_provision_blocks": args.extractor_version != 6,
+            "pdf_wrapped_toc_leaders_excluded": args.extractor_version in (3, 4, 5, 6),
+            "pdf_endnotes_stop_prior_provision_blocks": args.extractor_version in (3, 4, 5, 6),
+            "epub_endnotes_stop_prior_provision_blocks": args.extractor_version in (5, 6),
             "source_text_saved": args.include_source_passage,
         },
         "model": args.model,

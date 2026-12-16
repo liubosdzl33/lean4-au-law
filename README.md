@@ -139,6 +139,12 @@ conditions. National coverage is incomplete. The [WA statutory powers pilot](doc
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the review and test workflow.
 Use the [review worklist](docs/REVIEW_WORKLIST.md) to plan the next batch.
+The [review packet and PDF guide](docs/PDF_REVIEW_PACKETS.md) explains how to
+inspect local drafts and check page continuations. The
+[relationship rules](docs/INTERPRETATION_RELATIONSHIPS.md) show a recent
+source-linked increment and its interaction check.
+The [conflict validation report](docs/CONFLICT_VALIDATION.md) explains the
+configured checks and their limits.
 Useful contributions include a source-linked rule, a counterexample to a
 model, parser fixtures and clearer documentation. Include the official
 compilation and explain the interpretation or uncertainty. Run the checks

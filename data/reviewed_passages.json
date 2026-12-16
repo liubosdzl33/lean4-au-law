@@ -18429,6 +18429,60 @@
               "sha256": "16540a2f51ac16da51abd0128cc29e84e02648e79c1563c4fd58e8611deb91b0"
             }
           }
+        },
+        "2CA": {
+          "provision_key": "v3:8aafafca7025ae19b430dc328f90bc39ff08144f8c82e6bea0a64ae8f68b982c",
+          "text_sha256": "35667f191d96e8b153647597050014fc50b6162aa852ff8702ee67310d9e1ea7",
+          "passages": {
+            "2CA(1)": {
+              "start": 26,
+              "end": 199,
+              "sha256": "233e8078566b752a594240067ddf8458f9aa23fbd5518b5620c35b5b22414822"
+            }
+          }
+        },
+        "2E": {
+          "provision_key": "v3:ae20de1c7aba79765fa634e3a0f5fc2064f7830ca2e6395e3d68c36a5320c5dc",
+          "text_sha256": "1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50",
+          "passages": {
+            "2E": {
+              "start": 0,
+              "end": 264,
+              "sha256": "1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50"
+            }
+          }
+        },
+        "2F": {
+          "provision_key": "v3:143e13d5a36d5ed16dd1a65d17262549f8e505ee8a20d87a6e1e18177821b589",
+          "text_sha256": "a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc",
+          "passages": {
+            "2F(1)": {
+              "start": 26,
+              "end": 326,
+              "sha256": "4d60a30bf287cac94011693f862cf56390c0c72b13a75d5045af96269e05ee10"
+            },
+            "2F(4)": {
+              "start": 1221,
+              "end": 1515,
+              "sha256": "9b4f91b46c5fcf66e50585de4291aba2bbb80bedfc02eb93434c622a3417c527"
+            },
+            "2F(6)": {
+              "start": 1779,
+              "end": 2235,
+              "sha256": "1557196c4af08a75356018d42e22c529f6af3aba481fa90b69da77f206005edb"
+            }
+          }
+        },
+        "2M": {
+          "provision_key": "v3:827cfaea2147354373637480d240071839f16a502eafaa86749f01cfd1cb97a9",
+          "text_sha256": "91a1de2ce39ff6df7dd3d813c1c507899e22b03d4bef2d57336b2c717c5cc76c",
+          "passages": {
+            "2M(3)": {
+              "start": 1080,
+              "end": 1294,
+              "sha256": "cb77f0b8a607fe9a0e9d53b0e2e6207c0a81ca9db71b09b0b2356e2ab7007280"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -18527,6 +18581,24 @@
         ],
         "interpret_number_s23": [
           "23"
+        ],
+        "acts_interpretation_s2ca_legal_spouse": [
+          "2CA(1)"
+        ],
+        "acts_interpretation_s2e_registered_relationship": [
+          "2E"
+        ],
+        "acts_interpretation_s2f_de_facto": [
+          "2F(1)"
+        ],
+        "acts_interpretation_s2f_deemed_living": [
+          "2F(4)"
+        ],
+        "acts_interpretation_s2f_family": [
+          "2F(6)"
+        ],
+        "acts_interpretation_s2m_deemed_adjournment": [
+          "2M(3)"
         ]
       }
     },

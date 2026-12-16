@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a07dcaab63056c83d39fbcab2fe216bd2f18424e043238abd621225e0d0ba58e",
+  "scenarios_sha256": "d2cd3ce2ce77579917c2affaa33c9b646bd78c16c9a09c02e70839523c5285ee",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -7957,6 +7957,31 @@
           "source_key": "social-security-act-1991",
           "provision": "12A",
           "sha256": "334f617a74be1d2a3ff27372487813601423cb89a29961305ffb94e3b781a796"
+        }
+      ]
+    },
+    {
+      "id": "acts-interpretation-de-facto-family",
+      "interpretation": "Under section 2F(1)(b), a family relationship defined by 2F(6) excludes the modeled de facto test. The family predicate is bound directly to the negative family input.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 56,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acts_interpretation_s2f_de_facto",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "2F",
+          "sha256": "66fc01b4c0d9b92ae30ed9bf45c7cf4456d1fb79d79fe32f49b1bf13cd9c0dc8"
+        },
+        {
+          "id": "acts_interpretation_s2f_family",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "2F",
+          "sha256": "5efe0bbd3d447bd07db89f31c78883be58c38d0415f22f1fcd9c9a28f88e649d"
         }
       ]
     }

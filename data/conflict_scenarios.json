@@ -12859,6 +12859,69 @@
       },
       "expect": "disjoint",
       "interpretation": "The granny-flat interest requires a private principal residence."
+    },
+    {
+      "id": "acts-interpretation-de-facto-family",
+      "variables": [
+        "child_including_adopted",
+        "other_descendant_including_adoptive_trace",
+        "common_parent_including_adoptive",
+        "not_married",
+        "couple_relationship",
+        "genuine_living"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acts_interpretation_s2f_de_facto",
+          "inputs": {
+            "not_married_to_each_other": {
+              "var": "not_married"
+            },
+            "not_related_by_family": {
+              "not": {
+                "rule": {
+                  "id": "acts_interpretation_s2f_family",
+                  "inputs": {
+                    "child_including_adopted": {
+                      "var": "child_including_adopted"
+                    },
+                    "other_descendant_including_adoptive_trace": {
+                      "var": "other_descendant_including_adoptive_trace"
+                    },
+                    "common_parent_including_adoptive": {
+                      "var": "common_parent_including_adoptive"
+                    }
+                  }
+                }
+              }
+            },
+            "couple_relationship": {
+              "var": "couple_relationship"
+            },
+            "living_on_genuine_domestic_basis": {
+              "var": "genuine_living"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "acts_interpretation_s2f_family",
+          "inputs": {
+            "child_including_adopted": {
+              "var": "child_including_adopted"
+            },
+            "other_descendant_including_adoptive_trace": {
+              "var": "other_descendant_including_adoptive_trace"
+            },
+            "common_parent_including_adoptive": {
+              "var": "common_parent_including_adoptive"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Under section 2F(1)(b), a family relationship defined by 2F(6) excludes the modeled de facto test. The family predicate is bound directly to the negative family input."
     }
   ]
 }

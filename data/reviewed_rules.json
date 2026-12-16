@@ -110034,6 +110034,170 @@
       "excerpt_sha256": "f5a27e544779177a2d4cbfbda704b23a0fb492f128eb1a810efe99061d0ce805",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 12A Granny flat definitions / subsection (3)"
+    },
+    {
+      "id": "acts_interpretation_s2ca_legal_spouse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes a legally married person as spouse. Subsection (2) preserves additional meanings in other Acts.",
+      "boolean_inputs": [
+        "legally_married_to_other"
+      ],
+      "formula": {
+        "var": "legally_married_to_other"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2CA",
+      "provision_key": "v3:8aafafca7025ae19b430dc328f90bc39ff08144f8c82e6bea0a64ae8f68b982c",
+      "extractor_version": 5,
+      "excerpt_sha256": "35667f191d96e8b153647597050014fc50b6162aa852ff8702ee67310d9e1ea7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2CA References to spouses / subsection (1)"
+    },
+    {
+      "id": "acts_interpretation_s2e_registered_relationship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For paragraph 2D(a), registration under a prescribed State or Territory law as a prescribed kind is the stated test. The prescriptions are external inputs.",
+      "boolean_inputs": [
+        "registered_under_prescribed_law",
+        "registered_as_prescribed_kind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registered_under_prescribed_law"
+          },
+          {
+            "var": "registered_as_prescribed_kind"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2E",
+      "provision_key": "v3:ae20de1c7aba79765fa634e3a0f5fc2064f7830ca2e6395e3d68c36a5320c5dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ede6e0e1f56fb3ede55aa4f20aa691b10bb74c921c46535c17114d4df076e50",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2E Registered relationships"
+    },
+    {
+      "id": "acts_interpretation_s2f_de_facto",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) joins paragraphs (a), (b) and (c). Assess the couple relationship on all circumstances under (2) and (3); subsection (4) can deem the living condition satisfied and (5) permits other relationships.",
+      "boolean_inputs": [
+        "not_married_to_each_other",
+        "not_related_by_family",
+        "couple_relationship",
+        "living_on_genuine_domestic_basis"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_married_to_each_other"
+          },
+          {
+            "var": "not_related_by_family"
+          },
+          {
+            "var": "couple_relationship"
+          },
+          {
+            "var": "living_on_genuine_domestic_basis"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2F",
+      "provision_key": "v3:143e13d5a36d5ed16dd1a65d17262549f8e505ee8a20d87a6e1e18177821b589",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2F De facto relationships / subsection (1)"
+    },
+    {
+      "id": "acts_interpretation_s2f_deemed_living",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) deems genuine domestic living where the persons are not so living only because of temporary absence or illness or infirmity of either or both. Inputs include the absence of genuine domestic living and the exclusive cause.",
+      "boolean_inputs": [
+        "only_temporary_absence",
+        "only_illness_or_infirmity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "only_temporary_absence"
+          },
+          {
+            "var": "only_illness_or_infirmity"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2F",
+      "provision_key": "v3:143e13d5a36d5ed16dd1a65d17262549f8e505ee8a20d87a6e1e18177821b589",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2F De facto relationships / subsection (4)"
+    },
+    {
+      "id": "acts_interpretation_s2f_family",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) lists child, other descendant or common parent, including the stated adoptive relationships. Disregard whether an adoption is void or has ceased, and apply the definition in (7).",
+      "boolean_inputs": [
+        "child_including_adopted",
+        "other_descendant_including_adoptive_trace",
+        "common_parent_including_adoptive"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "child_including_adopted"
+          },
+          {
+            "var": "other_descendant_including_adoptive_trace"
+          },
+          {
+            "var": "common_parent_including_adoptive"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2F",
+      "provision_key": "v3:143e13d5a36d5ed16dd1a65d17262549f8e505ee8a20d87a6e1e18177821b589",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1403e5a030559b11de34737344fce54f673ed9e79e471e7583f97dbd4eb8fcc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2F De facto relationships / subsection (6)"
+    },
+    {
+      "id": "acts_interpretation_s2m_deemed_adjournment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) deems adjournment for prorogation, dissolution, or expiry of the House of Representatives. Ordinary adjournment remains possible.",
+      "boolean_inputs": [
+        "parliament_prorogued",
+        "house_dissolved",
+        "representatives_house_expired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parliament_prorogued"
+          },
+          {
+            "var": "house_dissolved"
+          },
+          {
+            "var": "representatives_house_expired"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2M",
+      "provision_key": "v3:827cfaea2147354373637480d240071839f16a502eafaa86749f01cfd1cb97a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "91a1de2ce39ff6df7dd3d813c1c507899e22b03d4bef2d57336b2c717c5cc76c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Definitions / section 2M Sitting day / subsection (3)"
     }
   ]
 }

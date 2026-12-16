@@ -1,0 +1,33 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2CA",
+  "provision_key": "v3:8aafafca7025ae19b430dc328f90bc39ff08144f8c82e6bea0a64ae8f68b982c",
+  "provision_sha256": "35667f191d96e8b153647597050014fc50b6162aa852ff8702ee67310d9e1ea7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "2CA(1)": {
+      "start": 26,
+      "end": 199,
+      "sha256": "233e8078566b752a594240067ddf8458f9aa23fbd5518b5620c35b5b22414822"
+    }
+  },
+  "rules": [
+    {
+      "id": "acts_interpretation_s2ca_legal_spouse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "legally_married_to_other"
+      ],
+      "formula": {
+        "var": "legally_married_to_other"
+      },
+      "review_note": "Subsection (1) includes a legally married person as spouse. Subsection (2) preserves additional meanings in other Acts.",
+      "passage_ids": [
+        "2CA(1)"
+      ]
+    }
+  ]
+}

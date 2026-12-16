@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-45",
+  "provision_key": "v3:3eaed64d33dcd8e5a3a678f9117c523999b1b59f63e608c7e130acdaf3a6876e",
+  "provision_sha256": "e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267",
+  "extractor_version": 5,
+  "segment": {
+    "id": "89bd4df184da64e8ff3fc60da9c913e0a28998cd43f7346889b76042c0ab4709",
+    "provision": "12-45",
+    "provision_key": "v3:3eaed64d33dcd8e5a3a678f9117c523999b1b59f63e608c7e130acdaf3a6876e",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-45 Payment to office holder",
+    "provision_sha256": "e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267",
+    "start": 0,
+    "end": 979,
+    "sha256": "e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_from_office_holder",
+    "meaning": "true means the entity must withhold an amount from the payment as specified in the condition",
+    "inputs": [
+      "is_member_of_legislature",
+      "holds_appointment_under_constitution",
+      "is_defence_or_police_service",
+      "is_service_of_commonwealth_state_or_territory",
+      "local_governing_body_with_unanimous_resolution"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_member_of_legislature",
+          "value": true
+        },
+        {
+          "input": "holds_appointment_under_constitution",
+          "value": true
+        },
+        {
+          "input": "is_defence_or_police_service",
+          "value": true
+        },
+        {
+          "input": "is_service_of_commonwealth_state_or_territory",
+          "value": true
+        },
+        {
+          "input": "local_governing_body_with_unanimous_resolution",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The exact definition of 'local governing body' is not modeled",
+      "The requirement for a 'unanimous resolution' is not modeled",
+      "The conditions for 'service of the Commonwealth, a State or a Territory' are not modeled",
+      "The conditions for 'holds, or performs the duties of, an appointment, office or position under the Constitution or an * Australian law' are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_member_of_legislature"
+      },
+      {
+        "var": "holds_appointment_under_constitution"
+      },
+      {
+        "var": "is_defence_or_police_service"
+      },
+      {
+        "var": "is_service_of_commonwealth_state_or_territory"
+      },
+      {
+        "var": "local_governing_body_with_unanimous_resolution"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 32,
+    "sha256": "354ca450117664bf2a0f786c6aa2ac97d768e11bccb7751e83cf08875dff1cd3"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3274.88,
+        "prompt_sha256": "6dd659eb97afe22ce55ae5b1069f781ca314ebb8f1f17c4c7ac31397cb9080e6",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 574,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 313,
+        "load_duration_ns": 129200265
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3438.01,
+        "prompt_sha256": "810843c9dc6130ca23bd756fd81a568e937e760060aac0fe82fb7addbcdea99f",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 591,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 290,
+        "load_duration_ns": 129121743
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3877.24,
+        "prompt_sha256": "016a65df8dd6b02f8ab8878f338161bd9f1e3d6992ade7c2630005f44add80d5",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 593,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 305,
+        "load_duration_ns": 128648368
+      }
+    }
+  ]
+}

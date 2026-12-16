@@ -200,6 +200,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub",
       "sha256": "25851a0bf798ee973726dd50a407580a41300f6e0eb6612433425c2ec5171b8d"
+    },
+    {
+      "key": "taxation-administration-act-1953",
+      "title": "Taxation Administration Act 1953",
+      "series_id": "C1953A00001",
+      "version_id": "C2026C00516",
+      "version_date": "2026-11-27",
+      "status": "inForce",
+      "status_as_at": "2026-12-15",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+      "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
     }
   ],
   "purpose": "Pinned sources used by the source-reviewed Lean rule generator, including the 15 December 2026 Criminal Code Act compilation."

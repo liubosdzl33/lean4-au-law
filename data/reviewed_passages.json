@@ -22618,6 +22618,171 @@
           "4AA(5)"
         ]
       }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "extractor_version": 5,
+      "provisions": {
+        "12-1": {
+          "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+          "text_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+          "passages": {
+            "12-1(3)": {
+              "start": 1000,
+              "end": 1466,
+              "sha256": "9cb6064de744eb082b655bf2a6c3a95136b209738ebd05d8d6e010f5470e577c"
+            },
+            "12-1(1A)": {
+              "start": 369,
+              "end": 667,
+              "sha256": "2d743e22c186270fa29fd895f640feedf9df9d94f5f67720eb3f9460bc89551b"
+            },
+            "12-1(4)": {
+              "start": 1466,
+              "end": 1742,
+              "sha256": "ed64b37e8f8d697ffe6f7a976578a86b8f544378329c7a622c3455e7b0f06837"
+            },
+            "12-1(2)": {
+              "start": 667,
+              "end": 1000,
+              "sha256": "00eb9ddc9f2e93a204fa6e9c32ec2e8b9ec140f3cf46c65c26817b4bfc1441a9"
+            },
+            "12-1(1)": {
+              "start": 53,
+              "end": 369,
+              "sha256": "9ac690f6ca855a1752e4107e2feeb71d0a88ea6421414068097143bc9794d02d"
+            }
+          }
+        },
+        "12-35": {
+          "provision_key": "v3:9604876080339c49e99b40c1e6f4077dfb0ed1239a1c9a0611fe88360be87580",
+          "text_sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7",
+          "passages": {
+            "12-35": {
+              "start": 0,
+              "end": 228,
+              "sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7"
+            }
+          }
+        },
+        "12-40": {
+          "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+          "text_sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4",
+          "passages": {
+            "12-40": {
+              "start": 0,
+              "end": 455,
+              "sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4"
+            }
+          }
+        },
+        "12-45": {
+          "provision_key": "v3:3eaed64d33dcd8e5a3a678f9117c523999b1b59f63e608c7e130acdaf3a6876e",
+          "text_sha256": "e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267",
+          "passages": {
+            "12-45(1)": {
+              "start": 33,
+              "end": 797,
+              "sha256": "c7d8c86238ff5ca7ec9a243aa5c4b4388dbb7b4b0c9fa23dedd4799679be452a"
+            }
+          }
+        },
+        "12-50": {
+          "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+          "text_sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c",
+          "passages": {
+            "12-50": {
+              "start": 0,
+              "end": 292,
+              "sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c"
+            }
+          }
+        },
+        "12-55": {
+          "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+          "text_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+          "passages": {
+            "12-55(1)": {
+              "start": 40,
+              "end": 816,
+              "sha256": "3f402be350e027c6e6d0901fd2c2d028112142ce0964e985d94ec81d94ccf4b5"
+            },
+            "12-55(3)": {
+              "start": 1226,
+              "end": 1334,
+              "sha256": "bae6e74f6b4e2dedde53c833057a2c0e5acfe2282abdf13d848afe92393d1b8f"
+            },
+            "12-55(2)": {
+              "start": 816,
+              "end": 1086,
+              "sha256": "ad99ba2862d0f7d8b8a0d890e1fec608cd03761576d712dc681ad1857fc229c3"
+            }
+          }
+        },
+        "12-60": {
+          "provision_key": "v3:c0c798aa89dec4709c6f0ca884a27179842b8803420c3338a6d1d85768c1d7c2",
+          "text_sha256": "0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d",
+          "passages": {
+            "12-60(1)": {
+              "start": 75,
+              "end": 1494,
+              "sha256": "99a156dc0ad254a4485efcadcd75b1af04ae6d491b73d82502619f70a66b9743"
+            },
+            "12-60(2)": {
+              "start": 1494,
+              "end": 1801,
+              "sha256": "ba276cae2d878f071c6bfc3ac017d9dbf513fe131edab7aa5c3922aa4c292405"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "taa_12_1_exempt": [
+          "12-1(1)"
+        ],
+        "taa_12_1_nonassessable": [
+          "12-1(1A)"
+        ],
+        "taa_12_1_living_away": [
+          "12-1(2)"
+        ],
+        "taa_12_1_expense": [
+          "12-1(3)"
+        ],
+        "taa_12_1_capped": [
+          "12-1(4)"
+        ],
+        "taa_12_35_employee": [
+          "12-35"
+        ],
+        "taa_12_40_director": [
+          "12-40"
+        ],
+        "taa_12_45_office": [
+          "12-45(1)"
+        ],
+        "taa_12_50_return": [
+          "12-50"
+        ],
+        "taa_12_55_withhold": [
+          "12-55(1)"
+        ],
+        "taa_12_55_retention": [
+          "12-55(2)"
+        ],
+        "taa_12_55_termination": [
+          "12-55(3)"
+        ],
+        "taa_12_60_labor": [
+          "12-60(1)"
+        ],
+        "taa_12_60_prescribed": [
+          "12-60(2)"
+        ]
+      }
     }
   ]
 }

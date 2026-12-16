@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "312c1093b330b4b4e778ccf6b425fb76e4a754f2b9ac4a23459b29942f18b2cf",
+  "scenarios_sha256": "796f810985dbdf20fcc4307dbc01b0ed94119e49150ba449438f375445afad25",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8139,6 +8139,106 @@
           "source_key": "corporations-act-2001",
           "provision": "187",
           "sha256": "4e8ebd481cbead3072297722a326b886e9e95faa4f41b63fd7e71102240c6403"
+        }
+      ]
+    },
+    {
+      "id": "taa-employee-exempt-disjoint",
+      "interpretation": "For a section 12-35 payment, an applicable whole-payment exemption under 12-1(1) bars the modeled withholding duty. Other exceptions remain separate.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_1_exempt",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-1",
+          "sha256": "46de129e1bd1345819ca6706a63b5cde3736a92506cb56fdd9a5e2c92ed5b5af"
+        },
+        {
+          "id": "taa_12_35_employee",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-35",
+          "sha256": "cf31d1298b31e6f4b7332ba5dc6d43f1b533526efa0b9ce287e7c09e918fa9d7"
+        }
+      ]
+    },
+    {
+      "id": "taa-voluntary-other-duty-disjoint",
+      "interpretation": "Section 12-55(1)(b) requires that no other provision of the Division requires withholding.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_55_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-55",
+          "sha256": "d134b3118bf968462fbe0095aa93a78a11d4f04cad57f982fae40c9232e72b59"
+        }
+      ]
+    },
+    {
+      "id": "taa-exempt-nonassessable-disjoint",
+      "interpretation": "The whole-payment routes in 12-1(1) and (1A) are mutually exclusive on the supplied income classifications.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_1_exempt",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-1",
+          "sha256": "46de129e1bd1345819ca6706a63b5cde3736a92506cb56fdd9a5e2c92ed5b5af"
+        },
+        {
+          "id": "taa_12_1_nonassessable",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-1",
+          "sha256": "0c7deee10ae37983cd4382067f8fc9c7feaf1195a0926bb4723c6f838d1edcf1"
+        }
+      ]
+    },
+    {
+      "id": "taa-termination-retention-overlap",
+      "interpretation": "Written termination can occur while the copy retention period continues. The two effects can coexist.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "is_party_to_voluntary_agreement": true,
+          "within_period_from_making_until_five_years_after_last_covered_payment": true,
+          "notifies_other_party_in_writing": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_55_retention",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-55",
+          "sha256": "e7d0408928dc20fe8aa1af298cb5fa1c6328c1525fbc468d01fa8a29b163789a"
+        },
+        {
+          "id": "taa_12_55_termination",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-55",
+          "sha256": "cbed6ac67d237a9f13d70b9cbdb87d3ab94a2c9daece2932a086d858ac6dd340"
         }
       ]
     }

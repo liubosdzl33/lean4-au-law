@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-12-16T21:17:09.385042+00:00",
-  "ledger_sha256": "be5d2c8a16db8df08b8625f9c1ff80b1ec7d7c5b4067a553c80d5c0cf02cd248",
-  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
-  "checked_in_lean_sha256": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b",
+  "created_at_utc": "2026-12-16T21:32:25.337234+00:00",
+  "ledger_sha256": "08a7c5b20fd5fadf998b8ae9ab6c633461703cba872016f17e461e9dd84397df",
+  "manifest_sha256": "32621e928794874911ce389bea3e94903dedb69169ac71635d4f3c9a12adde78",
+  "checked_in_lean_sha256": "91b4e3100b85af8e03475a6c34eb9c6debcc7f2384e27f70bfd6d4ae27c511dc",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "25a380805bcc57bf5002814033735d6491bb20ee5880ec4b97c38c94eea2945e",
@@ -21,10 +21,11 @@
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "42dab513ce398091bdc3146be86d1899432a77a13bfa03e4da54517729c527cf",
     "Reviewed/SourceNdisSupportsForParticipantsRules2013.lean": "d1d9fc08365f75252bd462d294f7ff6f625d169a03f6dba5eb7e0b7a8286a88c",
     "Reviewed/SourceSocialSecurityAct1991.lean": "912e895ad179a061ded5ca7b81852937a7cf73fc1f2d053a3c3b74f90d3de532",
-    "ReviewedRules.lean": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b"
+    "Reviewed/SourceTaxationAdministrationAct1953.lean": "fa2fff915231415c8b574b8800bafa6dcdc151b18f22a802d06eb0a68c148151",
+    "ReviewedRules.lean": "91b4e3100b85af8e03475a6c34eb9c6debcc7f2384e27f70bfd6d4ae27c511dc"
   },
-  "rule_count": 3183,
-  "title_section_pairs": 874,
+  "rule_count": 3197,
+  "title_section_pairs": 881,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -105,6 +106,11 @@
       "key": "social-security-act-1991",
       "version_id": "C2026C00519",
       "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+    },
+    {
+      "key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
     }
   ],
   "generator_exit_code": 0,
@@ -114,6 +120,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 41.016,
+  "elapsed_seconds": 42.146,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

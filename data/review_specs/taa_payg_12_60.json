@@ -1,0 +1,105 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-60",
+  "provision_key": "v3:c0c798aa89dec4709c6f0ca884a27179842b8803420c3338a6d1d85768c1d7c2",
+  "provision_sha256": "0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-60(1)": {
+      "start": 75,
+      "end": 1494,
+      "sha256": "99a156dc0ad254a4485efcadcd75b1af04ae6d491b73d82502619f70a66b9743"
+    },
+    "12-60(2)": {
+      "start": 1494,
+      "end": 1801,
+      "sha256": "ba276cae2d878f071c6bfc3ac017d9dbf513fe131edab7aa5c3922aa4c292405"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_60_labor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "entity_carries_on_enterprise",
+        "payment_to_individual_in_course_or_furtherance",
+        "enterprise_is_direct_client_work_arranging_business",
+        "enterprise_includes_nonincidental_direct_client_work_arranging_business",
+        "arrangement_involves_individual_work_directly_for_client_of_entity_or_another",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_carries_on_enterprise"
+          },
+          {
+            "var": "payment_to_individual_in_course_or_furtherance"
+          },
+          {
+            "or": [
+              {
+                "var": "enterprise_is_direct_client_work_arranging_business"
+              },
+              {
+                "var": "enterprise_includes_nonincidental_direct_client_work_arranging_business"
+              }
+            ]
+          },
+          {
+            "var": "arrangement_involves_individual_work_directly_for_client_of_entity_or_another"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers direct client work and the alternative non-incidental business route.",
+      "passage_ids": [
+        "12-60(1)"
+      ]
+    },
+    {
+      "id": "taa_12_60_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "entity_carries_on_enterprise",
+        "payment_to_individual_in_course_or_furtherance",
+        "payment_wholly_or_partly_for_work_or_services",
+        "payment_kind_prescribed_by_regulations",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_carries_on_enterprise"
+          },
+          {
+            "var": "payment_to_individual_in_course_or_furtherance"
+          },
+          {
+            "var": "payment_wholly_or_partly_for_work_or_services"
+          },
+          {
+            "var": "payment_kind_prescribed_by_regulations"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) separately covers prescribed kinds of work or services payments. The regulatory classification is supplied.",
+      "passage_ids": [
+        "12-60(2)"
+      ]
+    }
+  ]
+}

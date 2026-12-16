@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-50",
+  "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+  "provision_sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c",
+  "extractor_version": 5,
+  "segment": {
+    "id": "cdc04fb3a3cdb9d9876d6bc02dedf6a66d1b012d92f5bba91516721c6aed2b76",
+    "provision": "12-50",
+    "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-50 Return to work payment",
+    "provision_sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c",
+    "start": 0,
+    "end": 292,
+    "sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "must_withhold_return_to_work_payment",
+    "meaning": "true means the entity is required to withhold an amount from the payment",
+    "inputs": [
+      "payment_included_in_assessable_income",
+      "payment_is_return_to_work_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_included_in_assessable_income",
+          "value": true
+        },
+        {
+          "input": "payment_is_return_to_work_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the definition of 'return to work payment' is not provided in this segment",
+      "the reference to section 15-3 of the Income Tax Assessment Act 1997 is not defined here",
+      "the exceptions in section 12-1 are not detailed in this segment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "payment_included_in_assessable_income"
+      },
+      {
+        "var": "payment_is_return_to_work_payment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 31,
+    "end": 256,
+    "sha256": "238fa17127e6913b56f5f77ab1dfdc276a157ab202acd7db5058dc74d1a13383"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2092.34,
+        "prompt_sha256": "05b03ff65dd59ebab3079e9384015dcd91edde161e1fd9faa65cf7480eb80097",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 130117768
+      }
+    }
+  ]
+}

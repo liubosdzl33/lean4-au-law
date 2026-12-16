@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-1",
+  "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+  "provision_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+  "extractor_version": 5,
+  "segment": {
+    "id": "fde041ba1e9528d2359e769801f937568c8f5ae7c636c568d530cc900f13cfa4",
+    "provision": "12-1",
+    "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions",
+    "provision_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+    "start": 0,
+    "end": 1742,
+    "sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "gate_1",
+    "meaning": "true means the whole of the payment is exempt income of the entity receiving the payment",
+    "inputs": [
+      "payment_exempt_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_exempt_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the definition of 'exempt income' is not provided in this segment",
+      "the conditions for when a payment is exempt income are not specified",
+      "the scope of 'entity receiving the payment' is not defined"
+    ]
+  },
+  "formula": {
+    "var": "payment_exempt_income"
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 318,
+    "sha256": "618efb902a631ef29406f275d28d86a534a96bf24a79e3cb97296fcf47a5840c"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1734.99,
+        "prompt_sha256": "a25370a87f6dc4ad351635c31cb18b051125ff5f8a24b9e9e6f8e177649f8754",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 975,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 127188695
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_payg/210ecb68036fbff2fd91c355.json",
+      "reviewed_rule": "taa_12_1_exempt",
+      "variables": [
+        "exempt",
+        "listed",
+        "capped"
+      ],
+      "candidate_bindings": {
+        "payment_exempt_income": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_under_listed_section": {
+          "var": "listed"
+        },
+        "whole_payment_is_exempt_income": {
+          "var": "exempt"
+        },
+        "whole_payment_is_capped_defined_benefit_stream_benefit": {
+          "var": "capped"
+        }
+      },
+      "assumptions": "Interpret payment exempt income as whole-payment exempt income. The draft omits the listed-section scope and capped-stream exclusion."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/4fb52a57afe6041e0fca5f5f.json",
+      "reviewed_rule": "taa_12_35_employee",
+      "variables": [
+        "employee",
+        "remuneration",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "is_payment_to_employee": {
+          "var": "employee"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual_as_employee": {
+          "var": "employee"
+        },
+        "payment_is_salary_wages_commission_bonus_or_allowance": {
+          "var": "remuneration"
+        },
+        "applicable_12_1_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Assume an employee payment by an entity. The draft omits payment type and exceptions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/19bb05c2b257fe9ce20ca9d1.json",
+      "reviewed_rule": "taa_12_40_director",
+      "variables": [
+        "inc",
+        "director",
+        "directorDuty",
+        "member",
+        "memberDuty",
+        "company",
+        "pay",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "company_incorporated": {
+          "var": "inc"
+        },
+        "individual_is_director": {
+          "var": "director"
+        },
+        "company_not_incorporated": {
+          "not": {
+            "var": "inc"
+          }
+        },
+        "individual_is_committee_member": {
+          "var": "member"
+        },
+        "individual_performs_committee_duties": {
+          "var": "memberDuty"
+        }
+      },
+      "reviewed_bindings": {
+        "payer_is_company": {
+          "var": "company"
+        },
+        "payment_is_remuneration_to_individual": {
+          "var": "pay"
+        },
+        "company_is_incorporated": {
+          "var": "inc"
+        },
+        "recipient_is_director_or_performs_director_duties": {
+          "or": [
+            {
+              "var": "director"
+            },
+            {
+              "var": "directorDuty"
+            }
+          ]
+        },
+        "recipient_is_management_committee_member_or_performs_duties": {
+          "or": [
+            {
+              "var": "member"
+            },
+            {
+              "var": "memberDuty"
+            }
+          ]
+        },
+        "applicable_12_1_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Treat incorporation and non-incorporation as complements. The draft omits persons performing director duties and other scope conditions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/bb096e436400bda18f2216e8.json",
+      "reviewed_rule": "taa_12_45_office",
+      "variables": [
+        "leg",
+        "office",
+        "forces",
+        "service",
+        "local",
+        "resolution",
+        "payment",
+        "type",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "is_member_of_legislature": {
+          "var": "leg"
+        },
+        "holds_appointment_under_constitution": {
+          "var": "office"
+        },
+        "is_defence_or_police_service": {
+          "var": "forces"
+        },
+        "is_service_of_commonwealth_state_or_territory": {
+          "var": "service"
+        },
+        "local_governing_body_with_unanimous_resolution": {
+          "and": [
+            {
+              "var": "local"
+            },
+            {
+              "var": "resolution"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "payment"
+        },
+        "payment_is_salary_wages_commission_bonus_or_allowance": {
+          "var": "type"
+        },
+        "recipient_is_australian_legislature_member": {
+          "var": "leg"
+        },
+        "recipient_holds_or_performs_statutory_office": {
+          "var": "office"
+        },
+        "recipient_is_defence_or_police_member": {
+          "var": "forces"
+        },
+        "recipient_otherwise_in_government_service": {
+          "var": "service"
+        },
+        "recipient_is_local_governing_body_member": {
+          "var": "local"
+        },
+        "effective_unanimous_446_5_resolution": {
+          "var": "resolution"
+        },
+        "applicable_12_1_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Treat the office and service categories as aligned findings. The draft requires all categories simultaneously and omits scope and exceptions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/17572c46879de9b76e69b91e.json",
+      "reviewed_rule": "taa_12_50_return",
+      "variables": [
+        "assessable",
+        "returnPayment",
+        "entity",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "payment_included_in_assessable_income": {
+          "var": "assessable"
+        },
+        "payment_is_return_to_work_payment": {
+          "var": "returnPayment"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "var": "entity"
+        },
+        "payment_included_under_itaa_15_3": {
+          "and": [
+            {
+              "var": "assessable"
+            },
+            {
+              "var": "returnPayment"
+            }
+          ]
+        },
+        "applicable_12_1_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Assume return-to-work payment plus assessability identifies section 15-3 inclusion. The draft omits payer and exceptions."
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/e65e787b80c39377fa41714e.json",
+      "reviewed_rule": "taa_12_55_withhold",
+      "variables": [
+        "entity",
+        "individual",
+        "form",
+        "coverage",
+        "work",
+        "other",
+        "abn",
+        "exception"
+      ],
+      "candidate_bindings": {
+        "entity": {
+          "var": "entity"
+        },
+        "individual": {
+          "var": "individual"
+        },
+        "agreement_form": {
+          "var": "form"
+        },
+        "section_coverage": {
+          "var": "coverage"
+        }
+      },
+      "reviewed_bindings": {
+        "entity_pays_individual": {
+          "and": [
+            {
+              "var": "entity"
+            },
+            {
+              "var": "individual"
+            }
+          ]
+        },
+        "arrangement_involves_work_or_services": {
+          "var": "work"
+        },
+        "other_division_provision_requires_withholding": {
+          "var": "other"
+        },
+        "parties_have_approved_form_agreement_covering_arrangement": {
+          "and": [
+            {
+              "var": "form"
+            },
+            {
+              "var": "coverage"
+            }
+          ]
+        },
+        "individual_has_in_force_abn_quoted_in_agreement": {
+          "var": "abn"
+        },
+        "applicable_12_1_exception": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Assume entity and individual are the payer and recipient, and form and coverage describe their agreement. The draft omits work, ABN and exclusions."
+    }
+  ]
+}

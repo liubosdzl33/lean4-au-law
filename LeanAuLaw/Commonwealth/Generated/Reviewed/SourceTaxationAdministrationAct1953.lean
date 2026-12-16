@@ -1,0 +1,517 @@
+import LeanAuLaw.Commonwealth.Generated.Reviewed.Base
+
+set_option maxRecDepth 10000
+
+namespace LeanAuLaw.Commonwealth.Generated.ReviewedRules
+
+/- Reviewed on 2026-12-17. Subsection (1) permits no withholding for the listed sections where the whole payment is exempt income. Subsection (4) excludes the specified capped stream payments.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37. -/
+def taa_12_1_exempt (payment_under_listed_section whole_payment_is_exempt_income whole_payment_is_capped_defined_benefit_stream_benefit : Bool) : Bool :=
+  (payment_under_listed_section && whole_payment_is_exempt_income && (!whole_payment_is_capped_defined_benefit_stream_benefit))
+theorem taa_12_1_exempt_satisfying_assignment :
+    taa_12_1_exempt true true false = true := rfl
+theorem taa_12_1_exempt_depends_on_payment_under_listed_section :
+    (taa_12_1_exempt false true false = false) ∧
+      taa_12_1_exempt true true false = true := by constructor <;> rfl
+theorem taa_12_1_exempt_depends_on_whole_payment_is_exempt_income :
+    (taa_12_1_exempt true false false = false) ∧
+      taa_12_1_exempt true true false = true := by constructor <;> rfl
+theorem taa_12_1_exempt_depends_on_whole_payment_is_capped_defined_benefit_stream_benefit :
+    (taa_12_1_exempt true true false = true) ∧
+      taa_12_1_exempt true true true = false := by constructor <;> rfl
+theorem taa_12_1_exempt_rejecting_assignment :
+    taa_12_1_exempt false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1A) covers the specified subdivisions and sections and requires the whole payment to be neither assessable nor exempt income.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37. -/
+def taa_12_1_nonassessable (payment_under_covered_subdivision_or_section whole_payment_not_assessable whole_payment_is_exempt_income whole_payment_is_capped_defined_benefit_stream_benefit : Bool) : Bool :=
+  (payment_under_covered_subdivision_or_section && whole_payment_not_assessable && (!whole_payment_is_exempt_income) && (!whole_payment_is_capped_defined_benefit_stream_benefit))
+theorem taa_12_1_nonassessable_satisfying_assignment :
+    taa_12_1_nonassessable true true false false = true := rfl
+theorem taa_12_1_nonassessable_depends_on_payment_under_covered_subdivision_or_section :
+    (taa_12_1_nonassessable false true false false = false) ∧
+      taa_12_1_nonassessable true true false false = true := by constructor <;> rfl
+theorem taa_12_1_nonassessable_depends_on_whole_payment_not_assessable :
+    (taa_12_1_nonassessable true false false false = false) ∧
+      taa_12_1_nonassessable true true false false = true := by constructor <;> rfl
+theorem taa_12_1_nonassessable_depends_on_whole_payment_is_exempt_income :
+    (taa_12_1_nonassessable true true false false = true) ∧
+      taa_12_1_nonassessable true true true false = false := by constructor <;> rfl
+theorem taa_12_1_nonassessable_depends_on_whole_payment_is_capped_defined_benefit_stream_benefit :
+    (taa_12_1_nonassessable true true false false = true) ∧
+      taa_12_1_nonassessable true true false true = false := by constructor <;> rfl
+theorem taa_12_1_nonassessable_rejecting_assignment :
+    taa_12_1_nonassessable false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) disregards the qualifying part when calculating withholding under its listed sections. Benefit classification is supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37. -/
+def taa_12_1_living_away (payment_under_subsection_2_listed_section amount_is_living_away_from_home_allowance_benefit whole_payment_is_capped_defined_benefit_stream_benefit : Bool) : Bool :=
+  (payment_under_subsection_2_listed_section && amount_is_living_away_from_home_allowance_benefit && (!whole_payment_is_capped_defined_benefit_stream_benefit))
+theorem taa_12_1_living_away_satisfying_assignment :
+    taa_12_1_living_away true true false = true := rfl
+theorem taa_12_1_living_away_depends_on_payment_under_subsection_2_listed_section :
+    (taa_12_1_living_away false true false = false) ∧
+      taa_12_1_living_away true true false = true := by constructor <;> rfl
+theorem taa_12_1_living_away_depends_on_amount_is_living_away_from_home_allowance_benefit :
+    (taa_12_1_living_away true false false = false) ∧
+      taa_12_1_living_away true true false = true := by constructor <;> rfl
+theorem taa_12_1_living_away_depends_on_whole_payment_is_capped_defined_benefit_stream_benefit :
+    (taa_12_1_living_away true true false = true) ∧
+      taa_12_1_living_away true true true = false := by constructor <;> rfl
+theorem taa_12_1_living_away_rejecting_assignment :
+    taa_12_1_living_away false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) disregards only the qualifying part, excluding the section 22 exempt benefit.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37. -/
+def taa_12_1_expense (payment_under_subsection_3_listed_section amount_is_expense_payment_benefit amount_is_section_22_exempt_benefit whole_payment_is_capped_defined_benefit_stream_benefit : Bool) : Bool :=
+  (payment_under_subsection_3_listed_section && amount_is_expense_payment_benefit && (!amount_is_section_22_exempt_benefit) && (!whole_payment_is_capped_defined_benefit_stream_benefit))
+theorem taa_12_1_expense_satisfying_assignment :
+    taa_12_1_expense true true false false = true := rfl
+theorem taa_12_1_expense_depends_on_payment_under_subsection_3_listed_section :
+    (taa_12_1_expense false true false false = false) ∧
+      taa_12_1_expense true true false false = true := by constructor <;> rfl
+theorem taa_12_1_expense_depends_on_amount_is_expense_payment_benefit :
+    (taa_12_1_expense true false false false = false) ∧
+      taa_12_1_expense true true false false = true := by constructor <;> rfl
+theorem taa_12_1_expense_depends_on_amount_is_section_22_exempt_benefit :
+    (taa_12_1_expense true true false false = true) ∧
+      taa_12_1_expense true true true false = false := by constructor <;> rfl
+theorem taa_12_1_expense_depends_on_whole_payment_is_capped_defined_benefit_stream_benefit :
+    (taa_12_1_expense true true false false = true) ∧
+      taa_12_1_expense true true false true = false := by constructor <;> rfl
+theorem taa_12_1_expense_rejecting_assignment :
+    taa_12_1_expense false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) excludes the whole payment from section 12-1. This does not remove other withholding obligations.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37. -/
+def taa_12_1_capped (whole_payment_is_superannuation_income_stream_benefit paid_from_capped_defined_benefit_income_stream : Bool) : Bool :=
+  (whole_payment_is_superannuation_income_stream_benefit && paid_from_capped_defined_benefit_income_stream)
+theorem taa_12_1_capped_satisfying_assignment :
+    taa_12_1_capped true true = true := rfl
+theorem taa_12_1_capped_depends_on_whole_payment_is_superannuation_income_stream_benefit :
+    (taa_12_1_capped false true = false) ∧
+      taa_12_1_capped true true = true := by constructor <;> rfl
+theorem taa_12_1_capped_depends_on_paid_from_capped_defined_benefit_income_stream :
+    (taa_12_1_capped true false = false) ∧
+      taa_12_1_capped true true = true := by constructor <;> rfl
+theorem taa_12_1_capped_rejecting_assignment :
+    taa_12_1_capped false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-35 covers an employee of the paying entity or another entity. The screen assumes the payment is within the section and takes applicable exceptions as findings.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-35 Payment to employee.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7. -/
+def taa_12_35_employee (entity_pays_individual_as_employee payment_is_salary_wages_commission_bonus_or_allowance applicable_12_1_exception : Bool) : Bool :=
+  (entity_pays_individual_as_employee && payment_is_salary_wages_commission_bonus_or_allowance && (!applicable_12_1_exception))
+theorem taa_12_35_employee_satisfying_assignment :
+    taa_12_35_employee true true false = true := rfl
+theorem taa_12_35_employee_depends_on_entity_pays_individual_as_employee :
+    (taa_12_35_employee false true false = false) ∧
+      taa_12_35_employee true true false = true := by constructor <;> rfl
+theorem taa_12_35_employee_depends_on_payment_is_salary_wages_commission_bonus_or_allowance :
+    (taa_12_35_employee true false false = false) ∧
+      taa_12_35_employee true true false = true := by constructor <;> rfl
+theorem taa_12_35_employee_depends_on_applicable_12_1_exception :
+    (taa_12_35_employee true true false = true) ∧
+      taa_12_35_employee true true true = false := by constructor <;> rfl
+theorem taa_12_35_employee_rejecting_assignment :
+    taa_12_35_employee false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-40 distinguishes incorporated directors and unincorporated management committee members, including persons performing the duties.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-40 Payment to company director.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4. -/
+def taa_12_40_director (payer_is_company payment_is_remuneration_to_individual company_is_incorporated recipient_is_director_or_performs_director_duties recipient_is_management_committee_member_or_performs_duties applicable_12_1_exception : Bool) : Bool :=
+  (payer_is_company && payment_is_remuneration_to_individual && ((company_is_incorporated && recipient_is_director_or_performs_director_duties) || ((!company_is_incorporated) && recipient_is_management_committee_member_or_performs_duties)) && (!applicable_12_1_exception))
+theorem taa_12_40_director_satisfying_assignment :
+    taa_12_40_director true true false false true false = true := rfl
+theorem taa_12_40_director_depends_on_payer_is_company :
+    (taa_12_40_director false true false false true false = false) ∧
+      taa_12_40_director true true false false true false = true := by constructor <;> rfl
+theorem taa_12_40_director_depends_on_payment_is_remuneration_to_individual :
+    (taa_12_40_director true false false false true false = false) ∧
+      taa_12_40_director true true false false true false = true := by constructor <;> rfl
+theorem taa_12_40_director_depends_on_company_is_incorporated :
+    (taa_12_40_director true true false false true false = true) ∧
+      taa_12_40_director true true true false true false = false := by constructor <;> rfl
+theorem taa_12_40_director_depends_on_recipient_is_director_or_performs_director_duties :
+    (taa_12_40_director true true true false false false = false) ∧
+      taa_12_40_director true true true true false false = true := by constructor <;> rfl
+theorem taa_12_40_director_depends_on_recipient_is_management_committee_member_or_performs_duties :
+    (taa_12_40_director true true false false false false = false) ∧
+      taa_12_40_director true true false false true false = true := by constructor <;> rfl
+theorem taa_12_40_director_depends_on_applicable_12_1_exception :
+    (taa_12_40_director true true false false true false = true) ∧
+      taa_12_40_director true true false false true true = false := by constructor <;> rfl
+theorem taa_12_40_director_rejecting_assignment :
+    taa_12_40_director false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) lists office and service categories. Subsection (2) limits local governing body membership to the effective resolution route.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-45 Payment to office holder / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267. -/
+def taa_12_45_office (entity_pays_individual payment_is_salary_wages_commission_bonus_or_allowance recipient_is_australian_legislature_member recipient_holds_or_performs_statutory_office recipient_is_defence_or_police_member recipient_otherwise_in_government_service recipient_is_local_governing_body_member effective_unanimous_446_5_resolution applicable_12_1_exception : Bool) : Bool :=
+  (entity_pays_individual && payment_is_salary_wages_commission_bonus_or_allowance && (recipient_is_australian_legislature_member || recipient_holds_or_performs_statutory_office || recipient_is_defence_or_police_member || recipient_otherwise_in_government_service || (recipient_is_local_governing_body_member && effective_unanimous_446_5_resolution)) && (!applicable_12_1_exception))
+theorem taa_12_45_office_satisfying_assignment :
+    taa_12_45_office true true false false false false true true false = true := rfl
+theorem taa_12_45_office_depends_on_entity_pays_individual :
+    (taa_12_45_office false true false false false false true true false = false) ∧
+      taa_12_45_office true true false false false false true true false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_payment_is_salary_wages_commission_bonus_or_allowance :
+    (taa_12_45_office true false false false false false true true false = false) ∧
+      taa_12_45_office true true false false false false true true false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_recipient_is_australian_legislature_member :
+    (taa_12_45_office true true false false false false false false false = false) ∧
+      taa_12_45_office true true true false false false false false false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_recipient_holds_or_performs_statutory_office :
+    (taa_12_45_office true true false false false false false false false = false) ∧
+      taa_12_45_office true true false true false false false false false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_recipient_is_defence_or_police_member :
+    (taa_12_45_office true true false false false false false false false = false) ∧
+      taa_12_45_office true true false false true false false false false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_recipient_otherwise_in_government_service :
+    (taa_12_45_office true true false false false false false false false = false) ∧
+      taa_12_45_office true true false false false true false false false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_recipient_is_local_governing_body_member :
+    (taa_12_45_office true true false false false false false true false = false) ∧
+      taa_12_45_office true true false false false false true true false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_effective_unanimous_446_5_resolution :
+    (taa_12_45_office true true false false false false true false false = false) ∧
+      taa_12_45_office true true false false false false true true false = true := by constructor <;> rfl
+theorem taa_12_45_office_depends_on_applicable_12_1_exception :
+    (taa_12_45_office true true false false false false true true false = true) ∧
+      taa_12_45_office true true false false false false true true true = false := by constructor <;> rfl
+theorem taa_12_45_office_rejecting_assignment :
+    taa_12_45_office false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-50 uses inclusion under ITAA section 15-3 as an input; it does not itself determine assessability.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-50 Return to work payment.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c. -/
+def taa_12_50_return (entity_pays_individual payment_included_under_itaa_15_3 applicable_12_1_exception : Bool) : Bool :=
+  (entity_pays_individual && payment_included_under_itaa_15_3 && (!applicable_12_1_exception))
+theorem taa_12_50_return_satisfying_assignment :
+    taa_12_50_return true true false = true := rfl
+theorem taa_12_50_return_depends_on_entity_pays_individual :
+    (taa_12_50_return false true false = false) ∧
+      taa_12_50_return true true false = true := by constructor <;> rfl
+theorem taa_12_50_return_depends_on_payment_included_under_itaa_15_3 :
+    (taa_12_50_return true false false = false) ∧
+      taa_12_50_return true true false = true := by constructor <;> rfl
+theorem taa_12_50_return_depends_on_applicable_12_1_exception :
+    (taa_12_50_return true true false = true) ∧
+      taa_12_50_return true true true = false := by constructor <;> rfl
+theorem taa_12_50_return_rejecting_assignment :
+    taa_12_50_return false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires all four agreement conditions. The agreement may cover a series including the arrangement.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9. -/
+def taa_12_55_withhold (entity_pays_individual arrangement_involves_work_or_services other_division_provision_requires_withholding parties_have_approved_form_agreement_covering_arrangement individual_has_in_force_abn_quoted_in_agreement applicable_12_1_exception : Bool) : Bool :=
+  (entity_pays_individual && arrangement_involves_work_or_services && (!other_division_provision_requires_withholding) && parties_have_approved_form_agreement_covering_arrangement && individual_has_in_force_abn_quoted_in_agreement && (!applicable_12_1_exception))
+theorem taa_12_55_withhold_satisfying_assignment :
+    taa_12_55_withhold true true false true true false = true := rfl
+theorem taa_12_55_withhold_depends_on_entity_pays_individual :
+    (taa_12_55_withhold false true false true true false = false) ∧
+      taa_12_55_withhold true true false true true false = true := by constructor <;> rfl
+theorem taa_12_55_withhold_depends_on_arrangement_involves_work_or_services :
+    (taa_12_55_withhold true false false true true false = false) ∧
+      taa_12_55_withhold true true false true true false = true := by constructor <;> rfl
+theorem taa_12_55_withhold_depends_on_other_division_provision_requires_withholding :
+    (taa_12_55_withhold true true false true true false = true) ∧
+      taa_12_55_withhold true true true true true false = false := by constructor <;> rfl
+theorem taa_12_55_withhold_depends_on_parties_have_approved_form_agreement_covering_arrangement :
+    (taa_12_55_withhold true true false false true false = false) ∧
+      taa_12_55_withhold true true false true true false = true := by constructor <;> rfl
+theorem taa_12_55_withhold_depends_on_individual_has_in_force_abn_quoted_in_agreement :
+    (taa_12_55_withhold true true false true false false = false) ∧
+      taa_12_55_withhold true true false true true false = true := by constructor <;> rfl
+theorem taa_12_55_withhold_depends_on_applicable_12_1_exception :
+    (taa_12_55_withhold true true false true true false = true) ∧
+      taa_12_55_withhold true true false true true true = false := by constructor <;> rfl
+theorem taa_12_55_withhold_rejecting_assignment :
+    taa_12_55_withhold false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires each party to retain a copy for the stated period. Dates and identification of the agreement are supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9. -/
+def taa_12_55_retention (is_party_to_voluntary_agreement within_period_from_making_until_five_years_after_last_covered_payment : Bool) : Bool :=
+  (is_party_to_voluntary_agreement && within_period_from_making_until_five_years_after_last_covered_payment)
+theorem taa_12_55_retention_satisfying_assignment :
+    taa_12_55_retention true true = true := rfl
+theorem taa_12_55_retention_depends_on_is_party_to_voluntary_agreement :
+    (taa_12_55_retention false true = false) ∧
+      taa_12_55_retention true true = true := by constructor <;> rfl
+theorem taa_12_55_retention_depends_on_within_period_from_making_until_five_years_after_last_covered_payment :
+    (taa_12_55_retention true false = false) ∧
+      taa_12_55_retention true true = true := by constructor <;> rfl
+theorem taa_12_55_retention_rejecting_assignment :
+    taa_12_55_retention false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) permits either party to terminate by written notification.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9. -/
+def taa_12_55_termination (is_party_to_voluntary_agreement notifies_other_party_in_writing : Bool) : Bool :=
+  (is_party_to_voluntary_agreement && notifies_other_party_in_writing)
+theorem taa_12_55_termination_satisfying_assignment :
+    taa_12_55_termination true true = true := rfl
+theorem taa_12_55_termination_depends_on_is_party_to_voluntary_agreement :
+    (taa_12_55_termination false true = false) ∧
+      taa_12_55_termination true true = true := by constructor <;> rfl
+theorem taa_12_55_termination_depends_on_notifies_other_party_in_writing :
+    (taa_12_55_termination true false = false) ∧
+      taa_12_55_termination true true = true := by constructor <;> rfl
+theorem taa_12_55_termination_rejecting_assignment :
+    taa_12_55_termination false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers direct client work and the alternative non-incidental business route.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-60 Payment under labour hire arrangement, or specified by regulations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d. -/
+def taa_12_60_labor (entity_carries_on_enterprise payment_to_individual_in_course_or_furtherance enterprise_is_direct_client_work_arranging_business enterprise_includes_nonincidental_direct_client_work_arranging_business arrangement_involves_individual_work_directly_for_client_of_entity_or_another applicable_12_1_exception : Bool) : Bool :=
+  (entity_carries_on_enterprise && payment_to_individual_in_course_or_furtherance && (enterprise_is_direct_client_work_arranging_business || enterprise_includes_nonincidental_direct_client_work_arranging_business) && arrangement_involves_individual_work_directly_for_client_of_entity_or_another && (!applicable_12_1_exception))
+theorem taa_12_60_labor_satisfying_assignment :
+    taa_12_60_labor true true false true true false = true := rfl
+theorem taa_12_60_labor_depends_on_entity_carries_on_enterprise :
+    (taa_12_60_labor false true false true true false = false) ∧
+      taa_12_60_labor true true false true true false = true := by constructor <;> rfl
+theorem taa_12_60_labor_depends_on_payment_to_individual_in_course_or_furtherance :
+    (taa_12_60_labor true false false true true false = false) ∧
+      taa_12_60_labor true true false true true false = true := by constructor <;> rfl
+theorem taa_12_60_labor_depends_on_enterprise_is_direct_client_work_arranging_business :
+    (taa_12_60_labor true true false false true false = false) ∧
+      taa_12_60_labor true true true false true false = true := by constructor <;> rfl
+theorem taa_12_60_labor_depends_on_enterprise_includes_nonincidental_direct_client_work_arranging_business :
+    (taa_12_60_labor true true false false true false = false) ∧
+      taa_12_60_labor true true false true true false = true := by constructor <;> rfl
+theorem taa_12_60_labor_depends_on_arrangement_involves_individual_work_directly_for_client_of_entity_or_another :
+    (taa_12_60_labor true true false true false false = false) ∧
+      taa_12_60_labor true true false true true false = true := by constructor <;> rfl
+theorem taa_12_60_labor_depends_on_applicable_12_1_exception :
+    (taa_12_60_labor true true false true true false = true) ∧
+      taa_12_60_labor true true false true true true = false := by constructor <;> rfl
+theorem taa_12_60_labor_rejecting_assignment :
+    taa_12_60_labor false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) separately covers prescribed kinds of work or services payments. The regulatory classification is supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-60 Payment under labour hire arrangement, or specified by regulations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d. -/
+def taa_12_60_prescribed (entity_carries_on_enterprise payment_to_individual_in_course_or_furtherance payment_wholly_or_partly_for_work_or_services payment_kind_prescribed_by_regulations applicable_12_1_exception : Bool) : Bool :=
+  (entity_carries_on_enterprise && payment_to_individual_in_course_or_furtherance && payment_wholly_or_partly_for_work_or_services && payment_kind_prescribed_by_regulations && (!applicable_12_1_exception))
+theorem taa_12_60_prescribed_satisfying_assignment :
+    taa_12_60_prescribed true true true true false = true := rfl
+theorem taa_12_60_prescribed_depends_on_entity_carries_on_enterprise :
+    (taa_12_60_prescribed false true true true false = false) ∧
+      taa_12_60_prescribed true true true true false = true := by constructor <;> rfl
+theorem taa_12_60_prescribed_depends_on_payment_to_individual_in_course_or_furtherance :
+    (taa_12_60_prescribed true false true true false = false) ∧
+      taa_12_60_prescribed true true true true false = true := by constructor <;> rfl
+theorem taa_12_60_prescribed_depends_on_payment_wholly_or_partly_for_work_or_services :
+    (taa_12_60_prescribed true true false true false = false) ∧
+      taa_12_60_prescribed true true true true false = true := by constructor <;> rfl
+theorem taa_12_60_prescribed_depends_on_payment_kind_prescribed_by_regulations :
+    (taa_12_60_prescribed true true true false false = false) ∧
+      taa_12_60_prescribed true true true true false = true := by constructor <;> rfl
+theorem taa_12_60_prescribed_depends_on_applicable_12_1_exception :
+    (taa_12_60_prescribed true true true true false = true) ∧
+      taa_12_60_prescribed true true true true true = false := by constructor <;> rfl
+theorem taa_12_60_prescribed_rejecting_assignment :
+    taa_12_60_prescribed false false false false false = false := rfl
+
+def taa_12_1_exempt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payment_under_listed_section, whole_payment_is_exempt_income, whole_payment_is_capped_defined_benefit_stream_benefit] =>
+        taa_12_1_exempt payment_under_listed_section whole_payment_is_exempt_income whole_payment_is_capped_defined_benefit_stream_benefit
+    | _ => false)
+theorem taa_12_1_exempt_truth_table_row_count : taa_12_1_exempt_truth_table.length = 8 := by simp [taa_12_1_exempt_truth_table, booleanAssignments_length]
+theorem taa_12_1_exempt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_1_exempt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_1_exempt_truth_table_true_count : booleanTrueCount taa_12_1_exempt_truth_table = 1 := by decide
+theorem taa_12_1_exempt_truth_table_false_count : booleanFalseCount taa_12_1_exempt_truth_table = 7 := by decide
+
+def taa_12_1_nonassessable_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [payment_under_covered_subdivision_or_section, whole_payment_not_assessable, whole_payment_is_exempt_income, whole_payment_is_capped_defined_benefit_stream_benefit] =>
+        taa_12_1_nonassessable payment_under_covered_subdivision_or_section whole_payment_not_assessable whole_payment_is_exempt_income whole_payment_is_capped_defined_benefit_stream_benefit
+    | _ => false)
+theorem taa_12_1_nonassessable_truth_table_row_count : taa_12_1_nonassessable_truth_table.length = 16 := by simp [taa_12_1_nonassessable_truth_table, booleanAssignments_length]
+theorem taa_12_1_nonassessable_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_1_nonassessable_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_1_nonassessable_truth_table_true_count : booleanTrueCount taa_12_1_nonassessable_truth_table = 1 := by decide
+theorem taa_12_1_nonassessable_truth_table_false_count : booleanFalseCount taa_12_1_nonassessable_truth_table = 15 := by decide
+
+def taa_12_1_living_away_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payment_under_subsection_2_listed_section, amount_is_living_away_from_home_allowance_benefit, whole_payment_is_capped_defined_benefit_stream_benefit] =>
+        taa_12_1_living_away payment_under_subsection_2_listed_section amount_is_living_away_from_home_allowance_benefit whole_payment_is_capped_defined_benefit_stream_benefit
+    | _ => false)
+theorem taa_12_1_living_away_truth_table_row_count : taa_12_1_living_away_truth_table.length = 8 := by simp [taa_12_1_living_away_truth_table, booleanAssignments_length]
+theorem taa_12_1_living_away_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_1_living_away_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_1_living_away_truth_table_true_count : booleanTrueCount taa_12_1_living_away_truth_table = 1 := by decide
+theorem taa_12_1_living_away_truth_table_false_count : booleanFalseCount taa_12_1_living_away_truth_table = 7 := by decide
+
+def taa_12_1_expense_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [payment_under_subsection_3_listed_section, amount_is_expense_payment_benefit, amount_is_section_22_exempt_benefit, whole_payment_is_capped_defined_benefit_stream_benefit] =>
+        taa_12_1_expense payment_under_subsection_3_listed_section amount_is_expense_payment_benefit amount_is_section_22_exempt_benefit whole_payment_is_capped_defined_benefit_stream_benefit
+    | _ => false)
+theorem taa_12_1_expense_truth_table_row_count : taa_12_1_expense_truth_table.length = 16 := by simp [taa_12_1_expense_truth_table, booleanAssignments_length]
+theorem taa_12_1_expense_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_1_expense_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_1_expense_truth_table_true_count : booleanTrueCount taa_12_1_expense_truth_table = 1 := by decide
+theorem taa_12_1_expense_truth_table_false_count : booleanFalseCount taa_12_1_expense_truth_table = 15 := by decide
+
+def taa_12_1_capped_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [whole_payment_is_superannuation_income_stream_benefit, paid_from_capped_defined_benefit_income_stream] =>
+        taa_12_1_capped whole_payment_is_superannuation_income_stream_benefit paid_from_capped_defined_benefit_income_stream
+    | _ => false)
+theorem taa_12_1_capped_truth_table_row_count : taa_12_1_capped_truth_table.length = 4 := by simp [taa_12_1_capped_truth_table, booleanAssignments_length]
+theorem taa_12_1_capped_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_1_capped_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_1_capped_truth_table_true_count : booleanTrueCount taa_12_1_capped_truth_table = 1 := by decide
+theorem taa_12_1_capped_truth_table_false_count : booleanFalseCount taa_12_1_capped_truth_table = 3 := by decide
+
+def taa_12_35_employee_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual_as_employee, payment_is_salary_wages_commission_bonus_or_allowance, applicable_12_1_exception] =>
+        taa_12_35_employee entity_pays_individual_as_employee payment_is_salary_wages_commission_bonus_or_allowance applicable_12_1_exception
+    | _ => false)
+theorem taa_12_35_employee_truth_table_row_count : taa_12_35_employee_truth_table.length = 8 := by simp [taa_12_35_employee_truth_table, booleanAssignments_length]
+theorem taa_12_35_employee_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_35_employee_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_35_employee_truth_table_true_count : booleanTrueCount taa_12_35_employee_truth_table = 1 := by decide
+theorem taa_12_35_employee_truth_table_false_count : booleanFalseCount taa_12_35_employee_truth_table = 7 := by decide
+
+def taa_12_40_director_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [payer_is_company, payment_is_remuneration_to_individual, company_is_incorporated, recipient_is_director_or_performs_director_duties, recipient_is_management_committee_member_or_performs_duties, applicable_12_1_exception] =>
+        taa_12_40_director payer_is_company payment_is_remuneration_to_individual company_is_incorporated recipient_is_director_or_performs_director_duties recipient_is_management_committee_member_or_performs_duties applicable_12_1_exception
+    | _ => false)
+theorem taa_12_40_director_truth_table_row_count : taa_12_40_director_truth_table.length = 64 := by simp [taa_12_40_director_truth_table, booleanAssignments_length]
+theorem taa_12_40_director_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_40_director_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_40_director_truth_table_true_count : booleanTrueCount taa_12_40_director_truth_table = 4 := by decide
+theorem taa_12_40_director_truth_table_false_count : booleanFalseCount taa_12_40_director_truth_table = 60 := by decide
+
+def taa_12_45_office_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_is_salary_wages_commission_bonus_or_allowance, recipient_is_australian_legislature_member, recipient_holds_or_performs_statutory_office, recipient_is_defence_or_police_member, recipient_otherwise_in_government_service, recipient_is_local_governing_body_member, effective_unanimous_446_5_resolution, applicable_12_1_exception] =>
+        taa_12_45_office entity_pays_individual payment_is_salary_wages_commission_bonus_or_allowance recipient_is_australian_legislature_member recipient_holds_or_performs_statutory_office recipient_is_defence_or_police_member recipient_otherwise_in_government_service recipient_is_local_governing_body_member effective_unanimous_446_5_resolution applicable_12_1_exception
+    | _ => false)
+theorem taa_12_45_office_truth_table_row_count : taa_12_45_office_truth_table.length = 512 := by simp [taa_12_45_office_truth_table, booleanAssignments_length]
+theorem taa_12_45_office_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem taa_12_45_office_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem taa_12_45_office_truth_table_true_count : booleanTrueCount taa_12_45_office_truth_table = 61 := by decide
+theorem taa_12_45_office_truth_table_false_count : booleanFalseCount taa_12_45_office_truth_table = 451 := by decide
+
+def taa_12_50_return_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, payment_included_under_itaa_15_3, applicable_12_1_exception] =>
+        taa_12_50_return entity_pays_individual payment_included_under_itaa_15_3 applicable_12_1_exception
+    | _ => false)
+theorem taa_12_50_return_truth_table_row_count : taa_12_50_return_truth_table.length = 8 := by simp [taa_12_50_return_truth_table, booleanAssignments_length]
+theorem taa_12_50_return_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_50_return_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_50_return_truth_table_true_count : booleanTrueCount taa_12_50_return_truth_table = 1 := by decide
+theorem taa_12_50_return_truth_table_false_count : booleanFalseCount taa_12_50_return_truth_table = 7 := by decide
+
+def taa_12_55_withhold_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [entity_pays_individual, arrangement_involves_work_or_services, other_division_provision_requires_withholding, parties_have_approved_form_agreement_covering_arrangement, individual_has_in_force_abn_quoted_in_agreement, applicable_12_1_exception] =>
+        taa_12_55_withhold entity_pays_individual arrangement_involves_work_or_services other_division_provision_requires_withholding parties_have_approved_form_agreement_covering_arrangement individual_has_in_force_abn_quoted_in_agreement applicable_12_1_exception
+    | _ => false)
+theorem taa_12_55_withhold_truth_table_row_count : taa_12_55_withhold_truth_table.length = 64 := by simp [taa_12_55_withhold_truth_table, booleanAssignments_length]
+theorem taa_12_55_withhold_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_55_withhold_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_55_withhold_truth_table_true_count : booleanTrueCount taa_12_55_withhold_truth_table = 1 := by decide
+theorem taa_12_55_withhold_truth_table_false_count : booleanFalseCount taa_12_55_withhold_truth_table = 63 := by decide
+
+def taa_12_55_retention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [is_party_to_voluntary_agreement, within_period_from_making_until_five_years_after_last_covered_payment] =>
+        taa_12_55_retention is_party_to_voluntary_agreement within_period_from_making_until_five_years_after_last_covered_payment
+    | _ => false)
+theorem taa_12_55_retention_truth_table_row_count : taa_12_55_retention_truth_table.length = 4 := by simp [taa_12_55_retention_truth_table, booleanAssignments_length]
+theorem taa_12_55_retention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_55_retention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_55_retention_truth_table_true_count : booleanTrueCount taa_12_55_retention_truth_table = 1 := by decide
+theorem taa_12_55_retention_truth_table_false_count : booleanFalseCount taa_12_55_retention_truth_table = 3 := by decide
+
+def taa_12_55_termination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [is_party_to_voluntary_agreement, notifies_other_party_in_writing] =>
+        taa_12_55_termination is_party_to_voluntary_agreement notifies_other_party_in_writing
+    | _ => false)
+theorem taa_12_55_termination_truth_table_row_count : taa_12_55_termination_truth_table.length = 4 := by simp [taa_12_55_termination_truth_table, booleanAssignments_length]
+theorem taa_12_55_termination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_55_termination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_55_termination_truth_table_true_count : booleanTrueCount taa_12_55_termination_truth_table = 1 := by decide
+theorem taa_12_55_termination_truth_table_false_count : booleanFalseCount taa_12_55_termination_truth_table = 3 := by decide
+
+def taa_12_60_labor_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [entity_carries_on_enterprise, payment_to_individual_in_course_or_furtherance, enterprise_is_direct_client_work_arranging_business, enterprise_includes_nonincidental_direct_client_work_arranging_business, arrangement_involves_individual_work_directly_for_client_of_entity_or_another, applicable_12_1_exception] =>
+        taa_12_60_labor entity_carries_on_enterprise payment_to_individual_in_course_or_furtherance enterprise_is_direct_client_work_arranging_business enterprise_includes_nonincidental_direct_client_work_arranging_business arrangement_involves_individual_work_directly_for_client_of_entity_or_another applicable_12_1_exception
+    | _ => false)
+theorem taa_12_60_labor_truth_table_row_count : taa_12_60_labor_truth_table.length = 64 := by simp [taa_12_60_labor_truth_table, booleanAssignments_length]
+theorem taa_12_60_labor_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_60_labor_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_60_labor_truth_table_true_count : booleanTrueCount taa_12_60_labor_truth_table = 3 := by decide
+theorem taa_12_60_labor_truth_table_false_count : booleanFalseCount taa_12_60_labor_truth_table = 61 := by decide
+
+def taa_12_60_prescribed_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [entity_carries_on_enterprise, payment_to_individual_in_course_or_furtherance, payment_wholly_or_partly_for_work_or_services, payment_kind_prescribed_by_regulations, applicable_12_1_exception] =>
+        taa_12_60_prescribed entity_carries_on_enterprise payment_to_individual_in_course_or_furtherance payment_wholly_or_partly_for_work_or_services payment_kind_prescribed_by_regulations applicable_12_1_exception
+    | _ => false)
+theorem taa_12_60_prescribed_truth_table_row_count : taa_12_60_prescribed_truth_table.length = 32 := by simp [taa_12_60_prescribed_truth_table, booleanAssignments_length]
+theorem taa_12_60_prescribed_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_60_prescribed_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_60_prescribed_truth_table_true_count : booleanTrueCount taa_12_60_prescribed_truth_table = 1 := by decide
+theorem taa_12_60_prescribed_truth_table_false_count : booleanFalseCount taa_12_60_prescribed_truth_table = 31 := by decide
+
+end LeanAuLaw.Commonwealth.Generated.ReviewedRules

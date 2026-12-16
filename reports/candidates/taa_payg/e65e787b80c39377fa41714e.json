@@ -1,0 +1,124 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-55",
+  "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+  "provision_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+  "extractor_version": 5,
+  "segment": {
+    "id": "f80e05a573b1e565f3bd166845275e69d54041678718881daff9fec2fdd27f10",
+    "provision": "12-55",
+    "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold",
+    "provision_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+    "start": 0,
+    "end": 1334,
+    "sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "voluntary_agreement_exists",
+    "meaning": "true means the entity and individual are parties to a voluntary agreement in approved form that states this section covers payments under the arrangement",
+    "inputs": [
+      "entity",
+      "individual",
+      "agreement_form",
+      "section_coverage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity",
+          "value": true
+        },
+        {
+          "input": "individual",
+          "value": true
+        },
+        {
+          "input": "agreement_form",
+          "value": true
+        },
+        {
+          "input": "section_coverage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "approval_status",
+      "agreement_content",
+      "individual_abn",
+      "payment_under_arrangement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entity"
+      },
+      {
+        "var": "individual"
+      },
+      {
+        "var": "agreement_form"
+      },
+      {
+        "var": "section_coverage"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 406,
+    "end": 695,
+    "sha256": "31648f8772ec44d1153050ddb8d30377967d08f7ba88dfb1e62945f022e9080e"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3138.13,
+        "prompt_sha256": "b2fc8497657d145509fe0599eb0c66fbea78525f284f93323eba1e9962d83d9d",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 659,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 293,
+        "load_duration_ns": 129132839
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3752.82,
+        "prompt_sha256": "07ea9c3f59c3b483d0194313cb1baf1048ff644bb6533793f42f4c62ce17a505",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 678,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 271,
+        "load_duration_ns": 131003772
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1808.64,
+        "prompt_sha256": "33ab71aff3913c1c7599429eed5880e6520b94cf9a40a60b5f238b16b6a79fbc",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 676,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 129659462
+      }
+    }
+  ]
+}

@@ -111268,6 +111268,547 @@
       "excerpt_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies"
+    },
+    {
+      "id": "taa_12_1_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits no withholding for the listed sections where the whole payment is exempt income. Subsection (4) excludes the specified capped stream payments.",
+      "boolean_inputs": [
+        "payment_under_listed_section",
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_listed_section"
+          },
+          {
+            "var": "whole_payment_is_exempt_income"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-1",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (1)"
+    },
+    {
+      "id": "taa_12_1_nonassessable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) covers the specified subdivisions and sections and requires the whole payment to be neither assessable nor exempt income.",
+      "boolean_inputs": [
+        "payment_under_covered_subdivision_or_section",
+        "whole_payment_not_assessable",
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_covered_subdivision_or_section"
+          },
+          {
+            "var": "whole_payment_not_assessable"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_exempt_income"
+            }
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-1",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (1A)"
+    },
+    {
+      "id": "taa_12_1_living_away",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) disregards the qualifying part when calculating withholding under its listed sections. Benefit classification is supplied.",
+      "boolean_inputs": [
+        "payment_under_subsection_2_listed_section",
+        "amount_is_living_away_from_home_allowance_benefit",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_subsection_2_listed_section"
+          },
+          {
+            "var": "amount_is_living_away_from_home_allowance_benefit"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-1",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (2)"
+    },
+    {
+      "id": "taa_12_1_expense",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) disregards only the qualifying part, excluding the section 22 exempt benefit.",
+      "boolean_inputs": [
+        "payment_under_subsection_3_listed_section",
+        "amount_is_expense_payment_benefit",
+        "amount_is_section_22_exempt_benefit",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_subsection_3_listed_section"
+          },
+          {
+            "var": "amount_is_expense_payment_benefit"
+          },
+          {
+            "not": {
+              "var": "amount_is_section_22_exempt_benefit"
+            }
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-1",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (3)"
+    },
+    {
+      "id": "taa_12_1_capped",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes the whole payment from section 12-1. This does not remove other withholding obligations.",
+      "boolean_inputs": [
+        "whole_payment_is_superannuation_income_stream_benefit",
+        "paid_from_capped_defined_benefit_income_stream"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whole_payment_is_superannuation_income_stream_benefit"
+          },
+          {
+            "var": "paid_from_capped_defined_benefit_income_stream"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-1",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-1 General exceptions / subsection (4)"
+    },
+    {
+      "id": "taa_12_35_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-35 covers an employee of the paying entity or another entity. The screen assumes the payment is within the section and takes applicable exceptions as findings.",
+      "boolean_inputs": [
+        "entity_pays_individual_as_employee",
+        "payment_is_salary_wages_commission_bonus_or_allowance",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual_as_employee"
+          },
+          {
+            "var": "payment_is_salary_wages_commission_bonus_or_allowance"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-35",
+      "provision_key": "v3:9604876080339c49e99b40c1e6f4077dfb0ed1239a1c9a0611fe88360be87580",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-35 Payment to employee"
+    },
+    {
+      "id": "taa_12_40_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-40 distinguishes incorporated directors and unincorporated management committee members, including persons performing the duties.",
+      "boolean_inputs": [
+        "payer_is_company",
+        "payment_is_remuneration_to_individual",
+        "company_is_incorporated",
+        "recipient_is_director_or_performs_director_duties",
+        "recipient_is_management_committee_member_or_performs_duties",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_is_company"
+          },
+          {
+            "var": "payment_is_remuneration_to_individual"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "company_is_incorporated"
+                  },
+                  {
+                    "var": "recipient_is_director_or_performs_director_duties"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "company_is_incorporated"
+                    }
+                  },
+                  {
+                    "var": "recipient_is_management_committee_member_or_performs_duties"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-40",
+      "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+      "extractor_version": 5,
+      "excerpt_sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-40 Payment to company director"
+    },
+    {
+      "id": "taa_12_45_office",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) lists office and service categories. Subsection (2) limits local governing body membership to the effective resolution route.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_is_salary_wages_commission_bonus_or_allowance",
+        "recipient_is_australian_legislature_member",
+        "recipient_holds_or_performs_statutory_office",
+        "recipient_is_defence_or_police_member",
+        "recipient_otherwise_in_government_service",
+        "recipient_is_local_governing_body_member",
+        "effective_unanimous_446_5_resolution",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_is_salary_wages_commission_bonus_or_allowance"
+          },
+          {
+            "or": [
+              {
+                "var": "recipient_is_australian_legislature_member"
+              },
+              {
+                "var": "recipient_holds_or_performs_statutory_office"
+              },
+              {
+                "var": "recipient_is_defence_or_police_member"
+              },
+              {
+                "var": "recipient_otherwise_in_government_service"
+              },
+              {
+                "and": [
+                  {
+                    "var": "recipient_is_local_governing_body_member"
+                  },
+                  {
+                    "var": "effective_unanimous_446_5_resolution"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-45",
+      "provision_key": "v3:3eaed64d33dcd8e5a3a678f9117c523999b1b59f63e608c7e130acdaf3a6876e",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8a280a7691cea2db8cd6c9892348181b3817e873f9563293ea83d4a98a87267",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-45 Payment to office holder / subsection (1)"
+    },
+    {
+      "id": "taa_12_50_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-50 uses inclusion under ITAA section 15-3 as an input; it does not itself determine assessability.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_included_under_itaa_15_3",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_included_under_itaa_15_3"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-50",
+      "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-50 Return to work payment"
+    },
+    {
+      "id": "taa_12_55_withhold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires all four agreement conditions. The agreement may cover a series including the arrangement.",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "arrangement_involves_work_or_services",
+        "other_division_provision_requires_withholding",
+        "parties_have_approved_form_agreement_covering_arrangement",
+        "individual_has_in_force_abn_quoted_in_agreement",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "arrangement_involves_work_or_services"
+          },
+          {
+            "not": {
+              "var": "other_division_provision_requires_withholding"
+            }
+          },
+          {
+            "var": "parties_have_approved_form_agreement_covering_arrangement"
+          },
+          {
+            "var": "individual_has_in_force_abn_quoted_in_agreement"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-55",
+      "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (1)"
+    },
+    {
+      "id": "taa_12_55_retention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires each party to retain a copy for the stated period. Dates and identification of the agreement are supplied.",
+      "boolean_inputs": [
+        "is_party_to_voluntary_agreement",
+        "within_period_from_making_until_five_years_after_last_covered_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "is_party_to_voluntary_agreement"
+          },
+          {
+            "var": "within_period_from_making_until_five_years_after_last_covered_payment"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-55",
+      "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (2)"
+    },
+    {
+      "id": "taa_12_55_termination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) permits either party to terminate by written notification.",
+      "boolean_inputs": [
+        "is_party_to_voluntary_agreement",
+        "notifies_other_party_in_writing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "is_party_to_voluntary_agreement"
+          },
+          {
+            "var": "notifies_other_party_in_writing"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-55",
+      "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-55 Voluntary agreement to withhold / subsection (3)"
+    },
+    {
+      "id": "taa_12_60_labor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers direct client work and the alternative non-incidental business route.",
+      "boolean_inputs": [
+        "entity_carries_on_enterprise",
+        "payment_to_individual_in_course_or_furtherance",
+        "enterprise_is_direct_client_work_arranging_business",
+        "enterprise_includes_nonincidental_direct_client_work_arranging_business",
+        "arrangement_involves_individual_work_directly_for_client_of_entity_or_another",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_carries_on_enterprise"
+          },
+          {
+            "var": "payment_to_individual_in_course_or_furtherance"
+          },
+          {
+            "or": [
+              {
+                "var": "enterprise_is_direct_client_work_arranging_business"
+              },
+              {
+                "var": "enterprise_includes_nonincidental_direct_client_work_arranging_business"
+              }
+            ]
+          },
+          {
+            "var": "arrangement_involves_individual_work_directly_for_client_of_entity_or_another"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-60",
+      "provision_key": "v3:c0c798aa89dec4709c6f0ca884a27179842b8803420c3338a6d1d85768c1d7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-60 Payment under labour hire arrangement, or specified by regulations / subsection (1)"
+    },
+    {
+      "id": "taa_12_60_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) separately covers prescribed kinds of work or services payments. The regulatory classification is supplied.",
+      "boolean_inputs": [
+        "entity_carries_on_enterprise",
+        "payment_to_individual_in_course_or_furtherance",
+        "payment_wholly_or_partly_for_work_or_services",
+        "payment_kind_prescribed_by_regulations",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_carries_on_enterprise"
+          },
+          {
+            "var": "payment_to_individual_in_course_or_furtherance"
+          },
+          {
+            "var": "payment_wholly_or_partly_for_work_or_services"
+          },
+          {
+            "var": "payment_kind_prescribed_by_regulations"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-60",
+      "provision_key": "v3:c0c798aa89dec4709c6f0ca884a27179842b8803420c3338a6d1d85768c1d7c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "0925990a2cb0aeafb591be5c34b02515b36ac55d1b743be8de92fbd0294ef74d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-60 Payment under labour hire arrangement, or specified by regulations / subsection (2)"
     }
   ]
 }

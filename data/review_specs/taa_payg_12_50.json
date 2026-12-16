@@ -1,0 +1,47 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-50",
+  "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+  "provision_sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-50": {
+      "start": 0,
+      "end": 292,
+      "sha256": "775dc0fce2955ad9ea197c2d7ba8f440e0bbaf78b2194214041050d5f5a5758c"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_50_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "payment_included_under_itaa_15_3",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "payment_included_under_itaa_15_3"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-50 uses inclusion under ITAA section 15-3 as an input; it does not itself determine assessability.",
+      "passage_ids": [
+        "12-50"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-40",
+  "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+  "provision_sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4",
+  "extractor_version": 5,
+  "segment": {
+    "id": "191b05d8a71f70a11b323fa96e9d6569928fff13d2d8660e46edfb667dcbece5",
+    "provision": "12-40",
+    "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-40 Payment to company director",
+    "provision_sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4",
+    "start": 0,
+    "end": 455,
+    "sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_from_director_payment",
+    "meaning": "true means the company must withhold an amount from a payment of remuneration to an individual who is a director or performs the duties of a director",
+    "inputs": [
+      "company_incorporated",
+      "individual_is_director",
+      "company_not_incorporated",
+      "individual_is_committee_member",
+      "individual_performs_committee_duties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "company_incorporated",
+          "value": true
+        },
+        {
+          "input": "individual_is_director",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "company_not_incorporated",
+          "value": true
+        },
+        {
+          "input": "individual_is_committee_member",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "company_not_incorporated",
+          "value": true
+        },
+        {
+          "input": "individual_performs_committee_duties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the exceptions referenced in section 12-1",
+      "does not model the definition of 'remuneration'",
+      "does not model the definition of 'director' or 'committee member'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "company_incorporated"
+          },
+          {
+            "var": "individual_is_director"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "company_not_incorporated"
+          },
+          {
+            "var": "individual_is_committee_member"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "company_not_incorporated"
+          },
+          {
+            "var": "individual_performs_committee_duties"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 36,
+    "end": 127,
+    "sha256": "d6acfac99376a3f2ef441ac3a4bc95872eeccd813b6f2eb32542a70e4bfccb7f"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2133.86,
+        "prompt_sha256": "7932494212743da45d3f5f95ac7b19837a27081ff896a65c4f9eafc966a7a38b",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 431,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 130479334
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4103.7,
+        "prompt_sha256": "8bf06172a0c2839eb0c475c0155d025f22bb3790743021bccceb7d4c7be4efae",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 312,
+        "load_duration_ns": 132418340
+      }
+    }
+  ]
+}

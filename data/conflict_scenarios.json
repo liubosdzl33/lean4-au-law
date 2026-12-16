@@ -13306,6 +13306,177 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 187 requires solvency at the time and after the act."
+    },
+    {
+      "id": "taa-employee-exempt-disjoint",
+      "variables": [
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit",
+        "entity_pays_individual_as_employee",
+        "payment_is_salary_wages_commission_bonus_or_allowance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_35_employee",
+          "inputs": {
+            "entity_pays_individual_as_employee": {
+              "var": "entity_pays_individual_as_employee"
+            },
+            "payment_is_salary_wages_commission_bonus_or_allowance": {
+              "var": "payment_is_salary_wages_commission_bonus_or_allowance"
+            },
+            "applicable_12_1_exception": {
+              "rule": {
+                "id": "taa_12_1_exempt",
+                "inputs": {
+                  "payment_under_listed_section": true,
+                  "whole_payment_is_exempt_income": {
+                    "var": "whole_payment_is_exempt_income"
+                  },
+                  "whole_payment_is_capped_defined_benefit_stream_benefit": {
+                    "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_1_exempt",
+          "inputs": {
+            "payment_under_listed_section": true,
+            "whole_payment_is_exempt_income": {
+              "var": "whole_payment_is_exempt_income"
+            },
+            "whole_payment_is_capped_defined_benefit_stream_benefit": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For a section 12-35 payment, an applicable whole-payment exemption under 12-1(1) bars the modeled withholding duty. Other exceptions remain separate."
+    },
+    {
+      "id": "taa-voluntary-other-duty-disjoint",
+      "variables": [
+        "entity_pays_individual",
+        "arrangement_involves_work_or_services",
+        "other_division_provision_requires_withholding",
+        "parties_have_approved_form_agreement_covering_arrangement",
+        "individual_has_in_force_abn_quoted_in_agreement",
+        "applicable_12_1_exception"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_55_withhold",
+          "inputs": {
+            "entity_pays_individual": {
+              "var": "entity_pays_individual"
+            },
+            "arrangement_involves_work_or_services": {
+              "var": "arrangement_involves_work_or_services"
+            },
+            "other_division_provision_requires_withholding": {
+              "var": "other_division_provision_requires_withholding"
+            },
+            "parties_have_approved_form_agreement_covering_arrangement": {
+              "var": "parties_have_approved_form_agreement_covering_arrangement"
+            },
+            "individual_has_in_force_abn_quoted_in_agreement": {
+              "var": "individual_has_in_force_abn_quoted_in_agreement"
+            },
+            "applicable_12_1_exception": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "other_division_provision_requires_withholding"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12-55(1)(b) requires that no other provision of the Division requires withholding."
+    },
+    {
+      "id": "taa-exempt-nonassessable-disjoint",
+      "variables": [
+        "payment_under_listed_section",
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit",
+        "whole_payment_not_assessable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_1_exempt",
+          "inputs": {
+            "payment_under_listed_section": true,
+            "whole_payment_is_exempt_income": {
+              "var": "whole_payment_is_exempt_income"
+            },
+            "whole_payment_is_capped_defined_benefit_stream_benefit": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_1_nonassessable",
+          "inputs": {
+            "payment_under_covered_subdivision_or_section": true,
+            "whole_payment_not_assessable": {
+              "var": "whole_payment_not_assessable"
+            },
+            "whole_payment_is_exempt_income": {
+              "var": "whole_payment_is_exempt_income"
+            },
+            "whole_payment_is_capped_defined_benefit_stream_benefit": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The whole-payment routes in 12-1(1) and (1A) are mutually exclusive on the supplied income classifications."
+    },
+    {
+      "id": "taa-termination-retention-overlap",
+      "variables": [
+        "is_party_to_voluntary_agreement",
+        "within_period_from_making_until_five_years_after_last_covered_payment",
+        "notifies_other_party_in_writing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_55_retention",
+          "inputs": {
+            "is_party_to_voluntary_agreement": {
+              "var": "is_party_to_voluntary_agreement"
+            },
+            "within_period_from_making_until_five_years_after_last_covered_payment": {
+              "var": "within_period_from_making_until_five_years_after_last_covered_payment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_55_termination",
+          "inputs": {
+            "is_party_to_voluntary_agreement": {
+              "var": "is_party_to_voluntary_agreement"
+            },
+            "notifies_other_party_in_writing": {
+              "var": "notifies_other_party_in_writing"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Written termination can occur while the copy retention period continues. The two effects can coexist."
     }
   ]
 }

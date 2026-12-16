@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-35",
+  "provision_key": "v3:9604876080339c49e99b40c1e6f4077dfb0ed1239a1c9a0611fe88360be87580",
+  "provision_sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7",
+  "extractor_version": 5,
+  "segment": {
+    "id": "2a2a4f54e26ecc0f9717d3a5b0dca049c16dd0912bcbb7d8e413e23aa00952cb",
+    "provision": "12-35",
+    "provision_key": "v3:9604876080339c49e99b40c1e6f4077dfb0ed1239a1c9a0611fe88360be87580",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ B — Payments for work and services / section 12-35 Payment to employee",
+    "provision_sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7",
+    "start": 0,
+    "end": 228,
+    "sha256": "dc8be86f3f729a2f04bf1be23d92f61f2d811981d71f89513cceedafce931fb7"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "must_withhold_from_employee_payment",
+    "meaning": "true means the entity is required to withhold an amount from salary, wages, commission, bonuses or allowances paid to an individual as an employee",
+    "inputs": [
+      "is_payment_to_employee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_payment_to_employee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'salary, wages, commission, bonuses or allowances'",
+      "missing context on what constitutes 'an individual as an employee'",
+      "missing context on exceptions referenced in L3"
+    ]
+  },
+  "formula": {
+    "var": "is_payment_to_employee"
+  },
+  "evidence_span": {
+    "start": 28,
+    "end": 192,
+    "sha256": "f13e89edd40a611021b8817a8d0e54d0966e99be67b1a97ec755fd193a6a1aa8"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1645.53,
+        "prompt_sha256": "06f229e836dbead97a19a76549f87cd73e0cbc32b181a6fe98066b76405591e4",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 370,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 153,
+        "load_duration_ns": 132458312
+      }
+    }
+  ]
+}

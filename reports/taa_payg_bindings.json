@@ -1,0 +1,1922 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_payg/210ecb68036fbff2fd91c355.json",
+      "candidate_sha256": "2e497aa818ea5e6b373f90cb519beefcd956c594527c13356b23fe7c283a9564",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+      "reviewed_rule": "taa_12_1_exempt",
+      "reviewed_formula_sha256": "e2b9222b8a7207a73860edc1e8ddc6c9f8ebdcde42f54b5203e83a5fabc0bb15",
+      "assumptions": "Interpret payment exempt income as whole-payment exempt income. The draft omits the listed-section scope and capped-stream exclusion.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exempt": true,
+            "listed": false,
+            "capped": false
+          },
+          "candidate_inputs": {
+            "payment_exempt_income": true
+          },
+          "reviewed_inputs": {
+            "payment_under_listed_section": false,
+            "whole_payment_is_exempt_income": true,
+            "whole_payment_is_capped_defined_benefit_stream_benefit": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "exempt": true,
+            "listed": false,
+            "capped": true
+          },
+          "candidate_inputs": {
+            "payment_exempt_income": true
+          },
+          "reviewed_inputs": {
+            "payment_under_listed_section": false,
+            "whole_payment_is_exempt_income": true,
+            "whole_payment_is_capped_defined_benefit_stream_benefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "exempt": true,
+            "listed": true,
+            "capped": true
+          },
+          "candidate_inputs": {
+            "payment_exempt_income": true
+          },
+          "reviewed_inputs": {
+            "payment_under_listed_section": true,
+            "whole_payment_is_exempt_income": true,
+            "whole_payment_is_capped_defined_benefit_stream_benefit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/4fb52a57afe6041e0fca5f5f.json",
+      "candidate_sha256": "02fba1a71d732ae229362f96108da0b242c95b39d2b507e9dfe77c3f988bd889",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:9604876080339c49e99b40c1e6f4077dfb0ed1239a1c9a0611fe88360be87580",
+      "reviewed_rule": "taa_12_35_employee",
+      "reviewed_formula_sha256": "e87ae0788d2fdce416a846a369633da5200e11226843cd9f5d5aabf4c3fb3c42",
+      "assumptions": "Assume an employee payment by an entity. The draft omits payment type and exceptions.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employee": true,
+            "remuneration": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_payment_to_employee": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual_as_employee": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "remuneration": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_payment_to_employee": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual_as_employee": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": false,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "remuneration": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "is_payment_to_employee": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual_as_employee": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/19bb05c2b257fe9ce20ca9d1.json",
+      "candidate_sha256": "e3e41de9cecfd2b73c9f02c76e6df5ecf7b5b16738eccd088772fe798c7391b8",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+      "reviewed_rule": "taa_12_40_director",
+      "reviewed_formula_sha256": "01e3555959b2eca1d2c85340ffac603e687124db6b274ee8bb4fd3af938a118a",
+      "assumptions": "Treat incorporation and non-incorporation as complements. The draft omits persons performing director duties and other scope conditions.",
+      "assignments": 256,
+      "differences": 144,
+      "counterexamples": [
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": false,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": false,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": false,
+            "pay": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": false,
+            "pay": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": true,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": true,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": false,
+            "memberDuty": true,
+            "company": true,
+            "pay": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": false,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": false,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": false,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": false,
+            "pay": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": false,
+            "pay": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": true,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": true,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": false,
+            "company": true,
+            "pay": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": false
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": false,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": false,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": false,
+            "pay": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": false,
+            "pay": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": false,
+            "payment_is_remuneration_to_individual": true,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": true,
+            "pay": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "inc": false,
+            "director": false,
+            "directorDuty": false,
+            "member": true,
+            "memberDuty": true,
+            "company": true,
+            "pay": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "company_incorporated": false,
+            "individual_is_director": false,
+            "company_not_incorporated": true,
+            "individual_is_committee_member": true,
+            "individual_performs_committee_duties": true
+          },
+          "reviewed_inputs": {
+            "payer_is_company": true,
+            "payment_is_remuneration_to_individual": false,
+            "company_is_incorporated": false,
+            "recipient_is_director_or_performs_director_duties": false,
+            "recipient_is_management_committee_member_or_performs_duties": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/bb096e436400bda18f2216e8.json",
+      "candidate_sha256": "5f153f70dd8d61a5c6be1edb6c279a4b03b205ff70947a3c1fc331e272c35403",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:3eaed64d33dcd8e5a3a678f9117c523999b1b59f63e608c7e130acdaf3a6876e",
+      "reviewed_rule": "taa_12_45_office",
+      "reviewed_formula_sha256": "dbbb9774ac59cabe43d68c172ae9e50f267780b9aa19bc77b7760c8630d27436",
+      "assumptions": "Treat the office and service categories as aligned findings. The draft requires all categories simultaneously and omits scope and exceptions.",
+      "assignments": 512,
+      "differences": 67,
+      "counterexamples": [
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": false,
+            "service": false,
+            "local": true,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": false,
+            "service": true,
+            "local": false,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": false,
+            "service": true,
+            "local": false,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": false,
+            "service": true,
+            "local": true,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": false,
+            "service": true,
+            "local": true,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": false,
+            "local": false,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": false,
+            "local": false,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": false,
+            "local": true,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": false,
+            "local": true,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": true,
+            "local": false,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": true,
+            "local": false,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": true,
+            "local": true,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": false,
+            "forces": true,
+            "service": true,
+            "local": true,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": false,
+            "is_defence_or_police_service": true,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": false,
+            "recipient_is_defence_or_police_member": true,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": false,
+            "local": false,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": false,
+            "local": false,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": false,
+            "local": true,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": false,
+            "local": true,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": false,
+            "local_governing_body_with_unanimous_resolution": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": false,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": true,
+            "local": false,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": true,
+            "local": false,
+            "resolution": true,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": false,
+            "effective_unanimous_446_5_resolution": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "leg": false,
+            "office": true,
+            "forces": false,
+            "service": true,
+            "local": true,
+            "resolution": false,
+            "payment": true,
+            "type": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "is_member_of_legislature": false,
+            "holds_appointment_under_constitution": true,
+            "is_defence_or_police_service": false,
+            "is_service_of_commonwealth_state_or_territory": true,
+            "local_governing_body_with_unanimous_resolution": false
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_is_salary_wages_commission_bonus_or_allowance": true,
+            "recipient_is_australian_legislature_member": false,
+            "recipient_holds_or_performs_statutory_office": true,
+            "recipient_is_defence_or_police_member": false,
+            "recipient_otherwise_in_government_service": true,
+            "recipient_is_local_governing_body_member": true,
+            "effective_unanimous_446_5_resolution": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/17572c46879de9b76e69b91e.json",
+      "candidate_sha256": "b0b7c66b0894b0fb6576c8769265b133b86c0d8e300fef7fc34fb953cddf7c59",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:17897f92e6483f5007294c2c0d0247c6a2b7b5f8ed5a0f1cd1a3b454424b3ca2",
+      "reviewed_rule": "taa_12_50_return",
+      "reviewed_formula_sha256": "934766f3be0a4ff8b4361ad42fd09ac97f89c9e6b10d6bd476e53da77e43ddf5",
+      "assumptions": "Assume return-to-work payment plus assessability identifies section 15-3 inclusion. The draft omits payer and exceptions.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "assessable": true,
+            "returnPayment": true,
+            "entity": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "payment_included_in_assessable_income": true,
+            "payment_is_return_to_work_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_included_under_itaa_15_3": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "returnPayment": true,
+            "entity": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_included_in_assessable_income": true,
+            "payment_is_return_to_work_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": false,
+            "payment_included_under_itaa_15_3": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "returnPayment": true,
+            "entity": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "payment_included_in_assessable_income": true,
+            "payment_is_return_to_work_payment": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "payment_included_under_itaa_15_3": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_payg/e65e787b80c39377fa41714e.json",
+      "candidate_sha256": "9af8169045cba7618b292842f20851859a570472292805971ad3965df6146f47",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+      "reviewed_rule": "taa_12_55_withhold",
+      "reviewed_formula_sha256": "14b9340c765e8a8adfe43298d828f9734d0430f244bcefd5507bf2297f6e893e",
+      "assumptions": "Assume entity and individual are the payer and recipient, and form and coverage describe their agreement. The draft omits work, ABN and exclusions.",
+      "assignments": 256,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": false,
+            "abn": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": false,
+            "abn": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": false,
+            "abn": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": false,
+            "abn": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": true,
+            "abn": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": true,
+            "abn": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": true,
+            "abn": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": false,
+            "other": true,
+            "abn": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": false,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": false,
+            "abn": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": false,
+            "abn": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": false,
+            "abn": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": false,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": true,
+            "abn": false,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": true,
+            "abn": false,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": false,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": true,
+            "abn": true,
+            "exception": false
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "entity": true,
+            "individual": true,
+            "form": true,
+            "coverage": true,
+            "work": true,
+            "other": true,
+            "abn": true,
+            "exception": true
+          },
+          "candidate_inputs": {
+            "entity": true,
+            "individual": true,
+            "agreement_form": true,
+            "section_coverage": true
+          },
+          "reviewed_inputs": {
+            "entity_pays_individual": true,
+            "arrangement_involves_work_or_services": true,
+            "other_division_provision_requires_withholding": true,
+            "parties_have_approved_form_agreement_covering_arrangement": true,
+            "individual_has_in_force_abn_quoted_in_agreement": true,
+            "applicable_12_1_exception": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "dd5cde22e03b6f7737f07138bd3ebee32273db880b1a6292d94ace3a1a7b3ba4"
+}

@@ -1,0 +1,76 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-40",
+  "provision_key": "v3:762250d3165b20ab0fbd0039be9a2c4c4f49034d3d7731a47665cf7e053ce848",
+  "provision_sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-40": {
+      "start": 0,
+      "end": 455,
+      "sha256": "17155679ee8b06a6486725949cabd10f4b8629558e4b2fe674e31bbac7a971d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_40_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payer_is_company",
+        "payment_is_remuneration_to_individual",
+        "company_is_incorporated",
+        "recipient_is_director_or_performs_director_duties",
+        "recipient_is_management_committee_member_or_performs_duties",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_is_company"
+          },
+          {
+            "var": "payment_is_remuneration_to_individual"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "company_is_incorporated"
+                  },
+                  {
+                    "var": "recipient_is_director_or_performs_director_duties"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "company_is_incorporated"
+                    }
+                  },
+                  {
+                    "var": "recipient_is_management_committee_member_or_performs_duties"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-40 distinguishes incorporated directors and unincorporated management committee members, including persons performing the duties.",
+      "passage_ids": [
+        "12-40"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-55",
+  "provision_key": "v3:9b5cc84cbd25986e23cfd96e2b3c76a04a3e4d995a0287e3aea36cd38b16823e",
+  "provision_sha256": "4b14d8592488653f434d7f1e30874d03ad82a501abd5cf87899875f6c7508ae9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-55(1)": {
+      "start": 40,
+      "end": 816,
+      "sha256": "3f402be350e027c6e6d0901fd2c2d028112142ce0964e985d94ec81d94ccf4b5"
+    },
+    "12-55(3)": {
+      "start": 1226,
+      "end": 1334,
+      "sha256": "bae6e74f6b4e2dedde53c833057a2c0e5acfe2282abdf13d848afe92393d1b8f"
+    },
+    "12-55(2)": {
+      "start": 816,
+      "end": 1086,
+      "sha256": "ad99ba2862d0f7d8b8a0d890e1fec608cd03761576d712dc681ad1857fc229c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_55_withhold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "entity_pays_individual",
+        "arrangement_involves_work_or_services",
+        "other_division_provision_requires_withholding",
+        "parties_have_approved_form_agreement_covering_arrangement",
+        "individual_has_in_force_abn_quoted_in_agreement",
+        "applicable_12_1_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_pays_individual"
+          },
+          {
+            "var": "arrangement_involves_work_or_services"
+          },
+          {
+            "not": {
+              "var": "other_division_provision_requires_withholding"
+            }
+          },
+          {
+            "var": "parties_have_approved_form_agreement_covering_arrangement"
+          },
+          {
+            "var": "individual_has_in_force_abn_quoted_in_agreement"
+          },
+          {
+            "not": {
+              "var": "applicable_12_1_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires all four agreement conditions. The agreement may cover a series including the arrangement.",
+      "passage_ids": [
+        "12-55(1)"
+      ]
+    },
+    {
+      "id": "taa_12_55_retention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "is_party_to_voluntary_agreement",
+        "within_period_from_making_until_five_years_after_last_covered_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "is_party_to_voluntary_agreement"
+          },
+          {
+            "var": "within_period_from_making_until_five_years_after_last_covered_payment"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires each party to retain a copy for the stated period. Dates and identification of the agreement are supplied.",
+      "passage_ids": [
+        "12-55(2)"
+      ]
+    },
+    {
+      "id": "taa_12_55_termination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "is_party_to_voluntary_agreement",
+        "notifies_other_party_in_writing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "is_party_to_voluntary_agreement"
+          },
+          {
+            "var": "notifies_other_party_in_writing"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) permits either party to terminate by written notification.",
+      "passage_ids": [
+        "12-55(3)"
+      ]
+    }
+  ]
+}

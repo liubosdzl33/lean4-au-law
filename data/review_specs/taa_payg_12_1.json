@@ -1,0 +1,189 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-1",
+  "provision_key": "v3:38a4a238b53fdf8c72a3bbde0e9669190ff92db9822c98368b5b9ff81c02aabd",
+  "provision_sha256": "8b691c27e871e1e5627d92ca67b1e0e995f6f9e316c2b403252e25e37e8a5d37",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-1(3)": {
+      "start": 1000,
+      "end": 1466,
+      "sha256": "9cb6064de744eb082b655bf2a6c3a95136b209738ebd05d8d6e010f5470e577c"
+    },
+    "12-1(1A)": {
+      "start": 369,
+      "end": 667,
+      "sha256": "2d743e22c186270fa29fd895f640feedf9df9d94f5f67720eb3f9460bc89551b"
+    },
+    "12-1(4)": {
+      "start": 1466,
+      "end": 1742,
+      "sha256": "ed64b37e8f8d697ffe6f7a976578a86b8f544378329c7a622c3455e7b0f06837"
+    },
+    "12-1(2)": {
+      "start": 667,
+      "end": 1000,
+      "sha256": "00eb9ddc9f2e93a204fa6e9c32ec2e8b9ec140f3cf46c65c26817b4bfc1441a9"
+    },
+    "12-1(1)": {
+      "start": 53,
+      "end": 369,
+      "sha256": "9ac690f6ca855a1752e4107e2feeb71d0a88ea6421414068097143bc9794d02d"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_1_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payment_under_listed_section",
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_listed_section"
+          },
+          {
+            "var": "whole_payment_is_exempt_income"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits no withholding for the listed sections where the whole payment is exempt income. Subsection (4) excludes the specified capped stream payments.",
+      "passage_ids": [
+        "12-1(1)"
+      ]
+    },
+    {
+      "id": "taa_12_1_nonassessable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "payment_under_covered_subdivision_or_section",
+        "whole_payment_not_assessable",
+        "whole_payment_is_exempt_income",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_covered_subdivision_or_section"
+          },
+          {
+            "var": "whole_payment_not_assessable"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_exempt_income"
+            }
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) covers the specified subdivisions and sections and requires the whole payment to be neither assessable nor exempt income.",
+      "passage_ids": [
+        "12-1(1A)"
+      ]
+    },
+    {
+      "id": "taa_12_1_living_away",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "payment_under_subsection_2_listed_section",
+        "amount_is_living_away_from_home_allowance_benefit",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_subsection_2_listed_section"
+          },
+          {
+            "var": "amount_is_living_away_from_home_allowance_benefit"
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) disregards the qualifying part when calculating withholding under its listed sections. Benefit classification is supplied.",
+      "passage_ids": [
+        "12-1(2)"
+      ]
+    },
+    {
+      "id": "taa_12_1_expense",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "payment_under_subsection_3_listed_section",
+        "amount_is_expense_payment_benefit",
+        "amount_is_section_22_exempt_benefit",
+        "whole_payment_is_capped_defined_benefit_stream_benefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_under_subsection_3_listed_section"
+          },
+          {
+            "var": "amount_is_expense_payment_benefit"
+          },
+          {
+            "not": {
+              "var": "amount_is_section_22_exempt_benefit"
+            }
+          },
+          {
+            "not": {
+              "var": "whole_payment_is_capped_defined_benefit_stream_benefit"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3) disregards only the qualifying part, excluding the section 22 exempt benefit.",
+      "passage_ids": [
+        "12-1(3)"
+      ]
+    },
+    {
+      "id": "taa_12_1_capped",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "whole_payment_is_superannuation_income_stream_benefit",
+        "paid_from_capped_defined_benefit_income_stream"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whole_payment_is_superannuation_income_stream_benefit"
+          },
+          {
+            "var": "paid_from_capped_defined_benefit_income_stream"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) excludes the whole payment from section 12-1. This does not remove other withholding obligations.",
+      "passage_ids": [
+        "12-1(4)"
+      ]
+    }
+  ]
+}

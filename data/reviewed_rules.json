@@ -93344,6 +93344,918 @@
       "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (6)"
+    },
+    {
+      "id": "corp_no_unlawful_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 199A and 199B do not authorise an otherwise unlawful act.",
+      "boolean_inputs": [
+        "otherwiseUnlawful"
+      ],
+      "formula": {
+        "var": "otherwiseUnlawful"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199C",
+      "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+      "extractor_version": 5,
+      "excerpt_sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199C Certain indemnities, exemptions, payments and agreements not authorised and certain documents void / subsection (1)"
+    },
+    {
+      "id": "corp_contravening_indemnity_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An instrument is void to the extent it purports to indemnify, insure or exempt contrary to section 199A or 199B.",
+      "boolean_inputs": [
+        "purportsToIndemnifyInsureOrExempt",
+        "contravenes199AOr199B"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsToIndemnifyInsureOrExempt"
+          },
+          {
+            "var": "contravenes199AOr199B"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199C",
+      "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+      "extractor_version": 5,
+      "excerpt_sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199C Certain indemnities, exemptions, payments and agreements not authorised and certain documents void / subsection (2)"
+    },
+    {
+      "id": "family_order_beneficiary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order may be made in favour of a parent or another person.",
+      "boolean_inputs": [
+        "parent",
+        "otherPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "otherPerson"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64C",
+      "provision_key": "v3:8d5ade78fa6585a79a6f8fe2ab779213e9b315f81440886e384a328ea6b622fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "84e3f6854c1f80fbfdeec3be28faa67e75c70208dfcb99f3cdafe2cbabca10c4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64C Parenting orders may be made in favour of parents or other persons"
+    },
+    {
+      "id": "family_later_plan_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order is subject to a later plan agreed in writing by other applicable persons, subject to subsection (2).",
+      "boolean_inputs": [
+        "parentingOrder",
+        "laterPlanByParents",
+        "otherApplicablePersonsAgreedInWriting",
+        "courtOnlyVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "laterPlanByParents"
+          },
+          {
+            "var": "otherApplicablePersonsAgreedInWriting"
+          },
+          {
+            "not": {
+              "var": "courtOnlyVariation"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64D",
+      "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64D Parenting orders subject to later parenting plans / subsection (1)"
+    },
+    {
+      "id": "family_court_only_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In exceptional circumstances a court may restrict variation to a subsequent court order.",
+      "boolean_inputs": [
+        "exceptionalCircumstances",
+        "courtIncludesRestriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalCircumstances"
+          },
+          {
+            "var": "courtIncludesRestriction"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64D",
+      "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64D Parenting orders subject to later parenting plans / subsection (2)"
+    },
+    {
+      "id": "family_exceptional_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed circumstances are examples of exceptional circumstances, not an exhaustive definition.",
+      "boolean_inputs": [
+        "needToProtectFromAbuseNeglectOrViolence",
+        "substantialEvidenceLikelyCoercionOrDuress"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "needToProtectFromAbuseNeglectOrViolence"
+          },
+          {
+            "var": "substantialEvidenceLikelyCoercionOrDuress"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64D",
+      "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64D Parenting orders subject to later parenting plans / subsection (3)"
+    },
+    {
+      "id": "family_best_interests_paramount",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 60CA makes the child’s best interests paramount in deciding whether to make the particular order.",
+      "boolean_inputs": [
+        "decidingParticularParentingOrder"
+      ],
+      "formula": {
+        "var": "decidingParticularParentingOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65AA",
+      "provision_key": "v3:eb23f61fcf480b266ce69d97cc52608940fb28bd7b2841d1fb440b6c2669a687",
+      "extractor_version": 5,
+      "excerpt_sha256": "43e73c528a43f5c6ddcb1cae9e36858d577992496e1fe38b32965449db3efd4f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision A — Introductory / section 65AA Child’s best interests paramount consideration in making a parenting order"
+    },
+    {
+      "id": "family_division_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not apply to the extent a parenting order consists of a child maintenance order.",
+      "boolean_inputs": [
+        "parentingOrder",
+        "childMaintenancePortion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "not": {
+              "var": "childMaintenancePortion"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65B",
+      "provision_key": "v3:5d8586ecb2044b7570f9ceedad8ee6ca357875ca29672077d5b525a7458d0143",
+      "extractor_version": 5,
+      "excerpt_sha256": "9398980af5163d53064edc24aa55ee81ac3ee8fc12249c4c7871942e8cc73cab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision A — Introductory / section 65B Division does not apply to child maintenance orders"
+    },
+    {
+      "id": "family_parenting_applicant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either parent, the child, a grandparent or another person concerned with care, welfare or development may apply.",
+      "boolean_inputs": [
+        "parent",
+        "child",
+        "grandparent",
+        "otherConcernedPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "child"
+          },
+          {
+            "var": "grandparent"
+          },
+          {
+            "var": "otherConcernedPerson"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65C",
+      "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65C Who may apply for a parenting order"
+    },
+    {
+      "id": "family_make_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may make an order it thinks proper subject to section 65DAB and the Division.",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "subjectTo65DABAndDivision",
+        "courtThinksProper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "subjectTo65DABAndDivision"
+          },
+          {
+            "var": "courtThinksProper"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65D",
+      "provision_key": "v3:6beb741116136992aa794f1893ca2142f7ea48d3e353f34976e84949f568927b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65D Court’s power to make parenting order / subsection (1)"
+    },
+    {
+      "id": "family_change_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The power includes discharging, varying, suspending or reviving all or part of an earlier order.",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "subjectTo65DABAndDivision",
+        "changesEarlierOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "subjectTo65DABAndDivision"
+          },
+          {
+            "var": "changesEarlierOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65D",
+      "provision_key": "v3:6beb741116136992aa794f1893ca2142f7ea48d3e353f34976e84949f568927b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65D Court’s power to make parenting order / subsection (2)"
+    },
+    {
+      "id": "migration_birth_single_visa",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child is taken to have the same kind and class of visa and terms at birth under subsection (1).",
+      "boolean_inputs": [
+        "bornInAustralia",
+        "nonCitizenAtBirth",
+        "oneParentNonSpecialVisa",
+        "otherIncludedInVisa",
+        "otherNoNonSpecialVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bornInAustralia"
+          },
+          {
+            "var": "nonCitizenAtBirth"
+          },
+          {
+            "var": "oneParentNonSpecialVisa"
+          },
+          {
+            "or": [
+              {
+                "var": "otherIncludedInVisa"
+              },
+              {
+                "var": "otherNoNonSpecialVisa"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "78",
+      "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (1)"
+    },
+    {
+      "id": "migration_birth_each_visa",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child is taken to have each parent’s non-special visa on the same terms at birth.",
+      "boolean_inputs": [
+        "bornInAustralia",
+        "nonCitizenAtBirth",
+        "eachParentNonSpecialVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bornInAustralia"
+          },
+          {
+            "var": "nonCitizenAtBirth"
+          },
+          {
+            "var": "eachParentNonSpecialVisa"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "78",
+      "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (2)"
+    },
+    {
+      "id": "migration_birth_excluded_subdivisions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subdivisions AA, AB, AC except section 68, and AH do not apply to visas granted under section 78.",
+      "boolean_inputs": [
+        "visaGrantedUnderSection78"
+      ],
+      "formula": {
+        "var": "visaGrantedUnderSection78"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "78",
+      "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (3)"
+    },
+    {
+      "id": "migration_reentry_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Re-entry because of the visa requires both permission and effect on re-entry. This is a necessary condition only.",
+      "boolean_inputs": [
+        "holderLeftAustralia",
+        "visaPermitsReentry",
+        "visaInEffectOnReentry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holderLeftAustralia"
+          },
+          {
+            "var": "visaPermitsReentry"
+          },
+          {
+            "var": "visaInEffectOnReentry"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "79",
+      "provision_key": "v3:34475efb49be1c110ed4ddd0156c9a720b39fa260d56a45315dda46f14a3dc29",
+      "extractor_version": 5,
+      "excerpt_sha256": "770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 79 Effect on visa of leaving Australia"
+    },
+    {
+      "id": "migration_not_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying vessel journey is treated as not leaving Australia.",
+      "boolean_inputs": [
+        "outsideZoneOnVessel",
+        "visitedForeignCountryOtherThanTransit",
+        "remainedPassengerOrCrew",
+        "withinPrescribedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outsideZoneOnVessel"
+          },
+          {
+            "not": {
+              "var": "visitedForeignCountryOtherThanTransit"
+            }
+          },
+          {
+            "var": "remainedPassengerOrCrew"
+          },
+          {
+            "var": "withinPrescribedPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "80",
+      "provision_key": "v3:822d4adc65e33f531aa2774b34263dd6824765aed201ba56b9f4895f09aa9741",
+      "extractor_version": 5,
+      "excerpt_sha256": "19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 80 Certain persons taken not to leave Australia"
+    },
+    {
+      "id": "migration_travel_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A travel visa does not authorise travel outside the specified period.",
+      "boolean_inputs": [
+        "visaForTravel",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForTravel"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "81",
+      "provision_key": "v3:38d4118ff42397e8d40b6e0589bf6e9c97287be7742d742ddc4b1e1b54f79fb6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (1)"
+    },
+    {
+      "id": "migration_entry_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entry visa does not authorise entry outside the specified period.",
+      "boolean_inputs": [
+        "visaForEntry",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForEntry"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "81",
+      "provision_key": "v3:38d4118ff42397e8d40b6e0589bf6e9c97287be7742d742ddc4b1e1b54f79fb6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (2)"
+    },
+    {
+      "id": "migration_remain_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A remain visa does not authorise remaining outside the specified period.",
+      "boolean_inputs": [
+        "visaForRemain",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForRemain"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "81",
+      "provision_key": "v3:38d4118ff42397e8d40b6e0589bf6e9c97287be7742d742ddc4b1e1b54f79fb6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cancellation ends effect at cancellation.",
+      "boolean_inputs": [
+        "cancelled"
+      ],
+      "formula": {
+        "var": "cancelled"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (1)"
+    },
+    {
+      "id": "migration_substantive_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A substantive visa ceases on the incoming substantive visa, subject to subsection (2AA).",
+      "boolean_inputs": [
+        "heldSubstantive",
+        "incomingSubstantive",
+        "incomingSpecialPurpose",
+        "maritimeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldSubstantive"
+          },
+          {
+            "var": "incomingSubstantive"
+          },
+          {
+            "not": {
+              "var": "incomingSpecialPurpose"
+            }
+          },
+          {
+            "not": {
+              "var": "maritimeException"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2)"
+    },
+    {
+      "id": "migration_maritime_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified maritime and substantive visa combinations are protected from subsection (2).",
+      "boolean_inputs": [
+        "heldMaritime",
+        "incomingSpecifiedSubstantive",
+        "heldSpecifiedSubstantive",
+        "incomingMaritime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "heldMaritime"
+              },
+              {
+                "var": "incomingSpecifiedSubstantive"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "heldSpecifiedSubstantive"
+              },
+              {
+                "var": "incomingMaritime"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2AA)"
+    },
+    {
+      "id": "migration_temporary_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A temporary visa ceases when an enforcement visa comes into effect.",
+      "boolean_inputs": [
+        "heldTemporary",
+        "incomingEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldTemporary"
+          },
+          {
+            "var": "incomingEnforcement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2A)"
+    },
+    {
+      "id": "migration_bridge_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bridging visa ceases on another visa coming into effect, except special purpose or maritime crew visas.",
+      "boolean_inputs": [
+        "heldBridging",
+        "incomingVisa",
+        "incomingSpecialPurpose",
+        "incomingMaritime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldBridging"
+          },
+          {
+            "var": "incomingVisa"
+          },
+          {
+            "not": {
+              "var": "incomingSpecialPurpose"
+            }
+          },
+          {
+            "not": {
+              "var": "incomingMaritime"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (3)"
+    },
+    {
+      "id": "migration_deportation_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Departure because of a section 200 deportation order ends effect.",
+      "boolean_inputs": [
+        "leavesAustralia",
+        "becauseSection200Deportation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leavesAustralia"
+          },
+          {
+            "var": "becauseSection200Deportation"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (4)"
+    },
+    {
+      "id": "migration_travel_end_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the end of the travel/entry period the visa ceases unless both entry and presence conditions hold.",
+      "boolean_inputs": [
+        "travelAndEnterTimeLimited",
+        "periodEndReached",
+        "enteredInTime",
+        "presentAtEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "travelAndEnterTimeLimited"
+          },
+          {
+            "var": "periodEndReached"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "enteredInTime"
+                },
+                {
+                  "var": "presentAtEnd"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (5)"
+    },
+    {
+      "id": "migration_depart_after_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Departure after the travel/entry period or date ends effect.",
+      "boolean_inputs": [
+        "travelAndEnterTimeLimited",
+        "leavesAfterPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "travelAndEnterTimeLimited"
+          },
+          {
+            "var": "leavesAfterPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (6)"
+    },
+    {
+      "id": "migration_remain_end_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A time-limited remain visa ceases at the period end or date.",
+      "boolean_inputs": [
+        "remainTimeLimited",
+        "periodEndReached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remainTimeLimited"
+          },
+          {
+            "var": "periodEndReached"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (7)"
+    },
+    {
+      "id": "migration_bridge_event_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bridging visa until a specified event ceases when the event happens.",
+      "boolean_inputs": [
+        "bridgingUntilEvent",
+        "specifiedEventHappened"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bridgingUntilEvent"
+          },
+          {
+            "var": "specifiedEventHappened"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (7A)"
+    },
+    {
+      "id": "migration_remain_departure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A remain-only visa granted in Australia ceases on departure.",
+      "boolean_inputs": [
+        "remainNotReenter",
+        "grantedInAustralia",
+        "leavesAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remainNotReenter"
+          },
+          {
+            "var": "grantedInAustralia"
+          },
+          {
+            "var": "leavesAustralia"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (8)"
+    },
+    {
+      "id": "migration_other_cessation_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 82 leaves other cessation provisions operating.",
+      "boolean_inputs": [
+        "otherProvisionCeasesVisa"
+      ],
+      "formula": {
+        "var": "otherProvisionCeasesVisa"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (9)"
+    },
+    {
+      "id": "migration_extended_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsections (5)–(7), a particular date includes the specified event or cessation of specified status.",
+      "boolean_inputs": [
+        "specifiedEventDate",
+        "specifiedStatusCeasesDate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedEventDate"
+          },
+          {
+            "var": "specifiedStatusCeasesDate"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "82",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (10)"
     }
   ]
 }

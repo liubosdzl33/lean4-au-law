@@ -1,0 +1,102 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "81",
+  "provision_key": "v3:38d4118ff42397e8d40b6e0589bf6e9c97287be7742d742ddc4b1e1b54f79fb6",
+  "provision_sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 331,
+      "sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc"
+    },
+    "81(1)": {
+      "start": 28,
+      "end": 133,
+      "sha256": "fcabb7281b57dce9fd45874d23860f9901135f60d7080d9c902b5227dccade76"
+    },
+    "81(2)": {
+      "start": 133,
+      "end": 230,
+      "sha256": "e60b9a83e6a39d3145cc99fc28175f64d3dbb489287ee10767ce8a947524407d"
+    },
+    "81(3)": {
+      "start": 230,
+      "end": 331,
+      "sha256": "0a9e3d6bb9aff18ffc369fe09a0abc50072d3c9ee6c61a7eabc25f78e3c4f499"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_travel_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "visaForTravel",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForTravel"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "review_note": "A travel visa does not authorise travel outside the specified period.",
+      "passage_ids": [
+        "81(1)"
+      ]
+    },
+    {
+      "id": "migration_entry_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "visaForEntry",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForEntry"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "review_note": "An entry visa does not authorise entry outside the specified period.",
+      "passage_ids": [
+        "81(2)"
+      ]
+    },
+    {
+      "id": "migration_remain_outside_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "visaForRemain",
+        "outsidePeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "visaForRemain"
+          },
+          {
+            "var": "outsidePeriod"
+          }
+        ]
+      },
+      "review_note": "A remain visa does not authorise remaining outside the specified period.",
+      "passage_ids": [
+        "81(3)"
+      ]
+    }
+  ]
+}

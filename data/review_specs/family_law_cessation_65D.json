@@ -1,0 +1,82 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65D",
+  "provision_key": "v3:6beb741116136992aa794f1893ca2142f7ea48d3e353f34976e84949f568927b",
+  "provision_sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65D": {
+      "start": 0,
+      "end": 1488,
+      "sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0"
+    },
+    "65D(1)": {
+      "start": 42,
+      "end": 345,
+      "sha256": "c1c4852d26ca3f195f69280a76b639da93a863efe0f664c436ce8673d498a0e7"
+    },
+    "65D(2)": {
+      "start": 345,
+      "end": 1488,
+      "sha256": "e00090dde99fd9075ea85c334e29581b841a5877a4578300a5f4411f8ad72d78"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_make_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "subjectTo65DABAndDivision",
+        "courtThinksProper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "subjectTo65DABAndDivision"
+          },
+          {
+            "var": "courtThinksProper"
+          }
+        ]
+      },
+      "review_note": "The court may make an order it thinks proper subject to section 65DAB and the Division.",
+      "passage_ids": [
+        "65D(1)"
+      ]
+    },
+    {
+      "id": "family_change_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentingProceedings",
+        "subjectTo65DABAndDivision",
+        "changesEarlierOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingProceedings"
+          },
+          {
+            "var": "subjectTo65DABAndDivision"
+          },
+          {
+            "var": "changesEarlierOrder"
+          }
+        ]
+      },
+      "review_note": "The power includes discharging, varying, suspending or reviving all or part of an earlier order.",
+      "passage_ids": [
+        "65D(2)"
+      ]
+    }
+  ]
+}

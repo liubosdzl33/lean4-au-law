@@ -1,0 +1,43 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65B",
+  "provision_key": "v3:5d8586ecb2044b7570f9ceedad8ee6ca357875ca29672077d5b525a7458d0143",
+  "provision_sha256": "9398980af5163d53064edc24aa55ee81ac3ee8fc12249c4c7871942e8cc73cab",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65B": {
+      "start": 0,
+      "end": 220,
+      "sha256": "9398980af5163d53064edc24aa55ee81ac3ee8fc12249c4c7871942e8cc73cab"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_division_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parentingOrder",
+        "childMaintenancePortion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "not": {
+              "var": "childMaintenancePortion"
+            }
+          }
+        ]
+      },
+      "review_note": "The Division does not apply to the extent a parenting order consists of a child maintenance order.",
+      "passage_ids": [
+        "65B"
+      ]
+    }
+  ]
+}

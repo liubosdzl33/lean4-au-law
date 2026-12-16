@@ -3111,6 +3111,39 @@ theorem corp_insurance_strict_liability_depends_on_offenceBasedOnSubsection1 :
 theorem corp_insurance_strict_liability_rejecting_assignment :
     corp_insurance_strict_liability false = false := rfl
 
+/- Reviewed on 2026-12-17. Sections 199A and 199B do not authorise an otherwise unlawful act.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199C Certain indemnities, exemptions, payments and agreements not authorised and certain documents void / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098. -/
+def corp_no_unlawful_authority (otherwiseUnlawful : Bool) : Bool :=
+  otherwiseUnlawful
+theorem corp_no_unlawful_authority_satisfying_assignment :
+    corp_no_unlawful_authority true = true := rfl
+theorem corp_no_unlawful_authority_depends_on_otherwiseUnlawful :
+    (corp_no_unlawful_authority false = false) ∧
+      corp_no_unlawful_authority true = true := by constructor <;> rfl
+theorem corp_no_unlawful_authority_rejecting_assignment :
+    corp_no_unlawful_authority false = false := rfl
+
+/- Reviewed on 2026-12-17. An instrument is void to the extent it purports to indemnify, insure or exempt contrary to section 199A or 199B.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199C Certain indemnities, exemptions, payments and agreements not authorised and certain documents void / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098. -/
+def corp_contravening_indemnity_void (purportsToIndemnifyInsureOrExempt contravenes199AOr199B : Bool) : Bool :=
+  (purportsToIndemnifyInsureOrExempt && contravenes199AOr199B)
+theorem corp_contravening_indemnity_void_satisfying_assignment :
+    corp_contravening_indemnity_void true true = true := rfl
+theorem corp_contravening_indemnity_void_depends_on_purportsToIndemnifyInsureOrExempt :
+    (corp_contravening_indemnity_void false true = false) ∧
+      corp_contravening_indemnity_void true true = true := by constructor <;> rfl
+theorem corp_contravening_indemnity_void_depends_on_contravenes199AOr199B :
+    (corp_contravening_indemnity_void true false = false) ∧
+      corp_contravening_indemnity_void true true = true := by constructor <;> rfl
+theorem corp_contravening_indemnity_void_rejecting_assignment :
+    corp_contravening_indemnity_void false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -5018,5 +5051,29 @@ theorem corp_insurance_strict_liability_input_assignments_are_distinct : (boolea
 theorem corp_insurance_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_insurance_strict_liability_truth_table_true_count : booleanTrueCount corp_insurance_strict_liability_truth_table = 1 := by decide
 theorem corp_insurance_strict_liability_truth_table_false_count : booleanFalseCount corp_insurance_strict_liability_truth_table = 1 := by decide
+
+def corp_no_unlawful_authority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseUnlawful] =>
+        corp_no_unlawful_authority otherwiseUnlawful
+    | _ => false)
+theorem corp_no_unlawful_authority_truth_table_row_count : corp_no_unlawful_authority_truth_table.length = 2 := by simp [corp_no_unlawful_authority_truth_table, booleanAssignments_length]
+theorem corp_no_unlawful_authority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_no_unlawful_authority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_no_unlawful_authority_truth_table_true_count : booleanTrueCount corp_no_unlawful_authority_truth_table = 1 := by decide
+theorem corp_no_unlawful_authority_truth_table_false_count : booleanFalseCount corp_no_unlawful_authority_truth_table = 1 := by decide
+
+def corp_contravening_indemnity_void_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [purportsToIndemnifyInsureOrExempt, contravenes199AOr199B] =>
+        corp_contravening_indemnity_void purportsToIndemnifyInsureOrExempt contravenes199AOr199B
+    | _ => false)
+theorem corp_contravening_indemnity_void_truth_table_row_count : corp_contravening_indemnity_void_truth_table.length = 4 := by simp [corp_contravening_indemnity_void_truth_table, booleanAssignments_length]
+theorem corp_contravening_indemnity_void_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_contravening_indemnity_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_contravening_indemnity_void_truth_table_true_count : booleanTrueCount corp_contravening_indemnity_void_truth_table = 1 := by decide
+theorem corp_contravening_indemnity_void_truth_table_false_count : booleanFalseCount corp_contravening_indemnity_void_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

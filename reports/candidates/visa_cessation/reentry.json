@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:55:09.972020+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "79",
+  "provision_key": "v3:34475efb49be1c110ed4ddd0156c9a720b39fa260d56a45315dda46f14a3dc29",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 79 Effect on visa of leaving Australia",
+  "extractor_version": 5,
+  "provision_sha256": "770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 236,
+    "sha256": "770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a visa holder re-enter because of the visa? Name the rule reentry.",
+  "usage": {
+    "elapsed_ms": 1918.45,
+    "prompt_sha256": "04b29ab4c44f0db40bdecc53e680628949fef6a8262a0566fd775a85e93af687",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 132165601
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1918.45,
+        "prompt_sha256": "04b29ab4c44f0db40bdecc53e680628949fef6a8262a0566fd775a85e93af687",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 132165601
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reentry_allowed",
+    "meaning": "true means the visa holder may re-enter because of the visa",
+    "inputs": [
+      "visa_permits_reentry",
+      "visa_in_effect_on_reentry"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_permits_reentry",
+          "value": true
+        },
+        {
+          "input": "visa_in_effect_on_reentry",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the conditions under which the visa was issued",
+      "does not model the duration of the visa or its expiration date",
+      "does not model the holder's absence from Australia"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "visa_permits_reentry"
+      },
+      {
+        "var": "visa_in_effect_on_reentry"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 39,
+    "end": 144,
+    "sha256": "fd4756d8ea11be46193ad2c3110e4195b76d1efc77351bcb5b62073103969586"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

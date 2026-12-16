@@ -1,0 +1,49 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65C",
+  "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+  "provision_sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65C": {
+      "start": 0,
+      "end": 286,
+      "sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parenting_applicant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parent",
+        "child",
+        "grandparent",
+        "otherConcernedPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "child"
+          },
+          {
+            "var": "grandparent"
+          },
+          {
+            "var": "otherConcernedPerson"
+          }
+        ]
+      },
+      "review_note": "Either parent, the child, a grandparent or another person concerned with care, welfare or development may apply.",
+      "passage_ids": [
+        "65C"
+      ]
+    }
+  ]
+}

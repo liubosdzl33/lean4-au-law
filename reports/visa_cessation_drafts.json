@@ -1,0 +1,59 @@
+{
+  "updated_at_utc": "2026-12-16T15:56:19.323617+00:00",
+  "jobs_sha256": "75b92209a5bd626392775761cf416aa093f2a15723024c078ea849d4b34c5ade",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "void",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f0c1c172afc2d3eb4dd8b0cb473383f511b239a41c5b7c28ca5e102a39ed1ac"
+    },
+    {
+      "name": "later",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7b97599ae42988063a0839c0c090c4d5e2866febe7c402308030bbfa9bfe0447"
+    },
+    {
+      "name": "applicant",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7d45ecdf2dab019d3968d42fae1fa6d3e99dde88e14cbc33570128670f54f9c2"
+    },
+    {
+      "name": "birth",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence line must contain 8–2000 characters\n",
+      "failure_report": "reports/candidates/visa_cessation/birth.visa_cessation_drafts.75b92209a5bd.failure.json",
+      "failure_report_sha256": "fae928207bd2711722cd688c4a0d304815b218eb2b3a3b8ffa4d9fe6c30dc10f"
+    },
+    {
+      "name": "reentry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d50511aaad7a9049bd72365050a3622d852cba2253bfe266737af0d0ec2ecc1a"
+    },
+    {
+      "name": "vessel",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "66001d4f33ee385b24a08f9cd293e75aa600387801ed529459a88807da090fb0"
+    },
+    {
+      "name": "maritime",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2e4a4870339b678a863ab69c07eb33eab83699f0fa3555415af8a8e13c2eab78"
+    },
+    {
+      "name": "bridge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6631e1aa0edcc72c12fd6cd6bce01a35f082472c4f2cf21e02b047f3fe93e155"
+    },
+    {
+      "name": "expiry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "64b90a6257f4236c5f39574e31de1590419306dc266b571622d7915b39f46baa"
+    },
+    {
+      "name": "event",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "23c8dd1802f3d236cdb0a71d622ab43632801cb3f2c496b96d1d4fb39798026a"
+    }
+  ]
+}

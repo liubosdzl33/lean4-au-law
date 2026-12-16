@@ -1,0 +1,264 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/visa_cessation_drafts.json",
+      "sha256": "87483a7b66a6bad76a0ca41d894c390c31d70f2ebf598a6ad41c09a4f4f7e988",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "void",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1868.28,
+                "prompt_sha256": "04de2bd91143edb0abfe8f38eee0929aa9a806a17e63e26692848baea7217a1b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 356,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 129877383
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "8f0c1c172afc2d3eb4dd8b0cb473383f511b239a41c5b7c28ca5e102a39ed1ac"
+        },
+        {
+          "name": "later",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1549.4,
+                "prompt_sha256": "0c68abae07e0b15efed80d18e9796d50d947016f809e8bc0b2d74a552bdbeab8",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 355,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 130,
+                "load_duration_ns": 128124590
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "7b97599ae42988063a0839c0c090c4d5e2866febe7c402308030bbfa9bfe0447"
+        },
+        {
+          "name": "applicant",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2639.72,
+                "prompt_sha256": "28832425b1f825a3866b139f8214cc36fb5fa9599ba306fe22b71c3dcbf44993",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 378,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 248,
+                "load_duration_ns": 128329155
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "7d45ecdf2dab019d3968d42fae1fa6d3e99dde88e14cbc33570128670f54f9c2"
+        },
+        {
+          "name": "birth",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1856.99,
+                "prompt_sha256": "532c3d0cb2b3e78ce86e47d5bff52164b4c70ee54d2c89617dc6837669d6e57a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 429,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 139,
+                "load_duration_ns": 127458776
+              },
+              "validation_error": "evidence line must contain 8\u20132000 characters"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2490.6,
+                "prompt_sha256": "293f2bd4fd63954e27d24a8cf594f667d6ffe1e176f714858265923d4869f21f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 592,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 204,
+                "load_duration_ns": 132349159
+              },
+              "validation_error": "evidence line must contain 8\u20132000 characters"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2617.84,
+                "prompt_sha256": "cb4b9acfb2a6aa9ded4c818a9176565f3f7a7094fbba334dd3c7ec8cb994cc4b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 637,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 210,
+                "load_duration_ns": 127498675
+              },
+              "validation_error": "evidence line must contain 8\u20132000 characters"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "fae928207bd2711722cd688c4a0d304815b218eb2b3a3b8ffa4d9fe6c30dc10f"
+        },
+        {
+          "name": "reentry",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1918.45,
+                "prompt_sha256": "04b29ab4c44f0db40bdecc53e680628949fef6a8262a0566fd775a85e93af687",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 168,
+                "load_duration_ns": 132165601
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "d50511aaad7a9049bd72365050a3622d852cba2253bfe266737af0d0ec2ecc1a"
+        },
+        {
+          "name": "vessel",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2048.93,
+                "prompt_sha256": "f29610f1a3de761ea5be1ca57d35fc0849800133a3605d2321b399efe5b24ec3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 393,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 172,
+                "load_duration_ns": 142356209
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "66001d4f33ee385b24a08f9cd293e75aa600387801ed529459a88807da090fb0"
+        },
+        {
+          "name": "maritime",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2453.22,
+                "prompt_sha256": "926c49e1efa440db6081907fa82fbc49a4762e9ebc05177b9e2bc59fd96c29b9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 413,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 229,
+                "load_duration_ns": 138139775
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "2e4a4870339b678a863ab69c07eb33eab83699f0fa3555415af8a8e13c2eab78"
+        },
+        {
+          "name": "bridge",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1501.68,
+                "prompt_sha256": "79592b42293b1fee7f2eb57e206545ebbb07c82f6ff0b4533b6e8917df0fb4bd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 332,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 138,
+                "load_duration_ns": 131660431
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "6631e1aa0edcc72c12fd6cd6bce01a35f082472c4f2cf21e02b047f3fe93e155"
+        },
+        {
+          "name": "expiry",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1944.08,
+                "prompt_sha256": "446b63698bb88fcfea264a2ca16a3c4bb5da9fe72f97ef2ec2a1acd4dc803c9b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 181,
+                "load_duration_ns": 139331268
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['entered_before_period_ended', 'present_at_period_end']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2061.98,
+                "prompt_sha256": "0e332e738e73b7b9c9a94eba630cf2433f5fbe093d2a4d4f6f586cb2398ca68a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 569,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 132146737
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "64b90a6257f4236c5f39574e31de1590419306dc266b571622d7915b39f46baa"
+        },
+        {
+          "name": "event",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1383.37,
+                "prompt_sha256": "2d62726b5a38c5232a8514dbc8535c93bd3e99865f06087b2e940d3ba52db7f6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 334,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 122,
+                "load_duration_ns": 127502878
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "23c8dd1802f3d236cdb0a71d622ab43632801cb3f2c496b96d1d4fb39798026a"
+        }
+      ]
+    }
+  ],
+  "attempt_count": 13,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5532,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2279,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 26334.54,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover unique recorded artifacts in these checkpoints. Reused drafts retain their original usage without double counting. Network failures may lack telemetry."
+}

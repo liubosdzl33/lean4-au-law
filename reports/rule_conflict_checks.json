@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "cf2c3fdba3492cd29153d5fc358aded196ceb7e5674fd3aec421248b61c8e991",
+  "scenarios_sha256": "bf10dd1194191e65915618ee3b972c851d5544c8e44e7647a21e5cca2cb5033a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -3331,6 +3331,325 @@
           "source_key": "migration-act-1958",
           "provision": "72",
           "sha256": "e6f36432272cf3a8814af3c6ed46424edbeffd4a799444710af1031faace0125"
+        }
+      ]
+    },
+    {
+      "id": "indemnity-void-without-contravention",
+      "interpretation": "Section 199C(2) voidness requires a contravention of section 199A or 199B.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_contravening_indemnity_void",
+          "source_key": "corporations-act-2001",
+          "provision": "199C",
+          "sha256": "675cd2a928b7492e56d0b3a3acac19bb280e03a8b2689210f4e52a4c17fd1484"
+        }
+      ]
+    },
+    {
+      "id": "later-plan-court-only",
+      "interpretation": "A court-only variation restriction excludes the later-plan default for the affected provision.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_later_plan_default",
+          "source_key": "family-law-act-1975",
+          "provision": "64D",
+          "sha256": "f3424b709a642dbfd1258bcd461e32064babbcd7bcd6e9d7cde49a8b13addf98"
+        }
+      ]
+    },
+    {
+      "id": "parenting-maintenance-division",
+      "interpretation": "The Division excludes the child-maintenance portion of a parenting order.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_division_applies",
+          "source_key": "family-law-act-1975",
+          "provision": "65B",
+          "sha256": "936eb0b3cd87ca0d330ec761168996c0164a296f56e048ce7f1b4b9ee55af78a"
+        }
+      ]
+    },
+    {
+      "id": "parenting-order-subject-to-division",
+      "interpretation": "The section 65D power is subject to section 65DAB and the Division.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_make_parenting_order",
+          "source_key": "family-law-act-1975",
+          "provision": "65D",
+          "sha256": "6fcc2b0d70a75bae0ef9aa1fa654917caecd0ef38e57938a4e7274ba29237bbe"
+        }
+      ]
+    },
+    {
+      "id": "birth-visa-routes",
+      "interpretation": "The single-visa and each-parent screens can overlap on supplied facts. Resolve the actual visas and section 83 inclusion.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 6,
+      "barred": 8,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "bornInAustralia": true,
+          "eachParentNonSpecialVisa": true,
+          "nonCitizenAtBirth": true,
+          "oneParentNonSpecialVisa": true,
+          "otherIncludedInVisa": false,
+          "otherNoNonSpecialVisa": true
+        },
+        {
+          "bornInAustralia": true,
+          "eachParentNonSpecialVisa": true,
+          "nonCitizenAtBirth": true,
+          "oneParentNonSpecialVisa": true,
+          "otherIncludedInVisa": true,
+          "otherNoNonSpecialVisa": false
+        },
+        {
+          "bornInAustralia": true,
+          "eachParentNonSpecialVisa": true,
+          "nonCitizenAtBirth": true,
+          "oneParentNonSpecialVisa": true,
+          "otherIncludedInVisa": true,
+          "otherNoNonSpecialVisa": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_birth_each_visa",
+          "source_key": "migration-act-1958",
+          "provision": "78",
+          "sha256": "4715ab9a1ac6f4cf85b714f6151ae0c21ca984b92239bde3acefff0b2024ced9"
+        },
+        {
+          "id": "migration_birth_single_visa",
+          "source_key": "migration-act-1958",
+          "provision": "78",
+          "sha256": "24a5655241707f46f6aa10814b20aa20d1e73820f24700e0d3df410185bebfe9"
+        }
+      ]
+    },
+    {
+      "id": "reentry-without-effect",
+      "interpretation": "A visa cannot support re-entry under section 79 when it is not in effect on re-entry.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_reentry_gate",
+          "source_key": "migration-act-1958",
+          "provision": "79",
+          "sha256": "1e796e8cb08f1e436994bfca37a80f24b1ee9fd6162920a58c1905fb446d17ce"
+        }
+      ]
+    },
+    {
+      "id": "substantive-maritime-exception",
+      "interpretation": "The section 82(2AA) exception blocks cessation under subsection (2).",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 9,
+      "barred": 56,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_maritime_exception",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "a9fb19f0a75c97371c63292162a1dc5d44ec5246113374e386be74d7fef972c2"
+        },
+        {
+          "id": "migration_substantive_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "12c9c2696cc80c1b7e8093e280c6cc2aaaf956367aab0e2094c36787b39c9778"
+        }
+      ]
+    },
+    {
+      "id": "bridging-special-purpose-exclusion",
+      "interpretation": "A special purpose visa does not trigger subsection 82(3).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "6077ce3471272f8e07097cf372ef0fb99918b9afd8e7dadb23b91e656aa25e70"
+        }
+      ]
+    },
+    {
+      "id": "bridging-maritime-exclusion",
+      "interpretation": "A maritime crew visa does not trigger subsection 82(3).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "6077ce3471272f8e07097cf372ef0fb99918b9afd8e7dadb23b91e656aa25e70"
+        }
+      ]
+    },
+    {
+      "id": "travel-end-preserved",
+      "interpretation": "Both timely entry and presence at the end prevent cessation under subsection 82(5) alone.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_travel_end_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "dbb29a108fc945a28bf9130440b64d4b60004156751a97bc5f0b7fb4b211e000"
+        }
+      ]
+    },
+    {
+      "id": "departure-after-preserved-end",
+      "interpretation": "A visa preserved at the period end under subsection (5) can cease on later departure under subsection (6).",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "enteredInTime": true,
+          "leavesAfterPeriod": true,
+          "presentAtEnd": true,
+          "travelAndEnterTimeLimited": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_depart_after_period",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "074bc610d436f4995065ce80c60b27f5d91ecdead2e9d67b65d7b810aafd2ad7"
+        }
+      ]
+    },
+    {
+      "id": "event-visa-before-event",
+      "interpretation": "The event-based bridging rule requires the specified event to happen.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_event_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "0faa2d4106fd7af98c2681fe556277c950e8e36138e0598c87c1211034335e57"
+        }
+      ]
+    },
+    {
+      "id": "other-cessation-independent",
+      "interpretation": "Other cessation provisions remain operative. This overlap is a logical possibility, not a finding about a particular visa.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 16,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "enteredInTime": false,
+          "otherProvisionCeasesVisa": true,
+          "periodEndReached": true,
+          "presentAtEnd": false,
+          "travelAndEnterTimeLimited": true
+        },
+        {
+          "enteredInTime": false,
+          "otherProvisionCeasesVisa": true,
+          "periodEndReached": true,
+          "presentAtEnd": true,
+          "travelAndEnterTimeLimited": true
+        },
+        {
+          "enteredInTime": true,
+          "otherProvisionCeasesVisa": true,
+          "periodEndReached": true,
+          "presentAtEnd": false,
+          "travelAndEnterTimeLimited": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_other_cessation_preserved",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "55af487f762f92ebcafa5c93419a41cf546b3a40f4321b1ce08dbcfe5b5492c8"
+        },
+        {
+          "id": "migration_travel_end_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "82",
+          "sha256": "dbb29a108fc945a28bf9130440b64d4b60004156751a97bc5f0b7fb4b211e000"
         }
       ]
     }

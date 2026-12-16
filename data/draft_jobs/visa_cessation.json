@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "name": "void",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+      "focus": "2",
+      "task": "When is an indemnity instrument void? Name the rule void."
+    },
+    {
+      "name": "later",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+      "focus": "1",
+      "task": "When does a later parenting plan govern? Name the rule later."
+    },
+    {
+      "name": "applicant",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+      "focus": "",
+      "task": "Who may apply for a parenting order? Name the rule applicant."
+    },
+    {
+      "name": "birth",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+      "focus": "1",
+      "task": "When is a child born in Australia deemed granted a visa? Name the rule birth."
+    },
+    {
+      "name": "reentry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:34475efb49be1c110ed4ddd0156c9a720b39fa260d56a45315dda46f14a3dc29",
+      "focus": "",
+      "task": "When may a visa holder re-enter because of the visa? Name the rule reentry."
+    },
+    {
+      "name": "vessel",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:822d4adc65e33f531aa2774b34263dd6824765aed201ba56b9f4895f09aa9741",
+      "focus": "",
+      "task": "When is a person taken not to leave Australia? Name the rule vessel."
+    },
+    {
+      "name": "maritime",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "focus": "2AA",
+      "task": "When does the maritime exception apply? Name the rule maritime."
+    },
+    {
+      "name": "bridge",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "focus": "3",
+      "task": "When does a bridging visa cease? Name the rule bridge."
+    },
+    {
+      "name": "expiry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "focus": "5",
+      "task": "When does a travel visa cease at period end? Name the rule expiry."
+    },
+    {
+      "name": "event",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "focus": "7A",
+      "task": "When does a bridging visa cease on an event? Name the rule event."
+    }
+  ]
+}

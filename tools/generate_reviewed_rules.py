@@ -1731,7 +1731,7 @@ def main() -> int:
             } and provision.get("locator") != rule["locator"] and not (
                 rule["locator"].startswith(provision.get("locator", "") + " / subsection ")
                 and re.fullmatch(
-                    r"\([0-9]+[A-Za-z]?\)",
+                    r"\([0-9]+[A-Za-z]*\)",
                     rule["locator"].removeprefix(provision.get("locator", "") + " / subsection "),
                 )
             ):

@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "199C",
+  "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+  "provision_sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "199C": {
+      "start": 0,
+      "end": 367,
+      "sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098"
+    },
+    "199C(1)": {
+      "start": 104,
+      "end": 191,
+      "sha256": "6f3bb7780c70b07098e9b97d4672dd9cb5bbe410969f82020504348a9a3b66c4"
+    },
+    "199C(2)": {
+      "start": 191,
+      "end": 367,
+      "sha256": "8686df309e85ea8d4992d692813fd13b2a6f1dd3a8bf69c689e26294a25e3de0"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_no_unlawful_authority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherwiseUnlawful"
+      ],
+      "formula": {
+        "var": "otherwiseUnlawful"
+      },
+      "review_note": "Sections 199A and 199B do not authorise an otherwise unlawful act.",
+      "passage_ids": [
+        "199C(1)"
+      ]
+    },
+    {
+      "id": "corp_contravening_indemnity_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "purportsToIndemnifyInsureOrExempt",
+        "contravenes199AOr199B"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportsToIndemnifyInsureOrExempt"
+          },
+          {
+            "var": "contravenes199AOr199B"
+          }
+        ]
+      },
+      "review_note": "An instrument is void to the extent it purports to indemnify, insure or exempt contrary to section 199A or 199B.",
+      "passage_ids": [
+        "199C(2)"
+      ]
+    }
+  ]
+}

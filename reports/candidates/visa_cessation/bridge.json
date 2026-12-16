@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:55:45.955481+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "82",
+  "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect",
+  "extractor_version": 5,
+  "provision_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+  "focus": "3",
+  "focus_span": {
+    "start": 951,
+    "end": 1135,
+    "sha256": "a31a6427c8616afbb28882b2b151362057fb6d05bb017e1a48710ea298a9d4b7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a bridging visa cease? Name the rule bridge.",
+  "usage": {
+    "elapsed_ms": 1501.68,
+    "prompt_sha256": "79592b42293b1fee7f2eb57e206545ebbb07c82f6ff0b4533b6e8917df0fb4bd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 332,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 131660431
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1501.68,
+        "prompt_sha256": "79592b42293b1fee7f2eb57e206545ebbb07c82f6ff0b4533b6e8917df0fb4bd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 332,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 131660431
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bridge",
+    "meaning": "true means the bridging visa ceases to be in effect",
+    "inputs": [
+      "another_visa_comes_into_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "another_visa_comes_into_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the type of visa that comes into effect",
+      "does not model the status of the non-citizen",
+      "does not model the specific conditions under which the visa ceases"
+    ]
+  },
+  "formula": {
+    "var": "another_visa_comes_into_effect"
+  },
+  "evidence_span": {
+    "start": 951,
+    "end": 1134,
+    "sha256": "95778d14bfa9bcdd9f9c1aa80de651b5f8262293dab2403edb5d544b42fcd33d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

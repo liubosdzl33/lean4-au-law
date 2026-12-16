@@ -1,0 +1,311 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/visa_cessation/void.json",
+      "reviewed_rule": "corp_contravening_indemnity_void",
+      "variables": [
+        "a",
+        "b"
+      ],
+      "candidate_bindings": {
+        "contravenes_199a": {
+          "var": "a"
+        },
+        "contravenes_199b": {
+          "var": "b"
+        }
+      },
+      "reviewed_bindings": {
+        "purportsToIndemnifyInsureOrExempt": true,
+        "contravenes199AOr199B": {
+          "or": [
+            {
+              "var": "a"
+            },
+            {
+              "var": "b"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume an instrument purporting to indemnify, insure or exempt. Either contravention suffices to the relevant extent."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/later.json",
+      "reviewed_rule": "family_later_plan_default",
+      "variables": [
+        "notice",
+        "later",
+        "written",
+        "courtOnly"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "plan_entered_subsequently": {
+          "var": "later"
+        },
+        "written_agreement": {
+          "var": "written"
+        }
+      },
+      "reviewed_bindings": {
+        "parentingOrder": true,
+        "laterPlanByParents": {
+          "var": "later"
+        },
+        "otherApplicablePersonsAgreedInWriting": {
+          "var": "written"
+        },
+        "courtOnlyVariation": {
+          "var": "courtOnly"
+        }
+      },
+      "assumptions": "Assume a qualifying parenting plan by the parents. Notice is not a subsection 64D(1) requirement; a court-only restriction controls."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/applicant.json",
+      "reviewed_rule": "family_parenting_applicant",
+      "variables": [
+        "parent",
+        "child",
+        "grandparent",
+        "other"
+      ],
+      "candidate_bindings": {
+        "applicant_is_parent": {
+          "var": "parent"
+        },
+        "applicant_is_child": {
+          "var": "child"
+        },
+        "applicant_is_grandparent": {
+          "var": "grandparent"
+        },
+        "applicant_is_other_person_concerned_with_care": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "parent": {
+          "var": "parent"
+        },
+        "child": {
+          "var": "child"
+        },
+        "grandparent": {
+          "var": "grandparent"
+        },
+        "otherConcernedPerson": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Other concerned person includes concern with care, welfare or development. The listed applicants are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/reentry.json",
+      "reviewed_rule": "migration_reentry_gate",
+      "variables": [
+        "permits",
+        "effective"
+      ],
+      "candidate_bindings": {
+        "visa_permits_reentry": {
+          "var": "permits"
+        },
+        "visa_in_effect_on_reentry": {
+          "var": "effective"
+        }
+      },
+      "reviewed_bindings": {
+        "holderLeftAustralia": true,
+        "visaPermitsReentry": {
+          "var": "permits"
+        },
+        "visaInEffectOnReentry": {
+          "var": "effective"
+        }
+      },
+      "assumptions": "Assume the holder has left Australia. This is a necessary-condition screen only."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/vessel.json",
+      "reviewed_rule": "migration_not_leave",
+      "variables": [
+        "vessel",
+        "foreign",
+        "remained",
+        "period"
+      ],
+      "candidate_bindings": {
+        "on_vessel": {
+          "var": "vessel"
+        },
+        "not_to_foreign_country": {
+          "not": {
+            "var": "foreign"
+          }
+        },
+        "remains_passenger_or_crew": {
+          "var": "remained"
+        },
+        "within_prescribed_period": {
+          "var": "period"
+        }
+      },
+      "reviewed_bindings": {
+        "outsideZoneOnVessel": {
+          "var": "vessel"
+        },
+        "visitedForeignCountryOtherThanTransit": {
+          "var": "foreign"
+        },
+        "remainedPassengerOrCrew": {
+          "var": "remained"
+        },
+        "withinPrescribedPeriod": {
+          "var": "period"
+        }
+      },
+      "assumptions": "Interpret no foreign country as no visit except for transit. Other facts are supplied."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/maritime.json",
+      "reviewed_rule": "migration_maritime_exception",
+      "variables": [
+        "heldMaritime",
+        "incomingSpecified",
+        "heldSpecified",
+        "incomingMaritime",
+        "maritimeSpecified"
+      ],
+      "candidate_bindings": {
+        "visa_substantive_class_specified": {
+          "var": "incomingSpecified"
+        },
+        "visa_maritime_crew_in_effect": {
+          "var": "heldMaritime"
+        },
+        "visa_substantive_in_effect": {
+          "var": "heldSpecified"
+        },
+        "visa_maritime_crew_specified": {
+          "and": [
+            {
+              "var": "incomingMaritime"
+            },
+            {
+              "var": "maritimeSpecified"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "heldMaritime": {
+          "var": "heldMaritime"
+        },
+        "incomingSpecifiedSubstantive": {
+          "var": "incomingSpecified"
+        },
+        "heldSpecifiedSubstantive": {
+          "var": "heldSpecified"
+        },
+        "incomingMaritime": {
+          "var": "incomingMaritime"
+        }
+      },
+      "assumptions": "Treat the draft’s substantive-in-effect input as the held specified substantive visa. Its maritime-specified input is interpreted as an additional class requirement; the statute specifies substantive classes."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/bridge.json",
+      "reviewed_rule": "migration_bridge_ceases",
+      "variables": [
+        "incoming",
+        "special",
+        "maritime"
+      ],
+      "candidate_bindings": {
+        "another_visa_comes_into_effect": {
+          "var": "incoming"
+        }
+      },
+      "reviewed_bindings": {
+        "heldBridging": true,
+        "incomingVisa": {
+          "var": "incoming"
+        },
+        "incomingSpecialPurpose": {
+          "var": "special"
+        },
+        "incomingMaritime": {
+          "var": "maritime"
+        }
+      },
+      "assumptions": "Assume a held bridging visa. The draft omits the special-purpose and maritime-crew exceptions."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/expiry.json",
+      "reviewed_rule": "migration_travel_end_ceases",
+      "variables": [
+        "period",
+        "date",
+        "entered",
+        "present"
+      ],
+      "candidate_bindings": {
+        "period_ended": {
+          "var": "period"
+        },
+        "date_reached": {
+          "var": "date"
+        },
+        "entered_before_period_ended": {
+          "var": "entered"
+        },
+        "present_at_period_end": {
+          "var": "present"
+        }
+      },
+      "reviewed_bindings": {
+        "travelAndEnterTimeLimited": true,
+        "periodEndReached": {
+          "or": [
+            {
+              "var": "period"
+            },
+            {
+              "var": "date"
+            }
+          ]
+        },
+        "enteredInTime": {
+          "var": "entered"
+        },
+        "presentAtEnd": {
+          "var": "present"
+        }
+      },
+      "assumptions": "Assume a time-limited travel-and-entry visa. Entry includes entry on the specified date; presence is at the relevant end."
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/event.json",
+      "reviewed_rule": "migration_bridge_event_ceases",
+      "variables": [
+        "event"
+      ],
+      "candidate_bindings": {
+        "event_occurred": {
+          "var": "event"
+        }
+      },
+      "reviewed_bindings": {
+        "bridgingUntilEvent": true,
+        "specifiedEventHappened": {
+          "var": "event"
+        }
+      },
+      "assumptions": "Assume a bridging visa permitting stay until the specified event."
+    }
+  ]
+}

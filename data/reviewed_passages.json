@@ -2644,6 +2644,27 @@
               "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
             }
           }
+        },
+        "199C": {
+          "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+          "text_sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098",
+          "passages": {
+            "199C": {
+              "start": 0,
+              "end": 367,
+              "sha256": "d5fb1fe81d79c6625cd62d3d1e8c18c13a300a668ad641a7c3349a3bce604098"
+            },
+            "199C(1)": {
+              "start": 104,
+              "end": 191,
+              "sha256": "6f3bb7780c70b07098e9b97d4672dd9cb5bbe410969f82020504348a9a3b66c4"
+            },
+            "199C(2)": {
+              "start": 191,
+              "end": 367,
+              "sha256": "8686df309e85ea8d4992d692813fd13b2a6f1dd3a8bf69c689e26294a25e3de0"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -3097,6 +3118,12 @@
         ],
         "corp_insurance_strict_liability": [
           "199B(2)"
+        ],
+        "corp_no_unlawful_authority": [
+          "199C(1)"
+        ],
+        "corp_contravening_indemnity_void": [
+          "199C(2)"
         ]
       }
     },
@@ -3499,6 +3526,156 @@
               "sha256": "be485719eba0d36a3b564fe641770cf6fa6ec4df2d84353c86f945656c303d00"
             }
           }
+        },
+        "78": {
+          "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+          "text_sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0",
+          "passages": {
+            "78": {
+              "start": 0,
+              "end": 975,
+              "sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0"
+            },
+            "78(1)": {
+              "start": 30,
+              "end": 505,
+              "sha256": "3f20d7f24941f900ed20bed6a30f8c9f9dae77f0be75d9b9d456cf6cd9c7586f"
+            },
+            "78(2)": {
+              "start": 505,
+              "end": 855,
+              "sha256": "ac40bac3142bf6f670ff3ad6939277953f32754b442b21e5fc091fc6a103485a"
+            },
+            "78(3)": {
+              "start": 855,
+              "end": 975,
+              "sha256": "dfad7672b0eea3a032b9de050c3f06adc4da459d05c3738fe5bef043644ddc3e"
+            }
+          }
+        },
+        "79": {
+          "provision_key": "v3:34475efb49be1c110ed4ddd0156c9a720b39fa260d56a45315dda46f14a3dc29",
+          "text_sha256": "770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809",
+          "passages": {
+            "79": {
+              "start": 0,
+              "end": 236,
+              "sha256": "770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809"
+            }
+          }
+        },
+        "80": {
+          "provision_key": "v3:822d4adc65e33f531aa2774b34263dd6824765aed201ba56b9f4895f09aa9741",
+          "text_sha256": "19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452",
+          "passages": {
+            "80": {
+              "start": 0,
+              "end": 406,
+              "sha256": "19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452"
+            }
+          }
+        },
+        "81": {
+          "provision_key": "v3:38d4118ff42397e8d40b6e0589bf6e9c97287be7742d742ddc4b1e1b54f79fb6",
+          "text_sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc",
+          "passages": {
+            "81": {
+              "start": 0,
+              "end": 331,
+              "sha256": "e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc"
+            },
+            "81(1)": {
+              "start": 28,
+              "end": 133,
+              "sha256": "fcabb7281b57dce9fd45874d23860f9901135f60d7080d9c902b5227dccade76"
+            },
+            "81(2)": {
+              "start": 133,
+              "end": 230,
+              "sha256": "e60b9a83e6a39d3145cc99fc28175f64d3dbb489287ee10767ce8a947524407d"
+            },
+            "81(3)": {
+              "start": 230,
+              "end": 331,
+              "sha256": "0a9e3d6bb9aff18ffc369fe09a0abc50072d3c9ee6c61a7eabc25f78e3c4f499"
+            }
+          }
+        },
+        "82": {
+          "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+          "text_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+          "passages": {
+            "82": {
+              "start": 0,
+              "end": 2799,
+              "sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273"
+            },
+            "82(1)": {
+              "start": 36,
+              "end": 105,
+              "sha256": "938d1e644bd5b5ecdb8e2f1a3baef8c8dc4e9b1120a43ea8e868fbe2b3f421e9"
+            },
+            "82(2)": {
+              "start": 105,
+              "end": 280,
+              "sha256": "fdb5678864290d3e14fae71ad6f3817ff7b7c55c72e00fceb3ba505768d1502e"
+            },
+            "82(2AA)": {
+              "start": 280,
+              "end": 818,
+              "sha256": "545eddbcc3c14f97eeb21dddc8d97a34048b61b93aa17b4787e901cbc3a07c9f"
+            },
+            "82(2A)": {
+              "start": 818,
+              "end": 951,
+              "sha256": "4f8646deffcb7fa954ecc1251b44abda11c7071d59406c8c34f097341c907420"
+            },
+            "82(3)": {
+              "start": 951,
+              "end": 1135,
+              "sha256": "a31a6427c8616afbb28882b2b151362057fb6d05bb017e1a48710ea298a9d4b7"
+            },
+            "82(4)": {
+              "start": 1135,
+              "end": 1257,
+              "sha256": "6393e053b1b57c4a0ff38aba46fe140a12314945980a730153136dfac7d96b1c"
+            },
+            "82(5)": {
+              "start": 1257,
+              "end": 1631,
+              "sha256": "fd510519a2cb8da8d6142942643d2fee9d1ac2d9c70d0225554584357bce2aec"
+            },
+            "82(6)": {
+              "start": 1631,
+              "end": 1855,
+              "sha256": "4812682c2808140d1c9549b623856ae6c36c630c2d8ebf1fbc06e92b9fba0dae"
+            },
+            "82(7)": {
+              "start": 1855,
+              "end": 2064,
+              "sha256": "e7e95ab4efe5b73a4c28493a6764b0b79f812afe17b32dccde8c4eb80d7cef39"
+            },
+            "82(7A)": {
+              "start": 2064,
+              "end": 2255,
+              "sha256": "540afa1d5326fbaec7ab3c15eeeeb522136dfac9c4542aeb1248f2f1a2d2b91e"
+            },
+            "82(8)": {
+              "start": 2255,
+              "end": 2413,
+              "sha256": "ae0dcc10fd5263ba22c92b26eb2db507987cafde7025052f85e0a7b70a91cecf"
+            },
+            "82(9)": {
+              "start": 2413,
+              "end": 2571,
+              "sha256": "96c7456ca78a21fd50646e05c999c46881813b2d35de9fd69212b2c721de0a8d"
+            },
+            "82(10)": {
+              "start": 2571,
+              "end": 2799,
+              "sha256": "1fb1d0d0bdbbe075da381ce0b2d920bc861364fd0ad0fb17a7e86adc47ad0507"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -3650,6 +3827,69 @@
         ],
         "migration_statement_deadline": [
           "72(6)"
+        ],
+        "migration_birth_single_visa": [
+          "78(1)"
+        ],
+        "migration_birth_each_visa": [
+          "78(2)"
+        ],
+        "migration_birth_excluded_subdivisions": [
+          "78(3)"
+        ],
+        "migration_reentry_gate": [
+          "79"
+        ],
+        "migration_not_leave": [
+          "80"
+        ],
+        "migration_travel_outside_period": [
+          "81(1)"
+        ],
+        "migration_entry_outside_period": [
+          "81(2)"
+        ],
+        "migration_remain_outside_period": [
+          "81(3)"
+        ],
+        "migration_cancel_ceases": [
+          "82(1)"
+        ],
+        "migration_substantive_ceases": [
+          "82(2)"
+        ],
+        "migration_maritime_exception": [
+          "82(2AA)"
+        ],
+        "migration_temporary_enforcement": [
+          "82(2A)"
+        ],
+        "migration_bridge_ceases": [
+          "82(3)"
+        ],
+        "migration_deportation_ceases": [
+          "82(4)"
+        ],
+        "migration_travel_end_ceases": [
+          "82(5)"
+        ],
+        "migration_depart_after_period": [
+          "82(6)"
+        ],
+        "migration_remain_end_ceases": [
+          "82(7)"
+        ],
+        "migration_bridge_event_ceases": [
+          "82(7A)"
+        ],
+        "migration_remain_departure": [
+          "82(8)"
+        ],
+        "migration_other_cessation_preserved": [
+          "82(9)"
+        ],
+        "migration_extended_date": [
+          "82(10)"
         ]
       }
     },
@@ -15390,6 +15630,97 @@
               "sha256": "0bd499f6b2d55d2c58c04a29a2e87587c395b423ca57386850ab8e8cb6d91903"
             }
           }
+        },
+        "64C": {
+          "provision_key": "v3:8d5ade78fa6585a79a6f8fe2ab779213e9b315f81440886e384a328ea6b622fe",
+          "text_sha256": "84e3f6854c1f80fbfdeec3be28faa67e75c70208dfcb99f3cdafe2cbabca10c4",
+          "passages": {
+            "64C": {
+              "start": 0,
+              "end": 180,
+              "sha256": "84e3f6854c1f80fbfdeec3be28faa67e75c70208dfcb99f3cdafe2cbabca10c4"
+            }
+          }
+        },
+        "64D": {
+          "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+          "text_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+          "passages": {
+            "64D": {
+              "start": 0,
+              "end": 1105,
+              "sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab"
+            },
+            "64D(1)": {
+              "start": 54,
+              "end": 378,
+              "sha256": "96e2a8b37d9a9323f9dd3e0e0dfb481ede8ce766b80139de9172d40d57505c74"
+            },
+            "64D(2)": {
+              "start": 378,
+              "end": 628,
+              "sha256": "ef0fc5b46081eceddf45ed6210b8ebf15c196662e642c0cf91df21f5cb7adb1d"
+            },
+            "64D(3)": {
+              "start": 628,
+              "end": 1105,
+              "sha256": "f682a74366770113402c8006adf85e5e035d4a4e68a3460d6e0ed72318366c91"
+            }
+          }
+        },
+        "65AA": {
+          "provision_key": "v3:eb23f61fcf480b266ce69d97cc52608940fb28bd7b2841d1fb440b6c2669a687",
+          "text_sha256": "43e73c528a43f5c6ddcb1cae9e36858d577992496e1fe38b32965449db3efd4f",
+          "passages": {
+            "65AA": {
+              "start": 0,
+              "end": 271,
+              "sha256": "43e73c528a43f5c6ddcb1cae9e36858d577992496e1fe38b32965449db3efd4f"
+            }
+          }
+        },
+        "65B": {
+          "provision_key": "v3:5d8586ecb2044b7570f9ceedad8ee6ca357875ca29672077d5b525a7458d0143",
+          "text_sha256": "9398980af5163d53064edc24aa55ee81ac3ee8fc12249c4c7871942e8cc73cab",
+          "passages": {
+            "65B": {
+              "start": 0,
+              "end": 220,
+              "sha256": "9398980af5163d53064edc24aa55ee81ac3ee8fc12249c4c7871942e8cc73cab"
+            }
+          }
+        },
+        "65C": {
+          "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+          "text_sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6",
+          "passages": {
+            "65C": {
+              "start": 0,
+              "end": 286,
+              "sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6"
+            }
+          }
+        },
+        "65D": {
+          "provision_key": "v3:6beb741116136992aa794f1893ca2142f7ea48d3e353f34976e84949f568927b",
+          "text_sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0",
+          "passages": {
+            "65D": {
+              "start": 0,
+              "end": 1488,
+              "sha256": "c1ca7f4bfc015aa820e91d7c21daadcaf4399b52ae72d589b1949b99418d07e0"
+            },
+            "65D(1)": {
+              "start": 42,
+              "end": 345,
+              "sha256": "c1c4852d26ca3f195f69280a76b639da93a863efe0f664c436ce8673d498a0e7"
+            },
+            "65D(2)": {
+              "start": 345,
+              "end": 1488,
+              "sha256": "e00090dde99fd9075ea85c334e29581b841a5877a4578300a5f4411f8ad72d78"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -15558,6 +15889,33 @@
         ],
         "family_order_in_favour": [
           "64B(6)"
+        ],
+        "family_order_beneficiary": [
+          "64C"
+        ],
+        "family_later_plan_default": [
+          "64D(1)"
+        ],
+        "family_court_only_variation": [
+          "64D(2)"
+        ],
+        "family_exceptional_protection": [
+          "64D(3)"
+        ],
+        "family_best_interests_paramount": [
+          "65AA"
+        ],
+        "family_division_applies": [
+          "65B"
+        ],
+        "family_parenting_applicant": [
+          "65C"
+        ],
+        "family_make_parenting_order": [
+          "65D(1)"
+        ],
+        "family_change_parenting_order": [
+          "65D(2)"
         ]
       }
     }

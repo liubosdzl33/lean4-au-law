@@ -90,7 +90,7 @@ def main() -> int:
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", job["name"])
                 or not re.fullmatch(r"v3:[0-9a-f]{64}", job["provision_key"])
                 or job["source_key"] not in sources or not isinstance(job["focus"], str)
-                or not re.fullmatch(r"(?:[0-9]+[A-Z]?(?:\([a-z]\))?|def:[^\r\n]{1,120})?", job["focus"]) or not isinstance(job["task"], str)
+                or not re.fullmatch(r"(?:[0-9]+[A-Z]*(?:\([a-z]\))?|def:[^\r\n]{1,120})?", job["focus"]) or not isinstance(job["task"], str)
                 or not job["task"].strip()):
             parser.error("invalid job fields")
         if job["name"] in names:

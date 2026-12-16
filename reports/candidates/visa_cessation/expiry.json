@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:56:10.327649+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "82",
+  "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect",
+  "extractor_version": 5,
+  "provision_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+  "focus": "5",
+  "focus_span": {
+    "start": 1257,
+    "end": 1631,
+    "sha256": "fd510519a2cb8da8d6142942643d2fee9d1ac2d9c70d0225554584357bce2aec"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a travel visa cease at period end? Name the rule expiry.",
+  "usage": {
+    "elapsed_ms": 2061.98,
+    "prompt_sha256": "0e332e738e73b7b9c9a94eba630cf2433f5fbe093d2a4d4f6f586cb2398ca68a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 569,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 132146737
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1944.08,
+        "prompt_sha256": "446b63698bb88fcfea264a2ca16a3c4bb5da9fe72f97ef2ec2a1acd4dc803c9b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 139331268
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['entered_before_period_ended', 'present_at_period_end']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2061.98,
+        "prompt_sha256": "0e332e738e73b7b9c9a94eba630cf2433f5fbe093d2a4d4f6f586cb2398ca68a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 569,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 132146737
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "visa_expiry_rule",
+    "meaning": "true means the visa ceases to be in effect at the end of the period or on the date",
+    "inputs": [
+      "period_ended",
+      "date_reached",
+      "entered_before_period_ended",
+      "present_at_period_end"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "period_ended",
+          "value": true
+        },
+        {
+          "input": "date_reached",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "entered_before_period_ended",
+          "value": true
+        },
+        {
+          "input": "present_at_period_end",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "whether the visa is also a visa to remain in Australia is not modeled",
+      "the conditions for the visa to remain in effect are not fully modeled",
+      "the legal effect of the visa ceasing to be in effect is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "period_ended"
+          },
+          {
+            "var": "date_reached"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "entered_before_period_ended"
+          },
+          {
+            "var": "present_at_period_end"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1257,
+    "end": 1495,
+    "sha256": "15e26b173610066a2b185b4491f00accd1a2a0e381738e80d33774628c6a5c20"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

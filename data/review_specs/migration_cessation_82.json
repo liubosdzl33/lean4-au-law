@@ -1,0 +1,424 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "82",
+  "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+  "provision_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "82": {
+      "start": 0,
+      "end": 2799,
+      "sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273"
+    },
+    "82(1)": {
+      "start": 36,
+      "end": 105,
+      "sha256": "938d1e644bd5b5ecdb8e2f1a3baef8c8dc4e9b1120a43ea8e868fbe2b3f421e9"
+    },
+    "82(2)": {
+      "start": 105,
+      "end": 280,
+      "sha256": "fdb5678864290d3e14fae71ad6f3817ff7b7c55c72e00fceb3ba505768d1502e"
+    },
+    "82(2AA)": {
+      "start": 280,
+      "end": 818,
+      "sha256": "545eddbcc3c14f97eeb21dddc8d97a34048b61b93aa17b4787e901cbc3a07c9f"
+    },
+    "82(2A)": {
+      "start": 818,
+      "end": 951,
+      "sha256": "4f8646deffcb7fa954ecc1251b44abda11c7071d59406c8c34f097341c907420"
+    },
+    "82(3)": {
+      "start": 951,
+      "end": 1135,
+      "sha256": "a31a6427c8616afbb28882b2b151362057fb6d05bb017e1a48710ea298a9d4b7"
+    },
+    "82(4)": {
+      "start": 1135,
+      "end": 1257,
+      "sha256": "6393e053b1b57c4a0ff38aba46fe140a12314945980a730153136dfac7d96b1c"
+    },
+    "82(5)": {
+      "start": 1257,
+      "end": 1631,
+      "sha256": "fd510519a2cb8da8d6142942643d2fee9d1ac2d9c70d0225554584357bce2aec"
+    },
+    "82(6)": {
+      "start": 1631,
+      "end": 1855,
+      "sha256": "4812682c2808140d1c9549b623856ae6c36c630c2d8ebf1fbc06e92b9fba0dae"
+    },
+    "82(7)": {
+      "start": 1855,
+      "end": 2064,
+      "sha256": "e7e95ab4efe5b73a4c28493a6764b0b79f812afe17b32dccde8c4eb80d7cef39"
+    },
+    "82(7A)": {
+      "start": 2064,
+      "end": 2255,
+      "sha256": "540afa1d5326fbaec7ab3c15eeeeb522136dfac9c4542aeb1248f2f1a2d2b91e"
+    },
+    "82(8)": {
+      "start": 2255,
+      "end": 2413,
+      "sha256": "ae0dcc10fd5263ba22c92b26eb2db507987cafde7025052f85e0a7b70a91cecf"
+    },
+    "82(9)": {
+      "start": 2413,
+      "end": 2571,
+      "sha256": "96c7456ca78a21fd50646e05c999c46881813b2d35de9fd69212b2c721de0a8d"
+    },
+    "82(10)": {
+      "start": 2571,
+      "end": 2799,
+      "sha256": "1fb1d0d0bdbbe075da381ce0b2d920bc861364fd0ad0fb17a7e86adc47ad0507"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cancelled"
+      ],
+      "formula": {
+        "var": "cancelled"
+      },
+      "review_note": "Cancellation ends effect at cancellation.",
+      "passage_ids": [
+        "82(1)"
+      ]
+    },
+    {
+      "id": "migration_substantive_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "heldSubstantive",
+        "incomingSubstantive",
+        "incomingSpecialPurpose",
+        "maritimeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldSubstantive"
+          },
+          {
+            "var": "incomingSubstantive"
+          },
+          {
+            "not": {
+              "var": "incomingSpecialPurpose"
+            }
+          },
+          {
+            "not": {
+              "var": "maritimeException"
+            }
+          }
+        ]
+      },
+      "review_note": "A substantive visa ceases on the incoming substantive visa, subject to subsection (2AA).",
+      "passage_ids": [
+        "82(2)"
+      ]
+    },
+    {
+      "id": "migration_maritime_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AA",
+      "boolean_inputs": [
+        "heldMaritime",
+        "incomingSpecifiedSubstantive",
+        "heldSpecifiedSubstantive",
+        "incomingMaritime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "heldMaritime"
+              },
+              {
+                "var": "incomingSpecifiedSubstantive"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "heldSpecifiedSubstantive"
+              },
+              {
+                "var": "incomingMaritime"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified maritime and substantive visa combinations are protected from subsection (2).",
+      "passage_ids": [
+        "82(2AA)"
+      ]
+    },
+    {
+      "id": "migration_temporary_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "heldTemporary",
+        "incomingEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldTemporary"
+          },
+          {
+            "var": "incomingEnforcement"
+          }
+        ]
+      },
+      "review_note": "A temporary visa ceases when an enforcement visa comes into effect.",
+      "passage_ids": [
+        "82(2A)"
+      ]
+    },
+    {
+      "id": "migration_bridge_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "heldBridging",
+        "incomingVisa",
+        "incomingSpecialPurpose",
+        "incomingMaritime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldBridging"
+          },
+          {
+            "var": "incomingVisa"
+          },
+          {
+            "not": {
+              "var": "incomingSpecialPurpose"
+            }
+          },
+          {
+            "not": {
+              "var": "incomingMaritime"
+            }
+          }
+        ]
+      },
+      "review_note": "A bridging visa ceases on another visa coming into effect, except special purpose or maritime crew visas.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "migration_deportation_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "leavesAustralia",
+        "becauseSection200Deportation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leavesAustralia"
+          },
+          {
+            "var": "becauseSection200Deportation"
+          }
+        ]
+      },
+      "review_note": "Departure because of a section 200 deportation order ends effect.",
+      "passage_ids": [
+        "82(4)"
+      ]
+    },
+    {
+      "id": "migration_travel_end_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "travelAndEnterTimeLimited",
+        "periodEndReached",
+        "enteredInTime",
+        "presentAtEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "travelAndEnterTimeLimited"
+          },
+          {
+            "var": "periodEndReached"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "enteredInTime"
+                },
+                {
+                  "var": "presentAtEnd"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "At the end of the travel/entry period the visa ceases unless both entry and presence conditions hold.",
+      "passage_ids": [
+        "82(5)"
+      ]
+    },
+    {
+      "id": "migration_depart_after_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "travelAndEnterTimeLimited",
+        "leavesAfterPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "travelAndEnterTimeLimited"
+          },
+          {
+            "var": "leavesAfterPeriod"
+          }
+        ]
+      },
+      "review_note": "Departure after the travel/entry period or date ends effect.",
+      "passage_ids": [
+        "82(6)"
+      ]
+    },
+    {
+      "id": "migration_remain_end_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "remainTimeLimited",
+        "periodEndReached"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remainTimeLimited"
+          },
+          {
+            "var": "periodEndReached"
+          }
+        ]
+      },
+      "review_note": "A time-limited remain visa ceases at the period end or date.",
+      "passage_ids": [
+        "82(7)"
+      ]
+    },
+    {
+      "id": "migration_bridge_event_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7A",
+      "boolean_inputs": [
+        "bridgingUntilEvent",
+        "specifiedEventHappened"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bridgingUntilEvent"
+          },
+          {
+            "var": "specifiedEventHappened"
+          }
+        ]
+      },
+      "review_note": "A bridging visa until a specified event ceases when the event happens.",
+      "passage_ids": [
+        "82(7A)"
+      ]
+    },
+    {
+      "id": "migration_remain_departure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "remainNotReenter",
+        "grantedInAustralia",
+        "leavesAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remainNotReenter"
+          },
+          {
+            "var": "grantedInAustralia"
+          },
+          {
+            "var": "leavesAustralia"
+          }
+        ]
+      },
+      "review_note": "A remain-only visa granted in Australia ceases on departure.",
+      "passage_ids": [
+        "82(8)"
+      ]
+    },
+    {
+      "id": "migration_other_cessation_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "otherProvisionCeasesVisa"
+      ],
+      "formula": {
+        "var": "otherProvisionCeasesVisa"
+      },
+      "review_note": "Section 82 leaves other cessation provisions operating.",
+      "passage_ids": [
+        "82(9)"
+      ]
+    },
+    {
+      "id": "migration_extended_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "specifiedEventDate",
+        "specifiedStatusCeasesDate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedEventDate"
+          },
+          {
+            "var": "specifiedStatusCeasesDate"
+          }
+        ]
+      },
+      "review_note": "For subsections (5)–(7), a particular date includes the specified event or cessation of specified status.",
+      "passage_ids": [
+        "82(10)"
+      ]
+    }
+  ]
+}

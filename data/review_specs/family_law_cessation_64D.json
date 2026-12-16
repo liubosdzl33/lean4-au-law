@@ -1,0 +1,112 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "64D",
+  "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+  "provision_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "64D": {
+      "start": 0,
+      "end": 1105,
+      "sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab"
+    },
+    "64D(1)": {
+      "start": 54,
+      "end": 378,
+      "sha256": "96e2a8b37d9a9323f9dd3e0e0dfb481ede8ce766b80139de9172d40d57505c74"
+    },
+    "64D(2)": {
+      "start": 378,
+      "end": 628,
+      "sha256": "ef0fc5b46081eceddf45ed6210b8ebf15c196662e642c0cf91df21f5cb7adb1d"
+    },
+    "64D(3)": {
+      "start": 628,
+      "end": 1105,
+      "sha256": "f682a74366770113402c8006adf85e5e035d4a4e68a3460d6e0ed72318366c91"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_later_plan_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingOrder",
+        "laterPlanByParents",
+        "otherApplicablePersonsAgreedInWriting",
+        "courtOnlyVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrder"
+          },
+          {
+            "var": "laterPlanByParents"
+          },
+          {
+            "var": "otherApplicablePersonsAgreedInWriting"
+          },
+          {
+            "not": {
+              "var": "courtOnlyVariation"
+            }
+          }
+        ]
+      },
+      "review_note": "A parenting order is subject to a later plan agreed in writing by other applicable persons, subject to subsection (2).",
+      "passage_ids": [
+        "64D(1)"
+      ]
+    },
+    {
+      "id": "family_court_only_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "exceptionalCircumstances",
+        "courtIncludesRestriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalCircumstances"
+          },
+          {
+            "var": "courtIncludesRestriction"
+          }
+        ]
+      },
+      "review_note": "In exceptional circumstances a court may restrict variation to a subsequent court order.",
+      "passage_ids": [
+        "64D(2)"
+      ]
+    },
+    {
+      "id": "family_exceptional_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "needToProtectFromAbuseNeglectOrViolence",
+        "substantialEvidenceLikelyCoercionOrDuress"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "needToProtectFromAbuseNeglectOrViolence"
+          },
+          {
+            "var": "substantialEvidenceLikelyCoercionOrDuress"
+          }
+        ]
+      },
+      "review_note": "The listed circumstances are examples of exceptional circumstances, not an exhaustive definition.",
+      "passage_ids": [
+        "64D(3)"
+      ]
+    }
+  ]
+}

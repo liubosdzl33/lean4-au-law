@@ -91,6 +91,13 @@ class BooleanCandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             focused_span(TEXT, "3")
 
+    def test_multi_letter_subsection_focus(self):
+        text = "(2) Main.\n(2AA) Exception.\n(2A) Next.\n(3) End.\n"
+        start, end = focused_span(text, "2AA")
+        self.assertEqual(text[start:end], "(2AA) Exception.\n")
+        start, end = focused_span(text, "2A")
+        self.assertEqual(text[start:end], "(2A) Next.\n")
+
     def test_example_numbering_does_not_duplicate_subsections(self):
         text = "(1) Rule.\n(2) Exception.\nExamples:\n(1) Illustration.\n"
         start, end = focused_span(text, "1")

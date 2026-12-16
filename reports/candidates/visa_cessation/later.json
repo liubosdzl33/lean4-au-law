@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:54:47.884383+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "64D",
+  "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+  "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64D Parenting orders subject to later parenting plans",
+  "extractor_version": 5,
+  "provision_sha256": "4a05290e2e13eca8d197b0e8d9f1ca47c3c43c1a17e4f2237d46f89ae9815cab",
+  "focus": "1",
+  "focus_span": {
+    "start": 54,
+    "end": 378,
+    "sha256": "96e2a8b37d9a9323f9dd3e0e0dfb481ede8ce766b80139de9172d40d57505c74"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a later parenting plan govern? Name the rule later.",
+  "usage": {
+    "elapsed_ms": 1549.4,
+    "prompt_sha256": "0c68abae07e0b15efed80d18e9796d50d947016f809e8bc0b2d74a552bdbeab8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 128124590
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1549.4,
+        "prompt_sha256": "0c68abae07e0b15efed80d18e9796d50d947016f809e8bc0b2d74a552bdbeab8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 128124590
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "later_parenting_plan_governs",
+    "meaning": "true means the later parenting plan governs the parenting order",
+    "inputs": [
+      "notice_given",
+      "plan_entered_subsequently",
+      "written_agreement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "plan_entered_subsequently",
+          "value": true
+        },
+        {
+          "input": "written_agreement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the application of subsection (2) is not modeled",
+      "the definition of 'parenting order' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "plan_entered_subsequently"
+      },
+      {
+        "var": "written_agreement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 54,
+    "end": 212,
+    "sha256": "9c6cfd594d3fb4dcea3d339d8616e6e5baa0efdef8d0a1628a0f9d377fd26cfc"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

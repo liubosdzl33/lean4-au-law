@@ -1,0 +1,41 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "64C",
+  "provision_key": "v3:8d5ade78fa6585a79a6f8fe2ab779213e9b315f81440886e384a328ea6b622fe",
+  "provision_sha256": "84e3f6854c1f80fbfdeec3be28faa67e75c70208dfcb99f3cdafe2cbabca10c4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "64C": {
+      "start": 0,
+      "end": 180,
+      "sha256": "84e3f6854c1f80fbfdeec3be28faa67e75c70208dfcb99f3cdafe2cbabca10c4"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_order_beneficiary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parent",
+        "otherPerson"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parent"
+          },
+          {
+            "var": "otherPerson"
+          }
+        ]
+      },
+      "review_note": "A parenting order may be made in favour of a parent or another person.",
+      "passage_ids": [
+        "64C"
+      ]
+    }
+  ]
+}

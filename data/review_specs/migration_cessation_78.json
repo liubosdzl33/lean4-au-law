@@ -1,0 +1,114 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "78",
+  "provision_key": "v3:91ec59a3e6119cc8c8b86af0d1d19da206d4cc736766a127624ef9a3e68177e0",
+  "provision_sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 975,
+      "sha256": "28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0"
+    },
+    "78(1)": {
+      "start": 30,
+      "end": 505,
+      "sha256": "3f20d7f24941f900ed20bed6a30f8c9f9dae77f0be75d9b9d456cf6cd9c7586f"
+    },
+    "78(2)": {
+      "start": 505,
+      "end": 855,
+      "sha256": "ac40bac3142bf6f670ff3ad6939277953f32754b442b21e5fc091fc6a103485a"
+    },
+    "78(3)": {
+      "start": 855,
+      "end": 975,
+      "sha256": "dfad7672b0eea3a032b9de050c3f06adc4da459d05c3738fe5bef043644ddc3e"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_birth_single_visa",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bornInAustralia",
+        "nonCitizenAtBirth",
+        "oneParentNonSpecialVisa",
+        "otherIncludedInVisa",
+        "otherNoNonSpecialVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bornInAustralia"
+          },
+          {
+            "var": "nonCitizenAtBirth"
+          },
+          {
+            "var": "oneParentNonSpecialVisa"
+          },
+          {
+            "or": [
+              {
+                "var": "otherIncludedInVisa"
+              },
+              {
+                "var": "otherNoNonSpecialVisa"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The child is taken to have the same kind and class of visa and terms at birth under subsection (1).",
+      "passage_ids": [
+        "78(1)"
+      ]
+    },
+    {
+      "id": "migration_birth_each_visa",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "bornInAustralia",
+        "nonCitizenAtBirth",
+        "eachParentNonSpecialVisa"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bornInAustralia"
+          },
+          {
+            "var": "nonCitizenAtBirth"
+          },
+          {
+            "var": "eachParentNonSpecialVisa"
+          }
+        ]
+      },
+      "review_note": "The child is taken to have each parent’s non-special visa on the same terms at birth.",
+      "passage_ids": [
+        "78(2)"
+      ]
+    },
+    {
+      "id": "migration_birth_excluded_subdivisions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "visaGrantedUnderSection78"
+      ],
+      "formula": {
+        "var": "visaGrantedUnderSection78"
+      },
+      "review_note": "Subdivisions AA, AB, AC except section 68, and AH do not apply to visas granted under section 78.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    }
+  ]
+}

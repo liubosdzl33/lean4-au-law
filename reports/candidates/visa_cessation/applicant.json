@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:54:52.230511+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65C",
+  "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65C Who may apply for a parenting order",
+  "extractor_version": 5,
+  "provision_sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 286,
+    "sha256": "3705c1253a209d1c164f2c7c3accef36cae1fe054fbb7704b3faaf3ce117bee6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who may apply for a parenting order? Name the rule applicant.",
+  "usage": {
+    "elapsed_ms": 2639.72,
+    "prompt_sha256": "28832425b1f825a3866b139f8214cc36fb5fa9599ba306fe22b71c3dcbf44993",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 248,
+    "load_duration_ns": 128329155
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2639.72,
+        "prompt_sha256": "28832425b1f825a3866b139f8214cc36fb5fa9599ba306fe22b71c3dcbf44993",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 248,
+        "load_duration_ns": 128329155
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_apply_for_parenting_order",
+    "meaning": "true means the applicant meets the criteria in the subsection",
+    "inputs": [
+      "applicant_is_parent",
+      "applicant_is_child",
+      "applicant_is_grandparent",
+      "applicant_is_other_person_concerned_with_care"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "applicant_is_parent",
+          "value": true
+        },
+        {
+          "input": "applicant_is_child",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "applicant_is_grandparent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "applicant_is_other_person_concerned_with_care",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'parent' or 'grandparent' in the Act",
+      "does not model the requirement that the applicant must be 'concerned with the care, welfare or development of the child' in subsection (c)",
+      "does not model the legal definitions of 'parenting order' or 'child' in the Act"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "applicant_is_parent"
+          },
+          {
+            "var": "applicant_is_child"
+          }
+        ]
+      },
+      {
+        "var": "applicant_is_grandparent"
+      },
+      {
+        "var": "applicant_is_other_person_concerned_with_care"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 103,
+    "sha256": "265f36e168c24805a98d64205acba002d4c6c24d8dde0fb8c7ac633be691180c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 13,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

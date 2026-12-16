@@ -1,0 +1,609 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/visa_cessation/void.json",
+      "candidate_sha256": "8f0c1c172afc2d3eb4dd8b0cb473383f511b239a41c5b7c28ca5e102a39ed1ac",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:12f35bb89f4204b3cabb63e58960b7d3f61f8c1c9ffc7e40043b9a627f20d885",
+      "reviewed_rule": "corp_contravening_indemnity_void",
+      "reviewed_formula_sha256": "bb918ac1c367bed4b849b5ec1aa3bdb68da3142b01cb0ad19a7e3cac43e3da6b",
+      "assumptions": "Assume an instrument purporting to indemnify, insure or exempt. Either contravention suffices to the relevant extent.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "a": false,
+            "b": true
+          },
+          "candidate_inputs": {
+            "contravenes_199a": false,
+            "contravenes_199b": true
+          },
+          "reviewed_inputs": {
+            "purportsToIndemnifyInsureOrExempt": true,
+            "contravenes199AOr199B": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "a": true,
+            "b": false
+          },
+          "candidate_inputs": {
+            "contravenes_199a": true,
+            "contravenes_199b": false
+          },
+          "reviewed_inputs": {
+            "purportsToIndemnifyInsureOrExempt": true,
+            "contravenes199AOr199B": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/later.json",
+      "candidate_sha256": "7b97599ae42988063a0839c0c090c4d5e2866febe7c402308030bbfa9bfe0447",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:55d5b6ad72b6dac12045463849cea71194b56b6d45271b071be29837e19c8530",
+      "reviewed_rule": "family_later_plan_default",
+      "reviewed_formula_sha256": "72ca68408d04a4ff12dd90fc7a07f1b03e75c5ab2201290a7c3cf529d61c3737",
+      "assumptions": "Assume a qualifying parenting plan by the parents. Notice is not a subsection 64D(1) requirement; a court-only restriction controls.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "later": true,
+            "written": true,
+            "courtOnly": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "plan_entered_subsequently": true,
+            "written_agreement": true
+          },
+          "reviewed_inputs": {
+            "parentingOrder": true,
+            "laterPlanByParents": true,
+            "otherApplicablePersonsAgreedInWriting": true,
+            "courtOnlyVariation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "later": true,
+            "written": true,
+            "courtOnly": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "plan_entered_subsequently": true,
+            "written_agreement": true
+          },
+          "reviewed_inputs": {
+            "parentingOrder": true,
+            "laterPlanByParents": true,
+            "otherApplicablePersonsAgreedInWriting": true,
+            "courtOnlyVariation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/applicant.json",
+      "candidate_sha256": "7d45ecdf2dab019d3968d42fae1fa6d3e99dde88e14cbc33570128670f54f9c2",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:d7d5610adeec1eea51ce2dcebec4ae32e324fe33625b3e8b0d29948831f7aa1e",
+      "reviewed_rule": "family_parenting_applicant",
+      "reviewed_formula_sha256": "e23b02a6334fd48f0e4c079597dbe8448c9c948400e937f77299ffc51f0d486e",
+      "assumptions": "Other concerned person includes concern with care, welfare or development. The listed applicants are alternatives.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "parent": false,
+            "child": true,
+            "grandparent": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "applicant_is_parent": false,
+            "applicant_is_child": true,
+            "applicant_is_grandparent": false,
+            "applicant_is_other_person_concerned_with_care": false
+          },
+          "reviewed_inputs": {
+            "parent": false,
+            "child": true,
+            "grandparent": false,
+            "otherConcernedPerson": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "parent": true,
+            "child": false,
+            "grandparent": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "applicant_is_parent": true,
+            "applicant_is_child": false,
+            "applicant_is_grandparent": false,
+            "applicant_is_other_person_concerned_with_care": false
+          },
+          "reviewed_inputs": {
+            "parent": true,
+            "child": false,
+            "grandparent": false,
+            "otherConcernedPerson": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/reentry.json",
+      "candidate_sha256": "d50511aaad7a9049bd72365050a3622d852cba2253bfe266737af0d0ec2ecc1a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:34475efb49be1c110ed4ddd0156c9a720b39fa260d56a45315dda46f14a3dc29",
+      "reviewed_rule": "migration_reentry_gate",
+      "reviewed_formula_sha256": "967f77d64e549b7ef786f86d89d1ffdcf9dc89c55ad2a7fadf0ac69750e50547",
+      "assumptions": "Assume the holder has left Australia. This is a necessary-condition screen only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/vessel.json",
+      "candidate_sha256": "66001d4f33ee385b24a08f9cd293e75aa600387801ed529459a88807da090fb0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:822d4adc65e33f531aa2774b34263dd6824765aed201ba56b9f4895f09aa9741",
+      "reviewed_rule": "migration_not_leave",
+      "reviewed_formula_sha256": "d591d8295a60231b4005d9eb2e7b8f504e962ab3dad69feb80fb4eb23417df46",
+      "assumptions": "Interpret no foreign country as no visit except for transit. Other facts are supplied.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/maritime.json",
+      "candidate_sha256": "2e4a4870339b678a863ab69c07eb33eab83699f0fa3555415af8a8e13c2eab78",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "reviewed_rule": "migration_maritime_exception",
+      "reviewed_formula_sha256": "de63b7b3b611b2d096979ae660dca6c25a409e00d1469159c142d7a52cd67a8a",
+      "assumptions": "Treat the draft’s substantive-in-effect input as the held specified substantive visa. Its maritime-specified input is interpreted as an additional class requirement; the statute specifies substantive classes.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "heldMaritime": false,
+            "incomingSpecified": false,
+            "heldSpecified": true,
+            "incomingMaritime": true,
+            "maritimeSpecified": false
+          },
+          "candidate_inputs": {
+            "visa_substantive_class_specified": false,
+            "visa_maritime_crew_in_effect": false,
+            "visa_substantive_in_effect": true,
+            "visa_maritime_crew_specified": false
+          },
+          "reviewed_inputs": {
+            "heldMaritime": false,
+            "incomingSpecifiedSubstantive": false,
+            "heldSpecifiedSubstantive": true,
+            "incomingMaritime": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "heldMaritime": false,
+            "incomingSpecified": true,
+            "heldSpecified": true,
+            "incomingMaritime": true,
+            "maritimeSpecified": false
+          },
+          "candidate_inputs": {
+            "visa_substantive_class_specified": true,
+            "visa_maritime_crew_in_effect": false,
+            "visa_substantive_in_effect": true,
+            "visa_maritime_crew_specified": false
+          },
+          "reviewed_inputs": {
+            "heldMaritime": false,
+            "incomingSpecifiedSubstantive": true,
+            "heldSpecifiedSubstantive": true,
+            "incomingMaritime": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "heldMaritime": true,
+            "incomingSpecified": false,
+            "heldSpecified": true,
+            "incomingMaritime": true,
+            "maritimeSpecified": false
+          },
+          "candidate_inputs": {
+            "visa_substantive_class_specified": false,
+            "visa_maritime_crew_in_effect": true,
+            "visa_substantive_in_effect": true,
+            "visa_maritime_crew_specified": false
+          },
+          "reviewed_inputs": {
+            "heldMaritime": true,
+            "incomingSpecifiedSubstantive": false,
+            "heldSpecifiedSubstantive": true,
+            "incomingMaritime": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/bridge.json",
+      "candidate_sha256": "6631e1aa0edcc72c12fd6cd6bce01a35f082472c4f2cf21e02b047f3fe93e155",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "reviewed_rule": "migration_bridge_ceases",
+      "reviewed_formula_sha256": "7450bde475e34e2f7c90f584f629daa1b608660f7495ac180fafcf88a237d527",
+      "assumptions": "Assume a held bridging visa. The draft omits the special-purpose and maritime-crew exceptions.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "incoming": true,
+            "special": false,
+            "maritime": true
+          },
+          "candidate_inputs": {
+            "another_visa_comes_into_effect": true
+          },
+          "reviewed_inputs": {
+            "heldBridging": true,
+            "incomingVisa": true,
+            "incomingSpecialPurpose": false,
+            "incomingMaritime": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incoming": true,
+            "special": true,
+            "maritime": false
+          },
+          "candidate_inputs": {
+            "another_visa_comes_into_effect": true
+          },
+          "reviewed_inputs": {
+            "heldBridging": true,
+            "incomingVisa": true,
+            "incomingSpecialPurpose": true,
+            "incomingMaritime": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "incoming": true,
+            "special": true,
+            "maritime": true
+          },
+          "candidate_inputs": {
+            "another_visa_comes_into_effect": true
+          },
+          "reviewed_inputs": {
+            "heldBridging": true,
+            "incomingVisa": true,
+            "incomingSpecialPurpose": true,
+            "incomingMaritime": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/expiry.json",
+      "candidate_sha256": "64b90a6257f4236c5f39574e31de1590419306dc266b571622d7915b39f46baa",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "reviewed_rule": "migration_travel_end_ceases",
+      "reviewed_formula_sha256": "6f03480d4275c1ef938e3b3e09595279d00a4169697bf2fcfc2b5d046b73609c",
+      "assumptions": "Assume a time-limited travel-and-entry visa. Entry includes entry on the specified date; presence is at the relevant end.",
+      "assignments": 16,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "period": false,
+            "date": false,
+            "entered": true,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": false,
+            "date_reached": false,
+            "entered_before_period_ended": true,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": false,
+            "enteredInTime": true,
+            "presentAtEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "period": false,
+            "date": true,
+            "entered": false,
+            "present": false
+          },
+          "candidate_inputs": {
+            "period_ended": false,
+            "date_reached": true,
+            "entered_before_period_ended": false,
+            "present_at_period_end": false
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": false,
+            "presentAtEnd": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": false,
+            "date": true,
+            "entered": false,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": false,
+            "date_reached": true,
+            "entered_before_period_ended": false,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": false,
+            "presentAtEnd": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": false,
+            "date": true,
+            "entered": true,
+            "present": false
+          },
+          "candidate_inputs": {
+            "period_ended": false,
+            "date_reached": true,
+            "entered_before_period_ended": true,
+            "present_at_period_end": false
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": true,
+            "presentAtEnd": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": false,
+            "date": true,
+            "entered": true,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": false,
+            "date_reached": true,
+            "entered_before_period_ended": true,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": true,
+            "presentAtEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "period": true,
+            "date": false,
+            "entered": false,
+            "present": false
+          },
+          "candidate_inputs": {
+            "period_ended": true,
+            "date_reached": false,
+            "entered_before_period_ended": false,
+            "present_at_period_end": false
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": false,
+            "presentAtEnd": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": true,
+            "date": false,
+            "entered": false,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": true,
+            "date_reached": false,
+            "entered_before_period_ended": false,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": false,
+            "presentAtEnd": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": true,
+            "date": false,
+            "entered": true,
+            "present": false
+          },
+          "candidate_inputs": {
+            "period_ended": true,
+            "date_reached": false,
+            "entered_before_period_ended": true,
+            "present_at_period_end": false
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": true,
+            "presentAtEnd": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "period": true,
+            "date": false,
+            "entered": true,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": true,
+            "date_reached": false,
+            "entered_before_period_ended": true,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": true,
+            "presentAtEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "period": true,
+            "date": true,
+            "entered": true,
+            "present": true
+          },
+          "candidate_inputs": {
+            "period_ended": true,
+            "date_reached": true,
+            "entered_before_period_ended": true,
+            "present_at_period_end": true
+          },
+          "reviewed_inputs": {
+            "travelAndEnterTimeLimited": true,
+            "periodEndReached": true,
+            "enteredInTime": true,
+            "presentAtEnd": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/visa_cessation/event.json",
+      "candidate_sha256": "23c8dd1802f3d236cdb0a71d622ab43632801cb3f2c496b96d1d4fb39798026a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+      "reviewed_rule": "migration_bridge_event_ceases",
+      "reviewed_formula_sha256": "078b68b4d1a4e6d2a57efdef49ddab881a2c326bb023000b905703e3165df33c",
+      "assumptions": "Assume a bridging visa permitting stay until the specified event.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "c481365e538e8c1a6418905f875b29875654034fdb603ff4babfc774eb221b2e"
+}

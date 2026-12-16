@@ -1,0 +1,33 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65AA",
+  "provision_key": "v3:eb23f61fcf480b266ce69d97cc52608940fb28bd7b2841d1fb440b6c2669a687",
+  "provision_sha256": "43e73c528a43f5c6ddcb1cae9e36858d577992496e1fe38b32965449db3efd4f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65AA": {
+      "start": 0,
+      "end": 271,
+      "sha256": "43e73c528a43f5c6ddcb1cae9e36858d577992496e1fe38b32965449db3efd4f"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_best_interests_paramount",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "decidingParticularParentingOrder"
+      ],
+      "formula": {
+        "var": "decidingParticularParentingOrder"
+      },
+      "review_note": "Section 60CA makes the child’s best interests paramount in deciding whether to make the particular order.",
+      "passage_ids": [
+        "65AA"
+      ]
+    }
+  ]
+}

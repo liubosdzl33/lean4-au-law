@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the company, parenting and bridging review
+**Prepared:** 17 December 2026, after the visa cessation and parenting review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Visa cessation and parenting orders
+
+The [new models](../docs/VISA_CESSATION_PARENTING.md) add thirteen checks
+covering maritime exceptions, expiry, departure, later parenting plans and
+indemnity invalidity. A visa preserved at the end of a travel period may
+cease on a later departure. Other cessation provisions remain independent.
+The [draft comparisons](visa_cessation_bindings.json) differ for six of nine
+checked drafts under the supplied bindings. One further draft failed.
+These results identify model boundaries and possible overlaps, not a
+contradiction in the legislation.
 
 ## Company management, parenting plans and bridging applications
 
@@ -143,7 +154,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred and thirteen
+The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred and twenty-six
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

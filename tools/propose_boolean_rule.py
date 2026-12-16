@@ -62,12 +62,12 @@ def hash_text(text: str) -> str:
 def focused_span(text: str, focus: str) -> tuple[int, int]:
     if not focus:
         return 0, len(text)
-    match = re.fullmatch(r"([0-9]+[A-Z]?)(?:\(([a-z])\))?", focus)
+    match = re.fullmatch(r"([0-9]+[A-Z]*)(?:\(([a-z])\))?", focus)
     if not match:
         raise ValueError("focus must be a subsection number, optionally followed by a paragraph")
     # Publisher examples may restart numbering after the operative subsections.
     examples = re.search(r"^Examples?:", text, re.MULTILINE)
-    headings = [m for m in re.finditer(r"^\(([0-9]+[A-Z]?)\) ", text, re.MULTILINE)
+    headings = [m for m in re.finditer(r"^\(([0-9]+[A-Z]*)\) ", text, re.MULTILINE)
                 if examples is None or m.start() < examples.start()]
     matches = [i for i, m in enumerate(headings) if m.group(1) == match[1]]
     if len(matches) != 1:

@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:55:14.729514+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "80",
+  "provision_key": "v3:822d4adc65e33f531aa2774b34263dd6824765aed201ba56b9f4895f09aa9741",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 80 Certain persons taken not to leave Australia",
+  "extractor_version": 5,
+  "provision_sha256": "19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 406,
+    "sha256": "19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a person taken not to leave Australia? Name the rule vessel.",
+  "usage": {
+    "elapsed_ms": 2048.93,
+    "prompt_sha256": "f29610f1a3de761ea5be1ca57d35fc0849800133a3605d2321b399efe5b24ec3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 142356209
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2048.93,
+        "prompt_sha256": "f29610f1a3de761ea5be1ca57d35fc0849800133a3605d2321b399efe5b24ec3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 142356209
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_taken_not_to_leave_australia",
+    "meaning": "true means the person is not considered to have left Australia under the rule vessel condition",
+    "inputs": [
+      "on_vessel",
+      "not_to_foreign_country",
+      "remains_passenger_or_crew",
+      "within_prescribed_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "on_vessel",
+          "value": true
+        },
+        {
+          "input": "not_to_foreign_country",
+          "value": true
+        },
+        {
+          "input": "remains_passenger_or_crew",
+          "value": true
+        },
+        {
+          "input": "within_prescribed_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not account for exceptions not listed in the text",
+      "does not model the definition of 'migration zone' or 'prescribed period'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "on_vessel"
+      },
+      {
+        "var": "not_to_foreign_country"
+      },
+      {
+        "var": "remains_passenger_or_crew"
+      },
+      {
+        "var": "within_prescribed_period"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 151,
+    "sha256": "67633929b071f07ae3d35a6f1a5ee7f64e6172196d8ee44321ad36f7751f574a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

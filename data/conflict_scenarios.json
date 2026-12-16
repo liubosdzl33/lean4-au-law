@@ -5636,6 +5636,480 @@
       },
       "expect": "disjoint",
       "interpretation": "A statement outside the fifteen sitting-day limit is not timely for the relevant House."
+    },
+    {
+      "id": "indemnity-void-without-contravention",
+      "variables": [
+        "contravenes199AOr199B",
+        "purportsToIndemnifyInsureOrExempt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_contravening_indemnity_void",
+          "inputs": {
+            "purportsToIndemnifyInsureOrExempt": {
+              "var": "purportsToIndemnifyInsureOrExempt"
+            },
+            "contravenes199AOr199B": {
+              "var": "contravenes199AOr199B"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contravenes199AOr199B"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 199C(2) voidness requires a contravention of section 199A or 199B."
+    },
+    {
+      "id": "later-plan-court-only",
+      "variables": [
+        "courtOnlyVariation",
+        "laterPlanByParents",
+        "otherApplicablePersonsAgreedInWriting",
+        "parentingOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_later_plan_default",
+          "inputs": {
+            "parentingOrder": {
+              "var": "parentingOrder"
+            },
+            "laterPlanByParents": {
+              "var": "laterPlanByParents"
+            },
+            "otherApplicablePersonsAgreedInWriting": {
+              "var": "otherApplicablePersonsAgreedInWriting"
+            },
+            "courtOnlyVariation": {
+              "var": "courtOnlyVariation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "courtOnlyVariation"
+      },
+      "expect": "disjoint",
+      "interpretation": "A court-only variation restriction excludes the later-plan default for the affected provision."
+    },
+    {
+      "id": "parenting-maintenance-division",
+      "variables": [
+        "childMaintenancePortion",
+        "parentingOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_division_applies",
+          "inputs": {
+            "parentingOrder": {
+              "var": "parentingOrder"
+            },
+            "childMaintenancePortion": {
+              "var": "childMaintenancePortion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "childMaintenancePortion"
+      },
+      "expect": "disjoint",
+      "interpretation": "The Division excludes the child-maintenance portion of a parenting order."
+    },
+    {
+      "id": "parenting-order-subject-to-division",
+      "variables": [
+        "courtThinksProper",
+        "parentingProceedings",
+        "subjectTo65DABAndDivision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_make_parenting_order",
+          "inputs": {
+            "parentingProceedings": {
+              "var": "parentingProceedings"
+            },
+            "subjectTo65DABAndDivision": {
+              "var": "subjectTo65DABAndDivision"
+            },
+            "courtThinksProper": {
+              "var": "courtThinksProper"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subjectTo65DABAndDivision"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 65D power is subject to section 65DAB and the Division."
+    },
+    {
+      "id": "birth-visa-routes",
+      "variables": [
+        "bornInAustralia",
+        "eachParentNonSpecialVisa",
+        "nonCitizenAtBirth",
+        "oneParentNonSpecialVisa",
+        "otherIncludedInVisa",
+        "otherNoNonSpecialVisa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_birth_single_visa",
+          "inputs": {
+            "bornInAustralia": {
+              "var": "bornInAustralia"
+            },
+            "nonCitizenAtBirth": {
+              "var": "nonCitizenAtBirth"
+            },
+            "oneParentNonSpecialVisa": {
+              "var": "oneParentNonSpecialVisa"
+            },
+            "otherIncludedInVisa": {
+              "var": "otherIncludedInVisa"
+            },
+            "otherNoNonSpecialVisa": {
+              "var": "otherNoNonSpecialVisa"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_birth_each_visa",
+          "inputs": {
+            "bornInAustralia": {
+              "var": "bornInAustralia"
+            },
+            "nonCitizenAtBirth": {
+              "var": "nonCitizenAtBirth"
+            },
+            "eachParentNonSpecialVisa": {
+              "var": "eachParentNonSpecialVisa"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The single-visa and each-parent screens can overlap on supplied facts. Resolve the actual visas and section 83 inclusion."
+    },
+    {
+      "id": "reentry-without-effect",
+      "variables": [
+        "holderLeftAustralia",
+        "visaInEffectOnReentry",
+        "visaPermitsReentry"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_reentry_gate",
+          "inputs": {
+            "holderLeftAustralia": {
+              "var": "holderLeftAustralia"
+            },
+            "visaPermitsReentry": {
+              "var": "visaPermitsReentry"
+            },
+            "visaInEffectOnReentry": {
+              "var": "visaInEffectOnReentry"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "visaInEffectOnReentry"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A visa cannot support re-entry under section 79 when it is not in effect on re-entry."
+    },
+    {
+      "id": "substantive-maritime-exception",
+      "variables": [
+        "heldMaritime",
+        "heldSpecifiedSubstantive",
+        "heldSubstantive",
+        "incomingMaritime",
+        "incomingSpecialPurpose",
+        "incomingSpecifiedSubstantive",
+        "incomingSubstantive"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_substantive_ceases",
+          "inputs": {
+            "heldSubstantive": {
+              "var": "heldSubstantive"
+            },
+            "incomingSubstantive": {
+              "var": "incomingSubstantive"
+            },
+            "incomingSpecialPurpose": {
+              "var": "incomingSpecialPurpose"
+            },
+            "maritimeException": {
+              "rule": {
+                "id": "migration_maritime_exception",
+                "inputs": {
+                  "heldMaritime": {
+                    "var": "heldMaritime"
+                  },
+                  "incomingSpecifiedSubstantive": {
+                    "var": "incomingSpecifiedSubstantive"
+                  },
+                  "heldSpecifiedSubstantive": {
+                    "var": "heldSpecifiedSubstantive"
+                  },
+                  "incomingMaritime": {
+                    "var": "incomingMaritime"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_maritime_exception",
+          "inputs": {
+            "heldMaritime": {
+              "var": "heldMaritime"
+            },
+            "incomingSpecifiedSubstantive": {
+              "var": "incomingSpecifiedSubstantive"
+            },
+            "heldSpecifiedSubstantive": {
+              "var": "heldSpecifiedSubstantive"
+            },
+            "incomingMaritime": {
+              "var": "incomingMaritime"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 82(2AA) exception blocks cessation under subsection (2)."
+    },
+    {
+      "id": "bridging-special-purpose-exclusion",
+      "variables": [
+        "heldBridging",
+        "incomingMaritime",
+        "incomingSpecialPurpose",
+        "incomingVisa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_ceases",
+          "inputs": {
+            "heldBridging": {
+              "var": "heldBridging"
+            },
+            "incomingVisa": {
+              "var": "incomingVisa"
+            },
+            "incomingSpecialPurpose": {
+              "var": "incomingSpecialPurpose"
+            },
+            "incomingMaritime": {
+              "var": "incomingMaritime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "incomingSpecialPurpose"
+      },
+      "expect": "disjoint",
+      "interpretation": "A special purpose visa does not trigger subsection 82(3)."
+    },
+    {
+      "id": "bridging-maritime-exclusion",
+      "variables": [
+        "heldBridging",
+        "incomingMaritime",
+        "incomingSpecialPurpose",
+        "incomingVisa"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_ceases",
+          "inputs": {
+            "heldBridging": {
+              "var": "heldBridging"
+            },
+            "incomingVisa": {
+              "var": "incomingVisa"
+            },
+            "incomingSpecialPurpose": {
+              "var": "incomingSpecialPurpose"
+            },
+            "incomingMaritime": {
+              "var": "incomingMaritime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "incomingMaritime"
+      },
+      "expect": "disjoint",
+      "interpretation": "A maritime crew visa does not trigger subsection 82(3)."
+    },
+    {
+      "id": "travel-end-preserved",
+      "variables": [
+        "enteredInTime",
+        "periodEndReached",
+        "presentAtEnd",
+        "travelAndEnterTimeLimited"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_travel_end_ceases",
+          "inputs": {
+            "travelAndEnterTimeLimited": {
+              "var": "travelAndEnterTimeLimited"
+            },
+            "periodEndReached": {
+              "var": "periodEndReached"
+            },
+            "enteredInTime": {
+              "var": "enteredInTime"
+            },
+            "presentAtEnd": {
+              "var": "presentAtEnd"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "enteredInTime"
+          },
+          {
+            "var": "presentAtEnd"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Both timely entry and presence at the end prevent cessation under subsection 82(5) alone."
+    },
+    {
+      "id": "departure-after-preserved-end",
+      "variables": [
+        "enteredInTime",
+        "leavesAfterPeriod",
+        "presentAtEnd",
+        "travelAndEnterTimeLimited"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_depart_after_period",
+          "inputs": {
+            "travelAndEnterTimeLimited": {
+              "var": "travelAndEnterTimeLimited"
+            },
+            "leavesAfterPeriod": {
+              "var": "leavesAfterPeriod"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "enteredInTime"
+          },
+          {
+            "var": "presentAtEnd"
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A visa preserved at the period end under subsection (5) can cease on later departure under subsection (6)."
+    },
+    {
+      "id": "event-visa-before-event",
+      "variables": [
+        "bridgingUntilEvent",
+        "specifiedEventHappened"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_event_ceases",
+          "inputs": {
+            "bridgingUntilEvent": {
+              "var": "bridgingUntilEvent"
+            },
+            "specifiedEventHappened": {
+              "var": "specifiedEventHappened"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "specifiedEventHappened"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The event-based bridging rule requires the specified event to happen."
+    },
+    {
+      "id": "other-cessation-independent",
+      "variables": [
+        "enteredInTime",
+        "otherProvisionCeasesVisa",
+        "periodEndReached",
+        "presentAtEnd",
+        "travelAndEnterTimeLimited"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_other_cessation_preserved",
+          "inputs": {
+            "otherProvisionCeasesVisa": {
+              "var": "otherProvisionCeasesVisa"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_travel_end_ceases",
+          "inputs": {
+            "travelAndEnterTimeLimited": {
+              "var": "travelAndEnterTimeLimited"
+            },
+            "periodEndReached": {
+              "var": "periodEndReached"
+            },
+            "enteredInTime": {
+              "var": "enteredInTime"
+            },
+            "presentAtEnd": {
+              "var": "presentAtEnd"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Other cessation provisions remain operative. This overlap is a logical possibility, not a finding about a particular visa."
     }
   ]
 }

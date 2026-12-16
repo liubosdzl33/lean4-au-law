@@ -1139,6 +1139,423 @@ theorem migration_statement_deadline_depends_on_withinFifteenSittingDays :
 theorem migration_statement_deadline_rejecting_assignment :
     migration_statement_deadline false false = false := rfl
 
+/- Reviewed on 2026-12-17. The child is taken to have the same kind and class of visa and terms at birth under subsection (1).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0. -/
+def migration_birth_single_visa (bornInAustralia nonCitizenAtBirth oneParentNonSpecialVisa otherIncludedInVisa otherNoNonSpecialVisa : Bool) : Bool :=
+  (bornInAustralia && nonCitizenAtBirth && oneParentNonSpecialVisa && (otherIncludedInVisa || otherNoNonSpecialVisa))
+theorem migration_birth_single_visa_satisfying_assignment :
+    migration_birth_single_visa true true true false true = true := rfl
+theorem migration_birth_single_visa_depends_on_bornInAustralia :
+    (migration_birth_single_visa false true true false true = false) ∧
+      migration_birth_single_visa true true true false true = true := by constructor <;> rfl
+theorem migration_birth_single_visa_depends_on_nonCitizenAtBirth :
+    (migration_birth_single_visa true false true false true = false) ∧
+      migration_birth_single_visa true true true false true = true := by constructor <;> rfl
+theorem migration_birth_single_visa_depends_on_oneParentNonSpecialVisa :
+    (migration_birth_single_visa true true false false true = false) ∧
+      migration_birth_single_visa true true true false true = true := by constructor <;> rfl
+theorem migration_birth_single_visa_depends_on_otherIncludedInVisa :
+    (migration_birth_single_visa true true true false false = false) ∧
+      migration_birth_single_visa true true true true false = true := by constructor <;> rfl
+theorem migration_birth_single_visa_depends_on_otherNoNonSpecialVisa :
+    (migration_birth_single_visa true true true false false = false) ∧
+      migration_birth_single_visa true true true false true = true := by constructor <;> rfl
+theorem migration_birth_single_visa_rejecting_assignment :
+    migration_birth_single_visa false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The child is taken to have each parent’s non-special visa on the same terms at birth.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0. -/
+def migration_birth_each_visa (bornInAustralia nonCitizenAtBirth eachParentNonSpecialVisa : Bool) : Bool :=
+  (bornInAustralia && nonCitizenAtBirth && eachParentNonSpecialVisa)
+theorem migration_birth_each_visa_satisfying_assignment :
+    migration_birth_each_visa true true true = true := rfl
+theorem migration_birth_each_visa_depends_on_bornInAustralia :
+    (migration_birth_each_visa false true true = false) ∧
+      migration_birth_each_visa true true true = true := by constructor <;> rfl
+theorem migration_birth_each_visa_depends_on_nonCitizenAtBirth :
+    (migration_birth_each_visa true false true = false) ∧
+      migration_birth_each_visa true true true = true := by constructor <;> rfl
+theorem migration_birth_each_visa_depends_on_eachParentNonSpecialVisa :
+    (migration_birth_each_visa true true false = false) ∧
+      migration_birth_each_visa true true true = true := by constructor <;> rfl
+theorem migration_birth_each_visa_rejecting_assignment :
+    migration_birth_each_visa false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subdivisions AA, AB, AC except section 68, and AH do not apply to visas granted under section 78.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 78 Children born in Australia / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 28bafcff581601084e639d5446b1f8d9164e51de77e1842e9b8fc9ef7e68a3b0. -/
+def migration_birth_excluded_subdivisions (visaGrantedUnderSection78 : Bool) : Bool :=
+  visaGrantedUnderSection78
+theorem migration_birth_excluded_subdivisions_satisfying_assignment :
+    migration_birth_excluded_subdivisions true = true := rfl
+theorem migration_birth_excluded_subdivisions_depends_on_visaGrantedUnderSection78 :
+    (migration_birth_excluded_subdivisions false = false) ∧
+      migration_birth_excluded_subdivisions true = true := by constructor <;> rfl
+theorem migration_birth_excluded_subdivisions_rejecting_assignment :
+    migration_birth_excluded_subdivisions false = false := rfl
+
+/- Reviewed on 2026-12-17. Re-entry because of the visa requires both permission and effect on re-entry. This is a necessary condition only.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 79 Effect on visa of leaving Australia.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 770818bc6a45ef4cf3be2173446d813d13c7061336147078704a5e3a97e3f809. -/
+def migration_reentry_gate (holderLeftAustralia visaPermitsReentry visaInEffectOnReentry : Bool) : Bool :=
+  (holderLeftAustralia && visaPermitsReentry && visaInEffectOnReentry)
+theorem migration_reentry_gate_satisfying_assignment :
+    migration_reentry_gate true true true = true := rfl
+theorem migration_reentry_gate_depends_on_holderLeftAustralia :
+    (migration_reentry_gate false true true = false) ∧
+      migration_reentry_gate true true true = true := by constructor <;> rfl
+theorem migration_reentry_gate_depends_on_visaPermitsReentry :
+    (migration_reentry_gate true false true = false) ∧
+      migration_reentry_gate true true true = true := by constructor <;> rfl
+theorem migration_reentry_gate_depends_on_visaInEffectOnReentry :
+    (migration_reentry_gate true true false = false) ∧
+      migration_reentry_gate true true true = true := by constructor <;> rfl
+theorem migration_reentry_gate_rejecting_assignment :
+    migration_reentry_gate false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying vessel journey is treated as not leaving Australia.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 80 Certain persons taken not to leave Australia.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 19885135c35b4b9a46f1afe8fadf3dd8df9652941e0a3b71e0b33138af70c452. -/
+def migration_not_leave (outsideZoneOnVessel visitedForeignCountryOtherThanTransit remainedPassengerOrCrew withinPrescribedPeriod : Bool) : Bool :=
+  (outsideZoneOnVessel && (!visitedForeignCountryOtherThanTransit) && remainedPassengerOrCrew && withinPrescribedPeriod)
+theorem migration_not_leave_satisfying_assignment :
+    migration_not_leave true false true true = true := rfl
+theorem migration_not_leave_depends_on_outsideZoneOnVessel :
+    (migration_not_leave false false true true = false) ∧
+      migration_not_leave true false true true = true := by constructor <;> rfl
+theorem migration_not_leave_depends_on_visitedForeignCountryOtherThanTransit :
+    (migration_not_leave true false true true = true) ∧
+      migration_not_leave true true true true = false := by constructor <;> rfl
+theorem migration_not_leave_depends_on_remainedPassengerOrCrew :
+    (migration_not_leave true false false true = false) ∧
+      migration_not_leave true false true true = true := by constructor <;> rfl
+theorem migration_not_leave_depends_on_withinPrescribedPeriod :
+    (migration_not_leave true false true false = false) ∧
+      migration_not_leave true false true true = true := by constructor <;> rfl
+theorem migration_not_leave_rejecting_assignment :
+    migration_not_leave false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A travel visa does not authorise travel outside the specified period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc. -/
+def migration_travel_outside_period (visaForTravel outsidePeriod : Bool) : Bool :=
+  (visaForTravel && outsidePeriod)
+theorem migration_travel_outside_period_satisfying_assignment :
+    migration_travel_outside_period true true = true := rfl
+theorem migration_travel_outside_period_depends_on_visaForTravel :
+    (migration_travel_outside_period false true = false) ∧
+      migration_travel_outside_period true true = true := by constructor <;> rfl
+theorem migration_travel_outside_period_depends_on_outsidePeriod :
+    (migration_travel_outside_period true false = false) ∧
+      migration_travel_outside_period true true = true := by constructor <;> rfl
+theorem migration_travel_outside_period_rejecting_assignment :
+    migration_travel_outside_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. An entry visa does not authorise entry outside the specified period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc. -/
+def migration_entry_outside_period (visaForEntry outsidePeriod : Bool) : Bool :=
+  (visaForEntry && outsidePeriod)
+theorem migration_entry_outside_period_satisfying_assignment :
+    migration_entry_outside_period true true = true := rfl
+theorem migration_entry_outside_period_depends_on_visaForEntry :
+    (migration_entry_outside_period false true = false) ∧
+      migration_entry_outside_period true true = true := by constructor <;> rfl
+theorem migration_entry_outside_period_depends_on_outsidePeriod :
+    (migration_entry_outside_period true false = false) ∧
+      migration_entry_outside_period true true = true := by constructor <;> rfl
+theorem migration_entry_outside_period_rejecting_assignment :
+    migration_entry_outside_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. A remain visa does not authorise remaining outside the specified period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 81 Extent of visa authority / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e77b1312d84742b0c65fb9c15358b6ebfef59e355ecbd772f074f13e2cf4dffc. -/
+def migration_remain_outside_period (visaForRemain outsidePeriod : Bool) : Bool :=
+  (visaForRemain && outsidePeriod)
+theorem migration_remain_outside_period_satisfying_assignment :
+    migration_remain_outside_period true true = true := rfl
+theorem migration_remain_outside_period_depends_on_visaForRemain :
+    (migration_remain_outside_period false true = false) ∧
+      migration_remain_outside_period true true = true := by constructor <;> rfl
+theorem migration_remain_outside_period_depends_on_outsidePeriod :
+    (migration_remain_outside_period true false = false) ∧
+      migration_remain_outside_period true true = true := by constructor <;> rfl
+theorem migration_remain_outside_period_rejecting_assignment :
+    migration_remain_outside_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. Cancellation ends effect at cancellation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_cancel_ceases (cancelled : Bool) : Bool :=
+  cancelled
+theorem migration_cancel_ceases_satisfying_assignment :
+    migration_cancel_ceases true = true := rfl
+theorem migration_cancel_ceases_depends_on_cancelled :
+    (migration_cancel_ceases false = false) ∧
+      migration_cancel_ceases true = true := by constructor <;> rfl
+theorem migration_cancel_ceases_rejecting_assignment :
+    migration_cancel_ceases false = false := rfl
+
+/- Reviewed on 2026-12-17. A substantive visa ceases on the incoming substantive visa, subject to subsection (2AA).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_substantive_ceases (heldSubstantive incomingSubstantive incomingSpecialPurpose maritimeException : Bool) : Bool :=
+  (heldSubstantive && incomingSubstantive && (!incomingSpecialPurpose) && (!maritimeException))
+theorem migration_substantive_ceases_satisfying_assignment :
+    migration_substantive_ceases true true false false = true := rfl
+theorem migration_substantive_ceases_depends_on_heldSubstantive :
+    (migration_substantive_ceases false true false false = false) ∧
+      migration_substantive_ceases true true false false = true := by constructor <;> rfl
+theorem migration_substantive_ceases_depends_on_incomingSubstantive :
+    (migration_substantive_ceases true false false false = false) ∧
+      migration_substantive_ceases true true false false = true := by constructor <;> rfl
+theorem migration_substantive_ceases_depends_on_incomingSpecialPurpose :
+    (migration_substantive_ceases true true false false = true) ∧
+      migration_substantive_ceases true true true false = false := by constructor <;> rfl
+theorem migration_substantive_ceases_depends_on_maritimeException :
+    (migration_substantive_ceases true true false false = true) ∧
+      migration_substantive_ceases true true false true = false := by constructor <;> rfl
+theorem migration_substantive_ceases_rejecting_assignment :
+    migration_substantive_ceases false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified maritime and substantive visa combinations are protected from subsection (2).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2AA).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_maritime_exception (heldMaritime incomingSpecifiedSubstantive heldSpecifiedSubstantive incomingMaritime : Bool) : Bool :=
+  ((heldMaritime && incomingSpecifiedSubstantive) || (heldSpecifiedSubstantive && incomingMaritime))
+theorem migration_maritime_exception_satisfying_assignment :
+    migration_maritime_exception false false true true = true := rfl
+theorem migration_maritime_exception_depends_on_heldMaritime :
+    (migration_maritime_exception false true false false = false) ∧
+      migration_maritime_exception true true false false = true := by constructor <;> rfl
+theorem migration_maritime_exception_depends_on_incomingSpecifiedSubstantive :
+    (migration_maritime_exception true false false false = false) ∧
+      migration_maritime_exception true true false false = true := by constructor <;> rfl
+theorem migration_maritime_exception_depends_on_heldSpecifiedSubstantive :
+    (migration_maritime_exception false false false true = false) ∧
+      migration_maritime_exception false false true true = true := by constructor <;> rfl
+theorem migration_maritime_exception_depends_on_incomingMaritime :
+    (migration_maritime_exception false false true false = false) ∧
+      migration_maritime_exception false false true true = true := by constructor <;> rfl
+theorem migration_maritime_exception_rejecting_assignment :
+    migration_maritime_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A temporary visa ceases when an enforcement visa comes into effect.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_temporary_enforcement (heldTemporary incomingEnforcement : Bool) : Bool :=
+  (heldTemporary && incomingEnforcement)
+theorem migration_temporary_enforcement_satisfying_assignment :
+    migration_temporary_enforcement true true = true := rfl
+theorem migration_temporary_enforcement_depends_on_heldTemporary :
+    (migration_temporary_enforcement false true = false) ∧
+      migration_temporary_enforcement true true = true := by constructor <;> rfl
+theorem migration_temporary_enforcement_depends_on_incomingEnforcement :
+    (migration_temporary_enforcement true false = false) ∧
+      migration_temporary_enforcement true true = true := by constructor <;> rfl
+theorem migration_temporary_enforcement_rejecting_assignment :
+    migration_temporary_enforcement false false = false := rfl
+
+/- Reviewed on 2026-12-17. A bridging visa ceases on another visa coming into effect, except special purpose or maritime crew visas.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_bridge_ceases (heldBridging incomingVisa incomingSpecialPurpose incomingMaritime : Bool) : Bool :=
+  (heldBridging && incomingVisa && (!incomingSpecialPurpose) && (!incomingMaritime))
+theorem migration_bridge_ceases_satisfying_assignment :
+    migration_bridge_ceases true true false false = true := rfl
+theorem migration_bridge_ceases_depends_on_heldBridging :
+    (migration_bridge_ceases false true false false = false) ∧
+      migration_bridge_ceases true true false false = true := by constructor <;> rfl
+theorem migration_bridge_ceases_depends_on_incomingVisa :
+    (migration_bridge_ceases true false false false = false) ∧
+      migration_bridge_ceases true true false false = true := by constructor <;> rfl
+theorem migration_bridge_ceases_depends_on_incomingSpecialPurpose :
+    (migration_bridge_ceases true true false false = true) ∧
+      migration_bridge_ceases true true true false = false := by constructor <;> rfl
+theorem migration_bridge_ceases_depends_on_incomingMaritime :
+    (migration_bridge_ceases true true false false = true) ∧
+      migration_bridge_ceases true true false true = false := by constructor <;> rfl
+theorem migration_bridge_ceases_rejecting_assignment :
+    migration_bridge_ceases false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Departure because of a section 200 deportation order ends effect.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_deportation_ceases (leavesAustralia becauseSection200Deportation : Bool) : Bool :=
+  (leavesAustralia && becauseSection200Deportation)
+theorem migration_deportation_ceases_satisfying_assignment :
+    migration_deportation_ceases true true = true := rfl
+theorem migration_deportation_ceases_depends_on_leavesAustralia :
+    (migration_deportation_ceases false true = false) ∧
+      migration_deportation_ceases true true = true := by constructor <;> rfl
+theorem migration_deportation_ceases_depends_on_becauseSection200Deportation :
+    (migration_deportation_ceases true false = false) ∧
+      migration_deportation_ceases true true = true := by constructor <;> rfl
+theorem migration_deportation_ceases_rejecting_assignment :
+    migration_deportation_ceases false false = false := rfl
+
+/- Reviewed on 2026-12-17. At the end of the travel/entry period the visa ceases unless both entry and presence conditions hold.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_travel_end_ceases (travelAndEnterTimeLimited periodEndReached enteredInTime presentAtEnd : Bool) : Bool :=
+  (travelAndEnterTimeLimited && periodEndReached && (!(enteredInTime && presentAtEnd)))
+theorem migration_travel_end_ceases_satisfying_assignment :
+    migration_travel_end_ceases true true false false = true := rfl
+theorem migration_travel_end_ceases_depends_on_travelAndEnterTimeLimited :
+    (migration_travel_end_ceases false true false false = false) ∧
+      migration_travel_end_ceases true true false false = true := by constructor <;> rfl
+theorem migration_travel_end_ceases_depends_on_periodEndReached :
+    (migration_travel_end_ceases true false false false = false) ∧
+      migration_travel_end_ceases true true false false = true := by constructor <;> rfl
+theorem migration_travel_end_ceases_depends_on_enteredInTime :
+    (migration_travel_end_ceases true true false true = true) ∧
+      migration_travel_end_ceases true true true true = false := by constructor <;> rfl
+theorem migration_travel_end_ceases_depends_on_presentAtEnd :
+    (migration_travel_end_ceases true true true false = true) ∧
+      migration_travel_end_ceases true true true true = false := by constructor <;> rfl
+theorem migration_travel_end_ceases_rejecting_assignment :
+    migration_travel_end_ceases false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Departure after the travel/entry period or date ends effect.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_depart_after_period (travelAndEnterTimeLimited leavesAfterPeriod : Bool) : Bool :=
+  (travelAndEnterTimeLimited && leavesAfterPeriod)
+theorem migration_depart_after_period_satisfying_assignment :
+    migration_depart_after_period true true = true := rfl
+theorem migration_depart_after_period_depends_on_travelAndEnterTimeLimited :
+    (migration_depart_after_period false true = false) ∧
+      migration_depart_after_period true true = true := by constructor <;> rfl
+theorem migration_depart_after_period_depends_on_leavesAfterPeriod :
+    (migration_depart_after_period true false = false) ∧
+      migration_depart_after_period true true = true := by constructor <;> rfl
+theorem migration_depart_after_period_rejecting_assignment :
+    migration_depart_after_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. A time-limited remain visa ceases at the period end or date.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_remain_end_ceases (remainTimeLimited periodEndReached : Bool) : Bool :=
+  (remainTimeLimited && periodEndReached)
+theorem migration_remain_end_ceases_satisfying_assignment :
+    migration_remain_end_ceases true true = true := rfl
+theorem migration_remain_end_ceases_depends_on_remainTimeLimited :
+    (migration_remain_end_ceases false true = false) ∧
+      migration_remain_end_ceases true true = true := by constructor <;> rfl
+theorem migration_remain_end_ceases_depends_on_periodEndReached :
+    (migration_remain_end_ceases true false = false) ∧
+      migration_remain_end_ceases true true = true := by constructor <;> rfl
+theorem migration_remain_end_ceases_rejecting_assignment :
+    migration_remain_end_ceases false false = false := rfl
+
+/- Reviewed on 2026-12-17. A bridging visa until a specified event ceases when the event happens.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (7A).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_bridge_event_ceases (bridgingUntilEvent specifiedEventHappened : Bool) : Bool :=
+  (bridgingUntilEvent && specifiedEventHappened)
+theorem migration_bridge_event_ceases_satisfying_assignment :
+    migration_bridge_event_ceases true true = true := rfl
+theorem migration_bridge_event_ceases_depends_on_bridgingUntilEvent :
+    (migration_bridge_event_ceases false true = false) ∧
+      migration_bridge_event_ceases true true = true := by constructor <;> rfl
+theorem migration_bridge_event_ceases_depends_on_specifiedEventHappened :
+    (migration_bridge_event_ceases true false = false) ∧
+      migration_bridge_event_ceases true true = true := by constructor <;> rfl
+theorem migration_bridge_event_ceases_rejecting_assignment :
+    migration_bridge_event_ceases false false = false := rfl
+
+/- Reviewed on 2026-12-17. A remain-only visa granted in Australia ceases on departure.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_remain_departure (remainNotReenter grantedInAustralia leavesAustralia : Bool) : Bool :=
+  (remainNotReenter && grantedInAustralia && leavesAustralia)
+theorem migration_remain_departure_satisfying_assignment :
+    migration_remain_departure true true true = true := rfl
+theorem migration_remain_departure_depends_on_remainNotReenter :
+    (migration_remain_departure false true true = false) ∧
+      migration_remain_departure true true true = true := by constructor <;> rfl
+theorem migration_remain_departure_depends_on_grantedInAustralia :
+    (migration_remain_departure true false true = false) ∧
+      migration_remain_departure true true true = true := by constructor <;> rfl
+theorem migration_remain_departure_depends_on_leavesAustralia :
+    (migration_remain_departure true true false = false) ∧
+      migration_remain_departure true true true = true := by constructor <;> rfl
+theorem migration_remain_departure_rejecting_assignment :
+    migration_remain_departure false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 82 leaves other cessation provisions operating.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (9).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_other_cessation_preserved (otherProvisionCeasesVisa : Bool) : Bool :=
+  otherProvisionCeasesVisa
+theorem migration_other_cessation_preserved_satisfying_assignment :
+    migration_other_cessation_preserved true = true := rfl
+theorem migration_other_cessation_preserved_depends_on_otherProvisionCeasesVisa :
+    (migration_other_cessation_preserved false = false) ∧
+      migration_other_cessation_preserved true = true := by constructor <;> rfl
+theorem migration_other_cessation_preserved_rejecting_assignment :
+    migration_other_cessation_preserved false = false := rfl
+
+/- Reviewed on 2026-12-17. For subsections (5)–(7), a particular date includes the specified event or cessation of specified status.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (10).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273. -/
+def migration_extended_date (specifiedEventDate specifiedStatusCeasesDate : Bool) : Bool :=
+  (specifiedEventDate || specifiedStatusCeasesDate)
+theorem migration_extended_date_satisfying_assignment :
+    migration_extended_date false true = true := rfl
+theorem migration_extended_date_depends_on_specifiedEventDate :
+    (migration_extended_date false false = false) ∧
+      migration_extended_date true false = true := by constructor <;> rfl
+theorem migration_extended_date_depends_on_specifiedStatusCeasesDate :
+    (migration_extended_date false false = false) ∧
+      migration_extended_date false true = true := by constructor <;> rfl
+theorem migration_extended_date_rejecting_assignment :
+    migration_extended_date false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -1874,5 +2291,257 @@ theorem migration_statement_deadline_input_assignments_are_distinct : (booleanAs
 theorem migration_statement_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_statement_deadline_truth_table_true_count : booleanTrueCount migration_statement_deadline_truth_table = 1 := by decide
 theorem migration_statement_deadline_truth_table_false_count : booleanFalseCount migration_statement_deadline_truth_table = 3 := by decide
+
+def migration_birth_single_visa_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [bornInAustralia, nonCitizenAtBirth, oneParentNonSpecialVisa, otherIncludedInVisa, otherNoNonSpecialVisa] =>
+        migration_birth_single_visa bornInAustralia nonCitizenAtBirth oneParentNonSpecialVisa otherIncludedInVisa otherNoNonSpecialVisa
+    | _ => false)
+theorem migration_birth_single_visa_truth_table_row_count : migration_birth_single_visa_truth_table.length = 32 := by simp [migration_birth_single_visa_truth_table, booleanAssignments_length]
+theorem migration_birth_single_visa_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_birth_single_visa_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_birth_single_visa_truth_table_true_count : booleanTrueCount migration_birth_single_visa_truth_table = 3 := by decide
+theorem migration_birth_single_visa_truth_table_false_count : booleanFalseCount migration_birth_single_visa_truth_table = 29 := by decide
+
+def migration_birth_each_visa_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [bornInAustralia, nonCitizenAtBirth, eachParentNonSpecialVisa] =>
+        migration_birth_each_visa bornInAustralia nonCitizenAtBirth eachParentNonSpecialVisa
+    | _ => false)
+theorem migration_birth_each_visa_truth_table_row_count : migration_birth_each_visa_truth_table.length = 8 := by simp [migration_birth_each_visa_truth_table, booleanAssignments_length]
+theorem migration_birth_each_visa_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_birth_each_visa_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_birth_each_visa_truth_table_true_count : booleanTrueCount migration_birth_each_visa_truth_table = 1 := by decide
+theorem migration_birth_each_visa_truth_table_false_count : booleanFalseCount migration_birth_each_visa_truth_table = 7 := by decide
+
+def migration_birth_excluded_subdivisions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [visaGrantedUnderSection78] =>
+        migration_birth_excluded_subdivisions visaGrantedUnderSection78
+    | _ => false)
+theorem migration_birth_excluded_subdivisions_truth_table_row_count : migration_birth_excluded_subdivisions_truth_table.length = 2 := by simp [migration_birth_excluded_subdivisions_truth_table, booleanAssignments_length]
+theorem migration_birth_excluded_subdivisions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_birth_excluded_subdivisions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_birth_excluded_subdivisions_truth_table_true_count : booleanTrueCount migration_birth_excluded_subdivisions_truth_table = 1 := by decide
+theorem migration_birth_excluded_subdivisions_truth_table_false_count : booleanFalseCount migration_birth_excluded_subdivisions_truth_table = 1 := by decide
+
+def migration_reentry_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [holderLeftAustralia, visaPermitsReentry, visaInEffectOnReentry] =>
+        migration_reentry_gate holderLeftAustralia visaPermitsReentry visaInEffectOnReentry
+    | _ => false)
+theorem migration_reentry_gate_truth_table_row_count : migration_reentry_gate_truth_table.length = 8 := by simp [migration_reentry_gate_truth_table, booleanAssignments_length]
+theorem migration_reentry_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_reentry_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_reentry_gate_truth_table_true_count : booleanTrueCount migration_reentry_gate_truth_table = 1 := by decide
+theorem migration_reentry_gate_truth_table_false_count : booleanFalseCount migration_reentry_gate_truth_table = 7 := by decide
+
+def migration_not_leave_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [outsideZoneOnVessel, visitedForeignCountryOtherThanTransit, remainedPassengerOrCrew, withinPrescribedPeriod] =>
+        migration_not_leave outsideZoneOnVessel visitedForeignCountryOtherThanTransit remainedPassengerOrCrew withinPrescribedPeriod
+    | _ => false)
+theorem migration_not_leave_truth_table_row_count : migration_not_leave_truth_table.length = 16 := by simp [migration_not_leave_truth_table, booleanAssignments_length]
+theorem migration_not_leave_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_not_leave_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_not_leave_truth_table_true_count : booleanTrueCount migration_not_leave_truth_table = 1 := by decide
+theorem migration_not_leave_truth_table_false_count : booleanFalseCount migration_not_leave_truth_table = 15 := by decide
+
+def migration_travel_outside_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [visaForTravel, outsidePeriod] =>
+        migration_travel_outside_period visaForTravel outsidePeriod
+    | _ => false)
+theorem migration_travel_outside_period_truth_table_row_count : migration_travel_outside_period_truth_table.length = 4 := by simp [migration_travel_outside_period_truth_table, booleanAssignments_length]
+theorem migration_travel_outside_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_travel_outside_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_travel_outside_period_truth_table_true_count : booleanTrueCount migration_travel_outside_period_truth_table = 1 := by decide
+theorem migration_travel_outside_period_truth_table_false_count : booleanFalseCount migration_travel_outside_period_truth_table = 3 := by decide
+
+def migration_entry_outside_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [visaForEntry, outsidePeriod] =>
+        migration_entry_outside_period visaForEntry outsidePeriod
+    | _ => false)
+theorem migration_entry_outside_period_truth_table_row_count : migration_entry_outside_period_truth_table.length = 4 := by simp [migration_entry_outside_period_truth_table, booleanAssignments_length]
+theorem migration_entry_outside_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_entry_outside_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_entry_outside_period_truth_table_true_count : booleanTrueCount migration_entry_outside_period_truth_table = 1 := by decide
+theorem migration_entry_outside_period_truth_table_false_count : booleanFalseCount migration_entry_outside_period_truth_table = 3 := by decide
+
+def migration_remain_outside_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [visaForRemain, outsidePeriod] =>
+        migration_remain_outside_period visaForRemain outsidePeriod
+    | _ => false)
+theorem migration_remain_outside_period_truth_table_row_count : migration_remain_outside_period_truth_table.length = 4 := by simp [migration_remain_outside_period_truth_table, booleanAssignments_length]
+theorem migration_remain_outside_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_remain_outside_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_remain_outside_period_truth_table_true_count : booleanTrueCount migration_remain_outside_period_truth_table = 1 := by decide
+theorem migration_remain_outside_period_truth_table_false_count : booleanFalseCount migration_remain_outside_period_truth_table = 3 := by decide
+
+def migration_cancel_ceases_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [cancelled] =>
+        migration_cancel_ceases cancelled
+    | _ => false)
+theorem migration_cancel_ceases_truth_table_row_count : migration_cancel_ceases_truth_table.length = 2 := by simp [migration_cancel_ceases_truth_table, booleanAssignments_length]
+theorem migration_cancel_ceases_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_ceases_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_ceases_truth_table_true_count : booleanTrueCount migration_cancel_ceases_truth_table = 1 := by decide
+theorem migration_cancel_ceases_truth_table_false_count : booleanFalseCount migration_cancel_ceases_truth_table = 1 := by decide
+
+def migration_substantive_ceases_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [heldSubstantive, incomingSubstantive, incomingSpecialPurpose, maritimeException] =>
+        migration_substantive_ceases heldSubstantive incomingSubstantive incomingSpecialPurpose maritimeException
+    | _ => false)
+theorem migration_substantive_ceases_truth_table_row_count : migration_substantive_ceases_truth_table.length = 16 := by simp [migration_substantive_ceases_truth_table, booleanAssignments_length]
+theorem migration_substantive_ceases_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_substantive_ceases_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_substantive_ceases_truth_table_true_count : booleanTrueCount migration_substantive_ceases_truth_table = 1 := by decide
+theorem migration_substantive_ceases_truth_table_false_count : booleanFalseCount migration_substantive_ceases_truth_table = 15 := by decide
+
+def migration_maritime_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [heldMaritime, incomingSpecifiedSubstantive, heldSpecifiedSubstantive, incomingMaritime] =>
+        migration_maritime_exception heldMaritime incomingSpecifiedSubstantive heldSpecifiedSubstantive incomingMaritime
+    | _ => false)
+theorem migration_maritime_exception_truth_table_row_count : migration_maritime_exception_truth_table.length = 16 := by simp [migration_maritime_exception_truth_table, booleanAssignments_length]
+theorem migration_maritime_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_maritime_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_maritime_exception_truth_table_true_count : booleanTrueCount migration_maritime_exception_truth_table = 7 := by decide
+theorem migration_maritime_exception_truth_table_false_count : booleanFalseCount migration_maritime_exception_truth_table = 9 := by decide
+
+def migration_temporary_enforcement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [heldTemporary, incomingEnforcement] =>
+        migration_temporary_enforcement heldTemporary incomingEnforcement
+    | _ => false)
+theorem migration_temporary_enforcement_truth_table_row_count : migration_temporary_enforcement_truth_table.length = 4 := by simp [migration_temporary_enforcement_truth_table, booleanAssignments_length]
+theorem migration_temporary_enforcement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_temporary_enforcement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_temporary_enforcement_truth_table_true_count : booleanTrueCount migration_temporary_enforcement_truth_table = 1 := by decide
+theorem migration_temporary_enforcement_truth_table_false_count : booleanFalseCount migration_temporary_enforcement_truth_table = 3 := by decide
+
+def migration_bridge_ceases_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [heldBridging, incomingVisa, incomingSpecialPurpose, incomingMaritime] =>
+        migration_bridge_ceases heldBridging incomingVisa incomingSpecialPurpose incomingMaritime
+    | _ => false)
+theorem migration_bridge_ceases_truth_table_row_count : migration_bridge_ceases_truth_table.length = 16 := by simp [migration_bridge_ceases_truth_table, booleanAssignments_length]
+theorem migration_bridge_ceases_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_bridge_ceases_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_bridge_ceases_truth_table_true_count : booleanTrueCount migration_bridge_ceases_truth_table = 1 := by decide
+theorem migration_bridge_ceases_truth_table_false_count : booleanFalseCount migration_bridge_ceases_truth_table = 15 := by decide
+
+def migration_deportation_ceases_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leavesAustralia, becauseSection200Deportation] =>
+        migration_deportation_ceases leavesAustralia becauseSection200Deportation
+    | _ => false)
+theorem migration_deportation_ceases_truth_table_row_count : migration_deportation_ceases_truth_table.length = 4 := by simp [migration_deportation_ceases_truth_table, booleanAssignments_length]
+theorem migration_deportation_ceases_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_deportation_ceases_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_deportation_ceases_truth_table_true_count : booleanTrueCount migration_deportation_ceases_truth_table = 1 := by decide
+theorem migration_deportation_ceases_truth_table_false_count : booleanFalseCount migration_deportation_ceases_truth_table = 3 := by decide
+
+def migration_travel_end_ceases_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [travelAndEnterTimeLimited, periodEndReached, enteredInTime, presentAtEnd] =>
+        migration_travel_end_ceases travelAndEnterTimeLimited periodEndReached enteredInTime presentAtEnd
+    | _ => false)
+theorem migration_travel_end_ceases_truth_table_row_count : migration_travel_end_ceases_truth_table.length = 16 := by simp [migration_travel_end_ceases_truth_table, booleanAssignments_length]
+theorem migration_travel_end_ceases_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_travel_end_ceases_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_travel_end_ceases_truth_table_true_count : booleanTrueCount migration_travel_end_ceases_truth_table = 3 := by decide
+theorem migration_travel_end_ceases_truth_table_false_count : booleanFalseCount migration_travel_end_ceases_truth_table = 13 := by decide
+
+def migration_depart_after_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [travelAndEnterTimeLimited, leavesAfterPeriod] =>
+        migration_depart_after_period travelAndEnterTimeLimited leavesAfterPeriod
+    | _ => false)
+theorem migration_depart_after_period_truth_table_row_count : migration_depart_after_period_truth_table.length = 4 := by simp [migration_depart_after_period_truth_table, booleanAssignments_length]
+theorem migration_depart_after_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_depart_after_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_depart_after_period_truth_table_true_count : booleanTrueCount migration_depart_after_period_truth_table = 1 := by decide
+theorem migration_depart_after_period_truth_table_false_count : booleanFalseCount migration_depart_after_period_truth_table = 3 := by decide
+
+def migration_remain_end_ceases_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [remainTimeLimited, periodEndReached] =>
+        migration_remain_end_ceases remainTimeLimited periodEndReached
+    | _ => false)
+theorem migration_remain_end_ceases_truth_table_row_count : migration_remain_end_ceases_truth_table.length = 4 := by simp [migration_remain_end_ceases_truth_table, booleanAssignments_length]
+theorem migration_remain_end_ceases_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_remain_end_ceases_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_remain_end_ceases_truth_table_true_count : booleanTrueCount migration_remain_end_ceases_truth_table = 1 := by decide
+theorem migration_remain_end_ceases_truth_table_false_count : booleanFalseCount migration_remain_end_ceases_truth_table = 3 := by decide
+
+def migration_bridge_event_ceases_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bridgingUntilEvent, specifiedEventHappened] =>
+        migration_bridge_event_ceases bridgingUntilEvent specifiedEventHappened
+    | _ => false)
+theorem migration_bridge_event_ceases_truth_table_row_count : migration_bridge_event_ceases_truth_table.length = 4 := by simp [migration_bridge_event_ceases_truth_table, booleanAssignments_length]
+theorem migration_bridge_event_ceases_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_bridge_event_ceases_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_bridge_event_ceases_truth_table_true_count : booleanTrueCount migration_bridge_event_ceases_truth_table = 1 := by decide
+theorem migration_bridge_event_ceases_truth_table_false_count : booleanFalseCount migration_bridge_event_ceases_truth_table = 3 := by decide
+
+def migration_remain_departure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [remainNotReenter, grantedInAustralia, leavesAustralia] =>
+        migration_remain_departure remainNotReenter grantedInAustralia leavesAustralia
+    | _ => false)
+theorem migration_remain_departure_truth_table_row_count : migration_remain_departure_truth_table.length = 8 := by simp [migration_remain_departure_truth_table, booleanAssignments_length]
+theorem migration_remain_departure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_remain_departure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_remain_departure_truth_table_true_count : booleanTrueCount migration_remain_departure_truth_table = 1 := by decide
+theorem migration_remain_departure_truth_table_false_count : booleanFalseCount migration_remain_departure_truth_table = 7 := by decide
+
+def migration_other_cessation_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherProvisionCeasesVisa] =>
+        migration_other_cessation_preserved otherProvisionCeasesVisa
+    | _ => false)
+theorem migration_other_cessation_preserved_truth_table_row_count : migration_other_cessation_preserved_truth_table.length = 2 := by simp [migration_other_cessation_preserved_truth_table, booleanAssignments_length]
+theorem migration_other_cessation_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_other_cessation_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_other_cessation_preserved_truth_table_true_count : booleanTrueCount migration_other_cessation_preserved_truth_table = 1 := by decide
+theorem migration_other_cessation_preserved_truth_table_false_count : booleanFalseCount migration_other_cessation_preserved_truth_table = 1 := by decide
+
+def migration_extended_date_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedEventDate, specifiedStatusCeasesDate] =>
+        migration_extended_date specifiedEventDate specifiedStatusCeasesDate
+    | _ => false)
+theorem migration_extended_date_truth_table_row_count : migration_extended_date_truth_table.length = 4 := by simp [migration_extended_date_truth_table, booleanAssignments_length]
+theorem migration_extended_date_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_extended_date_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_extended_date_truth_table_true_count : booleanTrueCount migration_extended_date_truth_table = 3 := by decide
+theorem migration_extended_date_truth_table_false_count : booleanFalseCount migration_extended_date_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

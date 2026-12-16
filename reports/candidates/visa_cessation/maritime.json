@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:55:39.499755+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "82",
+  "provision_key": "v3:27166fde68c51ad6b936d50e27fdf4499349f5232469188faabc388f3da6e2fe",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect",
+  "extractor_version": 5,
+  "provision_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
+  "focus": "2AA",
+  "focus_span": {
+    "start": 280,
+    "end": 818,
+    "sha256": "545eddbcc3c14f97eeb21dddc8d97a34048b61b93aa17b4787e901cbc3a07c9f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the maritime exception apply? Name the rule maritime.",
+  "usage": {
+    "elapsed_ms": 2453.22,
+    "prompt_sha256": "926c49e1efa440db6081907fa82fbc49a4762e9ebc05177b9e2bc59fd96c29b9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 229,
+    "load_duration_ns": 138139775
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2453.22,
+        "prompt_sha256": "926c49e1efa440db6081907fa82fbc49a4762e9ebc05177b9e2bc59fd96c29b9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 138139775
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "maritime",
+    "meaning": "true means the maritime exception applies when a maritime crew visa or a substantive visa of a class specified by the Minister by legislative instrument is in effect",
+    "inputs": [
+      "visa_substantive_class_specified",
+      "visa_maritime_crew_in_effect",
+      "visa_substantive_in_effect",
+      "visa_maritime_crew_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "visa_substantive_class_specified",
+          "value": true
+        },
+        {
+          "input": "visa_maritime_crew_in_effect",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "visa_substantive_in_effect",
+          "value": true
+        },
+        {
+          "input": "visa_maritime_crew_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legislative instrument process",
+      "does not model the specific classes of visas",
+      "does not model the interaction with other subsections"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "visa_substantive_class_specified"
+          },
+          {
+            "var": "visa_maritime_crew_in_effect"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "visa_substantive_in_effect"
+          },
+          {
+            "var": "visa_maritime_crew_specified"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 280,
+    "end": 309,
+    "sha256": "125baadabefcb85f343319c7c87921c9c3ab5c13c3e33b68230cd1d41fe88715"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

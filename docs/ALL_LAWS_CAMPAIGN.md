@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [voting, parenting and visa increment](VOTING_PARENT_VISA.md) adds 36 rules across seven sections. The ledger has 2,442 rules and the pinned-source audit matches 627 headings, with 20,974 unmatched.
+
 The [disclosure and welfare increment](DISCLOSURE_AND_WELFARE_NOTICES.md) adds 24 rules across five sections. The ledger has 2,406 rules and the pinned-source audit matches 620 headings, with 20,981 unmatched.
 
 The [parenting increment](FAMILY_PARENTING.md) adds 30 rules across eleven Family Law Act headings. The ledger has 2,382 rules and the pinned-source audit matches 615 headings, with 20,986 unmatched. The [review worklist](REVIEW_WORKLIST.md) plans bounded source-linked batches.

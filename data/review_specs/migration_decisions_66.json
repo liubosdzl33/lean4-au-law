@@ -1,0 +1,263 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "66",
+  "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+  "provision_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 2018,
+      "sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab"
+    },
+    "66(1)": {
+      "start": 28,
+      "end": 161,
+      "sha256": "972a55cfc67bc6ef3fa9195f1a69b18dd7368556fe24c1cd3d399398ebee7360"
+    },
+    "66(2)": {
+      "start": 161,
+      "end": 1039,
+      "sha256": "2d9069b8f0dfede0c4a293f7aecbc0620c63329c442ea694413d98c56033b6ea"
+    },
+    "66(3)": {
+      "start": 1039,
+      "end": 1314,
+      "sha256": "282765ced0c5df271b7fbb826d7c19ce2fa309c8892be0b573922806baaeffc6"
+    },
+    "66(4)": {
+      "start": 1314,
+      "end": 1407,
+      "sha256": "4c599aa326c8a9702b2589f8f628b5166fdcb4fe52c71c44e0036839b9d39a4d"
+    },
+    "66(5)": {
+      "start": 1407,
+      "end": 1675,
+      "sha256": "7dec7f08f172eacff359ab8720ab840bb12365ef8795999e14b0a33d0ba5855e"
+    },
+    "66(6)": {
+      "start": 1675,
+      "end": 1852,
+      "sha256": "58661af75bf2aeac7addbeb6ef90bf7a3b6fb43b5cb38a5111aaa2af51629d25"
+    },
+    "66(7)": {
+      "start": 1852,
+      "end": 2018,
+      "sha256": "e1e2ee6697faa34cc254449620f5add68b1762d7a6700194088fefadd2806dad"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_notice_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "grantOrRefusal",
+        "excludedRefusal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "grantOrRefusal"
+          },
+          {
+            "not": {
+              "var": "excludedRefusal"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 66 applies to grant and refusal notification except refusals under sections 501, 501A, 501B or 501F.",
+      "passage_ids": [
+        "66"
+      ]
+    },
+    {
+      "id": "migration_notice_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section66Applies"
+      ],
+      "formula": {
+        "var": "section66Applies"
+      },
+      "review_note": "When section 66 applies, the applicant must be notified in the prescribed way.",
+      "passage_ids": [
+        "66(1)"
+      ]
+    },
+    {
+      "id": "migration_notice_criterion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "refusalNotice",
+        "criterionNotSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "criterionNotSatisfied"
+          }
+        ]
+      },
+      "review_note": "A refusal notice must specify a criterion whose non-satisfaction caused refusal.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "migration_notice_provision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "refusalNotice",
+        "provisionPreventedGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "provisionPreventedGrant"
+          }
+        ]
+      },
+      "review_note": "A refusal notice must specify the Act or regulations provision that prevented grant.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "migration_notice_reasons",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "refusalNotice",
+        "offshoreOnly",
+        "noPart5Review"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "offshoreOnly"
+                },
+                {
+                  "var": "noPart5Review"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Written reasons are required unless subsection (3) applies, excluding non-disclosable information.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "migration_notice_review",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "refusalNotice",
+        "reviewRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "reviewRight"
+          }
+        ]
+      },
+      "review_note": "Where the applicant has review rights under Part 5 or section 500, the notice must state the right, time, who may apply and where.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "migration_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offshoreOnly",
+        "noPart5Review"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offshoreOnly"
+          },
+          {
+            "var": "noPart5Review"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) applies when the visa cannot be granted in the migration zone and Part 5 provides no review of refusal.",
+      "passage_ids": [
+        "66(3)"
+      ]
+    },
+    {
+      "id": "migration_notice_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "failureToNotify"
+      ],
+      "formula": {
+        "var": "failureToNotify"
+      },
+      "review_note": "Failure to notify does not affect the validity of the decision.",
+      "passage_ids": [
+        "66(4)"
+      ]
+    },
+    {
+      "id": "migration_notice_art_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "notificationUnder66"
+      ],
+      "formula": {
+        "var": "notificationUnder66"
+      },
+      "review_note": "Section 267 of the ART Act does not apply to notifications under this section.",
+      "passage_ids": [
+        "66(6)"
+      ]
+    },
+    {
+      "id": "migration_notice_art_reasons",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "visaRefusal"
+      ],
+      "formula": {
+        "var": "visaRefusal"
+      },
+      "review_note": "Section 268 of the ART Act does not apply in relation to decisions to refuse a visa.",
+      "passage_ids": [
+        "66(7)"
+      ]
+    }
+  ]
+}

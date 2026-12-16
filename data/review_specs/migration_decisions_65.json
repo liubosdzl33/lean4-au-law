@@ -1,0 +1,163 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "65",
+  "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+  "provision_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65": {
+      "start": 0,
+      "end": 1852,
+      "sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5"
+    },
+    "65(1)": {
+      "start": 45,
+      "end": 1655,
+      "sha256": "9b4fd50faf2a804c1655281faeb53bccbace05df63b043b6c304ec2e2fd3733f"
+    },
+    "65(2)": {
+      "start": 1655,
+      "end": 1852,
+      "sha256": "29b9c3d02f9e37558b4bd2acc71278ce87a68c264d77c8da08caadcda38897b5"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_pool_considered",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "putAside",
+        "removedFromPool"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "putAside"
+            }
+          },
+          {
+            "var": "removedFromPool"
+          }
+        ]
+      },
+      "review_note": "An application put aside under section 94 is not considered for subsection (1) until removed from the pool under subsection 95(3).",
+      "passage_ids": [
+        "65(2)"
+      ]
+    },
+    {
+      "id": "migration_decision_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "validApplication",
+        "considered",
+        "ordinaryDecisionAvailable",
+        "poolConsiderationAllowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "var": "considered"
+          },
+          {
+            "var": "ordinaryDecisionAvailable"
+          },
+          {
+            "var": "poolConsiderationAllowed"
+          }
+        ]
+      },
+      "review_note": "Section 65(1) follows consideration of a valid application, subject to sections 84 and 86 and the pool rule. Ordinary decision availability is assessed separately.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    },
+    {
+      "id": "migration_grant_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "healthSatisfied",
+        "otherCriteriaSatisfied",
+        "noLegalBar",
+        "chargePaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "healthSatisfied"
+          },
+          {
+            "var": "otherCriteriaSatisfied"
+          },
+          {
+            "var": "noLegalBar"
+          },
+          {
+            "var": "chargePaid"
+          }
+        ]
+      },
+      "review_note": "Grant requires satisfaction as to health criteria if any, other prescribed criteria, absence of legal prevention and payment of any charge payable.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    },
+    {
+      "id": "migration_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decisionInScope",
+        "grantConditionsSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionInScope"
+          },
+          {
+            "var": "grantConditionsSatisfied"
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), the Minister is to grant if satisfied of all paragraph (a) conditions.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    },
+    {
+      "id": "migration_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decisionInScope",
+        "grantConditionsSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionInScope"
+          },
+          {
+            "not": {
+              "var": "grantConditionsSatisfied"
+            }
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), the Minister is to refuse if not so satisfied.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    }
+  ]
+}

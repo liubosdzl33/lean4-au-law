@@ -4338,6 +4338,388 @@
       },
       "expect": "overlap",
       "interpretation": "Failure to inform can coexist with a duty. Section 60CH(3) preserves validity on that ground and leaves section 69ZK intact."
+    },
+    {
+      "id": "prop-benefit-late",
+      "variables": [
+        "section194Applies",
+        "disclosureRequired",
+        "disclosedBeforeTransaction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_prop_benefit_protection",
+          "inputs": {
+            "section194Applies": {
+              "var": "section194Applies"
+            },
+            "disclosureRequired": {
+              "var": "disclosureRequired"
+            },
+            "disclosedBeforeTransaction": {
+              "var": "disclosedBeforeTransaction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "disclosureRequired"
+          },
+          {
+            "not": {
+              "var": "disclosedBeforeTransaction"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Required disclosure must precede the transaction for paragraphs 194(e) and (f)."
+    },
+    {
+      "id": "public-resolution-restriction",
+      "variables": [
+        "public",
+        "director",
+        "materialInterest",
+        "matterAtMeeting",
+        "disinterestedDirectorsResolved",
+        "identifiesDirectorInterestRelation",
+        "statesNoDisqualification",
+        "allowedByASIC",
+        "noDisclosureRequired"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_public_prohibited",
+          "inputs": {
+            "restrictionApplies": {
+              "rule": {
+                "id": "corp_public_restriction",
+                "inputs": {
+                  "director": {
+                    "var": "director"
+                  },
+                  "materialInterest": {
+                    "var": "materialInterest"
+                  },
+                  "matterAtMeeting": {
+                    "var": "matterAtMeeting"
+                  },
+                  "publicCompany": {
+                    "var": "public"
+                  }
+                }
+              }
+            },
+            "exceptionApplies": {
+              "rule": {
+                "id": "corp_public_exception",
+                "inputs": {
+                  "allowedByResolution": {
+                    "rule": {
+                      "id": "corp_public_resolution",
+                      "inputs": {
+                        "disinterestedDirectorsResolved": {
+                          "var": "disinterestedDirectorsResolved"
+                        },
+                        "identifiesDirectorInterestRelation": {
+                          "var": "identifiesDirectorInterestRelation"
+                        },
+                        "statesNoDisqualification": {
+                          "var": "statesNoDisqualification"
+                        }
+                      }
+                    }
+                  },
+                  "allowedByASIC": {
+                    "var": "allowedByASIC"
+                  },
+                  "noDisclosureRequired": {
+                    "var": "noDisclosureRequired"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_public_resolution",
+          "inputs": {
+            "disinterestedDirectorsResolved": {
+              "var": "disinterestedDirectorsResolved"
+            },
+            "identifiesDirectorInterestRelation": {
+              "var": "identifiesDirectorInterestRelation"
+            },
+            "statesNoDisqualification": {
+              "var": "statesNoDisqualification"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying disinterested-director resolution removes the section 195(1) restriction."
+    },
+    {
+      "id": "public-general-meeting",
+      "variables": [
+        "noQuorumBecauseRestriction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_public_general_meeting",
+          "inputs": {
+            "noQuorumBecauseRestriction": {
+              "var": "noQuorumBecauseRestriction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noQuorumBecauseRestriction"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The general-meeting route requires insufficient quorum because of the restriction."
+    },
+    {
+      "id": "family-adoption-exception",
+      "variables": [
+        "adoptionScope",
+        "prescribedAdoptingParent",
+        "leaveGranted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_adoption_ends",
+          "inputs": {
+            "adoptionScope": {
+              "var": "adoptionScope"
+            },
+            "prescribedAdoptingParent": {
+              "var": "prescribedAdoptingParent"
+            },
+            "leaveGranted": {
+              "var": "leaveGranted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_adoption_exception",
+          "inputs": {
+            "prescribedAdoptingParent": {
+              "var": "prescribedAdoptingParent"
+            },
+            "leaveGranted": {
+              "var": "leaveGranted"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prescribed-parent and no-leave exception prevents termination under section 61E(2)."
+    },
+    {
+      "id": "family-consult-unsafe",
+      "variables": [
+        "parents",
+        "childUnder18",
+        "safe",
+        "subjectToOrders",
+        "majorLongTermIssue"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_parent_consult_encouraged",
+          "inputs": {
+            "parents": {
+              "var": "parents"
+            },
+            "childUnder18": {
+              "var": "childUnder18"
+            },
+            "safe": {
+              "var": "safe"
+            },
+            "subjectToOrders": {
+              "var": "subjectToOrders"
+            },
+            "majorLongTermIssue": {
+              "var": "majorLongTermIssue"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "safe"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The encouragement to consult is qualified by safety."
+    },
+    {
+      "id": "visa-grant-refuse",
+      "variables": [
+        "decisionInScope",
+        "grantConditionsSatisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_grant",
+          "inputs": {
+            "decisionInScope": {
+              "var": "decisionInScope"
+            },
+            "grantConditionsSatisfied": {
+              "var": "grantConditionsSatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_refuse",
+          "inputs": {
+            "decisionInScope": {
+              "var": "decisionInScope"
+            },
+            "grantConditionsSatisfied": {
+              "var": "grantConditionsSatisfied"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Within the section 65 decision screen, grant and refusal are mutually exclusive."
+    },
+    {
+      "id": "visa-pool-not-considered",
+      "variables": [
+        "putAside",
+        "removedFromPool"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_considered",
+          "inputs": {
+            "putAside": {
+              "var": "putAside"
+            },
+            "removedFromPool": {
+              "var": "removedFromPool"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "putAside"
+          },
+          {
+            "not": {
+              "var": "removedFromPool"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An application set aside and not removed from the pool is not considered for section 65(1)."
+    },
+    {
+      "id": "visa-reasons-exception",
+      "variables": [
+        "refusalNotice",
+        "offshoreOnly",
+        "noPart5Review"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_notice_reasons",
+          "inputs": {
+            "refusalNotice": {
+              "var": "refusalNotice"
+            },
+            "offshoreOnly": {
+              "var": "offshoreOnly"
+            },
+            "noPart5Review": {
+              "var": "noPart5Review"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_notice_exception",
+          "inputs": {
+            "offshoreOnly": {
+              "var": "offshoreOnly"
+            },
+            "noPart5Review": {
+              "var": "noPart5Review"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection 66(3) exception removes the written-reasons requirement in paragraph (2)(c)."
+    },
+    {
+      "id": "visa-review-without-right",
+      "variables": [
+        "refusalNotice",
+        "reviewRight"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_notice_review",
+          "inputs": {
+            "refusalNotice": {
+              "var": "refusalNotice"
+            },
+            "reviewRight": {
+              "var": "reviewRight"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reviewRight"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Review details are required under paragraph (2)(d) when the applicant has a review right."
+    },
+    {
+      "id": "visa-notice-validity",
+      "variables": [
+        "failureToNotify"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_notice_validity",
+          "inputs": {
+            "failureToNotify": {
+              "var": "failureToNotify"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "failureToNotify"
+      },
+      "expect": "overlap",
+      "interpretation": "Failure to notify does not affect validity on that ground under section 66(4)."
     }
   ]
 }

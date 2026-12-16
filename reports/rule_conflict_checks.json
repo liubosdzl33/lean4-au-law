@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5af7eb8b8c9e6ec04a7933bb914ed64f5af91449b1b454aa032eba3ca4081f68",
+  "scenarios_sha256": "cb9d0fe05a91883ff34849abd578047dd14757f156ae876168fdc5f308c8a415",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -2590,6 +2590,236 @@
           "source_key": "family-law-act-1975",
           "provision": "60CH",
           "sha256": "6eca62651ec280cda228a756c95bc4762b086540f847f43ca7081aaeee6c2a21"
+        }
+      ]
+    },
+    {
+      "id": "prop-benefit-late",
+      "interpretation": "Required disclosure must precede the transaction for paragraphs 194(e) and (f).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_prop_benefit_protection",
+          "source_key": "corporations-act-2001",
+          "provision": "194",
+          "sha256": "32030def67f40b9ded3f2fa486694f093959169d6508af2a42d1f9304de4305f"
+        }
+      ]
+    },
+    {
+      "id": "public-resolution-restriction",
+      "interpretation": "A qualifying disinterested-director resolution removes the section 195(1) restriction.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_public_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "195",
+          "sha256": "3cbaf71a3ca388a748cbdbafd1a056a2632959b6e1e66702515518eab3c1fddc"
+        },
+        {
+          "id": "corp_public_prohibited",
+          "source_key": "corporations-act-2001",
+          "provision": "195",
+          "sha256": "931b2a1e71e8377e6c667192ef3c18225dfa0e653df08d93a2c8d986ec6d5fae"
+        },
+        {
+          "id": "corp_public_resolution",
+          "source_key": "corporations-act-2001",
+          "provision": "195",
+          "sha256": "fe980a1e36fda0632a086e8ba180adb45a4b5a785b428b6157f152acd6feac53"
+        },
+        {
+          "id": "corp_public_restriction",
+          "source_key": "corporations-act-2001",
+          "provision": "195",
+          "sha256": "a8ce9fc4b2c0e4cf292f6c430d7e1e3accf45f5ec14ba72e5ba9fb164df566c3"
+        }
+      ]
+    },
+    {
+      "id": "public-general-meeting",
+      "interpretation": "The general-meeting route requires insufficient quorum because of the restriction.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_public_general_meeting",
+          "source_key": "corporations-act-2001",
+          "provision": "195",
+          "sha256": "9a2235f4052cb5d166a522e7b24b11c899f4006e938804fee0591b0f483b4596"
+        }
+      ]
+    },
+    {
+      "id": "family-adoption-exception",
+      "interpretation": "The prescribed-parent and no-leave exception prevents termination under section 61E(2).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_adoption_ends",
+          "source_key": "family-law-act-1975",
+          "provision": "61E",
+          "sha256": "1368c6d07ba02f5480d61a724d3ab058943496b2e59d135b4e9dee66cd1a08b7"
+        },
+        {
+          "id": "family_adoption_exception",
+          "source_key": "family-law-act-1975",
+          "provision": "61E",
+          "sha256": "36af888cc3a69f6897548b7dc97f2083b73c6207f84a46647a00ee29189aa033"
+        }
+      ]
+    },
+    {
+      "id": "family-consult-unsafe",
+      "interpretation": "The encouragement to consult is qualified by safety.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_parent_consult_encouraged",
+          "source_key": "family-law-act-1975",
+          "provision": "61CA",
+          "sha256": "0a8da67e35fbffc973a64cf0997540b50b12a32b927e7d36a7e5103677189f0e"
+        }
+      ]
+    },
+    {
+      "id": "visa-grant-refuse",
+      "interpretation": "Within the section 65 decision screen, grant and refusal are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_grant",
+          "source_key": "migration-act-1958",
+          "provision": "65",
+          "sha256": "ee48033740b9371b57d5c91b80d20bd6de96bbda215f1572c5076fb6b7a201cd"
+        },
+        {
+          "id": "migration_refuse",
+          "source_key": "migration-act-1958",
+          "provision": "65",
+          "sha256": "42e9333a27b5c3decd830e47f4ec9436bb14c1bd36877b0f9e274909baa38481"
+        }
+      ]
+    },
+    {
+      "id": "visa-pool-not-considered",
+      "interpretation": "An application set aside and not removed from the pool is not considered for section 65(1).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_considered",
+          "source_key": "migration-act-1958",
+          "provision": "65",
+          "sha256": "635462bd5e3fe3b21a2f78a09f775c11067402712f7fb592c36063fc479d57c0"
+        }
+      ]
+    },
+    {
+      "id": "visa-reasons-exception",
+      "interpretation": "The subsection 66(3) exception removes the written-reasons requirement in paragraph (2)(c).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_notice_exception",
+          "source_key": "migration-act-1958",
+          "provision": "66",
+          "sha256": "7b33129dcbb222abaa896ebf2d8544f6ca3ec569ca39e05259551bf6104c418b"
+        },
+        {
+          "id": "migration_notice_reasons",
+          "source_key": "migration-act-1958",
+          "provision": "66",
+          "sha256": "a3fbba8f85c8d658fc57b07779a346027f3efe0d82fbecbf84205fce23765121"
+        }
+      ]
+    },
+    {
+      "id": "visa-review-without-right",
+      "interpretation": "Review details are required under paragraph (2)(d) when the applicant has a review right.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_notice_review",
+          "source_key": "migration-act-1958",
+          "provision": "66",
+          "sha256": "45fb452e4a94c20e63416ac012ce7cc37424f5f17b6db884968283e015c80c8c"
+        }
+      ]
+    },
+    {
+      "id": "visa-notice-validity",
+      "interpretation": "Failure to notify does not affect validity on that ground under section 66(4).",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "failureToNotify": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_notice_validity",
+          "source_key": "migration-act-1958",
+          "provision": "66",
+          "sha256": "bcc07368bdbdafe3b5360b726d7c518f5e873dabc4e7e3d8ca9c98ed51b11164"
         }
       ]
     }

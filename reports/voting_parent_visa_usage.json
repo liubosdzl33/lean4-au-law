@@ -1,0 +1,205 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/voting_parent_visa_drafts.json",
+      "sha256": "407278d7be9ce3282c7ad60297e6862745531157c127ddf753332e31b1961ab0",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "proprietary",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2549.43,
+                "prompt_sha256": "250d629248d782570d8fbb86f7880653d97c829bb150846886e719c112920e3a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 597,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 127406075
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "9c01ba6f99ffac982d6920eb4c8a30ddea3334605b48c4fc5c0f17feed0512ec"
+        },
+        {
+          "name": "public",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2089.95,
+                "prompt_sha256": "dd114b53a4822e56777d092d8bff4d00a9be2f7f4cec1cb8ac6774e828a0265b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 395,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 191,
+                "load_duration_ns": 128282798
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "5e0119dd1a9736ed5d8abbad525dfe24c715ddb98dd7ced666e4195224df7fde"
+        },
+        {
+          "name": "consult",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2302.57,
+                "prompt_sha256": "71f12d676f94980ae43ea7a93ab5cc13be807733ff3bdd8be8a04d6da445726c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 371,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 218,
+                "load_duration_ns": 130462730
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "fa07791c1a4a9ccf000b4bcfc2fc506304437fbe2a0a1e1b696005616cc08d13"
+        },
+        {
+          "name": "adoption",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1199.64,
+                "prompt_sha256": "05fda70fe3885e316f7bf9acbac72a401f279f8cc36a62446d632fd78c365336",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 314,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 105,
+                "load_duration_ns": 129789554
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "73179225547c7c23390a535484bf5a50da9fbc666f1a886d94c029580ec33729"
+        },
+        {
+          "name": "grant",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "reasons",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1745.58,
+                "prompt_sha256": "504e62f90bd4e464874406cf88b67d02aec78d1c87d5cf838cc291c7d16b7f69",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 325,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 162,
+                "load_duration_ns": 130932559
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "1fc3d3be7bd5d0d51e647aec3eb026b7592727b47bc564dbabe88377b7e2e083"
+        },
+        {
+          "name": "record",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1238.01,
+                "prompt_sha256": "61d52ab57187cd5f0b1f013b385304880cd8c20dedece565702408ac1bf9dadc",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 309,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 96,
+                "load_duration_ns": 138394302
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "b981772df64e66f0093b8777d2b1fd6735330295097c7cde3ffe097776784387"
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/voting_parent_visa_retry.json",
+      "sha256": "2a4fd55389cbe1c13a08c0acaefd86e21c64b7bd3aa805e082c4661075ccb1a5",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "grant",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3136.09,
+                "prompt_sha256": "c47bcce1ab6cb3dc7f927d7fbb99fa4a5ea7fc7d742cd2c4334fbcac8a953f6a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 488,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 263,
+                "load_duration_ns": 135066313
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3692.62,
+                "prompt_sha256": "ad1ef41e432d6ea2df40a27ba6168e43e7f80c5b1437e4c5ad1c0df7ddad7b06",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 740,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 261,
+                "load_duration_ns": 127638778
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3281.96,
+                "prompt_sha256": "ad1ef41e432d6ea2df40a27ba6168e43e7f80c5b1437e4c5ad1c0df7ddad7b06",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 740,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 261,
+                "load_duration_ns": 129048587
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false,
+          "artifact_sha256": "7d6fe3b44a5ea62e02e1cb51ddf71f6645b95ee2089aa8e9f0c02636909a49a5"
+        }
+      ]
+    }
+  ],
+  "attempt_count": 9,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 4279,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1774,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 21235.85,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 1,
+  "limits": "Counts cover unique recorded artifacts in these checkpoints. Reused drafts retain their original usage without double counting. Network failures may lack telemetry."
+}

@@ -90325,6 +90325,940 @@
       "excerpt_sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240",
       "reviewed_on": "2026-12-17",
       "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies / subsection (3)"
+    },
+    {
+      "id": "corp_prop_vote_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The replaceable rule applies to the specified proprietary-company director after meeting disclosure under section 191 or where disclosure is not required.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "proprietary",
+        "director",
+        "materialInterest",
+        "relatesToCompany",
+        "disclosedAtMeeting",
+        "noDisclosureRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "director"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "relatesToCompany"
+          },
+          {
+            "or": [
+              {
+                "var": "disclosedAtMeeting"
+              },
+              {
+                "var": "noDisclosureRequired"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "194",
+      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 )"
+    },
+    {
+      "id": "corp_prop_vote_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where section 194 applies the director may vote on matters relating to the interest and related transactions may proceed.",
+      "boolean_inputs": [
+        "section194Applies"
+      ],
+      "formula": {
+        "var": "section194Applies"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "194",
+      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 )"
+    },
+    {
+      "id": "corp_prop_benefit_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retention of benefits and protection against avoidance merely for the interest require prior disclosure if section 191 requires disclosure.",
+      "boolean_inputs": [
+        "section194Applies",
+        "disclosureRequired",
+        "disclosedBeforeTransaction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section194Applies"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "disclosureRequired"
+                }
+              },
+              {
+                "var": "disclosedBeforeTransaction"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "194",
+      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 )"
+    },
+    {
+      "id": "family_parent_consult_encouraged",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parents of a child under 18 are encouraged, where safe and subject to court orders, to consult on major long-term issues.",
+      "boolean_inputs": [
+        "parents",
+        "childUnder18",
+        "safe",
+        "subjectToOrders",
+        "majorLongTermIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parents"
+          },
+          {
+            "var": "childUnder18"
+          },
+          {
+            "var": "safe"
+          },
+          {
+            "var": "subjectToOrders"
+          },
+          {
+            "var": "majorLongTermIssue"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61CA",
+      "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+      "extractor_version": 5,
+      "excerpt_sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues"
+    },
+    {
+      "id": "family_parent_consult_best",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In such consultation, parents are encouraged to regard the child’s best interests as paramount.",
+      "boolean_inputs": [
+        "consultingUnderSection"
+      ],
+      "formula": {
+        "var": "consultingUnderSection"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61CA",
+      "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+      "extractor_version": 5,
+      "excerpt_sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues"
+    },
+    {
+      "id": "family_adoption_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies where the child is adopted and a person had parental responsibility immediately before adoption, in full or limited extent.",
+      "boolean_inputs": [
+        "adopted",
+        "priorResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adopted"
+          },
+          {
+            "var": "priorResponsibility"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61E",
+      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (1)"
+    },
+    {
+      "id": "family_adoption_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Responsibility does not end under subsection (2) if adoption is by a prescribed adopting parent and leave under section 60G was not granted.",
+      "boolean_inputs": [
+        "prescribedAdoptingParent",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedAdoptingParent"
+          },
+          {
+            "not": {
+              "var": "leaveGranted"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61E",
+      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (2)"
+    },
+    {
+      "id": "family_adoption_ends",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Responsibility ends on adoption unless the prescribed-adopting-parent and no-leave exception applies.",
+      "boolean_inputs": [
+        "adoptionScope",
+        "prescribedAdoptingParent",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adoptionScope"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "prescribedAdoptingParent"
+                },
+                {
+                  "not": {
+                    "var": "leaveGranted"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61E",
+      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (2)"
+    },
+    {
+      "id": "migration_pool_considered",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application put aside under section 94 is not considered for subsection (1) until removed from the pool under subsection 95(3).",
+      "boolean_inputs": [
+        "putAside",
+        "removedFromPool"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "putAside"
+            }
+          },
+          {
+            "var": "removedFromPool"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "65",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (2)"
+    },
+    {
+      "id": "migration_decision_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 65(1) follows consideration of a valid application, subject to sections 84 and 86 and the pool rule. Ordinary decision availability is assessed separately.",
+      "boolean_inputs": [
+        "validApplication",
+        "considered",
+        "ordinaryDecisionAvailable",
+        "poolConsiderationAllowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validApplication"
+          },
+          {
+            "var": "considered"
+          },
+          {
+            "var": "ordinaryDecisionAvailable"
+          },
+          {
+            "var": "poolConsiderationAllowed"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "65",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1)"
+    },
+    {
+      "id": "migration_grant_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Grant requires satisfaction as to health criteria if any, other prescribed criteria, absence of legal prevention and payment of any charge payable.",
+      "boolean_inputs": [
+        "healthSatisfied",
+        "otherCriteriaSatisfied",
+        "noLegalBar",
+        "chargePaid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "healthSatisfied"
+          },
+          {
+            "var": "otherCriteriaSatisfied"
+          },
+          {
+            "var": "noLegalBar"
+          },
+          {
+            "var": "chargePaid"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "65",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1)"
+    },
+    {
+      "id": "migration_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), the Minister is to grant if satisfied of all paragraph (a) conditions.",
+      "boolean_inputs": [
+        "decisionInScope",
+        "grantConditionsSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionInScope"
+          },
+          {
+            "var": "grantConditionsSatisfied"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "65",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1)"
+    },
+    {
+      "id": "migration_refuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), the Minister is to refuse if not so satisfied.",
+      "boolean_inputs": [
+        "decisionInScope",
+        "grantConditionsSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionInScope"
+          },
+          {
+            "not": {
+              "var": "grantConditionsSatisfied"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "65",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1)"
+    },
+    {
+      "id": "migration_notice_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 66 applies to grant and refusal notification except refusals under sections 501, 501A, 501B or 501F.",
+      "boolean_inputs": [
+        "grantOrRefusal",
+        "excludedRefusal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "grantOrRefusal"
+          },
+          {
+            "not": {
+              "var": "excludedRefusal"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision"
+    },
+    {
+      "id": "migration_notice_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When section 66 applies, the applicant must be notified in the prescribed way.",
+      "boolean_inputs": [
+        "section66Applies"
+      ],
+      "formula": {
+        "var": "section66Applies"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (1)"
+    },
+    {
+      "id": "migration_notice_criterion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A refusal notice must specify a criterion whose non-satisfaction caused refusal.",
+      "boolean_inputs": [
+        "refusalNotice",
+        "criterionNotSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "criterionNotSatisfied"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_notice_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A refusal notice must specify the Act or regulations provision that prevented grant.",
+      "boolean_inputs": [
+        "refusalNotice",
+        "provisionPreventedGrant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "provisionPreventedGrant"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_notice_reasons",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written reasons are required unless subsection (3) applies, excluding non-disclosable information.",
+      "boolean_inputs": [
+        "refusalNotice",
+        "offshoreOnly",
+        "noPart5Review"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "offshoreOnly"
+                },
+                {
+                  "var": "noPart5Review"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_notice_review",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the applicant has review rights under Part 5 or section 500, the notice must state the right, time, who may apply and where.",
+      "boolean_inputs": [
+        "refusalNotice",
+        "reviewRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refusalNotice"
+          },
+          {
+            "var": "reviewRight"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) applies when the visa cannot be granted in the migration zone and Part 5 provides no review of refusal.",
+      "boolean_inputs": [
+        "offshoreOnly",
+        "noPart5Review"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offshoreOnly"
+          },
+          {
+            "var": "noPart5Review"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (3)"
+    },
+    {
+      "id": "migration_notice_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to notify does not affect the validity of the decision.",
+      "boolean_inputs": [
+        "failureToNotify"
+      ],
+      "formula": {
+        "var": "failureToNotify"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (4)"
+    },
+    {
+      "id": "migration_notice_art_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 267 of the ART Act does not apply to notifications under this section.",
+      "boolean_inputs": [
+        "notificationUnder66"
+      ],
+      "formula": {
+        "var": "notificationUnder66"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (6)"
+    },
+    {
+      "id": "migration_notice_art_reasons",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 268 of the ART Act does not apply in relation to decisions to refuse a visa.",
+      "boolean_inputs": [
+        "visaRefusal"
+      ],
+      "formula": {
+        "var": "visaRefusal"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "66",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (7)"
+    },
+    {
+      "id": "migration_record_decision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Grant and refusal decisions are taken to be made by the Minister causing a record of the decision.",
+      "boolean_inputs": [
+        "grantOrRefusal",
+        "recordCaused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "grantOrRefusal"
+          },
+          {
+            "var": "recordCaused"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "67",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (1)"
+    },
+    {
+      "id": "migration_record_timestamp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The record must state the day and time it was made.",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "67",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (2)"
+    },
+    {
+      "id": "migration_decision_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The decision is taken to have been made when the record is made.",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "67",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (3)"
+    },
+    {
+      "id": "migration_no_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After the day and time of the record the Minister has no power to vary or revoke the decision under this provision.",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "67",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (4)"
+    },
+    {
+      "id": "migration_timestamp_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with subsection (2) does not affect validity or the operation of subsection (4).",
+      "boolean_inputs": [
+        "timestampRequirementFailed"
+      ],
+      "formula": {
+        "var": "timestampRequirementFailed"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "67",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (5)"
+    },
+    {
+      "id": "corp_public_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public-company director with a material personal interest in a matter being considered is restricted from presence and voting, subject to subsection (1A).",
+      "boolean_inputs": [
+        "publicCompany",
+        "director",
+        "materialInterest",
+        "matterAtMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "director"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "matterAtMeeting"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1)"
+    },
+    {
+      "id": "corp_public_resolution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disinterested directors may approve participation by a resolution identifying the director and the nature, extent and relation of the interest, and stating satisfaction that it should not disqualify.",
+      "boolean_inputs": [
+        "disinterestedDirectorsResolved",
+        "identifiesDirectorInterestRelation",
+        "statesNoDisqualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disinterestedDirectorsResolved"
+          },
+          {
+            "var": "identifiesDirectorInterestRelation"
+          },
+          {
+            "var": "statesNoDisqualification"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (2)"
+    },
+    {
+      "id": "corp_public_asic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Participation is permitted if authorised by an ASIC declaration or order under section 196.",
+      "boolean_inputs": [
+        "entitledUnder196"
+      ],
+      "formula": {
+        "var": "entitledUnder196"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (3)"
+    },
+    {
+      "id": "corp_public_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) excludes the restriction where subsection (2) or (3) permits presence or section 191 does not require disclosure.",
+      "boolean_inputs": [
+        "allowedByResolution",
+        "allowedByASIC",
+        "noDisclosureRequired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allowedByResolution"
+          },
+          {
+            "var": "allowedByASIC"
+          },
+          {
+            "var": "noDisclosureRequired"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1A)"
+    },
+    {
+      "id": "corp_public_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presence and voting restriction operates when subsection (1) applies and subsection (1A) does not.",
+      "boolean_inputs": [
+        "restrictionApplies",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1)"
+    },
+    {
+      "id": "corp_public_general_meeting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If subsection (1) prevents a quorum, one or more directors including interested directors may call a general meeting to resolve the matter.",
+      "boolean_inputs": [
+        "noQuorumBecauseRestriction"
+      ],
+      "formula": {
+        "var": "noQuorumBecauseRestriction"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (4)"
+    },
+    {
+      "id": "corp_public_resolution_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contravention of section 195 or a condition of a section 196 declaration or order does not affect the validity of a resolution.",
+      "boolean_inputs": [
+        "contraventionSectionOrASICCondition"
+      ],
+      "formula": {
+        "var": "contraventionSectionOrASICCondition"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (5)"
+    },
+    {
+      "id": "corp_public_strict_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is an offence of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "195",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1B)"
     }
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:13:51.355101+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "195",
+  "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only",
+  "extractor_version": 5,
+  "provision_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+  "focus": "2",
+  "focus_span": {
+    "start": 837,
+    "end": 1287,
+    "sha256": "84929ffd7e2b848fc33971783421d785a9b1a02ab9d1b41e4f2ef27b5a4790b8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may other directors approve participation? Name the rule approval.",
+  "usage": {
+    "elapsed_ms": 2089.95,
+    "prompt_sha256": "dd114b53a4822e56777d092d8bff4d00a9be2f7f4cec1cb8ac6774e828a0265b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 395,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 128282798
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2089.95,
+        "prompt_sha256": "dd114b53a4822e56777d092d8bff4d00a9be2f7f4cec1cb8ac6774e828a0265b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 395,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 128282798
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "approval",
+    "meaning": "true means the director is allowed to vote or be present under the rule",
+    "inputs": [
+      "notice_given",
+      "resolution_passed",
+      "interest_identified",
+      "satisfaction_expressed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "resolution_passed",
+          "value": true
+        },
+        {
+          "input": "interest_identified",
+          "value": true
+        },
+        {
+          "input": "satisfaction_expressed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the interest or its relation to the company",
+      "does not model the legal threshold for 'material personal interest'",
+      "does not model the role of ASIC in the approval process"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "resolution_passed"
+      },
+      {
+        "var": "interest_identified"
+      },
+      {
+        "var": "satisfaction_expressed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 837,
+    "end": 980,
+    "sha256": "373a50dccd97a0aa14f82e17b0e7700982aa9a9f7059d4caea6eec91fcd9001a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

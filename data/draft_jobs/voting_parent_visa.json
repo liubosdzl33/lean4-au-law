@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "proprietary",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+      "focus": "",
+      "task": "When may a proprietary company director vote? Name the rule vote."
+    },
+    {
+      "name": "public",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "focus": "2",
+      "task": "When may other directors approve participation? Name the rule approval."
+    },
+    {
+      "name": "consult",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+      "focus": "",
+      "task": "When are parents encouraged to consult? Name the rule consult."
+    },
+    {
+      "name": "adoption",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+      "focus": "2",
+      "task": "When does responsibility end on adoption? Name the rule adoption."
+    },
+    {
+      "name": "grant",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "focus": "1(a)",
+      "task": "When must a visa be granted? Name the rule grant."
+    },
+    {
+      "name": "reasons",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "focus": "2(c)",
+      "task": "When are written reasons required? Name the rule reasons."
+    },
+    {
+      "name": "record",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "focus": "3",
+      "task": "When is a visa decision made? Name the rule record."
+    }
+  ]
+}

@@ -44,5 +44,18 @@ class CandidateBatchTests(unittest.TestCase):
                     verify_record(record, source, provision, job, "local")
 
 
+
+
+class FailureArtifactPathTests(unittest.TestCase):
+    def test_batches_do_not_overwrite_failure_evidence(self):
+        from pathlib import Path
+        from tools.run_candidate_batch import failure_artifact_path
+        output = Path("candidates/grant.json")
+        first = failure_artifact_path(output, Path("reports/first.json"), "a" * 64)
+        retry = failure_artifact_path(output, Path("reports/retry.json"), "b" * 64)
+        self.assertNotEqual(first, retry)
+        self.assertEqual(first, failure_artifact_path(output, Path("reports/first.json"), "a" * 64))
+
+
 if __name__ == "__main__":
     unittest.main()

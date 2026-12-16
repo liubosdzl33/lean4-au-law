@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-16T15:15:37.159615+00:00",
+  "jobs_sha256": "55561b5c8d30cd63dc81a16cfe488466db5e22cc253d5f168d6f2f1722ab92ba",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "grant",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/voting_parent_visa/grant.voting_parent_visa_retry.55561b5c8d30.failure.json",
+      "failure_report_sha256": "7d6fe3b44a5ea62e02e1cb51ddf71f6645b95ee2089aa8e9f0c02636909a49a5"
+    }
+  ]
+}

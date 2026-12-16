@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "grant",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+      "focus": "1(a)",
+      "task": "Identify the grant conditions. Use short identifiers. Name the rule grant."
+    }
+  ]
+}

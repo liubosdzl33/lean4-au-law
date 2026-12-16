@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the disclosure and welfare review
+**Prepared:** 17 December 2026, after the voting, parenting and visa review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Voting, parenting and visa decisions
+
+The [new models](../docs/VOTING_PARENT_VISA.md) distinguish proprietary
+voting permission and benefit protection, public-company participation
+exceptions, adoption and consultation conditions, and ordinary visa grant and
+refusal screens. Ten additional scenarios pass. The
+[local comparisons](voting_parent_visa_bindings.json) show five differences
+under the supplied bindings. The grant draft failed validation, and one
+original failure has unmeasured usage. These checks do not resolve the legal
+facts or establish that the statutes conflict.
 
 ## Disclosure and welfare notices
 
@@ -102,7 +113,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate eighty
+The [automated interaction checks](rule_conflict_checks.json) enumerate ninety
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

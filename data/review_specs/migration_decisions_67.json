@@ -1,0 +1,126 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "67",
+  "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+  "provision_sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "67": {
+      "start": 0,
+      "end": 601,
+      "sha256": "42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25"
+    },
+    "67(1)": {
+      "start": 42,
+      "end": 226,
+      "sha256": "df3dbc7a16d11ac45d24adcc972b3449a5422599effd919f2d19b01a3422badc"
+    },
+    "67(2)": {
+      "start": 226,
+      "end": 284,
+      "sha256": "722e29f159db18e8ce306da0b7d57e56dd9bf15f28989273dcd56fc16b56c555"
+    },
+    "67(3)": {
+      "start": 284,
+      "end": 375,
+      "sha256": "a3f069dabcfbd87f0792d3bca37176740bd9ad9565138cfb0c2e90d1c6fb18b2"
+    },
+    "67(4)": {
+      "start": 375,
+      "end": 479,
+      "sha256": "7b1d2387e220c82ac9100106aa4ba336f7cdbbb7d45cd25cf39e23c4f79e7b33"
+    },
+    "67(5)": {
+      "start": 479,
+      "end": 601,
+      "sha256": "ca540d573caaebf91c55c34cb547e50e38c128474f13b6941b96258a9a1b9904"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_record_decision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grantOrRefusal",
+        "recordCaused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "grantOrRefusal"
+          },
+          {
+            "var": "recordCaused"
+          }
+        ]
+      },
+      "review_note": "Grant and refusal decisions are taken to be made by the Minister causing a record of the decision.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "migration_record_timestamp",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "review_note": "The record must state the day and time it was made.",
+      "passage_ids": [
+        "67(2)"
+      ]
+    },
+    {
+      "id": "migration_decision_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "review_note": "The decision is taken to have been made when the record is made.",
+      "passage_ids": [
+        "67(3)"
+      ]
+    },
+    {
+      "id": "migration_no_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recordMade"
+      ],
+      "formula": {
+        "var": "recordMade"
+      },
+      "review_note": "After the day and time of the record the Minister has no power to vary or revoke the decision under this provision.",
+      "passage_ids": [
+        "67(4)"
+      ]
+    },
+    {
+      "id": "migration_timestamp_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "timestampRequirementFailed"
+      ],
+      "formula": {
+        "var": "timestampRequirementFailed"
+      },
+      "review_note": "Failure to comply with subsection (2) does not affect validity or the operation of subsection (4).",
+      "passage_ids": [
+        "67(5)"
+      ]
+    }
+  ]
+}

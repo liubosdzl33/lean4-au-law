@@ -1,0 +1,224 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "195",
+  "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+  "provision_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "195": {
+      "start": 0,
+      "end": 2024,
+      "sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0"
+    },
+    "195(1)": {
+      "start": 103,
+      "end": 341,
+      "sha256": "949eb67d3ac329959b4bcd0bcde99b0f3e3e6b9b0b97438e4a422f2b8a6f8899"
+    },
+    "195(1A)": {
+      "start": 341,
+      "end": 647,
+      "sha256": "4b30f68c031ebcaa70a1ff7c0c745b8f5b0fa58c8c789ba9223709384ab4bb0d"
+    },
+    "195(1B)": {
+      "start": 647,
+      "end": 837,
+      "sha256": "4a4a1cda076bd9f25fcb256b20cfa0872dcbfb8f125c7089cd1d78ed82b3b7bf"
+    },
+    "195(2)": {
+      "start": 837,
+      "end": 1287,
+      "sha256": "84929ffd7e2b848fc33971783421d785a9b1a02ab9d1b41e4f2ef27b5a4790b8"
+    },
+    "195(3)": {
+      "start": 1287,
+      "end": 1496,
+      "sha256": "aec261df38bf79297bd8fbec4e5e1c396d084e95157f9456df5462bf8e6cd7d3"
+    },
+    "195(4)": {
+      "start": 1496,
+      "end": 1835,
+      "sha256": "690067e89cf4cec763a34e1ef261c0c59988ef4bbd5d2bfb1dcfbd31904f844d"
+    },
+    "195(5)": {
+      "start": 1835,
+      "end": 2024,
+      "sha256": "9c72e325a33d392a9bf34afd7657f6d67c67a9418bb074d806ddbf98b661feef"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_public_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicCompany",
+        "director",
+        "materialInterest",
+        "matterAtMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "director"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "matterAtMeeting"
+          }
+        ]
+      },
+      "review_note": "A public-company director with a material personal interest in a matter being considered is restricted from presence and voting, subject to subsection (1A).",
+      "passage_ids": [
+        "195(1)"
+      ]
+    },
+    {
+      "id": "corp_public_resolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "disinterestedDirectorsResolved",
+        "identifiesDirectorInterestRelation",
+        "statesNoDisqualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disinterestedDirectorsResolved"
+          },
+          {
+            "var": "identifiesDirectorInterestRelation"
+          },
+          {
+            "var": "statesNoDisqualification"
+          }
+        ]
+      },
+      "review_note": "Disinterested directors may approve participation by a resolution identifying the director and the nature, extent and relation of the interest, and stating satisfaction that it should not disqualify.",
+      "passage_ids": [
+        "195(2)"
+      ]
+    },
+    {
+      "id": "corp_public_asic",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entitledUnder196"
+      ],
+      "formula": {
+        "var": "entitledUnder196"
+      },
+      "review_note": "Participation is permitted if authorised by an ASIC declaration or order under section 196.",
+      "passage_ids": [
+        "195(3)"
+      ]
+    },
+    {
+      "id": "corp_public_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "allowedByResolution",
+        "allowedByASIC",
+        "noDisclosureRequired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allowedByResolution"
+          },
+          {
+            "var": "allowedByASIC"
+          },
+          {
+            "var": "noDisclosureRequired"
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) excludes the restriction where subsection (2) or (3) permits presence or section 191 does not require disclosure.",
+      "passage_ids": [
+        "195(1A)"
+      ]
+    },
+    {
+      "id": "corp_public_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "restrictionApplies",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "restrictionApplies"
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "The presence and voting restriction operates when subsection (1) applies and subsection (1A) does not.",
+      "passage_ids": [
+        "195(1)",
+        "195(1A)"
+      ]
+    },
+    {
+      "id": "corp_public_general_meeting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noQuorumBecauseRestriction"
+      ],
+      "formula": {
+        "var": "noQuorumBecauseRestriction"
+      },
+      "review_note": "If subsection (1) prevents a quorum, one or more directors including interested directors may call a general meeting to resolve the matter.",
+      "passage_ids": [
+        "195(4)"
+      ]
+    },
+    {
+      "id": "corp_public_resolution_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "contraventionSectionOrASICCondition"
+      ],
+      "formula": {
+        "var": "contraventionSectionOrASICCondition"
+      },
+      "review_note": "Contravention of section 195 or a condition of a section 196 declaration or order does not affect the validity of a resolution.",
+      "passage_ids": [
+        "195(5)"
+      ]
+    },
+    {
+      "id": "corp_public_strict_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is an offence of strict liability.",
+      "passage_ids": [
+        "195(1B)"
+      ]
+    }
+  ]
+}

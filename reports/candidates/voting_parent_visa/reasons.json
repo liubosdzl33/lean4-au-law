@@ -1,0 +1,125 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:14:18.416024+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "66",
+  "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision",
+  "extractor_version": 5,
+  "provision_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
+  "focus": "2(c)",
+  "focus_span": {
+    "start": 518,
+    "end": 725,
+    "sha256": "c27e151ecd4b01e5ec6db11f3826ba1fbec6a0aa8b9184e4eb08f253b6837146"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When are written reasons required? Name the rule reasons.",
+  "usage": {
+    "elapsed_ms": 1745.58,
+    "prompt_sha256": "504e62f90bd4e464874406cf88b67d02aec78d1c87d5cf838cc291c7d16b7f69",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 130932559
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1745.58,
+        "prompt_sha256": "504e62f90bd4e464874406cf88b67d02aec78d1c87d5cf838cc291c7d16b7f69",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 130932559
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "written_reasons_required",
+    "meaning": "true means the visa grant criteria were not satisfied or the provision prevented the grant, and subsection (3) does not apply",
+    "inputs": [
+      "subsec3_applies",
+      "criterion_satisfied",
+      "provision_prevented_grant"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subsec3_applies",
+          "value": false
+        },
+        {
+          "input": "criterion_satisfied",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "subsec3_applies",
+          "value": false
+        },
+        {
+          "input": "provision_prevented_grant",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "non-disclosable information is not modeled",
+      "the content of the reasons is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "subsec3_applies"
+            }
+          },
+          {
+            "not": {
+              "var": "criterion_satisfied"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "subsec3_applies"
+            }
+          },
+          {
+            "var": "provision_prevented_grant"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 518,
+    "end": 724,
+    "sha256": "ca166715fdf45b56204c104b10ca98a2f9754c0e4e34649f363d434e889726b8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

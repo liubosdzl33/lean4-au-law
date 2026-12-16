@@ -2229,6 +2229,219 @@ theorem corp_interest_constitution_depends_on_constitutionalRestriction :
 theorem corp_interest_constitution_rejecting_assignment :
     corp_interest_constitution false = false := rfl
 
+/- Reviewed on 2026-12-17. The replaceable rule applies to the specified proprietary-company director after meeting disclosure under section 191 or where disclosure is not required.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 ).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a. -/
+def corp_prop_vote_scope (replaceableRuleApplies proprietary director materialInterest relatesToCompany disclosedAtMeeting noDisclosureRequired : Bool) : Bool :=
+  (replaceableRuleApplies && proprietary && director && materialInterest && relatesToCompany && (disclosedAtMeeting || noDisclosureRequired))
+theorem corp_prop_vote_scope_satisfying_assignment :
+    corp_prop_vote_scope true true true true true false true = true := rfl
+theorem corp_prop_vote_scope_depends_on_replaceableRuleApplies :
+    (corp_prop_vote_scope false true true true true false true = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_proprietary :
+    (corp_prop_vote_scope true false true true true false true = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_director :
+    (corp_prop_vote_scope true true false true true false true = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_materialInterest :
+    (corp_prop_vote_scope true true true false true false true = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_relatesToCompany :
+    (corp_prop_vote_scope true true true true false false true = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_disclosedAtMeeting :
+    (corp_prop_vote_scope true true true true true false false = false) ∧
+      corp_prop_vote_scope true true true true true true false = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_depends_on_noDisclosureRequired :
+    (corp_prop_vote_scope true true true true true false false = false) ∧
+      corp_prop_vote_scope true true true true true false true = true := by constructor <;> rfl
+theorem corp_prop_vote_scope_rejecting_assignment :
+    corp_prop_vote_scope false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Where section 194 applies the director may vote on matters relating to the interest and related transactions may proceed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 ).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a. -/
+def corp_prop_vote_permission (section194Applies : Bool) : Bool :=
+  section194Applies
+theorem corp_prop_vote_permission_satisfying_assignment :
+    corp_prop_vote_permission true = true := rfl
+theorem corp_prop_vote_permission_depends_on_section194Applies :
+    (corp_prop_vote_permission false = false) ∧
+      corp_prop_vote_permission true = true := by constructor <;> rfl
+theorem corp_prop_vote_permission_rejecting_assignment :
+    corp_prop_vote_permission false = false := rfl
+
+/- Reviewed on 2026-12-17. Retention of benefits and protection against avoidance merely for the interest require prior disclosure if section 191 requires disclosure.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 ).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a. -/
+def corp_prop_benefit_protection (section194Applies disclosureRequired disclosedBeforeTransaction : Bool) : Bool :=
+  (section194Applies && ((!disclosureRequired) || disclosedBeforeTransaction))
+theorem corp_prop_benefit_protection_satisfying_assignment :
+    corp_prop_benefit_protection true false false = true := rfl
+theorem corp_prop_benefit_protection_depends_on_section194Applies :
+    (corp_prop_benefit_protection false false false = false) ∧
+      corp_prop_benefit_protection true false false = true := by constructor <;> rfl
+theorem corp_prop_benefit_protection_depends_on_disclosureRequired :
+    (corp_prop_benefit_protection true false false = true) ∧
+      corp_prop_benefit_protection true true false = false := by constructor <;> rfl
+theorem corp_prop_benefit_protection_depends_on_disclosedBeforeTransaction :
+    (corp_prop_benefit_protection true true false = false) ∧
+      corp_prop_benefit_protection true true true = true := by constructor <;> rfl
+theorem corp_prop_benefit_protection_rejecting_assignment :
+    corp_prop_benefit_protection false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A public-company director with a material personal interest in a matter being considered is restricted from presence and voting, subject to subsection (1A).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_restriction (publicCompany director materialInterest matterAtMeeting : Bool) : Bool :=
+  (publicCompany && director && materialInterest && matterAtMeeting)
+theorem corp_public_restriction_satisfying_assignment :
+    corp_public_restriction true true true true = true := rfl
+theorem corp_public_restriction_depends_on_publicCompany :
+    (corp_public_restriction false true true true = false) ∧
+      corp_public_restriction true true true true = true := by constructor <;> rfl
+theorem corp_public_restriction_depends_on_director :
+    (corp_public_restriction true false true true = false) ∧
+      corp_public_restriction true true true true = true := by constructor <;> rfl
+theorem corp_public_restriction_depends_on_materialInterest :
+    (corp_public_restriction true true false true = false) ∧
+      corp_public_restriction true true true true = true := by constructor <;> rfl
+theorem corp_public_restriction_depends_on_matterAtMeeting :
+    (corp_public_restriction true true true false = false) ∧
+      corp_public_restriction true true true true = true := by constructor <;> rfl
+theorem corp_public_restriction_rejecting_assignment :
+    corp_public_restriction false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disinterested directors may approve participation by a resolution identifying the director and the nature, extent and relation of the interest, and stating satisfaction that it should not disqualify.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_resolution (disinterestedDirectorsResolved identifiesDirectorInterestRelation statesNoDisqualification : Bool) : Bool :=
+  (disinterestedDirectorsResolved && identifiesDirectorInterestRelation && statesNoDisqualification)
+theorem corp_public_resolution_satisfying_assignment :
+    corp_public_resolution true true true = true := rfl
+theorem corp_public_resolution_depends_on_disinterestedDirectorsResolved :
+    (corp_public_resolution false true true = false) ∧
+      corp_public_resolution true true true = true := by constructor <;> rfl
+theorem corp_public_resolution_depends_on_identifiesDirectorInterestRelation :
+    (corp_public_resolution true false true = false) ∧
+      corp_public_resolution true true true = true := by constructor <;> rfl
+theorem corp_public_resolution_depends_on_statesNoDisqualification :
+    (corp_public_resolution true true false = false) ∧
+      corp_public_resolution true true true = true := by constructor <;> rfl
+theorem corp_public_resolution_rejecting_assignment :
+    corp_public_resolution false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Participation is permitted if authorised by an ASIC declaration or order under section 196.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_asic (entitledUnder196 : Bool) : Bool :=
+  entitledUnder196
+theorem corp_public_asic_satisfying_assignment :
+    corp_public_asic true = true := rfl
+theorem corp_public_asic_depends_on_entitledUnder196 :
+    (corp_public_asic false = false) ∧
+      corp_public_asic true = true := by constructor <;> rfl
+theorem corp_public_asic_rejecting_assignment :
+    corp_public_asic false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1A) excludes the restriction where subsection (2) or (3) permits presence or section 191 does not require disclosure.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_exception (allowedByResolution allowedByASIC noDisclosureRequired : Bool) : Bool :=
+  (allowedByResolution || allowedByASIC || noDisclosureRequired)
+theorem corp_public_exception_satisfying_assignment :
+    corp_public_exception false false true = true := rfl
+theorem corp_public_exception_depends_on_allowedByResolution :
+    (corp_public_exception false false false = false) ∧
+      corp_public_exception true false false = true := by constructor <;> rfl
+theorem corp_public_exception_depends_on_allowedByASIC :
+    (corp_public_exception false false false = false) ∧
+      corp_public_exception false true false = true := by constructor <;> rfl
+theorem corp_public_exception_depends_on_noDisclosureRequired :
+    (corp_public_exception false false false = false) ∧
+      corp_public_exception false false true = true := by constructor <;> rfl
+theorem corp_public_exception_rejecting_assignment :
+    corp_public_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The presence and voting restriction operates when subsection (1) applies and subsection (1A) does not.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_prohibited (restrictionApplies exceptionApplies : Bool) : Bool :=
+  (restrictionApplies && (!exceptionApplies))
+theorem corp_public_prohibited_satisfying_assignment :
+    corp_public_prohibited true false = true := rfl
+theorem corp_public_prohibited_depends_on_restrictionApplies :
+    (corp_public_prohibited false false = false) ∧
+      corp_public_prohibited true false = true := by constructor <;> rfl
+theorem corp_public_prohibited_depends_on_exceptionApplies :
+    (corp_public_prohibited true false = true) ∧
+      corp_public_prohibited true true = false := by constructor <;> rfl
+theorem corp_public_prohibited_rejecting_assignment :
+    corp_public_prohibited false false = false := rfl
+
+/- Reviewed on 2026-12-17. If subsection (1) prevents a quorum, one or more directors including interested directors may call a general meeting to resolve the matter.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_general_meeting (noQuorumBecauseRestriction : Bool) : Bool :=
+  noQuorumBecauseRestriction
+theorem corp_public_general_meeting_satisfying_assignment :
+    corp_public_general_meeting true = true := rfl
+theorem corp_public_general_meeting_depends_on_noQuorumBecauseRestriction :
+    (corp_public_general_meeting false = false) ∧
+      corp_public_general_meeting true = true := by constructor <;> rfl
+theorem corp_public_general_meeting_rejecting_assignment :
+    corp_public_general_meeting false = false := rfl
+
+/- Reviewed on 2026-12-17. Contravention of section 195 or a condition of a section 196 declaration or order does not affect the validity of a resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_resolution_validity (contraventionSectionOrASICCondition : Bool) : Bool :=
+  contraventionSectionOrASICCondition
+theorem corp_public_resolution_validity_satisfying_assignment :
+    corp_public_resolution_validity true = true := rfl
+theorem corp_public_resolution_validity_depends_on_contraventionSectionOrASICCondition :
+    (corp_public_resolution_validity false = false) ∧
+      corp_public_resolution_validity true = true := by constructor <;> rfl
+theorem corp_public_resolution_validity_rejecting_assignment :
+    corp_public_resolution_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) is an offence of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0. -/
+def corp_public_strict_offence (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_public_strict_offence_satisfying_assignment :
+    corp_public_strict_offence true = true := rfl
+theorem corp_public_strict_offence_depends_on_offenceBasedOnSubsection1 :
+    (corp_public_strict_offence false = false) ∧
+      corp_public_strict_offence true = true := by constructor <;> rfl
+theorem corp_public_strict_offence_rejecting_assignment :
+    corp_public_strict_offence false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -3620,5 +3833,137 @@ theorem corp_interest_constitution_input_assignments_are_distinct : (booleanAssi
 theorem corp_interest_constitution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_interest_constitution_truth_table_true_count : booleanTrueCount corp_interest_constitution_truth_table = 1 := by decide
 theorem corp_interest_constitution_truth_table_false_count : booleanFalseCount corp_interest_constitution_truth_table = 1 := by decide
+
+def corp_prop_vote_scope_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, proprietary, director, materialInterest, relatesToCompany, disclosedAtMeeting, noDisclosureRequired] =>
+        corp_prop_vote_scope replaceableRuleApplies proprietary director materialInterest relatesToCompany disclosedAtMeeting noDisclosureRequired
+    | _ => false)
+theorem corp_prop_vote_scope_truth_table_row_count : corp_prop_vote_scope_truth_table.length = 128 := by simp [corp_prop_vote_scope_truth_table, booleanAssignments_length]
+theorem corp_prop_vote_scope_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_prop_vote_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_prop_vote_scope_truth_table_true_count : booleanTrueCount corp_prop_vote_scope_truth_table = 3 := by decide
+theorem corp_prop_vote_scope_truth_table_false_count : booleanFalseCount corp_prop_vote_scope_truth_table = 125 := by decide
+
+def corp_prop_vote_permission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section194Applies] =>
+        corp_prop_vote_permission section194Applies
+    | _ => false)
+theorem corp_prop_vote_permission_truth_table_row_count : corp_prop_vote_permission_truth_table.length = 2 := by simp [corp_prop_vote_permission_truth_table, booleanAssignments_length]
+theorem corp_prop_vote_permission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_prop_vote_permission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_prop_vote_permission_truth_table_true_count : booleanTrueCount corp_prop_vote_permission_truth_table = 1 := by decide
+theorem corp_prop_vote_permission_truth_table_false_count : booleanFalseCount corp_prop_vote_permission_truth_table = 1 := by decide
+
+def corp_prop_benefit_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section194Applies, disclosureRequired, disclosedBeforeTransaction] =>
+        corp_prop_benefit_protection section194Applies disclosureRequired disclosedBeforeTransaction
+    | _ => false)
+theorem corp_prop_benefit_protection_truth_table_row_count : corp_prop_benefit_protection_truth_table.length = 8 := by simp [corp_prop_benefit_protection_truth_table, booleanAssignments_length]
+theorem corp_prop_benefit_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_prop_benefit_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_prop_benefit_protection_truth_table_true_count : booleanTrueCount corp_prop_benefit_protection_truth_table = 3 := by decide
+theorem corp_prop_benefit_protection_truth_table_false_count : booleanFalseCount corp_prop_benefit_protection_truth_table = 5 := by decide
+
+def corp_public_restriction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [publicCompany, director, materialInterest, matterAtMeeting] =>
+        corp_public_restriction publicCompany director materialInterest matterAtMeeting
+    | _ => false)
+theorem corp_public_restriction_truth_table_row_count : corp_public_restriction_truth_table.length = 16 := by simp [corp_public_restriction_truth_table, booleanAssignments_length]
+theorem corp_public_restriction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_public_restriction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_public_restriction_truth_table_true_count : booleanTrueCount corp_public_restriction_truth_table = 1 := by decide
+theorem corp_public_restriction_truth_table_false_count : booleanFalseCount corp_public_restriction_truth_table = 15 := by decide
+
+def corp_public_resolution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disinterestedDirectorsResolved, identifiesDirectorInterestRelation, statesNoDisqualification] =>
+        corp_public_resolution disinterestedDirectorsResolved identifiesDirectorInterestRelation statesNoDisqualification
+    | _ => false)
+theorem corp_public_resolution_truth_table_row_count : corp_public_resolution_truth_table.length = 8 := by simp [corp_public_resolution_truth_table, booleanAssignments_length]
+theorem corp_public_resolution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_public_resolution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_public_resolution_truth_table_true_count : booleanTrueCount corp_public_resolution_truth_table = 1 := by decide
+theorem corp_public_resolution_truth_table_false_count : booleanFalseCount corp_public_resolution_truth_table = 7 := by decide
+
+def corp_public_asic_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [entitledUnder196] =>
+        corp_public_asic entitledUnder196
+    | _ => false)
+theorem corp_public_asic_truth_table_row_count : corp_public_asic_truth_table.length = 2 := by simp [corp_public_asic_truth_table, booleanAssignments_length]
+theorem corp_public_asic_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_public_asic_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_public_asic_truth_table_true_count : booleanTrueCount corp_public_asic_truth_table = 1 := by decide
+theorem corp_public_asic_truth_table_false_count : booleanFalseCount corp_public_asic_truth_table = 1 := by decide
+
+def corp_public_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allowedByResolution, allowedByASIC, noDisclosureRequired] =>
+        corp_public_exception allowedByResolution allowedByASIC noDisclosureRequired
+    | _ => false)
+theorem corp_public_exception_truth_table_row_count : corp_public_exception_truth_table.length = 8 := by simp [corp_public_exception_truth_table, booleanAssignments_length]
+theorem corp_public_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_public_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_public_exception_truth_table_true_count : booleanTrueCount corp_public_exception_truth_table = 7 := by decide
+theorem corp_public_exception_truth_table_false_count : booleanFalseCount corp_public_exception_truth_table = 1 := by decide
+
+def corp_public_prohibited_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [restrictionApplies, exceptionApplies] =>
+        corp_public_prohibited restrictionApplies exceptionApplies
+    | _ => false)
+theorem corp_public_prohibited_truth_table_row_count : corp_public_prohibited_truth_table.length = 4 := by simp [corp_public_prohibited_truth_table, booleanAssignments_length]
+theorem corp_public_prohibited_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_public_prohibited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_public_prohibited_truth_table_true_count : booleanTrueCount corp_public_prohibited_truth_table = 1 := by decide
+theorem corp_public_prohibited_truth_table_false_count : booleanFalseCount corp_public_prohibited_truth_table = 3 := by decide
+
+def corp_public_general_meeting_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noQuorumBecauseRestriction] =>
+        corp_public_general_meeting noQuorumBecauseRestriction
+    | _ => false)
+theorem corp_public_general_meeting_truth_table_row_count : corp_public_general_meeting_truth_table.length = 2 := by simp [corp_public_general_meeting_truth_table, booleanAssignments_length]
+theorem corp_public_general_meeting_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_public_general_meeting_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_public_general_meeting_truth_table_true_count : booleanTrueCount corp_public_general_meeting_truth_table = 1 := by decide
+theorem corp_public_general_meeting_truth_table_false_count : booleanFalseCount corp_public_general_meeting_truth_table = 1 := by decide
+
+def corp_public_resolution_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contraventionSectionOrASICCondition] =>
+        corp_public_resolution_validity contraventionSectionOrASICCondition
+    | _ => false)
+theorem corp_public_resolution_validity_truth_table_row_count : corp_public_resolution_validity_truth_table.length = 2 := by simp [corp_public_resolution_validity_truth_table, booleanAssignments_length]
+theorem corp_public_resolution_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_public_resolution_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_public_resolution_validity_truth_table_true_count : booleanTrueCount corp_public_resolution_validity_truth_table = 1 := by decide
+theorem corp_public_resolution_validity_truth_table_false_count : booleanFalseCount corp_public_resolution_validity_truth_table = 1 := by decide
+
+def corp_public_strict_offence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_public_strict_offence offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_public_strict_offence_truth_table_row_count : corp_public_strict_offence_truth_table.length = 2 := by simp [corp_public_strict_offence_truth_table, booleanAssignments_length]
+theorem corp_public_strict_offence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_public_strict_offence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_public_strict_offence_truth_table_true_count : booleanTrueCount corp_public_strict_offence_truth_table = 1 := by decide
+theorem corp_public_strict_offence_truth_table_false_count : booleanFalseCount corp_public_strict_offence_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

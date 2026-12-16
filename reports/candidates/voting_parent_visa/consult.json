@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:13:57.687787+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "61CA",
+  "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+  "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues",
+  "extractor_version": 5,
+  "provision_sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 361,
+    "sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When are parents encouraged to consult? Name the rule consult.",
+  "usage": {
+    "elapsed_ms": 2302.57,
+    "prompt_sha256": "71f12d676f94980ae43ea7a93ab5cc13be807733ff3bdd8be8a04d6da445726c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 130462730
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2302.57,
+        "prompt_sha256": "71f12d676f94980ae43ea7a93ab5cc13be807733ff3bdd8be8a04d6da445726c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 130462730
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consult",
+    "meaning": "true means parents are encouraged to consult when it is safe to do so and there are no court orders preventing it, and the best interests of the child are considered.",
+    "inputs": [
+      "notice_given",
+      "court_orders_present",
+      "child_age_less_18",
+      "best_interests_considered"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "court_orders_present",
+          "value": false
+        },
+        {
+          "input": "child_age_less_18",
+          "value": true
+        },
+        {
+          "input": "best_interests_considered",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the text does not specify what constitutes a 'major long-term issue'",
+      "the text does not define 'safe to do so'",
+      "the text does not clarify what 'best interests' entails in practice"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "not": {
+          "var": "court_orders_present"
+        }
+      },
+      {
+        "var": "child_age_less_18"
+      },
+      {
+        "var": "best_interests_considered"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 175,
+    "sha256": "676a6a5b738afada5f67d387e6969890fb2be5c3174fab0928644a46fdc8105a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

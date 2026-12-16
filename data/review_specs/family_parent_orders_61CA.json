@@ -1,0 +1,68 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61CA",
+  "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+  "provision_sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61CA": {
+      "start": 0,
+      "end": 361,
+      "sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parent_consult_encouraged",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parents",
+        "childUnder18",
+        "safe",
+        "subjectToOrders",
+        "majorLongTermIssue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parents"
+          },
+          {
+            "var": "childUnder18"
+          },
+          {
+            "var": "safe"
+          },
+          {
+            "var": "subjectToOrders"
+          },
+          {
+            "var": "majorLongTermIssue"
+          }
+        ]
+      },
+      "review_note": "Parents of a child under 18 are encouraged, where safe and subject to court orders, to consult on major long-term issues.",
+      "passage_ids": [
+        "61CA"
+      ]
+    },
+    {
+      "id": "family_parent_consult_best",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consultingUnderSection"
+      ],
+      "formula": {
+        "var": "consultingUnderSection"
+      },
+      "review_note": "In such consultation, parents are encouraged to regard the child\u2019s best interests as paramount.",
+      "passage_ids": [
+        "61CA"
+      ]
+    }
+  ]
+}

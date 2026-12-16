@@ -1,0 +1,111 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61E",
+  "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+  "provision_sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61E": {
+      "start": 0,
+      "end": 537,
+      "sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b"
+    },
+    "61E(1)": {
+      "start": 50,
+      "end": 303,
+      "sha256": "d7269b79640758aa41c2651d64e75ef0baebda8154a0bb212c216f8b3d31f9fd"
+    },
+    "61E(2)": {
+      "start": 303,
+      "end": 537,
+      "sha256": "c8107cb7044f3ab251a666b3f689c6df7cb0781c57ef268a6de2804d56f90179"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_adoption_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "adopted",
+        "priorResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adopted"
+          },
+          {
+            "var": "priorResponsibility"
+          }
+        ]
+      },
+      "review_note": "The section applies where the child is adopted and a person had parental responsibility immediately before adoption, in full or limited extent.",
+      "passage_ids": [
+        "61E(1)"
+      ]
+    },
+    {
+      "id": "family_adoption_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedAdoptingParent",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedAdoptingParent"
+          },
+          {
+            "not": {
+              "var": "leaveGranted"
+            }
+          }
+        ]
+      },
+      "review_note": "Responsibility does not end under subsection (2) if adoption is by a prescribed adopting parent and leave under section 60G was not granted.",
+      "passage_ids": [
+        "61E(2)"
+      ]
+    },
+    {
+      "id": "family_adoption_ends",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "adoptionScope",
+        "prescribedAdoptingParent",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adoptionScope"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "prescribedAdoptingParent"
+                },
+                {
+                  "not": {
+                    "var": "leaveGranted"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Responsibility ends on adoption unless the prescribed-adopting-parent and no-leave exception applies.",
+      "passage_ids": [
+        "61E(2)"
+      ]
+    }
+  ]
+}

@@ -246,6 +246,21 @@ def render_boolean_formula(node: dict) -> str:
     raise ValueError(f"unsupported reviewed Boolean formula operator: {operator!r}")
 
 
+# Common Lean command and term keywords cannot be used as bare binders.
+# The Lean build remains the final check for the complete generated syntax.
+LEAN_BINDER_KEYWORDS = frozenset(
+    "public private protected if then else let def theorem match with fun by where "
+    "in do return open namespace end section variable class structure inductive opaque "
+    "axiom import export local scoped noncomputable unsafe partial mutual deriving "
+    "extends forall exists show from have suffices calc sorry true false".split()
+)
+
+
+def lean_boolean_binder(name: object) -> bool:
+    return (isinstance(name, str) and bool(re.fullmatch(r"[a-z][A-Za-z0-9_]*", name))
+            and name not in LEAN_BINDER_KEYWORDS)
+
+
 def validate_rule(rule: dict, source_by_key: dict[str, dict]) -> None:
     expected_keys = {
         "fixed_annual_payment": FIXED_PAYMENT_KEYS,
@@ -392,7 +407,7 @@ def validate_rule(rule: dict, source_by_key: dict[str, dict]) -> None:
         if (
             not isinstance(variables, list)
             or not 1 <= len(variables) <= MAX_LEAN_TRUTH_TABLE_WIDTH
-            or any(not isinstance(name, str) or not re.fullmatch(r"[a-z][A-Za-z0-9_]*", name) for name in variables)
+            or any(not lean_boolean_binder(name) for name in variables)
             or len(set(variables)) != len(variables)
         ):
             raise ValueError(

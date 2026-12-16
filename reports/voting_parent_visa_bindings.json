@@ -1,0 +1,585 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/voting_parent_visa/proprietary.json",
+      "candidate_sha256": "9c01ba6f99ffac982d6920eb4c8a30ddea3334605b48c4fc5c0f17feed0512ec",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+      "reviewed_rule": "corp_prop_vote_scope",
+      "reviewed_formula_sha256": "7a0be9b4fc954832aaab9fe5b335230c75dfdd5069920b2265c360eac532441a",
+      "assumptions": "Assume section 194 applies as a replaceable rule and the director has a relevant material interest. Timing affects benefit protection under paragraphs (e) and (f), not voting permission.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "disclosed": false,
+            "noDisclosure": true,
+            "late": false
+          },
+          "candidate_inputs": {
+            "disclosure_made_at_director_meeting": false,
+            "interest_does_not_need_disclosure": true,
+            "transaction_entered_before_disclosure": false
+          },
+          "reviewed_inputs": {
+            "replaceableRuleApplies": true,
+            "proprietary": true,
+            "director": true,
+            "materialInterest": true,
+            "relatesToCompany": true,
+            "disclosedAtMeeting": false,
+            "noDisclosureRequired": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "disclosed": false,
+            "noDisclosure": true,
+            "late": true
+          },
+          "candidate_inputs": {
+            "disclosure_made_at_director_meeting": false,
+            "interest_does_not_need_disclosure": true,
+            "transaction_entered_before_disclosure": true
+          },
+          "reviewed_inputs": {
+            "replaceableRuleApplies": true,
+            "proprietary": true,
+            "director": true,
+            "materialInterest": true,
+            "relatesToCompany": true,
+            "disclosedAtMeeting": false,
+            "noDisclosureRequired": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "disclosed": true,
+            "noDisclosure": false,
+            "late": false
+          },
+          "candidate_inputs": {
+            "disclosure_made_at_director_meeting": true,
+            "interest_does_not_need_disclosure": false,
+            "transaction_entered_before_disclosure": false
+          },
+          "reviewed_inputs": {
+            "replaceableRuleApplies": true,
+            "proprietary": true,
+            "director": true,
+            "materialInterest": true,
+            "relatesToCompany": true,
+            "disclosedAtMeeting": true,
+            "noDisclosureRequired": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/public.json",
+      "candidate_sha256": "5e0119dd1a9736ed5d8abbad525dfe24c715ddb98dd7ced666e4195224df7fde",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
+      "reviewed_rule": "corp_public_resolution",
+      "reviewed_formula_sha256": "f398a9e345a96fb4bef13d7134108eb345a65877ad5d006fa34c110c601ebf0a",
+      "assumptions": "Assume disinterested directors. Identification includes the director, nature, extent and relationship. Notice is not an independent subsection 195(2) requirement.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "resolved": true,
+            "identified": true,
+            "satisfied": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "resolution_passed": true,
+            "interest_identified": true,
+            "satisfaction_expressed": true
+          },
+          "reviewed_inputs": {
+            "disinterestedDirectorsResolved": true,
+            "identifiesDirectorInterestRelation": true,
+            "statesNoDisqualification": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/consult.json",
+      "candidate_sha256": "fa07791c1a4a9ccf000b4bcfc2fc506304437fbe2a0a1e1b696005616cc08d13",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
+      "reviewed_rule": "family_parent_consult_encouraged",
+      "reviewed_formula_sha256": "a33c9e95c1be635bc51b1cc472fb2e2bfdd38d75ea66a66fd885681751cac9a5",
+      "assumptions": "Assume parents and a major long-term issue. An existing order may permit consultation. Best interests is the paramount consideration in consultation, not a precondition to encouragement. With no court order, the orders condition is satisfied.",
+      "assignments": 48,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "orders": false,
+            "age": true,
+            "best": false,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "court_orders_present": false,
+            "child_age_less_18": true,
+            "best_interests_considered": false
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "orders": false,
+            "age": true,
+            "best": true,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "court_orders_present": false,
+            "child_age_less_18": true,
+            "best_interests_considered": true
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "orders": true,
+            "age": true,
+            "best": false,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "court_orders_present": true,
+            "child_age_less_18": true,
+            "best_interests_considered": false
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "orders": true,
+            "age": true,
+            "best": true,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "court_orders_present": true,
+            "child_age_less_18": true,
+            "best_interests_considered": true
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "orders": false,
+            "age": true,
+            "best": false,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "court_orders_present": false,
+            "child_age_less_18": true,
+            "best_interests_considered": false
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "orders": false,
+            "age": true,
+            "best": true,
+            "safe": false,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "court_orders_present": false,
+            "child_age_less_18": true,
+            "best_interests_considered": true
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": false,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "orders": true,
+            "age": true,
+            "best": false,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "court_orders_present": true,
+            "child_age_less_18": true,
+            "best_interests_considered": false
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "orders": true,
+            "age": true,
+            "best": true,
+            "safe": true,
+            "consistent": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "court_orders_present": true,
+            "child_age_less_18": true,
+            "best_interests_considered": true
+          },
+          "reviewed_inputs": {
+            "parents": true,
+            "childUnder18": true,
+            "safe": true,
+            "subjectToOrders": true,
+            "majorLongTermIssue": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/adoption.json",
+      "candidate_sha256": "73179225547c7c23390a535484bf5a50da9fbc666f1a886d94c029580ec33729",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
+      "reviewed_rule": "family_adoption_ends",
+      "reviewed_formula_sha256": "a5fb97d28eb55105c51ff1f1a121892aef56d318a37c358ea452e89d27cb6f59",
+      "assumptions": "Compare the draft’s stated result, ending responsibility, with section 61E(2). The draft does not represent the adoption and prior-responsibility scope.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "adopted": false,
+            "prior": false,
+            "prescribed": true,
+            "leave": false
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": true,
+            "leave_granted_60g": false
+          },
+          "reviewed_inputs": {
+            "adoptionScope": false,
+            "prescribedAdoptingParent": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "adopted": false,
+            "prior": true,
+            "prescribed": true,
+            "leave": false
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": true,
+            "leave_granted_60g": false
+          },
+          "reviewed_inputs": {
+            "adoptionScope": false,
+            "prescribedAdoptingParent": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "adopted": true,
+            "prior": false,
+            "prescribed": true,
+            "leave": false
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": true,
+            "leave_granted_60g": false
+          },
+          "reviewed_inputs": {
+            "adoptionScope": false,
+            "prescribedAdoptingParent": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "adopted": true,
+            "prior": true,
+            "prescribed": false,
+            "leave": false
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": false,
+            "leave_granted_60g": false
+          },
+          "reviewed_inputs": {
+            "adoptionScope": true,
+            "prescribedAdoptingParent": false,
+            "leaveGranted": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "adopted": true,
+            "prior": true,
+            "prescribed": false,
+            "leave": true
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": false,
+            "leave_granted_60g": true
+          },
+          "reviewed_inputs": {
+            "adoptionScope": true,
+            "prescribedAdoptingParent": false,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "adopted": true,
+            "prior": true,
+            "prescribed": true,
+            "leave": false
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": true,
+            "leave_granted_60g": false
+          },
+          "reviewed_inputs": {
+            "adoptionScope": true,
+            "prescribedAdoptingParent": true,
+            "leaveGranted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "adopted": true,
+            "prior": true,
+            "prescribed": true,
+            "leave": true
+          },
+          "candidate_inputs": {
+            "prescribed_adopting_parent": true,
+            "leave_granted_60g": true
+          },
+          "reviewed_inputs": {
+            "adoptionScope": true,
+            "prescribedAdoptingParent": true,
+            "leaveGranted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/reasons.json",
+      "candidate_sha256": "1fc3d3be7bd5d0d51e647aec3eb026b7592727b47bc564dbabe88377b7e2e083",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
+      "reviewed_rule": "migration_notice_reasons",
+      "reviewed_formula_sha256": "8a1504e04a0a80f6729915a5a7fbf1380250257f3e66e8d34615c10d3293817c",
+      "assumptions": "Assume a section 66 refusal notice. The draft conditions reasons on a failed criterion or prevention; the reviewed screen records the paragraph (2)(c) requirement subject to subsection (3).",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "offshore": false,
+            "noReview": false,
+            "criterionSatisfied": true,
+            "prevented": false
+          },
+          "candidate_inputs": {
+            "subsec3_applies": false,
+            "criterion_satisfied": true,
+            "provision_prevented_grant": false
+          },
+          "reviewed_inputs": {
+            "refusalNotice": true,
+            "offshoreOnly": false,
+            "noPart5Review": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "offshore": false,
+            "noReview": true,
+            "criterionSatisfied": true,
+            "prevented": false
+          },
+          "candidate_inputs": {
+            "subsec3_applies": false,
+            "criterion_satisfied": true,
+            "provision_prevented_grant": false
+          },
+          "reviewed_inputs": {
+            "refusalNotice": true,
+            "offshoreOnly": false,
+            "noPart5Review": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "offshore": true,
+            "noReview": false,
+            "criterionSatisfied": true,
+            "prevented": false
+          },
+          "candidate_inputs": {
+            "subsec3_applies": false,
+            "criterion_satisfied": true,
+            "provision_prevented_grant": false
+          },
+          "reviewed_inputs": {
+            "refusalNotice": true,
+            "offshoreOnly": true,
+            "noPart5Review": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/record.json",
+      "candidate_sha256": "b981772df64e66f0093b8777d2b1fd6735330295097c7cde3ffe097776784387",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:7c7c6d84d69556db86c3e932dad068d53e4921f18fea5d37b2b1cadffc217722",
+      "reviewed_rule": "migration_decision_time",
+      "reviewed_formula_sha256": "3108ef8eb06309dcbd444948f2331d17d22d1e064883593b4d5873f88287b3a8",
+      "assumptions": "The record is the Minister’s record of a grant or refusal under section 67. The comparison covers the trigger, not timestamp values.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "3078d9782bf8b018cf6d178623c24ca51444293ebfef33b1f7f73b0229c1ce7f"
+}

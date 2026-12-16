@@ -308,6 +308,357 @@ theorem migration_3a_valid_application_excluded_depends_on_substantial_differenc
 theorem migration_3a_valid_application_excluded_rejecting_assignment :
     migration_3a_valid_application_excluded false false false = false := rfl
 
+/- Reviewed on 2026-12-17. An application put aside under section 94 is not considered for subsection (1) until removed from the pool under subsection 95(3).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5. -/
+def migration_pool_considered (putAside removedFromPool : Bool) : Bool :=
+  ((!putAside) || removedFromPool)
+theorem migration_pool_considered_satisfying_assignment :
+    migration_pool_considered false false = true := rfl
+theorem migration_pool_considered_depends_on_putAside :
+    (migration_pool_considered false false = true) ∧
+      migration_pool_considered true false = false := by constructor <;> rfl
+theorem migration_pool_considered_depends_on_removedFromPool :
+    (migration_pool_considered true false = false) ∧
+      migration_pool_considered true true = true := by constructor <;> rfl
+theorem migration_pool_considered_rejecting_assignment :
+    migration_pool_considered true false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 65(1) follows consideration of a valid application, subject to sections 84 and 86 and the pool rule. Ordinary decision availability is assessed separately.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5. -/
+def migration_decision_scope (validApplication considered ordinaryDecisionAvailable poolConsiderationAllowed : Bool) : Bool :=
+  (validApplication && considered && ordinaryDecisionAvailable && poolConsiderationAllowed)
+theorem migration_decision_scope_satisfying_assignment :
+    migration_decision_scope true true true true = true := rfl
+theorem migration_decision_scope_depends_on_validApplication :
+    (migration_decision_scope false true true true = false) ∧
+      migration_decision_scope true true true true = true := by constructor <;> rfl
+theorem migration_decision_scope_depends_on_considered :
+    (migration_decision_scope true false true true = false) ∧
+      migration_decision_scope true true true true = true := by constructor <;> rfl
+theorem migration_decision_scope_depends_on_ordinaryDecisionAvailable :
+    (migration_decision_scope true true false true = false) ∧
+      migration_decision_scope true true true true = true := by constructor <;> rfl
+theorem migration_decision_scope_depends_on_poolConsiderationAllowed :
+    (migration_decision_scope true true true false = false) ∧
+      migration_decision_scope true true true true = true := by constructor <;> rfl
+theorem migration_decision_scope_rejecting_assignment :
+    migration_decision_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Grant requires satisfaction as to health criteria if any, other prescribed criteria, absence of legal prevention and payment of any charge payable.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5. -/
+def migration_grant_conditions (healthSatisfied otherCriteriaSatisfied noLegalBar chargePaid : Bool) : Bool :=
+  (healthSatisfied && otherCriteriaSatisfied && noLegalBar && chargePaid)
+theorem migration_grant_conditions_satisfying_assignment :
+    migration_grant_conditions true true true true = true := rfl
+theorem migration_grant_conditions_depends_on_healthSatisfied :
+    (migration_grant_conditions false true true true = false) ∧
+      migration_grant_conditions true true true true = true := by constructor <;> rfl
+theorem migration_grant_conditions_depends_on_otherCriteriaSatisfied :
+    (migration_grant_conditions true false true true = false) ∧
+      migration_grant_conditions true true true true = true := by constructor <;> rfl
+theorem migration_grant_conditions_depends_on_noLegalBar :
+    (migration_grant_conditions true true false true = false) ∧
+      migration_grant_conditions true true true true = true := by constructor <;> rfl
+theorem migration_grant_conditions_depends_on_chargePaid :
+    (migration_grant_conditions true true true false = false) ∧
+      migration_grant_conditions true true true true = true := by constructor <;> rfl
+theorem migration_grant_conditions_rejecting_assignment :
+    migration_grant_conditions false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Within subsection (1), the Minister is to grant if satisfied of all paragraph (a) conditions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5. -/
+def migration_grant (decisionInScope grantConditionsSatisfied : Bool) : Bool :=
+  (decisionInScope && grantConditionsSatisfied)
+theorem migration_grant_satisfying_assignment :
+    migration_grant true true = true := rfl
+theorem migration_grant_depends_on_decisionInScope :
+    (migration_grant false true = false) ∧
+      migration_grant true true = true := by constructor <;> rfl
+theorem migration_grant_depends_on_grantConditionsSatisfied :
+    (migration_grant true false = false) ∧
+      migration_grant true true = true := by constructor <;> rfl
+theorem migration_grant_rejecting_assignment :
+    migration_grant false false = false := rfl
+
+/- Reviewed on 2026-12-17. Within subsection (1), the Minister is to refuse if not so satisfied.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5. -/
+def migration_refuse (decisionInScope grantConditionsSatisfied : Bool) : Bool :=
+  (decisionInScope && (!grantConditionsSatisfied))
+theorem migration_refuse_satisfying_assignment :
+    migration_refuse true false = true := rfl
+theorem migration_refuse_depends_on_decisionInScope :
+    (migration_refuse false false = false) ∧
+      migration_refuse true false = true := by constructor <;> rfl
+theorem migration_refuse_depends_on_grantConditionsSatisfied :
+    (migration_refuse true false = true) ∧
+      migration_refuse true true = false := by constructor <;> rfl
+theorem migration_refuse_rejecting_assignment :
+    migration_refuse false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 66 applies to grant and refusal notification except refusals under sections 501, 501A, 501B or 501F.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_scope (grantOrRefusal excludedRefusal : Bool) : Bool :=
+  (grantOrRefusal && (!excludedRefusal))
+theorem migration_notice_scope_satisfying_assignment :
+    migration_notice_scope true false = true := rfl
+theorem migration_notice_scope_depends_on_grantOrRefusal :
+    (migration_notice_scope false false = false) ∧
+      migration_notice_scope true false = true := by constructor <;> rfl
+theorem migration_notice_scope_depends_on_excludedRefusal :
+    (migration_notice_scope true false = true) ∧
+      migration_notice_scope true true = false := by constructor <;> rfl
+theorem migration_notice_scope_rejecting_assignment :
+    migration_notice_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. When section 66 applies, the applicant must be notified in the prescribed way.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_prescribed (section66Applies : Bool) : Bool :=
+  section66Applies
+theorem migration_notice_prescribed_satisfying_assignment :
+    migration_notice_prescribed true = true := rfl
+theorem migration_notice_prescribed_depends_on_section66Applies :
+    (migration_notice_prescribed false = false) ∧
+      migration_notice_prescribed true = true := by constructor <;> rfl
+theorem migration_notice_prescribed_rejecting_assignment :
+    migration_notice_prescribed false = false := rfl
+
+/- Reviewed on 2026-12-17. A refusal notice must specify a criterion whose non-satisfaction caused refusal.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_criterion (refusalNotice criterionNotSatisfied : Bool) : Bool :=
+  (refusalNotice && criterionNotSatisfied)
+theorem migration_notice_criterion_satisfying_assignment :
+    migration_notice_criterion true true = true := rfl
+theorem migration_notice_criterion_depends_on_refusalNotice :
+    (migration_notice_criterion false true = false) ∧
+      migration_notice_criterion true true = true := by constructor <;> rfl
+theorem migration_notice_criterion_depends_on_criterionNotSatisfied :
+    (migration_notice_criterion true false = false) ∧
+      migration_notice_criterion true true = true := by constructor <;> rfl
+theorem migration_notice_criterion_rejecting_assignment :
+    migration_notice_criterion false false = false := rfl
+
+/- Reviewed on 2026-12-17. A refusal notice must specify the Act or regulations provision that prevented grant.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_provision (refusalNotice provisionPreventedGrant : Bool) : Bool :=
+  (refusalNotice && provisionPreventedGrant)
+theorem migration_notice_provision_satisfying_assignment :
+    migration_notice_provision true true = true := rfl
+theorem migration_notice_provision_depends_on_refusalNotice :
+    (migration_notice_provision false true = false) ∧
+      migration_notice_provision true true = true := by constructor <;> rfl
+theorem migration_notice_provision_depends_on_provisionPreventedGrant :
+    (migration_notice_provision true false = false) ∧
+      migration_notice_provision true true = true := by constructor <;> rfl
+theorem migration_notice_provision_rejecting_assignment :
+    migration_notice_provision false false = false := rfl
+
+/- Reviewed on 2026-12-17. Written reasons are required unless subsection (3) applies, excluding non-disclosable information.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_reasons (refusalNotice offshoreOnly noPart5Review : Bool) : Bool :=
+  (refusalNotice && (!(offshoreOnly && noPart5Review)))
+theorem migration_notice_reasons_satisfying_assignment :
+    migration_notice_reasons true false false = true := rfl
+theorem migration_notice_reasons_depends_on_refusalNotice :
+    (migration_notice_reasons false false false = false) ∧
+      migration_notice_reasons true false false = true := by constructor <;> rfl
+theorem migration_notice_reasons_depends_on_offshoreOnly :
+    (migration_notice_reasons true false true = true) ∧
+      migration_notice_reasons true true true = false := by constructor <;> rfl
+theorem migration_notice_reasons_depends_on_noPart5Review :
+    (migration_notice_reasons true true false = true) ∧
+      migration_notice_reasons true true true = false := by constructor <;> rfl
+theorem migration_notice_reasons_rejecting_assignment :
+    migration_notice_reasons false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Where the applicant has review rights under Part 5 or section 500, the notice must state the right, time, who may apply and where.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_review (refusalNotice reviewRight : Bool) : Bool :=
+  (refusalNotice && reviewRight)
+theorem migration_notice_review_satisfying_assignment :
+    migration_notice_review true true = true := rfl
+theorem migration_notice_review_depends_on_refusalNotice :
+    (migration_notice_review false true = false) ∧
+      migration_notice_review true true = true := by constructor <;> rfl
+theorem migration_notice_review_depends_on_reviewRight :
+    (migration_notice_review true false = false) ∧
+      migration_notice_review true true = true := by constructor <;> rfl
+theorem migration_notice_review_rejecting_assignment :
+    migration_notice_review false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) applies when the visa cannot be granted in the migration zone and Part 5 provides no review of refusal.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_exception (offshoreOnly noPart5Review : Bool) : Bool :=
+  (offshoreOnly && noPart5Review)
+theorem migration_notice_exception_satisfying_assignment :
+    migration_notice_exception true true = true := rfl
+theorem migration_notice_exception_depends_on_offshoreOnly :
+    (migration_notice_exception false true = false) ∧
+      migration_notice_exception true true = true := by constructor <;> rfl
+theorem migration_notice_exception_depends_on_noPart5Review :
+    (migration_notice_exception true false = false) ∧
+      migration_notice_exception true true = true := by constructor <;> rfl
+theorem migration_notice_exception_rejecting_assignment :
+    migration_notice_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to notify does not affect the validity of the decision.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_validity (failureToNotify : Bool) : Bool :=
+  failureToNotify
+theorem migration_notice_validity_satisfying_assignment :
+    migration_notice_validity true = true := rfl
+theorem migration_notice_validity_depends_on_failureToNotify :
+    (migration_notice_validity false = false) ∧
+      migration_notice_validity true = true := by constructor <;> rfl
+theorem migration_notice_validity_rejecting_assignment :
+    migration_notice_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 267 of the ART Act does not apply to notifications under this section.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_art_rules (notificationUnder66 : Bool) : Bool :=
+  notificationUnder66
+theorem migration_notice_art_rules_satisfying_assignment :
+    migration_notice_art_rules true = true := rfl
+theorem migration_notice_art_rules_depends_on_notificationUnder66 :
+    (migration_notice_art_rules false = false) ∧
+      migration_notice_art_rules true = true := by constructor <;> rfl
+theorem migration_notice_art_rules_rejecting_assignment :
+    migration_notice_art_rules false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 268 of the ART Act does not apply in relation to decisions to refuse a visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab. -/
+def migration_notice_art_reasons (visaRefusal : Bool) : Bool :=
+  visaRefusal
+theorem migration_notice_art_reasons_satisfying_assignment :
+    migration_notice_art_reasons true = true := rfl
+theorem migration_notice_art_reasons_depends_on_visaRefusal :
+    (migration_notice_art_reasons false = false) ∧
+      migration_notice_art_reasons true = true := by constructor <;> rfl
+theorem migration_notice_art_reasons_rejecting_assignment :
+    migration_notice_art_reasons false = false := rfl
+
+/- Reviewed on 2026-12-17. Grant and refusal decisions are taken to be made by the Minister causing a record of the decision.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25. -/
+def migration_record_decision (grantOrRefusal recordCaused : Bool) : Bool :=
+  (grantOrRefusal && recordCaused)
+theorem migration_record_decision_satisfying_assignment :
+    migration_record_decision true true = true := rfl
+theorem migration_record_decision_depends_on_grantOrRefusal :
+    (migration_record_decision false true = false) ∧
+      migration_record_decision true true = true := by constructor <;> rfl
+theorem migration_record_decision_depends_on_recordCaused :
+    (migration_record_decision true false = false) ∧
+      migration_record_decision true true = true := by constructor <;> rfl
+theorem migration_record_decision_rejecting_assignment :
+    migration_record_decision false false = false := rfl
+
+/- Reviewed on 2026-12-17. The record must state the day and time it was made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25. -/
+def migration_record_timestamp (recordMade : Bool) : Bool :=
+  recordMade
+theorem migration_record_timestamp_satisfying_assignment :
+    migration_record_timestamp true = true := rfl
+theorem migration_record_timestamp_depends_on_recordMade :
+    (migration_record_timestamp false = false) ∧
+      migration_record_timestamp true = true := by constructor <;> rfl
+theorem migration_record_timestamp_rejecting_assignment :
+    migration_record_timestamp false = false := rfl
+
+/- Reviewed on 2026-12-17. The decision is taken to have been made when the record is made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25. -/
+def migration_decision_time (recordMade : Bool) : Bool :=
+  recordMade
+theorem migration_decision_time_satisfying_assignment :
+    migration_decision_time true = true := rfl
+theorem migration_decision_time_depends_on_recordMade :
+    (migration_decision_time false = false) ∧
+      migration_decision_time true = true := by constructor <;> rfl
+theorem migration_decision_time_rejecting_assignment :
+    migration_decision_time false = false := rfl
+
+/- Reviewed on 2026-12-17. After the day and time of the record the Minister has no power to vary or revoke the decision under this provision.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25. -/
+def migration_no_variation (recordMade : Bool) : Bool :=
+  recordMade
+theorem migration_no_variation_satisfying_assignment :
+    migration_no_variation true = true := rfl
+theorem migration_no_variation_depends_on_recordMade :
+    (migration_no_variation false = false) ∧
+      migration_no_variation true = true := by constructor <;> rfl
+theorem migration_no_variation_rejecting_assignment :
+    migration_no_variation false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to comply with subsection (2) does not affect validity or the operation of subsection (4).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 67 Grant and refusal of visa—how and when / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c4e6b14e9beafcb45a6007e878027ab9015e548a1aa22b863aeff69c1a5c25. -/
+def migration_timestamp_validity (timestampRequirementFailed : Bool) : Bool :=
+  timestampRequirementFailed
+theorem migration_timestamp_validity_satisfying_assignment :
+    migration_timestamp_validity true = true := rfl
+theorem migration_timestamp_validity_depends_on_timestampRequirementFailed :
+    (migration_timestamp_validity false = false) ∧
+      migration_timestamp_validity true = true := by constructor <;> rfl
+theorem migration_timestamp_validity_rejecting_assignment :
+    migration_timestamp_validity false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -503,5 +854,245 @@ theorem migration_3a_valid_application_excluded_input_assignments_are_distinct :
 theorem migration_3a_valid_application_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem migration_3a_valid_application_excluded_truth_table_true_count : booleanTrueCount migration_3a_valid_application_excluded_truth_table = 3 := by decide
 theorem migration_3a_valid_application_excluded_truth_table_false_count : booleanFalseCount migration_3a_valid_application_excluded_truth_table = 5 := by decide
+
+def migration_pool_considered_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [putAside, removedFromPool] =>
+        migration_pool_considered putAside removedFromPool
+    | _ => false)
+theorem migration_pool_considered_truth_table_row_count : migration_pool_considered_truth_table.length = 4 := by simp [migration_pool_considered_truth_table, booleanAssignments_length]
+theorem migration_pool_considered_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_pool_considered_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_pool_considered_truth_table_true_count : booleanTrueCount migration_pool_considered_truth_table = 3 := by decide
+theorem migration_pool_considered_truth_table_false_count : booleanFalseCount migration_pool_considered_truth_table = 1 := by decide
+
+def migration_decision_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [validApplication, considered, ordinaryDecisionAvailable, poolConsiderationAllowed] =>
+        migration_decision_scope validApplication considered ordinaryDecisionAvailable poolConsiderationAllowed
+    | _ => false)
+theorem migration_decision_scope_truth_table_row_count : migration_decision_scope_truth_table.length = 16 := by simp [migration_decision_scope_truth_table, booleanAssignments_length]
+theorem migration_decision_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_decision_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_decision_scope_truth_table_true_count : booleanTrueCount migration_decision_scope_truth_table = 1 := by decide
+theorem migration_decision_scope_truth_table_false_count : booleanFalseCount migration_decision_scope_truth_table = 15 := by decide
+
+def migration_grant_conditions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [healthSatisfied, otherCriteriaSatisfied, noLegalBar, chargePaid] =>
+        migration_grant_conditions healthSatisfied otherCriteriaSatisfied noLegalBar chargePaid
+    | _ => false)
+theorem migration_grant_conditions_truth_table_row_count : migration_grant_conditions_truth_table.length = 16 := by simp [migration_grant_conditions_truth_table, booleanAssignments_length]
+theorem migration_grant_conditions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_grant_conditions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_grant_conditions_truth_table_true_count : booleanTrueCount migration_grant_conditions_truth_table = 1 := by decide
+theorem migration_grant_conditions_truth_table_false_count : booleanFalseCount migration_grant_conditions_truth_table = 15 := by decide
+
+def migration_grant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decisionInScope, grantConditionsSatisfied] =>
+        migration_grant decisionInScope grantConditionsSatisfied
+    | _ => false)
+theorem migration_grant_truth_table_row_count : migration_grant_truth_table.length = 4 := by simp [migration_grant_truth_table, booleanAssignments_length]
+theorem migration_grant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_grant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_grant_truth_table_true_count : booleanTrueCount migration_grant_truth_table = 1 := by decide
+theorem migration_grant_truth_table_false_count : booleanFalseCount migration_grant_truth_table = 3 := by decide
+
+def migration_refuse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decisionInScope, grantConditionsSatisfied] =>
+        migration_refuse decisionInScope grantConditionsSatisfied
+    | _ => false)
+theorem migration_refuse_truth_table_row_count : migration_refuse_truth_table.length = 4 := by simp [migration_refuse_truth_table, booleanAssignments_length]
+theorem migration_refuse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_refuse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_refuse_truth_table_true_count : booleanTrueCount migration_refuse_truth_table = 1 := by decide
+theorem migration_refuse_truth_table_false_count : booleanFalseCount migration_refuse_truth_table = 3 := by decide
+
+def migration_notice_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [grantOrRefusal, excludedRefusal] =>
+        migration_notice_scope grantOrRefusal excludedRefusal
+    | _ => false)
+theorem migration_notice_scope_truth_table_row_count : migration_notice_scope_truth_table.length = 4 := by simp [migration_notice_scope_truth_table, booleanAssignments_length]
+theorem migration_notice_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_scope_truth_table_true_count : booleanTrueCount migration_notice_scope_truth_table = 1 := by decide
+theorem migration_notice_scope_truth_table_false_count : booleanFalseCount migration_notice_scope_truth_table = 3 := by decide
+
+def migration_notice_prescribed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section66Applies] =>
+        migration_notice_prescribed section66Applies
+    | _ => false)
+theorem migration_notice_prescribed_truth_table_row_count : migration_notice_prescribed_truth_table.length = 2 := by simp [migration_notice_prescribed_truth_table, booleanAssignments_length]
+theorem migration_notice_prescribed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_notice_prescribed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_notice_prescribed_truth_table_true_count : booleanTrueCount migration_notice_prescribed_truth_table = 1 := by decide
+theorem migration_notice_prescribed_truth_table_false_count : booleanFalseCount migration_notice_prescribed_truth_table = 1 := by decide
+
+def migration_notice_criterion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusalNotice, criterionNotSatisfied] =>
+        migration_notice_criterion refusalNotice criterionNotSatisfied
+    | _ => false)
+theorem migration_notice_criterion_truth_table_row_count : migration_notice_criterion_truth_table.length = 4 := by simp [migration_notice_criterion_truth_table, booleanAssignments_length]
+theorem migration_notice_criterion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_criterion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_criterion_truth_table_true_count : booleanTrueCount migration_notice_criterion_truth_table = 1 := by decide
+theorem migration_notice_criterion_truth_table_false_count : booleanFalseCount migration_notice_criterion_truth_table = 3 := by decide
+
+def migration_notice_provision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusalNotice, provisionPreventedGrant] =>
+        migration_notice_provision refusalNotice provisionPreventedGrant
+    | _ => false)
+theorem migration_notice_provision_truth_table_row_count : migration_notice_provision_truth_table.length = 4 := by simp [migration_notice_provision_truth_table, booleanAssignments_length]
+theorem migration_notice_provision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_provision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_provision_truth_table_true_count : booleanTrueCount migration_notice_provision_truth_table = 1 := by decide
+theorem migration_notice_provision_truth_table_false_count : booleanFalseCount migration_notice_provision_truth_table = 3 := by decide
+
+def migration_notice_reasons_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [refusalNotice, offshoreOnly, noPart5Review] =>
+        migration_notice_reasons refusalNotice offshoreOnly noPart5Review
+    | _ => false)
+theorem migration_notice_reasons_truth_table_row_count : migration_notice_reasons_truth_table.length = 8 := by simp [migration_notice_reasons_truth_table, booleanAssignments_length]
+theorem migration_notice_reasons_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_notice_reasons_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_notice_reasons_truth_table_true_count : booleanTrueCount migration_notice_reasons_truth_table = 3 := by decide
+theorem migration_notice_reasons_truth_table_false_count : booleanFalseCount migration_notice_reasons_truth_table = 5 := by decide
+
+def migration_notice_review_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refusalNotice, reviewRight] =>
+        migration_notice_review refusalNotice reviewRight
+    | _ => false)
+theorem migration_notice_review_truth_table_row_count : migration_notice_review_truth_table.length = 4 := by simp [migration_notice_review_truth_table, booleanAssignments_length]
+theorem migration_notice_review_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_review_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_review_truth_table_true_count : booleanTrueCount migration_notice_review_truth_table = 1 := by decide
+theorem migration_notice_review_truth_table_false_count : booleanFalseCount migration_notice_review_truth_table = 3 := by decide
+
+def migration_notice_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offshoreOnly, noPart5Review] =>
+        migration_notice_exception offshoreOnly noPart5Review
+    | _ => false)
+theorem migration_notice_exception_truth_table_row_count : migration_notice_exception_truth_table.length = 4 := by simp [migration_notice_exception_truth_table, booleanAssignments_length]
+theorem migration_notice_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_exception_truth_table_true_count : booleanTrueCount migration_notice_exception_truth_table = 1 := by decide
+theorem migration_notice_exception_truth_table_false_count : booleanFalseCount migration_notice_exception_truth_table = 3 := by decide
+
+def migration_notice_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureToNotify] =>
+        migration_notice_validity failureToNotify
+    | _ => false)
+theorem migration_notice_validity_truth_table_row_count : migration_notice_validity_truth_table.length = 2 := by simp [migration_notice_validity_truth_table, booleanAssignments_length]
+theorem migration_notice_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_notice_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_notice_validity_truth_table_true_count : booleanTrueCount migration_notice_validity_truth_table = 1 := by decide
+theorem migration_notice_validity_truth_table_false_count : booleanFalseCount migration_notice_validity_truth_table = 1 := by decide
+
+def migration_notice_art_rules_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notificationUnder66] =>
+        migration_notice_art_rules notificationUnder66
+    | _ => false)
+theorem migration_notice_art_rules_truth_table_row_count : migration_notice_art_rules_truth_table.length = 2 := by simp [migration_notice_art_rules_truth_table, booleanAssignments_length]
+theorem migration_notice_art_rules_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_notice_art_rules_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_notice_art_rules_truth_table_true_count : booleanTrueCount migration_notice_art_rules_truth_table = 1 := by decide
+theorem migration_notice_art_rules_truth_table_false_count : booleanFalseCount migration_notice_art_rules_truth_table = 1 := by decide
+
+def migration_notice_art_reasons_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [visaRefusal] =>
+        migration_notice_art_reasons visaRefusal
+    | _ => false)
+theorem migration_notice_art_reasons_truth_table_row_count : migration_notice_art_reasons_truth_table.length = 2 := by simp [migration_notice_art_reasons_truth_table, booleanAssignments_length]
+theorem migration_notice_art_reasons_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_notice_art_reasons_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_notice_art_reasons_truth_table_true_count : booleanTrueCount migration_notice_art_reasons_truth_table = 1 := by decide
+theorem migration_notice_art_reasons_truth_table_false_count : booleanFalseCount migration_notice_art_reasons_truth_table = 1 := by decide
+
+def migration_record_decision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [grantOrRefusal, recordCaused] =>
+        migration_record_decision grantOrRefusal recordCaused
+    | _ => false)
+theorem migration_record_decision_truth_table_row_count : migration_record_decision_truth_table.length = 4 := by simp [migration_record_decision_truth_table, booleanAssignments_length]
+theorem migration_record_decision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_record_decision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_record_decision_truth_table_true_count : booleanTrueCount migration_record_decision_truth_table = 1 := by decide
+theorem migration_record_decision_truth_table_false_count : booleanFalseCount migration_record_decision_truth_table = 3 := by decide
+
+def migration_record_timestamp_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recordMade] =>
+        migration_record_timestamp recordMade
+    | _ => false)
+theorem migration_record_timestamp_truth_table_row_count : migration_record_timestamp_truth_table.length = 2 := by simp [migration_record_timestamp_truth_table, booleanAssignments_length]
+theorem migration_record_timestamp_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_record_timestamp_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_record_timestamp_truth_table_true_count : booleanTrueCount migration_record_timestamp_truth_table = 1 := by decide
+theorem migration_record_timestamp_truth_table_false_count : booleanFalseCount migration_record_timestamp_truth_table = 1 := by decide
+
+def migration_decision_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recordMade] =>
+        migration_decision_time recordMade
+    | _ => false)
+theorem migration_decision_time_truth_table_row_count : migration_decision_time_truth_table.length = 2 := by simp [migration_decision_time_truth_table, booleanAssignments_length]
+theorem migration_decision_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_decision_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_decision_time_truth_table_true_count : booleanTrueCount migration_decision_time_truth_table = 1 := by decide
+theorem migration_decision_time_truth_table_false_count : booleanFalseCount migration_decision_time_truth_table = 1 := by decide
+
+def migration_no_variation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recordMade] =>
+        migration_no_variation recordMade
+    | _ => false)
+theorem migration_no_variation_truth_table_row_count : migration_no_variation_truth_table.length = 2 := by simp [migration_no_variation_truth_table, booleanAssignments_length]
+theorem migration_no_variation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_no_variation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_no_variation_truth_table_true_count : booleanTrueCount migration_no_variation_truth_table = 1 := by decide
+theorem migration_no_variation_truth_table_false_count : booleanFalseCount migration_no_variation_truth_table = 1 := by decide
+
+def migration_timestamp_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [timestampRequirementFailed] =>
+        migration_timestamp_validity timestampRequirementFailed
+    | _ => false)
+theorem migration_timestamp_validity_truth_table_row_count : migration_timestamp_validity_truth_table.length = 2 := by simp [migration_timestamp_validity_truth_table, booleanAssignments_length]
+theorem migration_timestamp_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_timestamp_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_timestamp_validity_truth_table_true_count : booleanTrueCount migration_timestamp_validity_truth_table = 1 := by decide
+theorem migration_timestamp_validity_truth_table_false_count : booleanFalseCount migration_timestamp_validity_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

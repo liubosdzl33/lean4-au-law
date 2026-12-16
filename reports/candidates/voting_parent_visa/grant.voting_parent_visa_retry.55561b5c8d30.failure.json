@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "migration-act-1958",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
+  "focus": "1(a)",
+  "focus_sha256": "e6cec1cc68f871565c510197f59976926912b90301b1cc372f517736c433da9f",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3136.09,
+        "prompt_sha256": "c47bcce1ab6cb3dc7f927d7fbb99fa4a5ea7fc7d742cd2c4334fbcac8a953f6a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 488,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 263,
+        "load_duration_ns": 135066313
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3692.62,
+        "prompt_sha256": "ad1ef41e432d6ea2df40a27ba6168e43e7f80c5b1437e4c5ad1c0df7ddad7b06",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 740,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 127638778
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3281.96,
+        "prompt_sha256": "ad1ef41e432d6ea2df40a27ba6168e43e7f80c5b1437e4c5ad1c0df7ddad7b06",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 740,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 129048587
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

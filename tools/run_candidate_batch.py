@@ -26,6 +26,11 @@ from tools.propose_sections import extract_provisions  # noqa: E402
 from tools.source_files import fetch_or_load_source  # noqa: E402
 
 
+def failure_artifact_path(output: Path, checkpoint: Path, jobs_sha: str) -> Path:
+    """Keep failure evidence from separate batches at distinct paths."""
+    return output.with_suffix(f".{checkpoint.stem}.{jobs_sha[:12]}.failure.json")
+
+
 def verify_record(record: dict, source: dict, provision: dict, job: dict, model: str,
                   payload: bytes | None = None) -> str:
     """Recompute the source binding, formula and Lean from a saved draft."""
@@ -119,7 +124,9 @@ def main() -> int:
             state["results"].append(result)
             output = args.output_dir / (job["name"] + ".json")
             lean_file = output.with_suffix(".lean")
-            failure_report = output.with_suffix(".failure.json")
+            # Separate failed artifacts by batch so a retry cannot overwrite
+            # evidence referenced by a different checkpoint.
+            failure_report = failure_artifact_path(output, args.checkpoint, jobs_sha)
             failure_report_written = False
             try:
                 key = job["source_key"]
@@ -131,6 +138,8 @@ def main() -> int:
                 provision = cache[key][job["provision_key"]]
                 source = sources[key]
                 prior_result = prior_results.get(job["name"], {})
+                if "failure_report" in prior_result:
+                    failure_report = ROOT / prior_result["failure_report"]
                 if (not output.exists() and not lean_file.exists() and prior_result.get("status") == "failed"
                         and "failure_report_sha256" in prior_result):
                     raw = failure_report.read_bytes()

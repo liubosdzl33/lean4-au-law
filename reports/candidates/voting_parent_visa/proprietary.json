@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:13:42.327174+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "194",
+  "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 )",
+  "extractor_version": 5,
+  "provision_sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1157,
+    "sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a proprietary company director vote? Name the rule vote.",
+  "usage": {
+    "elapsed_ms": 2549.43,
+    "prompt_sha256": "250d629248d782570d8fbb86f7880653d97c829bb150846886e719c112920e3a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 597,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 127406075
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2549.43,
+        "prompt_sha256": "250d629248d782570d8fbb86f7880653d97c829bb150846886e719c112920e3a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 597,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 127406075
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "vote",
+    "meaning": "true means the director may vote on matters that relate to the interest",
+    "inputs": [
+      "disclosure_made_at_director_meeting",
+      "interest_does_not_need_disclosure",
+      "transaction_entered_before_disclosure"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "disclosure_made_at_director_meeting",
+          "value": true
+        },
+        {
+          "input": "interest_does_not_need_disclosure",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "transaction_entered_before_disclosure",
+          "value": true
+        },
+        {
+          "input": "disclosure_made_at_director_meeting",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "the director must have a material personal interest in the matter",
+      "the matter must relate to the affairs of the company",
+      "the rule is a replaceable rule under section 135"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "disclosure_made_at_director_meeting"
+          },
+          {
+            "var": "interest_does_not_need_disclosure"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "transaction_entered_before_disclosure"
+          },
+          {
+            "var": "disclosure_made_at_director_meeting"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 494,
+    "end": 563,
+    "sha256": "7c8324a33b41fd6bd711c389f6a515a3a30597b24540812e942ac7107a889deb"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

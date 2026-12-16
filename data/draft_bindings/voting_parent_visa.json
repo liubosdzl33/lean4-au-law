@@ -1,0 +1,217 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/voting_parent_visa/proprietary.json",
+      "reviewed_rule": "corp_prop_vote_scope",
+      "variables": [
+        "disclosed",
+        "noDisclosure",
+        "late"
+      ],
+      "candidate_bindings": {
+        "disclosure_made_at_director_meeting": {
+          "var": "disclosed"
+        },
+        "interest_does_not_need_disclosure": {
+          "var": "noDisclosure"
+        },
+        "transaction_entered_before_disclosure": {
+          "var": "late"
+        }
+      },
+      "reviewed_bindings": {
+        "replaceableRuleApplies": true,
+        "proprietary": true,
+        "director": true,
+        "materialInterest": true,
+        "relatesToCompany": true,
+        "disclosedAtMeeting": {
+          "var": "disclosed"
+        },
+        "noDisclosureRequired": {
+          "var": "noDisclosure"
+        }
+      },
+      "assumptions": "Assume section 194 applies as a replaceable rule and the director has a relevant material interest. Timing affects benefit protection under paragraphs (e) and (f), not voting permission."
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/public.json",
+      "reviewed_rule": "corp_public_resolution",
+      "variables": [
+        "notice",
+        "resolved",
+        "identified",
+        "satisfied"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "resolution_passed": {
+          "var": "resolved"
+        },
+        "interest_identified": {
+          "var": "identified"
+        },
+        "satisfaction_expressed": {
+          "var": "satisfied"
+        }
+      },
+      "reviewed_bindings": {
+        "disinterestedDirectorsResolved": {
+          "var": "resolved"
+        },
+        "identifiesDirectorInterestRelation": {
+          "var": "identified"
+        },
+        "statesNoDisqualification": {
+          "var": "satisfied"
+        }
+      },
+      "assumptions": "Assume disinterested directors. Identification includes the director, nature, extent and relationship. Notice is not an independent subsection 195(2) requirement."
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/consult.json",
+      "reviewed_rule": "family_parent_consult_encouraged",
+      "variables": [
+        "notice",
+        "orders",
+        "age",
+        "best",
+        "safe",
+        "consistent"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "court_orders_present": {
+          "var": "orders"
+        },
+        "child_age_less_18": {
+          "var": "age"
+        },
+        "best_interests_considered": {
+          "var": "best"
+        }
+      },
+      "reviewed_bindings": {
+        "parents": true,
+        "childUnder18": {
+          "var": "age"
+        },
+        "safe": {
+          "var": "safe"
+        },
+        "subjectToOrders": {
+          "var": "consistent"
+        },
+        "majorLongTermIssue": true
+      },
+      "assumptions": "Assume parents and a major long-term issue. An existing order may permit consultation. Best interests is the paramount consideration in consultation, not a precondition to encouragement. With no court order, the orders condition is satisfied.",
+      "domain": {
+        "or": [
+          {
+            "var": "orders"
+          },
+          {
+            "var": "consistent"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/adoption.json",
+      "reviewed_rule": "family_adoption_ends",
+      "variables": [
+        "adopted",
+        "prior",
+        "prescribed",
+        "leave"
+      ],
+      "candidate_bindings": {
+        "prescribed_adopting_parent": {
+          "var": "prescribed"
+        },
+        "leave_granted_60g": {
+          "var": "leave"
+        }
+      },
+      "reviewed_bindings": {
+        "adoptionScope": {
+          "and": [
+            {
+              "var": "adopted"
+            },
+            {
+              "var": "prior"
+            }
+          ]
+        },
+        "prescribedAdoptingParent": {
+          "var": "prescribed"
+        },
+        "leaveGranted": {
+          "var": "leave"
+        }
+      },
+      "assumptions": "Compare the draft\u2019s stated result, ending responsibility, with section 61E(2). The draft does not represent the adoption and prior-responsibility scope."
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/reasons.json",
+      "reviewed_rule": "migration_notice_reasons",
+      "variables": [
+        "offshore",
+        "noReview",
+        "criterionSatisfied",
+        "prevented"
+      ],
+      "candidate_bindings": {
+        "subsec3_applies": {
+          "and": [
+            {
+              "var": "offshore"
+            },
+            {
+              "var": "noReview"
+            }
+          ]
+        },
+        "criterion_satisfied": {
+          "var": "criterionSatisfied"
+        },
+        "provision_prevented_grant": {
+          "var": "prevented"
+        }
+      },
+      "reviewed_bindings": {
+        "refusalNotice": true,
+        "offshoreOnly": {
+          "var": "offshore"
+        },
+        "noPart5Review": {
+          "var": "noReview"
+        }
+      },
+      "assumptions": "Assume a section 66 refusal notice. The draft conditions reasons on a failed criterion or prevention; the reviewed screen records the paragraph (2)(c) requirement subject to subsection (3)."
+    },
+    {
+      "candidate": "reports/candidates/voting_parent_visa/record.json",
+      "reviewed_rule": "migration_decision_time",
+      "variables": [
+        "record"
+      ],
+      "candidate_bindings": {
+        "record_made": {
+          "var": "record"
+        }
+      },
+      "reviewed_bindings": {
+        "recordMade": {
+          "var": "record"
+        }
+      },
+      "assumptions": "The record is the Minister\u2019s record of a grant or refusal under section 67. The comparison covers the trigger, not timestamp values."
+    }
+  ]
+}

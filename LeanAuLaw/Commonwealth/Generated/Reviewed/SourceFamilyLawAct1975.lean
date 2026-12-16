@@ -700,6 +700,105 @@ theorem family_agency_failure_validity_depends_on_failureToInform :
 theorem family_agency_failure_validity_rejecting_assignment :
     family_agency_failure_validity false = false := rfl
 
+/- Reviewed on 2026-12-17. Parents of a child under 18 are encouraged, where safe and subject to court orders, to consult on major long-term issues.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd. -/
+def family_parent_consult_encouraged (parents childUnder18 safe subjectToOrders majorLongTermIssue : Bool) : Bool :=
+  (parents && childUnder18 && safe && subjectToOrders && majorLongTermIssue)
+theorem family_parent_consult_encouraged_satisfying_assignment :
+    family_parent_consult_encouraged true true true true true = true := rfl
+theorem family_parent_consult_encouraged_depends_on_parents :
+    (family_parent_consult_encouraged false true true true true = false) ∧
+      family_parent_consult_encouraged true true true true true = true := by constructor <;> rfl
+theorem family_parent_consult_encouraged_depends_on_childUnder18 :
+    (family_parent_consult_encouraged true false true true true = false) ∧
+      family_parent_consult_encouraged true true true true true = true := by constructor <;> rfl
+theorem family_parent_consult_encouraged_depends_on_safe :
+    (family_parent_consult_encouraged true true false true true = false) ∧
+      family_parent_consult_encouraged true true true true true = true := by constructor <;> rfl
+theorem family_parent_consult_encouraged_depends_on_subjectToOrders :
+    (family_parent_consult_encouraged true true true false true = false) ∧
+      family_parent_consult_encouraged true true true true true = true := by constructor <;> rfl
+theorem family_parent_consult_encouraged_depends_on_majorLongTermIssue :
+    (family_parent_consult_encouraged true true true true false = false) ∧
+      family_parent_consult_encouraged true true true true true = true := by constructor <;> rfl
+theorem family_parent_consult_encouraged_rejecting_assignment :
+    family_parent_consult_encouraged false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. In such consultation, parents are encouraged to regard the child’s best interests as paramount.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd. -/
+def family_parent_consult_best (consultingUnderSection : Bool) : Bool :=
+  consultingUnderSection
+theorem family_parent_consult_best_satisfying_assignment :
+    family_parent_consult_best true = true := rfl
+theorem family_parent_consult_best_depends_on_consultingUnderSection :
+    (family_parent_consult_best false = false) ∧
+      family_parent_consult_best true = true := by constructor <;> rfl
+theorem family_parent_consult_best_rejecting_assignment :
+    family_parent_consult_best false = false := rfl
+
+/- Reviewed on 2026-12-17. The section applies where the child is adopted and a person had parental responsibility immediately before adoption, in full or limited extent.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b. -/
+def family_adoption_scope (adopted priorResponsibility : Bool) : Bool :=
+  (adopted && priorResponsibility)
+theorem family_adoption_scope_satisfying_assignment :
+    family_adoption_scope true true = true := rfl
+theorem family_adoption_scope_depends_on_adopted :
+    (family_adoption_scope false true = false) ∧
+      family_adoption_scope true true = true := by constructor <;> rfl
+theorem family_adoption_scope_depends_on_priorResponsibility :
+    (family_adoption_scope true false = false) ∧
+      family_adoption_scope true true = true := by constructor <;> rfl
+theorem family_adoption_scope_rejecting_assignment :
+    family_adoption_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. Responsibility does not end under subsection (2) if adoption is by a prescribed adopting parent and leave under section 60G was not granted.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b. -/
+def family_adoption_exception (prescribedAdoptingParent leaveGranted : Bool) : Bool :=
+  (prescribedAdoptingParent && (!leaveGranted))
+theorem family_adoption_exception_satisfying_assignment :
+    family_adoption_exception true false = true := rfl
+theorem family_adoption_exception_depends_on_prescribedAdoptingParent :
+    (family_adoption_exception false false = false) ∧
+      family_adoption_exception true false = true := by constructor <;> rfl
+theorem family_adoption_exception_depends_on_leaveGranted :
+    (family_adoption_exception true false = true) ∧
+      family_adoption_exception true true = false := by constructor <;> rfl
+theorem family_adoption_exception_rejecting_assignment :
+    family_adoption_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Responsibility ends on adoption unless the prescribed-adopting-parent and no-leave exception applies.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b. -/
+def family_adoption_ends (adoptionScope prescribedAdoptingParent leaveGranted : Bool) : Bool :=
+  (adoptionScope && (!(prescribedAdoptingParent && (!leaveGranted))))
+theorem family_adoption_ends_satisfying_assignment :
+    family_adoption_ends true false false = true := rfl
+theorem family_adoption_ends_depends_on_adoptionScope :
+    (family_adoption_ends false false false = false) ∧
+      family_adoption_ends true false false = true := by constructor <;> rfl
+theorem family_adoption_ends_depends_on_prescribedAdoptingParent :
+    (family_adoption_ends true false false = true) ∧
+      family_adoption_ends true true false = false := by constructor <;> rfl
+theorem family_adoption_ends_depends_on_leaveGranted :
+    (family_adoption_ends true true false = false) ∧
+      family_adoption_ends true true true = true := by constructor <;> rfl
+theorem family_adoption_ends_rejecting_assignment :
+    family_adoption_ends false false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -1143,5 +1242,65 @@ theorem family_agency_failure_validity_input_assignments_are_distinct : (boolean
 theorem family_agency_failure_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem family_agency_failure_validity_truth_table_true_count : booleanTrueCount family_agency_failure_validity_truth_table = 1 := by decide
 theorem family_agency_failure_validity_truth_table_false_count : booleanFalseCount family_agency_failure_validity_truth_table = 1 := by decide
+
+def family_parent_consult_encouraged_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [parents, childUnder18, safe, subjectToOrders, majorLongTermIssue] =>
+        family_parent_consult_encouraged parents childUnder18 safe subjectToOrders majorLongTermIssue
+    | _ => false)
+theorem family_parent_consult_encouraged_truth_table_row_count : family_parent_consult_encouraged_truth_table.length = 32 := by simp [family_parent_consult_encouraged_truth_table, booleanAssignments_length]
+theorem family_parent_consult_encouraged_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_parent_consult_encouraged_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_parent_consult_encouraged_truth_table_true_count : booleanTrueCount family_parent_consult_encouraged_truth_table = 1 := by decide
+theorem family_parent_consult_encouraged_truth_table_false_count : booleanFalseCount family_parent_consult_encouraged_truth_table = 31 := by decide
+
+def family_parent_consult_best_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consultingUnderSection] =>
+        family_parent_consult_best consultingUnderSection
+    | _ => false)
+theorem family_parent_consult_best_truth_table_row_count : family_parent_consult_best_truth_table.length = 2 := by simp [family_parent_consult_best_truth_table, booleanAssignments_length]
+theorem family_parent_consult_best_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_parent_consult_best_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_parent_consult_best_truth_table_true_count : booleanTrueCount family_parent_consult_best_truth_table = 1 := by decide
+theorem family_parent_consult_best_truth_table_false_count : booleanFalseCount family_parent_consult_best_truth_table = 1 := by decide
+
+def family_adoption_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adopted, priorResponsibility] =>
+        family_adoption_scope adopted priorResponsibility
+    | _ => false)
+theorem family_adoption_scope_truth_table_row_count : family_adoption_scope_truth_table.length = 4 := by simp [family_adoption_scope_truth_table, booleanAssignments_length]
+theorem family_adoption_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_adoption_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_adoption_scope_truth_table_true_count : booleanTrueCount family_adoption_scope_truth_table = 1 := by decide
+theorem family_adoption_scope_truth_table_false_count : booleanFalseCount family_adoption_scope_truth_table = 3 := by decide
+
+def family_adoption_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribedAdoptingParent, leaveGranted] =>
+        family_adoption_exception prescribedAdoptingParent leaveGranted
+    | _ => false)
+theorem family_adoption_exception_truth_table_row_count : family_adoption_exception_truth_table.length = 4 := by simp [family_adoption_exception_truth_table, booleanAssignments_length]
+theorem family_adoption_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_adoption_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_adoption_exception_truth_table_true_count : booleanTrueCount family_adoption_exception_truth_table = 1 := by decide
+theorem family_adoption_exception_truth_table_false_count : booleanFalseCount family_adoption_exception_truth_table = 3 := by decide
+
+def family_adoption_ends_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [adoptionScope, prescribedAdoptingParent, leaveGranted] =>
+        family_adoption_ends adoptionScope prescribedAdoptingParent leaveGranted
+    | _ => false)
+theorem family_adoption_ends_truth_table_row_count : family_adoption_ends_truth_table.length = 8 := by simp [family_adoption_ends_truth_table, booleanAssignments_length]
+theorem family_adoption_ends_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_adoption_ends_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_adoption_ends_truth_table_true_count : booleanTrueCount family_adoption_ends_truth_table = 3 := by decide
+theorem family_adoption_ends_truth_table_false_count : booleanFalseCount family_adoption_ends_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -3,98 +3,98 @@
     {
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
-      "unmatched_headings": 4325,
-      "matched_headings": 30
+      "unmatched_headings": 4323,
+      "matched_headings": 32
     },
     {
       "source_key": "family-law-act-1975",
       "version_id": "C2025C00341",
-      "unmatched_headings": 706,
-      "matched_headings": 14
+      "unmatched_headings": 704,
+      "matched_headings": 16
     },
     {
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
-      "unmatched_headings": 953,
-      "matched_headings": 6
+      "unmatched_headings": 950,
+      "matched_headings": 9
     }
   ],
   "items": [
     {
-      "id": "cb87f9161ec1ba9e5ee9149111b26eaa9b095175399922501350b7f878d1b739",
+      "id": "d7d42606b56afbb7b91da955316a168434f982a26436d48020e6dffde36d15b2",
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
       "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "provision": "194",
-      "provision_key": "v3:58e3012a372744e284e21e97f3632c93df86433a0466a61c20f00fe1bc2affa4",
-      "provision_sha256": "adcd1e445a490d50a2c0b09e403255667d1c60fd8841724586953681db248b0a",
-      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 194 Voting and completion of transactions—directors of proprietary companies ( replaceable rule—see section 135 )",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "provision_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
     {
-      "id": "74bb437358efbd7701aa563cea0af3ce778c21b10768b1e369a4c006d61da5c8",
+      "id": "77dc3b9d7cd19dd74b165ab789437be36f05418c6514997088d24503cf4cbd26",
       "source_key": "family-law-act-1975",
       "version_id": "C2025C00341",
       "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
       "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
-      "provision": "61CA",
-      "provision_key": "v3:04c101b46befcc915e4998cde85b53f53174ea09efd14f1cffcdaeb9c97f219e",
-      "provision_sha256": "463804d3f8fc26ea797fc5acd3202f634e1f0ed2306faecde29ccf97aeff07cd",
-      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61CA Consultation between parents on major long ‑ term issues",
+      "provision": "61DAB",
+      "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+      "provision_sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
     {
-      "id": "7b45ea6860a2fbcc9b42ba93acf952831fb99d0d3d21a94b3c4b4c4915ef3cbc",
+      "id": "5985c82687bec07279c6811a8b8801ec678f0492c638e000f77f7c4351dcce9d",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "65",
-      "provision_key": "v3:2120962415b08c7095be144a2747129677155aae029ac82c9d7ae79618590716",
-      "provision_sha256": "46c0ec3c405df92ea412479e6e6b5007ccdcfba0c258e20a5965c18dabe368a5",
-      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 65 Decision to grant or refuse to grant visa",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "provision_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
     {
-      "id": "e0900540946d69b9af5a1bd3c3c661fbe093608e975c674dc95474832e583f01",
+      "id": "28f46db3d577aa0a64e73f0aa98fce92fd608ef2c737563ea2d4299fcaf9cac6",
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
       "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "provision": "195",
-      "provision_key": "v3:c5ae05c7d42e7548a9279f3ae55d2964aa7a87a4d4052cdc775f1a26b014234a",
-      "provision_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
-      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "provision_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
     {
-      "id": "bbd2e7a737cfb1baf338318956839fc1552320fe69c9cd6de87e2222ab7c3295",
+      "id": "69590bdd5b98ce38f38c639de17f467c5159c9c1d0b8bc3affc096d979d87d4d",
       "source_key": "family-law-act-1975",
       "version_id": "C2025C00341",
       "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
       "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
-      "provision": "61E",
-      "provision_key": "v3:877928eef66230c49a5be3c22a177b2a5b9d54f6538a8c37e25d8452072449fc",
-      "provision_sha256": "344ccf42a21a32137c328a6ca932b4cc3ab595c380fa456be2466720adcaa21b",
-      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61E Effect of adoption on parental responsibility",
+      "provision": "61F",
+      "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+      "provision_sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61F Application to Aboriginal or Torres Strait Islander children",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
     {
-      "id": "a2199f51580fd222588dc657ae4d7fcc244d34345d08233f842c8fa05d55d528",
+      "id": "a2121b6e7534f1553738620fb9f31a291c2bea905e74ad1fb87bec7124dd3ed8",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "66",
-      "provision_key": "v3:6ae0f1038e1e6b4286637f52838294329fa1040f8acd45cb4f59306985bfd8c8",
-      "provision_sha256": "9c911c5d89d05330838494c4388a03471adc73705f8169bc796eacc74d5111ab",
-      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 66 Notification of decision",
+      "provision": "69",
+      "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+      "provision_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -125,15 +125,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "4c34bc1cfbe35c683aee41241eba079c6fcd62b39fc68e8dcc85ee1bd3160b32",
+      "id": "fcc29afbb827fa1cc820edf4fbe60de89287692f479c0f2c138153e23436e254",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "501",
-      "provision_key": "v3:d3659f7452f3becea2867194ce12261a97127ae5ea365996987e56963967080f",
-      "provision_sha256": "b8cb47ad9d2f097773e4a37bf74ce92332281b444b0fbf86be51749538edd62d",
-      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501 Refusal or cancellation of visa on character grounds",
+      "provision": "1",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -164,15 +164,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "fcc29afbb827fa1cc820edf4fbe60de89287692f479c0f2c138153e23436e254",
+      "id": "2a313085302b3dab0015308cbea91d01dff28be93b0ac99d596bdefd3b7e983a",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "1",
-      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
-      "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
-      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "provision": "2",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
+      "locator": "Part 1 — Preliminary / section 2 Commencement",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -203,15 +203,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "2a313085302b3dab0015308cbea91d01dff28be93b0ac99d596bdefd3b7e983a",
+      "id": "9d8002d1310ddcc4450d8bdb837fde4c23e4a711a6c82220f197fbb32db6c9d7",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "2",
-      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
-      "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
-      "locator": "Part 1 — Preliminary / section 2 Commencement",
+      "provision": "3",
+      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
+      "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
+      "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -242,15 +242,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "9d8002d1310ddcc4450d8bdb837fde4c23e4a711a6c82220f197fbb32db6c9d7",
+      "id": "6436eb6ad6875c1e803ba4e4d61c6c99599561b096b82b6e8961c18dbf37c08b",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "3",
-      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
-      "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
-      "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
+      "provision": "3B",
+      "provision_key": "v3:c4e59ca4d9198b7d202640a70ad1bf80da9ea648a792a9ee759bec1ef6d5ee41",
+      "provision_sha256": "e729a26617a07d8d4510ac279e3146188ef9eaf9e2912fbbfc783764ca48138d",
+      "locator": "Part 1 — Preliminary / section 3B Compensation for acquisition of property",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -283,20 +283,19 @@
   ],
   "extractor_version": 5,
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
-  "ledger_sha256": "60825e0860ff228e75ec5a3612cdc29fd1637e8b9508cda2754ff7192482a3fd",
+  "ledger_sha256": "a8f04f627b562f8c437996edc45820b6c33f4e376c5379651efdd33f0047c192",
   "preferred": {
     "family-law-act-1975": [
-      "61CA",
-      "61E"
+      "61DAB",
+      "61F"
     ],
     "corporations-act-2001": [
-      "194",
-      "195"
+      "196",
+      "197"
     ],
     "migration-act-1958": [
-      "65",
-      "66",
-      "501"
+      "68",
+      "69"
     ]
   },
   "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."

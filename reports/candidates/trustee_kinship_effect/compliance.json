@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:23:50.402766+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "69",
+  "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance",
+  "extractor_version": 5,
+  "provision_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
+  "focus": "2",
+  "focus_span": {
+    "start": 347,
+    "end": 539,
+    "sha256": "7422623abd7aa7c5a21ee7fcab5fb8044714cdcbc17fa37e741a05e699e9e195"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is no further action required? Name the rule compliance.",
+  "usage": {
+    "elapsed_ms": 1668.25,
+    "prompt_sha256": "fbb62248c1ace866d5951d14d98a684902baf4da3e3e5613ca730b5f56b05f88",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 132897922
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1668.25,
+        "prompt_sha256": "fbb62248c1ace866d5951d14d98a684902baf4da3e3e5613ca730b5f56b05f88",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 132897922
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "no_further_action_required",
+    "meaning": "true means the Minister has complied with Subdivision AA, AB and this Subdivision in dealing with the visa application",
+    "inputs": [
+      "complies_with_subdivision_aa",
+      "complies_with_subdivision_ab",
+      "complies_with_this_subdivision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "complies_with_subdivision_aa",
+          "value": true
+        },
+        {
+          "input": "complies_with_subdivision_ab",
+          "value": true
+        },
+        {
+          "input": "complies_with_this_subdivision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "compliance with other parts of the Act not modeled",
+      "interpretation of compliance not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "complies_with_subdivision_aa"
+      },
+      {
+        "var": "complies_with_subdivision_ab"
+      },
+      {
+        "var": "complies_with_this_subdivision"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 347,
+    "end": 539,
+    "sha256": "7422623abd7aa7c5a21ee7fcab5fb8044714cdcbc17fa37e741a05e699e9e195"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,145 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:23:43.429250+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "68",
+  "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect",
+  "extractor_version": 5,
+  "provision_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+  "focus": "4",
+  "focus_span": {
+    "start": 503,
+    "end": 1017,
+    "sha256": "9e58dda0dd974c4f64fdff898c0b661460fef142033d3d04b3270b71cbb14fb7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a bridging visa reactivate? Name the rule bridge.",
+  "usage": {
+    "elapsed_ms": 2996.37,
+    "prompt_sha256": "1791d5d86633b6e0863087194a9077d8d6532d099b07fb4fe6b62e074db0179d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 426,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 127781444
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2996.37,
+        "prompt_sha256": "1791d5d86633b6e0863087194a9077d8d6532d099b07fb4fe6b62e074db0179d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 426,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 127781444
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bridge",
+    "meaning": "true means the bridging visa reactivates",
+    "inputs": [
+      "notice_given",
+      "substantive_visa_held",
+      "other_bridging_visa_held",
+      "most_beneficial_determined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "substantive_visa_held",
+          "value": false
+        },
+        {
+          "input": "other_bridging_visa_held",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "substantive_visa_held",
+          "value": false
+        },
+        {
+          "input": "most_beneficial_determined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the conditions under subsection 82(3) that caused the bridging visa to cease",
+      "does not model the regulatory determination process in subsection 68(4)(b)(ii)",
+      "does not model the visa period for the visa"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "not": {
+              "var": "substantive_visa_held"
+            }
+          },
+          {
+            "not": {
+              "var": "other_bridging_visa_held"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "not": {
+              "var": "substantive_visa_held"
+            }
+          },
+          {
+            "var": "most_beneficial_determined"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 503,
+    "end": 705,
+    "sha256": "5f57b5db69e45d5dfb4e128a53e58635eb827a44491f5f599757c99eb79b15e2"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

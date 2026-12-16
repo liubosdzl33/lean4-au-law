@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:23:31.109308+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "61F",
+  "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+  "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61F Application to Aboriginal or Torres Strait Islander children",
+  "extractor_version": 5,
+  "provision_sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 528,
+    "sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the court regard kinship? Name the rule kinship.",
+  "usage": {
+    "elapsed_ms": 1749.91,
+    "prompt_sha256": "2fa0fe475b058164217286641b75e7ce1c95e9765052c0422adc8d5803d4a6e2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 399,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 131960446
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1749.91,
+        "prompt_sha256": "2fa0fe475b058164217286641b75e7ce1c95e9765052c0422adc8d5803d4a6e2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 399,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 131960446
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_kinship",
+    "meaning": "true means the court must regard kinship obligations and child-rearing practices",
+    "inputs": [
+      "aboriginal_child",
+      "tortoise_strait_child"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "aboriginal_child",
+          "value": true
+        },
+        {
+          "input": "tortoise_strait_child",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the definition of Aboriginal or Torres Strait Islander culture",
+      "does not model the specific obligations or practices of the culture",
+      "does not model the application of the Part to the circumstances of the child"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "aboriginal_child"
+      },
+      {
+        "var": "tortoise_strait_child"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 285,
+    "end": 431,
+    "sha256": "7727d773b91406f0302208100569ca409fcabf2007859b8e0bf5bdef43d9e2cb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

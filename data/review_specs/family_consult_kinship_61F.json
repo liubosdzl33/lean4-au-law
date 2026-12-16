@@ -1,0 +1,49 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61F",
+  "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+  "provision_sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61F": {
+      "start": 0,
+      "end": 528,
+      "sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_kinship_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "aboriginalOrTorresStraitIslander",
+        "applyingPart",
+        "identifyingResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "or": [
+              {
+                "var": "applyingPart"
+              },
+              {
+                "var": "identifyingResponsibility"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "In applying Part VII or identifying persons exercising or potentially exercising responsibility, the court must regard relevant cultural kinship obligations and child-rearing practices.",
+      "passage_ids": [
+        "61F"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:23:08.418001+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "196",
+  "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders",
+  "extractor_version": 5,
+  "provision_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+  "focus": "1",
+  "focus_span": {
+    "start": 96,
+    "end": 892,
+    "sha256": "db89682f7f675db4a1d9f87b6bd994af2b7064cfabd5a66e62f8f87be455a073"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may ASIC make a specific declaration? Name the rule asic.",
+  "usage": {
+    "elapsed_ms": 1809.93,
+    "prompt_sha256": "7ca66cb554ce2888c937488732b91a42a8c51c0db05905386f27f1a9f530a4c8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 640,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 129234177
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1895.95,
+        "prompt_sha256": "e48c782fb2e600fe9800ace913aacd0e58aa0c0b341582305db4cb8580dc8055",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 136445898
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['director_present', 'director_vote']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1809.93,
+        "prompt_sha256": "7ca66cb554ce2888c937488732b91a42a8c51c0db05905386f27f1a9f530a4c8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 640,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 129234177
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "asic",
+    "meaning": "true means ASIC may make the declaration as described",
+    "inputs": [
+      "quorum_preserved",
+      "urgency_or_compelling_reason"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "quorum_preserved",
+          "value": true
+        },
+        {
+          "input": "urgency_or_compelling_reason",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the presence and voting of the director is not prohibited by law",
+      "the declaration does not override the director's duty of care",
+      "the declaration does not affect the validity of the meeting's outcome"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "quorum_preserved"
+      },
+      {
+        "var": "urgency_or_compelling_reason"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 96,
+    "end": 474,
+    "sha256": "7ecd76e1334c16c691773864d0b82b174bc59437547fa1e1b6013c7f6b2e6fb3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

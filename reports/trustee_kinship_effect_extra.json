@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-16T15:24:23.749952+00:00",
+  "jobs_sha256": "9175bf27280eb86ce037e9dc659510db88e2ac22e06e12a7a75b29bf42cf193e",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "indemnity",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/trustee_kinship_effect/indemnity.trustee_kinship_effect_extra.9175bf27280e.failure.json",
+      "failure_report_sha256": "e1e8c1f7e0cb2001149af480d9932ae30ad90e9d646064df41e9967a5cb664a2"
+    }
+  ]
+}

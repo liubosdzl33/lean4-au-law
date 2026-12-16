@@ -1,0 +1,236 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "197",
+  "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+  "provision_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "197": {
+      "start": 0,
+      "end": 2056,
+      "sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2"
+    },
+    "197(1)": {
+      "start": 88,
+      "end": 1021,
+      "sha256": "9ebd9da315486f104bf21e1513a2636bf009a736c550205a31dd1402827970b8"
+    },
+    "197(2)": {
+      "start": 1021,
+      "end": 1272,
+      "sha256": "1b45541a2d806de4bbf10fe652554c10c90916886bac2c6b2b35ce203fe6bbf5"
+    },
+    "197(3)": {
+      "start": 1272,
+      "end": 1368,
+      "sha256": "b55f970df59d65277ce56b7d33f1fd1e99e50ec48fe75388bc476ccbbeecfdad"
+    },
+    "197(3A)": {
+      "start": 1368,
+      "end": 1570,
+      "sha256": "119d194d5a8849a22337a19a76a63913a54e2556d75d5eeb32fc82f49c890971"
+    },
+    "197(4)": {
+      "start": 1570,
+      "end": 1688,
+      "sha256": "f1a95fc539fc78a5744bf1be82abd512f52435064e0d4b0419e75a60368eba7a"
+    },
+    "197(5)": {
+      "start": 1688,
+      "end": 2056,
+      "sha256": "07a86af22fc4998abdee17e499947cf57ce9f501a442f0e545aa809c0f281d53"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_trustee_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorAtIncurrence",
+        "liabilityAsTrustee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtIncurrence"
+          },
+          {
+            "var": "liabilityAsTrustee"
+          }
+        ]
+      },
+      "review_note": "The person must be a director when the corporation incurs liability while acting or purporting to act as trustee.",
+      "passage_ids": [
+        "197(1)"
+      ]
+    },
+    {
+      "id": "corp_trustee_indemnity_cause",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "breachOfTrust",
+        "outsideTrusteePowers",
+        "trustTermLimitsIndemnity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "breachOfTrust"
+          },
+          {
+            "var": "outsideTrusteePowers"
+          },
+          {
+            "var": "trustTermLimitsIndemnity"
+          }
+        ]
+      },
+      "review_note": "Only the listed causes qualify for the indemnity limitation in paragraph (1)(b).",
+      "passage_ids": [
+        "197(1)"
+      ]
+    },
+    {
+      "id": "corp_trustee_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorAtIncurrence",
+        "liabilityAsTrustee",
+        "notDischarged",
+        "cannotDischarge",
+        "notFullyIndemnified",
+        "solelyListedCauses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtIncurrence"
+          },
+          {
+            "var": "liabilityAsTrustee"
+          },
+          {
+            "var": "notDischarged"
+          },
+          {
+            "var": "cannotDischarge"
+          },
+          {
+            "var": "notFullyIndemnified"
+          },
+          {
+            "var": "solelyListedCauses"
+          }
+        ]
+      },
+      "review_note": "Liability requires non-discharge and inability to discharge the relevant amount, plus lack of full indemnity solely for listed reasons. Insufficient assets alone do not suffice.",
+      "passage_ids": [
+        "197(1)"
+      ]
+    },
+    {
+      "id": "corp_trustee_other_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fullyIndemnifiedIfAllTrustees"
+      ],
+      "formula": {
+        "var": "fullyIndemnifiedIfAllTrustees"
+      },
+      "review_note": "The person is not liable under subsection (1) if entitled to full indemnity by another director had all directors been trustees at incurrence.",
+      "passage_ids": [
+        "197(2)"
+      ]
+    },
+    {
+      "id": "corp_trustee_foreign_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "foreignCompany",
+        "outsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "foreignCompany"
+          },
+          {
+            "var": "outsideAustralia"
+          }
+        ]
+      },
+      "review_note": "A foreign company\u2019s liability incurred outside Australia is excluded.",
+      "passage_ids": [
+        "197(3)"
+      ]
+    },
+    {
+      "id": "corp_trustee_passport_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "notifiedForeignPassportFund",
+        "operatorInThatCapacity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notifiedForeignPassportFund"
+          },
+          {
+            "var": "operatorInThatCapacity"
+          }
+        ]
+      },
+      "review_note": "Liabilities of a notified foreign passport fund or its operator acting in that capacity are excluded.",
+      "passage_ids": [
+        "197(3A)"
+      ]
+    },
+    {
+      "id": "corp_trustee_registrable_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "registrableAustralianBody",
+        "outsidePlaceOfOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registrableAustralianBody"
+          },
+          {
+            "var": "outsidePlaceOfOrigin"
+          }
+        ]
+      },
+      "review_note": "Liability of a registrable Australian body outside its place of origin is excluded.",
+      "passage_ids": [
+        "197(4)"
+      ]
+    },
+    {
+      "id": "corp_trustee_indigenous_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "aboriginalTorresStraitIslanderCorporation"
+      ],
+      "formula": {
+        "var": "aboriginalTorresStraitIslanderCorporation"
+      },
+      "review_note": "The section excludes Aboriginal and Torres Strait Islander corporations.",
+      "passage_ids": [
+        "197(5)"
+      ]
+    }
+  ]
+}

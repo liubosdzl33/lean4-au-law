@@ -1,0 +1,84 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "61DAB",
+  "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+  "provision_sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "61DAB": {
+      "start": 0,
+      "end": 796,
+      "sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d"
+    },
+    "61DAB(1)": {
+      "start": 73,
+      "end": 702,
+      "sha256": "3e9b19eda0b6a266defa8d6fb0855dd2febddeaa61134a2582ba41452052de77"
+    },
+    "61DAB(2)": {
+      "start": 702,
+      "end": 796,
+      "sha256": "c086e42996935b4437aa2fa4ca13205557020212bd2c3dec664a2a11e67716d8"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_no_consult_nonmajor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "timeUnderParentingOrder",
+        "decisionDuringTime",
+        "nonMajorIssue",
+        "responsibilityHolderOrSharer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "timeUnderParentingOrder"
+          },
+          {
+            "var": "decisionDuringTime"
+          },
+          {
+            "var": "nonMajorIssue"
+          },
+          {
+            "var": "responsibilityHolderOrSharer"
+          }
+        ]
+      },
+      "review_note": "A parenting order is taken not to require consultation with a responsibility holder or sharer about non-major decisions during the time with the person.",
+      "passage_ids": [
+        "61DAB(1)"
+      ]
+    },
+    {
+      "id": "family_no_consult_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "defaultApplies",
+        "contraryParentingOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultApplies"
+          },
+          {
+            "not": {
+              "var": "contraryParentingOrder"
+            }
+          }
+        ]
+      },
+      "review_note": "The no-consultation default is subject to a contrary provision in the parenting order.",
+      "passage_ids": [
+        "61DAB(2)"
+      ]
+    }
+  ]
+}

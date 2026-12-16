@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T15:23:50.415514+00:00",
+  "jobs_sha256": "e6d02b02ea878d8d85c5312797963d1d366722bd6d42493cabd3b0ae7296d9ce",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "asic",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9bb8473f7d8402fce7005bf9495d8d0a3677490381bd54988370a6b8a257a134"
+    },
+    {
+      "name": "trustee",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n",
+      "failure_report": "reports/candidates/trustee_kinship_effect/trustee.trustee_kinship_effect_drafts.e6d02b02ea87.failure.json",
+      "failure_report_sha256": "2c4c45c6f824cdf1c2080914f5b5f4142e4f7372719bf201ed035955922d7153"
+    },
+    {
+      "name": "consult",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "aba286387dc73744f45180b0343f1891fb49fee7a38ebbf3b7cb025c51f4cb59"
+    },
+    {
+      "name": "kinship",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "764abec666b43d377784ad4c9108fe350e36bc3f8afbc9cf095325c496c36d28"
+    },
+    {
+      "name": "bridge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5d3c6f91c9b231fa2798c63b65e4c99f4859e3924b3259ac44cf8ec092f2d926"
+    },
+    {
+      "name": "compliance",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b5e654af09eb14c36829698213ce8e7285895ab3feb0e1c21c82b28fd7bd37fb"
+    }
+  ]
+}

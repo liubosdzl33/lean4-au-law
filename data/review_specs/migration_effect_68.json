@@ -1,0 +1,229 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "68",
+  "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+  "provision_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "68": {
+      "start": 0,
+      "end": 1671,
+      "sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0"
+    },
+    "68(1)": {
+      "start": 26,
+      "end": 101,
+      "sha256": "ddc749a5a13f361739c55aa369d1ff789d10c95654e5a4725b229d748d4d331e"
+    },
+    "68(2)": {
+      "start": 101,
+      "end": 287,
+      "sha256": "c137f2155984ae9dc0129ea3b0fe23500ede048f730f45f4edd72800d269b398"
+    },
+    "68(3)": {
+      "start": 287,
+      "end": 503,
+      "sha256": "02191f42b6c99a7d3e289edc241566d3adf6838cf220d74d10a2d74aa888c319"
+    },
+    "68(4)": {
+      "start": 503,
+      "end": 1017,
+      "sha256": "9e58dda0dd974c4f64fdff898c0b661460fef142033d3d04b3270b71cbb14fb7"
+    },
+    "68(5)": {
+      "start": 1017,
+      "end": 1372,
+      "sha256": "9f80222458a83fa4e6699d7ad5b6c9803b44287dd87c0125e1acf50467e9794d"
+    },
+    "68(6)": {
+      "start": 1372,
+      "end": 1671,
+      "sha256": "75781d71f8eab8c9545606faeedcb996995b7083e1ec6228df09153df07c6768"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_effect_immediate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "granted",
+        "delayedStartProvided",
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "granted"
+          },
+          {
+            "not": {
+              "var": "delayedStartProvided"
+            }
+          },
+          {
+            "var": "withinVisaPeriod"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (2) and the visa period, a visa has effect as soon as granted. Other cessation provisions remain applicable.",
+      "passage_ids": [
+        "68(1)"
+      ]
+    },
+    {
+      "id": "migration_effect_delayed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "delayedStartProvided",
+        "specifiedStartDayBegun",
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delayedStartProvided"
+          },
+          {
+            "var": "specifiedStartDayBegun"
+          },
+          {
+            "var": "withinVisaPeriod"
+          }
+        ]
+      },
+      "review_note": "A visa may specify the beginning of a later day or the day of a specified event as its commencement.",
+      "passage_ids": [
+        "68(2)"
+      ]
+    },
+    {
+      "id": "migration_effect_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "var": "withinVisaPeriod"
+      },
+      "review_note": "A visa can only be in effect during its visa period.",
+      "passage_ids": [
+        "68(3)"
+      ]
+    },
+    {
+      "id": "migration_bridge_selection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noSubstantiveInEffect",
+        "noOtherBridging",
+        "mostBeneficialUnderRegulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSubstantiveInEffect"
+          },
+          {
+            "or": [
+              {
+                "var": "noOtherBridging"
+              },
+              {
+                "var": "mostBeneficialUnderRegulations"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Reactivation requires no substantive visa in effect and either no other bridging visa or selection as most beneficial under regulations.",
+      "passage_ids": [
+        "68(4)"
+      ]
+    },
+    {
+      "id": "migration_bridge_070_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "firstSubclass070",
+        "secondSubclass070",
+        "ceasedBecauseSecond"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstSubclass070"
+          },
+          {
+            "var": "secondSubclass070"
+          },
+          {
+            "var": "ceasedBecauseSecond"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) does not apply to a 070 visa ceasing under 82(3) because another 070 visa comes into effect.",
+      "passage_ids": [
+        "68(5)"
+      ]
+    },
+    {
+      "id": "migration_bridge_reactivate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "heldBridgingVisa",
+        "ceasedUnder82_3",
+        "withinVisaPeriod",
+        "selectionSatisfied",
+        "excluded070"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldBridgingVisa"
+          },
+          {
+            "var": "ceasedUnder82_3"
+          },
+          {
+            "var": "withinVisaPeriod"
+          },
+          {
+            "var": "selectionSatisfied"
+          },
+          {
+            "not": {
+              "var": "excluded070"
+            }
+          }
+        ]
+      },
+      "review_note": "A qualifying bridging visa comes into effect again during its visa period, subject to the subsection (5) exclusion.",
+      "passage_ids": [
+        "68(4)"
+      ]
+    },
+    {
+      "id": "migration_bridge_deemed_cessation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "subsection5Applies"
+      ],
+      "formula": {
+        "var": "subsection5Applies"
+      },
+      "review_note": "For the specified visa-period definition, the first visa is treated as ceasing otherwise than under 82(3) where subsection (5) applies.",
+      "passage_ids": [
+        "68(6)"
+      ]
+    }
+  ]
+}

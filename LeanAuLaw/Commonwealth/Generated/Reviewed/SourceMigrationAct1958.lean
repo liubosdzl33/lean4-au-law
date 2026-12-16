@@ -659,6 +659,177 @@ theorem migration_timestamp_validity_depends_on_timestampRequirementFailed :
 theorem migration_timestamp_validity_rejecting_assignment :
     migration_timestamp_validity false = false := rfl
 
+/- Reviewed on 2026-12-17. Subject to subsection (2) and the visa period, a visa has effect as soon as granted. Other cessation provisions remain applicable.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_effect_immediate (granted delayedStartProvided withinVisaPeriod : Bool) : Bool :=
+  (granted && (!delayedStartProvided) && withinVisaPeriod)
+theorem migration_effect_immediate_satisfying_assignment :
+    migration_effect_immediate true false true = true := rfl
+theorem migration_effect_immediate_depends_on_granted :
+    (migration_effect_immediate false false true = false) ∧
+      migration_effect_immediate true false true = true := by constructor <;> rfl
+theorem migration_effect_immediate_depends_on_delayedStartProvided :
+    (migration_effect_immediate true false true = true) ∧
+      migration_effect_immediate true true true = false := by constructor <;> rfl
+theorem migration_effect_immediate_depends_on_withinVisaPeriod :
+    (migration_effect_immediate true false false = false) ∧
+      migration_effect_immediate true false true = true := by constructor <;> rfl
+theorem migration_effect_immediate_rejecting_assignment :
+    migration_effect_immediate false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A visa may specify the beginning of a later day or the day of a specified event as its commencement.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_effect_delayed (delayedStartProvided specifiedStartDayBegun withinVisaPeriod : Bool) : Bool :=
+  (delayedStartProvided && specifiedStartDayBegun && withinVisaPeriod)
+theorem migration_effect_delayed_satisfying_assignment :
+    migration_effect_delayed true true true = true := rfl
+theorem migration_effect_delayed_depends_on_delayedStartProvided :
+    (migration_effect_delayed false true true = false) ∧
+      migration_effect_delayed true true true = true := by constructor <;> rfl
+theorem migration_effect_delayed_depends_on_specifiedStartDayBegun :
+    (migration_effect_delayed true false true = false) ∧
+      migration_effect_delayed true true true = true := by constructor <;> rfl
+theorem migration_effect_delayed_depends_on_withinVisaPeriod :
+    (migration_effect_delayed true true false = false) ∧
+      migration_effect_delayed true true true = true := by constructor <;> rfl
+theorem migration_effect_delayed_rejecting_assignment :
+    migration_effect_delayed false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A visa can only be in effect during its visa period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_effect_period (withinVisaPeriod : Bool) : Bool :=
+  withinVisaPeriod
+theorem migration_effect_period_satisfying_assignment :
+    migration_effect_period true = true := rfl
+theorem migration_effect_period_depends_on_withinVisaPeriod :
+    (migration_effect_period false = false) ∧
+      migration_effect_period true = true := by constructor <;> rfl
+theorem migration_effect_period_rejecting_assignment :
+    migration_effect_period false = false := rfl
+
+/- Reviewed on 2026-12-17. Reactivation requires no substantive visa in effect and either no other bridging visa or selection as most beneficial under regulations.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_bridge_selection (noSubstantiveInEffect noOtherBridging mostBeneficialUnderRegulations : Bool) : Bool :=
+  (noSubstantiveInEffect && (noOtherBridging || mostBeneficialUnderRegulations))
+theorem migration_bridge_selection_satisfying_assignment :
+    migration_bridge_selection true false true = true := rfl
+theorem migration_bridge_selection_depends_on_noSubstantiveInEffect :
+    (migration_bridge_selection false false true = false) ∧
+      migration_bridge_selection true false true = true := by constructor <;> rfl
+theorem migration_bridge_selection_depends_on_noOtherBridging :
+    (migration_bridge_selection true false false = false) ∧
+      migration_bridge_selection true true false = true := by constructor <;> rfl
+theorem migration_bridge_selection_depends_on_mostBeneficialUnderRegulations :
+    (migration_bridge_selection true false false = false) ∧
+      migration_bridge_selection true false true = true := by constructor <;> rfl
+theorem migration_bridge_selection_rejecting_assignment :
+    migration_bridge_selection false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) does not apply to a 070 visa ceasing under 82(3) because another 070 visa comes into effect.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_bridge_070_exclusion (firstSubclass070 secondSubclass070 ceasedBecauseSecond : Bool) : Bool :=
+  (firstSubclass070 && secondSubclass070 && ceasedBecauseSecond)
+theorem migration_bridge_070_exclusion_satisfying_assignment :
+    migration_bridge_070_exclusion true true true = true := rfl
+theorem migration_bridge_070_exclusion_depends_on_firstSubclass070 :
+    (migration_bridge_070_exclusion false true true = false) ∧
+      migration_bridge_070_exclusion true true true = true := by constructor <;> rfl
+theorem migration_bridge_070_exclusion_depends_on_secondSubclass070 :
+    (migration_bridge_070_exclusion true false true = false) ∧
+      migration_bridge_070_exclusion true true true = true := by constructor <;> rfl
+theorem migration_bridge_070_exclusion_depends_on_ceasedBecauseSecond :
+    (migration_bridge_070_exclusion true true false = false) ∧
+      migration_bridge_070_exclusion true true true = true := by constructor <;> rfl
+theorem migration_bridge_070_exclusion_rejecting_assignment :
+    migration_bridge_070_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying bridging visa comes into effect again during its visa period, subject to the subsection (5) exclusion.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_bridge_reactivate (heldBridgingVisa ceasedUnder82_3 withinVisaPeriod selectionSatisfied excluded070 : Bool) : Bool :=
+  (heldBridgingVisa && ceasedUnder82_3 && withinVisaPeriod && selectionSatisfied && (!excluded070))
+theorem migration_bridge_reactivate_satisfying_assignment :
+    migration_bridge_reactivate true true true true false = true := rfl
+theorem migration_bridge_reactivate_depends_on_heldBridgingVisa :
+    (migration_bridge_reactivate false true true true false = false) ∧
+      migration_bridge_reactivate true true true true false = true := by constructor <;> rfl
+theorem migration_bridge_reactivate_depends_on_ceasedUnder82_3 :
+    (migration_bridge_reactivate true false true true false = false) ∧
+      migration_bridge_reactivate true true true true false = true := by constructor <;> rfl
+theorem migration_bridge_reactivate_depends_on_withinVisaPeriod :
+    (migration_bridge_reactivate true true false true false = false) ∧
+      migration_bridge_reactivate true true true true false = true := by constructor <;> rfl
+theorem migration_bridge_reactivate_depends_on_selectionSatisfied :
+    (migration_bridge_reactivate true true true false false = false) ∧
+      migration_bridge_reactivate true true true true false = true := by constructor <;> rfl
+theorem migration_bridge_reactivate_depends_on_excluded070 :
+    (migration_bridge_reactivate true true true true false = true) ∧
+      migration_bridge_reactivate true true true true true = false := by constructor <;> rfl
+theorem migration_bridge_reactivate_rejecting_assignment :
+    migration_bridge_reactivate false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For the specified visa-period definition, the first visa is treated as ceasing otherwise than under 82(3) where subsection (5) applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0. -/
+def migration_bridge_deemed_cessation (subsection5Applies : Bool) : Bool :=
+  subsection5Applies
+theorem migration_bridge_deemed_cessation_satisfying_assignment :
+    migration_bridge_deemed_cessation true = true := rfl
+theorem migration_bridge_deemed_cessation_depends_on_subsection5Applies :
+    (migration_bridge_deemed_cessation false = false) ∧
+      migration_bridge_deemed_cessation true = true := by constructor <;> rfl
+theorem migration_bridge_deemed_cessation_rejecting_assignment :
+    migration_bridge_deemed_cessation false = false := rfl
+
+/- Reviewed on 2026-12-17. Non-compliance with the specified procedural provisions does not of itself invalidate the decision. It may be set aside on review.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e. -/
+def migration_noncompliance_validity (noncomplianceWithAA_AB_or494D : Bool) : Bool :=
+  noncomplianceWithAA_AB_or494D
+theorem migration_noncompliance_validity_satisfying_assignment :
+    migration_noncompliance_validity true = true := rfl
+theorem migration_noncompliance_validity_depends_on_noncomplianceWithAA_AB_or494D :
+    (migration_noncompliance_validity false = false) ∧
+      migration_noncompliance_validity true = true := by constructor <;> rfl
+theorem migration_noncompliance_validity_rejecting_assignment :
+    migration_noncompliance_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. If the application was dealt with in compliance with the specified subdivisions, no other action is required in dealing with it under this provision.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e. -/
+def migration_no_further_action (compliesWithAA_AB_andThisSubdivision : Bool) : Bool :=
+  compliesWithAA_AB_andThisSubdivision
+theorem migration_no_further_action_satisfying_assignment :
+    migration_no_further_action true = true := rfl
+theorem migration_no_further_action_depends_on_compliesWithAA_AB_andThisSubdivision :
+    (migration_no_further_action false = false) ∧
+      migration_no_further_action true = true := by constructor <;> rfl
+theorem migration_no_further_action_rejecting_assignment :
+    migration_no_further_action false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -1094,5 +1265,113 @@ theorem migration_timestamp_validity_input_assignments_are_distinct : (booleanAs
 theorem migration_timestamp_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_timestamp_validity_truth_table_true_count : booleanTrueCount migration_timestamp_validity_truth_table = 1 := by decide
 theorem migration_timestamp_validity_truth_table_false_count : booleanFalseCount migration_timestamp_validity_truth_table = 1 := by decide
+
+def migration_effect_immediate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [granted, delayedStartProvided, withinVisaPeriod] =>
+        migration_effect_immediate granted delayedStartProvided withinVisaPeriod
+    | _ => false)
+theorem migration_effect_immediate_truth_table_row_count : migration_effect_immediate_truth_table.length = 8 := by simp [migration_effect_immediate_truth_table, booleanAssignments_length]
+theorem migration_effect_immediate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_effect_immediate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_effect_immediate_truth_table_true_count : booleanTrueCount migration_effect_immediate_truth_table = 1 := by decide
+theorem migration_effect_immediate_truth_table_false_count : booleanFalseCount migration_effect_immediate_truth_table = 7 := by decide
+
+def migration_effect_delayed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [delayedStartProvided, specifiedStartDayBegun, withinVisaPeriod] =>
+        migration_effect_delayed delayedStartProvided specifiedStartDayBegun withinVisaPeriod
+    | _ => false)
+theorem migration_effect_delayed_truth_table_row_count : migration_effect_delayed_truth_table.length = 8 := by simp [migration_effect_delayed_truth_table, booleanAssignments_length]
+theorem migration_effect_delayed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_effect_delayed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_effect_delayed_truth_table_true_count : booleanTrueCount migration_effect_delayed_truth_table = 1 := by decide
+theorem migration_effect_delayed_truth_table_false_count : booleanFalseCount migration_effect_delayed_truth_table = 7 := by decide
+
+def migration_effect_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinVisaPeriod] =>
+        migration_effect_period withinVisaPeriod
+    | _ => false)
+theorem migration_effect_period_truth_table_row_count : migration_effect_period_truth_table.length = 2 := by simp [migration_effect_period_truth_table, booleanAssignments_length]
+theorem migration_effect_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_effect_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_effect_period_truth_table_true_count : booleanTrueCount migration_effect_period_truth_table = 1 := by decide
+theorem migration_effect_period_truth_table_false_count : booleanFalseCount migration_effect_period_truth_table = 1 := by decide
+
+def migration_bridge_selection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noSubstantiveInEffect, noOtherBridging, mostBeneficialUnderRegulations] =>
+        migration_bridge_selection noSubstantiveInEffect noOtherBridging mostBeneficialUnderRegulations
+    | _ => false)
+theorem migration_bridge_selection_truth_table_row_count : migration_bridge_selection_truth_table.length = 8 := by simp [migration_bridge_selection_truth_table, booleanAssignments_length]
+theorem migration_bridge_selection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_bridge_selection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_bridge_selection_truth_table_true_count : booleanTrueCount migration_bridge_selection_truth_table = 3 := by decide
+theorem migration_bridge_selection_truth_table_false_count : booleanFalseCount migration_bridge_selection_truth_table = 5 := by decide
+
+def migration_bridge_070_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [firstSubclass070, secondSubclass070, ceasedBecauseSecond] =>
+        migration_bridge_070_exclusion firstSubclass070 secondSubclass070 ceasedBecauseSecond
+    | _ => false)
+theorem migration_bridge_070_exclusion_truth_table_row_count : migration_bridge_070_exclusion_truth_table.length = 8 := by simp [migration_bridge_070_exclusion_truth_table, booleanAssignments_length]
+theorem migration_bridge_070_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_bridge_070_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_bridge_070_exclusion_truth_table_true_count : booleanTrueCount migration_bridge_070_exclusion_truth_table = 1 := by decide
+theorem migration_bridge_070_exclusion_truth_table_false_count : booleanFalseCount migration_bridge_070_exclusion_truth_table = 7 := by decide
+
+def migration_bridge_reactivate_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [heldBridgingVisa, ceasedUnder82_3, withinVisaPeriod, selectionSatisfied, excluded070] =>
+        migration_bridge_reactivate heldBridgingVisa ceasedUnder82_3 withinVisaPeriod selectionSatisfied excluded070
+    | _ => false)
+theorem migration_bridge_reactivate_truth_table_row_count : migration_bridge_reactivate_truth_table.length = 32 := by simp [migration_bridge_reactivate_truth_table, booleanAssignments_length]
+theorem migration_bridge_reactivate_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_bridge_reactivate_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_bridge_reactivate_truth_table_true_count : booleanTrueCount migration_bridge_reactivate_truth_table = 1 := by decide
+theorem migration_bridge_reactivate_truth_table_false_count : booleanFalseCount migration_bridge_reactivate_truth_table = 31 := by decide
+
+def migration_bridge_deemed_cessation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subsection5Applies] =>
+        migration_bridge_deemed_cessation subsection5Applies
+    | _ => false)
+theorem migration_bridge_deemed_cessation_truth_table_row_count : migration_bridge_deemed_cessation_truth_table.length = 2 := by simp [migration_bridge_deemed_cessation_truth_table, booleanAssignments_length]
+theorem migration_bridge_deemed_cessation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_bridge_deemed_cessation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_bridge_deemed_cessation_truth_table_true_count : booleanTrueCount migration_bridge_deemed_cessation_truth_table = 1 := by decide
+theorem migration_bridge_deemed_cessation_truth_table_false_count : booleanFalseCount migration_bridge_deemed_cessation_truth_table = 1 := by decide
+
+def migration_noncompliance_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noncomplianceWithAA_AB_or494D] =>
+        migration_noncompliance_validity noncomplianceWithAA_AB_or494D
+    | _ => false)
+theorem migration_noncompliance_validity_truth_table_row_count : migration_noncompliance_validity_truth_table.length = 2 := by simp [migration_noncompliance_validity_truth_table, booleanAssignments_length]
+theorem migration_noncompliance_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_noncompliance_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_noncompliance_validity_truth_table_true_count : booleanTrueCount migration_noncompliance_validity_truth_table = 1 := by decide
+theorem migration_noncompliance_validity_truth_table_false_count : booleanFalseCount migration_noncompliance_validity_truth_table = 1 := by decide
+
+def migration_no_further_action_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [compliesWithAA_AB_andThisSubdivision] =>
+        migration_no_further_action compliesWithAA_AB_andThisSubdivision
+    | _ => false)
+theorem migration_no_further_action_truth_table_row_count : migration_no_further_action_truth_table.length = 2 := by simp [migration_no_further_action_truth_table, booleanAssignments_length]
+theorem migration_no_further_action_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_no_further_action_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_no_further_action_truth_table_true_count : booleanTrueCount migration_no_further_action_truth_table = 1 := by decide
+theorem migration_no_further_action_truth_table_false_count : booleanFalseCount migration_no_further_action_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

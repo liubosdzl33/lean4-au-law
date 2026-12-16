@@ -1,0 +1,154 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "196",
+  "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+  "provision_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "196": {
+      "start": 0,
+      "end": 1579,
+      "sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7"
+    },
+    "196(1)": {
+      "start": 96,
+      "end": 892,
+      "sha256": "db89682f7f675db4a1d9f87b6bd994af2b7064cfabd5a66e62f8f87be455a073"
+    },
+    "196(2)": {
+      "start": 892,
+      "end": 1072,
+      "sha256": "b58d808e57871daf7dfa1aed56ea15767f004a46a8c3df5f5ddd89f3e82f6dd2"
+    },
+    "196(3)": {
+      "start": 1072,
+      "end": 1421,
+      "sha256": "a3a57edccfe38d2851cea77b1e2821142d13261d1cf588e201cad27cc8093d82"
+    },
+    "196(4)": {
+      "start": 1421,
+      "end": 1481,
+      "sha256": "5df385275dfae959df039bfee03c50fdbf5e46cda215ac26f2d94706d6a55df4"
+    },
+    "196(5)": {
+      "start": 1481,
+      "end": 1579,
+      "sha256": "b3541277ed68c03d4deb6c256e182e17cf8e998855169843d855543b38b5b4eb"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_asic_specific_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicDirector",
+        "materialInterest",
+        "matterAtMeeting",
+        "belowQuorumWithoutVote",
+        "urgent",
+        "compellingMeetingReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicDirector"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "matterAtMeeting"
+          },
+          {
+            "var": "belowQuorumWithoutVote"
+          },
+          {
+            "or": [
+              {
+                "var": "urgent"
+              },
+              {
+                "var": "compellingMeetingReason"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may make a written declaration only if the quorum and urgency or compelling-reason conditions hold. This does not itself make a declaration.",
+      "passage_ids": [
+        "196(1)"
+      ]
+    },
+    {
+      "id": "corp_asic_declaration_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conditionSpecified"
+      ],
+      "formula": {
+        "var": "conditionSpecified"
+      },
+      "review_note": "A declaration may specify conditions for the company or director.",
+      "passage_ids": [
+        "196(2)"
+      ]
+    },
+    {
+      "id": "corp_asic_class_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "specifiedClass",
+        "writtenOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "writtenOrder"
+          }
+        ]
+      },
+      "review_note": "A written class order may permit presence, voting or both for specified classes of companies, directors, resolutions or interests.",
+      "passage_ids": [
+        "196(3)"
+      ]
+    },
+    {
+      "id": "corp_asic_class_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "conditionSpecified"
+      ],
+      "formula": {
+        "var": "conditionSpecified"
+      },
+      "review_note": "A class order may be subject to conditions.",
+      "passage_ids": [
+        "196(4)"
+      ]
+    },
+    {
+      "id": "corp_asic_gazette_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "madeRevokedOrSuspended"
+      ],
+      "formula": {
+        "var": "madeRevokedOrSuspended"
+      },
+      "review_note": "Notice of making, revoking or suspending a class order must be published in the Gazette.",
+      "passage_ids": [
+        "196(5)"
+      ]
+    }
+  ]
+}

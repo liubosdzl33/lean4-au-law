@@ -799,6 +799,69 @@ theorem family_adoption_ends_depends_on_leaveGranted :
 theorem family_adoption_ends_rejecting_assignment :
     family_adoption_ends false false false = false := rfl
 
+/- Reviewed on 2026-12-17. A parenting order is taken not to require consultation with a responsibility holder or sharer about non-major decisions during the time with the person.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d. -/
+def family_no_consult_nonmajor (timeUnderParentingOrder decisionDuringTime nonMajorIssue responsibilityHolderOrSharer : Bool) : Bool :=
+  (timeUnderParentingOrder && decisionDuringTime && nonMajorIssue && responsibilityHolderOrSharer)
+theorem family_no_consult_nonmajor_satisfying_assignment :
+    family_no_consult_nonmajor true true true true = true := rfl
+theorem family_no_consult_nonmajor_depends_on_timeUnderParentingOrder :
+    (family_no_consult_nonmajor false true true true = false) ∧
+      family_no_consult_nonmajor true true true true = true := by constructor <;> rfl
+theorem family_no_consult_nonmajor_depends_on_decisionDuringTime :
+    (family_no_consult_nonmajor true false true true = false) ∧
+      family_no_consult_nonmajor true true true true = true := by constructor <;> rfl
+theorem family_no_consult_nonmajor_depends_on_nonMajorIssue :
+    (family_no_consult_nonmajor true true false true = false) ∧
+      family_no_consult_nonmajor true true true true = true := by constructor <;> rfl
+theorem family_no_consult_nonmajor_depends_on_responsibilityHolderOrSharer :
+    (family_no_consult_nonmajor true true true false = false) ∧
+      family_no_consult_nonmajor true true true true = true := by constructor <;> rfl
+theorem family_no_consult_nonmajor_rejecting_assignment :
+    family_no_consult_nonmajor false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The no-consultation default is subject to a contrary provision in the parenting order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d. -/
+def family_no_consult_default (defaultApplies contraryParentingOrder : Bool) : Bool :=
+  (defaultApplies && (!contraryParentingOrder))
+theorem family_no_consult_default_satisfying_assignment :
+    family_no_consult_default true false = true := rfl
+theorem family_no_consult_default_depends_on_defaultApplies :
+    (family_no_consult_default false false = false) ∧
+      family_no_consult_default true false = true := by constructor <;> rfl
+theorem family_no_consult_default_depends_on_contraryParentingOrder :
+    (family_no_consult_default true false = true) ∧
+      family_no_consult_default true true = false := by constructor <;> rfl
+theorem family_no_consult_default_rejecting_assignment :
+    family_no_consult_default false false = false := rfl
+
+/- Reviewed on 2026-12-17. In applying Part VII or identifying persons exercising or potentially exercising responsibility, the court must regard relevant cultural kinship obligations and child-rearing practices.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 2 — Parental responsibility / section 61F Application to Aboriginal or Torres Strait Islander children.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3. -/
+def family_kinship_consideration (aboriginalOrTorresStraitIslander applyingPart identifyingResponsibility : Bool) : Bool :=
+  (aboriginalOrTorresStraitIslander && (applyingPart || identifyingResponsibility))
+theorem family_kinship_consideration_satisfying_assignment :
+    family_kinship_consideration true false true = true := rfl
+theorem family_kinship_consideration_depends_on_aboriginalOrTorresStraitIslander :
+    (family_kinship_consideration false false true = false) ∧
+      family_kinship_consideration true false true = true := by constructor <;> rfl
+theorem family_kinship_consideration_depends_on_applyingPart :
+    (family_kinship_consideration true false false = false) ∧
+      family_kinship_consideration true true false = true := by constructor <;> rfl
+theorem family_kinship_consideration_depends_on_identifyingResponsibility :
+    (family_kinship_consideration true false false = false) ∧
+      family_kinship_consideration true false true = true := by constructor <;> rfl
+theorem family_kinship_consideration_rejecting_assignment :
+    family_kinship_consideration false false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -1302,5 +1365,41 @@ theorem family_adoption_ends_input_assignments_are_distinct : (booleanAssignment
 theorem family_adoption_ends_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem family_adoption_ends_truth_table_true_count : booleanTrueCount family_adoption_ends_truth_table = 3 := by decide
 theorem family_adoption_ends_truth_table_false_count : booleanFalseCount family_adoption_ends_truth_table = 5 := by decide
+
+def family_no_consult_nonmajor_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [timeUnderParentingOrder, decisionDuringTime, nonMajorIssue, responsibilityHolderOrSharer] =>
+        family_no_consult_nonmajor timeUnderParentingOrder decisionDuringTime nonMajorIssue responsibilityHolderOrSharer
+    | _ => false)
+theorem family_no_consult_nonmajor_truth_table_row_count : family_no_consult_nonmajor_truth_table.length = 16 := by simp [family_no_consult_nonmajor_truth_table, booleanAssignments_length]
+theorem family_no_consult_nonmajor_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_no_consult_nonmajor_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_no_consult_nonmajor_truth_table_true_count : booleanTrueCount family_no_consult_nonmajor_truth_table = 1 := by decide
+theorem family_no_consult_nonmajor_truth_table_false_count : booleanFalseCount family_no_consult_nonmajor_truth_table = 15 := by decide
+
+def family_no_consult_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [defaultApplies, contraryParentingOrder] =>
+        family_no_consult_default defaultApplies contraryParentingOrder
+    | _ => false)
+theorem family_no_consult_default_truth_table_row_count : family_no_consult_default_truth_table.length = 4 := by simp [family_no_consult_default_truth_table, booleanAssignments_length]
+theorem family_no_consult_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_no_consult_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_no_consult_default_truth_table_true_count : booleanTrueCount family_no_consult_default_truth_table = 1 := by decide
+theorem family_no_consult_default_truth_table_false_count : booleanFalseCount family_no_consult_default_truth_table = 3 := by decide
+
+def family_kinship_consideration_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [aboriginalOrTorresStraitIslander, applyingPart, identifyingResponsibility] =>
+        family_kinship_consideration aboriginalOrTorresStraitIslander applyingPart identifyingResponsibility
+    | _ => false)
+theorem family_kinship_consideration_truth_table_row_count : family_kinship_consideration_truth_table.length = 8 := by simp [family_kinship_consideration_truth_table, booleanAssignments_length]
+theorem family_kinship_consideration_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_kinship_consideration_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_kinship_consideration_truth_table_true_count : booleanTrueCount family_kinship_consideration_truth_table = 3 := by decide
+theorem family_kinship_consideration_truth_table_false_count : booleanFalseCount family_kinship_consideration_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

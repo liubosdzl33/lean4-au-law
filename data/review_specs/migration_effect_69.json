@@ -1,0 +1,58 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "69",
+  "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+  "provision_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "69": {
+      "start": 0,
+      "end": 539,
+      "sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e"
+    },
+    "69(1)": {
+      "start": 44,
+      "end": 347,
+      "sha256": "3bd9167605c87b536243ae3406bfaf0c8adb86b2230ac5029ca1174dc8e1ec8a"
+    },
+    "69(2)": {
+      "start": 347,
+      "end": 539,
+      "sha256": "7422623abd7aa7c5a21ee7fcab5fb8044714cdcbc17fa37e741a05e699e9e195"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_noncompliance_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noncomplianceWithAA_AB_or494D"
+      ],
+      "formula": {
+        "var": "noncomplianceWithAA_AB_or494D"
+      },
+      "review_note": "Non-compliance with the specified procedural provisions does not of itself invalidate the decision. It may be set aside on review.",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "migration_no_further_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "compliesWithAA_AB_andThisSubdivision"
+      ],
+      "formula": {
+        "var": "compliesWithAA_AB_andThisSubdivision"
+      },
+      "review_note": "If the application was dealt with in compliance with the specified subdivisions, no other action is required in dealing with it under this provision.",
+      "passage_ids": [
+        "69(2)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [trustee, kinship and visa-effect increment](TRUSTEE_KINSHIP_VISA_EFFECT.md) adds 25 rules across six headings. The ledger has 2,467 rules and the pinned-source audit matches 633 headings, with 20,968 unmatched.
+
 The [voting, parenting and visa increment](VOTING_PARENT_VISA.md) adds 36 rules across seven sections. The ledger has 2,442 rules and the pinned-source audit matches 627 headings, with 20,974 unmatched.
 
 The [disclosure and welfare increment](DISCLOSURE_AND_WELFARE_NOTICES.md) adds 24 rules across five sections. The ledger has 2,406 rules and the pinned-source audit matches 620 headings, with 20,981 unmatched.

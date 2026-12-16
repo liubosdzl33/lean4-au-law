@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "asic",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "focus": "1",
+      "task": "When may ASIC make a specific declaration? Name the rule asic."
+    },
+    {
+      "name": "trustee",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "focus": "1",
+      "task": "When is a director liable as trustee? Name the rule liability."
+    },
+    {
+      "name": "consult",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+      "focus": "1",
+      "task": "When is consultation not required? Name the rule consult."
+    },
+    {
+      "name": "kinship",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+      "focus": "",
+      "task": "When must the court regard kinship? Name the rule kinship."
+    },
+    {
+      "name": "bridge",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "focus": "4",
+      "task": "When does a bridging visa reactivate? Name the rule bridge."
+    },
+    {
+      "name": "compliance",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+      "focus": "2",
+      "task": "When is no further action required? Name the rule compliance."
+    }
+  ]
+}

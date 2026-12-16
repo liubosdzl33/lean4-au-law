@@ -91259,6 +91259,678 @@
       "excerpt_sha256": "e2cd9eb33ca8291acd10fbd586c075de87d83f5c4b63b4fe10f2e3dc76ba9cd0",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 195 Restrictions on voting—directors of public companies only / subsection (1B)"
+    },
+    {
+      "id": "corp_asic_specific_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may make a written declaration only if the quorum and urgency or compelling-reason conditions hold. This does not itself make a declaration.",
+      "boolean_inputs": [
+        "publicDirector",
+        "materialInterest",
+        "matterAtMeeting",
+        "belowQuorumWithoutVote",
+        "urgent",
+        "compellingMeetingReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicDirector"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "matterAtMeeting"
+          },
+          {
+            "var": "belowQuorumWithoutVote"
+          },
+          {
+            "or": [
+              {
+                "var": "urgent"
+              },
+              {
+                "var": "compellingMeetingReason"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (1)"
+    },
+    {
+      "id": "corp_asic_declaration_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A declaration may specify conditions for the company or director.",
+      "boolean_inputs": [
+        "conditionSpecified"
+      ],
+      "formula": {
+        "var": "conditionSpecified"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (2)"
+    },
+    {
+      "id": "corp_asic_class_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written class order may permit presence, voting or both for specified classes of companies, directors, resolutions or interests.",
+      "boolean_inputs": [
+        "specifiedClass",
+        "writtenOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "writtenOrder"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (3)"
+    },
+    {
+      "id": "corp_asic_class_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A class order may be subject to conditions.",
+      "boolean_inputs": [
+        "conditionSpecified"
+      ],
+      "formula": {
+        "var": "conditionSpecified"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (4)"
+    },
+    {
+      "id": "corp_asic_gazette_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice of making, revoking or suspending a class order must be published in the Gazette.",
+      "boolean_inputs": [
+        "madeRevokedOrSuspended"
+      ],
+      "formula": {
+        "var": "madeRevokedOrSuspended"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "196",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (5)"
+    },
+    {
+      "id": "corp_trustee_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must be a director when the corporation incurs liability while acting or purporting to act as trustee.",
+      "boolean_inputs": [
+        "directorAtIncurrence",
+        "liabilityAsTrustee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtIncurrence"
+          },
+          {
+            "var": "liabilityAsTrustee"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1)"
+    },
+    {
+      "id": "corp_trustee_indemnity_cause",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the listed causes qualify for the indemnity limitation in paragraph (1)(b).",
+      "boolean_inputs": [
+        "breachOfTrust",
+        "outsideTrusteePowers",
+        "trustTermLimitsIndemnity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "breachOfTrust"
+          },
+          {
+            "var": "outsideTrusteePowers"
+          },
+          {
+            "var": "trustTermLimitsIndemnity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1)"
+    },
+    {
+      "id": "corp_trustee_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Liability requires non-discharge and inability to discharge the relevant amount, plus lack of full indemnity solely for listed reasons. Insufficient assets alone do not suffice.",
+      "boolean_inputs": [
+        "directorAtIncurrence",
+        "liabilityAsTrustee",
+        "notDischarged",
+        "cannotDischarge",
+        "notFullyIndemnified",
+        "solelyListedCauses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtIncurrence"
+          },
+          {
+            "var": "liabilityAsTrustee"
+          },
+          {
+            "var": "notDischarged"
+          },
+          {
+            "var": "cannotDischarge"
+          },
+          {
+            "var": "notFullyIndemnified"
+          },
+          {
+            "var": "solelyListedCauses"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1)"
+    },
+    {
+      "id": "corp_trustee_other_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person is not liable under subsection (1) if entitled to full indemnity by another director had all directors been trustees at incurrence.",
+      "boolean_inputs": [
+        "fullyIndemnifiedIfAllTrustees"
+      ],
+      "formula": {
+        "var": "fullyIndemnifiedIfAllTrustees"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (2)"
+    },
+    {
+      "id": "corp_trustee_foreign_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A foreign company’s liability incurred outside Australia is excluded.",
+      "boolean_inputs": [
+        "foreignCompany",
+        "outsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "foreignCompany"
+          },
+          {
+            "var": "outsideAustralia"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (3)"
+    },
+    {
+      "id": "corp_trustee_passport_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Liabilities of a notified foreign passport fund or its operator acting in that capacity are excluded.",
+      "boolean_inputs": [
+        "notifiedForeignPassportFund",
+        "operatorInThatCapacity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notifiedForeignPassportFund"
+          },
+          {
+            "var": "operatorInThatCapacity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (3A)"
+    },
+    {
+      "id": "corp_trustee_registrable_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Liability of a registrable Australian body outside its place of origin is excluded.",
+      "boolean_inputs": [
+        "registrableAustralianBody",
+        "outsidePlaceOfOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registrableAustralianBody"
+          },
+          {
+            "var": "outsidePlaceOfOrigin"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (4)"
+    },
+    {
+      "id": "corp_trustee_indigenous_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section excludes Aboriginal and Torres Strait Islander corporations.",
+      "boolean_inputs": [
+        "aboriginalTorresStraitIslanderCorporation"
+      ],
+      "formula": {
+        "var": "aboriginalTorresStraitIslanderCorporation"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "197",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (5)"
+    },
+    {
+      "id": "family_no_consult_nonmajor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting order is taken not to require consultation with a responsibility holder or sharer about non-major decisions during the time with the person.",
+      "boolean_inputs": [
+        "timeUnderParentingOrder",
+        "decisionDuringTime",
+        "nonMajorIssue",
+        "responsibilityHolderOrSharer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "timeUnderParentingOrder"
+          },
+          {
+            "var": "decisionDuringTime"
+          },
+          {
+            "var": "nonMajorIssue"
+          },
+          {
+            "var": "responsibilityHolderOrSharer"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61DAB",
+      "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues / subsection (1)"
+    },
+    {
+      "id": "family_no_consult_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The no-consultation default is subject to a contrary provision in the parenting order.",
+      "boolean_inputs": [
+        "defaultApplies",
+        "contraryParentingOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defaultApplies"
+          },
+          {
+            "not": {
+              "var": "contraryParentingOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61DAB",
+      "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues / subsection (2)"
+    },
+    {
+      "id": "family_kinship_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In applying Part VII or identifying persons exercising or potentially exercising responsibility, the court must regard relevant cultural kinship obligations and child-rearing practices.",
+      "boolean_inputs": [
+        "aboriginalOrTorresStraitIslander",
+        "applyingPart",
+        "identifyingResponsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "aboriginalOrTorresStraitIslander"
+          },
+          {
+            "or": [
+              {
+                "var": "applyingPart"
+              },
+              {
+                "var": "identifyingResponsibility"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "61F",
+      "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5a9c1725e5ddc77b94f211089595148b1926cd3e7f0ad593d715b2bb651a5e3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61F Application to Aboriginal or Torres Strait Islander children"
+    },
+    {
+      "id": "migration_effect_immediate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (2) and the visa period, a visa has effect as soon as granted. Other cessation provisions remain applicable.",
+      "boolean_inputs": [
+        "granted",
+        "delayedStartProvided",
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "granted"
+          },
+          {
+            "not": {
+              "var": "delayedStartProvided"
+            }
+          },
+          {
+            "var": "withinVisaPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (1)"
+    },
+    {
+      "id": "migration_effect_delayed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa may specify the beginning of a later day or the day of a specified event as its commencement.",
+      "boolean_inputs": [
+        "delayedStartProvided",
+        "specifiedStartDayBegun",
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delayedStartProvided"
+          },
+          {
+            "var": "specifiedStartDayBegun"
+          },
+          {
+            "var": "withinVisaPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (2)"
+    },
+    {
+      "id": "migration_effect_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa can only be in effect during its visa period.",
+      "boolean_inputs": [
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "var": "withinVisaPeriod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (3)"
+    },
+    {
+      "id": "migration_bridge_selection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reactivation requires no substantive visa in effect and either no other bridging visa or selection as most beneficial under regulations.",
+      "boolean_inputs": [
+        "noSubstantiveInEffect",
+        "noOtherBridging",
+        "mostBeneficialUnderRegulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSubstantiveInEffect"
+          },
+          {
+            "or": [
+              {
+                "var": "noOtherBridging"
+              },
+              {
+                "var": "mostBeneficialUnderRegulations"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (4)"
+    },
+    {
+      "id": "migration_bridge_070_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) does not apply to a 070 visa ceasing under 82(3) because another 070 visa comes into effect.",
+      "boolean_inputs": [
+        "firstSubclass070",
+        "secondSubclass070",
+        "ceasedBecauseSecond"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstSubclass070"
+          },
+          {
+            "var": "secondSubclass070"
+          },
+          {
+            "var": "ceasedBecauseSecond"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (5)"
+    },
+    {
+      "id": "migration_bridge_reactivate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying bridging visa comes into effect again during its visa period, subject to the subsection (5) exclusion.",
+      "boolean_inputs": [
+        "heldBridgingVisa",
+        "ceasedUnder82_3",
+        "withinVisaPeriod",
+        "selectionSatisfied",
+        "excluded070"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldBridgingVisa"
+          },
+          {
+            "var": "ceasedUnder82_3"
+          },
+          {
+            "var": "withinVisaPeriod"
+          },
+          {
+            "var": "selectionSatisfied"
+          },
+          {
+            "not": {
+              "var": "excluded070"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (4)"
+    },
+    {
+      "id": "migration_bridge_deemed_cessation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified visa-period definition, the first visa is treated as ceasing otherwise than under 82(3) where subsection (5) applies.",
+      "boolean_inputs": [
+        "subsection5Applies"
+      ],
+      "formula": {
+        "var": "subsection5Applies"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "68",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "extractor_version": 5,
+      "excerpt_sha256": "2116d6a7b6bbc51c0aec9115b7c84961f0e5b8c2f0ec88e6b87b437d8c0bfeb0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 68 When visa is in effect / subsection (6)"
+    },
+    {
+      "id": "migration_noncompliance_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-compliance with the specified procedural provisions does not of itself invalidate the decision. It may be set aside on review.",
+      "boolean_inputs": [
+        "noncomplianceWithAA_AB_or494D"
+      ],
+      "formula": {
+        "var": "noncomplianceWithAA_AB_or494D"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "69",
+      "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance / subsection (1)"
+    },
+    {
+      "id": "migration_no_further_action",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the application was dealt with in compliance with the specified subdivisions, no other action is required in dealing with it under this provision.",
+      "boolean_inputs": [
+        "compliesWithAA_AB_andThisSubdivision"
+      ],
+      "formula": {
+        "var": "compliesWithAA_AB_andThisSubdivision"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "69",
+      "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance / subsection (2)"
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:23:24.393740+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "61DAB",
+  "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+  "locator": "Part VII — Children / Division 2 — Parental responsibility / section 61DAB No need to consult on issues that are not major long ‑ term issues",
+  "extractor_version": 5,
+  "provision_sha256": "a3af6116e3b834db85d98f4015eb0c8a9d901258d5f1c16b88a63d62bcb0117d",
+  "focus": "1",
+  "focus_span": {
+    "start": 73,
+    "end": 702,
+    "sha256": "3e9b19eda0b6a266defa8d6fb0855dd2febddeaa61134a2582ba41452052de77"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is consultation not required? Name the rule consult.",
+  "usage": {
+    "elapsed_ms": 1699.69,
+    "prompt_sha256": "e8d2ded78ef1b2da4333eae85f32c3f886e6ccc2e78041d2c8966e571d3044f8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 420,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 136,
+    "load_duration_ns": 127589363
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1699.69,
+        "prompt_sha256": "e8d2ded78ef1b2da4333eae85f32c3f886e6ccc2e78041d2c8966e571d3044f8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 136,
+        "load_duration_ns": 127589363
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consult",
+    "meaning": "true means consultation is not required",
+    "inputs": [
+      "child_spending_time",
+      "not_major_long_term_issue"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_spending_time",
+          "value": true
+        },
+        {
+          "input": "not_major_long_term_issue",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the definition of 'major long-term issue'",
+      "does not model the specifics of 'parenting order' or 'parental responsibility'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "child_spending_time"
+      },
+      {
+        "var": "not_major_long_term_issue"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 355,
+    "end": 475,
+    "sha256": "37b8eb35b545e890be29f620d6b46246e005c0a68b5bba544e63910c116f6012"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

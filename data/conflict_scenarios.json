@@ -4720,6 +4720,439 @@
       },
       "expect": "overlap",
       "interpretation": "Failure to notify does not affect validity on that ground under section 66(4)."
+    },
+    {
+      "id": "asic-quorum-required",
+      "variables": [
+        "publicDirector",
+        "materialInterest",
+        "matterAtMeeting",
+        "belowQuorumWithoutVote",
+        "urgent",
+        "compellingMeetingReason"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_asic_specific_conditions",
+          "inputs": {
+            "publicDirector": {
+              "var": "publicDirector"
+            },
+            "materialInterest": {
+              "var": "materialInterest"
+            },
+            "matterAtMeeting": {
+              "var": "matterAtMeeting"
+            },
+            "belowQuorumWithoutVote": {
+              "var": "belowQuorumWithoutVote"
+            },
+            "urgent": {
+              "var": "urgent"
+            },
+            "compellingMeetingReason": {
+              "var": "compellingMeetingReason"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "belowQuorumWithoutVote"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A specific declaration requires the quorum condition in section 196(1)."
+    },
+    {
+      "id": "asic-urgency-or-compelling",
+      "variables": [
+        "publicDirector",
+        "materialInterest",
+        "matterAtMeeting",
+        "belowQuorumWithoutVote",
+        "urgent",
+        "compellingMeetingReason"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_asic_specific_conditions",
+          "inputs": {
+            "publicDirector": {
+              "var": "publicDirector"
+            },
+            "materialInterest": {
+              "var": "materialInterest"
+            },
+            "matterAtMeeting": {
+              "var": "matterAtMeeting"
+            },
+            "belowQuorumWithoutVote": {
+              "var": "belowQuorumWithoutVote"
+            },
+            "urgent": {
+              "var": "urgent"
+            },
+            "compellingMeetingReason": {
+              "var": "compellingMeetingReason"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "urgent"
+            }
+          },
+          {
+            "not": {
+              "var": "compellingMeetingReason"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Urgency or another compelling meeting reason is required."
+    },
+    {
+      "id": "trustee-indemnity-cause",
+      "variables": [
+        "breachOfTrust",
+        "outsideTrusteePowers",
+        "trustTermLimitsIndemnity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_trustee_indemnity_cause",
+          "inputs": {
+            "breachOfTrust": {
+              "var": "breachOfTrust"
+            },
+            "outsideTrusteePowers": {
+              "var": "outsideTrusteePowers"
+            },
+            "trustTermLimitsIndemnity": {
+              "var": "trustTermLimitsIndemnity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "breachOfTrust"
+            }
+          },
+          {
+            "not": {
+              "var": "outsideTrusteePowers"
+            }
+          },
+          {
+            "not": {
+              "var": "trustTermLimitsIndemnity"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "At least one listed indemnity cause is required."
+    },
+    {
+      "id": "trustee-indemnity-exception",
+      "variables": [
+        "directorAtIncurrence",
+        "liabilityAsTrustee",
+        "notDischarged",
+        "cannotDischarge",
+        "notFullyIndemnified",
+        "solelyListedCauses",
+        "fullyIndemnifiedIfAllTrustees"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_trustee_liability",
+              "inputs": {
+                "directorAtIncurrence": {
+                  "var": "directorAtIncurrence"
+                },
+                "liabilityAsTrustee": {
+                  "var": "liabilityAsTrustee"
+                },
+                "notDischarged": {
+                  "var": "notDischarged"
+                },
+                "cannotDischarge": {
+                  "var": "cannotDischarge"
+                },
+                "notFullyIndemnified": {
+                  "var": "notFullyIndemnified"
+                },
+                "solelyListedCauses": {
+                  "var": "solelyListedCauses"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "corp_trustee_other_director",
+                "inputs": {
+                  "fullyIndemnifiedIfAllTrustees": {
+                    "var": "fullyIndemnifiedIfAllTrustees"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "fullyIndemnifiedIfAllTrustees"
+      },
+      "expect": "disjoint",
+      "interpretation": "Full indemnity by another director in the statutory hypothetical excludes liability."
+    },
+    {
+      "id": "family-contrary-order-consult",
+      "variables": [
+        "defaultApplies",
+        "contraryParentingOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_no_consult_default",
+          "inputs": {
+            "defaultApplies": {
+              "var": "defaultApplies"
+            },
+            "contraryParentingOrder": {
+              "var": "contraryParentingOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryParentingOrder"
+      },
+      "expect": "disjoint",
+      "interpretation": "The no-consultation default is subject to a contrary parenting order."
+    },
+    {
+      "id": "family-major-consult-default",
+      "variables": [
+        "timeUnderParentingOrder",
+        "decisionDuringTime",
+        "nonMajorIssue",
+        "responsibilityHolderOrSharer",
+        "contraryParentingOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_no_consult_default",
+          "inputs": {
+            "defaultApplies": {
+              "rule": {
+                "id": "family_no_consult_nonmajor",
+                "inputs": {
+                  "timeUnderParentingOrder": {
+                    "var": "timeUnderParentingOrder"
+                  },
+                  "decisionDuringTime": {
+                    "var": "decisionDuringTime"
+                  },
+                  "nonMajorIssue": {
+                    "var": "nonMajorIssue"
+                  },
+                  "responsibilityHolderOrSharer": {
+                    "var": "responsibilityHolderOrSharer"
+                  }
+                }
+              }
+            },
+            "contraryParentingOrder": {
+              "var": "contraryParentingOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "nonMajorIssue"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-major default does not apply to major long-term issues."
+    },
+    {
+      "id": "bridge-070-reactivation",
+      "variables": [
+        "heldBridgingVisa",
+        "ceasedUnder82_3",
+        "withinVisaPeriod",
+        "selectionSatisfied",
+        "firstSubclass070",
+        "secondSubclass070",
+        "ceasedBecauseSecond"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_reactivate",
+          "inputs": {
+            "heldBridgingVisa": {
+              "var": "heldBridgingVisa"
+            },
+            "ceasedUnder82_3": {
+              "var": "ceasedUnder82_3"
+            },
+            "withinVisaPeriod": {
+              "var": "withinVisaPeriod"
+            },
+            "selectionSatisfied": {
+              "var": "selectionSatisfied"
+            },
+            "excluded070": {
+              "rule": {
+                "id": "migration_bridge_070_exclusion",
+                "inputs": {
+                  "firstSubclass070": {
+                    "var": "firstSubclass070"
+                  },
+                  "secondSubclass070": {
+                    "var": "secondSubclass070"
+                  },
+                  "ceasedBecauseSecond": {
+                    "var": "ceasedBecauseSecond"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_bridge_070_exclusion",
+          "inputs": {
+            "firstSubclass070": {
+              "var": "firstSubclass070"
+            },
+            "secondSubclass070": {
+              "var": "secondSubclass070"
+            },
+            "ceasedBecauseSecond": {
+              "var": "ceasedBecauseSecond"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified replacement of one subclass 070 visa by another prevents reactivation under subsection 68(4)."
+    },
+    {
+      "id": "bridge-period-reactivation",
+      "variables": [
+        "heldBridgingVisa",
+        "ceasedUnder82_3",
+        "withinVisaPeriod",
+        "selectionSatisfied",
+        "excluded070"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_reactivate",
+          "inputs": {
+            "heldBridgingVisa": {
+              "var": "heldBridgingVisa"
+            },
+            "ceasedUnder82_3": {
+              "var": "ceasedUnder82_3"
+            },
+            "withinVisaPeriod": {
+              "var": "withinVisaPeriod"
+            },
+            "selectionSatisfied": {
+              "var": "selectionSatisfied"
+            },
+            "excluded070": {
+              "var": "excluded070"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinVisaPeriod"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Reactivation under section 68(4) occurs only during the visa period."
+    },
+    {
+      "id": "bridge-selection-substantive",
+      "variables": [
+        "noSubstantiveInEffect",
+        "noOtherBridging",
+        "mostBeneficialUnderRegulations"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridge_selection",
+          "inputs": {
+            "noSubstantiveInEffect": {
+              "var": "noSubstantiveInEffect"
+            },
+            "noOtherBridging": {
+              "var": "noOtherBridging"
+            },
+            "mostBeneficialUnderRegulations": {
+              "var": "mostBeneficialUnderRegulations"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noSubstantiveInEffect"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A substantive visa in effect prevents the subsection 68(4) selection condition."
+    },
+    {
+      "id": "visa-delayed-immediate",
+      "variables": [
+        "granted",
+        "delayedStartProvided",
+        "withinVisaPeriod"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_effect_immediate",
+          "inputs": {
+            "granted": {
+              "var": "granted"
+            },
+            "delayedStartProvided": {
+              "var": "delayedStartProvided"
+            },
+            "withinVisaPeriod": {
+              "var": "withinVisaPeriod"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "delayedStartProvided"
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified later start displaces the immediate commencement rule."
     }
   ]
 }

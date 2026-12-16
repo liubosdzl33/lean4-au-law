@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "indemnity",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:20556be7edff57c10602077433776441acf53e69e058f025a69d8b30755c09fd",
+      "focus": "2",
+      "task": "When does another director indemnity exclude liability? Name the rule indemnity."
+    }
+  ]
+}

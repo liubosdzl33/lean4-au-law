@@ -1,0 +1,210 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/asic.json",
+      "reviewed_rule": "corp_asic_specific_conditions",
+      "variables": [
+        "quorum",
+        "urgent",
+        "compelling"
+      ],
+      "candidate_bindings": {
+        "quorum_preserved": {
+          "var": "quorum"
+        },
+        "urgency_or_compelling_reason": {
+          "or": [
+            {
+              "var": "urgent"
+            },
+            {
+              "var": "compelling"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "publicDirector": true,
+        "materialInterest": true,
+        "matterAtMeeting": true,
+        "belowQuorumWithoutVote": {
+          "var": "quorum"
+        },
+        "urgent": {
+          "var": "urgent"
+        },
+        "compellingMeetingReason": {
+          "var": "compelling"
+        }
+      },
+      "assumptions": "Assume a public-company director with a material interest in the meeting matter. Interpret quorum preserved as quorum requiring the interested director\u2019s vote. This compares eligibility for a discretionary declaration."
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/consult.json",
+      "reviewed_rule": "family_no_consult_default",
+      "variables": [
+        "underOrder",
+        "during",
+        "nonMajor",
+        "holder",
+        "contrary"
+      ],
+      "candidate_bindings": {
+        "child_spending_time": {
+          "and": [
+            {
+              "var": "underOrder"
+            },
+            {
+              "var": "during"
+            }
+          ]
+        },
+        "not_major_long_term_issue": {
+          "var": "nonMajor"
+        }
+      },
+      "reviewed_bindings": {
+        "defaultApplies": {
+          "and": [
+            {
+              "var": "underOrder"
+            },
+            {
+              "var": "during"
+            },
+            {
+              "var": "nonMajor"
+            },
+            {
+              "var": "holder"
+            }
+          ]
+        },
+        "contraryParentingOrder": {
+          "var": "contrary"
+        }
+      },
+      "assumptions": "The time is with the relevant person. The statutory default also requires the relevant responsibility holder or sharer and no contrary order."
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/kinship.json",
+      "reviewed_rule": "family_kinship_consideration",
+      "variables": [
+        "aboriginal",
+        "torres"
+      ],
+      "candidate_bindings": {
+        "aboriginal_child": {
+          "var": "aboriginal"
+        },
+        "tortoise_strait_child": {
+          "var": "torres"
+        }
+      },
+      "reviewed_bindings": {
+        "aboriginalOrTorresStraitIslander": {
+          "or": [
+            {
+              "var": "aboriginal"
+            },
+            {
+              "var": "torres"
+            }
+          ]
+        },
+        "applyingPart": true,
+        "identifyingResponsibility": false
+      },
+      "assumptions": "Interpret the draft\u2019s second label as Torres Strait Islander. The statute includes either cultural identity. Assume Part VII is being applied."
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/bridge.json",
+      "reviewed_rule": "migration_bridge_reactivate",
+      "variables": [
+        "notice",
+        "active",
+        "other",
+        "beneficial"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "substantive_visa_held": {
+          "var": "active"
+        },
+        "other_bridging_visa_held": {
+          "var": "other"
+        },
+        "most_beneficial_determined": {
+          "var": "beneficial"
+        }
+      },
+      "reviewed_bindings": {
+        "heldBridgingVisa": true,
+        "ceasedUnder82_3": true,
+        "withinVisaPeriod": true,
+        "selectionSatisfied": {
+          "and": [
+            {
+              "not": {
+                "var": "active"
+              }
+            },
+            {
+              "or": [
+                {
+                  "not": {
+                    "var": "other"
+                  }
+                },
+                {
+                  "var": "beneficial"
+                }
+              ]
+            }
+          ]
+        },
+        "excluded070": false
+      },
+      "assumptions": "Assume a held visa ceased under 82(3), within its period, and not excluded by 68(5). Interpret substantive held as substantive in effect. Notice is not a section 68(4) condition."
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/compliance.json",
+      "reviewed_rule": "migration_no_further_action",
+      "variables": [
+        "aa",
+        "ab",
+        "subdivision"
+      ],
+      "candidate_bindings": {
+        "complies_with_subdivision_aa": {
+          "var": "aa"
+        },
+        "complies_with_subdivision_ab": {
+          "var": "ab"
+        },
+        "complies_with_this_subdivision": {
+          "var": "subdivision"
+        }
+      },
+      "reviewed_bindings": {
+        "compliesWithAA_AB_andThisSubdivision": {
+          "and": [
+            {
+              "var": "aa"
+            },
+            {
+              "var": "ab"
+            },
+            {
+              "var": "subdivision"
+            }
+          ]
+        }
+      },
+      "assumptions": "Compare the compliance trigger for section 69(2), not a conclusion about all other legal obligations."
+    }
+  ]
+}

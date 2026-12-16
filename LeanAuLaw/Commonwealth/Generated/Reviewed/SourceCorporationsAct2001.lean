@@ -2442,6 +2442,252 @@ theorem corp_public_strict_offence_depends_on_offenceBasedOnSubsection1 :
 theorem corp_public_strict_offence_rejecting_assignment :
     corp_public_strict_offence false = false := rfl
 
+/- Reviewed on 2026-12-17. ASIC may make a written declaration only if the quorum and urgency or compelling-reason conditions hold. This does not itself make a declaration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7. -/
+def corp_asic_specific_conditions (publicDirector materialInterest matterAtMeeting belowQuorumWithoutVote urgent compellingMeetingReason : Bool) : Bool :=
+  (publicDirector && materialInterest && matterAtMeeting && belowQuorumWithoutVote && (urgent || compellingMeetingReason))
+theorem corp_asic_specific_conditions_satisfying_assignment :
+    corp_asic_specific_conditions true true true true false true = true := rfl
+theorem corp_asic_specific_conditions_depends_on_publicDirector :
+    (corp_asic_specific_conditions false true true true false true = false) ∧
+      corp_asic_specific_conditions true true true true false true = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_depends_on_materialInterest :
+    (corp_asic_specific_conditions true false true true false true = false) ∧
+      corp_asic_specific_conditions true true true true false true = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_depends_on_matterAtMeeting :
+    (corp_asic_specific_conditions true true false true false true = false) ∧
+      corp_asic_specific_conditions true true true true false true = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_depends_on_belowQuorumWithoutVote :
+    (corp_asic_specific_conditions true true true false false true = false) ∧
+      corp_asic_specific_conditions true true true true false true = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_depends_on_urgent :
+    (corp_asic_specific_conditions true true true true false false = false) ∧
+      corp_asic_specific_conditions true true true true true false = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_depends_on_compellingMeetingReason :
+    (corp_asic_specific_conditions true true true true false false = false) ∧
+      corp_asic_specific_conditions true true true true false true = true := by constructor <;> rfl
+theorem corp_asic_specific_conditions_rejecting_assignment :
+    corp_asic_specific_conditions false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A declaration may specify conditions for the company or director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7. -/
+def corp_asic_declaration_conditions (conditionSpecified : Bool) : Bool :=
+  conditionSpecified
+theorem corp_asic_declaration_conditions_satisfying_assignment :
+    corp_asic_declaration_conditions true = true := rfl
+theorem corp_asic_declaration_conditions_depends_on_conditionSpecified :
+    (corp_asic_declaration_conditions false = false) ∧
+      corp_asic_declaration_conditions true = true := by constructor <;> rfl
+theorem corp_asic_declaration_conditions_rejecting_assignment :
+    corp_asic_declaration_conditions false = false := rfl
+
+/- Reviewed on 2026-12-17. A written class order may permit presence, voting or both for specified classes of companies, directors, resolutions or interests.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7. -/
+def corp_asic_class_scope (specifiedClass writtenOrder : Bool) : Bool :=
+  (specifiedClass && writtenOrder)
+theorem corp_asic_class_scope_satisfying_assignment :
+    corp_asic_class_scope true true = true := rfl
+theorem corp_asic_class_scope_depends_on_specifiedClass :
+    (corp_asic_class_scope false true = false) ∧
+      corp_asic_class_scope true true = true := by constructor <;> rfl
+theorem corp_asic_class_scope_depends_on_writtenOrder :
+    (corp_asic_class_scope true false = false) ∧
+      corp_asic_class_scope true true = true := by constructor <;> rfl
+theorem corp_asic_class_scope_rejecting_assignment :
+    corp_asic_class_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. A class order may be subject to conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7. -/
+def corp_asic_class_conditions (conditionSpecified : Bool) : Bool :=
+  conditionSpecified
+theorem corp_asic_class_conditions_satisfying_assignment :
+    corp_asic_class_conditions true = true := rfl
+theorem corp_asic_class_conditions_depends_on_conditionSpecified :
+    (corp_asic_class_conditions false = false) ∧
+      corp_asic_class_conditions true = true := by constructor <;> rfl
+theorem corp_asic_class_conditions_rejecting_assignment :
+    corp_asic_class_conditions false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice of making, revoking or suspending a class order must be published in the Gazette.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 196 ASIC power to make declarations and class orders / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 8c05bc4b732df3ff91518c41568da2876d6d204ba2cb00a018d0cceb87cffdc7. -/
+def corp_asic_gazette_notice (madeRevokedOrSuspended : Bool) : Bool :=
+  madeRevokedOrSuspended
+theorem corp_asic_gazette_notice_satisfying_assignment :
+    corp_asic_gazette_notice true = true := rfl
+theorem corp_asic_gazette_notice_depends_on_madeRevokedOrSuspended :
+    (corp_asic_gazette_notice false = false) ∧
+      corp_asic_gazette_notice true = true := by constructor <;> rfl
+theorem corp_asic_gazette_notice_rejecting_assignment :
+    corp_asic_gazette_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. The person must be a director when the corporation incurs liability while acting or purporting to act as trustee.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_scope (directorAtIncurrence liabilityAsTrustee : Bool) : Bool :=
+  (directorAtIncurrence && liabilityAsTrustee)
+theorem corp_trustee_scope_satisfying_assignment :
+    corp_trustee_scope true true = true := rfl
+theorem corp_trustee_scope_depends_on_directorAtIncurrence :
+    (corp_trustee_scope false true = false) ∧
+      corp_trustee_scope true true = true := by constructor <;> rfl
+theorem corp_trustee_scope_depends_on_liabilityAsTrustee :
+    (corp_trustee_scope true false = false) ∧
+      corp_trustee_scope true true = true := by constructor <;> rfl
+theorem corp_trustee_scope_rejecting_assignment :
+    corp_trustee_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. Only the listed causes qualify for the indemnity limitation in paragraph (1)(b).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_indemnity_cause (breachOfTrust outsideTrusteePowers trustTermLimitsIndemnity : Bool) : Bool :=
+  (breachOfTrust || outsideTrusteePowers || trustTermLimitsIndemnity)
+theorem corp_trustee_indemnity_cause_satisfying_assignment :
+    corp_trustee_indemnity_cause false false true = true := rfl
+theorem corp_trustee_indemnity_cause_depends_on_breachOfTrust :
+    (corp_trustee_indemnity_cause false false false = false) ∧
+      corp_trustee_indemnity_cause true false false = true := by constructor <;> rfl
+theorem corp_trustee_indemnity_cause_depends_on_outsideTrusteePowers :
+    (corp_trustee_indemnity_cause false false false = false) ∧
+      corp_trustee_indemnity_cause false true false = true := by constructor <;> rfl
+theorem corp_trustee_indemnity_cause_depends_on_trustTermLimitsIndemnity :
+    (corp_trustee_indemnity_cause false false false = false) ∧
+      corp_trustee_indemnity_cause false false true = true := by constructor <;> rfl
+theorem corp_trustee_indemnity_cause_rejecting_assignment :
+    corp_trustee_indemnity_cause false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Liability requires non-discharge and inability to discharge the relevant amount, plus lack of full indemnity solely for listed reasons. Insufficient assets alone do not suffice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_liability (directorAtIncurrence liabilityAsTrustee notDischarged cannotDischarge notFullyIndemnified solelyListedCauses : Bool) : Bool :=
+  (directorAtIncurrence && liabilityAsTrustee && notDischarged && cannotDischarge && notFullyIndemnified && solelyListedCauses)
+theorem corp_trustee_liability_satisfying_assignment :
+    corp_trustee_liability true true true true true true = true := rfl
+theorem corp_trustee_liability_depends_on_directorAtIncurrence :
+    (corp_trustee_liability false true true true true true = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_depends_on_liabilityAsTrustee :
+    (corp_trustee_liability true false true true true true = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_depends_on_notDischarged :
+    (corp_trustee_liability true true false true true true = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_depends_on_cannotDischarge :
+    (corp_trustee_liability true true true false true true = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_depends_on_notFullyIndemnified :
+    (corp_trustee_liability true true true true false true = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_depends_on_solelyListedCauses :
+    (corp_trustee_liability true true true true true false = false) ∧
+      corp_trustee_liability true true true true true true = true := by constructor <;> rfl
+theorem corp_trustee_liability_rejecting_assignment :
+    corp_trustee_liability false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person is not liable under subsection (1) if entitled to full indemnity by another director had all directors been trustees at incurrence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_other_director (fullyIndemnifiedIfAllTrustees : Bool) : Bool :=
+  fullyIndemnifiedIfAllTrustees
+theorem corp_trustee_other_director_satisfying_assignment :
+    corp_trustee_other_director true = true := rfl
+theorem corp_trustee_other_director_depends_on_fullyIndemnifiedIfAllTrustees :
+    (corp_trustee_other_director false = false) ∧
+      corp_trustee_other_director true = true := by constructor <;> rfl
+theorem corp_trustee_other_director_rejecting_assignment :
+    corp_trustee_other_director false = false := rfl
+
+/- Reviewed on 2026-12-17. A foreign company’s liability incurred outside Australia is excluded.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_foreign_exclusion (foreignCompany outsideAustralia : Bool) : Bool :=
+  (foreignCompany && outsideAustralia)
+theorem corp_trustee_foreign_exclusion_satisfying_assignment :
+    corp_trustee_foreign_exclusion true true = true := rfl
+theorem corp_trustee_foreign_exclusion_depends_on_foreignCompany :
+    (corp_trustee_foreign_exclusion false true = false) ∧
+      corp_trustee_foreign_exclusion true true = true := by constructor <;> rfl
+theorem corp_trustee_foreign_exclusion_depends_on_outsideAustralia :
+    (corp_trustee_foreign_exclusion true false = false) ∧
+      corp_trustee_foreign_exclusion true true = true := by constructor <;> rfl
+theorem corp_trustee_foreign_exclusion_rejecting_assignment :
+    corp_trustee_foreign_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Liabilities of a notified foreign passport fund or its operator acting in that capacity are excluded.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_passport_exclusion (notifiedForeignPassportFund operatorInThatCapacity : Bool) : Bool :=
+  (notifiedForeignPassportFund || operatorInThatCapacity)
+theorem corp_trustee_passport_exclusion_satisfying_assignment :
+    corp_trustee_passport_exclusion false true = true := rfl
+theorem corp_trustee_passport_exclusion_depends_on_notifiedForeignPassportFund :
+    (corp_trustee_passport_exclusion false false = false) ∧
+      corp_trustee_passport_exclusion true false = true := by constructor <;> rfl
+theorem corp_trustee_passport_exclusion_depends_on_operatorInThatCapacity :
+    (corp_trustee_passport_exclusion false false = false) ∧
+      corp_trustee_passport_exclusion false true = true := by constructor <;> rfl
+theorem corp_trustee_passport_exclusion_rejecting_assignment :
+    corp_trustee_passport_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Liability of a registrable Australian body outside its place of origin is excluded.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_registrable_exclusion (registrableAustralianBody outsidePlaceOfOrigin : Bool) : Bool :=
+  (registrableAustralianBody && outsidePlaceOfOrigin)
+theorem corp_trustee_registrable_exclusion_satisfying_assignment :
+    corp_trustee_registrable_exclusion true true = true := rfl
+theorem corp_trustee_registrable_exclusion_depends_on_registrableAustralianBody :
+    (corp_trustee_registrable_exclusion false true = false) ∧
+      corp_trustee_registrable_exclusion true true = true := by constructor <;> rfl
+theorem corp_trustee_registrable_exclusion_depends_on_outsidePlaceOfOrigin :
+    (corp_trustee_registrable_exclusion true false = false) ∧
+      corp_trustee_registrable_exclusion true true = true := by constructor <;> rfl
+theorem corp_trustee_registrable_exclusion_rejecting_assignment :
+    corp_trustee_registrable_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. The section excludes Aboriginal and Torres Strait Islander corporations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 3 — Duty to discharge certain trust liabilities / section 197 Directors liable for debts and other obligations incurred by corporation as trustee / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: dde8b8886ffcaea13b339f516618d0c5ea9b1138b533c4c5b27f71f3051c59e2. -/
+def corp_trustee_indigenous_exclusion (aboriginalTorresStraitIslanderCorporation : Bool) : Bool :=
+  aboriginalTorresStraitIslanderCorporation
+theorem corp_trustee_indigenous_exclusion_satisfying_assignment :
+    corp_trustee_indigenous_exclusion true = true := rfl
+theorem corp_trustee_indigenous_exclusion_depends_on_aboriginalTorresStraitIslanderCorporation :
+    (corp_trustee_indigenous_exclusion false = false) ∧
+      corp_trustee_indigenous_exclusion true = true := by constructor <;> rfl
+theorem corp_trustee_indigenous_exclusion_rejecting_assignment :
+    corp_trustee_indigenous_exclusion false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -3965,5 +4211,161 @@ theorem corp_public_strict_offence_input_assignments_are_distinct : (booleanAssi
 theorem corp_public_strict_offence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_public_strict_offence_truth_table_true_count : booleanTrueCount corp_public_strict_offence_truth_table = 1 := by decide
 theorem corp_public_strict_offence_truth_table_false_count : booleanFalseCount corp_public_strict_offence_truth_table = 1 := by decide
+
+def corp_asic_specific_conditions_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [publicDirector, materialInterest, matterAtMeeting, belowQuorumWithoutVote, urgent, compellingMeetingReason] =>
+        corp_asic_specific_conditions publicDirector materialInterest matterAtMeeting belowQuorumWithoutVote urgent compellingMeetingReason
+    | _ => false)
+theorem corp_asic_specific_conditions_truth_table_row_count : corp_asic_specific_conditions_truth_table.length = 64 := by simp [corp_asic_specific_conditions_truth_table, booleanAssignments_length]
+theorem corp_asic_specific_conditions_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_asic_specific_conditions_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_asic_specific_conditions_truth_table_true_count : booleanTrueCount corp_asic_specific_conditions_truth_table = 3 := by decide
+theorem corp_asic_specific_conditions_truth_table_false_count : booleanFalseCount corp_asic_specific_conditions_truth_table = 61 := by decide
+
+def corp_asic_declaration_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conditionSpecified] =>
+        corp_asic_declaration_conditions conditionSpecified
+    | _ => false)
+theorem corp_asic_declaration_conditions_truth_table_row_count : corp_asic_declaration_conditions_truth_table.length = 2 := by simp [corp_asic_declaration_conditions_truth_table, booleanAssignments_length]
+theorem corp_asic_declaration_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_asic_declaration_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_asic_declaration_conditions_truth_table_true_count : booleanTrueCount corp_asic_declaration_conditions_truth_table = 1 := by decide
+theorem corp_asic_declaration_conditions_truth_table_false_count : booleanFalseCount corp_asic_declaration_conditions_truth_table = 1 := by decide
+
+def corp_asic_class_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedClass, writtenOrder] =>
+        corp_asic_class_scope specifiedClass writtenOrder
+    | _ => false)
+theorem corp_asic_class_scope_truth_table_row_count : corp_asic_class_scope_truth_table.length = 4 := by simp [corp_asic_class_scope_truth_table, booleanAssignments_length]
+theorem corp_asic_class_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_asic_class_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_asic_class_scope_truth_table_true_count : booleanTrueCount corp_asic_class_scope_truth_table = 1 := by decide
+theorem corp_asic_class_scope_truth_table_false_count : booleanFalseCount corp_asic_class_scope_truth_table = 3 := by decide
+
+def corp_asic_class_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conditionSpecified] =>
+        corp_asic_class_conditions conditionSpecified
+    | _ => false)
+theorem corp_asic_class_conditions_truth_table_row_count : corp_asic_class_conditions_truth_table.length = 2 := by simp [corp_asic_class_conditions_truth_table, booleanAssignments_length]
+theorem corp_asic_class_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_asic_class_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_asic_class_conditions_truth_table_true_count : booleanTrueCount corp_asic_class_conditions_truth_table = 1 := by decide
+theorem corp_asic_class_conditions_truth_table_false_count : booleanFalseCount corp_asic_class_conditions_truth_table = 1 := by decide
+
+def corp_asic_gazette_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [madeRevokedOrSuspended] =>
+        corp_asic_gazette_notice madeRevokedOrSuspended
+    | _ => false)
+theorem corp_asic_gazette_notice_truth_table_row_count : corp_asic_gazette_notice_truth_table.length = 2 := by simp [corp_asic_gazette_notice_truth_table, booleanAssignments_length]
+theorem corp_asic_gazette_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_asic_gazette_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_asic_gazette_notice_truth_table_true_count : booleanTrueCount corp_asic_gazette_notice_truth_table = 1 := by decide
+theorem corp_asic_gazette_notice_truth_table_false_count : booleanFalseCount corp_asic_gazette_notice_truth_table = 1 := by decide
+
+def corp_trustee_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorAtIncurrence, liabilityAsTrustee] =>
+        corp_trustee_scope directorAtIncurrence liabilityAsTrustee
+    | _ => false)
+theorem corp_trustee_scope_truth_table_row_count : corp_trustee_scope_truth_table.length = 4 := by simp [corp_trustee_scope_truth_table, booleanAssignments_length]
+theorem corp_trustee_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_trustee_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_trustee_scope_truth_table_true_count : booleanTrueCount corp_trustee_scope_truth_table = 1 := by decide
+theorem corp_trustee_scope_truth_table_false_count : booleanFalseCount corp_trustee_scope_truth_table = 3 := by decide
+
+def corp_trustee_indemnity_cause_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [breachOfTrust, outsideTrusteePowers, trustTermLimitsIndemnity] =>
+        corp_trustee_indemnity_cause breachOfTrust outsideTrusteePowers trustTermLimitsIndemnity
+    | _ => false)
+theorem corp_trustee_indemnity_cause_truth_table_row_count : corp_trustee_indemnity_cause_truth_table.length = 8 := by simp [corp_trustee_indemnity_cause_truth_table, booleanAssignments_length]
+theorem corp_trustee_indemnity_cause_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_trustee_indemnity_cause_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_trustee_indemnity_cause_truth_table_true_count : booleanTrueCount corp_trustee_indemnity_cause_truth_table = 7 := by decide
+theorem corp_trustee_indemnity_cause_truth_table_false_count : booleanFalseCount corp_trustee_indemnity_cause_truth_table = 1 := by decide
+
+def corp_trustee_liability_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [directorAtIncurrence, liabilityAsTrustee, notDischarged, cannotDischarge, notFullyIndemnified, solelyListedCauses] =>
+        corp_trustee_liability directorAtIncurrence liabilityAsTrustee notDischarged cannotDischarge notFullyIndemnified solelyListedCauses
+    | _ => false)
+theorem corp_trustee_liability_truth_table_row_count : corp_trustee_liability_truth_table.length = 64 := by simp [corp_trustee_liability_truth_table, booleanAssignments_length]
+theorem corp_trustee_liability_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_trustee_liability_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_trustee_liability_truth_table_true_count : booleanTrueCount corp_trustee_liability_truth_table = 1 := by decide
+theorem corp_trustee_liability_truth_table_false_count : booleanFalseCount corp_trustee_liability_truth_table = 63 := by decide
+
+def corp_trustee_other_director_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fullyIndemnifiedIfAllTrustees] =>
+        corp_trustee_other_director fullyIndemnifiedIfAllTrustees
+    | _ => false)
+theorem corp_trustee_other_director_truth_table_row_count : corp_trustee_other_director_truth_table.length = 2 := by simp [corp_trustee_other_director_truth_table, booleanAssignments_length]
+theorem corp_trustee_other_director_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_trustee_other_director_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_trustee_other_director_truth_table_true_count : booleanTrueCount corp_trustee_other_director_truth_table = 1 := by decide
+theorem corp_trustee_other_director_truth_table_false_count : booleanFalseCount corp_trustee_other_director_truth_table = 1 := by decide
+
+def corp_trustee_foreign_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [foreignCompany, outsideAustralia] =>
+        corp_trustee_foreign_exclusion foreignCompany outsideAustralia
+    | _ => false)
+theorem corp_trustee_foreign_exclusion_truth_table_row_count : corp_trustee_foreign_exclusion_truth_table.length = 4 := by simp [corp_trustee_foreign_exclusion_truth_table, booleanAssignments_length]
+theorem corp_trustee_foreign_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_trustee_foreign_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_trustee_foreign_exclusion_truth_table_true_count : booleanTrueCount corp_trustee_foreign_exclusion_truth_table = 1 := by decide
+theorem corp_trustee_foreign_exclusion_truth_table_false_count : booleanFalseCount corp_trustee_foreign_exclusion_truth_table = 3 := by decide
+
+def corp_trustee_passport_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notifiedForeignPassportFund, operatorInThatCapacity] =>
+        corp_trustee_passport_exclusion notifiedForeignPassportFund operatorInThatCapacity
+    | _ => false)
+theorem corp_trustee_passport_exclusion_truth_table_row_count : corp_trustee_passport_exclusion_truth_table.length = 4 := by simp [corp_trustee_passport_exclusion_truth_table, booleanAssignments_length]
+theorem corp_trustee_passport_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_trustee_passport_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_trustee_passport_exclusion_truth_table_true_count : booleanTrueCount corp_trustee_passport_exclusion_truth_table = 3 := by decide
+theorem corp_trustee_passport_exclusion_truth_table_false_count : booleanFalseCount corp_trustee_passport_exclusion_truth_table = 1 := by decide
+
+def corp_trustee_registrable_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [registrableAustralianBody, outsidePlaceOfOrigin] =>
+        corp_trustee_registrable_exclusion registrableAustralianBody outsidePlaceOfOrigin
+    | _ => false)
+theorem corp_trustee_registrable_exclusion_truth_table_row_count : corp_trustee_registrable_exclusion_truth_table.length = 4 := by simp [corp_trustee_registrable_exclusion_truth_table, booleanAssignments_length]
+theorem corp_trustee_registrable_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_trustee_registrable_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_trustee_registrable_exclusion_truth_table_true_count : booleanTrueCount corp_trustee_registrable_exclusion_truth_table = 1 := by decide
+theorem corp_trustee_registrable_exclusion_truth_table_false_count : booleanFalseCount corp_trustee_registrable_exclusion_truth_table = 3 := by decide
+
+def corp_trustee_indigenous_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [aboriginalTorresStraitIslanderCorporation] =>
+        corp_trustee_indigenous_exclusion aboriginalTorresStraitIslanderCorporation
+    | _ => false)
+theorem corp_trustee_indigenous_exclusion_truth_table_row_count : corp_trustee_indigenous_exclusion_truth_table.length = 2 := by simp [corp_trustee_indigenous_exclusion_truth_table, booleanAssignments_length]
+theorem corp_trustee_indigenous_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_trustee_indigenous_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_trustee_indigenous_exclusion_truth_table_true_count : booleanTrueCount corp_trustee_indigenous_exclusion_truth_table = 1 := by decide
+theorem corp_trustee_indigenous_exclusion_truth_table_false_count : booleanFalseCount corp_trustee_indigenous_exclusion_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

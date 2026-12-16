@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the voting, parenting and visa review
+**Prepared:** 17 December 2026, after the trustee, kinship and visa-effect review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Trustee liability, kinship and visa effect
+
+The [new models](../docs/TRUSTEE_KINSHIP_VISA_EFFECT.md) check selected
+trustee liability exclusions, ASIC declaration eligibility, consultation
+defaults, kinship considerations and bridging-visa reactivation. Ten
+additional scenarios pass. The [draft comparisons](trustee_kinship_effect_bindings.json)
+record differences under supplied bindings. No statutory contradiction was
+established by these bounded checks.
 
 ## Voting, parenting and visa decisions
 
@@ -113,7 +122,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate ninety
+The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

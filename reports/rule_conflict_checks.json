@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "cb9d0fe05a91883ff34849abd578047dd14757f156ae876168fdc5f308c8a415",
+  "scenarios_sha256": "ca2ed4d4136663a03f8c039cc12d5e3163ebe0cb6c442b14cccf25d846913bc3",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -2820,6 +2820,214 @@
           "source_key": "migration-act-1958",
           "provision": "66",
           "sha256": "bcc07368bdbdafe3b5360b726d7c518f5e873dabc4e7e3d8ca9c98ed51b11164"
+        }
+      ]
+    },
+    {
+      "id": "asic-quorum-required",
+      "interpretation": "A specific declaration requires the quorum condition in section 196(1).",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_asic_specific_conditions",
+          "source_key": "corporations-act-2001",
+          "provision": "196",
+          "sha256": "a5cce07d29af320f34cfbe19630c5069558643cada92563e5dcc6d4364e70137"
+        }
+      ]
+    },
+    {
+      "id": "asic-urgency-or-compelling",
+      "interpretation": "Urgency or another compelling meeting reason is required.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_asic_specific_conditions",
+          "source_key": "corporations-act-2001",
+          "provision": "196",
+          "sha256": "a5cce07d29af320f34cfbe19630c5069558643cada92563e5dcc6d4364e70137"
+        }
+      ]
+    },
+    {
+      "id": "trustee-indemnity-cause",
+      "interpretation": "At least one listed indemnity cause is required.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_trustee_indemnity_cause",
+          "source_key": "corporations-act-2001",
+          "provision": "197",
+          "sha256": "61b76323da2b264a43725e60369f9f7cc704c23694694ff6879802a681b1c15c"
+        }
+      ]
+    },
+    {
+      "id": "trustee-indemnity-exception",
+      "interpretation": "Full indemnity by another director in the statutory hypothetical excludes liability.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_trustee_liability",
+          "source_key": "corporations-act-2001",
+          "provision": "197",
+          "sha256": "3b95e19a40f376930cbdfa58b4cd93ddbe821aa41229e1a9cbea6bdad6fa4c6f"
+        },
+        {
+          "id": "corp_trustee_other_director",
+          "source_key": "corporations-act-2001",
+          "provision": "197",
+          "sha256": "974307871cf9af7c40cff59f63b13d55b030bf10d65d435efc4db3a6dbf0a7f0"
+        }
+      ]
+    },
+    {
+      "id": "family-contrary-order-consult",
+      "interpretation": "The no-consultation default is subject to a contrary parenting order.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_no_consult_default",
+          "source_key": "family-law-act-1975",
+          "provision": "61DAB",
+          "sha256": "126ad66d0a59e3bcab0e956d321514bbc5d70a9ed933fa17c3739ae86a04d60e"
+        }
+      ]
+    },
+    {
+      "id": "family-major-consult-default",
+      "interpretation": "The non-major default does not apply to major long-term issues.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_no_consult_default",
+          "source_key": "family-law-act-1975",
+          "provision": "61DAB",
+          "sha256": "126ad66d0a59e3bcab0e956d321514bbc5d70a9ed933fa17c3739ae86a04d60e"
+        },
+        {
+          "id": "family_no_consult_nonmajor",
+          "source_key": "family-law-act-1975",
+          "provision": "61DAB",
+          "sha256": "d3daefabfe15f2246227d2d8bf2daea2b4a5668466ea3fd13d5c049b61914bcc"
+        }
+      ]
+    },
+    {
+      "id": "bridge-070-reactivation",
+      "interpretation": "The specified replacement of one subclass 070 visa by another prevents reactivation under subsection 68(4).",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_070_exclusion",
+          "source_key": "migration-act-1958",
+          "provision": "68",
+          "sha256": "50e660243629f87f99be7d7bee16a9227423581ed519554430bb7571439d7d34"
+        },
+        {
+          "id": "migration_bridge_reactivate",
+          "source_key": "migration-act-1958",
+          "provision": "68",
+          "sha256": "ce5c644e136d7f84cb7b4407c7fe914b24b4180bacf75545423cd00eaa9d44fd"
+        }
+      ]
+    },
+    {
+      "id": "bridge-period-reactivation",
+      "interpretation": "Reactivation under section 68(4) occurs only during the visa period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_reactivate",
+          "source_key": "migration-act-1958",
+          "provision": "68",
+          "sha256": "ce5c644e136d7f84cb7b4407c7fe914b24b4180bacf75545423cd00eaa9d44fd"
+        }
+      ]
+    },
+    {
+      "id": "bridge-selection-substantive",
+      "interpretation": "A substantive visa in effect prevents the subsection 68(4) selection condition.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridge_selection",
+          "source_key": "migration-act-1958",
+          "provision": "68",
+          "sha256": "ee29400f2ae23e0e37822cf90c74fdb4fca3e9daae254e6165253aaee0b10fae"
+        }
+      ]
+    },
+    {
+      "id": "visa-delayed-immediate",
+      "interpretation": "A specified later start displaces the immediate commencement rule.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_effect_immediate",
+          "source_key": "migration-act-1958",
+          "provision": "68",
+          "sha256": "17e2122d6840b59e4c169282062e6676772c5f571a0581c8940a807434c28a70"
         }
       ]
     }

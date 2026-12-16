@@ -1,0 +1,245 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/asic.json",
+      "candidate_sha256": "9bb8473f7d8402fce7005bf9495d8d0a3677490381bd54988370a6b8a257a134",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:2aebff9915009b9afa9560e5e22b50e5176fc4e0e6379821f999c919a10e3a31",
+      "reviewed_rule": "corp_asic_specific_conditions",
+      "reviewed_formula_sha256": "580e682f91b266bdb4c1296759f111aff773ea260f8a7e90eceab66ab9c3574a",
+      "assumptions": "Assume a public-company director with a material interest in the meeting matter. Interpret quorum preserved as quorum requiring the interested director’s vote. This compares eligibility for a discretionary declaration.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/consult.json",
+      "candidate_sha256": "aba286387dc73744f45180b0343f1891fb49fee7a38ebbf3b7cb025c51f4cb59",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:643d357d0cd110d534eee692aebae8591225b62e67e0b460a76729570d287a30",
+      "reviewed_rule": "family_no_consult_default",
+      "reviewed_formula_sha256": "b4e9cf58a64b2fe8a6c0a2bbe354616ac056a5ea92cb3efc89ccf7c6d125a2b5",
+      "assumptions": "The time is with the relevant person. The statutory default also requires the relevant responsibility holder or sharer and no contrary order.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "underOrder": true,
+            "during": true,
+            "nonMajor": true,
+            "holder": false,
+            "contrary": false
+          },
+          "candidate_inputs": {
+            "child_spending_time": true,
+            "not_major_long_term_issue": true
+          },
+          "reviewed_inputs": {
+            "defaultApplies": false,
+            "contraryParentingOrder": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "underOrder": true,
+            "during": true,
+            "nonMajor": true,
+            "holder": false,
+            "contrary": true
+          },
+          "candidate_inputs": {
+            "child_spending_time": true,
+            "not_major_long_term_issue": true
+          },
+          "reviewed_inputs": {
+            "defaultApplies": false,
+            "contraryParentingOrder": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "underOrder": true,
+            "during": true,
+            "nonMajor": true,
+            "holder": true,
+            "contrary": true
+          },
+          "candidate_inputs": {
+            "child_spending_time": true,
+            "not_major_long_term_issue": true
+          },
+          "reviewed_inputs": {
+            "defaultApplies": true,
+            "contraryParentingOrder": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/kinship.json",
+      "candidate_sha256": "764abec666b43d377784ad4c9108fe350e36bc3f8afbc9cf095325c496c36d28",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:3f17cbcd6e0d9f761b5c4deae2140b2364cb5cfb3fc10ef2b0f08d092fe3e1f7",
+      "reviewed_rule": "family_kinship_consideration",
+      "reviewed_formula_sha256": "3c322ddb72a97c42ed052278afe806c97fde156db7d552367b50b0f91e718a2a",
+      "assumptions": "Interpret the draft’s second label as Torres Strait Islander. The statute includes either cultural identity. Assume Part VII is being applied.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "aboriginal": false,
+            "torres": true
+          },
+          "candidate_inputs": {
+            "aboriginal_child": false,
+            "tortoise_strait_child": true
+          },
+          "reviewed_inputs": {
+            "aboriginalOrTorresStraitIslander": true,
+            "applyingPart": true,
+            "identifyingResponsibility": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "aboriginal": true,
+            "torres": false
+          },
+          "candidate_inputs": {
+            "aboriginal_child": true,
+            "tortoise_strait_child": false
+          },
+          "reviewed_inputs": {
+            "aboriginalOrTorresStraitIslander": true,
+            "applyingPart": true,
+            "identifyingResponsibility": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/bridge.json",
+      "candidate_sha256": "5d3c6f91c9b231fa2798c63b65e4c99f4859e3924b3259ac44cf8ec092f2d926",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a82a4aaba81b95210365869a13919784ca088b82de48bd3a27dfca9707503ca2",
+      "reviewed_rule": "migration_bridge_reactivate",
+      "reviewed_formula_sha256": "83a3a170e9bbdfe5413aea5c463407568d74f1dea6c79444572e34a5f45a8f7c",
+      "assumptions": "Assume a held visa ceased under 82(3), within its period, and not excluded by 68(5). Interpret substantive held as substantive in effect. Notice is not a section 68(4) condition.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "active": false,
+            "other": false,
+            "beneficial": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "substantive_visa_held": false,
+            "other_bridging_visa_held": false,
+            "most_beneficial_determined": false
+          },
+          "reviewed_inputs": {
+            "heldBridgingVisa": true,
+            "ceasedUnder82_3": true,
+            "withinVisaPeriod": true,
+            "selectionSatisfied": true,
+            "excluded070": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "active": false,
+            "other": false,
+            "beneficial": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "substantive_visa_held": false,
+            "other_bridging_visa_held": false,
+            "most_beneficial_determined": true
+          },
+          "reviewed_inputs": {
+            "heldBridgingVisa": true,
+            "ceasedUnder82_3": true,
+            "withinVisaPeriod": true,
+            "selectionSatisfied": true,
+            "excluded070": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "active": false,
+            "other": true,
+            "beneficial": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "substantive_visa_held": false,
+            "other_bridging_visa_held": true,
+            "most_beneficial_determined": true
+          },
+          "reviewed_inputs": {
+            "heldBridgingVisa": true,
+            "ceasedUnder82_3": true,
+            "withinVisaPeriod": true,
+            "selectionSatisfied": true,
+            "excluded070": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/trustee_kinship_effect/compliance.json",
+      "candidate_sha256": "b5e654af09eb14c36829698213ce8e7285895ab3feb0e1c21c82b28fd7bd37fb",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:04065b1f4d26e4984ea070be9580d100c536bb9e5d990f5ee770fbade43b1be1",
+      "reviewed_rule": "migration_no_further_action",
+      "reviewed_formula_sha256": "b9fd2459468c802e9d78c4dce4580cbf29a8084e4b74f7f8af0c47a2f2ef37a5",
+      "assumptions": "Compare the compliance trigger for section 69(2), not a conclusion about all other legal obligations.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "2776a48f8bce0f8b64f2486be97c6f53348eb19bf3a54b358afd2a58cb34b68a"
+}

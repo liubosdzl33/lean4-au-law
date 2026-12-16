@@ -1,0 +1,53 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "42",
+  "provision_key": "v3:9940c11a1a3462fed0ad8d2247f6cb0e6975cd6d50801b87eba274a1dd463f36",
+  "provision_sha256": "f1b449770e372e52aa1f0e32c10d8f22d10e457a5a290def3f96a99a693abd0e",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 356,
+      "sha256": "f1b449770e372e52aa1f0e32c10d8f22d10e457a5a290def3f96a99a693abd0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s42_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "in_trade",
+        "unsolicited_services",
+        "supplies",
+        "purports_to_supply_but_does_not"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "unsolicited_services"
+          },
+          {
+            "or": [
+              {
+                "var": "supplies"
+              },
+              {
+                "var": "purports_to_supply_but_does_not"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The recipient of unsolicited services supplied or purportedly supplied in trade is protected from payment and resulting loss or damage liability.",
+      "passage_ids": [
+        "42"
+      ]
+    }
+  ]
+}

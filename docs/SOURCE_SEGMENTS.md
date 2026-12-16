@@ -8,8 +8,8 @@ The planner prefers line and word boundaries. It can still split a sentence
 or a legal condition.
 
 The [16-source plan](../reports/source_segment_plan.json) uses a 6,000-character
-limit. It records 21,607 extracted provisions, 341 split provisions and
-22,143 segments. The plan accounts for all 29,033,039 characters of extracted
+limit. It records 21,601 extracted provisions, 342 split provisions and
+22,138 segments. The plan accounts for all 29,075,488 characters of extracted
 provision text. It cannot establish that the parser found every provision or
 preserved all source structure.
 

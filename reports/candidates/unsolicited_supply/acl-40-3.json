@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:59:31.878950+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "40",
+  "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+  "focus": "3",
+  "focus_span": {
+    "start": 634,
+    "end": 1132,
+    "sha256": "a76f7ba792959cef598394c95892e7e097205b22f48f86e8befceb1f302b216b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an invoice prohibited?",
+  "usage": {
+    "elapsed_ms": 1768.84,
+    "prompt_tokens": 404,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 127034205
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1970.41,
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 134013497
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1768.84,
+        "prompt_tokens": 404,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 127034205
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "invoice_prohibited",
+    "meaning": "true means the invoice or document is prohibited under subsection (3) of section 40",
+    "inputs": [
+      "states_amount",
+      "no_warning_statement",
+      "no_reasonable_cause"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "states_amount",
+          "value": true
+        },
+        {
+          "input": "no_warning_statement",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_cause",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content of the warning statement",
+      "does not model the specific regulatory requirements for the warning statement",
+      "does not model the definition of 'reasonable cause'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "states_amount"
+      },
+      {
+        "var": "no_warning_statement"
+      },
+      {
+        "var": "no_reasonable_cause"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 634,
+    "end": 736,
+    "sha256": "9f5d04aeaa2c0472350be7ace3b40c90650141995dc4cdd4438dfce35c11a3ee"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

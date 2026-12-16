@@ -5,9 +5,9 @@ source headings with the reviewed-rule ledger. It verifies cached source
 hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
-The current manifest contains 16 Commonwealth sources and 21,607 extracted
-heading candidates. **474** have at least one matching rule and **21,133**
-have none. All **1,839** ledger rules match a heading. These counts describe
+The current manifest contains 16 Commonwealth sources and 21,601 extracted
+heading candidates. **482** have at least one matching rule and **21,119**
+have none. All **1,872** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.

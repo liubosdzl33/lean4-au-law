@@ -2600,6 +2600,645 @@ theorem acl_s35_offer_failure_depends_on_offers_at_price_for_reasonable_period_a
 theorem acl_s35_offer_failure_rejecting_assignment :
     acl_s35_offer_failure false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Acceptance in trade with intent at acceptance not to supply is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_no_supply (in_trade accepts_payment_or_consideration intends_not_supply_at_acceptance : Bool) : Bool :=
+  (in_trade && accepts_payment_or_consideration && intends_not_supply_at_acceptance)
+theorem acl_s36_no_supply_satisfying_assignment :
+    acl_s36_no_supply true true true = true := rfl
+theorem acl_s36_no_supply_depends_on_in_trade :
+    (acl_s36_no_supply false true true = false) ∧
+      acl_s36_no_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_no_supply_depends_on_accepts_payment_or_consideration :
+    (acl_s36_no_supply true false true = false) ∧
+      acl_s36_no_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_no_supply_depends_on_intends_not_supply_at_acceptance :
+    (acl_s36_no_supply true true false = false) ∧
+      acl_s36_no_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_no_supply_rejecting_assignment :
+    acl_s36_no_supply false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Acceptance in trade with intent at acceptance to supply materially different goods or services is prohibited.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_different_supply (in_trade accepts_payment_or_consideration intends_materially_different_at_acceptance : Bool) : Bool :=
+  (in_trade && accepts_payment_or_consideration && intends_materially_different_at_acceptance)
+theorem acl_s36_different_supply_satisfying_assignment :
+    acl_s36_different_supply true true true = true := rfl
+theorem acl_s36_different_supply_depends_on_in_trade :
+    (acl_s36_different_supply false true true = false) ∧
+      acl_s36_different_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_different_supply_depends_on_accepts_payment_or_consideration :
+    (acl_s36_different_supply true false true = false) ∧
+      acl_s36_different_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_different_supply_depends_on_intends_materially_different_at_acceptance :
+    (acl_s36_different_supply true true false = false) ∧
+      acl_s36_different_supply true true true = true := by constructor <;> rfl
+theorem acl_s36_different_supply_rejecting_assignment :
+    acl_s36_different_supply false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Reasonable grounds of inability to supply within the specified time, or reasonable time if none, must exist at acceptance and be known or reasonably knowable.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_grounds (in_trade accepts_payment_or_consideration reasonable_grounds_inability_within_applicable_time aware ought_reasonably_aware : Bool) : Bool :=
+  (in_trade && accepts_payment_or_consideration && reasonable_grounds_inability_within_applicable_time && (aware || ought_reasonably_aware))
+theorem acl_s36_grounds_satisfying_assignment :
+    acl_s36_grounds true true true false true = true := rfl
+theorem acl_s36_grounds_depends_on_in_trade :
+    (acl_s36_grounds false true true false true = false) ∧
+      acl_s36_grounds true true true false true = true := by constructor <;> rfl
+theorem acl_s36_grounds_depends_on_accepts_payment_or_consideration :
+    (acl_s36_grounds true false true false true = false) ∧
+      acl_s36_grounds true true true false true = true := by constructor <;> rfl
+theorem acl_s36_grounds_depends_on_reasonable_grounds_inability_within_applicable_time :
+    (acl_s36_grounds true true false false true = false) ∧
+      acl_s36_grounds true true true false true = true := by constructor <;> rfl
+theorem acl_s36_grounds_depends_on_aware :
+    (acl_s36_grounds true true true false false = false) ∧
+      acl_s36_grounds true true true true false = true := by constructor <;> rfl
+theorem acl_s36_grounds_depends_on_ought_reasonably_aware :
+    (acl_s36_grounds true true true false false = false) ∧
+      acl_s36_grounds true true true false true = true := by constructor <;> rfl
+theorem acl_s36_grounds_rejecting_assignment :
+    acl_s36_grounds false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A person accepting payment or consideration in trade must supply all within the specified or reasonable time.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_nonperformance (in_trade accepts_payment_or_consideration all_supplied_within_applicable_time : Bool) : Bool :=
+  (in_trade && accepts_payment_or_consideration && (!all_supplied_within_applicable_time))
+theorem acl_s36_nonperformance_satisfying_assignment :
+    acl_s36_nonperformance true true false = true := rfl
+theorem acl_s36_nonperformance_depends_on_in_trade :
+    (acl_s36_nonperformance false true false = false) ∧
+      acl_s36_nonperformance true true false = true := by constructor <;> rfl
+theorem acl_s36_nonperformance_depends_on_accepts_payment_or_consideration :
+    (acl_s36_nonperformance true false false = false) ∧
+      acl_s36_nonperformance true true false = true := by constructor <;> rfl
+theorem acl_s36_nonperformance_depends_on_all_supplied_within_applicable_time :
+    (acl_s36_nonperformance true true false = true) ∧
+      acl_s36_nonperformance true true true = false := by constructor <;> rfl
+theorem acl_s36_nonperformance_rejecting_assignment :
+    acl_s36_nonperformance false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The supply duty exception requires an external cause, reasonable precautions and due diligence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_external_exception (failure_due_to_other_or_beyond_control reasonable_precautions due_diligence : Bool) : Bool :=
+  (failure_due_to_other_or_beyond_control && reasonable_precautions && due_diligence)
+theorem acl_s36_external_exception_satisfying_assignment :
+    acl_s36_external_exception true true true = true := rfl
+theorem acl_s36_external_exception_depends_on_failure_due_to_other_or_beyond_control :
+    (acl_s36_external_exception false true true = false) ∧
+      acl_s36_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s36_external_exception_depends_on_reasonable_precautions :
+    (acl_s36_external_exception true false true = false) ∧
+      acl_s36_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s36_external_exception_depends_on_due_diligence :
+    (acl_s36_external_exception true true false = false) ∧
+      acl_s36_external_exception true true true = true := by constructor <;> rfl
+theorem acl_s36_external_exception_rejecting_assignment :
+    acl_s36_external_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An agreed different replacement excludes subsection (4).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_replacement (different_goods_services_offered customer_agrees : Bool) : Bool :=
+  (different_goods_services_offered && customer_agrees)
+theorem acl_s36_replacement_satisfying_assignment :
+    acl_s36_replacement true true = true := rfl
+theorem acl_s36_replacement_depends_on_different_goods_services_offered :
+    (acl_s36_replacement false true = false) ∧
+      acl_s36_replacement true true = true := by constructor <;> rfl
+theorem acl_s36_replacement_depends_on_customer_agrees :
+    (acl_s36_replacement true false = false) ∧
+      acl_s36_replacement true true = true := by constructor <;> rfl
+theorem acl_s36_replacement_rejecting_assignment :
+    acl_s36_replacement false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsections (1) to (4) apply to whole or part payment or other consideration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05. -/
+def acl_s36_part_payment (whole_payment part_payment : Bool) : Bool :=
+  (whole_payment || part_payment)
+theorem acl_s36_part_payment_satisfying_assignment :
+    acl_s36_part_payment false true = true := rfl
+theorem acl_s36_part_payment_depends_on_whole_payment :
+    (acl_s36_part_payment false false = false) ∧
+      acl_s36_part_payment true false = true := by constructor <;> rfl
+theorem acl_s36_part_payment_depends_on_part_payment :
+    (acl_s36_part_payment false false = false) ∧
+      acl_s36_part_payment false true = true := by constructor <;> rfl
+theorem acl_s36_part_payment_rejecting_assignment :
+    acl_s36_part_payment false false = false := rfl
+
+/- Reviewed on 2026-12-16. A materially false or misleading business representation in trade is prohibited where the activity is represented as capable of being carried on at or from a residence to the stated extent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 37 Misleading representations about certain business activities / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97. -/
+def acl_s37_home_business (in_trade makes_representation false_or_misleading_materially concerns_profit_risk_other_material_aspect represented_home_business_wholly_or_considerably : Bool) : Bool :=
+  (in_trade && makes_representation && false_or_misleading_materially && concerns_profit_risk_other_material_aspect && represented_home_business_wholly_or_considerably)
+theorem acl_s37_home_business_satisfying_assignment :
+    acl_s37_home_business true true true true true = true := rfl
+theorem acl_s37_home_business_depends_on_in_trade :
+    (acl_s37_home_business false true true true true = false) ∧
+      acl_s37_home_business true true true true true = true := by constructor <;> rfl
+theorem acl_s37_home_business_depends_on_makes_representation :
+    (acl_s37_home_business true false true true true = false) ∧
+      acl_s37_home_business true true true true true = true := by constructor <;> rfl
+theorem acl_s37_home_business_depends_on_false_or_misleading_materially :
+    (acl_s37_home_business true true false true true = false) ∧
+      acl_s37_home_business true true true true true = true := by constructor <;> rfl
+theorem acl_s37_home_business_depends_on_concerns_profit_risk_other_material_aspect :
+    (acl_s37_home_business true true true false true = false) ∧
+      acl_s37_home_business true true true true true = true := by constructor <;> rfl
+theorem acl_s37_home_business_depends_on_represented_home_business_wholly_or_considerably :
+    (acl_s37_home_business true true true true false = false) ∧
+      acl_s37_home_business true true true true true = true := by constructor <;> rfl
+theorem acl_s37_home_business_rejecting_assignment :
+    acl_s37_home_business false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A materially false or misleading representation about an invited business requires work, or investment and associated work, by other persons.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 37 Misleading representations about certain business activities / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97. -/
+def acl_s37_invited_business (in_trade makes_representation false_or_misleading_materially concerns_profit_risk_other_material_aspect invites_participation_or_application requires_work requires_investment associated_work : Bool) : Bool :=
+  (in_trade && makes_representation && false_or_misleading_materially && concerns_profit_risk_other_material_aspect && invites_participation_or_application && (requires_work || (requires_investment && associated_work)))
+theorem acl_s37_invited_business_satisfying_assignment :
+    acl_s37_invited_business true true true true true false true true = true := rfl
+theorem acl_s37_invited_business_depends_on_in_trade :
+    (acl_s37_invited_business false true true true true false true true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_makes_representation :
+    (acl_s37_invited_business true false true true true false true true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_false_or_misleading_materially :
+    (acl_s37_invited_business true true false true true false true true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_concerns_profit_risk_other_material_aspect :
+    (acl_s37_invited_business true true true false true false true true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_invites_participation_or_application :
+    (acl_s37_invited_business true true true true false false true true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_requires_work :
+    (acl_s37_invited_business true true true true true false false false = false) ∧
+      acl_s37_invited_business true true true true true true false false = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_requires_investment :
+    (acl_s37_invited_business true true true true true false false true = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_depends_on_associated_work :
+    (acl_s37_invited_business true true true true true false true false = false) ∧
+      acl_s37_invited_business true true true true true false true true = true := by constructor <;> rfl
+theorem acl_s37_invited_business_rejecting_assignment :
+    acl_s37_invited_business false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Listed sections do not apply to qualifying information-provider publications, subject to subsections (2) to (4).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618. -/
+def acl_s38_provider (information_provider course_of_information_business specified_broadcaster radio_or_television_broadcast : Bool) : Bool :=
+  (information_provider && (course_of_information_business || (specified_broadcaster && radio_or_television_broadcast)))
+theorem acl_s38_provider_satisfying_assignment :
+    acl_s38_provider true false true true = true := rfl
+theorem acl_s38_provider_depends_on_information_provider :
+    (acl_s38_provider false false true true = false) ∧
+      acl_s38_provider true false true true = true := by constructor <;> rfl
+theorem acl_s38_provider_depends_on_course_of_information_business :
+    (acl_s38_provider true false false false = false) ∧
+      acl_s38_provider true true false false = true := by constructor <;> rfl
+theorem acl_s38_provider_depends_on_specified_broadcaster :
+    (acl_s38_provider true false false true = false) ∧
+      acl_s38_provider true false true true = true := by constructor <;> rfl
+theorem acl_s38_provider_depends_on_radio_or_television_broadcast :
+    (acl_s38_provider true false true false = false) ∧
+      acl_s38_provider true false true true = true := by constructor <;> rfl
+theorem acl_s38_provider_rejecting_assignment :
+    acl_s38_provider false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An advertisement is outside the information-provider exclusion.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618. -/
+def acl_s38_advertisement (advertisement : Bool) : Bool :=
+  advertisement
+theorem acl_s38_advertisement_satisfying_assignment :
+    acl_s38_advertisement true = true := rfl
+theorem acl_s38_advertisement_depends_on_advertisement :
+    (acl_s38_advertisement false = false) ∧
+      acl_s38_advertisement true = true := by constructor <;> rfl
+theorem acl_s38_advertisement_rejecting_assignment :
+    acl_s38_advertisement false = false := rfl
+
+/- Reviewed on 2026-12-16. The exclusion is unavailable for specified goods or services publications linked to the provider, a related body or a supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618. -/
+def acl_s38_goods_connection (goods_publication_connection same_kind_supplied_by_provider_or_related on_behalf_of_same_kind_supplier on_behalf_of_related_to_same_kind_supplier : Bool) : Bool :=
+  (goods_publication_connection && (same_kind_supplied_by_provider_or_related || on_behalf_of_same_kind_supplier || on_behalf_of_related_to_same_kind_supplier))
+theorem acl_s38_goods_connection_satisfying_assignment :
+    acl_s38_goods_connection true false false true = true := rfl
+theorem acl_s38_goods_connection_depends_on_goods_publication_connection :
+    (acl_s38_goods_connection false false false true = false) ∧
+      acl_s38_goods_connection true false false true = true := by constructor <;> rfl
+theorem acl_s38_goods_connection_depends_on_same_kind_supplied_by_provider_or_related :
+    (acl_s38_goods_connection true false false false = false) ∧
+      acl_s38_goods_connection true true false false = true := by constructor <;> rfl
+theorem acl_s38_goods_connection_depends_on_on_behalf_of_same_kind_supplier :
+    (acl_s38_goods_connection true false false false = false) ∧
+      acl_s38_goods_connection true false true false = true := by constructor <;> rfl
+theorem acl_s38_goods_connection_depends_on_on_behalf_of_related_to_same_kind_supplier :
+    (acl_s38_goods_connection true false false false = false) ∧
+      acl_s38_goods_connection true false false true = true := by constructor <;> rfl
+theorem acl_s38_goods_connection_rejecting_assignment :
+    acl_s38_goods_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The exclusion is unavailable for specified land publications linked to the provider, a related body or a seller or grantor.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618. -/
+def acl_s38_land_connection (land_publication_connection same_kind_land_sold_by_provider_or_related on_behalf_of_same_kind_land_seller on_behalf_of_related_to_land_seller : Bool) : Bool :=
+  (land_publication_connection && (same_kind_land_sold_by_provider_or_related || on_behalf_of_same_kind_land_seller || on_behalf_of_related_to_land_seller))
+theorem acl_s38_land_connection_satisfying_assignment :
+    acl_s38_land_connection true false false true = true := rfl
+theorem acl_s38_land_connection_depends_on_land_publication_connection :
+    (acl_s38_land_connection false false false true = false) ∧
+      acl_s38_land_connection true false false true = true := by constructor <;> rfl
+theorem acl_s38_land_connection_depends_on_same_kind_land_sold_by_provider_or_related :
+    (acl_s38_land_connection true false false false = false) ∧
+      acl_s38_land_connection true true false false = true := by constructor <;> rfl
+theorem acl_s38_land_connection_depends_on_on_behalf_of_same_kind_land_seller :
+    (acl_s38_land_connection true false false false = false) ∧
+      acl_s38_land_connection true false true false = true := by constructor <;> rfl
+theorem acl_s38_land_connection_depends_on_on_behalf_of_related_to_land_seller :
+    (acl_s38_land_connection true false false false = false) ∧
+      acl_s38_land_connection true false false true = true := by constructor <;> rfl
+theorem acl_s38_land_connection_rejecting_assignment :
+    acl_s38_land_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Sending a covered card is prohibited except on qualifying written request or specified renewal, replacement or substitution.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_send (sends_covered_card qualifying_written_request renewal_replacement_substitution same_kind_prior_written_request_with_liability same_kind_previously_sent_and_used_as_intended : Bool) : Bool :=
+  (sends_covered_card && (!(qualifying_written_request || (renewal_replacement_substitution && (same_kind_prior_written_request_with_liability || same_kind_previously_sent_and_used_as_intended)))))
+theorem acl_s39_send_satisfying_assignment :
+    acl_s39_send true false false false false = true := rfl
+theorem acl_s39_send_depends_on_sends_covered_card :
+    (acl_s39_send false false false false false = false) ∧
+      acl_s39_send true false false false false = true := by constructor <;> rfl
+theorem acl_s39_send_depends_on_qualifying_written_request :
+    (acl_s39_send true false false false false = true) ∧
+      acl_s39_send true true false false false = false := by constructor <;> rfl
+theorem acl_s39_send_depends_on_renewal_replacement_substitution :
+    (acl_s39_send true false false false true = true) ∧
+      acl_s39_send true false true false true = false := by constructor <;> rfl
+theorem acl_s39_send_depends_on_same_kind_prior_written_request_with_liability :
+    (acl_s39_send true false true false false = true) ∧
+      acl_s39_send true false true true false = false := by constructor <;> rfl
+theorem acl_s39_send_depends_on_same_kind_previously_sent_and_used_as_intended :
+    (acl_s39_send true false true false false = true) ∧
+      acl_s39_send true false true false true = false := by constructor <;> rfl
+theorem acl_s39_send_rejecting_assignment :
+    acl_s39_send false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (1) applies only to cards sent by or on behalf of the issuer.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_issuer (sent_by_or_on_behalf_of_issuer : Bool) : Bool :=
+  sent_by_or_on_behalf_of_issuer
+theorem acl_s39_issuer_satisfying_assignment :
+    acl_s39_issuer true = true := rfl
+theorem acl_s39_issuer_depends_on_sent_by_or_on_behalf_of_issuer :
+    (acl_s39_issuer false = false) ∧
+      acl_s39_issuer true = true := by constructor <;> rfl
+theorem acl_s39_issuer_rejecting_assignment :
+    acl_s39_issuer false = false := rfl
+
+/- Reviewed on 2026-12-16. Enabling a credit card as a debit card requires the holder’s written request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_credit_to_debit (enables_credit_as_debit holder_written_request : Bool) : Bool :=
+  (enables_credit_as_debit && (!holder_written_request))
+theorem acl_s39_credit_to_debit_satisfying_assignment :
+    acl_s39_credit_to_debit true false = true := rfl
+theorem acl_s39_credit_to_debit_depends_on_enables_credit_as_debit :
+    (acl_s39_credit_to_debit false false = false) ∧
+      acl_s39_credit_to_debit true false = true := by constructor <;> rfl
+theorem acl_s39_credit_to_debit_depends_on_holder_written_request :
+    (acl_s39_credit_to_debit true false = true) ∧
+      acl_s39_credit_to_debit true true = false := by constructor <;> rfl
+theorem acl_s39_credit_to_debit_rejecting_assignment :
+    acl_s39_credit_to_debit false false = false := rfl
+
+/- Reviewed on 2026-12-16. Enabling a debit card as a credit card requires the holder’s written request.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_debit_to_credit (enables_debit_as_credit holder_written_request : Bool) : Bool :=
+  (enables_debit_as_credit && (!holder_written_request))
+theorem acl_s39_debit_to_credit_satisfying_assignment :
+    acl_s39_debit_to_credit true false = true := rfl
+theorem acl_s39_debit_to_credit_depends_on_enables_debit_as_credit :
+    (acl_s39_debit_to_credit false false = false) ∧
+      acl_s39_debit_to_credit true false = true := by constructor <;> rfl
+theorem acl_s39_debit_to_credit_depends_on_holder_written_request :
+    (acl_s39_debit_to_credit true false = true) ∧
+      acl_s39_debit_to_credit true true = false := by constructor <;> rfl
+theorem acl_s39_debit_to_credit_rejecting_assignment :
+    acl_s39_debit_to_credit false false = false := rfl
+
+/- Reviewed on 2026-12-16. Credit card includes the listed articles and articles usable as such.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_credit (commonly_known_credit_card similar_intended_credit_use business_customer_credit_card usable_as_credit_card : Bool) : Bool :=
+  (commonly_known_credit_card || similar_intended_credit_use || business_customer_credit_card || usable_as_credit_card)
+theorem acl_s39_credit_satisfying_assignment :
+    acl_s39_credit false false false true = true := rfl
+theorem acl_s39_credit_depends_on_commonly_known_credit_card :
+    (acl_s39_credit false false false false = false) ∧
+      acl_s39_credit true false false false = true := by constructor <;> rfl
+theorem acl_s39_credit_depends_on_similar_intended_credit_use :
+    (acl_s39_credit false false false false = false) ∧
+      acl_s39_credit false true false false = true := by constructor <;> rfl
+theorem acl_s39_credit_depends_on_business_customer_credit_card :
+    (acl_s39_credit false false false false = false) ∧
+      acl_s39_credit false false true false = true := by constructor <;> rfl
+theorem acl_s39_credit_depends_on_usable_as_credit_card :
+    (acl_s39_credit false false false false = false) ∧
+      acl_s39_credit false false false true = true := by constructor <;> rfl
+theorem acl_s39_credit_rejecting_assignment :
+    acl_s39_credit false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Debit card includes articles intended or usable for the specified account access.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c. -/
+def acl_s39_debit (intended_account_access_for_cash_or_goods_services usable_as_debit_card : Bool) : Bool :=
+  (intended_account_access_for_cash_or_goods_services || usable_as_debit_card)
+theorem acl_s39_debit_satisfying_assignment :
+    acl_s39_debit false true = true := rfl
+theorem acl_s39_debit_depends_on_intended_account_access_for_cash_or_goods_services :
+    (acl_s39_debit false false = false) ∧
+      acl_s39_debit true false = true := by constructor <;> rfl
+theorem acl_s39_debit_depends_on_usable_as_debit_card :
+    (acl_s39_debit false false = false) ∧
+      acl_s39_debit false true = true := by constructor <;> rfl
+theorem acl_s39_debit_rejecting_assignment :
+    acl_s39_debit false false = false := rfl
+
+/- Reviewed on 2026-12-16. Asserting a payment right for unsolicited goods in trade requires reasonable cause.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a. -/
+def acl_s40_goods (in_trade asserts_payment_right unsolicited_goods reasonable_cause : Bool) : Bool :=
+  (in_trade && asserts_payment_right && unsolicited_goods && (!reasonable_cause))
+theorem acl_s40_goods_satisfying_assignment :
+    acl_s40_goods true true true false = true := rfl
+theorem acl_s40_goods_depends_on_in_trade :
+    (acl_s40_goods false true true false = false) ∧
+      acl_s40_goods true true true false = true := by constructor <;> rfl
+theorem acl_s40_goods_depends_on_asserts_payment_right :
+    (acl_s40_goods true false true false = false) ∧
+      acl_s40_goods true true true false = true := by constructor <;> rfl
+theorem acl_s40_goods_depends_on_unsolicited_goods :
+    (acl_s40_goods true true false false = false) ∧
+      acl_s40_goods true true true false = true := by constructor <;> rfl
+theorem acl_s40_goods_depends_on_reasonable_cause :
+    (acl_s40_goods true true true false = true) ∧
+      acl_s40_goods true true true true = false := by constructor <;> rfl
+theorem acl_s40_goods_rejecting_assignment :
+    acl_s40_goods false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Asserting a payment right for unsolicited services in trade requires reasonable cause.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a. -/
+def acl_s40_services (in_trade asserts_payment_right unsolicited_services reasonable_cause : Bool) : Bool :=
+  (in_trade && asserts_payment_right && unsolicited_services && (!reasonable_cause))
+theorem acl_s40_services_satisfying_assignment :
+    acl_s40_services true true true false = true := rfl
+theorem acl_s40_services_depends_on_in_trade :
+    (acl_s40_services false true true false = false) ∧
+      acl_s40_services true true true false = true := by constructor <;> rfl
+theorem acl_s40_services_depends_on_asserts_payment_right :
+    (acl_s40_services true false true false = false) ∧
+      acl_s40_services true true true false = true := by constructor <;> rfl
+theorem acl_s40_services_depends_on_unsolicited_services :
+    (acl_s40_services true true false false = false) ∧
+      acl_s40_services true true true false = true := by constructor <;> rfl
+theorem acl_s40_services_depends_on_reasonable_cause :
+    (acl_s40_services true true true false = true) ∧
+      acl_s40_services true true true true = false := by constructor <;> rfl
+theorem acl_s40_services_rejecting_assignment :
+    acl_s40_services false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Sending a charge document without a compliant warning is prohibited absent reasonable cause.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a. -/
+def acl_s40_invoice (in_trade sends_invoice_or_document states_charge_for_unsolicited_goods_or_services compliant_warning reasonable_cause : Bool) : Bool :=
+  (in_trade && sends_invoice_or_document && states_charge_for_unsolicited_goods_or_services && (!compliant_warning) && (!reasonable_cause))
+theorem acl_s40_invoice_satisfying_assignment :
+    acl_s40_invoice true true true false false = true := rfl
+theorem acl_s40_invoice_depends_on_in_trade :
+    (acl_s40_invoice false true true false false = false) ∧
+      acl_s40_invoice true true true false false = true := by constructor <;> rfl
+theorem acl_s40_invoice_depends_on_sends_invoice_or_document :
+    (acl_s40_invoice true false true false false = false) ∧
+      acl_s40_invoice true true true false false = true := by constructor <;> rfl
+theorem acl_s40_invoice_depends_on_states_charge_for_unsolicited_goods_or_services :
+    (acl_s40_invoice true true false false false = false) ∧
+      acl_s40_invoice true true true false false = true := by constructor <;> rfl
+theorem acl_s40_invoice_depends_on_compliant_warning :
+    (acl_s40_invoice true true true false false = true) ∧
+      acl_s40_invoice true true true true false = false := by constructor <;> rfl
+theorem acl_s40_invoice_depends_on_reasonable_cause :
+    (acl_s40_invoice true true true false false = true) ∧
+      acl_s40_invoice true true true false true = false := by constructor <;> rfl
+theorem acl_s40_invoice_rejecting_assignment :
+    acl_s40_invoice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In a proceeding against the person for a contravention of section 40, that person bears the onus of proving reasonable cause.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a. -/
+def acl_s40_onus (proceeding_against_person : Bool) : Bool :=
+  proceeding_against_person
+theorem acl_s40_onus_satisfying_assignment :
+    acl_s40_onus true = true := rfl
+theorem acl_s40_onus_depends_on_proceeding_against_person :
+    (acl_s40_onus false = false) ∧
+      acl_s40_onus true = true := by constructor <;> rfl
+theorem acl_s40_onus_rejecting_assignment :
+    acl_s40_onus false = false := rfl
+
+/- Reviewed on 2026-12-16. The recipient of unsolicited goods supplied in trade is not liable to pay.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a. -/
+def acl_s41_payment (in_trade supplies_unsolicited_goods : Bool) : Bool :=
+  (in_trade && supplies_unsolicited_goods)
+theorem acl_s41_payment_satisfying_assignment :
+    acl_s41_payment true true = true := rfl
+theorem acl_s41_payment_depends_on_in_trade :
+    (acl_s41_payment false true = false) ∧
+      acl_s41_payment true true = true := by constructor <;> rfl
+theorem acl_s41_payment_depends_on_supplies_unsolicited_goods :
+    (acl_s41_payment true false = false) ∧
+      acl_s41_payment true true = true := by constructor <;> rfl
+theorem acl_s41_payment_rejecting_assignment :
+    acl_s41_payment false false = false := rfl
+
+/- Reviewed on 2026-12-16. The loss or damage exception requires a resulting wilful and unlawful act during the recovery period.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a. -/
+def acl_s41_damage_exception (wilful_and_unlawful_act during_recovery_period loss_resulted_from_act : Bool) : Bool :=
+  (wilful_and_unlawful_act && during_recovery_period && loss_resulted_from_act)
+theorem acl_s41_damage_exception_satisfying_assignment :
+    acl_s41_damage_exception true true true = true := rfl
+theorem acl_s41_damage_exception_depends_on_wilful_and_unlawful_act :
+    (acl_s41_damage_exception false true true = false) ∧
+      acl_s41_damage_exception true true true = true := by constructor <;> rfl
+theorem acl_s41_damage_exception_depends_on_during_recovery_period :
+    (acl_s41_damage_exception true false true = false) ∧
+      acl_s41_damage_exception true true true = true := by constructor <;> rfl
+theorem acl_s41_damage_exception_depends_on_loss_resulted_from_act :
+    (acl_s41_damage_exception true true false = false) ∧
+      acl_s41_damage_exception true true true = true := by constructor <;> rfl
+theorem acl_s41_damage_exception_rejecting_assignment :
+    acl_s41_damage_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. At the end of the recovery period the goods vest free of liens and recovery action is barred, subject to subsection (3).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a. -/
+def acl_s41_vesting_scope (sent_in_trade unsolicited_goods recovery_period_ended : Bool) : Bool :=
+  (sent_in_trade && unsolicited_goods && recovery_period_ended)
+theorem acl_s41_vesting_scope_satisfying_assignment :
+    acl_s41_vesting_scope true true true = true := rfl
+theorem acl_s41_vesting_scope_depends_on_sent_in_trade :
+    (acl_s41_vesting_scope false true true = false) ∧
+      acl_s41_vesting_scope true true true = true := by constructor <;> rfl
+theorem acl_s41_vesting_scope_depends_on_unsolicited_goods :
+    (acl_s41_vesting_scope true false true = false) ∧
+      acl_s41_vesting_scope true true true = true := by constructor <;> rfl
+theorem acl_s41_vesting_scope_depends_on_recovery_period_ended :
+    (acl_s41_vesting_scope true true false = false) ∧
+      acl_s41_vesting_scope true true true = true := by constructor <;> rfl
+theorem acl_s41_vesting_scope_rejecting_assignment :
+    acl_s41_vesting_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Any listed circumstance prevents subsection (2) applying.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a. -/
+def acl_s41_exception (unreasonably_refused_possession_during_period sender_or_owner_took_possession_during_period knew_or_reasonably_expected_not_intended : Bool) : Bool :=
+  (unreasonably_refused_possession_during_period || sender_or_owner_took_possession_during_period || knew_or_reasonably_expected_not_intended)
+theorem acl_s41_exception_satisfying_assignment :
+    acl_s41_exception false false true = true := rfl
+theorem acl_s41_exception_depends_on_unreasonably_refused_possession_during_period :
+    (acl_s41_exception false false false = false) ∧
+      acl_s41_exception true false false = true := by constructor <;> rfl
+theorem acl_s41_exception_depends_on_sender_or_owner_took_possession_during_period :
+    (acl_s41_exception false false false = false) ∧
+      acl_s41_exception false true false = true := by constructor <;> rfl
+theorem acl_s41_exception_depends_on_knew_or_reasonably_expected_not_intended :
+    (acl_s41_exception false false false = false) ∧
+      acl_s41_exception false false true = true := by constructor <;> rfl
+theorem acl_s41_exception_rejecting_assignment :
+    acl_s41_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A valid notice is written and states the recipient details, required collection address and unsolicited status.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a. -/
+def acl_s41_notice (written recipient_name_and_address collection_at_recipient_address collection_address_stated states_goods_unsolicited : Bool) : Bool :=
+  (written && recipient_name_and_address && (collection_at_recipient_address || collection_address_stated) && states_goods_unsolicited)
+theorem acl_s41_notice_satisfying_assignment :
+    acl_s41_notice true true false true true = true := rfl
+theorem acl_s41_notice_depends_on_written :
+    (acl_s41_notice false true false true true = false) ∧
+      acl_s41_notice true true false true true = true := by constructor <;> rfl
+theorem acl_s41_notice_depends_on_recipient_name_and_address :
+    (acl_s41_notice true false false true true = false) ∧
+      acl_s41_notice true true false true true = true := by constructor <;> rfl
+theorem acl_s41_notice_depends_on_collection_at_recipient_address :
+    (acl_s41_notice true true false false true = false) ∧
+      acl_s41_notice true true true false true = true := by constructor <;> rfl
+theorem acl_s41_notice_depends_on_collection_address_stated :
+    (acl_s41_notice true true false false true = false) ∧
+      acl_s41_notice true true false true true = true := by constructor <;> rfl
+theorem acl_s41_notice_depends_on_states_goods_unsolicited :
+    (acl_s41_notice true true false true false = false) ∧
+      acl_s41_notice true true false true true = true := by constructor <;> rfl
+theorem acl_s41_notice_rejecting_assignment :
+    acl_s41_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The recipient of unsolicited services supplied or purportedly supplied in trade is protected from payment and resulting loss or damage liability.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 42 Liability of recipient for unsolicited services.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f1b449770e372e52aa1f0e32c10d8f22d10e457a5a290def3f96a99a693abd0e. -/
+def acl_s42_scope (in_trade unsolicited_services supplies purports_to_supply_but_does_not : Bool) : Bool :=
+  (in_trade && unsolicited_services && (supplies || purports_to_supply_but_does_not))
+theorem acl_s42_scope_satisfying_assignment :
+    acl_s42_scope true true false true = true := rfl
+theorem acl_s42_scope_depends_on_in_trade :
+    (acl_s42_scope false true false true = false) ∧
+      acl_s42_scope true true false true = true := by constructor <;> rfl
+theorem acl_s42_scope_depends_on_unsolicited_services :
+    (acl_s42_scope true false false true = false) ∧
+      acl_s42_scope true true false true = true := by constructor <;> rfl
+theorem acl_s42_scope_depends_on_supplies :
+    (acl_s42_scope true true false false = false) ∧
+      acl_s42_scope true true true false = true := by constructor <;> rfl
+theorem acl_s42_scope_depends_on_purports_to_supply_but_does_not :
+    (acl_s42_scope true true false false = false) ∧
+      acl_s42_scope true true false true = true := by constructor <;> rfl
+theorem acl_s42_scope_rejecting_assignment :
+    acl_s42_scope false false false false = false := rfl
+
 def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -4207,5 +4846,353 @@ theorem acl_s35_offer_failure_input_assignments_are_distinct : (booleanAssignmen
 theorem acl_s35_offer_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem acl_s35_offer_failure_truth_table_true_count : booleanTrueCount acl_s35_offer_failure_truth_table = 1 := by decide
 theorem acl_s35_offer_failure_truth_table_false_count : booleanFalseCount acl_s35_offer_failure_truth_table = 7 := by decide
+
+def acl_s36_no_supply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [in_trade, accepts_payment_or_consideration, intends_not_supply_at_acceptance] =>
+        acl_s36_no_supply in_trade accepts_payment_or_consideration intends_not_supply_at_acceptance
+    | _ => false)
+theorem acl_s36_no_supply_truth_table_row_count : acl_s36_no_supply_truth_table.length = 8 := by simp [acl_s36_no_supply_truth_table, booleanAssignments_length]
+theorem acl_s36_no_supply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s36_no_supply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s36_no_supply_truth_table_true_count : booleanTrueCount acl_s36_no_supply_truth_table = 1 := by decide
+theorem acl_s36_no_supply_truth_table_false_count : booleanFalseCount acl_s36_no_supply_truth_table = 7 := by decide
+
+def acl_s36_different_supply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [in_trade, accepts_payment_or_consideration, intends_materially_different_at_acceptance] =>
+        acl_s36_different_supply in_trade accepts_payment_or_consideration intends_materially_different_at_acceptance
+    | _ => false)
+theorem acl_s36_different_supply_truth_table_row_count : acl_s36_different_supply_truth_table.length = 8 := by simp [acl_s36_different_supply_truth_table, booleanAssignments_length]
+theorem acl_s36_different_supply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s36_different_supply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s36_different_supply_truth_table_true_count : booleanTrueCount acl_s36_different_supply_truth_table = 1 := by decide
+theorem acl_s36_different_supply_truth_table_false_count : booleanFalseCount acl_s36_different_supply_truth_table = 7 := by decide
+
+def acl_s36_grounds_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, accepts_payment_or_consideration, reasonable_grounds_inability_within_applicable_time, aware, ought_reasonably_aware] =>
+        acl_s36_grounds in_trade accepts_payment_or_consideration reasonable_grounds_inability_within_applicable_time aware ought_reasonably_aware
+    | _ => false)
+theorem acl_s36_grounds_truth_table_row_count : acl_s36_grounds_truth_table.length = 32 := by simp [acl_s36_grounds_truth_table, booleanAssignments_length]
+theorem acl_s36_grounds_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s36_grounds_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s36_grounds_truth_table_true_count : booleanTrueCount acl_s36_grounds_truth_table = 3 := by decide
+theorem acl_s36_grounds_truth_table_false_count : booleanFalseCount acl_s36_grounds_truth_table = 29 := by decide
+
+def acl_s36_nonperformance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [in_trade, accepts_payment_or_consideration, all_supplied_within_applicable_time] =>
+        acl_s36_nonperformance in_trade accepts_payment_or_consideration all_supplied_within_applicable_time
+    | _ => false)
+theorem acl_s36_nonperformance_truth_table_row_count : acl_s36_nonperformance_truth_table.length = 8 := by simp [acl_s36_nonperformance_truth_table, booleanAssignments_length]
+theorem acl_s36_nonperformance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s36_nonperformance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s36_nonperformance_truth_table_true_count : booleanTrueCount acl_s36_nonperformance_truth_table = 1 := by decide
+theorem acl_s36_nonperformance_truth_table_false_count : booleanFalseCount acl_s36_nonperformance_truth_table = 7 := by decide
+
+def acl_s36_external_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [failure_due_to_other_or_beyond_control, reasonable_precautions, due_diligence] =>
+        acl_s36_external_exception failure_due_to_other_or_beyond_control reasonable_precautions due_diligence
+    | _ => false)
+theorem acl_s36_external_exception_truth_table_row_count : acl_s36_external_exception_truth_table.length = 8 := by simp [acl_s36_external_exception_truth_table, booleanAssignments_length]
+theorem acl_s36_external_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s36_external_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s36_external_exception_truth_table_true_count : booleanTrueCount acl_s36_external_exception_truth_table = 1 := by decide
+theorem acl_s36_external_exception_truth_table_false_count : booleanFalseCount acl_s36_external_exception_truth_table = 7 := by decide
+
+def acl_s36_replacement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [different_goods_services_offered, customer_agrees] =>
+        acl_s36_replacement different_goods_services_offered customer_agrees
+    | _ => false)
+theorem acl_s36_replacement_truth_table_row_count : acl_s36_replacement_truth_table.length = 4 := by simp [acl_s36_replacement_truth_table, booleanAssignments_length]
+theorem acl_s36_replacement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s36_replacement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s36_replacement_truth_table_true_count : booleanTrueCount acl_s36_replacement_truth_table = 1 := by decide
+theorem acl_s36_replacement_truth_table_false_count : booleanFalseCount acl_s36_replacement_truth_table = 3 := by decide
+
+def acl_s36_part_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [whole_payment, part_payment] =>
+        acl_s36_part_payment whole_payment part_payment
+    | _ => false)
+theorem acl_s36_part_payment_truth_table_row_count : acl_s36_part_payment_truth_table.length = 4 := by simp [acl_s36_part_payment_truth_table, booleanAssignments_length]
+theorem acl_s36_part_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s36_part_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s36_part_payment_truth_table_true_count : booleanTrueCount acl_s36_part_payment_truth_table = 3 := by decide
+theorem acl_s36_part_payment_truth_table_false_count : booleanFalseCount acl_s36_part_payment_truth_table = 1 := by decide
+
+def acl_s37_home_business_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, makes_representation, false_or_misleading_materially, concerns_profit_risk_other_material_aspect, represented_home_business_wholly_or_considerably] =>
+        acl_s37_home_business in_trade makes_representation false_or_misleading_materially concerns_profit_risk_other_material_aspect represented_home_business_wholly_or_considerably
+    | _ => false)
+theorem acl_s37_home_business_truth_table_row_count : acl_s37_home_business_truth_table.length = 32 := by simp [acl_s37_home_business_truth_table, booleanAssignments_length]
+theorem acl_s37_home_business_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s37_home_business_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s37_home_business_truth_table_true_count : booleanTrueCount acl_s37_home_business_truth_table = 1 := by decide
+theorem acl_s37_home_business_truth_table_false_count : booleanFalseCount acl_s37_home_business_truth_table = 31 := by decide
+
+def acl_s37_invited_business_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [in_trade, makes_representation, false_or_misleading_materially, concerns_profit_risk_other_material_aspect, invites_participation_or_application, requires_work, requires_investment, associated_work] =>
+        acl_s37_invited_business in_trade makes_representation false_or_misleading_materially concerns_profit_risk_other_material_aspect invites_participation_or_application requires_work requires_investment associated_work
+    | _ => false)
+theorem acl_s37_invited_business_truth_table_row_count : acl_s37_invited_business_truth_table.length = 256 := by simp [acl_s37_invited_business_truth_table, booleanAssignments_length]
+theorem acl_s37_invited_business_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem acl_s37_invited_business_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem acl_s37_invited_business_truth_table_true_count : booleanTrueCount acl_s37_invited_business_truth_table = 5 := by decide
+theorem acl_s37_invited_business_truth_table_false_count : booleanFalseCount acl_s37_invited_business_truth_table = 251 := by decide
+
+def acl_s38_provider_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [information_provider, course_of_information_business, specified_broadcaster, radio_or_television_broadcast] =>
+        acl_s38_provider information_provider course_of_information_business specified_broadcaster radio_or_television_broadcast
+    | _ => false)
+theorem acl_s38_provider_truth_table_row_count : acl_s38_provider_truth_table.length = 16 := by simp [acl_s38_provider_truth_table, booleanAssignments_length]
+theorem acl_s38_provider_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s38_provider_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s38_provider_truth_table_true_count : booleanTrueCount acl_s38_provider_truth_table = 5 := by decide
+theorem acl_s38_provider_truth_table_false_count : booleanFalseCount acl_s38_provider_truth_table = 11 := by decide
+
+def acl_s38_advertisement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [advertisement] =>
+        acl_s38_advertisement advertisement
+    | _ => false)
+theorem acl_s38_advertisement_truth_table_row_count : acl_s38_advertisement_truth_table.length = 2 := by simp [acl_s38_advertisement_truth_table, booleanAssignments_length]
+theorem acl_s38_advertisement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s38_advertisement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s38_advertisement_truth_table_true_count : booleanTrueCount acl_s38_advertisement_truth_table = 1 := by decide
+theorem acl_s38_advertisement_truth_table_false_count : booleanFalseCount acl_s38_advertisement_truth_table = 1 := by decide
+
+def acl_s38_goods_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [goods_publication_connection, same_kind_supplied_by_provider_or_related, on_behalf_of_same_kind_supplier, on_behalf_of_related_to_same_kind_supplier] =>
+        acl_s38_goods_connection goods_publication_connection same_kind_supplied_by_provider_or_related on_behalf_of_same_kind_supplier on_behalf_of_related_to_same_kind_supplier
+    | _ => false)
+theorem acl_s38_goods_connection_truth_table_row_count : acl_s38_goods_connection_truth_table.length = 16 := by simp [acl_s38_goods_connection_truth_table, booleanAssignments_length]
+theorem acl_s38_goods_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s38_goods_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s38_goods_connection_truth_table_true_count : booleanTrueCount acl_s38_goods_connection_truth_table = 7 := by decide
+theorem acl_s38_goods_connection_truth_table_false_count : booleanFalseCount acl_s38_goods_connection_truth_table = 9 := by decide
+
+def acl_s38_land_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [land_publication_connection, same_kind_land_sold_by_provider_or_related, on_behalf_of_same_kind_land_seller, on_behalf_of_related_to_land_seller] =>
+        acl_s38_land_connection land_publication_connection same_kind_land_sold_by_provider_or_related on_behalf_of_same_kind_land_seller on_behalf_of_related_to_land_seller
+    | _ => false)
+theorem acl_s38_land_connection_truth_table_row_count : acl_s38_land_connection_truth_table.length = 16 := by simp [acl_s38_land_connection_truth_table, booleanAssignments_length]
+theorem acl_s38_land_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s38_land_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s38_land_connection_truth_table_true_count : booleanTrueCount acl_s38_land_connection_truth_table = 7 := by decide
+theorem acl_s38_land_connection_truth_table_false_count : booleanFalseCount acl_s38_land_connection_truth_table = 9 := by decide
+
+def acl_s39_send_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [sends_covered_card, qualifying_written_request, renewal_replacement_substitution, same_kind_prior_written_request_with_liability, same_kind_previously_sent_and_used_as_intended] =>
+        acl_s39_send sends_covered_card qualifying_written_request renewal_replacement_substitution same_kind_prior_written_request_with_liability same_kind_previously_sent_and_used_as_intended
+    | _ => false)
+theorem acl_s39_send_truth_table_row_count : acl_s39_send_truth_table.length = 32 := by simp [acl_s39_send_truth_table, booleanAssignments_length]
+theorem acl_s39_send_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s39_send_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s39_send_truth_table_true_count : booleanTrueCount acl_s39_send_truth_table = 5 := by decide
+theorem acl_s39_send_truth_table_false_count : booleanFalseCount acl_s39_send_truth_table = 27 := by decide
+
+def acl_s39_issuer_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sent_by_or_on_behalf_of_issuer] =>
+        acl_s39_issuer sent_by_or_on_behalf_of_issuer
+    | _ => false)
+theorem acl_s39_issuer_truth_table_row_count : acl_s39_issuer_truth_table.length = 2 := by simp [acl_s39_issuer_truth_table, booleanAssignments_length]
+theorem acl_s39_issuer_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s39_issuer_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s39_issuer_truth_table_true_count : booleanTrueCount acl_s39_issuer_truth_table = 1 := by decide
+theorem acl_s39_issuer_truth_table_false_count : booleanFalseCount acl_s39_issuer_truth_table = 1 := by decide
+
+def acl_s39_credit_to_debit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enables_credit_as_debit, holder_written_request] =>
+        acl_s39_credit_to_debit enables_credit_as_debit holder_written_request
+    | _ => false)
+theorem acl_s39_credit_to_debit_truth_table_row_count : acl_s39_credit_to_debit_truth_table.length = 4 := by simp [acl_s39_credit_to_debit_truth_table, booleanAssignments_length]
+theorem acl_s39_credit_to_debit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s39_credit_to_debit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s39_credit_to_debit_truth_table_true_count : booleanTrueCount acl_s39_credit_to_debit_truth_table = 1 := by decide
+theorem acl_s39_credit_to_debit_truth_table_false_count : booleanFalseCount acl_s39_credit_to_debit_truth_table = 3 := by decide
+
+def acl_s39_debit_to_credit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enables_debit_as_credit, holder_written_request] =>
+        acl_s39_debit_to_credit enables_debit_as_credit holder_written_request
+    | _ => false)
+theorem acl_s39_debit_to_credit_truth_table_row_count : acl_s39_debit_to_credit_truth_table.length = 4 := by simp [acl_s39_debit_to_credit_truth_table, booleanAssignments_length]
+theorem acl_s39_debit_to_credit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s39_debit_to_credit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s39_debit_to_credit_truth_table_true_count : booleanTrueCount acl_s39_debit_to_credit_truth_table = 1 := by decide
+theorem acl_s39_debit_to_credit_truth_table_false_count : booleanFalseCount acl_s39_debit_to_credit_truth_table = 3 := by decide
+
+def acl_s39_credit_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonly_known_credit_card, similar_intended_credit_use, business_customer_credit_card, usable_as_credit_card] =>
+        acl_s39_credit commonly_known_credit_card similar_intended_credit_use business_customer_credit_card usable_as_credit_card
+    | _ => false)
+theorem acl_s39_credit_truth_table_row_count : acl_s39_credit_truth_table.length = 16 := by simp [acl_s39_credit_truth_table, booleanAssignments_length]
+theorem acl_s39_credit_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s39_credit_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s39_credit_truth_table_true_count : booleanTrueCount acl_s39_credit_truth_table = 15 := by decide
+theorem acl_s39_credit_truth_table_false_count : booleanFalseCount acl_s39_credit_truth_table = 1 := by decide
+
+def acl_s39_debit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [intended_account_access_for_cash_or_goods_services, usable_as_debit_card] =>
+        acl_s39_debit intended_account_access_for_cash_or_goods_services usable_as_debit_card
+    | _ => false)
+theorem acl_s39_debit_truth_table_row_count : acl_s39_debit_truth_table.length = 4 := by simp [acl_s39_debit_truth_table, booleanAssignments_length]
+theorem acl_s39_debit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s39_debit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s39_debit_truth_table_true_count : booleanTrueCount acl_s39_debit_truth_table = 3 := by decide
+theorem acl_s39_debit_truth_table_false_count : booleanFalseCount acl_s39_debit_truth_table = 1 := by decide
+
+def acl_s40_goods_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [in_trade, asserts_payment_right, unsolicited_goods, reasonable_cause] =>
+        acl_s40_goods in_trade asserts_payment_right unsolicited_goods reasonable_cause
+    | _ => false)
+theorem acl_s40_goods_truth_table_row_count : acl_s40_goods_truth_table.length = 16 := by simp [acl_s40_goods_truth_table, booleanAssignments_length]
+theorem acl_s40_goods_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s40_goods_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s40_goods_truth_table_true_count : booleanTrueCount acl_s40_goods_truth_table = 1 := by decide
+theorem acl_s40_goods_truth_table_false_count : booleanFalseCount acl_s40_goods_truth_table = 15 := by decide
+
+def acl_s40_services_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [in_trade, asserts_payment_right, unsolicited_services, reasonable_cause] =>
+        acl_s40_services in_trade asserts_payment_right unsolicited_services reasonable_cause
+    | _ => false)
+theorem acl_s40_services_truth_table_row_count : acl_s40_services_truth_table.length = 16 := by simp [acl_s40_services_truth_table, booleanAssignments_length]
+theorem acl_s40_services_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s40_services_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s40_services_truth_table_true_count : booleanTrueCount acl_s40_services_truth_table = 1 := by decide
+theorem acl_s40_services_truth_table_false_count : booleanFalseCount acl_s40_services_truth_table = 15 := by decide
+
+def acl_s40_invoice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [in_trade, sends_invoice_or_document, states_charge_for_unsolicited_goods_or_services, compliant_warning, reasonable_cause] =>
+        acl_s40_invoice in_trade sends_invoice_or_document states_charge_for_unsolicited_goods_or_services compliant_warning reasonable_cause
+    | _ => false)
+theorem acl_s40_invoice_truth_table_row_count : acl_s40_invoice_truth_table.length = 32 := by simp [acl_s40_invoice_truth_table, booleanAssignments_length]
+theorem acl_s40_invoice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s40_invoice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s40_invoice_truth_table_true_count : booleanTrueCount acl_s40_invoice_truth_table = 1 := by decide
+theorem acl_s40_invoice_truth_table_false_count : booleanFalseCount acl_s40_invoice_truth_table = 31 := by decide
+
+def acl_s40_onus_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proceeding_against_person] =>
+        acl_s40_onus proceeding_against_person
+    | _ => false)
+theorem acl_s40_onus_truth_table_row_count : acl_s40_onus_truth_table.length = 2 := by simp [acl_s40_onus_truth_table, booleanAssignments_length]
+theorem acl_s40_onus_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s40_onus_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s40_onus_truth_table_true_count : booleanTrueCount acl_s40_onus_truth_table = 1 := by decide
+theorem acl_s40_onus_truth_table_false_count : booleanFalseCount acl_s40_onus_truth_table = 1 := by decide
+
+def acl_s41_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [in_trade, supplies_unsolicited_goods] =>
+        acl_s41_payment in_trade supplies_unsolicited_goods
+    | _ => false)
+theorem acl_s41_payment_truth_table_row_count : acl_s41_payment_truth_table.length = 4 := by simp [acl_s41_payment_truth_table, booleanAssignments_length]
+theorem acl_s41_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s41_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s41_payment_truth_table_true_count : booleanTrueCount acl_s41_payment_truth_table = 1 := by decide
+theorem acl_s41_payment_truth_table_false_count : booleanFalseCount acl_s41_payment_truth_table = 3 := by decide
+
+def acl_s41_damage_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [wilful_and_unlawful_act, during_recovery_period, loss_resulted_from_act] =>
+        acl_s41_damage_exception wilful_and_unlawful_act during_recovery_period loss_resulted_from_act
+    | _ => false)
+theorem acl_s41_damage_exception_truth_table_row_count : acl_s41_damage_exception_truth_table.length = 8 := by simp [acl_s41_damage_exception_truth_table, booleanAssignments_length]
+theorem acl_s41_damage_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s41_damage_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s41_damage_exception_truth_table_true_count : booleanTrueCount acl_s41_damage_exception_truth_table = 1 := by decide
+theorem acl_s41_damage_exception_truth_table_false_count : booleanFalseCount acl_s41_damage_exception_truth_table = 7 := by decide
+
+def acl_s41_vesting_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sent_in_trade, unsolicited_goods, recovery_period_ended] =>
+        acl_s41_vesting_scope sent_in_trade unsolicited_goods recovery_period_ended
+    | _ => false)
+theorem acl_s41_vesting_scope_truth_table_row_count : acl_s41_vesting_scope_truth_table.length = 8 := by simp [acl_s41_vesting_scope_truth_table, booleanAssignments_length]
+theorem acl_s41_vesting_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s41_vesting_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s41_vesting_scope_truth_table_true_count : booleanTrueCount acl_s41_vesting_scope_truth_table = 1 := by decide
+theorem acl_s41_vesting_scope_truth_table_false_count : booleanFalseCount acl_s41_vesting_scope_truth_table = 7 := by decide
+
+def acl_s41_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unreasonably_refused_possession_during_period, sender_or_owner_took_possession_during_period, knew_or_reasonably_expected_not_intended] =>
+        acl_s41_exception unreasonably_refused_possession_during_period sender_or_owner_took_possession_during_period knew_or_reasonably_expected_not_intended
+    | _ => false)
+theorem acl_s41_exception_truth_table_row_count : acl_s41_exception_truth_table.length = 8 := by simp [acl_s41_exception_truth_table, booleanAssignments_length]
+theorem acl_s41_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s41_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s41_exception_truth_table_true_count : booleanTrueCount acl_s41_exception_truth_table = 7 := by decide
+theorem acl_s41_exception_truth_table_false_count : booleanFalseCount acl_s41_exception_truth_table = 1 := by decide
+
+def acl_s41_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [written, recipient_name_and_address, collection_at_recipient_address, collection_address_stated, states_goods_unsolicited] =>
+        acl_s41_notice written recipient_name_and_address collection_at_recipient_address collection_address_stated states_goods_unsolicited
+    | _ => false)
+theorem acl_s41_notice_truth_table_row_count : acl_s41_notice_truth_table.length = 32 := by simp [acl_s41_notice_truth_table, booleanAssignments_length]
+theorem acl_s41_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s41_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s41_notice_truth_table_true_count : booleanTrueCount acl_s41_notice_truth_table = 3 := by decide
+theorem acl_s41_notice_truth_table_false_count : booleanFalseCount acl_s41_notice_truth_table = 29 := by decide
+
+def acl_s42_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [in_trade, unsolicited_services, supplies, purports_to_supply_but_does_not] =>
+        acl_s42_scope in_trade unsolicited_services supplies purports_to_supply_but_does_not
+    | _ => false)
+theorem acl_s42_scope_truth_table_row_count : acl_s42_scope_truth_table.length = 16 := by simp [acl_s42_scope_truth_table, booleanAssignments_length]
+theorem acl_s42_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s42_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s42_scope_truth_table_true_count : booleanTrueCount acl_s42_scope_truth_table = 3 := by decide
+theorem acl_s42_scope_truth_table_false_count : booleanFalseCount acl_s42_scope_truth_table = 13 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

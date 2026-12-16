@@ -1,0 +1,254 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/unsolicited_supply_batch.json",
+      "sha256": "6362b7d29b67c915cdfe01e2c22e500b41d1c26a9445bece8518fdb959c4b2ce",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "acl-36-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2358.55,
+                "prompt_tokens": 417,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 137170659
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-36-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2070.56,
+                "prompt_tokens": 345,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 128546588
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2198.93,
+                "prompt_tokens": 364,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 220,
+                "load_duration_ns": 125439227
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2145.25,
+                "prompt_tokens": 364,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 125431538
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-37-2",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3436.36,
+                "prompt_tokens": 416,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 346,
+                "load_duration_ns": 124954664
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2358.98,
+                "prompt_tokens": 433,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 232,
+                "load_duration_ns": 130622691
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3036.51,
+                "prompt_tokens": 435,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 308,
+                "load_duration_ns": 128919950
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-38-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3429.34,
+                "prompt_tokens": 468,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 339,
+                "load_duration_ns": 126958116
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3109.78,
+                "prompt_tokens": 485,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 318,
+                "load_duration_ns": 128347117
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1603.57,
+                "prompt_tokens": 485,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 130817181
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['related_body_corporate']"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-39-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2123.67,
+                "prompt_tokens": 468,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 130390927
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-40-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1970.41,
+                "prompt_tokens": 385,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 181,
+                "load_duration_ns": 134013497
+              },
+              "validation_error": "evidence must be one of the supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1768.84,
+                "prompt_tokens": 404,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 172,
+                "load_duration_ns": 127034205
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "acl-41-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2292.13,
+                "prompt_tokens": 362,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 134381436
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "aia-2g-2",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2584.6,
+                "prompt_tokens": 457,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 246,
+                "load_duration_ns": 136524016
+              },
+              "validation_error": "input does not affect the predicate: day_exists"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1846.93,
+                "prompt_tokens": 476,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 131202855
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1771.63,
+                "prompt_tokens": 477,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 168,
+                "load_duration_ns": 130568608
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 17,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 7241,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3907,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 40106.04,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

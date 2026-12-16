@@ -1,0 +1,92 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2G",
+  "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+  "provision_sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "2G": {
+      "start": 0,
+      "end": 1472,
+      "sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6"
+    },
+    "2G(1)": {
+      "start": 10,
+      "end": 576,
+      "sha256": "0f34ec439d0550ef0159ae8f48938909ce8a92dd02e116f330175965c4d31a5e"
+    },
+    "2G(2)": {
+      "start": 577,
+      "end": 1472,
+      "sha256": "769fd461fedc54790b1b159c9d5c1912cd4bf3c98428f4df5a17058281a4e686"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_s2g_single_corresponding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "var": "corresponding_day_exists"
+      },
+      "review_note": "A month ends immediately before the corresponding day in the next calendar month when it exists.",
+      "passage_ids": [
+        "2G(1)"
+      ]
+    },
+    {
+      "id": "aia_s2g_single_month_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "not": {
+          "var": "corresponding_day_exists"
+        }
+      },
+      "review_note": "If no corresponding day exists, the period ends at the end of the next calendar month.",
+      "passage_ids": [
+        "2G(1)"
+      ]
+    },
+    {
+      "id": "aia_s2g_multiple_corresponding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "var": "corresponding_day_exists"
+      },
+      "review_note": "A period of two or more months ends immediately before the corresponding day the specified number of months later when it exists.",
+      "passage_ids": [
+        "2G(2)"
+      ]
+    },
+    {
+      "id": "aia_s2g_multiple_month_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "not": {
+          "var": "corresponding_day_exists"
+        }
+      },
+      "review_note": "If no corresponding day exists, the period ends at the end of the calendar month the specified number of months later.",
+      "passage_ids": [
+        "2G(2)"
+      ]
+    }
+  ]
+}

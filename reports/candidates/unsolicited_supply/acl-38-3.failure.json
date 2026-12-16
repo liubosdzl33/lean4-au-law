@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+  "focus": "3",
+  "focus_sha256": "c5748d15eaa481c7ae867f6474333d75c97cc5c04e59132b43f4db67b75bd88e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3429.34,
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 339,
+        "load_duration_ns": 126958116
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3109.78,
+        "prompt_tokens": 485,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 318,
+        "load_duration_ns": 128347117
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1603.57,
+        "prompt_tokens": 485,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 130817181
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['related_body_corporate']"
+    }
+  ]
+}

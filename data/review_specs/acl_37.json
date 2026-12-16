@@ -1,0 +1,118 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "37",
+  "provision_key": "v3:44762a0094fa719feb282bc64ad07a3a5b691da319fefb96fce32b9a89bc5ec6",
+  "provision_sha256": "68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "37": {
+      "start": 0,
+      "end": 1147,
+      "sha256": "68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97"
+    },
+    "37(1)": {
+      "start": 64,
+      "end": 506,
+      "sha256": "17c9e6c844c18c73c6f030f7cb8f66e3268947bda6bba66d6f590d0781f88e6b"
+    },
+    "37(2)": {
+      "start": 507,
+      "end": 1147,
+      "sha256": "a6e0e4222d3b45286e243fa29048aaff18b52dec381c68836d82b06878183985"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s37_home_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "makes_representation",
+        "false_or_misleading_materially",
+        "concerns_profit_risk_other_material_aspect",
+        "represented_home_business_wholly_or_considerably"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "makes_representation"
+          },
+          {
+            "var": "false_or_misleading_materially"
+          },
+          {
+            "var": "concerns_profit_risk_other_material_aspect"
+          },
+          {
+            "var": "represented_home_business_wholly_or_considerably"
+          }
+        ]
+      },
+      "review_note": "A materially false or misleading business representation in trade is prohibited where the activity is represented as capable of being carried on at or from a residence to the stated extent.",
+      "passage_ids": [
+        "37(1)"
+      ]
+    },
+    {
+      "id": "acl_s37_invited_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "in_trade",
+        "makes_representation",
+        "false_or_misleading_materially",
+        "concerns_profit_risk_other_material_aspect",
+        "invites_participation_or_application",
+        "requires_work",
+        "requires_investment",
+        "associated_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "makes_representation"
+          },
+          {
+            "var": "false_or_misleading_materially"
+          },
+          {
+            "var": "concerns_profit_risk_other_material_aspect"
+          },
+          {
+            "var": "invites_participation_or_application"
+          },
+          {
+            "or": [
+              {
+                "var": "requires_work"
+              },
+              {
+                "and": [
+                  {
+                    "var": "requires_investment"
+                  },
+                  {
+                    "var": "associated_work"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A materially false or misleading representation about an invited business requires work, or investment and associated work, by other persons.",
+      "passage_ids": [
+        "37(2)"
+      ]
+    }
+  ]
+}

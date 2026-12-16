@@ -1,0 +1,158 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "40",
+  "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+  "provision_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "40": {
+      "start": 0,
+      "end": 1350,
+      "sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a"
+    },
+    "40(1)": {
+      "start": 67,
+      "end": 348,
+      "sha256": "b42423829f2a43a7b5d7ac3d3bee85a435c44acac9bd867015ea748809383749"
+    },
+    "40(2)": {
+      "start": 349,
+      "end": 633,
+      "sha256": "f399ed2e3e9829f2b28e150bfc90578e2a297785252dfa4115a4704ed1899018"
+    },
+    "40(3)": {
+      "start": 634,
+      "end": 1131,
+      "sha256": "b89b8137b398b04d0b9e83dba1c6412831eab16348b7fca4a06f0bca95c72848"
+    },
+    "40(4)": {
+      "start": 1132,
+      "end": 1350,
+      "sha256": "f5e46ba7fc58f6103c35420ab88e1628efd85ff3f6411252b14f4bf551ab3b66"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s40_goods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "asserts_payment_right",
+        "unsolicited_goods",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "asserts_payment_right"
+          },
+          {
+            "var": "unsolicited_goods"
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "review_note": "Asserting a payment right for unsolicited goods in trade requires reasonable cause.",
+      "passage_ids": [
+        "40(1)"
+      ]
+    },
+    {
+      "id": "acl_s40_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "in_trade",
+        "asserts_payment_right",
+        "unsolicited_services",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "asserts_payment_right"
+          },
+          {
+            "var": "unsolicited_services"
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "review_note": "Asserting a payment right for unsolicited services in trade requires reasonable cause.",
+      "passage_ids": [
+        "40(2)"
+      ]
+    },
+    {
+      "id": "acl_s40_invoice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "in_trade",
+        "sends_invoice_or_document",
+        "states_charge_for_unsolicited_goods_or_services",
+        "compliant_warning",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "sends_invoice_or_document"
+          },
+          {
+            "var": "states_charge_for_unsolicited_goods_or_services"
+          },
+          {
+            "not": {
+              "var": "compliant_warning"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "review_note": "Sending a charge document without a compliant warning is prohibited absent reasonable cause.",
+      "passage_ids": [
+        "40(3)"
+      ]
+    },
+    {
+      "id": "acl_s40_onus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "proceeding_against_person"
+      ],
+      "formula": {
+        "var": "proceeding_against_person"
+      },
+      "review_note": "In a proceeding against the person for a contravention of section 40, that person bears the onus of proving reasonable cause.",
+      "passage_ids": [
+        "40(4)"
+      ]
+    }
+  ]
+}

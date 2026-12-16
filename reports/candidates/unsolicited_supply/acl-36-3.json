@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:58:54.964866+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "36",
+  "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment",
+  "extractor_version": 5,
+  "provision_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+  "focus": "3",
+  "focus_span": {
+    "start": 690,
+    "end": 1318,
+    "sha256": "594f84b7215ab7f97f61aa8d6e5c3b1629c3c929084e1a1550dba514789ed3c6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the supply duty apply after acceptance?",
+  "usage": {
+    "elapsed_ms": 2358.55,
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 225,
+    "load_duration_ns": 137170659
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2358.55,
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 137170659
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "supply_duty_applies_after_acceptance",
+    "meaning": "true means the supply duty applies after acceptance when the person has reasonable grounds to believe they cannot supply the goods or services within the specified period or a reasonable time, and the person is aware or ought reasonably to be aware of those grounds.",
+    "inputs": [
+      "reasonable_grounds_to_believe_cannot_supply",
+      "aware_or_ought_to_be_aware_of_grounds"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_grounds_to_believe_cannot_supply",
+          "value": true
+        },
+        {
+          "input": "aware_or_ought_to_be_aware_of_grounds",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the specific period or reasonable time is not modeled",
+      "the definition of 'reasonable grounds' is not modeled",
+      "the definition of 'aware or ought reasonably to be aware' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasonable_grounds_to_believe_cannot_supply"
+      },
+      {
+        "var": "aware_or_ought_to_be_aware_of_grounds"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1163,
+    "end": 1236,
+    "sha256": "68dabf49de4b8024d2c1dd4fd84f40770ac38ba68a9ae709244762d4d140f5bb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

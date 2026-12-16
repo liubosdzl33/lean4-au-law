@@ -1,0 +1,248 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "36",
+  "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+  "provision_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "36": {
+      "start": 0,
+      "end": 2589,
+      "sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05"
+    },
+    "36(1)": {
+      "start": 29,
+      "end": 305,
+      "sha256": "66ec598d7a12242f16183bd3d7c06cd6a65226efc3cc62319b422722bcc9148a"
+    },
+    "36(2)": {
+      "start": 306,
+      "end": 689,
+      "sha256": "29d240cd6296705df7a22723fadbcb58a93c9469bab2ae76250248ea7c769ba9"
+    },
+    "36(3)": {
+      "start": 690,
+      "end": 1317,
+      "sha256": "e45926344af72d95fa3030063e4dd5e3e04b6019d24e81fd552d9c10b8e4aaee"
+    },
+    "36(4)": {
+      "start": 1318,
+      "end": 1753,
+      "sha256": "a2e1b81c204d1b93df45637ee0a58cfcf0fdf03662a6cc626ee55029b71f31b5"
+    },
+    "36(5)": {
+      "start": 1754,
+      "end": 2099,
+      "sha256": "d75ad6a1c6b0690215d230367ca2b567316eb8feee9154db8decfb6ee032a63a"
+    },
+    "36(6)": {
+      "start": 2100,
+      "end": 2360,
+      "sha256": "b26696dda41f4c8ca802d38a50a0ed148d6a6caed01323a1770fb6c180e0af02"
+    },
+    "36(7)": {
+      "start": 2361,
+      "end": 2589,
+      "sha256": "dc30c648e5b516dc4f7f470b540345861197ec0f1ef4c8fbc00452dbf1cc20fc"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s36_no_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "intends_not_supply_at_acceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "intends_not_supply_at_acceptance"
+          }
+        ]
+      },
+      "review_note": "Acceptance in trade with intent at acceptance not to supply is prohibited.",
+      "passage_ids": [
+        "36(1)"
+      ]
+    },
+    {
+      "id": "acl_s36_different_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "intends_materially_different_at_acceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "intends_materially_different_at_acceptance"
+          }
+        ]
+      },
+      "review_note": "Acceptance in trade with intent at acceptance to supply materially different goods or services is prohibited.",
+      "passage_ids": [
+        "36(2)"
+      ]
+    },
+    {
+      "id": "acl_s36_grounds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "reasonable_grounds_inability_within_applicable_time",
+        "aware",
+        "ought_reasonably_aware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "reasonable_grounds_inability_within_applicable_time"
+          },
+          {
+            "or": [
+              {
+                "var": "aware"
+              },
+              {
+                "var": "ought_reasonably_aware"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Reasonable grounds of inability to supply within the specified time, or reasonable time if none, must exist at acceptance and be known or reasonably knowable.",
+      "passage_ids": [
+        "36(3)"
+      ]
+    },
+    {
+      "id": "acl_s36_nonperformance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "all_supplied_within_applicable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "not": {
+              "var": "all_supplied_within_applicable_time"
+            }
+          }
+        ]
+      },
+      "review_note": "A person accepting payment or consideration in trade must supply all within the specified or reasonable time.",
+      "passage_ids": [
+        "36(4)"
+      ]
+    },
+    {
+      "id": "acl_s36_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "failure_due_to_other_or_beyond_control",
+        "reasonable_precautions",
+        "due_diligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failure_due_to_other_or_beyond_control"
+          },
+          {
+            "var": "reasonable_precautions"
+          },
+          {
+            "var": "due_diligence"
+          }
+        ]
+      },
+      "review_note": "The supply duty exception requires an external cause, reasonable precautions and due diligence.",
+      "passage_ids": [
+        "36(5)"
+      ]
+    },
+    {
+      "id": "acl_s36_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "different_goods_services_offered",
+        "customer_agrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_goods_services_offered"
+          },
+          {
+            "var": "customer_agrees"
+          }
+        ]
+      },
+      "review_note": "An agreed different replacement excludes subsection (4).",
+      "passage_ids": [
+        "36(6)"
+      ]
+    },
+    {
+      "id": "acl_s36_part_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "whole_payment",
+        "part_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "whole_payment"
+          },
+          {
+            "var": "part_payment"
+          }
+        ]
+      },
+      "review_note": "Subsections (1) to (4) apply to whole or part payment or other consideration.",
+      "passage_ids": [
+        "36(7)"
+      ]
+    }
+  ]
+}

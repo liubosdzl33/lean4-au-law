@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:59:26.526976+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "39",
+  "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc.",
+  "extractor_version": 5,
+  "provision_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 863,
+    "sha256": "6d5207e72eeac63d44ca4924512370f24a5a1ec21f13417a4436514f0104f1ed"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a credit or debit card be sent?",
+  "usage": {
+    "elapsed_ms": 2123.67,
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 130390927
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2123.67,
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 130390927
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_send_card",
+    "meaning": "true means the sending of a credit or debit card is permitted under the conditions stated in subsection 1 of section 39",
+    "inputs": [
+      "written_request",
+      "renewal_or_replacement",
+      "same_kind_previous_card",
+      "used_for_intended_purpose"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "written_request",
+          "value": true
+        },
+        {
+          "input": "renewal_or_replacement",
+          "value": true
+        },
+        {
+          "input": "same_kind_previous_card",
+          "value": true
+        },
+        {
+          "input": "used_for_intended_purpose",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal consequences of contravention are not modeled",
+      "the definition of 'card or article that may be used as a credit card and a debit card' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "written_request"
+      },
+      {
+        "var": "renewal_or_replacement"
+      },
+      {
+        "var": "same_kind_previous_card"
+      },
+      {
+        "var": "used_for_intended_purpose"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 175,
+    "sha256": "c6934b46c76c77218793a899224224ce393d73e57a4376c35e169858ad29db96"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

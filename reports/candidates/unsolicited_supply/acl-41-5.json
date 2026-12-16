@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:59:35.801927+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "41",
+  "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods",
+  "extractor_version": 5,
+  "provision_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+  "focus": "5",
+  "focus_span": {
+    "start": 1832,
+    "end": 2174,
+    "sha256": "a53ee2a8e108c39a79823330400bbb865017c83e85502943479e0927efbc59fe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a recovery notice valid?",
+  "usage": {
+    "elapsed_ms": 2292.13,
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 134381436
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2292.13,
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 134381436
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "recovery_notice_valid",
+    "meaning": "true means the notice meets all the conditions in subsection (5) of section 41",
+    "inputs": [
+      "notice_in_writing",
+      "name_and_address_stated",
+      "possession_address_stated",
+      "unsolicited_statement_present"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_in_writing",
+          "value": true
+        },
+        {
+          "input": "name_and_address_stated",
+          "value": true
+        },
+        {
+          "input": "possession_address_stated",
+          "value": true
+        },
+        {
+          "input": "unsolicited_statement_present",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal consequences of the notice being valid",
+      "does not model the requirement that the notice must be given within a specific time frame",
+      "does not model the requirement that the goods must be unsolicited as defined in the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_in_writing"
+      },
+      {
+        "var": "name_and_address_stated"
+      },
+      {
+        "var": "possession_address_stated"
+      },
+      {
+        "var": "unsolicited_statement_present"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1832,
+    "end": 1869,
+    "sha256": "6ae066222fa13d756de996e033e24d672edfef3fc2c20e177934fa721a88d393"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

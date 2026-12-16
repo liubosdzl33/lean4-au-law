@@ -1,0 +1,338 @@
+{
+  "method": "Selected source-bound cases with explicit input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/unsolicited_supply/acl-36-3.json",
+      "candidate_sha256": "745083f684fd3fa448b0aa68b190809a206821332d6d0eedda9978822d1e664f",
+      "reviewed_rule": "acl_s36_grounds",
+      "reviewed_formula_sha256": "541cd1e4a2755479ba0ca273d49d1ea4bd740d17a1f4e772fc370520e8b0fd54",
+      "findings": "Matches with trade and acceptance assumed, and grounds assessed for the applicable time.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_cannot_supply": false,
+            "aware_or_ought_to_be_aware_of_grounds": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "accepts_payment_or_consideration": true,
+            "reasonable_grounds_inability_within_applicable_time": false,
+            "aware": true,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_cannot_supply": true,
+            "aware_or_ought_to_be_aware_of_grounds": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "accepts_payment_or_consideration": true,
+            "reasonable_grounds_inability_within_applicable_time": true,
+            "aware": false,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_cannot_supply": true,
+            "aware_or_ought_to_be_aware_of_grounds": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "accepts_payment_or_consideration": true,
+            "reasonable_grounds_inability_within_applicable_time": true,
+            "aware": true,
+            "ought_reasonably_aware": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_cannot_supply": true,
+            "aware_or_ought_to_be_aware_of_grounds": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "accepts_payment_or_consideration": true,
+            "reasonable_grounds_inability_within_applicable_time": true,
+            "aware": false,
+            "ought_reasonably_aware": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unsolicited_supply/acl-36-5.json",
+      "candidate_sha256": "b1da2490b52c2282ea96cef28b66d6f033a7d478ac64bdeaba6236ba9ef31ff0",
+      "reviewed_rule": "acl_s36_external_exception",
+      "reviewed_formula_sha256": "36da007f5402f5e56a56e6fa6e2f0aeaff74fb65d5cc530e3efab48a3efae079",
+      "findings": "Matches when the combined precautions and diligence input means both are satisfied.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "failure_due_to_other_person_or_external_cause": true,
+            "reasonable_precautions_and_diligence": true
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": true,
+            "reasonable_precautions": true,
+            "due_diligence": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "failure_due_to_other_person_or_external_cause": true,
+            "reasonable_precautions_and_diligence": false
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": true,
+            "reasonable_precautions": true,
+            "due_diligence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "failure_due_to_other_person_or_external_cause": false,
+            "reasonable_precautions_and_diligence": true
+          },
+          "reviewed_inputs": {
+            "failure_due_to_other_or_beyond_control": false,
+            "reasonable_precautions": true,
+            "due_diligence": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unsolicited_supply/acl-39-1.json",
+      "candidate_sha256": "c88fe1e77cd22690f8b0e2ef4719b67f61c71a106d6815907dfd2a1e9369f07f",
+      "reviewed_rule": "acl_s39_send",
+      "reviewed_formula_sha256": "6bbc61a22e65fbbf69097d79c4b93678b8ae5e4398ba243098cbe3ad7fcd51df",
+      "findings": "The draft conjoins alternatives and omits the prior written-request route. Results compared to prohibition, with issuer assumed.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "written_request": true,
+            "renewal_or_replacement": false,
+            "same_kind_previous_card": false,
+            "used_for_intended_purpose": false
+          },
+          "reviewed_inputs": {
+            "sends_covered_card": true,
+            "qualifying_written_request": true,
+            "renewal_replacement_substitution": false,
+            "same_kind_prior_written_request_with_liability": false,
+            "same_kind_previously_sent_and_used_as_intended": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_request": false,
+            "renewal_or_replacement": true,
+            "same_kind_previous_card": true,
+            "used_for_intended_purpose": true
+          },
+          "reviewed_inputs": {
+            "sends_covered_card": true,
+            "qualifying_written_request": false,
+            "renewal_replacement_substitution": true,
+            "same_kind_prior_written_request_with_liability": false,
+            "same_kind_previously_sent_and_used_as_intended": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_request": false,
+            "renewal_or_replacement": false,
+            "same_kind_previous_card": false,
+            "used_for_intended_purpose": false
+          },
+          "reviewed_inputs": {
+            "sends_covered_card": true,
+            "qualifying_written_request": false,
+            "renewal_replacement_substitution": false,
+            "same_kind_prior_written_request_with_liability": false,
+            "same_kind_previously_sent_and_used_as_intended": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "written_request": true,
+            "renewal_or_replacement": true,
+            "same_kind_previous_card": true,
+            "used_for_intended_purpose": true
+          },
+          "reviewed_inputs": {
+            "sends_covered_card": true,
+            "qualifying_written_request": true,
+            "renewal_replacement_substitution": true,
+            "same_kind_prior_written_request_with_liability": false,
+            "same_kind_previously_sent_and_used_as_intended": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unsolicited_supply/acl-40-3.json",
+      "candidate_sha256": "a093e6b020fb97d2c22c3156587291d52e30c41889bb6bb1dd69d28b560e4646",
+      "reviewed_rule": "acl_s40_invoice",
+      "reviewed_formula_sha256": "5673e937c4cc692fe036244c11994c8ffd8ab27c7016fa4e733b6ff3b12aa30b",
+      "findings": "Matches for a sent invoice in trade when the warning input means a compliant warning.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "states_amount": true,
+            "no_warning_statement": true,
+            "no_reasonable_cause": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sends_invoice_or_document": true,
+            "states_charge_for_unsolicited_goods_or_services": true,
+            "compliant_warning": false,
+            "reasonable_cause": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "states_amount": true,
+            "no_warning_statement": false,
+            "no_reasonable_cause": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sends_invoice_or_document": true,
+            "states_charge_for_unsolicited_goods_or_services": true,
+            "compliant_warning": true,
+            "reasonable_cause": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "states_amount": true,
+            "no_warning_statement": true,
+            "no_reasonable_cause": false
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sends_invoice_or_document": true,
+            "states_charge_for_unsolicited_goods_or_services": true,
+            "compliant_warning": false,
+            "reasonable_cause": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "states_amount": false,
+            "no_warning_statement": true,
+            "no_reasonable_cause": true
+          },
+          "reviewed_inputs": {
+            "in_trade": true,
+            "sends_invoice_or_document": true,
+            "states_charge_for_unsolicited_goods_or_services": false,
+            "compliant_warning": false,
+            "reasonable_cause": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unsolicited_supply/acl-41-5.json",
+      "candidate_sha256": "81735613b480b2502256f60ec69701288ceb8af24c8603da4d883ad276868b9b",
+      "reviewed_rule": "acl_s41_notice",
+      "reviewed_formula_sha256": "41c0ef9c49e407ba38afca292078cbd30645221e256104cf6db79861e2f5aa58",
+      "findings": "The draft requires a stated collection address even when collection is at the recipient's address.",
+      "assumptions": "Input interpretations are encoded in the adapter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_in_writing": true,
+            "name_and_address_stated": true,
+            "possession_address_stated": false,
+            "unsolicited_statement_present": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "recipient_name_and_address": true,
+            "collection_at_recipient_address": true,
+            "collection_address_stated": false,
+            "states_goods_unsolicited": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_in_writing": true,
+            "name_and_address_stated": true,
+            "possession_address_stated": true,
+            "unsolicited_statement_present": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "recipient_name_and_address": true,
+            "collection_at_recipient_address": false,
+            "collection_address_stated": true,
+            "states_goods_unsolicited": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_in_writing": true,
+            "name_and_address_stated": true,
+            "possession_address_stated": false,
+            "unsolicited_statement_present": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "recipient_name_and_address": true,
+            "collection_at_recipient_address": false,
+            "collection_address_stated": false,
+            "states_goods_unsolicited": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ],
+  "unmapped": []
+}

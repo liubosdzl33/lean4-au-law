@@ -44,6 +44,8 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Payment acceptance and unsolicited supply are documented in
+[`docs/UNSOLICITED_SUPPLY.md`](docs/UNSOLICITED_SUPPLY.md).
 Australian Consumer Law guarantees are documented in
 [`docs/CONSUMER_GUARANTEES.md`](docs/CONSUMER_GUARANTEES.md).
 False representations and related unfair practices are documented in

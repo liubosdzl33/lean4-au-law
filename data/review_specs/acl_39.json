@@ -1,0 +1,216 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "39",
+  "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+  "provision_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "39": {
+      "start": 0,
+      "end": 2292,
+      "sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c"
+    },
+    "39(1)": {
+      "start": 26,
+      "end": 862,
+      "sha256": "af3a13e7f533762cb82cf2ea59d475a2d214240d83dfe9e67e8d06e1d4769086"
+    },
+    "39(2)": {
+      "start": 863,
+      "end": 976,
+      "sha256": "38d267bcbc3193c2344e5660c891dea0a6e90119ee4b5c3dba4eb40cc72af635"
+    },
+    "39(3)": {
+      "start": 977,
+      "end": 1240,
+      "sha256": "66184c021540bd45ad16804ad6d2372175205acb357676b3574714735624e215"
+    },
+    "39(4)": {
+      "start": 1241,
+      "end": 1504,
+      "sha256": "85edf0e3a3734e16ba014817d2288a392f0234deb965c1234b080c61cab87340"
+    },
+    "39(5)": {
+      "start": 1505,
+      "end": 2005,
+      "sha256": "89448c08dcd2ddce81b1d033c3aeb6b31d7dc9796b68c3e58a04fd848c4277ea"
+    },
+    "39(6)": {
+      "start": 2006,
+      "end": 2292,
+      "sha256": "8e6fdd8e549f6d5d303ba1db64560dbcb94c6f705448ea10a65e7f5595b75610"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s39_send",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sends_covered_card",
+        "qualifying_written_request",
+        "renewal_replacement_substitution",
+        "same_kind_prior_written_request_with_liability",
+        "same_kind_previously_sent_and_used_as_intended"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sends_covered_card"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "qualifying_written_request"
+                },
+                {
+                  "and": [
+                    {
+                      "var": "renewal_replacement_substitution"
+                    },
+                    {
+                      "or": [
+                        {
+                          "var": "same_kind_prior_written_request_with_liability"
+                        },
+                        {
+                          "var": "same_kind_previously_sent_and_used_as_intended"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Sending a covered card is prohibited except on qualifying written request or specified renewal, replacement or substitution.",
+      "passage_ids": [
+        "39(1)"
+      ]
+    },
+    {
+      "id": "acl_s39_issuer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sent_by_or_on_behalf_of_issuer"
+      ],
+      "formula": {
+        "var": "sent_by_or_on_behalf_of_issuer"
+      },
+      "review_note": "Subsection (1) applies only to cards sent by or on behalf of the issuer.",
+      "passage_ids": [
+        "39(2)"
+      ]
+    },
+    {
+      "id": "acl_s39_credit_to_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "enables_credit_as_debit",
+        "holder_written_request"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enables_credit_as_debit"
+          },
+          {
+            "not": {
+              "var": "holder_written_request"
+            }
+          }
+        ]
+      },
+      "review_note": "Enabling a credit card as a debit card requires the holder’s written request.",
+      "passage_ids": [
+        "39(3)"
+      ]
+    },
+    {
+      "id": "acl_s39_debit_to_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "enables_debit_as_credit",
+        "holder_written_request"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enables_debit_as_credit"
+          },
+          {
+            "not": {
+              "var": "holder_written_request"
+            }
+          }
+        ]
+      },
+      "review_note": "Enabling a debit card as a credit card requires the holder’s written request.",
+      "passage_ids": [
+        "39(4)"
+      ]
+    },
+    {
+      "id": "acl_s39_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "commonly_known_credit_card",
+        "similar_intended_credit_use",
+        "business_customer_credit_card",
+        "usable_as_credit_card"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonly_known_credit_card"
+          },
+          {
+            "var": "similar_intended_credit_use"
+          },
+          {
+            "var": "business_customer_credit_card"
+          },
+          {
+            "var": "usable_as_credit_card"
+          }
+        ]
+      },
+      "review_note": "Credit card includes the listed articles and articles usable as such.",
+      "passage_ids": [
+        "39(5)"
+      ]
+    },
+    {
+      "id": "acl_s39_debit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "intended_account_access_for_cash_or_goods_services",
+        "usable_as_debit_card"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "intended_account_access_for_cash_or_goods_services"
+          },
+          {
+            "var": "usable_as_debit_card"
+          }
+        ]
+      },
+      "review_note": "Debit card includes articles intended or usable for the specified account access.",
+      "passage_ids": [
+        "39(6)"
+      ]
+    }
+  ]
+}

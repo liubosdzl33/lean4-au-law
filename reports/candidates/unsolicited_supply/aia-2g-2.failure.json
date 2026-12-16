@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "acts-interpretation-act-1901",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+  "focus": "2",
+  "focus_sha256": "769fd461fedc54790b1b159c9d5c1912cd4bf3c98428f4df5a17058281a4e686",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2584.6,
+        "prompt_tokens": 457,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 246,
+        "load_duration_ns": 136524016
+      },
+      "validation_error": "input does not affect the predicate: day_exists"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1846.93,
+        "prompt_tokens": 476,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 131202855
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1771.63,
+        "prompt_tokens": 477,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 130568608
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    }
+  ]
+}

@@ -1,27 +1,27 @@
 {
-  "created_at_utc": "2026-12-16T09:46:55.146879+00:00",
-  "manifest_sha256": "ac8a754798684b572a53feaf7b881f949a375473b5bf9504c9a4395778cfa829",
-  "ledger_sha256": "e5dca34d78ca7e6814592c15908004b1d51936a3da2a9350299eea93f3fe27ff",
+  "created_at_utc": "2026-12-16T10:00:22.087656+00:00",
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "ca292deeb0f82679817cd750507d77984f21e8b3b284077ae48bc73893c4f1c1",
   "extractor_version": 5,
   "source_count": 16,
   "summary": {
-    "extracted_headings": 21607,
-    "headings_with_matching_rules": 474,
-    "headings_without_matching_rules": 21133,
-    "reviewed_rules": 1839,
-    "matched_rules": 1839,
+    "extracted_headings": 21601,
+    "headings_with_matching_rules": 482,
+    "headings_without_matching_rules": 21119,
+    "reviewed_rules": 1872,
+    "matched_rules": 1872,
     "unmatched_rules": 0
   },
   "sources": [
     {
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
-      "sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
-      "extracted_headings": 89,
-      "headings_with_matching_rules": 0,
-      "headings_without_matching_rules": 89,
-      "reviewed_rules": 0,
-      "matched_rules": 0,
+      "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "extracted_headings": 83,
+      "headings_with_matching_rules": 1,
+      "headings_without_matching_rules": 82,
+      "reviewed_rules": 4,
+      "matched_rules": 4,
       "unmatched_rule_ids": []
     },
     {
@@ -29,10 +29,10 @@
       "version_id": "C2026C00486",
       "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
       "extracted_headings": 1913,
-      "headings_with_matching_rules": 30,
-      "headings_without_matching_rules": 1883,
-      "reviewed_rules": 136,
-      "matched_rules": 136,
+      "headings_with_matching_rules": 37,
+      "headings_without_matching_rules": 1876,
+      "reviewed_rules": 165,
+      "matched_rules": 165,
       "unmatched_rule_ids": []
     },
     {

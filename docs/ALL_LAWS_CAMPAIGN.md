@@ -1,5 +1,15 @@
 # Australia-wide legislation campaign
 
+## Payment acceptance and unsolicited supply increment — 16 December 2026
+
+ACL sections 36–42 and Acts Interpretation Act section 2G add 33 records.
+The ledger contains 1,872 records across 481 title-section pairs. The
+generator checks 1,734 Boolean tables over 110,220 assignments, including
+77,452 Lean rows. Passage checks verified 854 links across 930 passages.
+Five local drafts were compared in 18 cases. See
+[the increment](UNSOLICITED_SUPPLY.md).
+
+
 This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
@@ -44,8 +54,8 @@ See [consumer guarantees](CONSUMER_GUARANTEES.md).
 
 ## Source segment planning — 16 December 2026
 
-The [segment workflow](SOURCE_SEGMENTS.md) partitions 21,607 extracted
-provisions from 16 pinned sources into 22,143 bounded segments. A local
+The [segment workflow](SOURCE_SEGMENTS.md) partitions 21,601 extracted
+provisions from 16 pinned sources into 22,138 bounded segments. A local
 section 25-25 sample has four unreviewed, Lean-compiling drafts. Segment
 coverage does not establish semantic coverage or complete source parsing.
 

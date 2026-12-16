@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:59:02.963503+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "36",
+  "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment",
+  "extractor_version": 5,
+  "provision_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+  "focus": "5",
+  "focus_span": {
+    "start": 1754,
+    "end": 2100,
+    "sha256": "220858a4e9e290c1296459e6ad872a79e9afe27085f2d059f2ca8e927606aa00"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the external cause exception apply?",
+  "usage": {
+    "elapsed_ms": 2145.25,
+    "prompt_tokens": 364,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 125431538
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2070.56,
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 128546588
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2198.93,
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 220,
+        "load_duration_ns": 125439227
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2145.25,
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 125431538
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "external_cause_exception_applies",
+    "meaning": "true means the failure to supply goods or services was due to the act or omission of another person, or to some other cause beyond the person’s control, and the person took reasonable precautions and exercised due diligence to avoid the failure",
+    "inputs": [
+      "failure_due_to_other_person_or_external_cause",
+      "reasonable_precautions_and_diligence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "failure_due_to_other_person_or_external_cause",
+          "value": true
+        },
+        {
+          "input": "reasonable_precautions_and_diligence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'reasonable time'",
+      "does not model the definition of 'reasonable precautions and due diligence'",
+      "does not model the context of 'act or omission of another person'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "failure_due_to_other_person_or_external_cause"
+      },
+      {
+        "var": "reasonable_precautions_and_diligence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1792,
+    "end": 2006,
+    "sha256": "98b28cc4e7062304193321dffaa21bbe203e80d99581cf41a291cb6a3ba6bfc0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

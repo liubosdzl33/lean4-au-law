@@ -1,0 +1,186 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "41",
+  "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+  "provision_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "41": {
+      "start": 0,
+      "end": 2174,
+      "sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a"
+    },
+    "41(1)": {
+      "start": 53,
+      "end": 409,
+      "sha256": "2cda95458ec50061bfdf4f74fe208eecd0e3a851f41220ef84def37daf16a049"
+    },
+    "41(2)": {
+      "start": 410,
+      "end": 862,
+      "sha256": "8e0ac6487af5e766ca9b005a3f35e7c2200ac4fe0b099a3e6e13e801082ad2b5"
+    },
+    "41(3)": {
+      "start": 863,
+      "end": 1416,
+      "sha256": "eaf26a5c7c022d781e2074df73656cd5eaa4559b2920826049c1ccff312fec48"
+    },
+    "41(4)": {
+      "start": 1417,
+      "end": 1831,
+      "sha256": "bc0f767dcdc8da2a4d7530be19acaa78a29a66ac7a086b7114d379314ab175b1"
+    },
+    "41(5)": {
+      "start": 1832,
+      "end": 2174,
+      "sha256": "a53ee2a8e108c39a79823330400bbb865017c83e85502943479e0927efbc59fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s41_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "in_trade",
+        "supplies_unsolicited_goods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "supplies_unsolicited_goods"
+          }
+        ]
+      },
+      "review_note": "The recipient of unsolicited goods supplied in trade is not liable to pay.",
+      "passage_ids": [
+        "41(1)"
+      ]
+    },
+    {
+      "id": "acl_s41_damage_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "wilful_and_unlawful_act",
+        "during_recovery_period",
+        "loss_resulted_from_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wilful_and_unlawful_act"
+          },
+          {
+            "var": "during_recovery_period"
+          },
+          {
+            "var": "loss_resulted_from_act"
+          }
+        ]
+      },
+      "review_note": "The loss or damage exception requires a resulting wilful and unlawful act during the recovery period.",
+      "passage_ids": [
+        "41(1)"
+      ]
+    },
+    {
+      "id": "acl_s41_vesting_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sent_in_trade",
+        "unsolicited_goods",
+        "recovery_period_ended"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sent_in_trade"
+          },
+          {
+            "var": "unsolicited_goods"
+          },
+          {
+            "var": "recovery_period_ended"
+          }
+        ]
+      },
+      "review_note": "At the end of the recovery period the goods vest free of liens and recovery action is barred, subject to subsection (3).",
+      "passage_ids": [
+        "41(2)"
+      ]
+    },
+    {
+      "id": "acl_s41_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "unreasonably_refused_possession_during_period",
+        "sender_or_owner_took_possession_during_period",
+        "knew_or_reasonably_expected_not_intended"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonably_refused_possession_during_period"
+          },
+          {
+            "var": "sender_or_owner_took_possession_during_period"
+          },
+          {
+            "var": "knew_or_reasonably_expected_not_intended"
+          }
+        ]
+      },
+      "review_note": "Any listed circumstance prevents subsection (2) applying.",
+      "passage_ids": [
+        "41(3)"
+      ]
+    },
+    {
+      "id": "acl_s41_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "written",
+        "recipient_name_and_address",
+        "collection_at_recipient_address",
+        "collection_address_stated",
+        "states_goods_unsolicited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "recipient_name_and_address"
+          },
+          {
+            "or": [
+              {
+                "var": "collection_at_recipient_address"
+              },
+              {
+                "var": "collection_address_stated"
+              }
+            ]
+          },
+          {
+            "var": "states_goods_unsolicited"
+          }
+        ]
+      },
+      "review_note": "A valid notice is written and states the recipient details, required collection address and unsolicited status.",
+      "passage_ids": [
+        "41(5)"
+      ]
+    }
+  ]
+}

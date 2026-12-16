@@ -73417,6 +73417,1044 @@
       "excerpt_sha256": "e85936e0c88369264d1480e725a73c57b31017138c637d6e750304d3939c5711",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 35 Bait advertising / subsection (2)"
+    },
+    {
+      "id": "aia_s2g_single_corresponding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A month ends immediately before the corresponding day in the next calendar month when it exists.",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "var": "corresponding_day_exists"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2G",
+      "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 2 — Definitions / section 2G Months / subsection (1)"
+    },
+    {
+      "id": "aia_s2g_single_month_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no corresponding day exists, the period ends at the end of the next calendar month.",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "not": {
+          "var": "corresponding_day_exists"
+        }
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2G",
+      "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 2 — Definitions / section 2G Months / subsection (1)"
+    },
+    {
+      "id": "aia_s2g_multiple_corresponding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A period of two or more months ends immediately before the corresponding day the specified number of months later when it exists.",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "var": "corresponding_day_exists"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2G",
+      "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 2 — Definitions / section 2G Months / subsection (2)"
+    },
+    {
+      "id": "aia_s2g_multiple_month_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no corresponding day exists, the period ends at the end of the calendar month the specified number of months later.",
+      "boolean_inputs": [
+        "corresponding_day_exists"
+      ],
+      "formula": {
+        "not": {
+          "var": "corresponding_day_exists"
+        }
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2G",
+      "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f377567b2dec15ffaab4d1dff2a20fab499f636d2d5b376707c01116c809b6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 2 — Definitions / section 2G Months / subsection (2)"
+    },
+    {
+      "id": "acl_s36_no_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acceptance in trade with intent at acceptance not to supply is prohibited.",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "intends_not_supply_at_acceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "intends_not_supply_at_acceptance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (1)"
+    },
+    {
+      "id": "acl_s36_different_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acceptance in trade with intent at acceptance to supply materially different goods or services is prohibited.",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "intends_materially_different_at_acceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "intends_materially_different_at_acceptance"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (2)"
+    },
+    {
+      "id": "acl_s36_grounds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonable grounds of inability to supply within the specified time, or reasonable time if none, must exist at acceptance and be known or reasonably knowable.",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "reasonable_grounds_inability_within_applicable_time",
+        "aware",
+        "ought_reasonably_aware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "var": "reasonable_grounds_inability_within_applicable_time"
+          },
+          {
+            "or": [
+              {
+                "var": "aware"
+              },
+              {
+                "var": "ought_reasonably_aware"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (3)"
+    },
+    {
+      "id": "acl_s36_nonperformance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person accepting payment or consideration in trade must supply all within the specified or reasonable time.",
+      "boolean_inputs": [
+        "in_trade",
+        "accepts_payment_or_consideration",
+        "all_supplied_within_applicable_time"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "accepts_payment_or_consideration"
+          },
+          {
+            "not": {
+              "var": "all_supplied_within_applicable_time"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (4)"
+    },
+    {
+      "id": "acl_s36_external_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The supply duty exception requires an external cause, reasonable precautions and due diligence.",
+      "boolean_inputs": [
+        "failure_due_to_other_or_beyond_control",
+        "reasonable_precautions",
+        "due_diligence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failure_due_to_other_or_beyond_control"
+          },
+          {
+            "var": "reasonable_precautions"
+          },
+          {
+            "var": "due_diligence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (5)"
+    },
+    {
+      "id": "acl_s36_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreed different replacement excludes subsection (4).",
+      "boolean_inputs": [
+        "different_goods_services_offered",
+        "customer_agrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_goods_services_offered"
+          },
+          {
+            "var": "customer_agrees"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (6)"
+    },
+    {
+      "id": "acl_s36_part_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) to (4) apply to whole or part payment or other consideration.",
+      "boolean_inputs": [
+        "whole_payment",
+        "part_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "whole_payment"
+          },
+          {
+            "var": "part_payment"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "36",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "extractor_version": 5,
+      "excerpt_sha256": "17da18d91e50418a5e563a2fdc0502fe787a17b20ee80ba44c77912e8ff4ad05",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 36 Wrongly accepting payment / subsection (7)"
+    },
+    {
+      "id": "acl_s37_home_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A materially false or misleading business representation in trade is prohibited where the activity is represented as capable of being carried on at or from a residence to the stated extent.",
+      "boolean_inputs": [
+        "in_trade",
+        "makes_representation",
+        "false_or_misleading_materially",
+        "concerns_profit_risk_other_material_aspect",
+        "represented_home_business_wholly_or_considerably"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "makes_representation"
+          },
+          {
+            "var": "false_or_misleading_materially"
+          },
+          {
+            "var": "concerns_profit_risk_other_material_aspect"
+          },
+          {
+            "var": "represented_home_business_wholly_or_considerably"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "37",
+      "provision_key": "v3:44762a0094fa719feb282bc64ad07a3a5b691da319fefb96fce32b9a89bc5ec6",
+      "extractor_version": 5,
+      "excerpt_sha256": "68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 37 Misleading representations about certain business activities / subsection (1)"
+    },
+    {
+      "id": "acl_s37_invited_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A materially false or misleading representation about an invited business requires work, or investment and associated work, by other persons.",
+      "boolean_inputs": [
+        "in_trade",
+        "makes_representation",
+        "false_or_misleading_materially",
+        "concerns_profit_risk_other_material_aspect",
+        "invites_participation_or_application",
+        "requires_work",
+        "requires_investment",
+        "associated_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "makes_representation"
+          },
+          {
+            "var": "false_or_misleading_materially"
+          },
+          {
+            "var": "concerns_profit_risk_other_material_aspect"
+          },
+          {
+            "var": "invites_participation_or_application"
+          },
+          {
+            "or": [
+              {
+                "var": "requires_work"
+              },
+              {
+                "and": [
+                  {
+                    "var": "requires_investment"
+                  },
+                  {
+                    "var": "associated_work"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "37",
+      "provision_key": "v3:44762a0094fa719feb282bc64ad07a3a5b691da319fefb96fce32b9a89bc5ec6",
+      "extractor_version": 5,
+      "excerpt_sha256": "68538aee508b01d5140e222f30f702c345f96ccc5b110968cb4eb012ca80cc97",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 37 Misleading representations about certain business activities / subsection (2)"
+    },
+    {
+      "id": "acl_s38_provider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Listed sections do not apply to qualifying information-provider publications, subject to subsections (2) to (4).",
+      "boolean_inputs": [
+        "information_provider",
+        "course_of_information_business",
+        "specified_broadcaster",
+        "radio_or_television_broadcast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_provider"
+          },
+          {
+            "or": [
+              {
+                "var": "course_of_information_business"
+              },
+              {
+                "and": [
+                  {
+                    "var": "specified_broadcaster"
+                  },
+                  {
+                    "var": "radio_or_television_broadcast"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "38",
+      "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (1)"
+    },
+    {
+      "id": "acl_s38_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An advertisement is outside the information-provider exclusion.",
+      "boolean_inputs": [
+        "advertisement"
+      ],
+      "formula": {
+        "var": "advertisement"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "38",
+      "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (2)"
+    },
+    {
+      "id": "acl_s38_goods_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exclusion is unavailable for specified goods or services publications linked to the provider, a related body or a supplier.",
+      "boolean_inputs": [
+        "goods_publication_connection",
+        "same_kind_supplied_by_provider_or_related",
+        "on_behalf_of_same_kind_supplier",
+        "on_behalf_of_related_to_same_kind_supplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_publication_connection"
+          },
+          {
+            "or": [
+              {
+                "var": "same_kind_supplied_by_provider_or_related"
+              },
+              {
+                "var": "on_behalf_of_same_kind_supplier"
+              },
+              {
+                "var": "on_behalf_of_related_to_same_kind_supplier"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "38",
+      "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (3)"
+    },
+    {
+      "id": "acl_s38_land_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exclusion is unavailable for specified land publications linked to the provider, a related body or a seller or grantor.",
+      "boolean_inputs": [
+        "land_publication_connection",
+        "same_kind_land_sold_by_provider_or_related",
+        "on_behalf_of_same_kind_land_seller",
+        "on_behalf_of_related_to_land_seller"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "land_publication_connection"
+          },
+          {
+            "or": [
+              {
+                "var": "same_kind_land_sold_by_provider_or_related"
+              },
+              {
+                "var": "on_behalf_of_same_kind_land_seller"
+              },
+              {
+                "var": "on_behalf_of_related_to_land_seller"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "38",
+      "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 1 — False or misleading representations etc. / section 38 Application of provisions of this Division to information providers / subsection (4)"
+    },
+    {
+      "id": "acl_s39_send",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sending a covered card is prohibited except on qualifying written request or specified renewal, replacement or substitution.",
+      "boolean_inputs": [
+        "sends_covered_card",
+        "qualifying_written_request",
+        "renewal_replacement_substitution",
+        "same_kind_prior_written_request_with_liability",
+        "same_kind_previously_sent_and_used_as_intended"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sends_covered_card"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "qualifying_written_request"
+                },
+                {
+                  "and": [
+                    {
+                      "var": "renewal_replacement_substitution"
+                    },
+                    {
+                      "or": [
+                        {
+                          "var": "same_kind_prior_written_request_with_liability"
+                        },
+                        {
+                          "var": "same_kind_previously_sent_and_used_as_intended"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (1)"
+    },
+    {
+      "id": "acl_s39_issuer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) applies only to cards sent by or on behalf of the issuer.",
+      "boolean_inputs": [
+        "sent_by_or_on_behalf_of_issuer"
+      ],
+      "formula": {
+        "var": "sent_by_or_on_behalf_of_issuer"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (2)"
+    },
+    {
+      "id": "acl_s39_credit_to_debit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Enabling a credit card as a debit card requires the holder’s written request.",
+      "boolean_inputs": [
+        "enables_credit_as_debit",
+        "holder_written_request"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enables_credit_as_debit"
+          },
+          {
+            "not": {
+              "var": "holder_written_request"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (3)"
+    },
+    {
+      "id": "acl_s39_debit_to_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Enabling a debit card as a credit card requires the holder’s written request.",
+      "boolean_inputs": [
+        "enables_debit_as_credit",
+        "holder_written_request"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enables_debit_as_credit"
+          },
+          {
+            "not": {
+              "var": "holder_written_request"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (4)"
+    },
+    {
+      "id": "acl_s39_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Credit card includes the listed articles and articles usable as such.",
+      "boolean_inputs": [
+        "commonly_known_credit_card",
+        "similar_intended_credit_use",
+        "business_customer_credit_card",
+        "usable_as_credit_card"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonly_known_credit_card"
+          },
+          {
+            "var": "similar_intended_credit_use"
+          },
+          {
+            "var": "business_customer_credit_card"
+          },
+          {
+            "var": "usable_as_credit_card"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (5)"
+    },
+    {
+      "id": "acl_s39_debit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Debit card includes articles intended or usable for the specified account access.",
+      "boolean_inputs": [
+        "intended_account_access_for_cash_or_goods_services",
+        "usable_as_debit_card"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "intended_account_access_for_cash_or_goods_services"
+          },
+          {
+            "var": "usable_as_debit_card"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "39",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc. / subsection (6)"
+    },
+    {
+      "id": "acl_s40_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Asserting a payment right for unsolicited goods in trade requires reasonable cause.",
+      "boolean_inputs": [
+        "in_trade",
+        "asserts_payment_right",
+        "unsolicited_goods",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "asserts_payment_right"
+          },
+          {
+            "var": "unsolicited_goods"
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "40",
+      "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s40_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Asserting a payment right for unsolicited services in trade requires reasonable cause.",
+      "boolean_inputs": [
+        "in_trade",
+        "asserts_payment_right",
+        "unsolicited_services",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "asserts_payment_right"
+          },
+          {
+            "var": "unsolicited_services"
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "40",
+      "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (2)"
+    },
+    {
+      "id": "acl_s40_invoice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sending a charge document without a compliant warning is prohibited absent reasonable cause.",
+      "boolean_inputs": [
+        "in_trade",
+        "sends_invoice_or_document",
+        "states_charge_for_unsolicited_goods_or_services",
+        "compliant_warning",
+        "reasonable_cause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "sends_invoice_or_document"
+          },
+          {
+            "var": "states_charge_for_unsolicited_goods_or_services"
+          },
+          {
+            "not": {
+              "var": "compliant_warning"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_cause"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "40",
+      "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (3)"
+    },
+    {
+      "id": "acl_s40_onus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In a proceeding against the person for a contravention of section 40, that person bears the onus of proving reasonable cause.",
+      "boolean_inputs": [
+        "proceeding_against_person"
+      ],
+      "formula": {
+        "var": "proceeding_against_person"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "40",
+      "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d140478026c25da743267ff81f9aa5e6113b30655d2328d3234bb1c065feb1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 40 Assertion of right to payment for unsolicited goods or services / subsection (4)"
+    },
+    {
+      "id": "acl_s41_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient of unsolicited goods supplied in trade is not liable to pay.",
+      "boolean_inputs": [
+        "in_trade",
+        "supplies_unsolicited_goods"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "supplies_unsolicited_goods"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "41",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "extractor_version": 5,
+      "excerpt_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (1)"
+    },
+    {
+      "id": "acl_s41_damage_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The loss or damage exception requires a resulting wilful and unlawful act during the recovery period.",
+      "boolean_inputs": [
+        "wilful_and_unlawful_act",
+        "during_recovery_period",
+        "loss_resulted_from_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "wilful_and_unlawful_act"
+          },
+          {
+            "var": "during_recovery_period"
+          },
+          {
+            "var": "loss_resulted_from_act"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "41",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "extractor_version": 5,
+      "excerpt_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (1)"
+    },
+    {
+      "id": "acl_s41_vesting_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the end of the recovery period the goods vest free of liens and recovery action is barred, subject to subsection (3).",
+      "boolean_inputs": [
+        "sent_in_trade",
+        "unsolicited_goods",
+        "recovery_period_ended"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sent_in_trade"
+          },
+          {
+            "var": "unsolicited_goods"
+          },
+          {
+            "var": "recovery_period_ended"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "41",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "extractor_version": 5,
+      "excerpt_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (2)"
+    },
+    {
+      "id": "acl_s41_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any listed circumstance prevents subsection (2) applying.",
+      "boolean_inputs": [
+        "unreasonably_refused_possession_during_period",
+        "sender_or_owner_took_possession_during_period",
+        "knew_or_reasonably_expected_not_intended"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonably_refused_possession_during_period"
+          },
+          {
+            "var": "sender_or_owner_took_possession_during_period"
+          },
+          {
+            "var": "knew_or_reasonably_expected_not_intended"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "41",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "extractor_version": 5,
+      "excerpt_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (3)"
+    },
+    {
+      "id": "acl_s41_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A valid notice is written and states the recipient details, required collection address and unsolicited status.",
+      "boolean_inputs": [
+        "written",
+        "recipient_name_and_address",
+        "collection_at_recipient_address",
+        "collection_address_stated",
+        "states_goods_unsolicited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "recipient_name_and_address"
+          },
+          {
+            "or": [
+              {
+                "var": "collection_at_recipient_address"
+              },
+              {
+                "var": "collection_address_stated"
+              }
+            ]
+          },
+          {
+            "var": "states_goods_unsolicited"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "41",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "extractor_version": 5,
+      "excerpt_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods / subsection (5)"
+    },
+    {
+      "id": "acl_s42_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The recipient of unsolicited services supplied or purportedly supplied in trade is protected from payment and resulting loss or damage liability.",
+      "boolean_inputs": [
+        "in_trade",
+        "unsolicited_services",
+        "supplies",
+        "purports_to_supply_but_does_not"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_trade"
+          },
+          {
+            "var": "unsolicited_services"
+          },
+          {
+            "or": [
+              {
+                "var": "supplies"
+              },
+              {
+                "var": "purports_to_supply_but_does_not"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "42",
+      "provision_key": "v3:9940c11a1a3462fed0ad8d2247f6cb0e6975cd6d50801b87eba274a1dd463f36",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1b449770e372e52aa1f0e32c10d8f22d10e457a5a290def3f96a99a693abd0e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 42 Liability of recipient for unsolicited services"
     }
   ]
 }

@@ -7,12 +7,12 @@
     {
       "source_key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
-      "source_sha256": "ce42d36669a3371b30595673067ae972eb1c7f6ea3ee24cab8d295651c026383",
-      "provisions": 89,
-      "characters": 52380,
-      "split_provisions": 0,
-      "segments": 89,
-      "largest_segment_chars": 2049
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provisions": 83,
+      "characters": 94829,
+      "split_provisions": 1,
+      "segments": 84,
+      "largest_segment_chars": 5934
     },
     {
       "source_key": "competition-consumer-act-2010",

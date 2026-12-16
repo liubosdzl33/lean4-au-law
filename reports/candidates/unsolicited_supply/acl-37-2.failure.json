@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:44762a0094fa719feb282bc64ad07a3a5b691da319fefb96fce32b9a89bc5ec6",
+  "focus": "2",
+  "focus_sha256": "a6e0e4222d3b45286e243fa29048aaff18b52dec381c68836d82b06878183985",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3436.36,
+        "prompt_tokens": 416,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 346,
+        "load_duration_ns": 124954664
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2358.98,
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 130622691
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3036.51,
+        "prompt_tokens": 435,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 308,
+        "load_duration_ns": 128919950
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

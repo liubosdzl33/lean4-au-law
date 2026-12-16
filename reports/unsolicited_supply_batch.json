@@ -1,0 +1,53 @@
+{
+  "updated_at_utc": "2026-12-16T09:59:42.247812+00:00",
+  "jobs_sha256": "12a1274b8154394ba2338a97b76cb2cca22dbf11d110371320f818683d6365dc",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-36-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "745083f684fd3fa448b0aa68b190809a206821332d6d0eedda9978822d1e664f"
+    },
+    {
+      "name": "acl-36-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b1da2490b52c2282ea96cef28b66d6f033a7d478ac64bdeaba6236ba9ef31ff0"
+    },
+    {
+      "name": "acl-37-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/unsolicited_supply/acl-37-2.failure.json",
+      "failure_report_sha256": "259652cf164b1d8b5260fcef042d88531a1ce912e85e74c5509b5f981eadd587"
+    },
+    {
+      "name": "acl-38-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['related_body_corporate']\n",
+      "failure_report": "reports/candidates/unsolicited_supply/acl-38-3.failure.json",
+      "failure_report_sha256": "7d91134f815ab04fedc6af44bbc1d6e255684b5ebc3e8822c2afc38090e18950"
+    },
+    {
+      "name": "acl-39-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c88fe1e77cd22690f8b0e2ef4719b67f61c71a106d6815907dfd2a1e9369f07f"
+    },
+    {
+      "name": "acl-40-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a093e6b020fb97d2c22c3156587291d52e30c41889bb6bb1dd69d28b560e4646"
+    },
+    {
+      "name": "acl-41-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "81735613b480b2502256f60ec69701288ceb8af24c8603da4d883ad276868b9b"
+    },
+    {
+      "name": "aia-2g-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n",
+      "failure_report": "reports/candidates/unsolicited_supply/aia-2g-2.failure.json",
+      "failure_report_sha256": "9c0613c5256ef05d5501baab14fe09f77210f863fb1c4ab1e19c5bb751f5bf89"
+    }
+  ]
+}

@@ -15,3 +15,4 @@ import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceEvidenceAct1995
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceMigrationRegulations1994
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceCorporationsRegulations2001
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceCompetitionAndConsumerRegulations2010
+import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceActsInterpretationAct1901

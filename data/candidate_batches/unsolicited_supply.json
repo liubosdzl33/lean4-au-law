@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "acl-36-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "focus": "3",
+      "task": "When does the supply duty apply after acceptance?"
+    },
+    {
+      "name": "acl-36-5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:6432600b8c1bac6fc810adac1343c025e07234c44e0c0437b86706a70fbf2616",
+      "focus": "5",
+      "task": "When does the external cause exception apply?"
+    },
+    {
+      "name": "acl-37-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:44762a0094fa719feb282bc64ad07a3a5b691da319fefb96fce32b9a89bc5ec6",
+      "focus": "2",
+      "task": "When is an invited business representation prohibited?"
+    },
+    {
+      "name": "acl-38-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+      "focus": "3",
+      "task": "When does the goods connection exclude the information provider exemption?"
+    },
+    {
+      "name": "acl-39-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+      "focus": "1",
+      "task": "When may a credit or debit card be sent?"
+    },
+    {
+      "name": "acl-40-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d6603ce659a8a00778c31a5b37bdc2b060699a6f9898198fabd0037927f47536",
+      "focus": "3",
+      "task": "When is an invoice prohibited?"
+    },
+    {
+      "name": "acl-41-5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+      "focus": "5",
+      "task": "When is a recovery notice valid?"
+    },
+    {
+      "name": "aia-2g-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:a608231bae4d4fe59b4f13ff60df644572ad508cfaba2b573bbb78b8137cedae",
+      "focus": "2",
+      "task": "When does a period of multiple calendar months end?"
+    }
+  ]
+}

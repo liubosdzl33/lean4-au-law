@@ -5,7 +5,27 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
-## Finding
+## Current check
+
+The current ledger has 1,872 source-bound records across 481 title-section
+pairs. The generator checks 1,734 Boolean tables over 110,220 assignments.
+Lean checks 1,733 tables over 77,452 rows. The build and axiom audit passed
+for 18,766 public theorem declarations. The 32,768-row Migration Act
+section 46 table is checked in Python with Lean precedence examples.
+
+For ACL sections 36–42, the model checks acceptance-time intent against
+later nonperformance, the separate exceptions, the limited section 38
+exclusion, card-request alternatives, and payment versus vesting protection.
+Calendar examples cover missing corresponding days and leap years. The
+[local draft comparisons](unsolicited_supply_comparisons.json) found
+counterexamples for the card and notice drafts. No conflict was found in the
+tested composed rules. This check cannot establish legal completeness or
+resolve disputed factual findings.
+
+The [increment notes](../docs/UNSOLICITED_SUPPLY.md) give assumptions and
+reproduction commands. The remaining material below records earlier checks.
+
+## Previous snapshot — false representations
 
 The current Lean build proves the listed properties of 1,839 source-reviewed
 Commonwealth rule records across 473 title-section pairs, the South Australian

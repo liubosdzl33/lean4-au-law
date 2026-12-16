@@ -1,0 +1,162 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "38",
+  "provision_key": "v3:19431013ac3f6e54f4312c64e38931bf6152a88cafeac8d5127af981e60a303d",
+  "provision_sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "38": {
+      "start": 0,
+      "end": 2485,
+      "sha256": "e531cbd0f61780a60f561e31f0311ce4cab71211ee7a1e12db37cee82a5dc618"
+    },
+    "38(1)": {
+      "start": 71,
+      "end": 596,
+      "sha256": "a9c5b6219d896fdcbf5a8b5cbb1db8f33feaa0c1a21d6b98f683eab7d4deefb0"
+    },
+    "38(2)": {
+      "start": 597,
+      "end": 668,
+      "sha256": "a2c31272210e505cf68b824e6f5ad4a936bba2664f2b6cecde93c976d9d90525"
+    },
+    "38(3)": {
+      "start": 669,
+      "end": 1570,
+      "sha256": "93540c1fb30a670e1397d63be84dfae1fe26d7b9f5dd66dce3836cb3e7059e29"
+    },
+    "38(4)": {
+      "start": 1571,
+      "end": 2485,
+      "sha256": "657cf35fd0d9d5d75df3a53c771ebc739835fd437411cc6b42e9ce4e740c4784"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s38_provider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "information_provider",
+        "course_of_information_business",
+        "specified_broadcaster",
+        "radio_or_television_broadcast"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_provider"
+          },
+          {
+            "or": [
+              {
+                "var": "course_of_information_business"
+              },
+              {
+                "and": [
+                  {
+                    "var": "specified_broadcaster"
+                  },
+                  {
+                    "var": "radio_or_television_broadcast"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Listed sections do not apply to qualifying information-provider publications, subject to subsections (2) to (4).",
+      "passage_ids": [
+        "38(1)"
+      ]
+    },
+    {
+      "id": "acl_s38_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "advertisement"
+      ],
+      "formula": {
+        "var": "advertisement"
+      },
+      "review_note": "An advertisement is outside the information-provider exclusion.",
+      "passage_ids": [
+        "38(2)"
+      ]
+    },
+    {
+      "id": "acl_s38_goods_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "goods_publication_connection",
+        "same_kind_supplied_by_provider_or_related",
+        "on_behalf_of_same_kind_supplier",
+        "on_behalf_of_related_to_same_kind_supplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goods_publication_connection"
+          },
+          {
+            "or": [
+              {
+                "var": "same_kind_supplied_by_provider_or_related"
+              },
+              {
+                "var": "on_behalf_of_same_kind_supplier"
+              },
+              {
+                "var": "on_behalf_of_related_to_same_kind_supplier"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The exclusion is unavailable for specified goods or services publications linked to the provider, a related body or a supplier.",
+      "passage_ids": [
+        "38(3)"
+      ]
+    },
+    {
+      "id": "acl_s38_land_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "land_publication_connection",
+        "same_kind_land_sold_by_provider_or_related",
+        "on_behalf_of_same_kind_land_seller",
+        "on_behalf_of_related_to_land_seller"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "land_publication_connection"
+          },
+          {
+            "or": [
+              {
+                "var": "same_kind_land_sold_by_provider_or_related"
+              },
+              {
+                "var": "on_behalf_of_same_kind_land_seller"
+              },
+              {
+                "var": "on_behalf_of_related_to_land_seller"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The exclusion is unavailable for specified land publications linked to the provider, a related body or a seller or grantor.",
+      "passage_ids": [
+        "38(4)"
+      ]
+    }
+  ]
+}

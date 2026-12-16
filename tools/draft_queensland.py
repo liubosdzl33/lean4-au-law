@@ -87,6 +87,18 @@ REFUND_JOBS = {
     "136C": "When may the authority grant an extension of the claim period?",
     "136E": "When must the authority pay as directed after all dispute requests are withdrawn?",
 }
+ACCOUNT_JOBS = {
+    "137": "When must the authority pay in accordance with a tribunal order?",
+    "138": "When must a contributor's bond share be paid first to the housing department?",
+    "139": "When does the known future handover restriction prevent payment?",
+    "140": "When must the authority stop dealing with a withdrawn application?",
+    "142": "When does the special bond-loan subdivision apply?",
+    "146": "When does the employer-subsidy maximum apply?",
+    "148": "When must the authority refund a wrongfully taken bond?",
+    "151": "When is an unpresented cheque amount eligible under subsection 151(1)?",
+    "154": "When must a tenant or resident increase the rental bond?",
+    "155": "When is a dispute about the deemed bond within time?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -108,6 +120,7 @@ def main() -> None:
     batch.add_argument("--rooming", action="store_true", help="use the rooming-accommodation batch")
     batch.add_argument("--bonds", action="store_true", help="use the rental-bond batch")
     batch.add_argument("--refunds", action="store_true", help="use the bond-refund batch")
+    batch.add_argument("--accounts", action="store_true", help="use the bond-account and enforcement batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -120,12 +133,13 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds) and args.source != "tenancies":
-        parser.error("--rooming, --bonds and --refunds require --source tenancies")
-    jobs = REFUND_JOBS if args.refunds else (BOND_JOBS if args.bonds else (ROOMING_JOBS if args.rooming else
-           (FOLLOWUP_JOBS if args.followup else JOBS)[args.source]))
-    suffix = "_refunds" if args.refunds else ("_bonds" if args.bonds else
-             ("_rooming" if args.rooming else ("_followup" if args.followup else "")))
+    if (args.rooming or args.bonds or args.refunds or args.accounts) and args.source != "tenancies":
+        parser.error("tenancy batches require --source tenancies")
+    batches = ((args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+               (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
+    jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
+                        ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
+                         "_followup" if args.followup else ""))
     output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}

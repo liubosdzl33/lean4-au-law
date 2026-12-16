@@ -101,8 +101,9 @@ def reference(section: str, x: dict) -> tuple[bool, str, str] | None:
     raise ValueError(f"unmapped section {section}")
 
 
-def compare(verify_lean: bool) -> dict:
-    drafts = json.loads(SOURCE.read_text())["drafts"]
+def compare(verify_lean: bool, *, source: Path = SOURCE, module: str = MODULE,
+            reference_fn=reference) -> dict:
+    drafts = json.loads(source.read_text())["drafts"]
     rows, assertions = [], []
     for section, draft in drafts.items():
         row = {"section": section, "status": draft["status"]}
@@ -113,27 +114,30 @@ def compare(verify_lean: bool) -> dict:
             differences, count = [], 0
             for bits in product((False, True), repeat=len(names)):
                 findings = dict(zip(names, bits, strict=True))
-                result = reference(section, findings)
+                result = reference_fn(section, findings)
                 if result is None:
                     continue
                 expected, expr, assumption = result
                 count += 1
                 actual = evaluate_boolean_formula(draft["formula"], findings)
-                assertions.append(f"open {MODULE} in\nexample : ({expr}) = {b(expected)} := by decide")
+                assertions.append(f"open {module} in\nexample : ({expr}) = {b(expected)} := by decide")
                 if actual != expected:
                     differences.append({"findings": findings, "draft": actual, "reference": expected})
-            row.update(assumptions=assumption, assignments=count, differences=len(differences),
-                       counterexamples=differences[:8])
+            if count:
+                row.update(assumptions=assumption, assignments=count, differences=len(differences),
+                           counterexamples=differences[:8])
+            else:
+                row["limitation"] = "The draft lacks the findings needed for a comparable domain."
         rows.append(row)
     if verify_lean:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
-            f.write(f"import {MODULE}\n" + "\n".join(assertions) + "\n")
+            f.write(f"import {module}\n" + "\n".join(assertions) + "\n")
             f.flush()
             subprocess.run(["lake", "env", "lean", f.name], cwd=ROOT, check=True)
     attempts = [a for draft in drafts.values() for a in draft["attempts"]]
     usage = [a["usage"] for a in attempts if "usage" in a]
     return {"limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
-            "draft_sha256": digest(SOURCE), "lean_sha256": digest(ROOT / "LeanAuLaw/Queensland/BondPayments.lean"),
+            "draft_sha256": digest(source), "lean_sha256": digest(ROOT / (module.replace(".", "/") + ".lean")),
             "usage": {"attempts": len(attempts), "missing_usage": len(attempts) - len(usage),
                       "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
                       "generated_tokens": sum(u.get("generated_tokens", 0) for u in usage),

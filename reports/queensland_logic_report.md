@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 87 pinned sections across two Acts. These are separate from the
+rules in 104 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -93,3 +93,19 @@ supplied legal findings and assumptions about dates and applicants.
 
 Twenty-one local attempts used 12,763 prompt tokens, 4,594 generated tokens
 and 52.83 seconds of model-call time, excluding waiting and compilation.
+
+## Bond accounts and enforcement
+
+The [account model](../LeanAuLaw/Queensland/BondAccountAndEnforcement.lean)
+covers selected rules in sections 137–155. It includes payment safeguards,
+withdrawal and contributor routing, enforcement and account restrictions.
+
+The [account comparisons](qld_account_comparisons.json) record ten jobs.
+Nine produced unreviewed drafts and section 151 failed validation. Sections
+146 and 154 lacked findings needed for comparison. Section 140 differed on
+one of four assignments and section 148 on 47 of 128. The other five
+comparable drafts agreed on their restricted domains. These differences are
+between draft and reference encodings and do not establish legislative conflicts.
+
+Twenty-four attempts used 17,899 prompt tokens, 5,766 generated tokens and
+67.73 seconds of model-call time, excluding waiting and compilation.

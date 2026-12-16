@@ -1,0 +1,946 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "137": "When must the authority pay in accordance with a tribunal order?",
+      "138": "When must a contributor's bond share be paid first to the housing department?",
+      "139": "When does the known future handover restriction prevent payment?",
+      "140": "When must the authority stop dealing with a withdrawn application?",
+      "142": "When does the special bond-loan subdivision apply?",
+      "146": "When does the employer-subsidy maximum apply?",
+      "148": "When must the authority refund a wrongfully taken bond?",
+      "151": "When is an unpresented cheque amount eligible under subsection 151(1)?",
+      "154": "When must a tenant or resident increase the rental bond?",
+      "155": "When is a dispute about the deemed bond within time?"
+    }
+  },
+  "drafts": {
+    "137": {
+      "binding": {
+        "section": "137",
+        "text_sha256": "98671e604e84cedc7e665dfc07659bfd209a078cc47bcda59450ce39a1674154"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1727.46,
+            "prompt_sha256": "a84c75aeb0c1945f042d57543512eb7bdf57aa292b2b10dd4f432795d75148e4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 337,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 152,
+            "load_duration_ns": 135616342
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1739.6,
+            "prompt_sha256": "59bf2767bc219b6185805b5fa8b423a71f568d0aa598eee8daae22e1a1a55a51",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 132601225
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1878.13,
+            "prompt_sha256": "59bf2767bc219b6185805b5fa8b423a71f568d0aa598eee8daae22e1a1a55a51",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 128679667
+          }
+        }
+      ],
+      "candidate": {
+        "name": "authority_must_pay",
+        "meaning": "true means the authority is required to pay the rental bond as directed by the tribunal order",
+        "inputs": [
+          "tribunal_makes_order",
+          "authority_given_copy"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tribunal_makes_order",
+              "value": true
+            },
+            {
+              "input": "authority_given_copy",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the content or nature of the tribunal order",
+          "does not model the timing or method of payment",
+          "does not model the consequences of non-payment"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tribunal_makes_order"
+          },
+          {
+            "var": "authority_given_copy"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 181,
+        "end": 245,
+        "sha256": "e53f2738d6ce2f8eae924f12d9d11b2092654eae21effad163e3407d283fe81b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_authority_must_pay (arg_tribunal_makes_order arg_authority_given_copy : Bool) : Bool :=\n  (arg_tribunal_makes_order && arg_authority_given_copy)\ntheorem candidate_authority_must_pay_has_true_case : candidate_authority_must_pay true true = true := by decide\ntheorem candidate_authority_must_pay_has_false_case : candidate_authority_must_pay false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "138": {
+      "binding": {
+        "section": "138",
+        "text_sha256": "3c4413ee62425986d2aafead65ff40f3c3718222348ff3f75b1e7a4675b0928a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2629.91,
+            "prompt_sha256": "ff8398c250a2de0809c8395795888ebe3ef15c069348cefd5936828f5e84df3f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 530,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 135660871
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bond_share_paid_first_to_housing_department",
+        "meaning": "true means the housing department is paid first before the contributor receives their share of the bond",
+        "inputs": [
+          "loan_owing_to_housing_department",
+          "contributor_part_of_bond_payable",
+          "bond_provided_by_loan_from_housing_department"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "loan_owing_to_housing_department",
+              "value": true
+            },
+            {
+              "input": "contributor_part_of_bond_payable",
+              "value": true
+            },
+            {
+              "input": "bond_provided_by_loan_from_housing_department",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "does not model the exact amount owing to the housing department",
+          "does not model the timing of the payment",
+          "does not model the legal obligation of the authority"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "loan_owing_to_housing_department"
+          },
+          {
+            "var": "contributor_part_of_bond_payable"
+          },
+          {
+            "var": "bond_provided_by_loan_from_housing_department"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 670,
+        "end": 736,
+        "sha256": "9c69b3d48af3fd20c32902e75771e1ced0af246340b372a9ed462b174cc5c5cf",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bond_share_paid_first_to_housing_department (arg_loan_owing_to_housing_department arg_contributor_part_of_bond_payable arg_bond_provided_by_loan_from_housing_department : Bool) : Bool :=\n  (arg_loan_owing_to_housing_department && arg_contributor_part_of_bond_payable && arg_bond_provided_by_loan_from_housing_department)\ntheorem candidate_bond_share_paid_first_to_housing_department_has_true_case : candidate_bond_share_paid_first_to_housing_department true true true = true := by decide\ntheorem candidate_bond_share_paid_first_to_housing_department_has_false_case : candidate_bond_share_paid_first_to_housing_department false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "139": {
+      "binding": {
+        "section": "139",
+        "text_sha256": "bdb8cd00435861ed8df8813ee21115e0a9fc9488cec2063f2d955a89a8b1238e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2487.89,
+            "prompt_sha256": "42fc8fd100ce301dbafb7774cb3fa6146e18bc3325d1358d21adff3a7c2410fd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 129878519
+          },
+          "original_name": "known_future_handover_restriction_prevents_payment",
+          "name_normalized": true,
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2512.93,
+            "prompt_sha256": "5853994bbff4ac6d871db3b09c8a6a4a6203a768af80e6da290095c8cc5fa266",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1004,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 132218063
+          },
+          "original_name": "known_future_handover_restriction_prevents_payment",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_139",
+        "meaning": "true means the authority must not pay a rental bond because the handover day for a notice to leave has not arrived",
+        "inputs": [
+          "notice_to_leave_given",
+          "handover_day_not_arrived"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_leave_given",
+              "value": true
+            },
+            {
+              "input": "handover_day_not_arrived",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the distinction between residential tenancy and rooming accommodation agreements",
+          "does not model the abandonment termination notice in subsection (1)(b)",
+          "does not model the conditions in subsection (4) and (5)",
+          "does not model the exceptions in subsection (3)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_leave_given"
+          },
+          {
+            "var": "handover_day_not_arrived"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 245,
+        "end": 322,
+        "sha256": "07212fe046c733ddf27d4bcc1b228ec143205817ea54037b66186802a9b58794",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_139 (arg_notice_to_leave_given arg_handover_day_not_arrived : Bool) : Bool :=\n  (arg_notice_to_leave_given && arg_handover_day_not_arrived)\ntheorem candidate_qld_section_139_has_true_case : candidate_qld_section_139 true true = true := by decide\ntheorem candidate_qld_section_139_has_false_case : candidate_qld_section_139 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "140": {
+      "binding": {
+        "section": "140",
+        "text_sha256": "41ee68d9cfa9becdffc3fe2dea13171a9648b1a0efb6cf7c7136b412f21118bb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1905.03,
+            "prompt_sha256": "f671e85367286436ce3c66fffd0ed32aaacd93dc56be2627096d2054d770baa2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 542,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 131938973
+          }
+        }
+      ],
+      "candidate": {
+        "name": "authority_must_stop_dealing",
+        "meaning": "true means the authority must stop dealing with the application",
+        "inputs": [
+          "applicant_count_eq_1",
+          "withdrawn_before_payment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_count_eq_1",
+              "value": true
+            },
+            {
+              "input": "withdrawn_before_payment",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "does not model the definition of 'applicant_count_eq_1'",
+          "does not model the definition of 'withdrawn_before_payment'",
+          "does not model the conditions for multiple applicants in subsection (3)(b)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_count_eq_1"
+          },
+          {
+            "var": "withdrawn_before_payment"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 297,
+        "end": 346,
+        "sha256": "285e29a1997d45fac5a1781ffa1d850c5a3d9a2c702a69477ad8685af0928965",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_authority_must_stop_dealing (arg_applicant_count_eq_1 arg_withdrawn_before_payment : Bool) : Bool :=\n  (arg_applicant_count_eq_1 && arg_withdrawn_before_payment)\ntheorem candidate_authority_must_stop_dealing_has_true_case : candidate_authority_must_stop_dealing true true = true := by decide\ntheorem candidate_authority_must_stop_dealing_has_false_case : candidate_authority_must_stop_dealing false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142": {
+      "binding": {
+        "section": "142",
+        "text_sha256": "ee22418b173121a335ab52135bc3aecbef1bc5e867a38cc303caca91c7317b30"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3042.55,
+            "prompt_sha256": "e9d6a82227737246305a05c72aaa8e05c0aa417046135bcbfcfd3f7639c744cb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 542,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 287,
+            "load_duration_ns": 132128859
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2875.29,
+            "prompt_sha256": "139c71763bfaedbea4f3f74a73cd0623c49376c7078e4b444da2e41081290936",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 559,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 133069760
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4139.25,
+            "prompt_sha256": "aeb871fc4290cdf7efaafd90a441fd9a13a60de0ace223b9290da59b1b3e15b2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 561,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 354,
+            "load_duration_ns": 129248994
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2859.61,
+            "prompt_sha256": "51c3588fe8a09a8bca41539e80b0d28f22963589a638288bead10053bea535dc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 610,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 269,
+            "load_duration_ns": 130392728
+          }
+        }
+      ],
+      "candidate": {
+        "name": "special_bond_loan_subdivision_applies",
+        "meaning": "true means the special bond-loan subdivision applies",
+        "inputs": [
+          "more_than_1_contributor",
+          "at_least_1_bond_loan_contributor",
+          "not_all_bond_loan_contributors",
+          "bond_loan_share_less_proportionally",
+          "bond_loan_share_less_than_balance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "more_than_1_contributor",
+              "value": true
+            },
+            {
+              "input": "at_least_1_bond_loan_contributor",
+              "value": true
+            },
+            {
+              "input": "not_all_bond_loan_contributors",
+              "value": true
+            },
+            {
+              "input": "bond_loan_share_less_proportionally",
+              "value": true
+            },
+            {
+              "input": "bond_loan_share_less_than_balance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the 'authority' or 'department' referenced",
+          "does not model the 'Housing Act 2003' reference",
+          "does not model the 'initial contribution' calculation",
+          "does not model the 'bond loan to the department' reference"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "more_than_1_contributor"
+          },
+          {
+            "var": "at_least_1_bond_loan_contributor"
+          },
+          {
+            "var": "not_all_bond_loan_contributors"
+          },
+          {
+            "var": "bond_loan_share_less_proportionally"
+          },
+          {
+            "var": "bond_loan_share_less_than_balance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 32,
+        "sha256": "d71c7cde32cbecda9582f538914981873693c681cfe1a5400911c5b84d7028f0",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_special_bond_loan_subdivision_applies (arg_more_than_1_contributor arg_at_least_1_bond_loan_contributor arg_not_all_bond_loan_contributors arg_bond_loan_share_less_proportionally arg_bond_loan_share_less_than_balance : Bool) : Bool :=\n  (arg_more_than_1_contributor && arg_at_least_1_bond_loan_contributor && arg_not_all_bond_loan_contributors && arg_bond_loan_share_less_proportionally && arg_bond_loan_share_less_than_balance)\ntheorem candidate_special_bond_loan_subdivision_applies_has_true_case : candidate_special_bond_loan_subdivision_applies true true true true true = true := by decide\ntheorem candidate_special_bond_loan_subdivision_applies_has_false_case : candidate_special_bond_loan_subdivision_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "146": {
+      "binding": {
+        "section": "146",
+        "text_sha256": "dbe66ece2cb1edc74c24d097eb609be28bcc53521e634c3df68bfa56b3133893"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2590.85,
+            "prompt_sha256": "7d3dd4278679a0f93809f8b3ec19e2832ae38c89cdb95b891f92ba93e9207212",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 616,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 130722392
+          }
+        }
+      ],
+      "candidate": {
+        "name": "employer_subsidiy_max_applies",
+        "meaning": "true means the rental bond payment exceeds the maximum amount specified in subsection (2) for agreements where the employer is also the lessor or provider and provides a rental subsidy",
+        "inputs": [
+          "rental_bond_amount",
+          "employer_is_lessor_or_provider",
+          "rental_subsidy_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rental_bond_amount",
+              "value": true
+            },
+            {
+              "input": "employer_is_lessor_or_provider",
+              "value": true
+            },
+            {
+              "input": "rental_subsidy_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "does not model the calculation of the greater amount between $400 and the maximum rental bond",
+          "does not model the distinction between residential tenancy and rooming accommodation agreements",
+          "does not model the penalty unit consequence"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rental_bond_amount"
+          },
+          {
+            "var": "employer_is_lessor_or_provider"
+          },
+          {
+            "var": "rental_subsidy_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 889,
+        "end": 966,
+        "sha256": "51911b680d8d837048eeaaf08651cdf204e28906dd8ba020225325690dc7ecd4",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_employer_subsidiy_max_applies (arg_rental_bond_amount arg_employer_is_lessor_or_provider arg_rental_subsidy_given : Bool) : Bool :=\n  (arg_rental_bond_amount && arg_employer_is_lessor_or_provider && arg_rental_subsidy_given)\ntheorem candidate_employer_subsidiy_max_applies_has_true_case : candidate_employer_subsidiy_max_applies true true true = true := by decide\ntheorem candidate_employer_subsidiy_max_applies_has_false_case : candidate_employer_subsidiy_max_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "148": {
+      "binding": {
+        "section": "148",
+        "text_sha256": "8af0b995bbcdab2fcd9ac026b6e7c6000454dac46fac94fba53179818324e323"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3912.31,
+            "prompt_sha256": "52d6ba66ef8cb94267c338eddd86227d9b14e157fde2019a032c2a2853ae1900",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 778,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 321,
+            "load_duration_ns": 128944520
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2451.18,
+            "prompt_sha256": "bb8d94a8b358e5c5afd984b98c9cc60f9b20d40c89ce1db2b02b0abd481684a6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 797,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 235,
+            "load_duration_ns": 132631370
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3638.57,
+            "prompt_sha256": "4f6b859643c58b6356e89689daf7fd7889d7d69d69c5f8e27fdb76fa2879dc55",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 798,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 127736293
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3598.93,
+            "prompt_sha256": "24bf6a1a2c6ee3a8a459d9f71762ffcaad85410824dc931d8562f340c83f911b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 849,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 326,
+            "load_duration_ns": 125793017
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bond_refund_required",
+        "meaning": "true means the authority must refund the bond",
+        "inputs": [
+          "convicted_offence_section_57_2",
+          "convicted_offence_section_57a_2",
+          "convicted_offence_section_76a_2",
+          "convicted_offence_section_76aa_2",
+          "authority_holds_bond",
+          "single_contributor",
+          "bond_paid_to_lessor_or_provider"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "convicted_offence_section_57_2",
+              "value": true
+            },
+            {
+              "input": "convicted_offence_section_57a_2",
+              "value": true
+            },
+            {
+              "input": "convicted_offence_section_76a_2",
+              "value": true
+            },
+            {
+              "input": "convicted_offence_section_76aa_2",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "authority_holds_bond",
+              "value": true
+            },
+            {
+              "input": "single_contributor",
+              "value": true
+            },
+            {
+              "input": "bond_paid_to_lessor_or_provider",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the offence",
+          "does not model the timing of the conviction",
+          "does not model the process of refund distribution",
+          "does not model the legal definition of 'contributor'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "convicted_offence_section_57_2"
+              },
+              {
+                "var": "convicted_offence_section_57a_2"
+              },
+              {
+                "var": "convicted_offence_section_76a_2"
+              },
+              {
+                "var": "convicted_offence_section_76aa_2"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "authority_holds_bond"
+              },
+              {
+                "var": "single_contributor"
+              },
+              {
+                "not": {
+                  "var": "bond_paid_to_lessor_or_provider"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 59,
+        "sha256": "fe265f4ebb80bb7017579f53087ff0b4b82629ff8fe12cbcf41ca01d4c88e717",
+        "truth_table_rows": 128,
+        "true_rows": 23
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bond_refund_required (arg_convicted_offence_section_57_2 arg_convicted_offence_section_57a_2 arg_convicted_offence_section_76a_2 arg_convicted_offence_section_76aa_2 arg_authority_holds_bond arg_single_contributor arg_bond_paid_to_lessor_or_provider : Bool) : Bool :=\n  ((arg_convicted_offence_section_57_2 && arg_convicted_offence_section_57a_2 && arg_convicted_offence_section_76a_2 && arg_convicted_offence_section_76aa_2) || (arg_authority_holds_bond && arg_single_contributor && (!arg_bond_paid_to_lessor_or_provider)))\ntheorem candidate_bond_refund_required_has_true_case : candidate_bond_refund_required false false false false true true false = true := by decide\ntheorem candidate_bond_refund_required_has_false_case : candidate_bond_refund_required false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "151": {
+      "binding": {
+        "section": "151",
+        "text_sha256": "b8493a23da223b0ff7f80cb4537f3e5fe41c67e9d2b6470186cc0af776437757"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3071.75,
+            "prompt_sha256": "ce005261cef2ab70ef1f7788deb5844761080dcebc794b3c07b33c72f7fa511f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1042,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 267,
+            "load_duration_ns": 131589045
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3490.62,
+            "prompt_sha256": "f295c0a4162e0f973ca6ea609e57631f8a83f2db596f7665317bb4734523467a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1061,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 287,
+            "load_duration_ns": 131631557
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3269.44,
+            "prompt_sha256": "c32daeacf35732fd44bbdd646981e6dea70ca0502b65a8112074f47a8b529870",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1059,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 134589678
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3012.64,
+            "prompt_sha256": "b6748daabd57ee0fc4c467a26ecaae774627d0ec8c3e9aeb8c0f6a530e5225d1",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1110,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 130160244
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3229.02,
+            "prompt_sha256": "0e00c73d571fd4e77ebb0a9098adf4bbd44a19775045e5250bfd7a49a73f723b",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1084,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 256,
+            "load_duration_ns": 129351978
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3140.22,
+            "prompt_sha256": "043cf28c8cd56142e4466897e1aa7a01f80b2eaa7f3d72770581e2f15e201e8e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1086,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 136478432
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "154": {
+      "binding": {
+        "section": "154",
+        "text_sha256": "c449ee5e797753271f49c6e4f1de2c32d20c166c7b96c1c4aec0541332fc266a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2574.26,
+            "prompt_sha256": "a100748ea401a0fb0371d4ba9b5d3a3fcd96fc5190e38215b0882a4e13bdf893",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 637,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 133576561
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bond_increase_required",
+        "meaning": "true means the tenant or resident must increase the rental bond",
+        "inputs": [
+          "rent_increased",
+          "notice_given",
+          "notice_after_11_months",
+          "notice_states_day",
+          "day_after_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_increased",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "notice_after_11_months",
+              "value": true
+            },
+            {
+              "input": "notice_states_day",
+              "value": true
+            },
+            {
+              "input": "day_after_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the legal interpretation of 'rent payable' is not modeled",
+          "the requirement to meet conditions in sections 91 and 105 before rent may be increased is not modeled",
+          "the exact timing of the notice and the day stated is not fully modeled in terms of calendar calculations"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_increased"
+          },
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "notice_after_11_months"
+          },
+          {
+            "var": "notice_states_day"
+          },
+          {
+            "var": "day_after_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 35,
+        "end": 104,
+        "sha256": "bb390216716ebc6efb177548ff70d14f429a37b65bafb7cf95989da72cc96ff8",
+        "truth_table_rows": 32,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bond_increase_required (arg_rent_increased arg_notice_given arg_notice_after_11_months arg_notice_states_day arg_day_after_notice : Bool) : Bool :=\n  (arg_rent_increased && arg_notice_given && arg_notice_after_11_months && arg_notice_states_day && arg_day_after_notice)\ntheorem candidate_bond_increase_required_has_true_case : candidate_bond_increase_required true true true true true = true := by decide\ntheorem candidate_bond_increase_required_has_false_case : candidate_bond_increase_required false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "155": {
+      "binding": {
+        "section": "155",
+        "text_sha256": "099394547b14cce79a81e80a7c6a4b5f368bef447a9e0c3ae001887609efd792"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1953.07,
+            "prompt_sha256": "83d2308f69d76f27a1aef7154a95e23e469d93eb9af05f8a5bf932fcc89d7b6d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 600,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 129455934
+          }
+        }
+      ],
+      "candidate": {
+        "name": "dispute_within_time",
+        "meaning": "true means the lessor or provider applies to a tribunal within 7 days after the end of the 6 month period",
+        "inputs": [
+          "application_made",
+          "within_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "within_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "whether the tribunal has jurisdiction",
+          "whether the dispute is about the amount being treated as a rental bond",
+          "whether the bond was paid in excess of the maximum rental bond"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made"
+          },
+          {
+            "var": "within_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 783,
+        "end": 859,
+        "sha256": "f037d95f28d6c73ca59ad7c696922c8eeed882903d77c9a5468cb2c2cfd640a8",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_dispute_within_time (arg_application_made arg_within_7_days : Bool) : Bool :=\n  (arg_application_made && arg_within_7_days)\ntheorem candidate_dispute_within_time_has_true_case : candidate_dispute_within_time true true = true := by decide\ntheorem candidate_dispute_within_time_has_false_case : candidate_dispute_within_time false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

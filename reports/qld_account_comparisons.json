@@ -1,0 +1,199 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "5f24c8bd8a5778372eecb08a2d5b29898297fba900d7473c4b3decd32f384061",
+  "lean_sha256": "e7a1eafad365014901ae80610cd0bf0dc83a5df13679343fecd5d0098fd7bd3e",
+  "usage": {
+    "attempts": 24,
+    "missing_usage": 0,
+    "prompt_tokens": 17899,
+    "generated_tokens": 5766,
+    "model_elapsed_ms": 67730.51
+  },
+  "comparisons": [
+    {
+      "section": "137",
+      "status": "unreviewed",
+      "assumptions": "The order concerns a rental bond.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "138",
+      "status": "unreviewed",
+      "assumptions": "The debt and payable share are positive when their respective findings are true.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "139",
+      "status": "unreviewed",
+      "assumptions": "Residential agreement, authority knowledge, and no subsection (3) or (5) exception.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "140",
+      "status": "unreviewed",
+      "assumptions": "The withdrawal is by every applicant, and there is at least one applicant.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "applicant_count_eq_1": false,
+            "withdrawn_before_payment": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "142",
+      "status": "unreviewed",
+      "assumptions": "The relative-share finding uses the original contributions.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "146",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "148",
+      "status": "unreviewed",
+      "assumptions": "The conviction is for a listed offence by the provider or agent.",
+      "assignments": 128,
+      "differences": 47,
+      "counterexamples": [
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": false,
+            "convicted_offence_section_76aa_2": false,
+            "authority_holds_bond": true,
+            "single_contributor": true,
+            "bond_paid_to_lessor_or_provider": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": false,
+            "convicted_offence_section_76aa_2": true,
+            "authority_holds_bond": true,
+            "single_contributor": false,
+            "bond_paid_to_lessor_or_provider": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": false,
+            "convicted_offence_section_76aa_2": true,
+            "authority_holds_bond": true,
+            "single_contributor": false,
+            "bond_paid_to_lessor_or_provider": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": false,
+            "convicted_offence_section_76aa_2": true,
+            "authority_holds_bond": true,
+            "single_contributor": true,
+            "bond_paid_to_lessor_or_provider": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": true,
+            "convicted_offence_section_76aa_2": false,
+            "authority_holds_bond": true,
+            "single_contributor": false,
+            "bond_paid_to_lessor_or_provider": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": true,
+            "convicted_offence_section_76aa_2": false,
+            "authority_holds_bond": true,
+            "single_contributor": false,
+            "bond_paid_to_lessor_or_provider": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": true,
+            "convicted_offence_section_76aa_2": false,
+            "authority_holds_bond": true,
+            "single_contributor": true,
+            "bond_paid_to_lessor_or_provider": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "convicted_offence_section_57_2": false,
+            "convicted_offence_section_57a_2": false,
+            "convicted_offence_section_76a_2": true,
+            "convicted_offence_section_76aa_2": true,
+            "authority_holds_bond": true,
+            "single_contributor": false,
+            "bond_paid_to_lessor_or_provider": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "151",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "154",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "155",
+      "status": "unreviewed",
+      "assumptions": "An application is made only if the lessor or provider disputes the deemed bond.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

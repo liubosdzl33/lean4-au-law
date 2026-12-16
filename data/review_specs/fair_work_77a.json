@@ -1,0 +1,274 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "77A",
+  "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+  "provision_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "77A": {
+      "start": 0,
+      "end": 2378,
+      "sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea"
+    },
+    "77A(1)": {
+      "start": 127,
+      "end": 595,
+      "sha256": "52372c96920dd6d43f66c9aaaf0a2cd1b9e615caef53d5b46bfc40e60223c27f"
+    },
+    "77A(2)": {
+      "start": 596,
+      "end": 823,
+      "sha256": "f46583317183e4996084c5df3505efe7c474c4480b58726f2a621b739a57577d"
+    },
+    "77A(3)": {
+      "start": 824,
+      "end": 1273,
+      "sha256": "81a79796c7c15d33becbc78603795997051001d5543af180c0ca11ff41f16321"
+    },
+    "77A(4)": {
+      "start": 1274,
+      "end": 1733,
+      "sha256": "70cd568255a55e00bc0733a35db7bb208fd94a4705538a4e974bbf9b47a832f8"
+    },
+    "77A(5)": {
+      "start": 1734,
+      "end": 1858,
+      "sha256": "246f06f351f83d991f185b77d7f9f5305b0b4d5d706a7c73390c5b6fdd2f0108"
+    },
+    "77A(6)": {
+      "start": 1859,
+      "end": 2214,
+      "sha256": "8b439f4e180210b1bd43efb4de5878b4fc658b5eeac6bce4e052081c41548477"
+    },
+    "77A(7)": {
+      "start": 2215,
+      "end": 2378,
+      "sha256": "c47a2f3d9a06c1a46c7af96628f7f3e85ae9a201490f2127da3448df1723ecd0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s77a_preserved_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stillborn",
+        "entitled_if_born_alive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "entitled_if_born_alive"
+          }
+        ]
+      },
+      "review_note": "Birth-related leave entitlement is preserved if the employee would have been entitled had the child been born alive.",
+      "passage_ids": [
+        "77A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_weight_grams",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 400,
+      "unit": "grams",
+      "review_note": "Stillbirth definition includes weight of at least 400 grams at delivery as one alternative.",
+      "passage_ids": [
+        "77A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_gestation_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 20,
+      "unit": "weeks",
+      "review_note": "Gestation of at least 20 weeks is an alternative to the weight threshold.",
+      "passage_ids": [
+        "77A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_stillborn_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "weight_at_least_400",
+        "gestation_at_least_20",
+        "not_breathed_since_delivery",
+        "heart_not_beaten_since_delivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "weight_at_least_400"
+              },
+              {
+                "var": "gestation_at_least_20"
+              }
+            ]
+          },
+          {
+            "var": "not_breathed_since_delivery"
+          },
+          {
+            "var": "heart_not_beaten_since_delivery"
+          }
+        ]
+      },
+      "review_note": "Either weight or gestation threshold must hold, and both absence of breathing and heartbeat since delivery are required.",
+      "passage_ids": [
+        "77A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_birth_includes_stillbirth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "stillbirth"
+      ],
+      "formula": {
+        "var": "stillbirth"
+      },
+      "review_note": "The Division operates as if birth included stillbirth for the employee.",
+      "passage_ids": [
+        "77A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_death_window_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 24,
+      "unit": "months",
+      "review_note": "The death route applies during the 24 months starting on the date of birth.",
+      "passage_ids": [
+        "77A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_return_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "The specified return day is at least four weeks after the employer receives notice.",
+      "passage_ids": [
+        "77A(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_event_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "stillborn",
+        "died_during_24_month_window"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "died_during_24_month_window"
+          }
+        ]
+      },
+      "review_note": "The cancellation or return route applies on stillbirth or death during the 24-month birth window.",
+      "passage_ids": [
+        "77A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_cancel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "event_in_scope",
+        "entitled",
+        "leave_not_started",
+        "written_cancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "event_in_scope"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "leave_not_started"
+          },
+          {
+            "var": "written_cancellation"
+          }
+        ]
+      },
+      "review_note": "Before leave starts an entitled employee may cancel by written notice in the specified circumstances.",
+      "passage_ids": [
+        "77A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "event_in_scope",
+        "entitled",
+        "leave_started",
+        "written_return_notice",
+        "specified_day_at_least_four_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "event_in_scope"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "leave_started"
+          },
+          {
+            "var": "written_return_notice"
+          },
+          {
+            "var": "specified_day_at_least_four_weeks"
+          }
+        ]
+      },
+      "review_note": "After leave starts the employee may give written notice of a specified return day at least four weeks after receipt.",
+      "passage_ids": [
+        "77A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s77a_agreement_unlimited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "section_77_reduction"
+      ],
+      "formula": {
+        "var": "section_77_reduction"
+      },
+      "review_note": "The special cancellation and return provisions do not limit section 77 reductions by agreement.",
+      "passage_ids": [
+        "77A(7)"
+      ]
+    }
+  ]
+}

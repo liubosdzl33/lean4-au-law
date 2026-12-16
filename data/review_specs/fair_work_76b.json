@@ -1,0 +1,184 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "76B",
+  "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+  "provision_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "76B": {
+      "start": 0,
+      "end": 2398,
+      "sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192"
+    },
+    "76B(1)": {
+      "start": 92,
+      "end": 1136,
+      "sha256": "65e664e6555bf58f86b8ecbcc9eaf21afbd520f57b1dc59d448235a51c8b97a6"
+    },
+    "76B(2)": {
+      "start": 1137,
+      "end": 1313,
+      "sha256": "1e95ae7c6edaeccbef8a3642a9ac63db9e29ac31fb3b369ba7e9a5da4292382e"
+    },
+    "76B(3)": {
+      "start": 1314,
+      "end": 1440,
+      "sha256": "cd3ddbae192e9eb7a2d8e4a10a0c80c4acf40286fbc252a77c66ca764221e5a2"
+    },
+    "76B(4)": {
+      "start": 1441,
+      "end": 2003,
+      "sha256": "437965fd5bf209a4ae4f0d8db3edd843a0dfe8237d7c2bb109de88439f756aa0"
+    },
+    "76B(5)": {
+      "start": 2004,
+      "end": 2398,
+      "sha256": "b28b0d4b70377a707b58023c5ed597cea612a86125f7c66781137f93cabffc9b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s76b_dispute_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_employee_dispute",
+        "qualifying_76_1_request",
+        "refused",
+        "twenty_one_days_passed",
+        "no_written_76a_response"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_employee_dispute"
+          },
+          {
+            "var": "qualifying_76_1_request"
+          },
+          {
+            "or": [
+              {
+                "var": "refused"
+              },
+              {
+                "and": [
+                  {
+                    "var": "twenty_one_days_passed"
+                  },
+                  {
+                    "var": "no_written_76a_response"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Refusal or 21 days without a written response brings an extension dispute within this section.",
+      "passage_ids": [
+        "76B(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76b_workplace_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "workplace_discussions",
+        "unresolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workplace_discussions"
+          },
+          {
+            "var": "unresolved"
+          }
+        ]
+      },
+      "review_note": "A party may refer an unresolved dispute after workplace discussions. Subsection 2 requires a workplace attempt.",
+      "passage_ids": [
+        "76B(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s76b_nonarbitral_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred",
+        "exceptional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "not": {
+              "var": "exceptional"
+            }
+          }
+        ]
+      },
+      "review_note": "On referral the FWC must first use non-arbitral means unless exceptional circumstances apply.",
+      "passage_ids": [
+        "76B(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s76b_arbitration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred",
+        "in_accordance_with_76c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "in_accordance_with_76c"
+          }
+        ]
+      },
+      "review_note": "Arbitration is permitted in accordance with 76C.",
+      "passage_ids": [
+        "76B(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s76b_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "party",
+        "appoints_person_or_association",
+        "for_dispute_or_fwc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "appoints_person_or_association"
+          },
+          {
+            "var": "for_dispute_or_fwc"
+          }
+        ]
+      },
+      "review_note": "A party may appoint a person or industrial association for support or representation, subject to section 596 for lawyers or paid agents.",
+      "passage_ids": [
+        "76B(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:42:55.052375+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76A",
+  "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+  "focus": "6",
+  "focus_span": {
+    "start": 3388,
+    "end": 4116,
+    "sha256": "69f8d3146e1d1d2dfdcb0442b549eea27bee4bb3b5e936dc118057325bb5a93d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the refusal response contains all required matters.",
+  "usage": {
+    "elapsed_ms": 1929.74,
+    "prompt_tokens": 495,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 128654168
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2881.7,
+        "prompt_tokens": 476,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 281,
+        "load_duration_ns": 127978610
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1929.74,
+        "prompt_tokens": 495,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 128654168
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "response_contains_all_required_matters",
+    "meaning": "true means the refusal response includes all required matters as specified in subsection (6) of section 76A",
+    "inputs": [
+      "reasons_for_refusal",
+      "business_grounds",
+      "grounds_application",
+      "extension_willingness",
+      "effect_of_sections"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasons_for_refusal",
+          "value": true
+        },
+        {
+          "input": "business_grounds",
+          "value": true
+        },
+        {
+          "input": "grounds_application",
+          "value": true
+        },
+        {
+          "input": "extension_willingness",
+          "value": true
+        },
+        {
+          "input": "effect_of_sections",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not model the content of the refusal response itself, only the requirements it must meet"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasons_for_refusal"
+      },
+      {
+        "var": "business_grounds"
+      },
+      {
+        "var": "grounds_application"
+      },
+      {
+        "var": "extension_willingness"
+      },
+      {
+        "var": "effect_of_sections"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3388,
+    "end": 3476,
+    "sha256": "ac5a6f2435d4925837cea2accc1c61d0008822d5cd42b6ca0ab034414c25f4a2"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

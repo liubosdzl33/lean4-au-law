@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:43:10.105660+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "77A",
+  "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+  "focus": "2",
+  "focus_span": {
+    "start": 596,
+    "end": 824,
+    "sha256": "f353a02605c5ba105b462750916c83adefecebf0d2c42dc0d5b02efc04852fb2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the child meets the statutory stillbirth definition.",
+  "usage": {
+    "elapsed_ms": 2529.14,
+    "prompt_tokens": 349,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 244,
+    "load_duration_ns": 126176371
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2529.14,
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 126176371
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "child_meets_statutory_stillbirth_definition",
+    "meaning": "true means the child satisfies all three conditions in subsection (2) of section 77A",
+    "inputs": [
+      "weight_at_delivery_grams",
+      "gestation_weeks",
+      "breathed_since_delivery",
+      "heart_beat_since_delivery"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "weight_at_delivery_grams",
+          "value": true
+        },
+        {
+          "input": "gestation_weeks",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "breathed_since_delivery",
+          "value": false
+        },
+        {
+          "input": "heart_beat_since_delivery",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal interpretation of 'child' or 'delivery'",
+      "does not model the legal definition of 'period of gestation'",
+      "does not model the legal determination of 'breathed' or 'heart has beaten'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "weight_at_delivery_grams"
+          },
+          {
+            "var": "gestation_weeks"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "breathed_since_delivery"
+            }
+          },
+          {
+            "not": {
+              "var": "heart_beat_since_delivery"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 596,
+    "end": 629,
+    "sha256": "f32f53e74a526a249a8675caa6cbae9aa3d468305831aa837d89f222b88e5fe7"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

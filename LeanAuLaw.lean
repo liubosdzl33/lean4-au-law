@@ -14,6 +14,7 @@ import LeanAuLaw.Commonwealth.AveragingHours
 import LeanAuLaw.Commonwealth.FlexibleWork
 import LeanAuLaw.Commonwealth.ParentalLeave
 import LeanAuLaw.Commonwealth.LeaveTiming
+import LeanAuLaw.Commonwealth.LeaveExtensions
 import LeanAuLaw.Commonwealth.Migration
 import LeanAuLaw.Commonwealth.ReadingDown
 import LeanAuLaw.Commonwealth.ClauseCatalogues

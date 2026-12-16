@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-75-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "focus": "1",
+      "task": "Whether section 75 applies to the original leave period."
+    },
+    {
+      "name": "fair-work-75-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "focus": "3",
+      "task": "Whether the first extension by written notice meets subsection 3."
+    },
+    {
+      "name": "fair-work-76-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "focus": "1",
+      "task": "Whether the requested extension is within subsection 1."
+    },
+    {
+      "name": "fair-work-76-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "focus": "2",
+      "task": "Whether the request meets the writing and timing requirements."
+    },
+    {
+      "name": "fair-work-76a-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "focus": "3",
+      "task": "Whether the employer may refuse the extension request."
+    },
+    {
+      "name": "fair-work-76a-6",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "focus": "6",
+      "task": "Whether the refusal response contains all required matters."
+    },
+    {
+      "name": "fair-work-76b-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "focus": "1",
+      "task": "Whether the dispute falls within subsection 1."
+    },
+    {
+      "name": "fair-work-76c-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "focus": "3",
+      "task": "Whether the proposed order is barred by inconsistency."
+    },
+    {
+      "name": "fair-work-76c-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "focus": "4",
+      "task": "Whether the additional requirement for an extension order is met."
+    },
+    {
+      "name": "fair-work-77a-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "focus": "2",
+      "task": "Whether the child meets the statutory stillbirth definition."
+    },
+    {
+      "name": "fair-work-77a-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "focus": "4",
+      "task": "Whether the employee may cancel leave or give return notice."
+    }
+  ]
+}

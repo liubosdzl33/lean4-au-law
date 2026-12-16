@@ -1,0 +1,681 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of draft inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/extensions/fair-work-75-1.json",
+      "candidate_sha256": "36f1836b68fe65eca755945209fe124798f0bf22886412130f55c7a8c61ddd6d",
+      "reviewed_rules": {
+        "fair_work_s75_scope": "3f30f94483cd316703257567089259524508c08a12ca9d0aeb0fb5c6d0510538"
+      },
+      "reference_formula": {
+        "var": "fair_work_s75_scope"
+      },
+      "reference_variables": [
+        "fair_work_s75_scope"
+      ],
+      "findings": "Notice must be in accordance with section 74 and concern the original section 71 period.",
+      "assumptions": "The draft notice input is interpreted as notice given, whether or not compliant.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "original_leave_period_less_than_available": true,
+            "original_leave_period_started": true
+          },
+          "reviewed_inputs": {
+            "notice_under_74_original_71": false,
+            "original_less_available": true,
+            "original_started": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "original_leave_period_less_than_available": true,
+            "original_leave_period_started": true
+          },
+          "reviewed_inputs": {
+            "notice_under_74_original_71": true,
+            "original_less_available": true,
+            "original_started": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-75-3.json",
+      "candidate_sha256": "6cb3fd4d2d6b0738816781e4de9727e092f91e84813f16825d38997ecb6b8a87",
+      "reviewed_rules": {
+        "fair_work_s75_first_extension": "1fadb6b1744f4c77a07a965ce2cc9da253fc8ec1ac5a5643778f66da9c21ff27"
+      },
+      "reference_formula": {
+        "var": "fair_work_s75_first_extension"
+      },
+      "reference_variables": [
+        "fair_work_s75_first_extension"
+      ],
+      "findings": "Notice alone omits writing, the four-week deadline and the new end date.",
+      "assumptions": "Section 75 applies and no previous notice extension has been made.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "written_notice": false,
+            "timely": true,
+            "specifies_new_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "written_notice": true,
+            "timely": false,
+            "specifies_new_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "written_notice": true,
+            "timely": true,
+            "specifies_new_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76-1.json",
+      "candidate_sha256": "e08764b0cae2c4eaa95567010ec366e46d5b4512564300e379371782d5fad2cb",
+      "reviewed_rules": {
+        "fair_work_s76_request_scope": "2ba45ddfe59a2572390a50c541139ba5d77e7ab308a52b24bc769530da5537f2"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76_request_scope"
+      },
+      "reference_variables": [
+        "fair_work_s76_request_scope"
+      ],
+      "findings": "The draft does not require the employee to be taking the available period or the extension to follow immediately.",
+      "assumptions": "The draft end-of-period input is read as the available period having ended at request time. The requested period is within 12 months.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "request_made": true,
+            "extension_period_within_12_months": true,
+            "available_parental_leave_period_ended": false
+          },
+          "reviewed_inputs": {
+            "takes_section_71_for_available_period": true,
+            "further_immediately_after": true,
+            "within_12_months": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "request_made": true,
+            "extension_period_within_12_months": true,
+            "available_parental_leave_period_ended": true
+          },
+          "reviewed_inputs": {
+            "takes_section_71_for_available_period": false,
+            "further_immediately_after": true,
+            "within_12_months": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "request_made": true,
+            "extension_period_within_12_months": true,
+            "available_parental_leave_period_ended": true
+          },
+          "reviewed_inputs": {
+            "takes_section_71_for_available_period": false,
+            "further_immediately_after": false,
+            "within_12_months": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76-2.json",
+      "candidate_sha256": "2bc52b88d5f6fafacba8df1ec9698cf9fc6e6a83490777dae87ec585ab3b9fc0",
+      "reviewed_rules": {
+        "fair_work_s76_request_form": "4631d45640f49e63fcd82afa94846a1a973b00f9d7abeaabb198201a93166a67"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76_request_form"
+      },
+      "reference_variables": [
+        "fair_work_s76_request_form"
+      ],
+      "findings": "The draft matches the writing and timing requirements.",
+      "assumptions": "The request is otherwise within subsection 1.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "request_in_writing": true,
+            "given_at_least_4_weeks_before_end": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "at_least_four_weeks_before_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "request_in_writing": true,
+            "given_at_least_4_weeks_before_end": false
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "at_least_four_weeks_before_end": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "request_in_writing": false,
+            "given_at_least_4_weeks_before_end": true
+          },
+          "reviewed_inputs": {
+            "written": false,
+            "at_least_four_weeks_before_end": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76a-3.json",
+      "candidate_sha256": "a2a3fb7ef68420a9232f4f9edfb21e26f836af797c7e284760f35acbb462afbb",
+      "reviewed_rules": {
+        "fair_work_s76a_refusal_conditions": "9a95f17c6b45bfbda343061f95e7b640542e8738d671f996132debc99f02b6a2"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76a_refusal_conditions"
+      },
+      "reference_variables": [
+        "fair_work_s76a_refusal_conditions"
+      ],
+      "findings": "The draft matches the required refusal conditions.",
+      "assumptions": "The contextual findings are supplied for a qualifying request.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "discussed_request_with_employee": true,
+            "genuinely_tried_to_reach_agreement": true,
+            "no_agreement_reached": true,
+            "considered_consequences_of_refusal": true,
+            "reasonable_business_grounds": true
+          },
+          "reviewed_inputs": {
+            "discussed": true,
+            "genuinely_tried": true,
+            "no_agreement": true,
+            "regard_to_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "discussed_request_with_employee": true,
+            "genuinely_tried_to_reach_agreement": true,
+            "no_agreement_reached": false,
+            "considered_consequences_of_refusal": true,
+            "reasonable_business_grounds": true
+          },
+          "reviewed_inputs": {
+            "discussed": true,
+            "genuinely_tried": true,
+            "no_agreement": false,
+            "regard_to_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76a-6.json",
+      "candidate_sha256": "2cabd4993eea07e791cc3a90325690456411d57bef0df1ced929d403d1123f57",
+      "reviewed_rules": {
+        "fair_work_s76a_refusal_contents": "b1c830834ceefea2986e2df883a6a61b805482204ef748a4dbe70852738f14c0"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76a_refusal_contents"
+      },
+      "reference_variables": [
+        "fair_work_s76a_refusal_contents"
+      ],
+      "findings": "The draft matches the conjunction if willingness includes the statutory alternative or statement of none.",
+      "assumptions": "The written response is a refusal. The effect input covers both sections 76B and 76C.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasons_for_refusal": true,
+            "business_grounds": true,
+            "grounds_application": true,
+            "extension_willingness": true,
+            "effect_of_sections": true
+          },
+          "reviewed_inputs": {
+            "reasons": true,
+            "particular_grounds": true,
+            "explains_application": true,
+            "alternatives_disclosed": true,
+            "effect_76b_76c": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasons_for_refusal": true,
+            "business_grounds": true,
+            "grounds_application": true,
+            "extension_willingness": false,
+            "effect_of_sections": true
+          },
+          "reviewed_inputs": {
+            "reasons": true,
+            "particular_grounds": true,
+            "explains_application": true,
+            "alternatives_disclosed": false,
+            "effect_76b_76c": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76b-1.json",
+      "candidate_sha256": "4a3ee0535e6d0abf41d12196e6baee9c0148a04e0bb95e51a0cf48b467240582",
+      "reviewed_rules": {
+        "fair_work_s76b_dispute_scope": "e5a3cd9d0a446cd1aababf38a0514903c79ae461b4e92278fee94742c89f079e"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76b_dispute_scope"
+      },
+      "reference_variables": [
+        "fair_work_s76b_dispute_scope"
+      ],
+      "findings": "The draft requires both refusal and elapsed time. Either route is sufficient.",
+      "assumptions": "The parties and request meet subsection 1 scope. Elapsed time includes no written response.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "employer_refused_request": true,
+            "twenty_one_days_passed_and_no_written_response": false
+          },
+          "reviewed_inputs": {
+            "employer_employee_dispute": true,
+            "qualifying_76_1_request": true,
+            "refused": true,
+            "twenty_one_days_passed": false,
+            "no_written_76a_response": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "employer_refused_request": false,
+            "twenty_one_days_passed_and_no_written_response": true
+          },
+          "reviewed_inputs": {
+            "employer_employee_dispute": true,
+            "qualifying_76_1_request": true,
+            "refused": false,
+            "twenty_one_days_passed": true,
+            "no_written_76a_response": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "employer_refused_request": false,
+            "twenty_one_days_passed_and_no_written_response": false
+          },
+          "reviewed_inputs": {
+            "employer_employee_dispute": true,
+            "qualifying_76_1_request": true,
+            "refused": false,
+            "twenty_one_days_passed": false,
+            "no_written_76a_response": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "employer_refused_request": true,
+            "twenty_one_days_passed_and_no_written_response": true
+          },
+          "reviewed_inputs": {
+            "employer_employee_dispute": true,
+            "qualifying_76_1_request": true,
+            "refused": true,
+            "twenty_one_days_passed": true,
+            "no_written_76a_response": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76c-3.json",
+      "candidate_sha256": "d27e114e48cd785618e830d71622c58dabc7e085438de5c62b2b3d2925cc2944",
+      "reviewed_rules": {
+        "fair_work_s76c_inconsistent_order_bar": "108706963a38ee6148aeb3fb8a73bed942ad448aaab6ce61f1e7b767078e21f8"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76c_inconsistent_order_bar"
+      },
+      "reference_variables": [
+        "fair_work_s76c_inconsistent_order_bar"
+      ],
+      "findings": "The draft requires both inconsistencies. Either bars an order under 1(c) or 1(d).",
+      "assumptions": "The order falls under 1(c) or 1(d) and the instrument term meets the prior applicability and exclusion conditions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": false,
+            "fair_work_instrument_term_consistent": true
+          },
+          "reviewed_inputs": {
+            "order_under_c_or_d": true,
+            "inconsistent_act": true,
+            "inconsistent_prior_applicable_instrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": true,
+            "fair_work_instrument_term_consistent": false
+          },
+          "reviewed_inputs": {
+            "order_under_c_or_d": true,
+            "inconsistent_act": false,
+            "inconsistent_prior_applicable_instrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": false,
+            "fair_work_instrument_term_consistent": false
+          },
+          "reviewed_inputs": {
+            "order_under_c_or_d": true,
+            "inconsistent_act": true,
+            "inconsistent_prior_applicable_instrument": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": true,
+            "fair_work_instrument_term_consistent": true
+          },
+          "reviewed_inputs": {
+            "order_under_c_or_d": true,
+            "inconsistent_act": false,
+            "inconsistent_prior_applicable_instrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-76c-4.json",
+      "candidate_sha256": "dc43d6839a869edbf006dcc6a9c07766a7b513b7cecd0887c573a98c84882e30",
+      "reviewed_rules": {
+        "fair_work_s76c_extension_safeguards": "26aaacafb9dd6afa95498da162d39b90d6f47c48d36345ea6d12972c77b55753"
+      },
+      "reference_formula": {
+        "var": "fair_work_s76c_extension_safeguards"
+      },
+      "reference_variables": [
+        "fair_work_s76c_extension_safeguards"
+      ],
+      "findings": "The draft omits the Commission satisfaction finding.",
+      "assumptions": "Fairness and consistency requirements are assumed met. The candidate input is an objective assessment.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasonable_prospect_resolved_without_order": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_no_reasonable_prospect": false,
+            "fairness_considered": true,
+            "consistent_act": true,
+            "consistent_instrument": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_prospect_resolved_without_order": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_no_reasonable_prospect": true,
+            "fairness_considered": true,
+            "consistent_act": true,
+            "consistent_instrument": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_prospect_resolved_without_order": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_no_reasonable_prospect": false,
+            "fairness_considered": true,
+            "consistent_act": true,
+            "consistent_instrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-77a-2.json",
+      "candidate_sha256": "20aa2e2ffae08d4cd0454dd4b789946f64db174646dcb36292d6886798b72462",
+      "reviewed_rules": {
+        "fair_work_s77a_stillborn_definition": "5ee4c1502a844c73173af2ff49b099ef8efdb3cf644aec4b8cc8d04b471a3c53"
+      },
+      "reference_formula": {
+        "var": "fair_work_s77a_stillborn_definition"
+      },
+      "reference_variables": [
+        "fair_work_s77a_stillborn_definition"
+      ],
+      "findings": "The draft misgroups the alternatives and can accept a child without either threshold.",
+      "assumptions": "Weight and gestation inputs are interpreted as meeting their respective thresholds. Breathing and heartbeat inputs mean occurrence since delivery.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "weight_at_delivery_grams": true,
+            "gestation_weeks": false,
+            "breathed_since_delivery": false,
+            "heart_beat_since_delivery": false
+          },
+          "reviewed_inputs": {
+            "weight_at_least_400": true,
+            "gestation_at_least_20": false,
+            "not_breathed_since_delivery": true,
+            "heart_not_beaten_since_delivery": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "weight_at_delivery_grams": false,
+            "gestation_weeks": false,
+            "breathed_since_delivery": false,
+            "heart_beat_since_delivery": false
+          },
+          "reviewed_inputs": {
+            "weight_at_least_400": false,
+            "gestation_at_least_20": false,
+            "not_breathed_since_delivery": true,
+            "heart_not_beaten_since_delivery": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "weight_at_delivery_grams": true,
+            "gestation_weeks": true,
+            "breathed_since_delivery": true,
+            "heart_beat_since_delivery": false
+          },
+          "reviewed_inputs": {
+            "weight_at_least_400": true,
+            "gestation_at_least_20": true,
+            "not_breathed_since_delivery": false,
+            "heart_not_beaten_since_delivery": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "weight_at_delivery_grams": true,
+            "gestation_weeks": true,
+            "breathed_since_delivery": false,
+            "heart_beat_since_delivery": false
+          },
+          "reviewed_inputs": {
+            "weight_at_least_400": true,
+            "gestation_at_least_20": true,
+            "not_breathed_since_delivery": true,
+            "heart_not_beaten_since_delivery": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/extensions/fair-work-77a-4.json",
+      "candidate_sha256": "66f94bc0c01dcee087b79dc73adf1e125cf970194b3af13c11c3b556b1f5d364",
+      "reviewed_rules": {
+        "fair_work_s77a_cancel": "7808eb284631bfe973415cab56c9aa53f82fef6bfc95cc05b4d84db05f9e2db9"
+      },
+      "reference_formula": {
+        "var": "fair_work_s77a_cancel"
+      },
+      "reference_variables": [
+        "fair_work_s77a_cancel"
+      ],
+      "findings": "Stillbirth and death within the window are alternatives. The draft requires both.",
+      "assumptions": "The employee is entitled, leave has not started and written cancellation is given. This isolates the cancellation route.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "child_stillborn": true,
+            "child_died_within_24_months": false,
+            "employee_entitled_to_unpaid_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "event_in_scope": true,
+            "entitled": true,
+            "leave_not_started": true,
+            "written_cancellation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "child_stillborn": false,
+            "child_died_within_24_months": true,
+            "employee_entitled_to_unpaid_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "event_in_scope": true,
+            "entitled": true,
+            "leave_not_started": true,
+            "written_cancellation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "child_stillborn": false,
+            "child_died_within_24_months": false,
+            "employee_entitled_to_unpaid_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "event_in_scope": false,
+            "entitled": true,
+            "leave_not_started": true,
+            "written_cancellation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_stillborn": true,
+            "child_died_within_24_months": true,
+            "employee_entitled_to_unpaid_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "event_in_scope": true,
+            "entitled": true,
+            "leave_not_started": true,
+            "written_cancellation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

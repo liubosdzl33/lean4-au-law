@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:43:06.450347+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76C",
+  "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+  "focus": "4",
+  "focus_span": {
+    "start": 1959,
+    "end": 2145,
+    "sha256": "eeaabaeccb9f0a5f53a0a668720a35db1157c27fee29309801bed00a12079c35"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the additional requirement for an extension order is met.",
+  "usage": {
+    "elapsed_ms": 1640.08,
+    "prompt_tokens": 310,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 125713637
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1640.08,
+        "prompt_tokens": 310,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 125713637
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "additional_requirement_met",
+    "meaning": "true means the Fair Work Commission is satisfied there is no reasonable prospect of the dispute being resolved without the order",
+    "inputs": [
+      "reasonable_prospect_resolved_without_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_prospect_resolved_without_order",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subjective judgment of the FWC is not modeled",
+      "the definition of 'reasonable prospect' is not quantified in the model",
+      "the context of the dispute is not included as an input"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "reasonable_prospect_resolved_without_order"
+    }
+  },
+  "evidence_span": {
+    "start": 1959,
+    "end": 2144,
+    "sha256": "d7b2b744d9fffcdda1721ee90eb27bbdc02832a6a341c3717df349672dfcda2e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

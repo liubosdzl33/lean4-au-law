@@ -1,0 +1,131 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "76",
+  "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+  "provision_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 1138,
+      "sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b"
+    },
+    "76(1)": {
+      "start": 159,
+      "end": 642,
+      "sha256": "31edafbebd8cb8c9621c07ff96485a7191ae77eb678c2926d98e14d1e8833100"
+    },
+    "76(2)": {
+      "start": 643,
+      "end": 938,
+      "sha256": "e46bd6f3318caf4ba024eca410ba3f05112404fd5bf2f0db59c172077e05fdec"
+    },
+    "76(7)": {
+      "start": 939,
+      "end": 1138,
+      "sha256": "77510fb95f8cd04772d8da02e7fee366b47bbe2a185114e087b07029fec11a19"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s76_extension_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 12,
+      "unit": "months",
+      "review_note": "The further period may be up to 12 months immediately following the available period.",
+      "passage_ids": [
+        "76(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "Written request must be given at least four weeks before the end of the available period.",
+      "passage_ids": [
+        "76(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s76_birth_placement_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "7",
+      "value": 24,
+      "unit": "months",
+      "review_note": "No extension beyond 24 months after birth or placement.",
+      "passage_ids": [
+        "76(7)"
+      ]
+    },
+    {
+      "id": "fair_work_s76_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "takes_section_71_for_available_period",
+        "further_immediately_after",
+        "within_12_months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takes_section_71_for_available_period"
+          },
+          {
+            "var": "further_immediately_after"
+          },
+          {
+            "var": "within_12_months"
+          }
+        ]
+      },
+      "review_note": "The employee taking the available period may request up to 12 further months immediately following it.",
+      "passage_ids": [
+        "76(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76_request_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "at_least_four_weeks_before_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "at_least_four_weeks_before_end"
+          }
+        ]
+      },
+      "review_note": "The request must be written and given at least four weeks before the available period ends.",
+      "passage_ids": [
+        "76(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s76_absolute_end_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "ends_within_24_months_after_birth_or_placement"
+      ],
+      "formula": {
+        "var": "ends_within_24_months_after_birth_or_placement"
+      },
+      "review_note": "The 24-month limit applies despite other Division provisions.",
+      "passage_ids": [
+        "76(7)"
+      ]
+    }
+  ]
+}

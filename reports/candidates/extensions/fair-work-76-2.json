@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:42:45.577090+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76",
+  "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period",
+  "extractor_version": 5,
+  "provision_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+  "focus": "2",
+  "focus_span": {
+    "start": 643,
+    "end": 939,
+    "sha256": "f084fa06652a97410e367a617bf8eb43ab3b38cefec8851a3b99683d3e4a7f14"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the request meets the writing and timing requirements.",
+  "usage": {
+    "elapsed_ms": 1887.5,
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 126140277
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1887.5,
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 126140277
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "request_meets_writing_and_timing_requirements",
+    "meaning": "true means the request is in writing and given to the employer at least 4 weeks before the end of the available parental leave period",
+    "inputs": [
+      "request_in_writing",
+      "given_at_least_4_weeks_before_end"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_in_writing",
+          "value": true
+        },
+        {
+          "input": "given_at_least_4_weeks_before_end",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the requirement to make the request while taking unpaid parental leave under section 71",
+      "does not model the restriction on extension beyond 24 months after birth or placement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "request_in_writing"
+      },
+      {
+        "var": "given_at_least_4_weeks_before_end"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 643,
+    "end": 784,
+    "sha256": "d0e5bc34c75899dce0c95037b8062abd3342d3c5335f9b8fe031d79c5226f3af"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

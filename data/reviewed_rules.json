@@ -59955,6 +59955,1202 @@
       "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s75_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 75 applies after the notified section 71 original period starts, if it is shorter than the available period.",
+      "boolean_inputs": [
+        "notice_under_74_original_71",
+        "original_less_available",
+        "original_started"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_under_74_original_71"
+          },
+          {
+            "var": "original_less_available"
+          },
+          {
+            "var": "original_started"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (1)"
+    },
+    {
+      "id": "fair_work_s75_base_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The available period starts at 12 months and is reduced by the specified periods.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2)"
+    },
+    {
+      "id": "fair_work_s75_required_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Deduct unpaid parental leave required under 73(2) or 82(2).",
+      "boolean_inputs": [
+        "required_under_73_2_or_82_2"
+      ],
+      "formula": {
+        "var": "required_under_73_2_or_82_2"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2)"
+    },
+    {
+      "id": "fair_work_s75_notional_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Deduct the notional flexible period if flexible leave was notified under 74(2) or 74(2A).",
+      "boolean_inputs": [
+        "flexible_notice_under_74_2_or_2a"
+      ],
+      "formula": {
+        "var": "flexible_notice_under_74_2_or_2a"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2)"
+    },
+    {
+      "id": "fair_work_s75_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Written notice of the first extension is due at least four weeks before the original end date.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (3)"
+    },
+    {
+      "id": "fair_work_s75_first_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "First extension by notice requires writing, timely notice and a new end date.",
+      "boolean_inputs": [
+        "written_notice",
+        "timely",
+        "specifies_new_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice"
+          },
+          {
+            "var": "timely"
+          },
+          {
+            "var": "specifies_new_end"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (3)"
+    },
+    {
+      "id": "fair_work_s75_one_notice_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only one extension is permitted under subsection 3.",
+      "boolean_inputs": [
+        "no_prior_notice_extension"
+      ],
+      "formula": {
+        "var": "no_prior_notice_extension"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (4)"
+    },
+    {
+      "id": "fair_work_s75_further_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Further extensions may be made by agreement.",
+      "boolean_inputs": [
+        "employer_agrees"
+      ],
+      "formula": {
+        "var": "employer_agrees"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (5)"
+    },
+    {
+      "id": "fair_work_s75_within_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 75 gives no entitlement to extend beyond the available period.",
+      "boolean_inputs": [
+        "new_end_within_available_period"
+      ],
+      "formula": {
+        "var": "new_end_within_available_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "75",
+      "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (6)"
+    },
+    {
+      "id": "fair_work_s76_extension_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The further period may be up to 12 months immediately following the available period.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Written request must be given at least four weeks before the end of the available period.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (2)"
+    },
+    {
+      "id": "fair_work_s76_birth_placement_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "No extension beyond 24 months after birth or placement.",
+      "unit": "months",
+      "value": 24,
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (7)"
+    },
+    {
+      "id": "fair_work_s76_request_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee taking the available period may request up to 12 further months immediately following it.",
+      "boolean_inputs": [
+        "takes_section_71_for_available_period",
+        "further_immediately_after",
+        "within_12_months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takes_section_71_for_available_period"
+          },
+          {
+            "var": "further_immediately_after"
+          },
+          {
+            "var": "within_12_months"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76_request_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The request must be written and given at least four weeks before the available period ends.",
+      "boolean_inputs": [
+        "written",
+        "at_least_four_weeks_before_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "at_least_four_weeks_before_end"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (2)"
+    },
+    {
+      "id": "fair_work_s76_absolute_end_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The 24-month limit applies despite other Division provisions.",
+      "boolean_inputs": [
+        "ends_within_24_months_after_birth_or_placement"
+      ],
+      "formula": {
+        "var": "ends_within_24_months_after_birth_or_placement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76",
+      "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (7)"
+    },
+    {
+      "id": "fair_work_s76a_response_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The employer must give a written response within 21 days of the qualifying request.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76a_response_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The written response duty applies to a request under 76(1).",
+      "boolean_inputs": [
+        "qualifying_76_1_request"
+      ],
+      "formula": {
+        "var": "qualifying_76_1_request"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76a_agreed_response",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Following discussion, the response may set out a different agreed extension.",
+      "boolean_inputs": [
+        "discussed",
+        "agreed_different_period",
+        "response_sets_out_agreed_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "agreed_different_period"
+          },
+          {
+            "var": "response_sets_out_agreed_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s76a_refusal_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All refusal conditions must hold. Reasonableness and genuine efforts remain contextual findings.",
+      "boolean_inputs": [
+        "discussed",
+        "genuinely_tried",
+        "no_agreement",
+        "regard_to_consequences",
+        "reasonable_business_grounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "genuinely_tried"
+          },
+          {
+            "var": "no_agreement"
+          },
+          {
+            "var": "regard_to_consequences"
+          },
+          {
+            "var": "reasonable_business_grounds"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s76a_alternative_not_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Genuine efforts do not require agreement to an extension that could reasonably be refused on business grounds.",
+      "boolean_inputs": [
+        "reasonable_grounds_for_alternative"
+      ],
+      "formula": {
+        "var": "reasonable_grounds_for_alternative"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s76a_illustrative_grounds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These grounds are illustrative and do not exhaust reasonable business grounds.",
+      "boolean_inputs": [
+        "too_costly",
+        "no_capacity_to_change_others",
+        "impractical_change_others_or_recruit",
+        "likely_significant_efficiency_productivity_loss",
+        "likely_significant_customer_service_impact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "too_costly"
+          },
+          {
+            "var": "no_capacity_to_change_others"
+          },
+          {
+            "var": "impractical_change_others_or_recruit"
+          },
+          {
+            "var": "likely_significant_efficiency_productivity_loss"
+          },
+          {
+            "var": "likely_significant_customer_service_impact"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s76a_alternatives_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The response must state the other extension the employer would accept or state there is none.",
+      "boolean_inputs": [
+        "sets_out_willing_alternative",
+        "states_no_willing_alternative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sets_out_willing_alternative"
+          },
+          {
+            "var": "states_no_willing_alternative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s76a_refusal_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written refusal must include reasons, particular grounds and their application, alternatives disclosure and the effect of 76B and 76C.",
+      "boolean_inputs": [
+        "reasons",
+        "particular_grounds",
+        "explains_application",
+        "alternatives_disclosed",
+        "effect_76b_76c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasons"
+          },
+          {
+            "var": "particular_grounds"
+          },
+          {
+            "var": "explains_application"
+          },
+          {
+            "var": "alternatives_disclosed"
+          },
+          {
+            "var": "effect_76b_76c"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76A",
+      "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s76b_dispute_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Refusal or 21 days without a written response brings an extension dispute within this section.",
+      "boolean_inputs": [
+        "employer_employee_dispute",
+        "qualifying_76_1_request",
+        "refused",
+        "twenty_one_days_passed",
+        "no_written_76a_response"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_employee_dispute"
+          },
+          {
+            "var": "qualifying_76_1_request"
+          },
+          {
+            "or": [
+              {
+                "var": "refused"
+              },
+              {
+                "and": [
+                  {
+                    "var": "twenty_one_days_passed"
+                  },
+                  {
+                    "var": "no_written_76a_response"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76B",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76b_workplace_referral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may refer an unresolved dispute after workplace discussions. Subsection 2 requires a workplace attempt.",
+      "boolean_inputs": [
+        "workplace_discussions",
+        "unresolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workplace_discussions"
+          },
+          {
+            "var": "unresolved"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76B",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s76b_nonarbitral_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On referral the FWC must first use non-arbitral means unless exceptional circumstances apply.",
+      "boolean_inputs": [
+        "referred",
+        "exceptional"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "not": {
+              "var": "exceptional"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76B",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s76b_arbitration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Arbitration is permitted in accordance with 76C.",
+      "boolean_inputs": [
+        "referred",
+        "in_accordance_with_76c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "in_accordance_with_76c"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76B",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s76b_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may appoint a person or industrial association for support or representation, subject to section 596 for lawyers or paid agents.",
+      "boolean_inputs": [
+        "party",
+        "appoints_person_or_association",
+        "for_dispute_or_fwc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "appoints_person_or_association"
+          },
+          {
+            "var": "for_dispute_or_fwc"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76B",
+      "provision_key": "v3:21eb838a89211cb649b810f51ec6b3269d5cbd9b73c39fe589170e3b2910460f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s76c_deemed_refusal_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may order refusal to be taken as made where no written response was given.",
+      "boolean_inputs": [
+        "no_written_76a_response"
+      ],
+      "formula": {
+        "var": "no_written_76a_response"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76c_grounds_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After refusal the FWC may make an order about whether the grounds are taken to be reasonable.",
+      "boolean_inputs": [
+        "employer_refused"
+      ],
+      "formula": {
+        "var": "employer_refused"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76c_further_steps_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may order appropriate further steps, having regard to section 76A, if satisfied there was no adequate response.",
+      "boolean_inputs": [
+        "fwc_satisfied_no_response_or_inadequate"
+      ],
+      "formula": {
+        "var": "fwc_satisfied_no_response_or_inadequate"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76c_extension_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may grant the request or order a different extension of up to 12 months immediately following the available period, subject to subsection 4.",
+      "boolean_inputs": [
+        "grant_requested",
+        "or_alternative_up_to_12_immediately"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grant_requested"
+          },
+          {
+            "var": "or_alternative_up_to_12_immediately"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1)"
+    },
+    {
+      "id": "fair_work_s76c_inconsistent_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Orders under 1(c) and 1(d) cannot conflict with the Act or a prior applicable instrument term, excluding an order under that paragraph.",
+      "boolean_inputs": [
+        "order_under_c_or_d",
+        "inconsistent_act",
+        "inconsistent_prior_applicable_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_c_or_d"
+          },
+          {
+            "or": [
+              {
+                "var": "inconsistent_act"
+              },
+              {
+                "var": "inconsistent_prior_applicable_instrument"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (3)"
+    },
+    {
+      "id": "fair_work_s76c_extension_safeguards",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An extension order needs the FWC satisfaction finding, fairness consideration and consistency; discretion remains.",
+      "boolean_inputs": [
+        "fwc_satisfied_no_reasonable_prospect",
+        "fairness_considered",
+        "consistent_act",
+        "consistent_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_no_reasonable_prospect"
+          },
+          {
+            "var": "fairness_considered"
+          },
+          {
+            "var": "consistent_act"
+          },
+          {
+            "var": "consistent_instrument"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (4)"
+    },
+    {
+      "id": "fair_work_s76c_fairness_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Fairness between employer and employee must be considered for every subsection 1 order.",
+      "boolean_inputs": [
+        "order_under_1",
+        "fairness_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_1"
+          },
+          {
+            "var": "fairness_considered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (2)"
+    },
+    {
+      "id": "fair_work_s76c_refusal_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under 1(a) deems the request refused.",
+      "boolean_inputs": [
+        "order_under_1a"
+      ],
+      "formula": {
+        "var": "order_under_1a"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (5)"
+    },
+    {
+      "id": "fair_work_s76c_grounds_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under 1(b)(i) deems the grounds reasonable.",
+      "boolean_inputs": [
+        "order_under_1b_i"
+      ],
+      "formula": {
+        "var": "order_under_1b_i"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (6)"
+    },
+    {
+      "id": "fair_work_s76c_grounds_unreasonable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under 1(b)(ii) deems the grounds not reasonable.",
+      "boolean_inputs": [
+        "order_under_1b_ii"
+      ],
+      "formula": {
+        "var": "order_under_1b_ii"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (6)"
+    },
+    {
+      "id": "fair_work_s76c_contravention_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person must not contravene a term of a subsection 1 order. This is a civil remedy provision.",
+      "boolean_inputs": [
+        "contravenes_order_term"
+      ],
+      "formula": {
+        "var": "contravenes_order_term"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "76C",
+      "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (7)"
+    },
+    {
+      "id": "fair_work_s77_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee whose leave has started may reduce it if the employer agrees.",
+      "boolean_inputs": [
+        "employer_agrees",
+        "period_started"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "period_started"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77",
+      "provision_key": "v3:27be449e83e3109bbb62c9f1e19118474fa403e219cdcc337cf40af5de79e400",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4bb00cb7b15f56755341cb49ecca5e6646c704624e32a62096ef18ba4df37a8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77 Reducing period of unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s77a_preserved_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Birth-related leave entitlement is preserved if the employee would have been entitled had the child been born alive.",
+      "boolean_inputs": [
+        "stillborn",
+        "entitled_if_born_alive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "entitled_if_born_alive"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s77a_weight_grams",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Stillbirth definition includes weight of at least 400 grams at delivery as one alternative.",
+      "unit": "grams",
+      "value": 400,
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s77a_gestation_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Gestation of at least 20 weeks is an alternative to the weight threshold.",
+      "unit": "weeks",
+      "value": 20,
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s77a_stillborn_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either weight or gestation threshold must hold, and both absence of breathing and heartbeat since delivery are required.",
+      "boolean_inputs": [
+        "weight_at_least_400",
+        "gestation_at_least_20",
+        "not_breathed_since_delivery",
+        "heart_not_beaten_since_delivery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "weight_at_least_400"
+              },
+              {
+                "var": "gestation_at_least_20"
+              }
+            ]
+          },
+          {
+            "var": "not_breathed_since_delivery"
+          },
+          {
+            "var": "heart_not_beaten_since_delivery"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s77a_birth_includes_stillbirth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division operates as if birth included stillbirth for the employee.",
+      "boolean_inputs": [
+        "stillbirth"
+      ],
+      "formula": {
+        "var": "stillbirth"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s77a_death_window_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The death route applies during the 24 months starting on the date of birth.",
+      "unit": "months",
+      "value": 24,
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s77a_return_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The specified return day is at least four weeks after the employer receives notice.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s77a_event_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The cancellation or return route applies on stillbirth or death during the 24-month birth window.",
+      "boolean_inputs": [
+        "stillborn",
+        "died_during_24_month_window"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stillborn"
+          },
+          {
+            "var": "died_during_24_month_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s77a_cancel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before leave starts an entitled employee may cancel by written notice in the specified circumstances.",
+      "boolean_inputs": [
+        "event_in_scope",
+        "entitled",
+        "leave_not_started",
+        "written_cancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "event_in_scope"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "leave_not_started"
+          },
+          {
+            "var": "written_cancellation"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s77a_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After leave starts the employee may give written notice of a specified return day at least four weeks after receipt.",
+      "boolean_inputs": [
+        "event_in_scope",
+        "entitled",
+        "leave_started",
+        "written_return_notice",
+        "specified_day_at_least_four_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "event_in_scope"
+          },
+          {
+            "var": "entitled"
+          },
+          {
+            "var": "leave_started"
+          },
+          {
+            "var": "written_return_notice"
+          },
+          {
+            "var": "specified_day_at_least_four_weeks"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s77a_agreement_unlimited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special cancellation and return provisions do not limit section 77 reductions by agreement.",
+      "boolean_inputs": [
+        "section_77_reduction"
+      ],
+      "formula": {
+        "var": "section_77_reduction"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "77A",
+      "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (7)"
     }
   ]
 }

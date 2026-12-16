@@ -29502,6 +29502,864 @@ theorem fair_work_s72a_notional_period_depends_on_all_notified_days_in_one_conti
 theorem fair_work_s72a_notional_period_rejecting_assignment :
     fair_work_s72a_notional_period false = false := rfl
 
+/- Reviewed on 2026-12-16. Section 75 applies after the notified section 71 original period starts, if it is shorter than the available period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_scope (notice_under_74_original_71 original_less_available original_started : Bool) : Bool :=
+  (notice_under_74_original_71 && original_less_available && original_started)
+theorem fair_work_s75_scope_satisfying_assignment :
+    fair_work_s75_scope true true true = true := rfl
+theorem fair_work_s75_scope_depends_on_notice_under_74_original_71 :
+    (fair_work_s75_scope false true true = false) ∧
+      fair_work_s75_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s75_scope_depends_on_original_less_available :
+    (fair_work_s75_scope true false true = false) ∧
+      fair_work_s75_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s75_scope_depends_on_original_started :
+    (fair_work_s75_scope true true false = false) ∧
+      fair_work_s75_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s75_scope_rejecting_assignment :
+    fair_work_s75_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The available period starts at 12 months and is reduced by the specified periods.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s75_base_months : Nat := 12
+theorem fair_work_s75_base_months_equals_12 : fair_work_s75_base_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. Deduct unpaid parental leave required under 73(2) or 82(2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_required_deduction (required_under_73_2_or_82_2 : Bool) : Bool :=
+  required_under_73_2_or_82_2
+theorem fair_work_s75_required_deduction_satisfying_assignment :
+    fair_work_s75_required_deduction true = true := rfl
+theorem fair_work_s75_required_deduction_depends_on_required_under_73_2_or_82_2 :
+    (fair_work_s75_required_deduction false = false) ∧
+      fair_work_s75_required_deduction true = true := by constructor <;> rfl
+theorem fair_work_s75_required_deduction_rejecting_assignment :
+    fair_work_s75_required_deduction false = false := rfl
+
+/- Reviewed on 2026-12-16. Deduct the notional flexible period if flexible leave was notified under 74(2) or 74(2A).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_notional_deduction (flexible_notice_under_74_2_or_2a : Bool) : Bool :=
+  flexible_notice_under_74_2_or_2a
+theorem fair_work_s75_notional_deduction_satisfying_assignment :
+    fair_work_s75_notional_deduction true = true := rfl
+theorem fair_work_s75_notional_deduction_depends_on_flexible_notice_under_74_2_or_2a :
+    (fair_work_s75_notional_deduction false = false) ∧
+      fair_work_s75_notional_deduction true = true := by constructor <;> rfl
+theorem fair_work_s75_notional_deduction_rejecting_assignment :
+    fair_work_s75_notional_deduction false = false := rfl
+
+/- Reviewed on 2026-12-16. Written notice of the first extension is due at least four weeks before the original end date.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s75_notice_weeks : Nat := 4
+theorem fair_work_s75_notice_weeks_equals_4 : fair_work_s75_notice_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. First extension by notice requires writing, timely notice and a new end date.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_first_extension (written_notice timely specifies_new_end : Bool) : Bool :=
+  (written_notice && timely && specifies_new_end)
+theorem fair_work_s75_first_extension_satisfying_assignment :
+    fair_work_s75_first_extension true true true = true := rfl
+theorem fair_work_s75_first_extension_depends_on_written_notice :
+    (fair_work_s75_first_extension false true true = false) ∧
+      fair_work_s75_first_extension true true true = true := by constructor <;> rfl
+theorem fair_work_s75_first_extension_depends_on_timely :
+    (fair_work_s75_first_extension true false true = false) ∧
+      fair_work_s75_first_extension true true true = true := by constructor <;> rfl
+theorem fair_work_s75_first_extension_depends_on_specifies_new_end :
+    (fair_work_s75_first_extension true true false = false) ∧
+      fair_work_s75_first_extension true true true = true := by constructor <;> rfl
+theorem fair_work_s75_first_extension_rejecting_assignment :
+    fair_work_s75_first_extension false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Only one extension is permitted under subsection 3.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_one_notice_extension (no_prior_notice_extension : Bool) : Bool :=
+  no_prior_notice_extension
+theorem fair_work_s75_one_notice_extension_satisfying_assignment :
+    fair_work_s75_one_notice_extension true = true := rfl
+theorem fair_work_s75_one_notice_extension_depends_on_no_prior_notice_extension :
+    (fair_work_s75_one_notice_extension false = false) ∧
+      fair_work_s75_one_notice_extension true = true := by constructor <;> rfl
+theorem fair_work_s75_one_notice_extension_rejecting_assignment :
+    fair_work_s75_one_notice_extension false = false := rfl
+
+/- Reviewed on 2026-12-16. Further extensions may be made by agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_further_agreement (employer_agrees : Bool) : Bool :=
+  employer_agrees
+theorem fair_work_s75_further_agreement_satisfying_assignment :
+    fair_work_s75_further_agreement true = true := rfl
+theorem fair_work_s75_further_agreement_depends_on_employer_agrees :
+    (fair_work_s75_further_agreement false = false) ∧
+      fair_work_s75_further_agreement true = true := by constructor <;> rfl
+theorem fair_work_s75_further_agreement_rejecting_assignment :
+    fair_work_s75_further_agreement false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 75 gives no entitlement to extend beyond the available period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb. -/
+def fair_work_s75_within_available (new_end_within_available_period : Bool) : Bool :=
+  new_end_within_available_period
+theorem fair_work_s75_within_available_satisfying_assignment :
+    fair_work_s75_within_available true = true := rfl
+theorem fair_work_s75_within_available_depends_on_new_end_within_available_period :
+    (fair_work_s75_within_available false = false) ∧
+      fair_work_s75_within_available true = true := by constructor <;> rfl
+theorem fair_work_s75_within_available_rejecting_assignment :
+    fair_work_s75_within_available false = false := rfl
+
+/- Reviewed on 2026-12-16. The further period may be up to 12 months immediately following the available period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s76_extension_months : Nat := 12
+theorem fair_work_s76_extension_months_equals_12 : fair_work_s76_extension_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. Written request must be given at least four weeks before the end of the available period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s76_notice_weeks : Nat := 4
+theorem fair_work_s76_notice_weeks_equals_4 : fair_work_s76_notice_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. No extension beyond 24 months after birth or placement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s76_birth_placement_months : Nat := 24
+theorem fair_work_s76_birth_placement_months_equals_24 : fair_work_s76_birth_placement_months = 24 := rfl
+
+/- Reviewed on 2026-12-16. The employee taking the available period may request up to 12 further months immediately following it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+def fair_work_s76_request_scope (takes_section_71_for_available_period further_immediately_after within_12_months : Bool) : Bool :=
+  (takes_section_71_for_available_period && further_immediately_after && within_12_months)
+theorem fair_work_s76_request_scope_satisfying_assignment :
+    fair_work_s76_request_scope true true true = true := rfl
+theorem fair_work_s76_request_scope_depends_on_takes_section_71_for_available_period :
+    (fair_work_s76_request_scope false true true = false) ∧
+      fair_work_s76_request_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s76_request_scope_depends_on_further_immediately_after :
+    (fair_work_s76_request_scope true false true = false) ∧
+      fair_work_s76_request_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s76_request_scope_depends_on_within_12_months :
+    (fair_work_s76_request_scope true true false = false) ∧
+      fair_work_s76_request_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s76_request_scope_rejecting_assignment :
+    fair_work_s76_request_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The request must be written and given at least four weeks before the available period ends.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+def fair_work_s76_request_form (written at_least_four_weeks_before_end : Bool) : Bool :=
+  (written && at_least_four_weeks_before_end)
+theorem fair_work_s76_request_form_satisfying_assignment :
+    fair_work_s76_request_form true true = true := rfl
+theorem fair_work_s76_request_form_depends_on_written :
+    (fair_work_s76_request_form false true = false) ∧
+      fair_work_s76_request_form true true = true := by constructor <;> rfl
+theorem fair_work_s76_request_form_depends_on_at_least_four_weeks_before_end :
+    (fair_work_s76_request_form true false = false) ∧
+      fair_work_s76_request_form true true = true := by constructor <;> rfl
+theorem fair_work_s76_request_form_rejecting_assignment :
+    fair_work_s76_request_form false false = false := rfl
+
+/- Reviewed on 2026-12-16. The 24-month limit applies despite other Division provisions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b. -/
+def fair_work_s76_absolute_end_limit (ends_within_24_months_after_birth_or_placement : Bool) : Bool :=
+  ends_within_24_months_after_birth_or_placement
+theorem fair_work_s76_absolute_end_limit_satisfying_assignment :
+    fair_work_s76_absolute_end_limit true = true := rfl
+theorem fair_work_s76_absolute_end_limit_depends_on_ends_within_24_months_after_birth_or_placement :
+    (fair_work_s76_absolute_end_limit false = false) ∧
+      fair_work_s76_absolute_end_limit true = true := by constructor <;> rfl
+theorem fair_work_s76_absolute_end_limit_rejecting_assignment :
+    fair_work_s76_absolute_end_limit false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer must give a written response within 21 days of the qualifying request.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s76a_response_days : Nat := 21
+theorem fair_work_s76a_response_days_equals_21 : fair_work_s76a_response_days = 21 := rfl
+
+/- Reviewed on 2026-12-16. The written response duty applies to a request under 76(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_response_due (qualifying_76_1_request : Bool) : Bool :=
+  qualifying_76_1_request
+theorem fair_work_s76a_response_due_satisfying_assignment :
+    fair_work_s76a_response_due true = true := rfl
+theorem fair_work_s76a_response_due_depends_on_qualifying_76_1_request :
+    (fair_work_s76a_response_due false = false) ∧
+      fair_work_s76a_response_due true = true := by constructor <;> rfl
+theorem fair_work_s76a_response_due_rejecting_assignment :
+    fair_work_s76a_response_due false = false := rfl
+
+/- Reviewed on 2026-12-16. Following discussion, the response may set out a different agreed extension.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_agreed_response (discussed agreed_different_period response_sets_out_agreed_period : Bool) : Bool :=
+  (discussed && agreed_different_period && response_sets_out_agreed_period)
+theorem fair_work_s76a_agreed_response_satisfying_assignment :
+    fair_work_s76a_agreed_response true true true = true := rfl
+theorem fair_work_s76a_agreed_response_depends_on_discussed :
+    (fair_work_s76a_agreed_response false true true = false) ∧
+      fair_work_s76a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_agreed_response_depends_on_agreed_different_period :
+    (fair_work_s76a_agreed_response true false true = false) ∧
+      fair_work_s76a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_agreed_response_depends_on_response_sets_out_agreed_period :
+    (fair_work_s76a_agreed_response true true false = false) ∧
+      fair_work_s76a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_agreed_response_rejecting_assignment :
+    fair_work_s76a_agreed_response false false false = false := rfl
+
+/- Reviewed on 2026-12-16. All refusal conditions must hold. Reasonableness and genuine efforts remain contextual findings.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_refusal_conditions (discussed genuinely_tried no_agreement regard_to_consequences reasonable_business_grounds : Bool) : Bool :=
+  (discussed && genuinely_tried && no_agreement && regard_to_consequences && reasonable_business_grounds)
+theorem fair_work_s76a_refusal_conditions_satisfying_assignment :
+    fair_work_s76a_refusal_conditions true true true true true = true := rfl
+theorem fair_work_s76a_refusal_conditions_depends_on_discussed :
+    (fair_work_s76a_refusal_conditions false true true true true = false) ∧
+      fair_work_s76a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_conditions_depends_on_genuinely_tried :
+    (fair_work_s76a_refusal_conditions true false true true true = false) ∧
+      fair_work_s76a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_conditions_depends_on_no_agreement :
+    (fair_work_s76a_refusal_conditions true true false true true = false) ∧
+      fair_work_s76a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_conditions_depends_on_regard_to_consequences :
+    (fair_work_s76a_refusal_conditions true true true false true = false) ∧
+      fair_work_s76a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_conditions_depends_on_reasonable_business_grounds :
+    (fair_work_s76a_refusal_conditions true true true true false = false) ∧
+      fair_work_s76a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_conditions_rejecting_assignment :
+    fair_work_s76a_refusal_conditions false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Genuine efforts do not require agreement to an extension that could reasonably be refused on business grounds.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_alternative_not_required (reasonable_grounds_for_alternative : Bool) : Bool :=
+  reasonable_grounds_for_alternative
+theorem fair_work_s76a_alternative_not_required_satisfying_assignment :
+    fair_work_s76a_alternative_not_required true = true := rfl
+theorem fair_work_s76a_alternative_not_required_depends_on_reasonable_grounds_for_alternative :
+    (fair_work_s76a_alternative_not_required false = false) ∧
+      fair_work_s76a_alternative_not_required true = true := by constructor <;> rfl
+theorem fair_work_s76a_alternative_not_required_rejecting_assignment :
+    fair_work_s76a_alternative_not_required false = false := rfl
+
+/- Reviewed on 2026-12-16. These grounds are illustrative and do not exhaust reasonable business grounds.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_illustrative_grounds (too_costly no_capacity_to_change_others impractical_change_others_or_recruit likely_significant_efficiency_productivity_loss likely_significant_customer_service_impact : Bool) : Bool :=
+  (too_costly || no_capacity_to_change_others || impractical_change_others_or_recruit || likely_significant_efficiency_productivity_loss || likely_significant_customer_service_impact)
+theorem fair_work_s76a_illustrative_grounds_satisfying_assignment :
+    fair_work_s76a_illustrative_grounds false false false false true = true := rfl
+theorem fair_work_s76a_illustrative_grounds_depends_on_too_costly :
+    (fair_work_s76a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s76a_illustrative_grounds true false false false false = true := by constructor <;> rfl
+theorem fair_work_s76a_illustrative_grounds_depends_on_no_capacity_to_change_others :
+    (fair_work_s76a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s76a_illustrative_grounds false true false false false = true := by constructor <;> rfl
+theorem fair_work_s76a_illustrative_grounds_depends_on_impractical_change_others_or_recruit :
+    (fair_work_s76a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s76a_illustrative_grounds false false true false false = true := by constructor <;> rfl
+theorem fair_work_s76a_illustrative_grounds_depends_on_likely_significant_efficiency_productivity_loss :
+    (fair_work_s76a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s76a_illustrative_grounds false false false true false = true := by constructor <;> rfl
+theorem fair_work_s76a_illustrative_grounds_depends_on_likely_significant_customer_service_impact :
+    (fair_work_s76a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s76a_illustrative_grounds false false false false true = true := by constructor <;> rfl
+theorem fair_work_s76a_illustrative_grounds_rejecting_assignment :
+    fair_work_s76a_illustrative_grounds false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The response must state the other extension the employer would accept or state there is none.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_alternatives_disclosure (sets_out_willing_alternative states_no_willing_alternative : Bool) : Bool :=
+  (sets_out_willing_alternative || states_no_willing_alternative)
+theorem fair_work_s76a_alternatives_disclosure_satisfying_assignment :
+    fair_work_s76a_alternatives_disclosure false true = true := rfl
+theorem fair_work_s76a_alternatives_disclosure_depends_on_sets_out_willing_alternative :
+    (fair_work_s76a_alternatives_disclosure false false = false) ∧
+      fair_work_s76a_alternatives_disclosure true false = true := by constructor <;> rfl
+theorem fair_work_s76a_alternatives_disclosure_depends_on_states_no_willing_alternative :
+    (fair_work_s76a_alternatives_disclosure false false = false) ∧
+      fair_work_s76a_alternatives_disclosure false true = true := by constructor <;> rfl
+theorem fair_work_s76a_alternatives_disclosure_rejecting_assignment :
+    fair_work_s76a_alternatives_disclosure false false = false := rfl
+
+/- Reviewed on 2026-12-16. A written refusal must include reasons, particular grounds and their application, alternatives disclosure and the effect of 76B and 76C.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac. -/
+def fair_work_s76a_refusal_contents (reasons particular_grounds explains_application alternatives_disclosed effect_76b_76c : Bool) : Bool :=
+  (reasons && particular_grounds && explains_application && alternatives_disclosed && effect_76b_76c)
+theorem fair_work_s76a_refusal_contents_satisfying_assignment :
+    fair_work_s76a_refusal_contents true true true true true = true := rfl
+theorem fair_work_s76a_refusal_contents_depends_on_reasons :
+    (fair_work_s76a_refusal_contents false true true true true = false) ∧
+      fair_work_s76a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_contents_depends_on_particular_grounds :
+    (fair_work_s76a_refusal_contents true false true true true = false) ∧
+      fair_work_s76a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_contents_depends_on_explains_application :
+    (fair_work_s76a_refusal_contents true true false true true = false) ∧
+      fair_work_s76a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_contents_depends_on_alternatives_disclosed :
+    (fair_work_s76a_refusal_contents true true true false true = false) ∧
+      fair_work_s76a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_contents_depends_on_effect_76b_76c :
+    (fair_work_s76a_refusal_contents true true true true false = false) ∧
+      fair_work_s76a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s76a_refusal_contents_rejecting_assignment :
+    fair_work_s76a_refusal_contents false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Refusal or 21 days without a written response brings an extension dispute within this section.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192. -/
+def fair_work_s76b_dispute_scope (employer_employee_dispute qualifying_76_1_request refused twenty_one_days_passed no_written_76a_response : Bool) : Bool :=
+  (employer_employee_dispute && qualifying_76_1_request && (refused || (twenty_one_days_passed && no_written_76a_response)))
+theorem fair_work_s76b_dispute_scope_satisfying_assignment :
+    fair_work_s76b_dispute_scope true true false true true = true := rfl
+theorem fair_work_s76b_dispute_scope_depends_on_employer_employee_dispute :
+    (fair_work_s76b_dispute_scope false true false true true = false) ∧
+      fair_work_s76b_dispute_scope true true false true true = true := by constructor <;> rfl
+theorem fair_work_s76b_dispute_scope_depends_on_qualifying_76_1_request :
+    (fair_work_s76b_dispute_scope true false false true true = false) ∧
+      fair_work_s76b_dispute_scope true true false true true = true := by constructor <;> rfl
+theorem fair_work_s76b_dispute_scope_depends_on_refused :
+    (fair_work_s76b_dispute_scope true true false false false = false) ∧
+      fair_work_s76b_dispute_scope true true true false false = true := by constructor <;> rfl
+theorem fair_work_s76b_dispute_scope_depends_on_twenty_one_days_passed :
+    (fair_work_s76b_dispute_scope true true false false true = false) ∧
+      fair_work_s76b_dispute_scope true true false true true = true := by constructor <;> rfl
+theorem fair_work_s76b_dispute_scope_depends_on_no_written_76a_response :
+    (fair_work_s76b_dispute_scope true true false true false = false) ∧
+      fair_work_s76b_dispute_scope true true false true true = true := by constructor <;> rfl
+theorem fair_work_s76b_dispute_scope_rejecting_assignment :
+    fair_work_s76b_dispute_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A party may refer an unresolved dispute after workplace discussions. Subsection 2 requires a workplace attempt.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192. -/
+def fair_work_s76b_workplace_referral (workplace_discussions unresolved : Bool) : Bool :=
+  (workplace_discussions && unresolved)
+theorem fair_work_s76b_workplace_referral_satisfying_assignment :
+    fair_work_s76b_workplace_referral true true = true := rfl
+theorem fair_work_s76b_workplace_referral_depends_on_workplace_discussions :
+    (fair_work_s76b_workplace_referral false true = false) ∧
+      fair_work_s76b_workplace_referral true true = true := by constructor <;> rfl
+theorem fair_work_s76b_workplace_referral_depends_on_unresolved :
+    (fair_work_s76b_workplace_referral true false = false) ∧
+      fair_work_s76b_workplace_referral true true = true := by constructor <;> rfl
+theorem fair_work_s76b_workplace_referral_rejecting_assignment :
+    fair_work_s76b_workplace_referral false false = false := rfl
+
+/- Reviewed on 2026-12-16. On referral the FWC must first use non-arbitral means unless exceptional circumstances apply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192. -/
+def fair_work_s76b_nonarbitral_first (referred exceptional : Bool) : Bool :=
+  (referred && (!exceptional))
+theorem fair_work_s76b_nonarbitral_first_satisfying_assignment :
+    fair_work_s76b_nonarbitral_first true false = true := rfl
+theorem fair_work_s76b_nonarbitral_first_depends_on_referred :
+    (fair_work_s76b_nonarbitral_first false false = false) ∧
+      fair_work_s76b_nonarbitral_first true false = true := by constructor <;> rfl
+theorem fair_work_s76b_nonarbitral_first_depends_on_exceptional :
+    (fair_work_s76b_nonarbitral_first true false = true) ∧
+      fair_work_s76b_nonarbitral_first true true = false := by constructor <;> rfl
+theorem fair_work_s76b_nonarbitral_first_rejecting_assignment :
+    fair_work_s76b_nonarbitral_first false false = false := rfl
+
+/- Reviewed on 2026-12-16. Arbitration is permitted in accordance with 76C.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192. -/
+def fair_work_s76b_arbitration (referred in_accordance_with_76c : Bool) : Bool :=
+  (referred && in_accordance_with_76c)
+theorem fair_work_s76b_arbitration_satisfying_assignment :
+    fair_work_s76b_arbitration true true = true := rfl
+theorem fair_work_s76b_arbitration_depends_on_referred :
+    (fair_work_s76b_arbitration false true = false) ∧
+      fair_work_s76b_arbitration true true = true := by constructor <;> rfl
+theorem fair_work_s76b_arbitration_depends_on_in_accordance_with_76c :
+    (fair_work_s76b_arbitration true false = false) ∧
+      fair_work_s76b_arbitration true true = true := by constructor <;> rfl
+theorem fair_work_s76b_arbitration_rejecting_assignment :
+    fair_work_s76b_arbitration false false = false := rfl
+
+/- Reviewed on 2026-12-16. A party may appoint a person or industrial association for support or representation, subject to section 596 for lawyers or paid agents.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76B Disputes about extension of period of unpaid parental leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d6e3156c9440dfa1f69eac0b264b6ff3bb9509cc9a6ef0e71988c03d24ecf192. -/
+def fair_work_s76b_representation (party appoints_person_or_association for_dispute_or_fwc : Bool) : Bool :=
+  (party && appoints_person_or_association && for_dispute_or_fwc)
+theorem fair_work_s76b_representation_satisfying_assignment :
+    fair_work_s76b_representation true true true = true := rfl
+theorem fair_work_s76b_representation_depends_on_party :
+    (fair_work_s76b_representation false true true = false) ∧
+      fair_work_s76b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s76b_representation_depends_on_appoints_person_or_association :
+    (fair_work_s76b_representation true false true = false) ∧
+      fair_work_s76b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s76b_representation_depends_on_for_dispute_or_fwc :
+    (fair_work_s76b_representation true true false = false) ∧
+      fair_work_s76b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s76b_representation_rejecting_assignment :
+    fair_work_s76b_representation false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may order refusal to be taken as made where no written response was given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_deemed_refusal_order (no_written_76a_response : Bool) : Bool :=
+  no_written_76a_response
+theorem fair_work_s76c_deemed_refusal_order_satisfying_assignment :
+    fair_work_s76c_deemed_refusal_order true = true := rfl
+theorem fair_work_s76c_deemed_refusal_order_depends_on_no_written_76a_response :
+    (fair_work_s76c_deemed_refusal_order false = false) ∧
+      fair_work_s76c_deemed_refusal_order true = true := by constructor <;> rfl
+theorem fair_work_s76c_deemed_refusal_order_rejecting_assignment :
+    fair_work_s76c_deemed_refusal_order false = false := rfl
+
+/- Reviewed on 2026-12-16. After refusal the FWC may make an order about whether the grounds are taken to be reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_grounds_order (employer_refused : Bool) : Bool :=
+  employer_refused
+theorem fair_work_s76c_grounds_order_satisfying_assignment :
+    fair_work_s76c_grounds_order true = true := rfl
+theorem fair_work_s76c_grounds_order_depends_on_employer_refused :
+    (fair_work_s76c_grounds_order false = false) ∧
+      fair_work_s76c_grounds_order true = true := by constructor <;> rfl
+theorem fair_work_s76c_grounds_order_rejecting_assignment :
+    fair_work_s76c_grounds_order false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may order appropriate further steps, having regard to section 76A, if satisfied there was no adequate response.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_further_steps_order (fwc_satisfied_no_response_or_inadequate : Bool) : Bool :=
+  fwc_satisfied_no_response_or_inadequate
+theorem fair_work_s76c_further_steps_order_satisfying_assignment :
+    fair_work_s76c_further_steps_order true = true := rfl
+theorem fair_work_s76c_further_steps_order_depends_on_fwc_satisfied_no_response_or_inadequate :
+    (fair_work_s76c_further_steps_order false = false) ∧
+      fair_work_s76c_further_steps_order true = true := by constructor <;> rfl
+theorem fair_work_s76c_further_steps_order_rejecting_assignment :
+    fair_work_s76c_further_steps_order false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may grant the request or order a different extension of up to 12 months immediately following the available period, subject to subsection 4.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_extension_order (grant_requested or_alternative_up_to_12_immediately : Bool) : Bool :=
+  (grant_requested || or_alternative_up_to_12_immediately)
+theorem fair_work_s76c_extension_order_satisfying_assignment :
+    fair_work_s76c_extension_order false true = true := rfl
+theorem fair_work_s76c_extension_order_depends_on_grant_requested :
+    (fair_work_s76c_extension_order false false = false) ∧
+      fair_work_s76c_extension_order true false = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_order_depends_on_or_alternative_up_to_12_immediately :
+    (fair_work_s76c_extension_order false false = false) ∧
+      fair_work_s76c_extension_order false true = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_order_rejecting_assignment :
+    fair_work_s76c_extension_order false false = false := rfl
+
+/- Reviewed on 2026-12-16. Orders under 1(c) and 1(d) cannot conflict with the Act or a prior applicable instrument term, excluding an order under that paragraph.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_inconsistent_order_bar (order_under_c_or_d inconsistent_act inconsistent_prior_applicable_instrument : Bool) : Bool :=
+  (order_under_c_or_d && (inconsistent_act || inconsistent_prior_applicable_instrument))
+theorem fair_work_s76c_inconsistent_order_bar_satisfying_assignment :
+    fair_work_s76c_inconsistent_order_bar true false true = true := rfl
+theorem fair_work_s76c_inconsistent_order_bar_depends_on_order_under_c_or_d :
+    (fair_work_s76c_inconsistent_order_bar false false true = false) ∧
+      fair_work_s76c_inconsistent_order_bar true false true = true := by constructor <;> rfl
+theorem fair_work_s76c_inconsistent_order_bar_depends_on_inconsistent_act :
+    (fair_work_s76c_inconsistent_order_bar true false false = false) ∧
+      fair_work_s76c_inconsistent_order_bar true true false = true := by constructor <;> rfl
+theorem fair_work_s76c_inconsistent_order_bar_depends_on_inconsistent_prior_applicable_instrument :
+    (fair_work_s76c_inconsistent_order_bar true false false = false) ∧
+      fair_work_s76c_inconsistent_order_bar true false true = true := by constructor <;> rfl
+theorem fair_work_s76c_inconsistent_order_bar_rejecting_assignment :
+    fair_work_s76c_inconsistent_order_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An extension order needs the FWC satisfaction finding, fairness consideration and consistency; discretion remains.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_extension_safeguards (fwc_satisfied_no_reasonable_prospect fairness_considered consistent_act consistent_instrument : Bool) : Bool :=
+  (fwc_satisfied_no_reasonable_prospect && fairness_considered && consistent_act && consistent_instrument)
+theorem fair_work_s76c_extension_safeguards_satisfying_assignment :
+    fair_work_s76c_extension_safeguards true true true true = true := rfl
+theorem fair_work_s76c_extension_safeguards_depends_on_fwc_satisfied_no_reasonable_prospect :
+    (fair_work_s76c_extension_safeguards false true true true = false) ∧
+      fair_work_s76c_extension_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_safeguards_depends_on_fairness_considered :
+    (fair_work_s76c_extension_safeguards true false true true = false) ∧
+      fair_work_s76c_extension_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_safeguards_depends_on_consistent_act :
+    (fair_work_s76c_extension_safeguards true true false true = false) ∧
+      fair_work_s76c_extension_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_safeguards_depends_on_consistent_instrument :
+    (fair_work_s76c_extension_safeguards true true true false = false) ∧
+      fair_work_s76c_extension_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s76c_extension_safeguards_rejecting_assignment :
+    fair_work_s76c_extension_safeguards false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Fairness between employer and employee must be considered for every subsection 1 order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_fairness_required (order_under_1 fairness_considered : Bool) : Bool :=
+  (order_under_1 && fairness_considered)
+theorem fair_work_s76c_fairness_required_satisfying_assignment :
+    fair_work_s76c_fairness_required true true = true := rfl
+theorem fair_work_s76c_fairness_required_depends_on_order_under_1 :
+    (fair_work_s76c_fairness_required false true = false) ∧
+      fair_work_s76c_fairness_required true true = true := by constructor <;> rfl
+theorem fair_work_s76c_fairness_required_depends_on_fairness_considered :
+    (fair_work_s76c_fairness_required true false = false) ∧
+      fair_work_s76c_fairness_required true true = true := by constructor <;> rfl
+theorem fair_work_s76c_fairness_required_rejecting_assignment :
+    fair_work_s76c_fairness_required false false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(a) deems the request refused.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_refusal_deemed (order_under_1a : Bool) : Bool :=
+  order_under_1a
+theorem fair_work_s76c_refusal_deemed_satisfying_assignment :
+    fair_work_s76c_refusal_deemed true = true := rfl
+theorem fair_work_s76c_refusal_deemed_depends_on_order_under_1a :
+    (fair_work_s76c_refusal_deemed false = false) ∧
+      fair_work_s76c_refusal_deemed true = true := by constructor <;> rfl
+theorem fair_work_s76c_refusal_deemed_rejecting_assignment :
+    fair_work_s76c_refusal_deemed false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(b)(i) deems the grounds reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_grounds_reasonable (order_under_1b_i : Bool) : Bool :=
+  order_under_1b_i
+theorem fair_work_s76c_grounds_reasonable_satisfying_assignment :
+    fair_work_s76c_grounds_reasonable true = true := rfl
+theorem fair_work_s76c_grounds_reasonable_depends_on_order_under_1b_i :
+    (fair_work_s76c_grounds_reasonable false = false) ∧
+      fair_work_s76c_grounds_reasonable true = true := by constructor <;> rfl
+theorem fair_work_s76c_grounds_reasonable_rejecting_assignment :
+    fair_work_s76c_grounds_reasonable false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(b)(ii) deems the grounds not reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_grounds_unreasonable (order_under_1b_ii : Bool) : Bool :=
+  order_under_1b_ii
+theorem fair_work_s76c_grounds_unreasonable_satisfying_assignment :
+    fair_work_s76c_grounds_unreasonable true = true := rfl
+theorem fair_work_s76c_grounds_unreasonable_depends_on_order_under_1b_ii :
+    (fair_work_s76c_grounds_unreasonable false = false) ∧
+      fair_work_s76c_grounds_unreasonable true = true := by constructor <;> rfl
+theorem fair_work_s76c_grounds_unreasonable_rejecting_assignment :
+    fair_work_s76c_grounds_unreasonable false = false := rfl
+
+/- Reviewed on 2026-12-16. A person must not contravene a term of a subsection 1 order. This is a civil remedy provision.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9. -/
+def fair_work_s76c_contravention_prohibited (contravenes_order_term : Bool) : Bool :=
+  contravenes_order_term
+theorem fair_work_s76c_contravention_prohibited_satisfying_assignment :
+    fair_work_s76c_contravention_prohibited true = true := rfl
+theorem fair_work_s76c_contravention_prohibited_depends_on_contravenes_order_term :
+    (fair_work_s76c_contravention_prohibited false = false) ∧
+      fair_work_s76c_contravention_prohibited true = true := by constructor <;> rfl
+theorem fair_work_s76c_contravention_prohibited_rejecting_assignment :
+    fair_work_s76c_contravention_prohibited false = false := rfl
+
+/- Reviewed on 2026-12-16. An employee whose leave has started may reduce it if the employer agrees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77 Reducing period of unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b4bb00cb7b15f56755341cb49ecca5e6646c704624e32a62096ef18ba4df37a8. -/
+def fair_work_s77_reduction (employer_agrees period_started : Bool) : Bool :=
+  (employer_agrees && period_started)
+theorem fair_work_s77_reduction_satisfying_assignment :
+    fair_work_s77_reduction true true = true := rfl
+theorem fair_work_s77_reduction_depends_on_employer_agrees :
+    (fair_work_s77_reduction false true = false) ∧
+      fair_work_s77_reduction true true = true := by constructor <;> rfl
+theorem fair_work_s77_reduction_depends_on_period_started :
+    (fair_work_s77_reduction true false = false) ∧
+      fair_work_s77_reduction true true = true := by constructor <;> rfl
+theorem fair_work_s77_reduction_rejecting_assignment :
+    fair_work_s77_reduction false false = false := rfl
+
+/- Reviewed on 2026-12-16. Birth-related leave entitlement is preserved if the employee would have been entitled had the child been born alive.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_preserved_entitlement (stillborn entitled_if_born_alive : Bool) : Bool :=
+  (stillborn && entitled_if_born_alive)
+theorem fair_work_s77a_preserved_entitlement_satisfying_assignment :
+    fair_work_s77a_preserved_entitlement true true = true := rfl
+theorem fair_work_s77a_preserved_entitlement_depends_on_stillborn :
+    (fair_work_s77a_preserved_entitlement false true = false) ∧
+      fair_work_s77a_preserved_entitlement true true = true := by constructor <;> rfl
+theorem fair_work_s77a_preserved_entitlement_depends_on_entitled_if_born_alive :
+    (fair_work_s77a_preserved_entitlement true false = false) ∧
+      fair_work_s77a_preserved_entitlement true true = true := by constructor <;> rfl
+theorem fair_work_s77a_preserved_entitlement_rejecting_assignment :
+    fair_work_s77a_preserved_entitlement false false = false := rfl
+
+/- Reviewed on 2026-12-16. Stillbirth definition includes weight of at least 400 grams at delivery as one alternative.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+/-- The source amount is expressed in grams. -/
+def fair_work_s77a_weight_grams : Nat := 400
+theorem fair_work_s77a_weight_grams_equals_400 : fair_work_s77a_weight_grams = 400 := rfl
+
+/- Reviewed on 2026-12-16. Gestation of at least 20 weeks is an alternative to the weight threshold.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s77a_gestation_weeks : Nat := 20
+theorem fair_work_s77a_gestation_weeks_equals_20 : fair_work_s77a_gestation_weeks = 20 := rfl
+
+/- Reviewed on 2026-12-16. Either weight or gestation threshold must hold, and both absence of breathing and heartbeat since delivery are required.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_stillborn_definition (weight_at_least_400 gestation_at_least_20 not_breathed_since_delivery heart_not_beaten_since_delivery : Bool) : Bool :=
+  ((weight_at_least_400 || gestation_at_least_20) && not_breathed_since_delivery && heart_not_beaten_since_delivery)
+theorem fair_work_s77a_stillborn_definition_satisfying_assignment :
+    fair_work_s77a_stillborn_definition false true true true = true := rfl
+theorem fair_work_s77a_stillborn_definition_depends_on_weight_at_least_400 :
+    (fair_work_s77a_stillborn_definition false false true true = false) ∧
+      fair_work_s77a_stillborn_definition true false true true = true := by constructor <;> rfl
+theorem fair_work_s77a_stillborn_definition_depends_on_gestation_at_least_20 :
+    (fair_work_s77a_stillborn_definition false false true true = false) ∧
+      fair_work_s77a_stillborn_definition false true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_stillborn_definition_depends_on_not_breathed_since_delivery :
+    (fair_work_s77a_stillborn_definition false true false true = false) ∧
+      fair_work_s77a_stillborn_definition false true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_stillborn_definition_depends_on_heart_not_beaten_since_delivery :
+    (fair_work_s77a_stillborn_definition false true true false = false) ∧
+      fair_work_s77a_stillborn_definition false true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_stillborn_definition_rejecting_assignment :
+    fair_work_s77a_stillborn_definition false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Division operates as if birth included stillbirth for the employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_birth_includes_stillbirth (stillbirth : Bool) : Bool :=
+  stillbirth
+theorem fair_work_s77a_birth_includes_stillbirth_satisfying_assignment :
+    fair_work_s77a_birth_includes_stillbirth true = true := rfl
+theorem fair_work_s77a_birth_includes_stillbirth_depends_on_stillbirth :
+    (fair_work_s77a_birth_includes_stillbirth false = false) ∧
+      fair_work_s77a_birth_includes_stillbirth true = true := by constructor <;> rfl
+theorem fair_work_s77a_birth_includes_stillbirth_rejecting_assignment :
+    fair_work_s77a_birth_includes_stillbirth false = false := rfl
+
+/- Reviewed on 2026-12-16. The death route applies during the 24 months starting on the date of birth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s77a_death_window_months : Nat := 24
+theorem fair_work_s77a_death_window_months_equals_24 : fair_work_s77a_death_window_months = 24 := rfl
+
+/- Reviewed on 2026-12-16. The specified return day is at least four weeks after the employer receives notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s77a_return_notice_weeks : Nat := 4
+theorem fair_work_s77a_return_notice_weeks_equals_4 : fair_work_s77a_return_notice_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. The cancellation or return route applies on stillbirth or death during the 24-month birth window.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_event_scope (stillborn died_during_24_month_window : Bool) : Bool :=
+  (stillborn || died_during_24_month_window)
+theorem fair_work_s77a_event_scope_satisfying_assignment :
+    fair_work_s77a_event_scope false true = true := rfl
+theorem fair_work_s77a_event_scope_depends_on_stillborn :
+    (fair_work_s77a_event_scope false false = false) ∧
+      fair_work_s77a_event_scope true false = true := by constructor <;> rfl
+theorem fair_work_s77a_event_scope_depends_on_died_during_24_month_window :
+    (fair_work_s77a_event_scope false false = false) ∧
+      fair_work_s77a_event_scope false true = true := by constructor <;> rfl
+theorem fair_work_s77a_event_scope_rejecting_assignment :
+    fair_work_s77a_event_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Before leave starts an entitled employee may cancel by written notice in the specified circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_cancel (event_in_scope entitled leave_not_started written_cancellation : Bool) : Bool :=
+  (event_in_scope && entitled && leave_not_started && written_cancellation)
+theorem fair_work_s77a_cancel_satisfying_assignment :
+    fair_work_s77a_cancel true true true true = true := rfl
+theorem fair_work_s77a_cancel_depends_on_event_in_scope :
+    (fair_work_s77a_cancel false true true true = false) ∧
+      fair_work_s77a_cancel true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_cancel_depends_on_entitled :
+    (fair_work_s77a_cancel true false true true = false) ∧
+      fair_work_s77a_cancel true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_cancel_depends_on_leave_not_started :
+    (fair_work_s77a_cancel true true false true = false) ∧
+      fair_work_s77a_cancel true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_cancel_depends_on_written_cancellation :
+    (fair_work_s77a_cancel true true true false = false) ∧
+      fair_work_s77a_cancel true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_cancel_rejecting_assignment :
+    fair_work_s77a_cancel false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. After leave starts the employee may give written notice of a specified return day at least four weeks after receipt.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_return (event_in_scope entitled leave_started written_return_notice specified_day_at_least_four_weeks : Bool) : Bool :=
+  (event_in_scope && entitled && leave_started && written_return_notice && specified_day_at_least_four_weeks)
+theorem fair_work_s77a_return_satisfying_assignment :
+    fair_work_s77a_return true true true true true = true := rfl
+theorem fair_work_s77a_return_depends_on_event_in_scope :
+    (fair_work_s77a_return false true true true true = false) ∧
+      fair_work_s77a_return true true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_return_depends_on_entitled :
+    (fair_work_s77a_return true false true true true = false) ∧
+      fair_work_s77a_return true true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_return_depends_on_leave_started :
+    (fair_work_s77a_return true true false true true = false) ∧
+      fair_work_s77a_return true true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_return_depends_on_written_return_notice :
+    (fair_work_s77a_return true true true false true = false) ∧
+      fair_work_s77a_return true true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_return_depends_on_specified_day_at_least_four_weeks :
+    (fair_work_s77a_return true true true true false = false) ∧
+      fair_work_s77a_return true true true true true = true := by constructor <;> rfl
+theorem fair_work_s77a_return_rejecting_assignment :
+    fair_work_s77a_return false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The special cancellation and return provisions do not limit section 77 reductions by agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea. -/
+def fair_work_s77a_agreement_unlimited (section_77_reduction : Bool) : Bool :=
+  section_77_reduction
+theorem fair_work_s77a_agreement_unlimited_satisfying_assignment :
+    fair_work_s77a_agreement_unlimited true = true := rfl
+theorem fair_work_s77a_agreement_unlimited_depends_on_section_77_reduction :
+    (fair_work_s77a_agreement_unlimited false = false) ∧
+      fair_work_s77a_agreement_unlimited true = true := by constructor <;> rfl
+theorem fair_work_s77a_agreement_unlimited_rejecting_assignment :
+    fair_work_s77a_agreement_unlimited false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -44245,6 +45103,498 @@ theorem fair_work_s72a_notional_period_input_assignments_are_distinct : (boolean
 theorem fair_work_s72a_notional_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_work_s72a_notional_period_truth_table_true_count : booleanTrueCount fair_work_s72a_notional_period_truth_table = 1 := by decide
 theorem fair_work_s72a_notional_period_truth_table_false_count : booleanFalseCount fair_work_s72a_notional_period_truth_table = 1 := by decide
+
+def fair_work_s75_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_under_74_original_71, original_less_available, original_started] =>
+        fair_work_s75_scope notice_under_74_original_71 original_less_available original_started
+    | _ => false)
+theorem fair_work_s75_scope_truth_table_row_count : fair_work_s75_scope_truth_table.length = 8 := by simp [fair_work_s75_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s75_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s75_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s75_scope_truth_table_true_count : booleanTrueCount fair_work_s75_scope_truth_table = 1 := by decide
+theorem fair_work_s75_scope_truth_table_false_count : booleanFalseCount fair_work_s75_scope_truth_table = 7 := by decide
+
+def fair_work_s75_required_deduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [required_under_73_2_or_82_2] =>
+        fair_work_s75_required_deduction required_under_73_2_or_82_2
+    | _ => false)
+theorem fair_work_s75_required_deduction_truth_table_row_count : fair_work_s75_required_deduction_truth_table.length = 2 := by simp [fair_work_s75_required_deduction_truth_table, booleanAssignments_length]
+theorem fair_work_s75_required_deduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s75_required_deduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s75_required_deduction_truth_table_true_count : booleanTrueCount fair_work_s75_required_deduction_truth_table = 1 := by decide
+theorem fair_work_s75_required_deduction_truth_table_false_count : booleanFalseCount fair_work_s75_required_deduction_truth_table = 1 := by decide
+
+def fair_work_s75_notional_deduction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [flexible_notice_under_74_2_or_2a] =>
+        fair_work_s75_notional_deduction flexible_notice_under_74_2_or_2a
+    | _ => false)
+theorem fair_work_s75_notional_deduction_truth_table_row_count : fair_work_s75_notional_deduction_truth_table.length = 2 := by simp [fair_work_s75_notional_deduction_truth_table, booleanAssignments_length]
+theorem fair_work_s75_notional_deduction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s75_notional_deduction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s75_notional_deduction_truth_table_true_count : booleanTrueCount fair_work_s75_notional_deduction_truth_table = 1 := by decide
+theorem fair_work_s75_notional_deduction_truth_table_false_count : booleanFalseCount fair_work_s75_notional_deduction_truth_table = 1 := by decide
+
+def fair_work_s75_first_extension_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written_notice, timely, specifies_new_end] =>
+        fair_work_s75_first_extension written_notice timely specifies_new_end
+    | _ => false)
+theorem fair_work_s75_first_extension_truth_table_row_count : fair_work_s75_first_extension_truth_table.length = 8 := by simp [fair_work_s75_first_extension_truth_table, booleanAssignments_length]
+theorem fair_work_s75_first_extension_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s75_first_extension_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s75_first_extension_truth_table_true_count : booleanTrueCount fair_work_s75_first_extension_truth_table = 1 := by decide
+theorem fair_work_s75_first_extension_truth_table_false_count : booleanFalseCount fair_work_s75_first_extension_truth_table = 7 := by decide
+
+def fair_work_s75_one_notice_extension_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [no_prior_notice_extension] =>
+        fair_work_s75_one_notice_extension no_prior_notice_extension
+    | _ => false)
+theorem fair_work_s75_one_notice_extension_truth_table_row_count : fair_work_s75_one_notice_extension_truth_table.length = 2 := by simp [fair_work_s75_one_notice_extension_truth_table, booleanAssignments_length]
+theorem fair_work_s75_one_notice_extension_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s75_one_notice_extension_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s75_one_notice_extension_truth_table_true_count : booleanTrueCount fair_work_s75_one_notice_extension_truth_table = 1 := by decide
+theorem fair_work_s75_one_notice_extension_truth_table_false_count : booleanFalseCount fair_work_s75_one_notice_extension_truth_table = 1 := by decide
+
+def fair_work_s75_further_agreement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_agrees] =>
+        fair_work_s75_further_agreement employer_agrees
+    | _ => false)
+theorem fair_work_s75_further_agreement_truth_table_row_count : fair_work_s75_further_agreement_truth_table.length = 2 := by simp [fair_work_s75_further_agreement_truth_table, booleanAssignments_length]
+theorem fair_work_s75_further_agreement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s75_further_agreement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s75_further_agreement_truth_table_true_count : booleanTrueCount fair_work_s75_further_agreement_truth_table = 1 := by decide
+theorem fair_work_s75_further_agreement_truth_table_false_count : booleanFalseCount fair_work_s75_further_agreement_truth_table = 1 := by decide
+
+def fair_work_s75_within_available_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [new_end_within_available_period] =>
+        fair_work_s75_within_available new_end_within_available_period
+    | _ => false)
+theorem fair_work_s75_within_available_truth_table_row_count : fair_work_s75_within_available_truth_table.length = 2 := by simp [fair_work_s75_within_available_truth_table, booleanAssignments_length]
+theorem fair_work_s75_within_available_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s75_within_available_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s75_within_available_truth_table_true_count : booleanTrueCount fair_work_s75_within_available_truth_table = 1 := by decide
+theorem fair_work_s75_within_available_truth_table_false_count : booleanFalseCount fair_work_s75_within_available_truth_table = 1 := by decide
+
+def fair_work_s76_request_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [takes_section_71_for_available_period, further_immediately_after, within_12_months] =>
+        fair_work_s76_request_scope takes_section_71_for_available_period further_immediately_after within_12_months
+    | _ => false)
+theorem fair_work_s76_request_scope_truth_table_row_count : fair_work_s76_request_scope_truth_table.length = 8 := by simp [fair_work_s76_request_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s76_request_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s76_request_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s76_request_scope_truth_table_true_count : booleanTrueCount fair_work_s76_request_scope_truth_table = 1 := by decide
+theorem fair_work_s76_request_scope_truth_table_false_count : booleanFalseCount fair_work_s76_request_scope_truth_table = 7 := by decide
+
+def fair_work_s76_request_form_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written, at_least_four_weeks_before_end] =>
+        fair_work_s76_request_form written at_least_four_weeks_before_end
+    | _ => false)
+theorem fair_work_s76_request_form_truth_table_row_count : fair_work_s76_request_form_truth_table.length = 4 := by simp [fair_work_s76_request_form_truth_table, booleanAssignments_length]
+theorem fair_work_s76_request_form_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76_request_form_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76_request_form_truth_table_true_count : booleanTrueCount fair_work_s76_request_form_truth_table = 1 := by decide
+theorem fair_work_s76_request_form_truth_table_false_count : booleanFalseCount fair_work_s76_request_form_truth_table = 3 := by decide
+
+def fair_work_s76_absolute_end_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ends_within_24_months_after_birth_or_placement] =>
+        fair_work_s76_absolute_end_limit ends_within_24_months_after_birth_or_placement
+    | _ => false)
+theorem fair_work_s76_absolute_end_limit_truth_table_row_count : fair_work_s76_absolute_end_limit_truth_table.length = 2 := by simp [fair_work_s76_absolute_end_limit_truth_table, booleanAssignments_length]
+theorem fair_work_s76_absolute_end_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76_absolute_end_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76_absolute_end_limit_truth_table_true_count : booleanTrueCount fair_work_s76_absolute_end_limit_truth_table = 1 := by decide
+theorem fair_work_s76_absolute_end_limit_truth_table_false_count : booleanFalseCount fair_work_s76_absolute_end_limit_truth_table = 1 := by decide
+
+def fair_work_s76a_response_due_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [qualifying_76_1_request] =>
+        fair_work_s76a_response_due qualifying_76_1_request
+    | _ => false)
+theorem fair_work_s76a_response_due_truth_table_row_count : fair_work_s76a_response_due_truth_table.length = 2 := by simp [fair_work_s76a_response_due_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_response_due_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76a_response_due_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76a_response_due_truth_table_true_count : booleanTrueCount fair_work_s76a_response_due_truth_table = 1 := by decide
+theorem fair_work_s76a_response_due_truth_table_false_count : booleanFalseCount fair_work_s76a_response_due_truth_table = 1 := by decide
+
+def fair_work_s76a_agreed_response_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [discussed, agreed_different_period, response_sets_out_agreed_period] =>
+        fair_work_s76a_agreed_response discussed agreed_different_period response_sets_out_agreed_period
+    | _ => false)
+theorem fair_work_s76a_agreed_response_truth_table_row_count : fair_work_s76a_agreed_response_truth_table.length = 8 := by simp [fair_work_s76a_agreed_response_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_agreed_response_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s76a_agreed_response_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s76a_agreed_response_truth_table_true_count : booleanTrueCount fair_work_s76a_agreed_response_truth_table = 1 := by decide
+theorem fair_work_s76a_agreed_response_truth_table_false_count : booleanFalseCount fair_work_s76a_agreed_response_truth_table = 7 := by decide
+
+def fair_work_s76a_refusal_conditions_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [discussed, genuinely_tried, no_agreement, regard_to_consequences, reasonable_business_grounds] =>
+        fair_work_s76a_refusal_conditions discussed genuinely_tried no_agreement regard_to_consequences reasonable_business_grounds
+    | _ => false)
+theorem fair_work_s76a_refusal_conditions_truth_table_row_count : fair_work_s76a_refusal_conditions_truth_table.length = 32 := by simp [fair_work_s76a_refusal_conditions_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_refusal_conditions_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s76a_refusal_conditions_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s76a_refusal_conditions_truth_table_true_count : booleanTrueCount fair_work_s76a_refusal_conditions_truth_table = 1 := by decide
+theorem fair_work_s76a_refusal_conditions_truth_table_false_count : booleanFalseCount fair_work_s76a_refusal_conditions_truth_table = 31 := by decide
+
+def fair_work_s76a_alternative_not_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonable_grounds_for_alternative] =>
+        fair_work_s76a_alternative_not_required reasonable_grounds_for_alternative
+    | _ => false)
+theorem fair_work_s76a_alternative_not_required_truth_table_row_count : fair_work_s76a_alternative_not_required_truth_table.length = 2 := by simp [fair_work_s76a_alternative_not_required_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_alternative_not_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76a_alternative_not_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76a_alternative_not_required_truth_table_true_count : booleanTrueCount fair_work_s76a_alternative_not_required_truth_table = 1 := by decide
+theorem fair_work_s76a_alternative_not_required_truth_table_false_count : booleanFalseCount fair_work_s76a_alternative_not_required_truth_table = 1 := by decide
+
+def fair_work_s76a_illustrative_grounds_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [too_costly, no_capacity_to_change_others, impractical_change_others_or_recruit, likely_significant_efficiency_productivity_loss, likely_significant_customer_service_impact] =>
+        fair_work_s76a_illustrative_grounds too_costly no_capacity_to_change_others impractical_change_others_or_recruit likely_significant_efficiency_productivity_loss likely_significant_customer_service_impact
+    | _ => false)
+theorem fair_work_s76a_illustrative_grounds_truth_table_row_count : fair_work_s76a_illustrative_grounds_truth_table.length = 32 := by simp [fair_work_s76a_illustrative_grounds_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_illustrative_grounds_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s76a_illustrative_grounds_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s76a_illustrative_grounds_truth_table_true_count : booleanTrueCount fair_work_s76a_illustrative_grounds_truth_table = 31 := by decide
+theorem fair_work_s76a_illustrative_grounds_truth_table_false_count : booleanFalseCount fair_work_s76a_illustrative_grounds_truth_table = 1 := by decide
+
+def fair_work_s76a_alternatives_disclosure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sets_out_willing_alternative, states_no_willing_alternative] =>
+        fair_work_s76a_alternatives_disclosure sets_out_willing_alternative states_no_willing_alternative
+    | _ => false)
+theorem fair_work_s76a_alternatives_disclosure_truth_table_row_count : fair_work_s76a_alternatives_disclosure_truth_table.length = 4 := by simp [fair_work_s76a_alternatives_disclosure_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_alternatives_disclosure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76a_alternatives_disclosure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76a_alternatives_disclosure_truth_table_true_count : booleanTrueCount fair_work_s76a_alternatives_disclosure_truth_table = 3 := by decide
+theorem fair_work_s76a_alternatives_disclosure_truth_table_false_count : booleanFalseCount fair_work_s76a_alternatives_disclosure_truth_table = 1 := by decide
+
+def fair_work_s76a_refusal_contents_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reasons, particular_grounds, explains_application, alternatives_disclosed, effect_76b_76c] =>
+        fair_work_s76a_refusal_contents reasons particular_grounds explains_application alternatives_disclosed effect_76b_76c
+    | _ => false)
+theorem fair_work_s76a_refusal_contents_truth_table_row_count : fair_work_s76a_refusal_contents_truth_table.length = 32 := by simp [fair_work_s76a_refusal_contents_truth_table, booleanAssignments_length]
+theorem fair_work_s76a_refusal_contents_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s76a_refusal_contents_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s76a_refusal_contents_truth_table_true_count : booleanTrueCount fair_work_s76a_refusal_contents_truth_table = 1 := by decide
+theorem fair_work_s76a_refusal_contents_truth_table_false_count : booleanFalseCount fair_work_s76a_refusal_contents_truth_table = 31 := by decide
+
+def fair_work_s76b_dispute_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employer_employee_dispute, qualifying_76_1_request, refused, twenty_one_days_passed, no_written_76a_response] =>
+        fair_work_s76b_dispute_scope employer_employee_dispute qualifying_76_1_request refused twenty_one_days_passed no_written_76a_response
+    | _ => false)
+theorem fair_work_s76b_dispute_scope_truth_table_row_count : fair_work_s76b_dispute_scope_truth_table.length = 32 := by simp [fair_work_s76b_dispute_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s76b_dispute_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s76b_dispute_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s76b_dispute_scope_truth_table_true_count : booleanTrueCount fair_work_s76b_dispute_scope_truth_table = 5 := by decide
+theorem fair_work_s76b_dispute_scope_truth_table_false_count : booleanFalseCount fair_work_s76b_dispute_scope_truth_table = 27 := by decide
+
+def fair_work_s76b_workplace_referral_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [workplace_discussions, unresolved] =>
+        fair_work_s76b_workplace_referral workplace_discussions unresolved
+    | _ => false)
+theorem fair_work_s76b_workplace_referral_truth_table_row_count : fair_work_s76b_workplace_referral_truth_table.length = 4 := by simp [fair_work_s76b_workplace_referral_truth_table, booleanAssignments_length]
+theorem fair_work_s76b_workplace_referral_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76b_workplace_referral_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76b_workplace_referral_truth_table_true_count : booleanTrueCount fair_work_s76b_workplace_referral_truth_table = 1 := by decide
+theorem fair_work_s76b_workplace_referral_truth_table_false_count : booleanFalseCount fair_work_s76b_workplace_referral_truth_table = 3 := by decide
+
+def fair_work_s76b_nonarbitral_first_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred, exceptional] =>
+        fair_work_s76b_nonarbitral_first referred exceptional
+    | _ => false)
+theorem fair_work_s76b_nonarbitral_first_truth_table_row_count : fair_work_s76b_nonarbitral_first_truth_table.length = 4 := by simp [fair_work_s76b_nonarbitral_first_truth_table, booleanAssignments_length]
+theorem fair_work_s76b_nonarbitral_first_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76b_nonarbitral_first_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76b_nonarbitral_first_truth_table_true_count : booleanTrueCount fair_work_s76b_nonarbitral_first_truth_table = 1 := by decide
+theorem fair_work_s76b_nonarbitral_first_truth_table_false_count : booleanFalseCount fair_work_s76b_nonarbitral_first_truth_table = 3 := by decide
+
+def fair_work_s76b_arbitration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred, in_accordance_with_76c] =>
+        fair_work_s76b_arbitration referred in_accordance_with_76c
+    | _ => false)
+theorem fair_work_s76b_arbitration_truth_table_row_count : fair_work_s76b_arbitration_truth_table.length = 4 := by simp [fair_work_s76b_arbitration_truth_table, booleanAssignments_length]
+theorem fair_work_s76b_arbitration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76b_arbitration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76b_arbitration_truth_table_true_count : booleanTrueCount fair_work_s76b_arbitration_truth_table = 1 := by decide
+theorem fair_work_s76b_arbitration_truth_table_false_count : booleanFalseCount fair_work_s76b_arbitration_truth_table = 3 := by decide
+
+def fair_work_s76b_representation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [party, appoints_person_or_association, for_dispute_or_fwc] =>
+        fair_work_s76b_representation party appoints_person_or_association for_dispute_or_fwc
+    | _ => false)
+theorem fair_work_s76b_representation_truth_table_row_count : fair_work_s76b_representation_truth_table.length = 8 := by simp [fair_work_s76b_representation_truth_table, booleanAssignments_length]
+theorem fair_work_s76b_representation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s76b_representation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s76b_representation_truth_table_true_count : booleanTrueCount fair_work_s76b_representation_truth_table = 1 := by decide
+theorem fair_work_s76b_representation_truth_table_false_count : booleanFalseCount fair_work_s76b_representation_truth_table = 7 := by decide
+
+def fair_work_s76c_deemed_refusal_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [no_written_76a_response] =>
+        fair_work_s76c_deemed_refusal_order no_written_76a_response
+    | _ => false)
+theorem fair_work_s76c_deemed_refusal_order_truth_table_row_count : fair_work_s76c_deemed_refusal_order_truth_table.length = 2 := by simp [fair_work_s76c_deemed_refusal_order_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_deemed_refusal_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_deemed_refusal_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_deemed_refusal_order_truth_table_true_count : booleanTrueCount fair_work_s76c_deemed_refusal_order_truth_table = 1 := by decide
+theorem fair_work_s76c_deemed_refusal_order_truth_table_false_count : booleanFalseCount fair_work_s76c_deemed_refusal_order_truth_table = 1 := by decide
+
+def fair_work_s76c_grounds_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_refused] =>
+        fair_work_s76c_grounds_order employer_refused
+    | _ => false)
+theorem fair_work_s76c_grounds_order_truth_table_row_count : fair_work_s76c_grounds_order_truth_table.length = 2 := by simp [fair_work_s76c_grounds_order_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_grounds_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_grounds_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_grounds_order_truth_table_true_count : booleanTrueCount fair_work_s76c_grounds_order_truth_table = 1 := by decide
+theorem fair_work_s76c_grounds_order_truth_table_false_count : booleanFalseCount fair_work_s76c_grounds_order_truth_table = 1 := by decide
+
+def fair_work_s76c_further_steps_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_no_response_or_inadequate] =>
+        fair_work_s76c_further_steps_order fwc_satisfied_no_response_or_inadequate
+    | _ => false)
+theorem fair_work_s76c_further_steps_order_truth_table_row_count : fair_work_s76c_further_steps_order_truth_table.length = 2 := by simp [fair_work_s76c_further_steps_order_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_further_steps_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_further_steps_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_further_steps_order_truth_table_true_count : booleanTrueCount fair_work_s76c_further_steps_order_truth_table = 1 := by decide
+theorem fair_work_s76c_further_steps_order_truth_table_false_count : booleanFalseCount fair_work_s76c_further_steps_order_truth_table = 1 := by decide
+
+def fair_work_s76c_extension_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [grant_requested, or_alternative_up_to_12_immediately] =>
+        fair_work_s76c_extension_order grant_requested or_alternative_up_to_12_immediately
+    | _ => false)
+theorem fair_work_s76c_extension_order_truth_table_row_count : fair_work_s76c_extension_order_truth_table.length = 4 := by simp [fair_work_s76c_extension_order_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_extension_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76c_extension_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76c_extension_order_truth_table_true_count : booleanTrueCount fair_work_s76c_extension_order_truth_table = 3 := by decide
+theorem fair_work_s76c_extension_order_truth_table_false_count : booleanFalseCount fair_work_s76c_extension_order_truth_table = 1 := by decide
+
+def fair_work_s76c_inconsistent_order_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order_under_c_or_d, inconsistent_act, inconsistent_prior_applicable_instrument] =>
+        fair_work_s76c_inconsistent_order_bar order_under_c_or_d inconsistent_act inconsistent_prior_applicable_instrument
+    | _ => false)
+theorem fair_work_s76c_inconsistent_order_bar_truth_table_row_count : fair_work_s76c_inconsistent_order_bar_truth_table.length = 8 := by simp [fair_work_s76c_inconsistent_order_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_inconsistent_order_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s76c_inconsistent_order_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s76c_inconsistent_order_bar_truth_table_true_count : booleanTrueCount fair_work_s76c_inconsistent_order_bar_truth_table = 3 := by decide
+theorem fair_work_s76c_inconsistent_order_bar_truth_table_false_count : booleanFalseCount fair_work_s76c_inconsistent_order_bar_truth_table = 5 := by decide
+
+def fair_work_s76c_extension_safeguards_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_no_reasonable_prospect, fairness_considered, consistent_act, consistent_instrument] =>
+        fair_work_s76c_extension_safeguards fwc_satisfied_no_reasonable_prospect fairness_considered consistent_act consistent_instrument
+    | _ => false)
+theorem fair_work_s76c_extension_safeguards_truth_table_row_count : fair_work_s76c_extension_safeguards_truth_table.length = 16 := by simp [fair_work_s76c_extension_safeguards_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_extension_safeguards_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s76c_extension_safeguards_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s76c_extension_safeguards_truth_table_true_count : booleanTrueCount fair_work_s76c_extension_safeguards_truth_table = 1 := by decide
+theorem fair_work_s76c_extension_safeguards_truth_table_false_count : booleanFalseCount fair_work_s76c_extension_safeguards_truth_table = 15 := by decide
+
+def fair_work_s76c_fairness_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [order_under_1, fairness_considered] =>
+        fair_work_s76c_fairness_required order_under_1 fairness_considered
+    | _ => false)
+theorem fair_work_s76c_fairness_required_truth_table_row_count : fair_work_s76c_fairness_required_truth_table.length = 4 := by simp [fair_work_s76c_fairness_required_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_fairness_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s76c_fairness_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s76c_fairness_required_truth_table_true_count : booleanTrueCount fair_work_s76c_fairness_required_truth_table = 1 := by decide
+theorem fair_work_s76c_fairness_required_truth_table_false_count : booleanFalseCount fair_work_s76c_fairness_required_truth_table = 3 := by decide
+
+def fair_work_s76c_refusal_deemed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1a] =>
+        fair_work_s76c_refusal_deemed order_under_1a
+    | _ => false)
+theorem fair_work_s76c_refusal_deemed_truth_table_row_count : fair_work_s76c_refusal_deemed_truth_table.length = 2 := by simp [fair_work_s76c_refusal_deemed_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_refusal_deemed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_refusal_deemed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_refusal_deemed_truth_table_true_count : booleanTrueCount fair_work_s76c_refusal_deemed_truth_table = 1 := by decide
+theorem fair_work_s76c_refusal_deemed_truth_table_false_count : booleanFalseCount fair_work_s76c_refusal_deemed_truth_table = 1 := by decide
+
+def fair_work_s76c_grounds_reasonable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1b_i] =>
+        fair_work_s76c_grounds_reasonable order_under_1b_i
+    | _ => false)
+theorem fair_work_s76c_grounds_reasonable_truth_table_row_count : fair_work_s76c_grounds_reasonable_truth_table.length = 2 := by simp [fair_work_s76c_grounds_reasonable_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_grounds_reasonable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_grounds_reasonable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_grounds_reasonable_truth_table_true_count : booleanTrueCount fair_work_s76c_grounds_reasonable_truth_table = 1 := by decide
+theorem fair_work_s76c_grounds_reasonable_truth_table_false_count : booleanFalseCount fair_work_s76c_grounds_reasonable_truth_table = 1 := by decide
+
+def fair_work_s76c_grounds_unreasonable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1b_ii] =>
+        fair_work_s76c_grounds_unreasonable order_under_1b_ii
+    | _ => false)
+theorem fair_work_s76c_grounds_unreasonable_truth_table_row_count : fair_work_s76c_grounds_unreasonable_truth_table.length = 2 := by simp [fair_work_s76c_grounds_unreasonable_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_grounds_unreasonable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_grounds_unreasonable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_grounds_unreasonable_truth_table_true_count : booleanTrueCount fair_work_s76c_grounds_unreasonable_truth_table = 1 := by decide
+theorem fair_work_s76c_grounds_unreasonable_truth_table_false_count : booleanFalseCount fair_work_s76c_grounds_unreasonable_truth_table = 1 := by decide
+
+def fair_work_s76c_contravention_prohibited_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravenes_order_term] =>
+        fair_work_s76c_contravention_prohibited contravenes_order_term
+    | _ => false)
+theorem fair_work_s76c_contravention_prohibited_truth_table_row_count : fair_work_s76c_contravention_prohibited_truth_table.length = 2 := by simp [fair_work_s76c_contravention_prohibited_truth_table, booleanAssignments_length]
+theorem fair_work_s76c_contravention_prohibited_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s76c_contravention_prohibited_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s76c_contravention_prohibited_truth_table_true_count : booleanTrueCount fair_work_s76c_contravention_prohibited_truth_table = 1 := by decide
+theorem fair_work_s76c_contravention_prohibited_truth_table_false_count : booleanFalseCount fair_work_s76c_contravention_prohibited_truth_table = 1 := by decide
+
+def fair_work_s77_reduction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer_agrees, period_started] =>
+        fair_work_s77_reduction employer_agrees period_started
+    | _ => false)
+theorem fair_work_s77_reduction_truth_table_row_count : fair_work_s77_reduction_truth_table.length = 4 := by simp [fair_work_s77_reduction_truth_table, booleanAssignments_length]
+theorem fair_work_s77_reduction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s77_reduction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s77_reduction_truth_table_true_count : booleanTrueCount fair_work_s77_reduction_truth_table = 1 := by decide
+theorem fair_work_s77_reduction_truth_table_false_count : booleanFalseCount fair_work_s77_reduction_truth_table = 3 := by decide
+
+def fair_work_s77a_preserved_entitlement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stillborn, entitled_if_born_alive] =>
+        fair_work_s77a_preserved_entitlement stillborn entitled_if_born_alive
+    | _ => false)
+theorem fair_work_s77a_preserved_entitlement_truth_table_row_count : fair_work_s77a_preserved_entitlement_truth_table.length = 4 := by simp [fair_work_s77a_preserved_entitlement_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_preserved_entitlement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s77a_preserved_entitlement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s77a_preserved_entitlement_truth_table_true_count : booleanTrueCount fair_work_s77a_preserved_entitlement_truth_table = 1 := by decide
+theorem fair_work_s77a_preserved_entitlement_truth_table_false_count : booleanFalseCount fair_work_s77a_preserved_entitlement_truth_table = 3 := by decide
+
+def fair_work_s77a_stillborn_definition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [weight_at_least_400, gestation_at_least_20, not_breathed_since_delivery, heart_not_beaten_since_delivery] =>
+        fair_work_s77a_stillborn_definition weight_at_least_400 gestation_at_least_20 not_breathed_since_delivery heart_not_beaten_since_delivery
+    | _ => false)
+theorem fair_work_s77a_stillborn_definition_truth_table_row_count : fair_work_s77a_stillborn_definition_truth_table.length = 16 := by simp [fair_work_s77a_stillborn_definition_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_stillborn_definition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s77a_stillborn_definition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s77a_stillborn_definition_truth_table_true_count : booleanTrueCount fair_work_s77a_stillborn_definition_truth_table = 3 := by decide
+theorem fair_work_s77a_stillborn_definition_truth_table_false_count : booleanFalseCount fair_work_s77a_stillborn_definition_truth_table = 13 := by decide
+
+def fair_work_s77a_birth_includes_stillbirth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stillbirth] =>
+        fair_work_s77a_birth_includes_stillbirth stillbirth
+    | _ => false)
+theorem fair_work_s77a_birth_includes_stillbirth_truth_table_row_count : fair_work_s77a_birth_includes_stillbirth_truth_table.length = 2 := by simp [fair_work_s77a_birth_includes_stillbirth_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_birth_includes_stillbirth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s77a_birth_includes_stillbirth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s77a_birth_includes_stillbirth_truth_table_true_count : booleanTrueCount fair_work_s77a_birth_includes_stillbirth_truth_table = 1 := by decide
+theorem fair_work_s77a_birth_includes_stillbirth_truth_table_false_count : booleanFalseCount fair_work_s77a_birth_includes_stillbirth_truth_table = 1 := by decide
+
+def fair_work_s77a_event_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stillborn, died_during_24_month_window] =>
+        fair_work_s77a_event_scope stillborn died_during_24_month_window
+    | _ => false)
+theorem fair_work_s77a_event_scope_truth_table_row_count : fair_work_s77a_event_scope_truth_table.length = 4 := by simp [fair_work_s77a_event_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_event_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s77a_event_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s77a_event_scope_truth_table_true_count : booleanTrueCount fair_work_s77a_event_scope_truth_table = 3 := by decide
+theorem fair_work_s77a_event_scope_truth_table_false_count : booleanFalseCount fair_work_s77a_event_scope_truth_table = 1 := by decide
+
+def fair_work_s77a_cancel_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [event_in_scope, entitled, leave_not_started, written_cancellation] =>
+        fair_work_s77a_cancel event_in_scope entitled leave_not_started written_cancellation
+    | _ => false)
+theorem fair_work_s77a_cancel_truth_table_row_count : fair_work_s77a_cancel_truth_table.length = 16 := by simp [fair_work_s77a_cancel_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_cancel_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s77a_cancel_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s77a_cancel_truth_table_true_count : booleanTrueCount fair_work_s77a_cancel_truth_table = 1 := by decide
+theorem fair_work_s77a_cancel_truth_table_false_count : booleanFalseCount fair_work_s77a_cancel_truth_table = 15 := by decide
+
+def fair_work_s77a_return_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [event_in_scope, entitled, leave_started, written_return_notice, specified_day_at_least_four_weeks] =>
+        fair_work_s77a_return event_in_scope entitled leave_started written_return_notice specified_day_at_least_four_weeks
+    | _ => false)
+theorem fair_work_s77a_return_truth_table_row_count : fair_work_s77a_return_truth_table.length = 32 := by simp [fair_work_s77a_return_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_return_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s77a_return_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s77a_return_truth_table_true_count : booleanTrueCount fair_work_s77a_return_truth_table = 1 := by decide
+theorem fair_work_s77a_return_truth_table_false_count : booleanFalseCount fair_work_s77a_return_truth_table = 31 := by decide
+
+def fair_work_s77a_agreement_unlimited_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section_77_reduction] =>
+        fair_work_s77a_agreement_unlimited section_77_reduction
+    | _ => false)
+theorem fair_work_s77a_agreement_unlimited_truth_table_row_count : fair_work_s77a_agreement_unlimited_truth_table.length = 2 := by simp [fair_work_s77a_agreement_unlimited_truth_table, booleanAssignments_length]
+theorem fair_work_s77a_agreement_unlimited_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s77a_agreement_unlimited_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s77a_agreement_unlimited_truth_table_true_count : booleanTrueCount fair_work_s77a_agreement_unlimited_truth_table = 1 := by decide
+theorem fair_work_s77a_agreement_unlimited_truth_table_false_count : booleanFalseCount fair_work_s77a_agreement_unlimited_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

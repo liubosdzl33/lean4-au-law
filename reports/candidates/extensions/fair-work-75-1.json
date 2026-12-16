@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:42:36.966791+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "75",
+  "provision_key": "v3:8915251920090009d4a5a968bcaa37c3f5caa09ea563d3cf300ad2068b006bf8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 75 Extending period of unpaid parental leave—extending to use more of available parental leave period",
+  "extractor_version": 5,
+  "provision_sha256": "325771346885913d471c876c474c821d1d424425b3b567c8a8efb8825128d7bb",
+  "focus": "1",
+  "focus_span": {
+    "start": 130,
+    "end": 464,
+    "sha256": "1079f89433461fddd6932ee59987eaa3e53b4236671e4857bba18d2fabf61b91"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether section 75 applies to the original leave period.",
+  "usage": {
+    "elapsed_ms": 2083.4,
+    "prompt_tokens": 370,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 141454056
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2083.4,
+        "prompt_tokens": 370,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 141454056
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_75_applies_to_original_leave_period",
+    "meaning": "true means section 75 applies to the original leave period",
+    "inputs": [
+      "notice_given",
+      "original_leave_period_less_than_available",
+      "original_leave_period_started"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "original_leave_period_less_than_available",
+          "value": true
+        },
+        {
+          "input": "original_leave_period_started",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'available parental leave period' or 'original leave period'",
+      "does not model the conditions under section 74 for giving notice",
+      "does not model the exact legal consequences of section 75 applying"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "original_leave_period_less_than_available"
+      },
+      {
+        "var": "original_leave_period_started"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 130,
+    "end": 158,
+    "sha256": "cba5453b94b610054399e3950e7b197c1a6bc16fba6ceb709b20a5d0a6033df1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

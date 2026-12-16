@@ -1,0 +1,62 @@
+{
+  "updated_at_utc": "2026-12-16T07:43:13.368302+00:00",
+  "jobs_sha256": "bdc1ed61ebcaaa0a69e97854789cb04648288fd6028a16f3dd251e0e151d1c85",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-75-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36f1836b68fe65eca755945209fe124798f0bf22886412130f55c7a8c61ddd6d"
+    },
+    {
+      "name": "fair-work-75-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6cb3fd4d2d6b0738816781e4de9727e092f91e84813f16825d38997ecb6b8a87"
+    },
+    {
+      "name": "fair-work-76-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e08764b0cae2c4eaa95567010ec366e46d5b4512564300e379371782d5fad2cb"
+    },
+    {
+      "name": "fair-work-76-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2bc52b88d5f6fafacba8df1ec9698cf9fc6e6a83490777dae87ec585ab3b9fc0"
+    },
+    {
+      "name": "fair-work-76a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a2a3fb7ef68420a9232f4f9edfb21e26f836af797c7e284760f35acbb462afbb"
+    },
+    {
+      "name": "fair-work-76a-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2cabd4993eea07e791cc3a90325690456411d57bef0df1ced929d403d1123f57"
+    },
+    {
+      "name": "fair-work-76b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4a3ee0535e6d0abf41d12196e6baee9c0148a04e0bb95e51a0cf48b467240582"
+    },
+    {
+      "name": "fair-work-76c-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d27e114e48cd785618e830d71622c58dabc7e085438de5c62b2b3d2925cc2944"
+    },
+    {
+      "name": "fair-work-76c-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dc43d6839a869edbf006dcc6a9c07766a7b513b7cecd0887c573a98c84882e30"
+    },
+    {
+      "name": "fair-work-77a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20aa2e2ffae08d4cd0454dd4b789946f64db174646dcb36292d6886798b72462"
+    },
+    {
+      "name": "fair-work-77a-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "66f94bc0c01dcee087b79dc73adf1e125cf970194b3af13c11c3b556b1f5d364"
+    }
+  ]
+}

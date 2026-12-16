@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:42:42.546027+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76",
+  "provision_key": "v3:1c2bb6e2443ee4d44933fb0bc3d2ecfd1171644265337a68e7988218b1133eee",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76 Extending period of unpaid parental leave—extending for up to 12 months beyond available parental leave period",
+  "extractor_version": 5,
+  "provision_sha256": "31f68e5b03debcc67f4c8341ba20ae8e9eb115e8cac506e7d4487cf6d681024b",
+  "focus": "1",
+  "focus_span": {
+    "start": 159,
+    "end": 643,
+    "sha256": "c0129485cdf2bf231bca6d5c3674355d96c8e3b9dd28d952f6a8298dd3ff4a89"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the requested extension is within subsection 1.",
+  "usage": {
+    "elapsed_ms": 1828.42,
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 131061463
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1828.42,
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 131061463
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "request_extension_within_subsection_1",
+    "meaning": "true means the request for an extension is made under subsection 1 of section 76",
+    "inputs": [
+      "request_made",
+      "extension_period_within_12_months",
+      "available_parental_leave_period_ended"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_made",
+          "value": true
+        },
+        {
+          "input": "extension_period_within_12_months",
+          "value": true
+        },
+        {
+          "input": "available_parental_leave_period_ended",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the request must be made by the employee",
+      "the extension must be for up to 12 months",
+      "the available parental leave period must have ended"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "request_made"
+      },
+      {
+        "var": "extension_period_within_12_months"
+      },
+      {
+        "var": "available_parental_leave_period_ended"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 159,
+    "end": 487,
+    "sha256": "a80b3a75cbfcf060871a8ae7fa335a3389cd6ff917f67bb7613da49bba04037f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

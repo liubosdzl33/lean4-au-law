@@ -1,0 +1,249 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "76A",
+  "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+  "provision_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "76A": {
+      "start": 0,
+      "end": 4310,
+      "sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac"
+    },
+    "76A(1)": {
+      "start": 92,
+      "end": 419,
+      "sha256": "1b1540b4e509c9fcdfb4660b98cea6ca8fb557fa7bb49727482d0aec605bc297"
+    },
+    "76A(2)": {
+      "start": 420,
+      "end": 872,
+      "sha256": "925ed16557f25e94be57e7fc4b74105437805c5ef7d812517f99d2eee19a5873"
+    },
+    "76A(3)": {
+      "start": 873,
+      "end": 1538,
+      "sha256": "b80dcafab33bff78615c99e7382d84a3e129cf1b79251ad953bf229cfe343486"
+    },
+    "76A(4)": {
+      "start": 1539,
+      "end": 1840,
+      "sha256": "e9d25bb5a64c0199ff1831797754628662a9262ea9f263d2b94e522203ebea23"
+    },
+    "76A(5)": {
+      "start": 1841,
+      "end": 3387,
+      "sha256": "2664d8ca4928fce6332804c5af99b656eb1e2bab369d46d6875054bd59bd410f"
+    },
+    "76A(6)": {
+      "start": 3388,
+      "end": 4115,
+      "sha256": "6496a02c3b1bec4bb2b99721ee3607f7c4cb7f15eac12c775ceb79cc93f5496e"
+    },
+    "76A(7)": {
+      "start": 4116,
+      "end": 4310,
+      "sha256": "390265331a6ac9d9f8977f8e155a6ed83a505a51aa623318b617884b99197552"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s76a_response_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "days",
+      "review_note": "The employer must give a written response within 21 days of the qualifying request.",
+      "passage_ids": [
+        "76A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_response_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifying_76_1_request"
+      ],
+      "formula": {
+        "var": "qualifying_76_1_request"
+      },
+      "review_note": "The written response duty applies to a request under 76(1).",
+      "passage_ids": [
+        "76A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_agreed_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "discussed",
+        "agreed_different_period",
+        "response_sets_out_agreed_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "agreed_different_period"
+          },
+          {
+            "var": "response_sets_out_agreed_period"
+          }
+        ]
+      },
+      "review_note": "Following discussion, the response may set out a different agreed extension.",
+      "passage_ids": [
+        "76A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_refusal_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "discussed",
+        "genuinely_tried",
+        "no_agreement",
+        "regard_to_consequences",
+        "reasonable_business_grounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "genuinely_tried"
+          },
+          {
+            "var": "no_agreement"
+          },
+          {
+            "var": "regard_to_consequences"
+          },
+          {
+            "var": "reasonable_business_grounds"
+          }
+        ]
+      },
+      "review_note": "All refusal conditions must hold. Reasonableness and genuine efforts remain contextual findings.",
+      "passage_ids": [
+        "76A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_alternative_not_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reasonable_grounds_for_alternative"
+      ],
+      "formula": {
+        "var": "reasonable_grounds_for_alternative"
+      },
+      "review_note": "Genuine efforts do not require agreement to an extension that could reasonably be refused on business grounds.",
+      "passage_ids": [
+        "76A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_illustrative_grounds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "too_costly",
+        "no_capacity_to_change_others",
+        "impractical_change_others_or_recruit",
+        "likely_significant_efficiency_productivity_loss",
+        "likely_significant_customer_service_impact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "too_costly"
+          },
+          {
+            "var": "no_capacity_to_change_others"
+          },
+          {
+            "var": "impractical_change_others_or_recruit"
+          },
+          {
+            "var": "likely_significant_efficiency_productivity_loss"
+          },
+          {
+            "var": "likely_significant_customer_service_impact"
+          }
+        ]
+      },
+      "review_note": "These grounds are illustrative and do not exhaust reasonable business grounds.",
+      "passage_ids": [
+        "76A(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_alternatives_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sets_out_willing_alternative",
+        "states_no_willing_alternative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sets_out_willing_alternative"
+          },
+          {
+            "var": "states_no_willing_alternative"
+          }
+        ]
+      },
+      "review_note": "The response must state the other extension the employer would accept or state there is none.",
+      "passage_ids": [
+        "76A(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s76a_refusal_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "reasons",
+        "particular_grounds",
+        "explains_application",
+        "alternatives_disclosed",
+        "effect_76b_76c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasons"
+          },
+          {
+            "var": "particular_grounds"
+          },
+          {
+            "var": "explains_application"
+          },
+          {
+            "var": "alternatives_disclosed"
+          },
+          {
+            "var": "effect_76b_76c"
+          }
+        ]
+      },
+      "review_note": "A written refusal must include reasons, particular grounds and their application, alternatives disclosure and the effect of 76B and 76C.",
+      "passage_ids": [
+        "76A(6)"
+      ]
+    }
+  ]
+}

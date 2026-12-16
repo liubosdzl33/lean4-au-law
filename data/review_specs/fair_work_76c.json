@@ -1,0 +1,266 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "76C",
+  "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+  "provision_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "76C": {
+      "start": 0,
+      "end": 2738,
+      "sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9"
+    },
+    "76C(1)": {
+      "start": 16,
+      "end": 1537,
+      "sha256": "ab91018303e8762fbc8692da3983817231bf2211ebd251d45aa23b6cd905aa78"
+    },
+    "76C(2)": {
+      "start": 1538,
+      "end": 1661,
+      "sha256": "7901ef17eab68c9647e3853c9511abce2b21aadf7e3ed4fcd1e07b597ab1e184"
+    },
+    "76C(3)": {
+      "start": 1662,
+      "end": 1958,
+      "sha256": "108e467b6a1d1981c93b4e6ca29a06d132a7b096d66fb2c064fefb5e2c0e373a"
+    },
+    "76C(4)": {
+      "start": 1959,
+      "end": 2144,
+      "sha256": "d7b2b744d9fffcdda1721ee90eb27bbdc02832a6a341c3717df349672dfcda2e"
+    },
+    "76C(5)": {
+      "start": 2145,
+      "end": 2249,
+      "sha256": "631931f2f774e53b5d6839c2f883c2b4e76314620ddebbc172a3cc8895927905"
+    },
+    "76C(6)": {
+      "start": 2250,
+      "end": 2591,
+      "sha256": "83598ec95510f945a1a57b32321655d22ef63aa78980062b83683870f2dd5ae1"
+    },
+    "76C(7)": {
+      "start": 2592,
+      "end": 2738,
+      "sha256": "006b2f4de3170a81fd315eadcd5d25cf985883467490e63b476976adaae05a79"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s76c_deemed_refusal_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "no_written_76a_response"
+      ],
+      "formula": {
+        "var": "no_written_76a_response"
+      },
+      "review_note": "The FWC may order refusal to be taken as made where no written response was given.",
+      "passage_ids": [
+        "76C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_grounds_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_refused"
+      ],
+      "formula": {
+        "var": "employer_refused"
+      },
+      "review_note": "After refusal the FWC may make an order about whether the grounds are taken to be reasonable.",
+      "passage_ids": [
+        "76C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_further_steps_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fwc_satisfied_no_response_or_inadequate"
+      ],
+      "formula": {
+        "var": "fwc_satisfied_no_response_or_inadequate"
+      },
+      "review_note": "The FWC may order appropriate further steps, having regard to section 76A, if satisfied there was no adequate response.",
+      "passage_ids": [
+        "76C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_extension_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grant_requested",
+        "or_alternative_up_to_12_immediately"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grant_requested"
+          },
+          {
+            "var": "or_alternative_up_to_12_immediately"
+          }
+        ]
+      },
+      "review_note": "The FWC may grant the request or order a different extension of up to 12 months immediately following the available period, subject to subsection 4.",
+      "passage_ids": [
+        "76C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_inconsistent_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "order_under_c_or_d",
+        "inconsistent_act",
+        "inconsistent_prior_applicable_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_c_or_d"
+          },
+          {
+            "or": [
+              {
+                "var": "inconsistent_act"
+              },
+              {
+                "var": "inconsistent_prior_applicable_instrument"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Orders under 1(c) and 1(d) cannot conflict with the Act or a prior applicable instrument term, excluding an order under that paragraph.",
+      "passage_ids": [
+        "76C(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_extension_safeguards",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "fwc_satisfied_no_reasonable_prospect",
+        "fairness_considered",
+        "consistent_act",
+        "consistent_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_no_reasonable_prospect"
+          },
+          {
+            "var": "fairness_considered"
+          },
+          {
+            "var": "consistent_act"
+          },
+          {
+            "var": "consistent_instrument"
+          }
+        ]
+      },
+      "review_note": "An extension order needs the FWC satisfaction finding, fairness consideration and consistency; discretion remains.",
+      "passage_ids": [
+        "76C(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_fairness_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "order_under_1",
+        "fairness_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_1"
+          },
+          {
+            "var": "fairness_considered"
+          }
+        ]
+      },
+      "review_note": "Fairness between employer and employee must be considered for every subsection 1 order.",
+      "passage_ids": [
+        "76C(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_refusal_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "order_under_1a"
+      ],
+      "formula": {
+        "var": "order_under_1a"
+      },
+      "review_note": "An order under 1(a) deems the request refused.",
+      "passage_ids": [
+        "76C(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_grounds_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "order_under_1b_i"
+      ],
+      "formula": {
+        "var": "order_under_1b_i"
+      },
+      "review_note": "An order under 1(b)(i) deems the grounds reasonable.",
+      "passage_ids": [
+        "76C(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_grounds_unreasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "order_under_1b_ii"
+      ],
+      "formula": {
+        "var": "order_under_1b_ii"
+      },
+      "review_note": "An order under 1(b)(ii) deems the grounds not reasonable.",
+      "passage_ids": [
+        "76C(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s76c_contravention_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "contravenes_order_term"
+      ],
+      "formula": {
+        "var": "contravenes_order_term"
+      },
+      "review_note": "A person must not contravene a term of a subsection 1 order. This is a civil remedy provision.",
+      "passage_ids": [
+        "76C(7)"
+      ]
+    }
+  ]
+}

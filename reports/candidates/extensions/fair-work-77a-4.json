@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:43:13.355535+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "77A",
+  "provision_key": "v3:7e64ebc14e571df1bc15c398b6b9e895550459d318f97da144b7509f2c8154ce",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
+  "focus": "4",
+  "focus_span": {
+    "start": 1274,
+    "end": 1734,
+    "sha256": "179a73d03d58b099e0b17a34c5b895cdbfc20c592aefd6cd0bed60f1ab33706d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employee may cancel leave or give return notice.",
+  "usage": {
+    "elapsed_ms": 2117.28,
+    "prompt_tokens": 387,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 125793785
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2117.28,
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 125793785
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_cancel_leave",
+    "meaning": "true means the employee may cancel leave or give return notice as per the conditions in subsection 4",
+    "inputs": [
+      "child_stillborn",
+      "child_died_within_24_months",
+      "employee_entitled_to_unpaid_parental_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_stillborn",
+          "value": true
+        },
+        {
+          "input": "child_died_within_24_months",
+          "value": true
+        },
+        {
+          "input": "employee_entitled_to_unpaid_parental_leave",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing of the notice (before or after leave starts)",
+      "does not model the form of notice (written)",
+      "does not model the specific day for return to work in case (b)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "child_stillborn"
+      },
+      {
+        "var": "child_died_within_24_months"
+      },
+      {
+        "var": "employee_entitled_to_unpaid_parental_leave"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1274,
+    "end": 1478,
+    "sha256": "05bf425a976c66f6c8aabdd1637abcff7a6918917dfe58777acaefd3367b7088"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

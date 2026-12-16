@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Leave extension increment — 16 December 2026
+
+Sections 75–77A add 51 records across seven sections. The ledger contains
+1,382 records across 349 title-section pairs. The generator checks 1,270
+Boolean tables over 105,138 assignments, including 72,370 rows in 1,269
+Lean tables and 32,768 Python rows. The passage check verified 363 links
+across 362 passages. Eleven saved local drafts were compared in 34 cases.
+See [leave extensions](FAIR_WORK_EXTENSIONS.md).
+
 ## Leave timing increment — 16 December 2026
 
 Sections 71, 72A, 73 and 74 add 49 records. The ledger contains 1,331 records

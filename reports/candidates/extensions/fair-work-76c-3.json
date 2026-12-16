@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:43:03.696157+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76C",
+  "provision_key": "v3:08d6949f243d34e9a08381a14e1704cb8de6c79819a441f4166f0860b69105fe",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76C Arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "f24684b00e9832a8f64d771cc5a0c4093bb3ba77ee1675735c2d4a03d8413ac9",
+  "focus": "3",
+  "focus_span": {
+    "start": 1662,
+    "end": 1959,
+    "sha256": "c7d4dfaca1139cb9c07d0854b7847e981d6f1b6cec3b4bbad65c0def7ef398dd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the proposed order is barred by inconsistency.",
+  "usage": {
+    "elapsed_ms": 1932.64,
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 126083840
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1932.64,
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 126083840
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "proposed_order_barred_by_inconsistency",
+    "meaning": "true means the proposed order would be inconsistent with a provision of the Act or a term of a fair work instrument that applies to the employer and employee.",
+    "inputs": [
+      "provision_of_act_consistent",
+      "fair_work_instrument_term_consistent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provision_of_act_consistent",
+          "value": false
+        },
+        {
+          "input": "fair_work_instrument_term_consistent",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the provision or term",
+      "does not model the process of determining inconsistency",
+      "does not model the context of the employer and employee relationship"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "provision_of_act_consistent"
+        }
+      },
+      {
+        "not": {
+          "var": "fair_work_instrument_term_consistent"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1662,
+    "end": 1759,
+    "sha256": "614f25f8d571d4e749ba025c0c065c354ae0ef19ba3239f940ec2523caf86c1e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

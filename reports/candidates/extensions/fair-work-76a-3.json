@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:42:49.117060+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "76A",
+  "provision_key": "v3:6e0e51b52c907dc3db0912cce8c4db35e3c7d7b172688894857784026af14ddf",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 76A Responding to requests for extension of unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "eed4a13f0a3d14ac6446c93c1f85fa63847698e037d838fcb823db1ec33be3ac",
+  "focus": "3",
+  "focus_span": {
+    "start": 873,
+    "end": 1539,
+    "sha256": "8507f4b66358eca85cb87c6b538f8274d2ca609d08e7b629db475bd97f0c2a01"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer may refuse the extension request.",
+  "usage": {
+    "elapsed_ms": 2395.13,
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 127471468
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2395.13,
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 127471468
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_refuse_extension_request",
+    "meaning": "true means the employer is permitted to refuse the extension request under the conditions specified in the subsection.",
+    "inputs": [
+      "discussed_request_with_employee",
+      "genuinely_tried_to_reach_agreement",
+      "no_agreement_reached",
+      "considered_consequences_of_refusal",
+      "reasonable_business_grounds"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "discussed_request_with_employee",
+          "value": true
+        },
+        {
+          "input": "genuinely_tried_to_reach_agreement",
+          "value": true
+        },
+        {
+          "input": "no_agreement_reached",
+          "value": true
+        },
+        {
+          "input": "considered_consequences_of_refusal",
+          "value": true
+        },
+        {
+          "input": "reasonable_business_grounds",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness of business grounds is context-dependent and not explicitly defined in the subsection",
+      "the note refers to subsection 76C(6) which is not included in the supplied subsection"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "discussed_request_with_employee"
+      },
+      {
+        "var": "genuinely_tried_to_reach_agreement"
+      },
+      {
+        "var": "no_agreement_reached"
+      },
+      {
+        "var": "considered_consequences_of_refusal"
+      },
+      {
+        "var": "reasonable_business_grounds"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 873,
+    "end": 921,
+    "sha256": "e1ac09ada7ea0fb0d36300fae8e6a47550a4b0a72bd47a02cacc0f6af76df44e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

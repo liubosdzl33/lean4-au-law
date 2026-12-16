@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "77",
+  "provision_key": "v3:27be449e83e3109bbb62c9f1e19118474fa403e219cdcc337cf40af5de79e400",
+  "provision_sha256": "b4bb00cb7b15f56755341cb49ecca5e6646c704624e32a62096ef18ba4df37a8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 196,
+      "sha256": "b4bb00cb7b15f56755341cb49ecca5e6646c704624e32a62096ef18ba4df37a8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s77_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employer_agrees",
+        "period_started"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "period_started"
+          }
+        ]
+      },
+      "review_note": "An employee whose leave has started may reduce it if the employer agrees.",
+      "passage_ids": [
+        "77"
+      ]
+    }
+  ]
+}

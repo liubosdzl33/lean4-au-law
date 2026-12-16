@@ -43,6 +43,7 @@ jobs:
           python3 -m tools.compare_queensland_fixtures --check --verify-lean
           python3 -m tools.compare_queensland_locks_repairs --check --verify-lean
           python3 -m tools.compare_queensland_emergency_process --check --verify-lean
+          python3 -m tools.compare_queensland_repair_orders --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Run Python tests
@@ -68,6 +69,7 @@ jobs:
           python3 tools/draft_queensland.py --source tenancies --fixtures --check
           python3 tools/draft_queensland.py --source tenancies --locks-repairs --check
           python3 tools/draft_queensland.py --source tenancies --emergency-process --check
+          python3 tools/draft_queensland.py --source tenancies --repair-orders --check
       - name: Verify pinned Victorian source documents on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

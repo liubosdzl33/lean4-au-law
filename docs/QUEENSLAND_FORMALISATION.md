@@ -193,3 +193,16 @@ Run `python3 tools/draft_queensland.py --source tenancies --emergency-process`
 to generate missing local drafts. Run
 `python3 -m tools.compare_queensland_emergency_process --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Repair orders
+
+[RepairOrders.lean](../LeanAuLaw/Queensland/RepairOrders.lean) covers selected
+rules in sections 221–221C. It distinguishes tenant and representative
+applications, routine and emergency repair routes, mandatory considerations,
+extension grounds and contravention without reasonable excuse. The model
+uses supplied findings for reasonableness and tribunal satisfaction.
+
+Run `python3 tools/draft_queensland.py --source tenancies --repair-orders`
+to generate missing local drafts. Run
+`python3 -m tools.compare_queensland_repair_orders --check --verify-lean`
+to reproduce the restricted comparisons.

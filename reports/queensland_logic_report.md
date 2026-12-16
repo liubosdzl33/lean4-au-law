@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 183 pinned sections across two Acts. These are separate from the
+rules in 187 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -247,3 +247,17 @@ Sections 219A and 220 agreed on their restricted domains. Section 217 failed
 validation and section 219 lacked a meaningful amount comparison.
 Thirteen attempts used 11,444 prompt tokens, 3,454 generated tokens and
 40.80 seconds of model-call time. Waiting and compilation are excluded.
+
+
+## Repair orders
+
+The [model](../LeanAuLaw/Queensland/RepairOrders.lean) adds selected rules in
+sections 221–221C. It covers application conditions, required considerations,
+extension grounds, continuation of orders and the reasonable-excuse exception.
+
+The [comparisons](qld_repair_orders_comparisons.json) cover four draft jobs.
+Section 221 failed validation. Section 221B differed on 14 of 16 restricted
+assignments because the draft required all four grounds. Sections 221A and
+221C agreed on their restricted domains. Nine attempts used 8,256 prompt
+tokens, 2,492 generated tokens and 29.44 seconds of model-call time.
+Waiting and compilation are excluded.

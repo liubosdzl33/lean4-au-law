@@ -1,0 +1,124 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "fd53d47927829bd76766cf2de7ad9e4e8b05e2e4329b831015c0740090240dbb",
+  "lean_sha256": "e99f78f180ba425b708aaf596b1e4e0e0674465f3985231673234391dfc0b375",
+  "usage": {
+    "attempts": 9,
+    "missing_usage": 0,
+    "prompt_tokens": 8256,
+    "generated_tokens": 2492,
+    "model_elapsed_ms": 29441.42
+  },
+  "comparisons": [
+    {
+      "section": "221",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "221A",
+      "status": "unreviewed",
+      "assumptions": "The finding means the tribunal is satisfied the application is made under section 221.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "221B",
+      "status": "unreviewed",
+      "assumptions": "The lessor applied for an order applying to them and is unable to complete repairs on time.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": false,
+            "reason_remote_location_supply": false,
+            "reason_remote_location_engage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": false,
+            "reason_remote_location_supply": true,
+            "reason_remote_location_engage": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": false,
+            "reason_remote_location_supply": true,
+            "reason_remote_location_engage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": true,
+            "reason_remote_location_supply": false,
+            "reason_remote_location_engage": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": true,
+            "reason_remote_location_supply": false,
+            "reason_remote_location_engage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": true,
+            "reason_remote_location_supply": true,
+            "reason_remote_location_engage": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": false,
+            "reason_material_shortage": true,
+            "reason_remote_location_supply": true,
+            "reason_remote_location_engage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "reason_hardship": true,
+            "reason_material_shortage": false,
+            "reason_remote_location_supply": false,
+            "reason_remote_location_engage": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "221C",
+      "status": "unreviewed",
+      "assumptions": "The person has failed to comply with the order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

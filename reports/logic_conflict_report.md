@@ -3341,3 +3341,13 @@ The Lean model checks the short-tenancy exclusion, inclusive four-week
 cost cap and the conditions excluding a registrar or tenant application.
 These are properties of the encodings. The draft disagreement does not
 establish a conflict in the legislation.
+
+
+## Queensland repair orders
+
+The [repair order comparisons](qld_repair_orders_comparisons.json) found
+14 restricted differences in the section 221B draft. The extension grounds
+are alternatives once the other requirements hold. Lean proves examples
+using hardship alone or the specified remote-location difficulty alone.
+The disagreement concerns the draft encoding and does not establish a
+conflict in the legislation.

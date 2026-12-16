@@ -1,0 +1,615 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "221": "When may a representative entity apply for a repair order?",
+      "221A": "When may the tribunal grant an application for a repair order?",
+      "221B": "When may the tribunal extend the time for the lessor to comply with a repair order?",
+      "221C": "When does contravening a repair order constitute an offence?"
+    }
+  },
+  "drafts": {
+    "221": {
+      "binding": {
+        "section": "221",
+        "text_sha256": "263c65ec74076877b4ec2fc948e3f3ec3a0b9f723308de19913381ba87f39b05"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4019.28,
+            "prompt_sha256": "1b584cf3c542421be79800f697774140a3a73c9819af9e4786a525824f9f8d0e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 741,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 341,
+            "load_duration_ns": 134696564
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "tenant_consent",
+              "agreement_on_order",
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_lessor",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reason_not_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22, L23, L24, L25, L26, L27, L28",
+            "limitations": [
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text",
+              "repair_not_made_in_reason_not_reasonable_time is a derived term not directly stated in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3338.22,
+            "prompt_sha256": "23bdd889a3898341e729aa7dcd0d519355aaf79ab5bad2760de14fd32513073c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1109,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 298,
+            "load_duration_ns": 142317165
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "tenant_consent",
+              "agreement_on_order",
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_lessor",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22, L23, L24, L25, L26, L27, L28",
+            "limitations": [
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4773.58,
+            "prompt_sha256": "7b5abb9be622b08635551eab3e417f66b785c1a02deb85338df04f7b1425f295",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1084,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 367,
+            "load_duration_ns": 137750996
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "tenant_consent",
+              "agreement_on_order",
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_lessor",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22, L23, L24, L25, L26, L27, L28",
+            "limitations": [
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text",
+              "tenant_consent and agreement_on_order are not explicitly defined in the source text",
+              "repair_needed is not explicitly defined in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3132.42,
+            "prompt_sha256": "5bb3f135c95c3016ee4c2ec5ddd063d25242c88d6a9ec164b153baca0616717c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1137,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 140994492
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_less, ",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22",
+            "limitations": [
+              "repair_needed is not explicitly defined in the source text",
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3929.82,
+            "prompt_sha256": "5b4a3b0db9e1b5ca33f134c4d9cd9919cae970c7d432da63cea172012e619c8c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1055,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 302,
+            "load_duration_ns": 131063278
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_lessor",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reason, ",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22",
+            "limitations": [
+              "repair_needed is not explicitly defined in the source text",
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text",
+              "tenant_informed_lessor is not explicitly defined in the source text",
+              "unable_to_notify_lessor_or_repairer is not explicitly defined in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3114.32,
+            "prompt_sha256": "25440bc87289e6fabd91f548c420381069fec632824b7a212bf736e4fe327770",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1088,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 303,
+            "load_duration_ns": 132622890
+          },
+          "candidate": {
+            "name": "may_apply_for_repair_order",
+            "meaning": "true means the representative entity is eligible to apply for a repair order under the conditions specified in the subsection",
+            "inputs": [
+              "repair_needed",
+              "routine_repair",
+              "tenant_informed_lessor",
+              "repair_not_made_in_reasonable_time",
+              "emergency_repair",
+              "unable_to_notify_lessor_or_repairer"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "routine_repair",
+                  "value": true
+                },
+                {
+                  "input": "tenant_informed_less, ",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "emergency_repair",
+                  "value": true
+                },
+                {
+                  "input": "unable_to_notify_lessor_or_repairer",
+                  "value": true
+                },
+                {
+                  "input": "repair_not_made_in_reasonable_time",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L20, L21, L22",
+            "limitations": [
+              "repair_needed is not explicitly defined in the source text",
+              "repair_not_made_in_reasonable_time is not explicitly defined in the source text",
+              "tenant_informed_lessor is not explicitly defined in the source text",
+              "unable_to_notify_lessor_or_repairer is not explicitly defined in the source text"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "221A": {
+      "binding": {
+        "section": "221A",
+        "text_sha256": "57d1adc697f2dd32ed52f357aad281558335d015235a80f2be7cd2af8f07f002"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2295.87,
+            "prompt_sha256": "d255a4a339ffac8c71cc9723cf983c05e2536851b941d0177ba2aa8cc721494d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1010,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 131262854
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_grant_repair_order",
+        "meaning": "true means the tribunal is satisfied the application is made under section 221",
+        "inputs": [
+          "application_made_under_section_221"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_under_section_221",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the tribunal's satisfaction is not explicitly modeled",
+          "the conduct of the lessor and lessor’s agent is not modeled in this gate",
+          "the risk of injury is not modeled in this gate",
+          "the loss of amenity is not modeled in this gate",
+          "other relevant matters are not modeled in this gate"
+        ]
+      },
+      "formula": {
+        "var": "application_made_under_section_221"
+      },
+      "evidence": {
+        "start": 106,
+        "end": 185,
+        "sha256": "a91d9c3a58dbf6c5f01c3db169caded3bde9d537b475bb8f7b4a6b29ba74b323",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_grant_repair_order (arg_application_made_under_section_221 : Bool) : Bool :=\n  arg_application_made_under_section_221\ntheorem candidate_may_grant_repair_order_has_true_case : candidate_may_grant_repair_order true = true := by decide\ntheorem candidate_may_grant_repair_order_has_false_case : candidate_may_grant_repair_order false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "221B": {
+      "binding": {
+        "section": "221B",
+        "text_sha256": "fb2e537781fa676d19a35d7fe0a3daed93f6114b8a84e318089165fa48dd8471"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2715.94,
+            "prompt_sha256": "b2f6ca8a99f5edbda95d0bf4da6607a12b5293473ee3f5fe6954f8df4a4459b8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 592,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 139092222
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_tribunal_extend_time",
+        "meaning": "true means the tribunal may grant an extension if the lessor is unable to complete the ordered repairs before the required time for one of the specified reasons",
+        "inputs": [
+          "reason_hardship",
+          "reason_material_shortage",
+          "reason_remote_location_supply",
+          "reason_remote_location_engage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reason_hardship",
+              "value": true
+            },
+            {
+              "input": "reason_material_shortage",
+              "value": true
+            },
+            {
+              "input": "reason_remote_location_supply",
+              "value": true
+            },
+            {
+              "input": "reason_remote_location_engage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L6, L16, L18",
+        "limitations": [
+          "the tribunal must be satisfied that the lessor is unable to complete the repairs",
+          "the reasons must be one of the specified ones",
+          "the application must be made by the lessor",
+          "the tribunal must be involved in the decision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reason_hardship"
+          },
+          {
+            "var": "reason_material_shortage"
+          },
+          {
+            "var": "reason_remote_location_supply"
+          },
+          {
+            "var": "reason_remote_location_engage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 191,
+        "end": 1126,
+        "sha256": "dc41d318bd3fc2e7af01cf7b909bf7cc7c98acbff6e29c23b690e539c680f25f",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L6",
+          "L16",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_tribunal_extend_time (arg_reason_hardship arg_reason_material_shortage arg_reason_remote_location_supply arg_reason_remote_location_engage : Bool) : Bool :=\n  (arg_reason_hardship && arg_reason_material_shortage && arg_reason_remote_location_supply && arg_reason_remote_location_engage)\ntheorem candidate_can_tribunal_extend_time_has_true_case : candidate_can_tribunal_extend_time true true true true = true := by decide\ntheorem candidate_can_tribunal_extend_time_has_false_case : candidate_can_tribunal_extend_time false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "221C": {
+      "binding": {
+        "section": "221C",
+        "text_sha256": "1868485b11df3c121959a451a7eafd7441c73db27ca16fa0ac9c5e29cd5c2769"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2121.97,
+            "prompt_sha256": "3e7e01efe515753faeb23e71e81ca3d2c3843a623d4236c836589edbe7e651f8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 137048774
+          }
+        }
+      ],
+      "candidate": {
+        "name": "contravening_repair_order_offence",
+        "meaning": "true means the person has failed to comply with a repair order and does not have a reasonable excuse",
+        "inputs": [
+          "repair_order_applies",
+          "reasonable_excuse"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "repair_order_applies",
+              "value": true
+            },
+            {
+              "input": "reasonable_excuse",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4",
+        "limitations": [
+          "does not model the definition of 'repair order'",
+          "does not model the definition of 'reasonable excuse'",
+          "does not model the context of 'penalty units' or their value",
+          "does not model the duration or frequency of the offence"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "repair_order_applies"
+          },
+          {
+            "not": {
+              "var": "reasonable_excuse"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 215,
+        "sha256": "9751ee311f49abd5cf0b0c1f3b220a4dae661dbbdd34df3e78055ff30c8dcf51",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_contravening_repair_order_offence (arg_repair_order_applies arg_reasonable_excuse : Bool) : Bool :=\n  (arg_repair_order_applies && (!arg_reasonable_excuse))\ntheorem candidate_contravening_repair_order_offence_has_true_case : candidate_contravening_repair_order_offence true false = true := by decide\ntheorem candidate_contravening_repair_order_offence_has_false_case : candidate_contravening_repair_order_offence false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

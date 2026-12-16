@@ -157,6 +157,10 @@ PROFILES = {
             "219A": "Lessor’s agent may arrange for emergency repairs to be",
             "220": "Orders of tribunal about reimbursement or payment for",
             "221": "Application for repair order",
+            "221A": "Granting repair order",
+            "221B": "Extension of time to comply with repair order",
+            "221C": "Offence to contravene repair order",
+            "222": "Application of pt 6",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -192,7 +196,8 @@ PROFILES = {
                   ("208","209"),("209","209A"),("209A","209B"),("209B","209C"),("209C","210"),
                   ("210","211"),("211","212"),("212","213"),("213","214"),
                   ("214","215"),("215","216"),("216","217"),("217","218"),("218","219"),
-                  ("219","219A"),("219A","220"),("220","221")],
+                  ("219","219A"),("219A","220"),("220","221"),("221","221A"),
+                  ("221A","221B"),("221B","221C"),("221C","222")],
     },
 }
 

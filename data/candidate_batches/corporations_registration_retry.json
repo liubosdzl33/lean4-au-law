@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "corporations-117-2-retry",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "focus": "2",
+      "task": "Whether the application must state the company type and registered office."
+    }
+  ]
+}

@@ -4,10 +4,19 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Company registration and execution increment — 16 December 2026
+
+Corporations Act sections 117–132 add 66 records across 17 sections.
+The ledger contains 1,623 records across 416 title-section pairs. The
+generator checks 1,492 Boolean tables over 107,248 assignments, including
+74,480 rows in 1,491 Lean tables and 32,768 Python rows. The passage check
+verified 604 links across 630 passages. Eighteen saved drafts were compared
+in 52 cases. See [company execution](CORPORATIONS_EXECUTION.md).
+
 ## Source-heading gap audit — 16 December 2026
 
-The [gap audit](FORMALIZATION_GAP.md) matches 1,557 rules to 400 extracted
-headings across 15 pinned Commonwealth sources. Another 21,070 headings have
+The [gap audit](FORMALIZATION_GAP.md) matches 1,623 rules to 417 extracted
+headings across 15 pinned Commonwealth sources. Another 21,053 headings have
 no matching rule. A source-bound rule does not establish full heading coverage.
 The audit also exposed a legacy section 345 excerpt containing the next
 division heading. Its binding now uses the exact section text and provision key.

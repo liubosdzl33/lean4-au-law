@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "132",
+  "provision_key": "v3:6ca841f5021726cda558cc40ea8041ebd10f2882f9ebb03408c00bae638ae9a2",
+  "provision_sha256": "12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "132": {
+      "start": 0,
+      "end": 484,
+      "sha256": "12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32"
+    },
+    "132(1)": {
+      "start": 75,
+      "end": 231,
+      "sha256": "e864fd465a096e2995b1547280b894ec51ca5ade45150976565c7cbd1ff10575"
+    },
+    "132(2)": {
+      "start": 232,
+      "end": 484,
+      "sha256": "afef0f5573dc7344199ae9c700ea51660f4a23a9b2b50f7f4774158b97a21763"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s132_release",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party_to_contract",
+        "signed_release"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party_to_contract"
+          },
+          {
+            "var": "signed_release"
+          }
+        ]
+      },
+      "review_note": "A party may release the person from all or part of section 131 liability by signing a release.",
+      "passage_ids": [
+        "132(1)"
+      ]
+    },
+    {
+      "id": "corp_s132_no_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "liability_under_part"
+      ],
+      "formula": {
+        "var": "liability_under_part"
+      },
+      "review_note": "The person has no indemnity against the company for liability under this Part, including trustee cases.",
+      "passage_ids": [
+        "132(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-16T08:38:52.748167+00:00",
+  "jobs_sha256": "0907c06a1e38d7344f71857380283ade288f381e69e0171a50f59bc159f4ee7e",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corporations-117-2",
+      "status": "failed",
+      "error": "draft generation failed: ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/__init__.py\", line 352, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linuxbrew/.linuxbrew/opt/python@3.14/lib/python3.14/json/decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Unterminated string starting at: line 12 column 5 (char 555)\n"
+    },
+    {
+      "name": "corporations-117-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb4b9cdd605d9158df794d4cb707f6da84a7f0a369b3127a779f1a30781e5513"
+    },
+    {
+      "name": "corporations-118-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "89de5b0130d682c52f59218548faff2a0ae705012beac50a18feb90aa0b5e627"
+    },
+    {
+      "name": "corporations-123-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5587dbbd3e1dd2c7501a8121294b3dc72f77bd9b28b8d801b61628a53bdfcab7"
+    },
+    {
+      "name": "corporations-123-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "abb1d1778c06eb59ad4323e20f6683559c79f7fc8a34dfb866f763a78a928496"
+    }
+  ]
+}

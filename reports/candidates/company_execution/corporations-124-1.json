@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:23.013123+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "124",
+  "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company",
+  "extractor_version": 5,
+  "provision_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+  "focus": "1",
+  "focus_span": {
+    "start": 43,
+    "end": 1286,
+    "sha256": "decfed13f74069676d17fb16de3a9db5c35f3447ad5dfaae7576ee3a80841c16"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When can a company issue shares?",
+  "usage": {
+    "elapsed_ms": 2291.44,
+    "prompt_tokens": 579,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 207,
+    "load_duration_ns": 129548442
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2291.44,
+        "prompt_tokens": 579,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 129548442
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_issue_shares",
+    "meaning": "true means the company has the legal capacity and powers to issue shares",
+    "inputs": [
+      "legal_capacity",
+      "not_company_limited_by_guarantee",
+      "not_subject_to_restrictions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "legal_capacity",
+          "value": true
+        },
+        {
+          "input": "not_company_limited_by_guarantee",
+          "value": true
+        },
+        {
+          "input": "not_subject_to_restrictions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes companies limited by guarantee (L10)",
+      "excludes powers affected by sections 1230 and 1230B (L12)",
+      "does not model the specifics of share types (L11)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "legal_capacity"
+      },
+      {
+        "var": "not_company_limited_by_guarantee"
+      },
+      {
+        "var": "not_subject_to_restrictions"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 43,
+    "end": 225,
+    "sha256": "3cdcb01a741a88978183be2b6edbd6fd5c437cf584e1a2a2b4b325cf16ee6f66"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

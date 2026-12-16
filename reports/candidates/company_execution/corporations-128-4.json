@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:52.873493+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "128",
+  "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions",
+  "extractor_version": 5,
+  "provision_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+  "focus": "4",
+  "focus_span": {
+    "start": 763,
+    "end": 917,
+    "sha256": "700312c1a4c7a60ddca59eb40d87933c86fdc51e96fb899b1e78fcadd9c2e185"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an assumption barred?",
+  "usage": {
+    "elapsed_ms": 1734.6,
+    "prompt_tokens": 287,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 127224516
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1734.6,
+        "prompt_tokens": 287,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 127224516
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "assumption_barred",
+    "meaning": "true means the assumption is not entitled to be made",
+    "inputs": [
+      "knew_assumption_incorrect",
+      "suspected_assumption_incorrect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "knew_assumption_incorrect",
+          "value": true
+        },
+        {
+          "input": "suspected_assumption_incorrect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the assumption",
+      "does not model the context of the dealings",
+      "does not model the legal consequences of the barred assumption"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "knew_assumption_incorrect"
+      },
+      {
+        "var": "suspected_assumption_incorrect"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 763,
+    "end": 917,
+    "sha256": "700312c1a4c7a60ddca59eb40d87933c86fdc51e96fb899b1e78fcadd9c2e185"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

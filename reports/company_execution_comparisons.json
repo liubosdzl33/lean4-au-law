@@ -1,0 +1,1073 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/company_execution/corporations-119.json",
+      "candidate_sha256": "720197598d14efcef29341de59eae5fc4d5d2ef0af85bc254d91ff8429a4686a",
+      "reviewed_rules": {
+        "corp_s119_existence": "ba2d6d816f36e6050165d8578b30f4454effa36a060cb2c219ab461963cc0840"
+      },
+      "reference_formula": {
+        "var": "corp_s119_existence"
+      },
+      "reference_variables": [
+        "corp_s119_existence"
+      ],
+      "findings": "The draft matches registration as the existence trigger.",
+      "assumptions": "The company is being registered, not assessed for subsequent deregistration.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "registration_complete": false
+          },
+          "reviewed_inputs": {
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "registration_complete": true
+          },
+          "reviewed_inputs": {
+            "registered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-119a-3.json",
+      "candidate_sha256": "46b9c8c48d2744c063257f25dfaa4a274bf0cd14b84d781a2859a20c425594d1",
+      "reviewed_rules": {
+        "corp_s119a_change_state": "45b7eb2e82b08a4fc6c2e8ac008e70bd60e5011a98ba3bbe4ab7e297a618cb2c"
+      },
+      "reference_formula": {
+        "var": "corp_s119a_change_state"
+      },
+      "reference_variables": [
+        "corp_s119a_change_state"
+      ],
+      "findings": "The draft uses the wrong alternatives and omits the nominated-jurisdiction condition.",
+      "assumptions": "The company has nominated a State or Territory in this jurisdiction.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "minister_approval_given": true,
+            "referring_state_ceases": false,
+            "procedural_requirements_met": true
+          },
+          "reviewed_inputs": {
+            "nominated_in_jurisdiction": true,
+            "minister_approves": true,
+            "state_ceases_referring": false,
+            "procedural_requirements": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "minister_approval_given": false,
+            "referring_state_ceases": true,
+            "procedural_requirements_met": true
+          },
+          "reviewed_inputs": {
+            "nominated_in_jurisdiction": true,
+            "minister_approves": false,
+            "state_ceases_referring": true,
+            "procedural_requirements": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "minister_approval_given": false,
+            "referring_state_ceases": false,
+            "procedural_requirements_met": true
+          },
+          "reviewed_inputs": {
+            "nominated_in_jurisdiction": true,
+            "minister_approves": false,
+            "state_ceases_referring": false,
+            "procedural_requirements": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "minister_approval_given": true,
+            "referring_state_ceases": false,
+            "procedural_requirements_met": false
+          },
+          "reviewed_inputs": {
+            "nominated_in_jurisdiction": true,
+            "minister_approves": true,
+            "state_ceases_referring": false,
+            "procedural_requirements": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-120-1.json",
+      "candidate_sha256": "73b54367eb04e86647e741a746b78d089b1eb9a4d646261f810bafbc0b6e6fce",
+      "reviewed_rules": {
+        "corp_s120_roles": "3a6cd9ba9f754374d5811dd27cd366860152e79a4dc440d1a3fc39def8d63ac0"
+      },
+      "reference_formula": {
+        "var": "corp_s120_roles"
+      },
+      "reference_variables": [
+        "corp_s120_roles"
+      ],
+      "findings": "The draft matches the director appointment route.",
+      "assumptions": "The specified person is a proposed director and has consented.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "application_specifies_director": true,
+            "consent_given": true,
+            "company_registered": true
+          },
+          "reviewed_inputs": {
+            "specified_as_proposed": true,
+            "consent": true,
+            "registration": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "application_specifies_director": true,
+            "consent_given": false,
+            "company_registered": true
+          },
+          "reviewed_inputs": {
+            "specified_as_proposed": true,
+            "consent": false,
+            "registration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "application_specifies_director": true,
+            "consent_given": true,
+            "company_registered": false
+          },
+          "reviewed_inputs": {
+            "specified_as_proposed": true,
+            "consent": true,
+            "registration": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-124-1.json",
+      "candidate_sha256": "afd5f620d8c08b6509dcb9cacf833eb3d4384a231a8424ad03a47cef1e6311a2",
+      "reviewed_rules": {
+        "corp_s124_share_power": "64df58faebaac8a48568247acefc6ade05a388cc1abb3aed2aa03d9bc02c0294"
+      },
+      "reference_formula": {
+        "var": "corp_s124_share_power"
+      },
+      "reference_variables": [
+        "corp_s124_share_power"
+      ],
+      "findings": "The draft adds a general restriction condition not found in the share-power rule.",
+      "assumptions": "Legal capacity is otherwise established. State prohibitions and the separate MCI provision are outside this comparison.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "legal_capacity": true,
+            "not_company_limited_by_guarantee": true,
+            "not_subject_to_restrictions": true
+          },
+          "reviewed_inputs": {
+            "company": true,
+            "limited_by_guarantee": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "legal_capacity": true,
+            "not_company_limited_by_guarantee": true,
+            "not_subject_to_restrictions": false
+          },
+          "reviewed_inputs": {
+            "company": true,
+            "limited_by_guarantee": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "legal_capacity": true,
+            "not_company_limited_by_guarantee": false,
+            "not_subject_to_restrictions": true
+          },
+          "reviewed_inputs": {
+            "company": true,
+            "limited_by_guarantee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-125-1.json",
+      "candidate_sha256": "6c1a450e167d99798b8ee646592703df821f36df705414b4566d66e572c62caf",
+      "reviewed_rules": {
+        "corp_s125_restriction": "e3ee21e2b94bb269b4a2d53aa1cc7b2d718743e188c971c3afb13d96b73ca39f"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "corp_s125_restriction"
+        }
+      },
+      "reference_variables": [
+        "corp_s125_restriction"
+      ],
+      "findings": "The draft identifies a restriction but does not establish invalidity. The restriction alone does not invalidate the exercise.",
+      "assumptions": "The exercise is contrary to the express constitutional restriction. The output is read as validity lost solely for that reason.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "constitutional_restriction": true,
+            "power_exercise": true
+          },
+          "reviewed_inputs": {
+            "constitution_restriction": true,
+            "contrary_to_restriction": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-126-1.json",
+      "candidate_sha256": "2b9c4bb66aa00658926e17f6b86ce96fd67fc38d1a3bb9092aeb2e18b1b11cc0",
+      "reviewed_rules": {
+        "corp_s126_agent": "49d5790c4ceefdc0c63a6206ec4cd93f12c5b0d1d2dd7a50d7f6d56766c46703"
+      },
+      "reference_formula": {
+        "var": "corp_s126_agent"
+      },
+      "reference_variables": [
+        "corp_s126_agent"
+      ],
+      "findings": "The draft requires both express and implied authority.",
+      "assumptions": "An individual acts on behalf of the company.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "authority_express": true,
+            "authority_implied": false,
+            "acting_on_behalf": true
+          },
+          "reviewed_inputs": {
+            "individual": true,
+            "express_authority": true,
+            "implied_authority": false,
+            "on_behalf": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "authority_express": false,
+            "authority_implied": true,
+            "acting_on_behalf": true
+          },
+          "reviewed_inputs": {
+            "individual": true,
+            "express_authority": false,
+            "implied_authority": true,
+            "on_behalf": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "authority_express": false,
+            "authority_implied": false,
+            "acting_on_behalf": true
+          },
+          "reviewed_inputs": {
+            "individual": true,
+            "express_authority": false,
+            "implied_authority": false,
+            "on_behalf": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "authority_express": true,
+            "authority_implied": true,
+            "acting_on_behalf": true
+          },
+          "reviewed_inputs": {
+            "individual": true,
+            "express_authority": true,
+            "implied_authority": true,
+            "on_behalf": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-127-1.json",
+      "candidate_sha256": "34f51736b44b6204798300f7f82d7d6e85a3553b806b790ac975f64c15c20832",
+      "reviewed_rules": {
+        "corp_s127_signers": "cd92235a3ae3cec7b821cc5cd30ed2087c3a505d022c624dd2a7ab7441e9f817"
+      },
+      "reference_formula": {
+        "var": "corp_s127_signers"
+      },
+      "reference_variables": [
+        "corp_s127_signers"
+      ],
+      "findings": "The draft conjoins alternative signing routes and sole-director conditions.",
+      "assumptions": "Director signatures denote two distinct directors; the sole-director route is for a proprietary company.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "document_signed_by_directors": true,
+            "document_signed_by_director_and_secretary": false,
+            "proprietary_company_with_sole_director": false,
+            "sole_director_is_also_secretary": false,
+            "company_has_no_secretary": false
+          },
+          "reviewed_inputs": {
+            "two_directors": true,
+            "director_and_secretary": false,
+            "proprietary_sole_director": false,
+            "sole_secretary": false,
+            "no_secretary": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "document_signed_by_directors": false,
+            "document_signed_by_director_and_secretary": true,
+            "proprietary_company_with_sole_director": false,
+            "sole_director_is_also_secretary": false,
+            "company_has_no_secretary": false
+          },
+          "reviewed_inputs": {
+            "two_directors": false,
+            "director_and_secretary": true,
+            "proprietary_sole_director": false,
+            "sole_secretary": false,
+            "no_secretary": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "document_signed_by_directors": false,
+            "document_signed_by_director_and_secretary": false,
+            "proprietary_company_with_sole_director": true,
+            "sole_director_is_also_secretary": true,
+            "company_has_no_secretary": false
+          },
+          "reviewed_inputs": {
+            "two_directors": false,
+            "director_and_secretary": false,
+            "proprietary_sole_director": true,
+            "sole_secretary": true,
+            "no_secretary": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "document_signed_by_directors": false,
+            "document_signed_by_director_and_secretary": false,
+            "proprietary_company_with_sole_director": true,
+            "sole_director_is_also_secretary": false,
+            "company_has_no_secretary": true
+          },
+          "reviewed_inputs": {
+            "two_directors": false,
+            "director_and_secretary": false,
+            "proprietary_sole_director": true,
+            "sole_secretary": false,
+            "no_secretary": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-127-2a.json",
+      "candidate_sha256": "332a21331bd8a2dea79358b88a52f87dfb05b4df5dbf99525a0337ce5fb1b72b",
+      "reviewed_rules": {
+        "corp_s127_witness": "409025c8fdbab36e7af6bfece885cec6637cbdeecd115528fb0d8eaf4b8440d4"
+      },
+      "reference_formula": {
+        "var": "corp_s127_witness"
+      },
+      "reference_variables": [
+        "corp_s127_witness"
+      ],
+      "findings": "The draft matches the three witnessing requirements.",
+      "assumptions": "Observation is physical or electronic and concerns the fixing of the seal.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "person_observes_seal": true,
+            "person_signs_document": true,
+            "method_indicates_observation": true
+          },
+          "reviewed_inputs": {
+            "observed": true,
+            "signed": true,
+            "method_indicates_observation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "person_observes_seal": true,
+            "person_signs_document": true,
+            "method_indicates_observation": false
+          },
+          "reviewed_inputs": {
+            "observed": true,
+            "signed": true,
+            "method_indicates_observation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "person_observes_seal": false,
+            "person_signs_document": true,
+            "method_indicates_observation": true
+          },
+          "reviewed_inputs": {
+            "observed": false,
+            "signed": true,
+            "method_indicates_observation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-128-4.json",
+      "candidate_sha256": "a2f6ef093819844afe54b39f795336453be00c73a29541a3c2d4d9c609325421",
+      "reviewed_rules": {
+        "corp_s128_bar": "0f786741bf07428e9f86b9fc08d78259a6d842dc6b6959bf128fc57a47ce9e17"
+      },
+      "reference_formula": {
+        "var": "corp_s128_bar"
+      },
+      "reference_variables": [
+        "corp_s128_bar"
+      ],
+      "findings": "The draft requires both knowledge and suspicion, though either bars the assumption.",
+      "assumptions": "The finding concerns the particular incorrect assumption at the time of dealings.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "knew_assumption_incorrect": true,
+            "suspected_assumption_incorrect": false
+          },
+          "reviewed_inputs": {
+            "knew": true,
+            "suspected": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "knew_assumption_incorrect": false,
+            "suspected_assumption_incorrect": true
+          },
+          "reviewed_inputs": {
+            "knew": false,
+            "suspected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "knew_assumption_incorrect": false,
+            "suspected_assumption_incorrect": false
+          },
+          "reviewed_inputs": {
+            "knew": false,
+            "suspected": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "knew_assumption_incorrect": true,
+            "suspected_assumption_incorrect": true
+          },
+          "reviewed_inputs": {
+            "knew": true,
+            "suspected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-129-5.json",
+      "candidate_sha256": "7842fab8f646499028c70673810d610d92df61e294d48cb884b752449e26a472",
+      "reviewed_rules": {
+        "corp_s129_unsealed": "8adccc03a1ce53db76b1057a994ea1c62e2fdd7c0425b570cc8f1b510647ad27"
+      },
+      "reference_formula": {
+        "var": "corp_s129_unsealed"
+      },
+      "reference_variables": [
+        "corp_s129_unsealed"
+      ],
+      "findings": "The draft conjoins role statements and treats actual roles as necessary.",
+      "assumptions": "The document appears signed in accordance with section 127(1); eligibility under section 128 is established.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "signature_appears_valid": true,
+            "signatory_is_director": true,
+            "signatory_is_secretary": false,
+            "signatory_is_sole_director_and_no_secretary": false,
+            "signatory_is_sole_director_and_sole_secretary": false
+          },
+          "reviewed_inputs": {
+            "appears_signed_under_127_1": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "signature_appears_valid": true,
+            "signatory_is_director": false,
+            "signatory_is_secretary": true,
+            "signatory_is_sole_director_and_no_secretary": false,
+            "signatory_is_sole_director_and_sole_secretary": false
+          },
+          "reviewed_inputs": {
+            "appears_signed_under_127_1": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-130.json",
+      "candidate_sha256": "75f9cca08d61f03e773fdc34973389dcf976d45e299d35ff3c5c857d1826f382",
+      "reviewed_rules": {
+        "corp_s130_no_constructive_notice": "7f9e4c76060fe08b01ca93896fd3896246a8c7c6ca956323c3a3bba5230aa204"
+      },
+      "reference_formula": {
+        "var": "corp_s130_no_constructive_notice"
+      },
+      "reference_variables": [
+        "corp_s130_no_constructive_notice"
+      ],
+      "findings": "The draft matches the public-availability-only case.",
+      "assumptions": "The output means no imputed knowledge from public availability alone, not absence of actual knowledge.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "public_asic_availability": false
+          },
+          "reviewed_inputs": {
+            "public_asic": false,
+            "only_public_availability": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "public_asic_availability": true
+          },
+          "reviewed_inputs": {
+            "public_asic": true,
+            "only_public_availability": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-131-1.json",
+      "candidate_sha256": "f2217a074c3630ed12e2002898dda3ec59791b60a36edbf746aaf39c371ff8cb",
+      "reviewed_rules": {
+        "corp_s131_bound": "b98decc5950e59446856f0a0d9580a8ee21306027bc92675d252f1ef0e45a0d9",
+        "corp_s131_timely": "41a94ff4889c6077ec3fccc54ee53ae945a49a74da837b15f51be521521525a2"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "corp_s131_bound"
+          },
+          {
+            "var": "corp_s131_timely"
+          }
+        ]
+      },
+      "reference_variables": [
+        "corp_s131_bound",
+        "corp_s131_timely"
+      ],
+      "findings": "The draft does not distinguish an agreed deadline from the reasonable-time fallback.",
+      "assumptions": "A pre-registration contract and a registered company are assumed; ratification has occurred.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "company_registered": true,
+            "ratification_occurred": true,
+            "ratification_within_agreed_time": false,
+            "ratification_within_reasonable_time": true
+          },
+          "reviewed_inputs": {
+            "pre_registration_contract": true,
+            "registered_or_identifiable": true,
+            "timely_ratification": false,
+            "agreed_time_exists": true,
+            "within_agreed_time": false,
+            "within_reasonable_time": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "company_registered": true,
+            "ratification_occurred": true,
+            "ratification_within_agreed_time": false,
+            "ratification_within_reasonable_time": true
+          },
+          "reviewed_inputs": {
+            "pre_registration_contract": true,
+            "registered_or_identifiable": true,
+            "timely_ratification": true,
+            "agreed_time_exists": false,
+            "within_agreed_time": false,
+            "within_reasonable_time": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "company_registered": true,
+            "ratification_occurred": true,
+            "ratification_within_agreed_time": true,
+            "ratification_within_reasonable_time": false
+          },
+          "reviewed_inputs": {
+            "pre_registration_contract": true,
+            "registered_or_identifiable": true,
+            "timely_ratification": true,
+            "agreed_time_exists": true,
+            "within_agreed_time": true,
+            "within_reasonable_time": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "company_registered": true,
+            "ratification_occurred": true,
+            "ratification_within_agreed_time": false,
+            "ratification_within_reasonable_time": false
+          },
+          "reviewed_inputs": {
+            "pre_registration_contract": true,
+            "registered_or_identifiable": true,
+            "timely_ratification": false,
+            "agreed_time_exists": false,
+            "within_agreed_time": false,
+            "within_reasonable_time": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-132-2.json",
+      "candidate_sha256": "9a5050ab703b215765a15f2bd7902a8bb77236a1e2633ae4ae99134c98bcecf8",
+      "reviewed_rules": {
+        "corp_s132_no_indemnity": "571e3f8f769a7374bfb08ea3483dfe6a19898461d190a1d2f6a30a6aa5fb7b0f"
+      },
+      "reference_formula": {
+        "var": "corp_s132_no_indemnity"
+      },
+      "reference_variables": [
+        "corp_s132_no_indemnity"
+      ],
+      "findings": "The draft invents a notice condition for the indemnity restriction.",
+      "assumptions": "The person\u2019s liability arises under this Part. Notice is unrelated to the statutory restriction.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "liability_under_part": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "liability_under_part": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-117-5.json",
+      "candidate_sha256": "cb4b9cdd605d9158df794d4cb707f6da84a7f0a369b3127a779f1a30781e5513",
+      "reviewed_rules": {
+        "corp_s117_consents": "d04631b994f4baefe605ff8b576543fac705b4fecdc2ee18f65b4dc95ccb26cb",
+        "corp_s117_handover": "ace570caff519a593e29872725a08ce508288291c81e40f395d61506622e5612"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "corp_s117_consents"
+          },
+          {
+            "var": "corp_s117_handover"
+          }
+        ]
+      },
+      "reference_variables": [
+        "corp_s117_consents",
+        "corp_s117_handover"
+      ],
+      "findings": "The draft requires post-registration handover even before registration.",
+      "assumptions": "The application is lodged and the applicant holds the required consents at lodgment.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "application_lodged": true,
+            "consents_received": true,
+            "consents_given_to_company": false,
+            "company_keeps_consents": false
+          },
+          "reviewed_inputs": {
+            "consents_at_lodgment": true,
+            "registered": false,
+            "applicant_gives": false,
+            "company_keeps": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "application_lodged": true,
+            "consents_received": true,
+            "consents_given_to_company": true,
+            "company_keeps_consents": true
+          },
+          "reviewed_inputs": {
+            "consents_at_lodgment": true,
+            "registered": true,
+            "applicant_gives": true,
+            "company_keeps": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "application_lodged": true,
+            "consents_received": true,
+            "consents_given_to_company": false,
+            "company_keeps_consents": true
+          },
+          "reviewed_inputs": {
+            "consents_at_lodgment": true,
+            "registered": true,
+            "applicant_gives": false,
+            "company_keeps": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-118-1.json",
+      "candidate_sha256": "89de5b0130d682c52f59218548faff2a0ae705012beac50a18feb90aa0b5e627",
+      "reviewed_rules": {
+        "corp_s118_asic_registration": "80425defb9d69d5c0a4f1615c643e503b82ffb64514b762967fbfef71dd0109c"
+      },
+      "reference_formula": {
+        "var": "corp_s118_asic_registration"
+      },
+      "reference_variables": [
+        "corp_s118_asic_registration"
+      ],
+      "findings": "The draft matches the section 117 application gate.",
+      "assumptions": "This is permission for ASIC, not a guarantee of registration.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "application_lodged_under_section_117": false
+          },
+          "reviewed_inputs": {
+            "application_under_117": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "application_lodged_under_section_117": true
+          },
+          "reviewed_inputs": {
+            "application_under_117": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-123-1.json",
+      "candidate_sha256": "5587dbbd3e1dd2c7501a8121294b3dc72f77bd9b28b8d801b61628a53bdfcab7",
+      "reviewed_rules": {
+        "corp_s123_seal_name": "a2e5f302ab2db464cbd30a5a9fac0365baaecbf6afafca3cd79605ef7a5385db"
+      },
+      "reference_formula": {
+        "var": "corp_s123_seal_name"
+      },
+      "reference_variables": [
+        "corp_s123_seal_name"
+      ],
+      "findings": "The draft matches the name and number routes when the company has a common seal.",
+      "assumptions": "The ACN is not included in the name. The expression inputs include the corresponding number.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "has_common_seal": true,
+            "name_included": true,
+            "acn_expression_included": true,
+            "abn_expression_included": false,
+            "abn_last_9_digits_match_acn_last_9_digits": false
+          },
+          "reviewed_inputs": {
+            "acn_in_name": false,
+            "name_stated": true,
+            "acn_expression_and_number": true,
+            "matching_abn_expression_and_number": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "has_common_seal": true,
+            "name_included": true,
+            "acn_expression_included": false,
+            "abn_expression_included": true,
+            "abn_last_9_digits_match_acn_last_9_digits": true
+          },
+          "reviewed_inputs": {
+            "acn_in_name": false,
+            "name_stated": true,
+            "acn_expression_and_number": false,
+            "matching_abn_expression_and_number": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "has_common_seal": true,
+            "name_included": true,
+            "acn_expression_included": false,
+            "abn_expression_included": true,
+            "abn_last_9_digits_match_acn_last_9_digits": false
+          },
+          "reviewed_inputs": {
+            "acn_in_name": false,
+            "name_stated": true,
+            "acn_expression_and_number": false,
+            "matching_abn_expression_and_number": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "has_common_seal": true,
+            "name_included": false,
+            "acn_expression_included": true,
+            "abn_expression_included": false,
+            "abn_last_9_digits_match_acn_last_9_digits": false
+          },
+          "reviewed_inputs": {
+            "acn_in_name": false,
+            "name_stated": false,
+            "acn_expression_and_number": true,
+            "matching_abn_expression_and_number": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-123-3.json",
+      "candidate_sha256": "abb1d1778c06eb59ad4323e20f6683559c79f7fc8a34dfb866f763a78a928496",
+      "reviewed_rules": {
+        "corp_s123_prohibited_use": "fe069be4aeb7a1efd86459356298a47ca41c18d7dcd15b04973d46339a78d53b"
+      },
+      "reference_formula": {
+        "var": "corp_s123_prohibited_use"
+      },
+      "reference_variables": [
+        "corp_s123_prohibited_use"
+      ],
+      "findings": "The draft matches noncompliance when a purported seal is used or authorised.",
+      "assumptions": "Use or authorisation of a purported common or duplicate seal is established.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "seal_complies_with_requirements": false
+          },
+          "reviewed_inputs": {
+            "uses_or_authorises": true,
+            "purports_common_or_duplicate": true,
+            "noncompliant": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "seal_complies_with_requirements": true
+          },
+          "reviewed_inputs": {
+            "uses_or_authorises": true,
+            "purports_common_or_duplicate": true,
+            "noncompliant": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/company_execution/corporations-117-2-retry.json",
+      "candidate_sha256": "cb0ca8d3d3ce5d5c26c05e3a99f8308429e2414adf82b6682ce972c5a6fa2744",
+      "reviewed_rules": {
+        "corp_s117_core": "9ac6a62bb472e908cf03b71e5da0374823b660c0ef1c08cdd9dc08b1107f6f94"
+      },
+      "reference_formula": {
+        "var": "corp_s117_core"
+      },
+      "reference_variables": [
+        "corp_s117_core"
+      ],
+      "findings": "The draft identifies only two of the required core particulars.",
+      "assumptions": "The question asks whether company type and registered office are required. Other core particulars remain necessary.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "must_state_company_type": true,
+            "must_state_registered_office_address": true
+          },
+          "reviewed_inputs": {
+            "company_type": true,
+            "member_details": true,
+            "officer_details": true,
+            "registered_office": true,
+            "state_or_territory": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "must_state_company_type": false,
+            "must_state_registered_office_address": true
+          },
+          "reviewed_inputs": {
+            "company_type": false,
+            "member_details": true,
+            "officer_details": true,
+            "registered_office": true,
+            "state_or_territory": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "must_state_company_type": true,
+            "must_state_registered_office_address": false
+          },
+          "reviewed_inputs": {
+            "company_type": true,
+            "member_details": true,
+            "officer_details": true,
+            "registered_office": false,
+            "state_or_territory": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

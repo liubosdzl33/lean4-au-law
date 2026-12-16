@@ -1,0 +1,41 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "130",
+  "provision_key": "v3:66af452b97dbb52f5351e0f2c947bff4a021d803211a6dbd87ea66ea0682c67b",
+  "provision_sha256": "c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "130": {
+      "start": 0,
+      "end": 216,
+      "sha256": "c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s130_no_constructive_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "public_asic",
+        "only_public_availability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "public_asic"
+          },
+          {
+            "var": "only_public_availability"
+          }
+        ]
+      },
+      "review_note": "Public ASIC availability alone does not impute knowledge.",
+      "passage_ids": [
+        "130"
+      ]
+    }
+  ]
+}

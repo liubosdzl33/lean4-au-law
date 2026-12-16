@@ -1,0 +1,72 @@
+{
+  "updated_at_utc": "2026-12-16T08:37:15.460579+00:00",
+  "jobs_sha256": "5904f54656f6d78a6ca99a7b8e532e0ab68fb3a09bf15fab3da1c7cb4f22ebf0",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corporations-119",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "720197598d14efcef29341de59eae5fc4d5d2ef0af85bc254d91ff8429a4686a"
+    },
+    {
+      "name": "corporations-119a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "46b9c8c48d2744c063257f25dfaa4a274bf0cd14b84d781a2859a20c425594d1"
+    },
+    {
+      "name": "corporations-120-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "73b54367eb04e86647e741a746b78d089b1eb9a4d646261f810bafbc0b6e6fce"
+    },
+    {
+      "name": "corporations-124-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "afd5f620d8c08b6509dcb9cacf833eb3d4384a231a8424ad03a47cef1e6311a2"
+    },
+    {
+      "name": "corporations-125-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c1a450e167d99798b8ee646592703df821f36df705414b4566d66e572c62caf"
+    },
+    {
+      "name": "corporations-126-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2b9c4bb66aa00658926e17f6b86ce96fd67fc38d1a3bb9092aeb2e18b1b11cc0"
+    },
+    {
+      "name": "corporations-127-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "34f51736b44b6204798300f7f82d7d6e85a3553b806b790ac975f64c15c20832"
+    },
+    {
+      "name": "corporations-127-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "332a21331bd8a2dea79358b88a52f87dfb05b4df5dbf99525a0337ce5fb1b72b"
+    },
+    {
+      "name": "corporations-128-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a2f6ef093819844afe54b39f795336453be00c73a29541a3c2d4d9c609325421"
+    },
+    {
+      "name": "corporations-129-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7842fab8f646499028c70673810d610d92df61e294d48cb884b752449e26a472"
+    },
+    {
+      "name": "corporations-130",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "75f9cca08d61f03e773fdc34973389dcf976d45e299d35ff3c5c857d1826f382"
+    },
+    {
+      "name": "corporations-131-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f2217a074c3630ed12e2002898dda3ec59791b60a36edbf746aaf39c371ff8cb"
+    },
+    {
+      "name": "corporations-132-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9a5050ab703b215765a15f2bd7902a8bb77236a1e2633ae4ae99134c98bcecf8"
+    }
+  ]
+}

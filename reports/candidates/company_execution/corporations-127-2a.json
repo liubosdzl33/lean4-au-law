@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:48.070069+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "127",
+  "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself",
+  "extractor_version": 5,
+  "provision_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+  "focus": "2A",
+  "focus_span": {
+    "start": 1772,
+    "end": 2319,
+    "sha256": "a37d26b6fe33e183eeaaeab2a35f13cd87ceab264f5f2b05e7a34fb5f9b4d2d0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is fixing of a seal witnessed?",
+  "usage": {
+    "elapsed_ms": 2163.01,
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 128222799
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2163.01,
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 128222799
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "seal_witnessed",
+    "meaning": "true means the fixing of a seal is witnessed by a person as defined in subsection (2A) of section 127",
+    "inputs": [
+      "person_observes_seal",
+      "person_signs_document",
+      "method_indicates_observation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "person_observes_seal",
+          "value": true
+        },
+        {
+          "input": "person_signs_document",
+          "value": true
+        },
+        {
+          "input": "method_indicates_observation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the identity of the person witnessing",
+      "does not model the specific method used to indicate observation",
+      "does not model the legal status of the document"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "person_observes_seal"
+      },
+      {
+        "var": "person_signs_document"
+      },
+      {
+        "var": "method_indicates_observation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1772,
+    "end": 1960,
+    "sha256": "b70aabed537959db75543f3f68af9e9a5e04062a77c74c510e190fb6eb336496"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

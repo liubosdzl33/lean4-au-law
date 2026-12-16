@@ -1,24 +1,32 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work sections 62–116 review
+**Prepared:** 16 December 2026, after the company execution review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,557 source-reviewed
-Commonwealth rule records across 399 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,623 source-reviewed
+Commonwealth rule records across 416 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,426 Boolean truth tables. Lean's kernel checks 1,425
-exhaustive tables over 74,028 rows. The 15-input Migration Act section 46
+The generator checks 1,492 Boolean truth tables. Lean's kernel checks 1,491
+exhaustive tables over 74,480 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 15,791 public theorem declarations were audited.
-Together the tables cover 106,796 assignments. Each table has at least one
+The build passed and 16,405 public theorem declarations were audited.
+Together the tables cover 107,248 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Corporations Act sections 117–132 check registration, execution and
+assumptions. The proofs distinguish actual officer combinations from apparent
+execution and show that knowledge or suspicion bars an assumption. The
+pre-registration tests distinguish agreed deadlines from reasonable time.
+No conflict was found in the tested combinations. The
+[draft comparisons](company_execution_comparisons.json) record missing
+conditions. Authority, appearance and timing remain legal findings.
+
 Sections 108–116 check community service, jury pay, long-service routes
 and public holidays. Cross-division proofs show that work-base holidays
 cannot be charged as annual or personal leave, and Division 8 absence cannot

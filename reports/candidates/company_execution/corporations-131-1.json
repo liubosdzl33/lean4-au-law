@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:37:10.827779+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "131",
+  "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration",
+  "extractor_version": 5,
+  "provision_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 511,
+    "sha256": "add4183a9f6f5b94ebc3f8aa5f178a06564ca2ba2d15610ad482e08a67b08b86"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a pre-registration contract bind the company?",
+  "usage": {
+    "elapsed_ms": 2614.16,
+    "prompt_tokens": 359,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 128908020
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2614.16,
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 128908020
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pre_registration_contract_binds_company",
+    "meaning": "true means the company is registered and ratifies the contract, and the ratification occurs within the time agreed or within a reasonable time if no time is agreed",
+    "inputs": [
+      "company_registered",
+      "ratification_occurred",
+      "ratification_within_agreed_time",
+      "ratification_within_reasonable_time"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "company_registered",
+          "value": true
+        },
+        {
+          "input": "ratification_occurred",
+          "value": true
+        },
+        {
+          "input": "ratification_within_agreed_time",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "company_registered",
+          "value": true
+        },
+        {
+          "input": "ratification_occurred",
+          "value": true
+        },
+        {
+          "input": "ratification_within_reasonable_time",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the criteria for 'reasonably identifiable' with the company",
+      "does not model the definition of 'ratifies' in legal terms",
+      "does not model the determination of 'reasonable time'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "company_registered"
+          },
+          {
+            "var": "ratification_occurred"
+          },
+          {
+            "var": "ratification_within_agreed_time"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "company_registered"
+          },
+          {
+            "var": "ratification_occurred"
+          },
+          {
+            "var": "ratification_within_reasonable_time"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 353,
+    "sha256": "a38b1c564063ff61e86ef72dffb335abdc434586d7b981b4e1f061b56b27b6fc"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,410 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "117",
+  "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+  "provision_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "117": {
+      "start": 0,
+      "end": 4135,
+      "sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a"
+    },
+    "117(1)": {
+      "start": 50,
+      "end": 318,
+      "sha256": "ea5ba3bb10d850529eebcdb2c321d2c7b59d672c6aabd12dab3a268499fca518"
+    },
+    "117(2)": {
+      "start": 319,
+      "end": 3516,
+      "sha256": "5ec72a399960fd458cec3690018ecb1595f7418255a69c4854dad6bd101ee261"
+    },
+    "117(3)": {
+      "start": 3517,
+      "end": 3672,
+      "sha256": "2318eb8e3b5bbbf116f69d4e1cd77d023a8affb7abaabc470a516bc0ae49b871"
+    },
+    "117(4)": {
+      "start": 3673,
+      "end": 3724,
+      "sha256": "a0727082da582e78ac66e28cce01ea3af5a6bd2c2f293b47ea37a2bf7f1c8eb2"
+    },
+    "117(5)": {
+      "start": 3725,
+      "end": 3993,
+      "sha256": "7f054298d9f16b3e6f3cb5ce953707c3da0c7a858d3ad5da46ed49a0075b0970"
+    },
+    "117(6)": {
+      "start": 3994,
+      "end": 4135,
+      "sha256": "608322f149ebd1874895f8a12d4b83b0693ad3a31532bc55da440a0a1e447a35"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s117_lodged",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_lodged_asic"
+      ],
+      "formula": {
+        "var": "application_lodged_asic"
+      },
+      "review_note": "Registration requires lodging an application with ASIC.",
+      "passage_ids": [
+        "117(1)"
+      ]
+    },
+    {
+      "id": "corp_s117_core",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "company_type",
+        "member_details",
+        "officer_details",
+        "registered_office",
+        "state_or_territory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company_type"
+          },
+          {
+            "var": "member_details"
+          },
+          {
+            "var": "officer_details"
+          },
+          {
+            "var": "registered_office"
+          },
+          {
+            "var": "state_or_territory"
+          }
+        ]
+      },
+      "review_note": "The application states the company type, consenting members and officers, registered office and registration State or Territory. Officer details include required names, birth details and addresses.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_name",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "acn_used",
+        "proposed_name"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acn_used"
+          },
+          {
+            "var": "proposed_name"
+          }
+        ]
+      },
+      "review_note": "The proposed name is required unless the ACN is used in the name.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_public_hours",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "public_company",
+        "nonstandard_hours",
+        "hours_stated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_company"
+                },
+                {
+                  "var": "nonstandard_hours"
+                }
+              ]
+            }
+          },
+          {
+            "var": "hours_stated"
+          }
+        ]
+      },
+      "review_note": "A public company states nonstandard registered office opening hours.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_principal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "different_principal_address",
+        "address_stated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "different_principal_address"
+            }
+          },
+          {
+            "var": "address_stated"
+          }
+        ]
+      },
+      "review_note": "The principal place address is stated if different from the registered office.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_shares",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "limited_by_shares_or_unlimited",
+        "share_details_complete"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "limited_by_shares_or_unlimited"
+            }
+          },
+          {
+            "var": "share_details_complete"
+          }
+        ]
+      },
+      "review_note": "For share or unlimited companies, state number, class, amounts, paid status, unpaid amount where relevant and beneficial ownership.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_noncash",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "public_share_or_unlimited",
+        "noncash",
+        "written_contract_lodged",
+        "prescribed_details"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_share_or_unlimited"
+                },
+                {
+                  "var": "noncash"
+                }
+              ]
+            }
+          },
+          {
+            "var": "written_contract_lodged"
+          },
+          {
+            "var": "prescribed_details"
+          }
+        ]
+      },
+      "review_note": "For applicable public or unlimited noncash issues, state prescribed particulars unless a written contract copy is lodged.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_guarantee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "limited_by_guarantee",
+        "guarantee_details"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "limited_by_guarantee"
+            }
+          },
+          {
+            "var": "guarantee_details"
+          }
+        ]
+      },
+      "review_note": "A guarantee company states the written guarantee amount agreed by each member.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_holding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "has_ultimate_holding_company",
+        "status_stated",
+        "holding_details"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "status_stated"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "has_ultimate_holding_company"
+                }
+              },
+              {
+                "var": "holding_details"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "State whether an ultimate holding company exists and, if so, its name and Australian identifier or overseas place of formation.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "corp_s117_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "public_company",
+        "constitution_on_registration",
+        "copy_lodged"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_company"
+                },
+                {
+                  "var": "constitution_on_registration"
+                }
+              ]
+            }
+          },
+          {
+            "var": "copy_lodged"
+          }
+        ]
+      },
+      "review_note": "A public company with a constitution on registration must lodge a copy.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "corp_s117_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prescribed_form"
+      ],
+      "formula": {
+        "var": "prescribed_form"
+      },
+      "review_note": "The application must be in the prescribed form.",
+      "passage_ids": [
+        "117(4)"
+      ]
+    },
+    {
+      "id": "corp_s117_consents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "consents_at_lodgment"
+      ],
+      "formula": {
+        "var": "consents_at_lodgment"
+      },
+      "review_note": "The applicant must hold the required consents and agreements at lodgment.",
+      "passage_ids": [
+        "117(5)"
+      ]
+    },
+    {
+      "id": "corp_s117_handover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "registered",
+        "applicant_gives",
+        "company_keeps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "registered"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "applicant_gives"
+              },
+              {
+                "var": "company_keeps"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After registration the applicant gives the consents and agreements to the company, which must keep them.",
+      "passage_ids": [
+        "117(5)"
+      ]
+    },
+    {
+      "id": "corp_s117_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "offence_based_on_5"
+      ],
+      "formula": {
+        "var": "offence_based_on_5"
+      },
+      "review_note": "An offence based on subsection 5 is one of strict liability.",
+      "passage_ids": [
+        "117(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "118",
+  "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+  "provision_sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "118": {
+      "start": 0,
+      "end": 891,
+      "sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300"
+    },
+    "118(1)": {
+      "start": 82,
+      "end": 751,
+      "sha256": "2491bf47813365f7a22585f4b14a046974568fdd10d8f40b6f2e9b66d0eb5c77"
+    },
+    "118(2)": {
+      "start": 752,
+      "end": 891,
+      "sha256": "beb01127454794bcacb37bfc682e727bcace5819f4dda91f3fb835cee5ce5737"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s118_asic_registration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_under_117"
+      ],
+      "formula": {
+        "var": "application_under_117"
+      },
+      "review_note": "ASIC may give an ACN, register the company and issue the specified certificate following an application under section 117.",
+      "passage_ids": [
+        "118(1)"
+      ]
+    },
+    {
+      "id": "corp_s118_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "name",
+        "acn",
+        "type",
+        "registered_status",
+        "state_territory",
+        "date"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "acn"
+          },
+          {
+            "var": "type"
+          },
+          {
+            "var": "registered_status"
+          },
+          {
+            "var": "state_territory"
+          },
+          {
+            "var": "date"
+          }
+        ]
+      },
+      "review_note": "The certificate states the name, ACN, type, registration status, State or Territory and registration date.",
+      "passage_ids": [
+        "118(1)"
+      ]
+    },
+    {
+      "id": "corp_s118_record",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "registration"
+      ],
+      "formula": {
+        "var": "registration"
+      },
+      "review_note": "ASIC must keep a record of registration.",
+      "passage_ids": [
+        "118(2)"
+      ]
+    }
+  ]
+}

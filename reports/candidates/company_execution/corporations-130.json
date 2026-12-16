@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:37:05.215954+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "130",
+  "provision_key": "v3:66af452b97dbb52f5351e0f2c947bff4a021d803211a6dbd87ea66ea0682c67b",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 130 Information available to the public from ASIC does not constitute constructive notice",
+  "extractor_version": 5,
+  "provision_sha256": "c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 216,
+    "sha256": "c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does public ASIC availability alone impute knowledge?",
+  "usage": {
+    "elapsed_ms": 1502.86,
+    "prompt_tokens": 322,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 131799965
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1751.55,
+        "prompt_tokens": 305,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 128839286
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1502.86,
+        "prompt_tokens": 322,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 131799965
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "public_asic_availability",
+    "meaning": "true means information is available to the public from ASIC",
+    "inputs": [
+      "public_asic_availability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "public_asic_availability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not account for whether the person had actual knowledge or opportunity to access the information",
+      "does not address whether the information was relevant or material to the person's decision",
+      "does not consider the legal duty of a person to check ASIC records"
+    ]
+  },
+  "formula": {
+    "var": "public_asic_availability"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 89,
+    "sha256": "f003caa02c2b642beeb30a4216cc8f593ee8cc63f1d91e129a70829e7159ed9e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

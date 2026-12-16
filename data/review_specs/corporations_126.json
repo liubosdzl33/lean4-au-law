@@ -1,0 +1,171 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "126",
+  "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+  "provision_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "126": {
+      "start": 0,
+      "end": 1964,
+      "sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c"
+    },
+    "126(1)": {
+      "start": 97,
+      "end": 576,
+      "sha256": "6e334fc70b1ab995867c0998b770043181750c6b5ad052b32c2f4627668ef613"
+    },
+    "126(2)": {
+      "start": 577,
+      "end": 636,
+      "sha256": "6ccb7018e37a41ee084a84e0cd95a1bf1380a41e489d6dbbf55ceeaa4bbbcd44"
+    },
+    "126(3)": {
+      "start": 637,
+      "end": 882,
+      "sha256": "0f553f72d939db38e64b30533a3b57dd79f803d32221daf5a0df0387dfb838d0"
+    },
+    "126(4)": {
+      "start": 883,
+      "end": 962,
+      "sha256": "2d2285ace586daf3a8c3626dcca7f440fd5f8cd0b33eea11ef8c4b49cd6c81c8"
+    },
+    "126(5)": {
+      "start": 963,
+      "end": 1139,
+      "sha256": "b6568c01a1a441164c6969969215afbcd89710752fb6f87416a13c7bf32a8fd5"
+    },
+    "126(6)": {
+      "start": 1140,
+      "end": 1580,
+      "sha256": "caf034dbbd1f4197d58928a2eeef2049d5458d28740c3d849ecc7c2f28ea5b96"
+    },
+    "126(7)": {
+      "start": 1581,
+      "end": 1733,
+      "sha256": "f4876410fab0125c30f529a6d169af8bc2b265e7ba870d4b5a9f860f6ef0ea5e"
+    },
+    "126(8)": {
+      "start": 1734,
+      "end": 1964,
+      "sha256": "ec1b994785ec77dad1928b479848b56b19c0b681d50805e74cba9e0ec5c9c8d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s126_agent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "individual",
+        "express_authority",
+        "implied_authority",
+        "on_behalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "or": [
+              {
+                "var": "express_authority"
+              },
+              {
+                "var": "implied_authority"
+              }
+            ]
+          },
+          {
+            "var": "on_behalf"
+          }
+        ]
+      },
+      "review_note": "An individual with express or implied authority acting on behalf of the company may exercise its contract and document powers.",
+      "passage_ids": [
+        "126(1)"
+      ]
+    },
+    {
+      "id": "corp_s126_no_seal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "authorized_exercise"
+      ],
+      "formula": {
+        "var": "authorized_exercise"
+      },
+      "review_note": "The power may be exercised without a common seal.",
+      "passage_ids": [
+        "126(2)"
+      ]
+    },
+    {
+      "id": "corp_s126_procedure_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "other_law_requires_procedure",
+        "inconsistent_with_section"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_law_requires_procedure"
+          },
+          {
+            "not": {
+              "var": "inconsistent_with_section"
+            }
+          }
+        ]
+      },
+      "review_note": "Other required procedures remain effective to the extent consistent with this section.",
+      "passage_ids": [
+        "126(3)"
+      ]
+    },
+    {
+      "id": "corp_s126_deed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "authorized_exercise",
+        "expressed_as_deed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorized_exercise"
+          },
+          {
+            "var": "expressed_as_deed"
+          }
+        ]
+      },
+      "review_note": "An authorised individual may execute a document as a deed if expressed as a deed.",
+      "passage_ids": [
+        "126(5)"
+      ]
+    },
+    {
+      "id": "corp_s126_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "deed_under_section"
+      ],
+      "formula": {
+        "var": "deed_under_section"
+      },
+      "review_note": "Delivery is unnecessary for a deed executed under this section.",
+      "passage_ids": [
+        "126(7)"
+      ]
+    }
+  ]
+}

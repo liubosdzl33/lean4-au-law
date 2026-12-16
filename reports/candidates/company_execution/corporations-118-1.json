@@ -1,0 +1,80 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:38:41.828262+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "118",
+  "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+  "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate",
+  "extractor_version": 5,
+  "provision_sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300",
+  "focus": "1",
+  "focus_span": {
+    "start": 82,
+    "end": 752,
+    "sha256": "e5624a696994913e7cb97e20d04e1916ac809da7727ab11f82cfb007a46aaf10"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may ASIC register a company and issue a certificate?",
+  "usage": {
+    "elapsed_ms": 1779.29,
+    "prompt_tokens": 480,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 138094424
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1779.29,
+        "prompt_tokens": 480,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 138094424
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "register_company_and_issue_certificate",
+    "meaning": "true means ASIC may register a company and issue a certificate as described",
+    "inputs": [
+      "application_lodged_under_section_117"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_lodged_under_section_117",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the application must meet all requirements under section 117",
+      "the company must not be already registered",
+      "the ACN must not already be issued to another company",
+      "the certificate must include all required details as listed in subsection (1)(c)"
+    ]
+  },
+  "formula": {
+    "var": "application_lodged_under_section_117"
+  },
+  "evidence_span": {
+    "start": 82,
+    "end": 142,
+    "sha256": "03e8fe41578c7e35f27543a6fc837d4b2ea7540cd54cd24c0b1f707a3188870c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

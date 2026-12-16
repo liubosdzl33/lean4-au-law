@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T08:39:15.511688+00:00",
+  "jobs_sha256": "1f517a3744092dfc640abed539322d9150459f3e77b98d4606bd56a1fd929c36",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corporations-117-2-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb0ca8d3d3ce5d5c26c05e3a99f8308429e2414adf82b6682ce972c5a6fa2744"
+    }
+  ]
+}

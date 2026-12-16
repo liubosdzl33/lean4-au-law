@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "corporations-117-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "focus": "2",
+      "task": "Whether the registration application states all required particulars."
+    },
+    {
+      "name": "corporations-117-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "focus": "5",
+      "task": "When must the applicant hold and transfer consents?"
+    },
+    {
+      "name": "corporations-118-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+      "focus": "1",
+      "task": "When may ASIC register a company and issue a certificate?"
+    },
+    {
+      "name": "corporations-123-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "focus": "1",
+      "task": "Whether the common seal states the required name and number."
+    },
+    {
+      "name": "corporations-123-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "focus": "3",
+      "task": "Whether use of a purported common seal is prohibited."
+    }
+  ]
+}

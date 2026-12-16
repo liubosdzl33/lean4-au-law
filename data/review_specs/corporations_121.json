@@ -1,0 +1,41 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "121",
+  "provision_key": "v3:cfa7abb2266ad5e057aed340fecb2a031f3966e990719d3a9b345a211e74b7db",
+  "provision_sha256": "361328423cdd127c39f8ba44930b212462820bc2bdac7ea4290f458acc245e13",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 196,
+      "sha256": "361328423cdd127c39f8ba44930b212462820bc2bdac7ea4290f458acc245e13"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s121_office",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specified_office",
+        "registered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_office"
+          },
+          {
+            "var": "registered"
+          }
+        ]
+      },
+      "review_note": "The proposed registered office address in the application becomes the registered office on registration.",
+      "passage_ids": [
+        "121"
+      ]
+    }
+  ]
+}

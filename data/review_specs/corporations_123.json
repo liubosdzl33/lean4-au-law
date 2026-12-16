@@ -1,0 +1,138 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "123",
+  "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+  "provision_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 1210,
+      "sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8"
+    },
+    "123(1)": {
+      "start": 33,
+      "end": 690,
+      "sha256": "0306b5e4343d9c100dd3dc2f73ff842dc1cfb4ae5f4db46b0567d68efdcec2d8"
+    },
+    "123(2)": {
+      "start": 691,
+      "end": 861,
+      "sha256": "eb617dfb4f8cb05f0f0144f0c9fecb7297e15816e2905a4cdc96f566bc3e6c4a"
+    },
+    "123(3)": {
+      "start": 862,
+      "end": 1068,
+      "sha256": "963a1fcb617c1ba86f1e005faee00f5521b2cbd8aaf344820b00459f8c11bbdc"
+    },
+    "123(4)": {
+      "start": 1069,
+      "end": 1210,
+      "sha256": "1fe05a5e4a1dc28d240eca96e1031bc3e6f5b56058884a536b8b04981476441d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s123_seal_name",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "acn_in_name",
+        "name_stated",
+        "acn_expression_and_number",
+        "matching_abn_expression_and_number"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name_stated"
+          },
+          {
+            "or": [
+              {
+                "var": "acn_in_name"
+              },
+              {
+                "var": "acn_expression_and_number"
+              },
+              {
+                "var": "matching_abn_expression_and_number"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A common seal states the company name and, unless the ACN is in that name, the prescribed ACN or matching ABN expression and number.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "corp_s123_duplicate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "copy_common_seal",
+        "permitted_words"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copy_common_seal"
+          },
+          {
+            "var": "permitted_words"
+          }
+        ]
+      },
+      "review_note": "A duplicate is a copy with duplicate seal, share seal or certificate seal added.",
+      "passage_ids": [
+        "123(2)"
+      ]
+    },
+    {
+      "id": "corp_s123_prohibited_use",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "uses_or_authorises",
+        "purports_common_or_duplicate",
+        "noncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uses_or_authorises"
+          },
+          {
+            "var": "purports_common_or_duplicate"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "review_note": "Use or authorisation of a purported noncompliant common or duplicate seal is prohibited.",
+      "passage_ids": [
+        "123(3)"
+      ]
+    },
+    {
+      "id": "corp_s123_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "offence_based_on_3"
+      ],
+      "formula": {
+        "var": "offence_based_on_3"
+      },
+      "review_note": "An offence based on subsection 3 is one of strict liability.",
+      "passage_ids": [
+        "123(4)"
+      ]
+    }
+  ]
+}

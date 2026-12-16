@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:07.817170+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "119",
+  "provision_key": "v3:3c7f9d22772602042b625c6be4b2c20d21d6abb692fddd0d7957c0847a667345",
+  "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119 Company comes into existence on registration",
+  "extractor_version": 5,
+  "provision_sha256": "2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 313,
+    "sha256": "2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the company come into existence?",
+  "usage": {
+    "elapsed_ms": 1404.63,
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 118,
+    "load_duration_ns": 139277520
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1404.63,
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 118,
+        "load_duration_ns": 139277520
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "company_exists",
+    "meaning": "true means the company has been registered and its existence begins on the day of registration",
+    "inputs": [
+      "registration_complete"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "registration_complete",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "deregistration_not_modelled",
+      "name_specified_not_modelled",
+      "date_of_registration_not_modelled"
+    ]
+  },
+  "formula": {
+    "var": "registration_complete"
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 231,
+    "sha256": "7d854286d4e83fa84031c6ea613ef89213f3ec0e578404073e74473ce5bb7e82"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

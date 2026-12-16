@@ -65621,6 +65621,1783 @@
       "excerpt_sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 116 Payment for absence on public holiday"
+    },
+    {
+      "id": "corp_s119_existence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company comes into existence at the beginning of its registration day; its name is the certificate name.",
+      "boolean_inputs": [
+        "registered"
+      ],
+      "formula": {
+        "var": "registered"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "119",
+      "provision_key": "v3:3c7f9d22772602042b625c6be4b2c20d21d6abb692fddd0d7957c0847a667345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119 Company comes into existence on registration"
+    },
+    {
+      "id": "corp_s119a_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company is incorporated in this jurisdiction.",
+      "boolean_inputs": [
+        "company"
+      ],
+      "formula": {
+        "var": "company"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "119A",
+      "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (1)"
+    },
+    {
+      "id": "corp_s119a_registered_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Registration is attributed to the specified application State or Territory or the State-law registration route, subject to subsection 3.",
+      "boolean_inputs": [
+        "application_state",
+        "state_law_registration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_state"
+          },
+          {
+            "var": "state_law_registration"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "119A",
+      "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (2)"
+    },
+    {
+      "id": "corp_s119a_change_state",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The nominated State or Territory changes upon ministerial approval or cessation as a referring State, and procedural compliance.",
+      "boolean_inputs": [
+        "nominated_in_jurisdiction",
+        "minister_approves",
+        "state_ceases_referring",
+        "procedural_requirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominated_in_jurisdiction"
+          },
+          {
+            "or": [
+              {
+                "var": "minister_approves"
+              },
+              {
+                "var": "state_ceases_referring"
+              }
+            ]
+          },
+          {
+            "var": "procedural_requirements"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "119A",
+      "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (3)"
+    },
+    {
+      "id": "corp_s119a_continued",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Registration continues despite the State ceasing to be a referring State.",
+      "boolean_inputs": [
+        "state_ceases_referring"
+      ],
+      "formula": {
+        "var": "state_ceases_referring"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "119A",
+      "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (4)"
+    },
+    {
+      "id": "corp_s120_roles",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A consenting person specified as a proposed member, director or secretary takes that role on registration.",
+      "boolean_inputs": [
+        "specified_as_proposed",
+        "consent",
+        "registration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_as_proposed"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "registration"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "120",
+      "provision_key": "v3:53cc02a969b3a28e2f78d42946674fdd703f786028e07bb10cde51868e8a9448",
+      "extractor_version": 5,
+      "excerpt_sha256": "d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 120 Members, directors and company secretary of a company / subsection (1)"
+    },
+    {
+      "id": "corp_s120_shares",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified shares are taken to be issued on registration.",
+      "boolean_inputs": [
+        "specified_shares",
+        "registration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_shares"
+          },
+          {
+            "var": "registration"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "120",
+      "provision_key": "v3:53cc02a969b3a28e2f78d42946674fdd703f786028e07bb10cde51868e8a9448",
+      "extractor_version": 5,
+      "excerpt_sha256": "d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 120 Members, directors and company secretary of a company / subsection (2)"
+    },
+    {
+      "id": "corp_s124_share_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company limited by guarantee lacks the general power to issue shares.",
+      "boolean_inputs": [
+        "company",
+        "limited_by_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "not": {
+              "var": "limited_by_guarantee"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "124",
+      "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+      "extractor_version": 5,
+      "excerpt_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (1)"
+    },
+    {
+      "id": "corp_s124_state_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 124 does not authorise State-prohibited acts or confer State-denied rights.",
+      "boolean_inputs": [
+        "state_prohibits",
+        "state_denies_right"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "state_prohibits"
+          },
+          {
+            "var": "state_denies_right"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "124",
+      "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+      "extractor_version": 5,
+      "excerpt_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (3)"
+    },
+    {
+      "id": "corp_s124_interests",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lack of benefit to the company does not itself affect otherwise existing capacity.",
+      "boolean_inputs": [
+        "capacity",
+        "otherwise_within_capacity",
+        "interests_not_served"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "capacity"
+          },
+          {
+            "var": "otherwise_within_capacity"
+          },
+          {
+            "var": "interests_not_served"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "124",
+      "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+      "extractor_version": 5,
+      "excerpt_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (2)"
+    },
+    {
+      "id": "corp_s124_mci",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 does not prevent a mutual entity limited by guarantee issuing MCIs.",
+      "boolean_inputs": [
+        "mutual_entity",
+        "limited_by_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mutual_entity"
+          },
+          {
+            "var": "limited_by_guarantee"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "124",
+      "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+      "extractor_version": 5,
+      "excerpt_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (4)"
+    },
+    {
+      "id": "corp_s125_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contravention of an express constitutional restriction alone does not invalidate the exercise of power.",
+      "boolean_inputs": [
+        "constitution_restriction",
+        "contrary_to_restriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitution_restriction"
+          },
+          {
+            "var": "contrary_to_restriction"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "125",
+      "provision_key": "v3:518577b66dd289495c98027b0505fec8a304cb4564a7bd9d796e37ef245b7b91",
+      "extractor_version": 5,
+      "excerpt_sha256": "a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 125 Constitution may limit powers and set out objects / subsection (1)"
+    },
+    {
+      "id": "corp_s125_objects",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act is not invalid merely because it is beyond or contrary to constitutional objects.",
+      "boolean_inputs": [
+        "constitution_objects",
+        "beyond_or_contrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitution_objects"
+          },
+          {
+            "var": "beyond_or_contrary"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "125",
+      "provision_key": "v3:518577b66dd289495c98027b0505fec8a304cb4564a7bd9d796e37ef245b7b91",
+      "extractor_version": 5,
+      "excerpt_sha256": "a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 125 Constitution may limit powers and set out objects / subsection (2)"
+    },
+    {
+      "id": "corp_s126_agent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual with express or implied authority acting on behalf of the company may exercise its contract and document powers.",
+      "boolean_inputs": [
+        "individual",
+        "express_authority",
+        "implied_authority",
+        "on_behalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "or": [
+              {
+                "var": "express_authority"
+              },
+              {
+                "var": "implied_authority"
+              }
+            ]
+          },
+          {
+            "var": "on_behalf"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "126",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (1)"
+    },
+    {
+      "id": "corp_s126_no_seal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The power may be exercised without a common seal.",
+      "boolean_inputs": [
+        "authorized_exercise"
+      ],
+      "formula": {
+        "var": "authorized_exercise"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "126",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (2)"
+    },
+    {
+      "id": "corp_s126_procedure_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other required procedures remain effective to the extent consistent with this section.",
+      "boolean_inputs": [
+        "other_law_requires_procedure",
+        "inconsistent_with_section"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_law_requires_procedure"
+          },
+          {
+            "not": {
+              "var": "inconsistent_with_section"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "126",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (3)"
+    },
+    {
+      "id": "corp_s126_deed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An authorised individual may execute a document as a deed if expressed as a deed.",
+      "boolean_inputs": [
+        "authorized_exercise",
+        "expressed_as_deed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorized_exercise"
+          },
+          {
+            "var": "expressed_as_deed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "126",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (5)"
+    },
+    {
+      "id": "corp_s126_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delivery is unnecessary for a deed executed under this section.",
+      "boolean_inputs": [
+        "deed_under_section"
+      ],
+      "formula": {
+        "var": "deed_under_section"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "126",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (7)"
+    },
+    {
+      "id": "corp_s127_signers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Two directors, a director and secretary, or the qualifying sole director may sign without seal. Two directors means distinct directors.",
+      "boolean_inputs": [
+        "two_directors",
+        "director_and_secretary",
+        "proprietary_sole_director",
+        "sole_secretary",
+        "no_secretary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "two_directors"
+          },
+          {
+            "var": "director_and_secretary"
+          },
+          {
+            "and": [
+              {
+                "var": "proprietary_sole_director"
+              },
+              {
+                "or": [
+                  {
+                    "var": "sole_secretary"
+                  },
+                  {
+                    "var": "no_secretary"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (1)"
+    },
+    {
+      "id": "corp_s127_seal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A common seal must be fixed to the document and witnessed by the required officer combination.",
+      "boolean_inputs": [
+        "common_seal",
+        "fixed_to_document",
+        "qualifying_witnesses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "common_seal"
+          },
+          {
+            "var": "fixed_to_document"
+          },
+          {
+            "var": "qualifying_witnesses"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (2)"
+    },
+    {
+      "id": "corp_s127_witness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A witness observes physically or electronically, signs, and a method indicates the observation.",
+      "boolean_inputs": [
+        "observed",
+        "signed",
+        "method_indicates_observation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "observed"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "method_indicates_observation"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (2A)"
+    },
+    {
+      "id": "corp_s127_deed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deed must be expressed as a deed and executed under subsection 1 or 2.",
+      "boolean_inputs": [
+        "expressed_as_deed",
+        "valid_unsealed",
+        "valid_sealed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expressed_as_deed"
+          },
+          {
+            "or": [
+              {
+                "var": "valid_unsealed"
+              },
+              {
+                "var": "valid_sealed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3)"
+    },
+    {
+      "id": "corp_s127_unwitnessed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unsealed deed under subsection 1 need not be witnessed and may be physical or electronic.",
+      "boolean_inputs": [
+        "valid_unsealed_deed"
+      ],
+      "formula": {
+        "var": "valid_unsealed_deed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3A)"
+    },
+    {
+      "id": "corp_s127_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delivery is not necessary for a deed executed under subsection 1 or 2.",
+      "boolean_inputs": [
+        "valid_deed_under_1_or_2"
+      ],
+      "formula": {
+        "var": "valid_deed_under_1_or_2"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "127",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "extractor_version": 5,
+      "excerpt_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3B)"
+    },
+    {
+      "id": "corp_s128_dealings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person may make section 129 assumptions in dealings with a company, subject to subsection 4.",
+      "boolean_inputs": [
+        "dealings_with_company"
+      ],
+      "formula": {
+        "var": "dealings_with_company"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "128",
+      "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+      "extractor_version": 5,
+      "excerpt_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (1)"
+    },
+    {
+      "id": "corp_s128_property",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The route extends to dealings with a person directly or indirectly acquiring or purporting to acquire company property.",
+      "boolean_inputs": [
+        "dealings_other_person",
+        "title_acquired_or_purported_from_company"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealings_other_person"
+          },
+          {
+            "var": "title_acquired_or_purported_from_company"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "128",
+      "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+      "extractor_version": 5,
+      "excerpt_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (2)"
+    },
+    {
+      "id": "corp_s128_fraud",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Fraud or forgery by an officer or agent does not itself prevent an assumption.",
+      "boolean_inputs": [
+        "officer_or_agent_fraud_or_forgery"
+      ],
+      "formula": {
+        "var": "officer_or_agent_fraud_or_forgery"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "128",
+      "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+      "extractor_version": 5,
+      "excerpt_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (3)"
+    },
+    {
+      "id": "corp_s128_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Knowledge or suspicion of the incorrect assumption at the time of dealings bars that assumption.",
+      "boolean_inputs": [
+        "knew",
+        "suspected"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knew"
+          },
+          {
+            "var": "suspected"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "128",
+      "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+      "extractor_version": 5,
+      "excerpt_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (4)"
+    },
+    {
+      "id": "corp_s129_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An eligible person may assume compliance with the constitution and applicable replaceable rules.",
+      "boolean_inputs": [
+        "eligible_under_128"
+      ],
+      "formula": {
+        "var": "eligible_under_128"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (1)"
+    },
+    {
+      "id": "corp_s129_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An apparent director or secretary from public ASIC information provided by the company may be assumed duly appointed and customarily authorised.",
+      "boolean_inputs": [
+        "appears_director_or_secretary",
+        "company_information",
+        "public_asic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appears_director_or_secretary"
+          },
+          {
+            "var": "company_information"
+          },
+          {
+            "var": "public_asic"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (2)"
+    },
+    {
+      "id": "corp_s129_agent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer or agent held out by the company may be assumed duly appointed and customarily authorised.",
+      "boolean_inputs": [
+        "held_out_by_company",
+        "officer_or_agent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "held_out_by_company"
+          },
+          {
+            "var": "officer_or_agent"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (3)"
+    },
+    {
+      "id": "corp_s129_duties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The eligible person may assume officers and agents properly perform their duties.",
+      "boolean_inputs": [
+        "officer_or_agent"
+      ],
+      "formula": {
+        "var": "officer_or_agent"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (4)"
+    },
+    {
+      "id": "corp_s129_unsealed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An apparent section 127(1) signature permits the due-execution assumption, including the listed adjacent role statements.",
+      "boolean_inputs": [
+        "appears_signed_under_127_1"
+      ],
+      "formula": {
+        "var": "appears_signed_under_127_1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (5)"
+    },
+    {
+      "id": "corp_s129_sealed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Apparent fixing and witnessing under section 127(2) and (2A) permits the due-execution assumption.",
+      "boolean_inputs": [
+        "appears_seal_under_127_2",
+        "appears_witnessed_under_127"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appears_seal_under_127_2"
+          },
+          {
+            "var": "appears_witnessed_under_127"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (6)"
+    },
+    {
+      "id": "corp_s129_warrant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer or agent authorised to issue a document or certified copy may be assumed authorised to warrant genuineness or a true copy.",
+      "boolean_inputs": [
+        "officer_or_agent",
+        "authority_to_issue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officer_or_agent"
+          },
+          {
+            "var": "authority_to_issue"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "129",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "extractor_version": 5,
+      "excerpt_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (7)"
+    },
+    {
+      "id": "corp_s130_no_constructive_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Public ASIC availability alone does not impute knowledge.",
+      "boolean_inputs": [
+        "public_asic",
+        "only_public_availability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "public_asic"
+          },
+          {
+            "var": "only_public_availability"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "130",
+      "provision_key": "v3:66af452b97dbb52f5351e0f2c947bff4a021d803211a6dbd87ea66ea0682c67b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 130 Information available to the public from ASIC does not constitute constructive notice"
+    },
+    {
+      "id": "corp_s131_bound",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Registration of the company or a reasonably identifiable company and timely ratification binds and benefits the company.",
+      "boolean_inputs": [
+        "pre_registration_contract",
+        "registered_or_identifiable",
+        "timely_ratification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pre_registration_contract"
+          },
+          {
+            "var": "registered_or_identifiable"
+          },
+          {
+            "var": "timely_ratification"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "131",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (1)"
+    },
+    {
+      "id": "corp_s131_timely",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the agreed time or, absent agreement, a reasonable time after contracting.",
+      "boolean_inputs": [
+        "agreed_time_exists",
+        "within_agreed_time",
+        "within_reasonable_time"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreed_time_exists"
+              },
+              {
+                "var": "within_agreed_time"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agreed_time_exists"
+                }
+              },
+              {
+                "var": "within_reasonable_time"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "131",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (1)"
+    },
+    {
+      "id": "corp_s131_promoter_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person faces damages if the company is not registered or does not timely ratify or substitute the contract.",
+      "boolean_inputs": [
+        "pre_registration_contract",
+        "registered",
+        "timely_ratification_or_substitute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pre_registration_contract"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "registered"
+                }
+              },
+              {
+                "not": {
+                  "var": "timely_ratification_or_substitute"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "131",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (2)"
+    },
+    {
+      "id": "corp_s131_court_orders",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the specified proceedings the court may make appropriate orders, including payment or property transfer.",
+      "boolean_inputs": [
+        "damages_proceedings",
+        "registered",
+        "no_ratification_or_substitute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "damages_proceedings"
+          },
+          {
+            "var": "registered"
+          },
+          {
+            "var": "no_ratification_or_substitute"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "131",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (3)"
+    },
+    {
+      "id": "corp_s131_court_recourse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After ratification and nonperformance, the court may order the person to pay some or all damages ordered against the company.",
+      "boolean_inputs": [
+        "ratified",
+        "nonperformance",
+        "damages_ordered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ratified"
+          },
+          {
+            "var": "nonperformance"
+          },
+          {
+            "var": "damages_ordered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "131",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (4)"
+    },
+    {
+      "id": "corp_s132_release",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may release the person from all or part of section 131 liability by signing a release.",
+      "boolean_inputs": [
+        "party_to_contract",
+        "signed_release"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party_to_contract"
+          },
+          {
+            "var": "signed_release"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "132",
+      "provision_key": "v3:6ca841f5021726cda558cc40ea8041ebd10f2882f9ebb03408c00bae638ae9a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 132 Person may be released from liability but is not entitled to indemnity / subsection (1)"
+    },
+    {
+      "id": "corp_s132_no_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person has no indemnity against the company for liability under this Part, including trustee cases.",
+      "boolean_inputs": [
+        "liability_under_part"
+      ],
+      "formula": {
+        "var": "liability_under_part"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "132",
+      "provision_key": "v3:6ca841f5021726cda558cc40ea8041ebd10f2882f9ebb03408c00bae638ae9a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 132 Person may be released from liability but is not entitled to indemnity / subsection (2)"
+    },
+    {
+      "id": "corp_s117_lodged",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Registration requires lodging an application with ASIC.",
+      "boolean_inputs": [
+        "application_lodged_asic"
+      ],
+      "formula": {
+        "var": "application_lodged_asic"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (1)"
+    },
+    {
+      "id": "corp_s117_core",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application states the company type, consenting members and officers, registered office and registration State or Territory. Officer details include required names, birth details and addresses.",
+      "boolean_inputs": [
+        "company_type",
+        "member_details",
+        "officer_details",
+        "registered_office",
+        "state_or_territory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company_type"
+          },
+          {
+            "var": "member_details"
+          },
+          {
+            "var": "officer_details"
+          },
+          {
+            "var": "registered_office"
+          },
+          {
+            "var": "state_or_territory"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proposed name is required unless the ACN is used in the name.",
+      "boolean_inputs": [
+        "acn_used",
+        "proposed_name"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acn_used"
+          },
+          {
+            "var": "proposed_name"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_public_hours",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company states nonstandard registered office opening hours.",
+      "boolean_inputs": [
+        "public_company",
+        "nonstandard_hours",
+        "hours_stated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_company"
+                },
+                {
+                  "var": "nonstandard_hours"
+                }
+              ]
+            }
+          },
+          {
+            "var": "hours_stated"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_principal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The principal place address is stated if different from the registered office.",
+      "boolean_inputs": [
+        "different_principal_address",
+        "address_stated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "different_principal_address"
+            }
+          },
+          {
+            "var": "address_stated"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_shares",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For share or unlimited companies, state number, class, amounts, paid status, unpaid amount where relevant and beneficial ownership.",
+      "boolean_inputs": [
+        "limited_by_shares_or_unlimited",
+        "share_details_complete"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "limited_by_shares_or_unlimited"
+            }
+          },
+          {
+            "var": "share_details_complete"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_noncash",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For applicable public or unlimited noncash issues, state prescribed particulars unless a written contract copy is lodged.",
+      "boolean_inputs": [
+        "public_share_or_unlimited",
+        "noncash",
+        "written_contract_lodged",
+        "prescribed_details"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_share_or_unlimited"
+                },
+                {
+                  "var": "noncash"
+                }
+              ]
+            }
+          },
+          {
+            "var": "written_contract_lodged"
+          },
+          {
+            "var": "prescribed_details"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_guarantee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A guarantee company states the written guarantee amount agreed by each member.",
+      "boolean_inputs": [
+        "limited_by_guarantee",
+        "guarantee_details"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "limited_by_guarantee"
+            }
+          },
+          {
+            "var": "guarantee_details"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_holding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State whether an ultimate holding company exists and, if so, its name and Australian identifier or overseas place of formation.",
+      "boolean_inputs": [
+        "has_ultimate_holding_company",
+        "status_stated",
+        "holding_details"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "status_stated"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "has_ultimate_holding_company"
+                }
+              },
+              {
+                "var": "holding_details"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2)"
+    },
+    {
+      "id": "corp_s117_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company with a constitution on registration must lodge a copy.",
+      "boolean_inputs": [
+        "public_company",
+        "constitution_on_registration",
+        "copy_lodged"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "public_company"
+                },
+                {
+                  "var": "constitution_on_registration"
+                }
+              ]
+            }
+          },
+          {
+            "var": "copy_lodged"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (3)"
+    },
+    {
+      "id": "corp_s117_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application must be in the prescribed form.",
+      "boolean_inputs": [
+        "prescribed_form"
+      ],
+      "formula": {
+        "var": "prescribed_form"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (4)"
+    },
+    {
+      "id": "corp_s117_consents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applicant must hold the required consents and agreements at lodgment.",
+      "boolean_inputs": [
+        "consents_at_lodgment"
+      ],
+      "formula": {
+        "var": "consents_at_lodgment"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (5)"
+    },
+    {
+      "id": "corp_s117_handover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After registration the applicant gives the consents and agreements to the company, which must keep them.",
+      "boolean_inputs": [
+        "registered",
+        "applicant_gives",
+        "company_keeps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "registered"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "applicant_gives"
+              },
+              {
+                "var": "company_keeps"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (5)"
+    },
+    {
+      "id": "corp_s117_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection 5 is one of strict liability.",
+      "boolean_inputs": [
+        "offence_based_on_5"
+      ],
+      "formula": {
+        "var": "offence_based_on_5"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "117",
+      "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (6)"
+    },
+    {
+      "id": "corp_s118_asic_registration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give an ACN, register the company and issue the specified certificate following an application under section 117.",
+      "boolean_inputs": [
+        "application_under_117"
+      ],
+      "formula": {
+        "var": "application_under_117"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "118",
+      "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (1)"
+    },
+    {
+      "id": "corp_s118_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The certificate states the name, ACN, type, registration status, State or Territory and registration date.",
+      "boolean_inputs": [
+        "name",
+        "acn",
+        "type",
+        "registered_status",
+        "state_territory",
+        "date"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name"
+          },
+          {
+            "var": "acn"
+          },
+          {
+            "var": "type"
+          },
+          {
+            "var": "registered_status"
+          },
+          {
+            "var": "state_territory"
+          },
+          {
+            "var": "date"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "118",
+      "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (1)"
+    },
+    {
+      "id": "corp_s118_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must keep a record of registration.",
+      "boolean_inputs": [
+        "registration"
+      ],
+      "formula": {
+        "var": "registration"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "118",
+      "provision_key": "v3:e758bd1d06ce3938ac6e77636a1be8b7c7184984f15207d63e06813a9fa80c99",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (2)"
+    },
+    {
+      "id": "corp_s121_office",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proposed registered office address in the application becomes the registered office on registration.",
+      "boolean_inputs": [
+        "specified_office",
+        "registered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_office"
+          },
+          {
+            "var": "registered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "121",
+      "provision_key": "v3:cfa7abb2266ad5e057aed340fecb2a031f3966e990719d3a9b345a211e74b7db",
+      "extractor_version": 5,
+      "excerpt_sha256": "361328423cdd127c39f8ba44930b212462820bc2bdac7ea4290f458acc245e13",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 121 Registered office"
+    },
+    {
+      "id": "corp_s122_expenses",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Promotion and setup expenses incurred before registration may be paid from company assets.",
+      "boolean_inputs": [
+        "pre_registration",
+        "promotion_or_setup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pre_registration"
+          },
+          {
+            "var": "promotion_or_setup"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "122",
+      "provision_key": "v3:22dde414df185ee532b45676f75d58dff3d4649836dfbfced071a14f11a240c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d16bf1e198eb01632c938410a2e12c0be6b3a31194b974132c4510b3c964d9a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 122 Expenses incurred in promoting and setting up company"
+    },
+    {
+      "id": "corp_s123_seal_name",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A common seal states the company name and, unless the ACN is in that name, the prescribed ACN or matching ABN expression and number.",
+      "boolean_inputs": [
+        "acn_in_name",
+        "name_stated",
+        "acn_expression_and_number",
+        "matching_abn_expression_and_number"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "name_stated"
+          },
+          {
+            "or": [
+              {
+                "var": "acn_in_name"
+              },
+              {
+                "var": "acn_expression_and_number"
+              },
+              {
+                "var": "matching_abn_expression_and_number"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "123",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "extractor_version": 5,
+      "excerpt_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (1)"
+    },
+    {
+      "id": "corp_s123_duplicate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A duplicate is a copy with duplicate seal, share seal or certificate seal added.",
+      "boolean_inputs": [
+        "copy_common_seal",
+        "permitted_words"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copy_common_seal"
+          },
+          {
+            "var": "permitted_words"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "123",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "extractor_version": 5,
+      "excerpt_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (2)"
+    },
+    {
+      "id": "corp_s123_prohibited_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use or authorisation of a purported noncompliant common or duplicate seal is prohibited.",
+      "boolean_inputs": [
+        "uses_or_authorises",
+        "purports_common_or_duplicate",
+        "noncompliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uses_or_authorises"
+          },
+          {
+            "var": "purports_common_or_duplicate"
+          },
+          {
+            "var": "noncompliant"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "123",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "extractor_version": 5,
+      "excerpt_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (3)"
+    },
+    {
+      "id": "corp_s123_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection 3 is one of strict liability.",
+      "boolean_inputs": [
+        "offence_based_on_3"
+      ],
+      "formula": {
+        "var": "offence_based_on_3"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "123",
+      "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+      "extractor_version": 5,
+      "excerpt_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (4)"
     }
   ]
 }

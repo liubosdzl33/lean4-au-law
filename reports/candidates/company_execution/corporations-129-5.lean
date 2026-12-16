@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_document_assumed_duly_executed_without_seal (arg_signature_appears_valid arg_signatory_is_director arg_signatory_is_secretary arg_signatory_is_sole_director_and_no_secretary arg_signatory_is_sole_director_and_sole_secretary : Bool) : Bool :=
+  (arg_signature_appears_valid && arg_signatory_is_director && arg_signatory_is_secretary && arg_signatory_is_sole_director_and_no_secretary && arg_signatory_is_sole_director_and_sole_secretary)
+theorem candidate_document_assumed_duly_executed_without_seal_has_true_case : candidate_document_assumed_duly_executed_without_seal true true true true true = true := by decide
+theorem candidate_document_assumed_duly_executed_without_seal_has_false_case : candidate_document_assumed_duly_executed_without_seal false false false false false = false := by decide
+end LeanAuLawCandidate

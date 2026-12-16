@@ -315,6 +315,1236 @@ theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_depends_
 theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_rejecting_assignment :
     corporations_act_s5a_subsection_5_penalty_and_prosecution_limit true false true = false := rfl
 
+/- Reviewed on 2026-12-16. A company comes into existence at the beginning of its registration day; its name is the certificate name.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119 Company comes into existence on registration.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda. -/
+def corp_s119_existence (registered : Bool) : Bool :=
+  registered
+theorem corp_s119_existence_satisfying_assignment :
+    corp_s119_existence true = true := rfl
+theorem corp_s119_existence_depends_on_registered :
+    (corp_s119_existence false = false) ∧
+      corp_s119_existence true = true := by constructor <;> rfl
+theorem corp_s119_existence_rejecting_assignment :
+    corp_s119_existence false = false := rfl
+
+/- Reviewed on 2026-12-16. A company is incorporated in this jurisdiction.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a. -/
+def corp_s119a_incorporation (company : Bool) : Bool :=
+  company
+theorem corp_s119a_incorporation_satisfying_assignment :
+    corp_s119a_incorporation true = true := rfl
+theorem corp_s119a_incorporation_depends_on_company :
+    (corp_s119a_incorporation false = false) ∧
+      corp_s119a_incorporation true = true := by constructor <;> rfl
+theorem corp_s119a_incorporation_rejecting_assignment :
+    corp_s119a_incorporation false = false := rfl
+
+/- Reviewed on 2026-12-16. Registration is attributed to the specified application State or Territory or the State-law registration route, subject to subsection 3.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a. -/
+def corp_s119a_registered_state (application_state state_law_registration : Bool) : Bool :=
+  (application_state || state_law_registration)
+theorem corp_s119a_registered_state_satisfying_assignment :
+    corp_s119a_registered_state false true = true := rfl
+theorem corp_s119a_registered_state_depends_on_application_state :
+    (corp_s119a_registered_state false false = false) ∧
+      corp_s119a_registered_state true false = true := by constructor <;> rfl
+theorem corp_s119a_registered_state_depends_on_state_law_registration :
+    (corp_s119a_registered_state false false = false) ∧
+      corp_s119a_registered_state false true = true := by constructor <;> rfl
+theorem corp_s119a_registered_state_rejecting_assignment :
+    corp_s119a_registered_state false false = false := rfl
+
+/- Reviewed on 2026-12-16. The nominated State or Territory changes upon ministerial approval or cessation as a referring State, and procedural compliance.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a. -/
+def corp_s119a_change_state (nominated_in_jurisdiction minister_approves state_ceases_referring procedural_requirements : Bool) : Bool :=
+  (nominated_in_jurisdiction && (minister_approves || state_ceases_referring) && procedural_requirements)
+theorem corp_s119a_change_state_satisfying_assignment :
+    corp_s119a_change_state true false true true = true := rfl
+theorem corp_s119a_change_state_depends_on_nominated_in_jurisdiction :
+    (corp_s119a_change_state false false true true = false) ∧
+      corp_s119a_change_state true false true true = true := by constructor <;> rfl
+theorem corp_s119a_change_state_depends_on_minister_approves :
+    (corp_s119a_change_state true false false true = false) ∧
+      corp_s119a_change_state true true false true = true := by constructor <;> rfl
+theorem corp_s119a_change_state_depends_on_state_ceases_referring :
+    (corp_s119a_change_state true false false true = false) ∧
+      corp_s119a_change_state true false true true = true := by constructor <;> rfl
+theorem corp_s119a_change_state_depends_on_procedural_requirements :
+    (corp_s119a_change_state true false true false = false) ∧
+      corp_s119a_change_state true false true true = true := by constructor <;> rfl
+theorem corp_s119a_change_state_rejecting_assignment :
+    corp_s119a_change_state false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Registration continues despite the State ceasing to be a referring State.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 119A Jurisdiction of incorporation and jurisdiction of registration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a. -/
+def corp_s119a_continued (state_ceases_referring : Bool) : Bool :=
+  state_ceases_referring
+theorem corp_s119a_continued_satisfying_assignment :
+    corp_s119a_continued true = true := rfl
+theorem corp_s119a_continued_depends_on_state_ceases_referring :
+    (corp_s119a_continued false = false) ∧
+      corp_s119a_continued true = true := by constructor <;> rfl
+theorem corp_s119a_continued_rejecting_assignment :
+    corp_s119a_continued false = false := rfl
+
+/- Reviewed on 2026-12-16. A consenting person specified as a proposed member, director or secretary takes that role on registration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 120 Members, directors and company secretary of a company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29. -/
+def corp_s120_roles (specified_as_proposed consent registration : Bool) : Bool :=
+  (specified_as_proposed && consent && registration)
+theorem corp_s120_roles_satisfying_assignment :
+    corp_s120_roles true true true = true := rfl
+theorem corp_s120_roles_depends_on_specified_as_proposed :
+    (corp_s120_roles false true true = false) ∧
+      corp_s120_roles true true true = true := by constructor <;> rfl
+theorem corp_s120_roles_depends_on_consent :
+    (corp_s120_roles true false true = false) ∧
+      corp_s120_roles true true true = true := by constructor <;> rfl
+theorem corp_s120_roles_depends_on_registration :
+    (corp_s120_roles true true false = false) ∧
+      corp_s120_roles true true true = true := by constructor <;> rfl
+theorem corp_s120_roles_rejecting_assignment :
+    corp_s120_roles false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Specified shares are taken to be issued on registration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 120 Members, directors and company secretary of a company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29. -/
+def corp_s120_shares (specified_shares registration : Bool) : Bool :=
+  (specified_shares && registration)
+theorem corp_s120_shares_satisfying_assignment :
+    corp_s120_shares true true = true := rfl
+theorem corp_s120_shares_depends_on_specified_shares :
+    (corp_s120_shares false true = false) ∧
+      corp_s120_shares true true = true := by constructor <;> rfl
+theorem corp_s120_shares_depends_on_registration :
+    (corp_s120_shares true false = false) ∧
+      corp_s120_shares true true = true := by constructor <;> rfl
+theorem corp_s120_shares_rejecting_assignment :
+    corp_s120_shares false false = false := rfl
+
+/- Reviewed on 2026-12-16. A company limited by guarantee lacks the general power to issue shares.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d. -/
+def corp_s124_share_power (company limited_by_guarantee : Bool) : Bool :=
+  (company && (!limited_by_guarantee))
+theorem corp_s124_share_power_satisfying_assignment :
+    corp_s124_share_power true false = true := rfl
+theorem corp_s124_share_power_depends_on_company :
+    (corp_s124_share_power false false = false) ∧
+      corp_s124_share_power true false = true := by constructor <;> rfl
+theorem corp_s124_share_power_depends_on_limited_by_guarantee :
+    (corp_s124_share_power true false = true) ∧
+      corp_s124_share_power true true = false := by constructor <;> rfl
+theorem corp_s124_share_power_rejecting_assignment :
+    corp_s124_share_power false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 124 does not authorise State-prohibited acts or confer State-denied rights.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d. -/
+def corp_s124_state_limit (state_prohibits state_denies_right : Bool) : Bool :=
+  (state_prohibits || state_denies_right)
+theorem corp_s124_state_limit_satisfying_assignment :
+    corp_s124_state_limit false true = true := rfl
+theorem corp_s124_state_limit_depends_on_state_prohibits :
+    (corp_s124_state_limit false false = false) ∧
+      corp_s124_state_limit true false = true := by constructor <;> rfl
+theorem corp_s124_state_limit_depends_on_state_denies_right :
+    (corp_s124_state_limit false false = false) ∧
+      corp_s124_state_limit false true = true := by constructor <;> rfl
+theorem corp_s124_state_limit_rejecting_assignment :
+    corp_s124_state_limit false false = false := rfl
+
+/- Reviewed on 2026-12-16. Lack of benefit to the company does not itself affect otherwise existing capacity.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d. -/
+def corp_s124_interests (capacity otherwise_within_capacity interests_not_served : Bool) : Bool :=
+  (capacity && otherwise_within_capacity && interests_not_served)
+theorem corp_s124_interests_satisfying_assignment :
+    corp_s124_interests true true true = true := rfl
+theorem corp_s124_interests_depends_on_capacity :
+    (corp_s124_interests false true true = false) ∧
+      corp_s124_interests true true true = true := by constructor <;> rfl
+theorem corp_s124_interests_depends_on_otherwise_within_capacity :
+    (corp_s124_interests true false true = false) ∧
+      corp_s124_interests true true true = true := by constructor <;> rfl
+theorem corp_s124_interests_depends_on_interests_not_served :
+    (corp_s124_interests true true false = false) ∧
+      corp_s124_interests true true true = true := by constructor <;> rfl
+theorem corp_s124_interests_rejecting_assignment :
+    corp_s124_interests false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection 1 does not prevent a mutual entity limited by guarantee issuing MCIs.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 124 Legal capacity and powers of a company / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d. -/
+def corp_s124_mci (mutual_entity limited_by_guarantee : Bool) : Bool :=
+  (mutual_entity && limited_by_guarantee)
+theorem corp_s124_mci_satisfying_assignment :
+    corp_s124_mci true true = true := rfl
+theorem corp_s124_mci_depends_on_mutual_entity :
+    (corp_s124_mci false true = false) ∧
+      corp_s124_mci true true = true := by constructor <;> rfl
+theorem corp_s124_mci_depends_on_limited_by_guarantee :
+    (corp_s124_mci true false = false) ∧
+      corp_s124_mci true true = true := by constructor <;> rfl
+theorem corp_s124_mci_rejecting_assignment :
+    corp_s124_mci false false = false := rfl
+
+/- Reviewed on 2026-12-16. Contravention of an express constitutional restriction alone does not invalidate the exercise of power.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 125 Constitution may limit powers and set out objects / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3. -/
+def corp_s125_restriction (constitution_restriction contrary_to_restriction : Bool) : Bool :=
+  (constitution_restriction && contrary_to_restriction)
+theorem corp_s125_restriction_satisfying_assignment :
+    corp_s125_restriction true true = true := rfl
+theorem corp_s125_restriction_depends_on_constitution_restriction :
+    (corp_s125_restriction false true = false) ∧
+      corp_s125_restriction true true = true := by constructor <;> rfl
+theorem corp_s125_restriction_depends_on_contrary_to_restriction :
+    (corp_s125_restriction true false = false) ∧
+      corp_s125_restriction true true = true := by constructor <;> rfl
+theorem corp_s125_restriction_rejecting_assignment :
+    corp_s125_restriction false false = false := rfl
+
+/- Reviewed on 2026-12-16. An act is not invalid merely because it is beyond or contrary to constitutional objects.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 125 Constitution may limit powers and set out objects / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3. -/
+def corp_s125_objects (constitution_objects beyond_or_contrary : Bool) : Bool :=
+  (constitution_objects && beyond_or_contrary)
+theorem corp_s125_objects_satisfying_assignment :
+    corp_s125_objects true true = true := rfl
+theorem corp_s125_objects_depends_on_constitution_objects :
+    (corp_s125_objects false true = false) ∧
+      corp_s125_objects true true = true := by constructor <;> rfl
+theorem corp_s125_objects_depends_on_beyond_or_contrary :
+    (corp_s125_objects true false = false) ∧
+      corp_s125_objects true true = true := by constructor <;> rfl
+theorem corp_s125_objects_rejecting_assignment :
+    corp_s125_objects false false = false := rfl
+
+/- Reviewed on 2026-12-16. An individual with express or implied authority acting on behalf of the company may exercise its contract and document powers.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c. -/
+def corp_s126_agent (individual express_authority implied_authority on_behalf : Bool) : Bool :=
+  (individual && (express_authority || implied_authority) && on_behalf)
+theorem corp_s126_agent_satisfying_assignment :
+    corp_s126_agent true false true true = true := rfl
+theorem corp_s126_agent_depends_on_individual :
+    (corp_s126_agent false false true true = false) ∧
+      corp_s126_agent true false true true = true := by constructor <;> rfl
+theorem corp_s126_agent_depends_on_express_authority :
+    (corp_s126_agent true false false true = false) ∧
+      corp_s126_agent true true false true = true := by constructor <;> rfl
+theorem corp_s126_agent_depends_on_implied_authority :
+    (corp_s126_agent true false false true = false) ∧
+      corp_s126_agent true false true true = true := by constructor <;> rfl
+theorem corp_s126_agent_depends_on_on_behalf :
+    (corp_s126_agent true false true false = false) ∧
+      corp_s126_agent true false true true = true := by constructor <;> rfl
+theorem corp_s126_agent_rejecting_assignment :
+    corp_s126_agent false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The power may be exercised without a common seal.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c. -/
+def corp_s126_no_seal (authorized_exercise : Bool) : Bool :=
+  authorized_exercise
+theorem corp_s126_no_seal_satisfying_assignment :
+    corp_s126_no_seal true = true := rfl
+theorem corp_s126_no_seal_depends_on_authorized_exercise :
+    (corp_s126_no_seal false = false) ∧
+      corp_s126_no_seal true = true := by constructor <;> rfl
+theorem corp_s126_no_seal_rejecting_assignment :
+    corp_s126_no_seal false = false := rfl
+
+/- Reviewed on 2026-12-16. Other required procedures remain effective to the extent consistent with this section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c. -/
+def corp_s126_procedure_preserved (other_law_requires_procedure inconsistent_with_section : Bool) : Bool :=
+  (other_law_requires_procedure && (!inconsistent_with_section))
+theorem corp_s126_procedure_preserved_satisfying_assignment :
+    corp_s126_procedure_preserved true false = true := rfl
+theorem corp_s126_procedure_preserved_depends_on_other_law_requires_procedure :
+    (corp_s126_procedure_preserved false false = false) ∧
+      corp_s126_procedure_preserved true false = true := by constructor <;> rfl
+theorem corp_s126_procedure_preserved_depends_on_inconsistent_with_section :
+    (corp_s126_procedure_preserved true false = true) ∧
+      corp_s126_procedure_preserved true true = false := by constructor <;> rfl
+theorem corp_s126_procedure_preserved_rejecting_assignment :
+    corp_s126_procedure_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-16. An authorised individual may execute a document as a deed if expressed as a deed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c. -/
+def corp_s126_deed (authorized_exercise expressed_as_deed : Bool) : Bool :=
+  (authorized_exercise && expressed_as_deed)
+theorem corp_s126_deed_satisfying_assignment :
+    corp_s126_deed true true = true := rfl
+theorem corp_s126_deed_depends_on_authorized_exercise :
+    (corp_s126_deed false true = false) ∧
+      corp_s126_deed true true = true := by constructor <;> rfl
+theorem corp_s126_deed_depends_on_expressed_as_deed :
+    (corp_s126_deed true false = false) ∧
+      corp_s126_deed true true = true := by constructor <;> rfl
+theorem corp_s126_deed_rejecting_assignment :
+    corp_s126_deed false false = false := rfl
+
+/- Reviewed on 2026-12-16. Delivery is unnecessary for a deed executed under this section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds) / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c. -/
+def corp_s126_delivery (deed_under_section : Bool) : Bool :=
+  deed_under_section
+theorem corp_s126_delivery_satisfying_assignment :
+    corp_s126_delivery true = true := rfl
+theorem corp_s126_delivery_depends_on_deed_under_section :
+    (corp_s126_delivery false = false) ∧
+      corp_s126_delivery true = true := by constructor <;> rfl
+theorem corp_s126_delivery_rejecting_assignment :
+    corp_s126_delivery false = false := rfl
+
+/- Reviewed on 2026-12-16. Two directors, a director and secretary, or the qualifying sole director may sign without seal. Two directors means distinct directors.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_signers (two_directors director_and_secretary proprietary_sole_director sole_secretary no_secretary : Bool) : Bool :=
+  (two_directors || director_and_secretary || (proprietary_sole_director && (sole_secretary || no_secretary)))
+theorem corp_s127_signers_satisfying_assignment :
+    corp_s127_signers false false true false true = true := rfl
+theorem corp_s127_signers_depends_on_two_directors :
+    (corp_s127_signers false false false false false = false) ∧
+      corp_s127_signers true false false false false = true := by constructor <;> rfl
+theorem corp_s127_signers_depends_on_director_and_secretary :
+    (corp_s127_signers false false false false false = false) ∧
+      corp_s127_signers false true false false false = true := by constructor <;> rfl
+theorem corp_s127_signers_depends_on_proprietary_sole_director :
+    (corp_s127_signers false false false false true = false) ∧
+      corp_s127_signers false false true false true = true := by constructor <;> rfl
+theorem corp_s127_signers_depends_on_sole_secretary :
+    (corp_s127_signers false false true false false = false) ∧
+      corp_s127_signers false false true true false = true := by constructor <;> rfl
+theorem corp_s127_signers_depends_on_no_secretary :
+    (corp_s127_signers false false true false false = false) ∧
+      corp_s127_signers false false true false true = true := by constructor <;> rfl
+theorem corp_s127_signers_rejecting_assignment :
+    corp_s127_signers false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A common seal must be fixed to the document and witnessed by the required officer combination.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_seal (common_seal fixed_to_document qualifying_witnesses : Bool) : Bool :=
+  (common_seal && fixed_to_document && qualifying_witnesses)
+theorem corp_s127_seal_satisfying_assignment :
+    corp_s127_seal true true true = true := rfl
+theorem corp_s127_seal_depends_on_common_seal :
+    (corp_s127_seal false true true = false) ∧
+      corp_s127_seal true true true = true := by constructor <;> rfl
+theorem corp_s127_seal_depends_on_fixed_to_document :
+    (corp_s127_seal true false true = false) ∧
+      corp_s127_seal true true true = true := by constructor <;> rfl
+theorem corp_s127_seal_depends_on_qualifying_witnesses :
+    (corp_s127_seal true true false = false) ∧
+      corp_s127_seal true true true = true := by constructor <;> rfl
+theorem corp_s127_seal_rejecting_assignment :
+    corp_s127_seal false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A witness observes physically or electronically, signs, and a method indicates the observation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_witness (observed signed method_indicates_observation : Bool) : Bool :=
+  (observed && signed && method_indicates_observation)
+theorem corp_s127_witness_satisfying_assignment :
+    corp_s127_witness true true true = true := rfl
+theorem corp_s127_witness_depends_on_observed :
+    (corp_s127_witness false true true = false) ∧
+      corp_s127_witness true true true = true := by constructor <;> rfl
+theorem corp_s127_witness_depends_on_signed :
+    (corp_s127_witness true false true = false) ∧
+      corp_s127_witness true true true = true := by constructor <;> rfl
+theorem corp_s127_witness_depends_on_method_indicates_observation :
+    (corp_s127_witness true true false = false) ∧
+      corp_s127_witness true true true = true := by constructor <;> rfl
+theorem corp_s127_witness_rejecting_assignment :
+    corp_s127_witness false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A deed must be expressed as a deed and executed under subsection 1 or 2.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_deed (expressed_as_deed valid_unsealed valid_sealed : Bool) : Bool :=
+  (expressed_as_deed && (valid_unsealed || valid_sealed))
+theorem corp_s127_deed_satisfying_assignment :
+    corp_s127_deed true false true = true := rfl
+theorem corp_s127_deed_depends_on_expressed_as_deed :
+    (corp_s127_deed false false true = false) ∧
+      corp_s127_deed true false true = true := by constructor <;> rfl
+theorem corp_s127_deed_depends_on_valid_unsealed :
+    (corp_s127_deed true false false = false) ∧
+      corp_s127_deed true true false = true := by constructor <;> rfl
+theorem corp_s127_deed_depends_on_valid_sealed :
+    (corp_s127_deed true false false = false) ∧
+      corp_s127_deed true false true = true := by constructor <;> rfl
+theorem corp_s127_deed_rejecting_assignment :
+    corp_s127_deed false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An unsealed deed under subsection 1 need not be witnessed and may be physical or electronic.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_unwitnessed (valid_unsealed_deed : Bool) : Bool :=
+  valid_unsealed_deed
+theorem corp_s127_unwitnessed_satisfying_assignment :
+    corp_s127_unwitnessed true = true := rfl
+theorem corp_s127_unwitnessed_depends_on_valid_unsealed_deed :
+    (corp_s127_unwitnessed false = false) ∧
+      corp_s127_unwitnessed true = true := by constructor <;> rfl
+theorem corp_s127_unwitnessed_rejecting_assignment :
+    corp_s127_unwitnessed false = false := rfl
+
+/- Reviewed on 2026-12-16. Delivery is not necessary for a deed executed under subsection 1 or 2.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 127 Execution of documents (including deeds) by the company itself / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44. -/
+def corp_s127_delivery (valid_deed_under_1_or_2 : Bool) : Bool :=
+  valid_deed_under_1_or_2
+theorem corp_s127_delivery_satisfying_assignment :
+    corp_s127_delivery true = true := rfl
+theorem corp_s127_delivery_depends_on_valid_deed_under_1_or_2 :
+    (corp_s127_delivery false = false) ∧
+      corp_s127_delivery true = true := by constructor <;> rfl
+theorem corp_s127_delivery_rejecting_assignment :
+    corp_s127_delivery false = false := rfl
+
+/- Reviewed on 2026-12-16. A person may make section 129 assumptions in dealings with a company, subject to subsection 4.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a. -/
+def corp_s128_dealings (dealings_with_company : Bool) : Bool :=
+  dealings_with_company
+theorem corp_s128_dealings_satisfying_assignment :
+    corp_s128_dealings true = true := rfl
+theorem corp_s128_dealings_depends_on_dealings_with_company :
+    (corp_s128_dealings false = false) ∧
+      corp_s128_dealings true = true := by constructor <;> rfl
+theorem corp_s128_dealings_rejecting_assignment :
+    corp_s128_dealings false = false := rfl
+
+/- Reviewed on 2026-12-16. The route extends to dealings with a person directly or indirectly acquiring or purporting to acquire company property.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a. -/
+def corp_s128_property (dealings_other_person title_acquired_or_purported_from_company : Bool) : Bool :=
+  (dealings_other_person && title_acquired_or_purported_from_company)
+theorem corp_s128_property_satisfying_assignment :
+    corp_s128_property true true = true := rfl
+theorem corp_s128_property_depends_on_dealings_other_person :
+    (corp_s128_property false true = false) ∧
+      corp_s128_property true true = true := by constructor <;> rfl
+theorem corp_s128_property_depends_on_title_acquired_or_purported_from_company :
+    (corp_s128_property true false = false) ∧
+      corp_s128_property true true = true := by constructor <;> rfl
+theorem corp_s128_property_rejecting_assignment :
+    corp_s128_property false false = false := rfl
+
+/- Reviewed on 2026-12-16. Fraud or forgery by an officer or agent does not itself prevent an assumption.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a. -/
+def corp_s128_fraud (officer_or_agent_fraud_or_forgery : Bool) : Bool :=
+  officer_or_agent_fraud_or_forgery
+theorem corp_s128_fraud_satisfying_assignment :
+    corp_s128_fraud true = true := rfl
+theorem corp_s128_fraud_depends_on_officer_or_agent_fraud_or_forgery :
+    (corp_s128_fraud false = false) ∧
+      corp_s128_fraud true = true := by constructor <;> rfl
+theorem corp_s128_fraud_rejecting_assignment :
+    corp_s128_fraud false = false := rfl
+
+/- Reviewed on 2026-12-16. Knowledge or suspicion of the incorrect assumption at the time of dealings bars that assumption.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 128 Entitlement to make assumptions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a. -/
+def corp_s128_bar (knew suspected : Bool) : Bool :=
+  (knew || suspected)
+theorem corp_s128_bar_satisfying_assignment :
+    corp_s128_bar false true = true := rfl
+theorem corp_s128_bar_depends_on_knew :
+    (corp_s128_bar false false = false) ∧
+      corp_s128_bar true false = true := by constructor <;> rfl
+theorem corp_s128_bar_depends_on_suspected :
+    (corp_s128_bar false false = false) ∧
+      corp_s128_bar false true = true := by constructor <;> rfl
+theorem corp_s128_bar_rejecting_assignment :
+    corp_s128_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. An eligible person may assume compliance with the constitution and applicable replaceable rules.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_constitution (eligible_under_128 : Bool) : Bool :=
+  eligible_under_128
+theorem corp_s129_constitution_satisfying_assignment :
+    corp_s129_constitution true = true := rfl
+theorem corp_s129_constitution_depends_on_eligible_under_128 :
+    (corp_s129_constitution false = false) ∧
+      corp_s129_constitution true = true := by constructor <;> rfl
+theorem corp_s129_constitution_rejecting_assignment :
+    corp_s129_constitution false = false := rfl
+
+/- Reviewed on 2026-12-16. An apparent director or secretary from public ASIC information provided by the company may be assumed duly appointed and customarily authorised.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_director (appears_director_or_secretary company_information public_asic : Bool) : Bool :=
+  (appears_director_or_secretary && company_information && public_asic)
+theorem corp_s129_director_satisfying_assignment :
+    corp_s129_director true true true = true := rfl
+theorem corp_s129_director_depends_on_appears_director_or_secretary :
+    (corp_s129_director false true true = false) ∧
+      corp_s129_director true true true = true := by constructor <;> rfl
+theorem corp_s129_director_depends_on_company_information :
+    (corp_s129_director true false true = false) ∧
+      corp_s129_director true true true = true := by constructor <;> rfl
+theorem corp_s129_director_depends_on_public_asic :
+    (corp_s129_director true true false = false) ∧
+      corp_s129_director true true true = true := by constructor <;> rfl
+theorem corp_s129_director_rejecting_assignment :
+    corp_s129_director false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An officer or agent held out by the company may be assumed duly appointed and customarily authorised.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_agent (held_out_by_company officer_or_agent : Bool) : Bool :=
+  (held_out_by_company && officer_or_agent)
+theorem corp_s129_agent_satisfying_assignment :
+    corp_s129_agent true true = true := rfl
+theorem corp_s129_agent_depends_on_held_out_by_company :
+    (corp_s129_agent false true = false) ∧
+      corp_s129_agent true true = true := by constructor <;> rfl
+theorem corp_s129_agent_depends_on_officer_or_agent :
+    (corp_s129_agent true false = false) ∧
+      corp_s129_agent true true = true := by constructor <;> rfl
+theorem corp_s129_agent_rejecting_assignment :
+    corp_s129_agent false false = false := rfl
+
+/- Reviewed on 2026-12-16. The eligible person may assume officers and agents properly perform their duties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_duties (officer_or_agent : Bool) : Bool :=
+  officer_or_agent
+theorem corp_s129_duties_satisfying_assignment :
+    corp_s129_duties true = true := rfl
+theorem corp_s129_duties_depends_on_officer_or_agent :
+    (corp_s129_duties false = false) ∧
+      corp_s129_duties true = true := by constructor <;> rfl
+theorem corp_s129_duties_rejecting_assignment :
+    corp_s129_duties false = false := rfl
+
+/- Reviewed on 2026-12-16. An apparent section 127(1) signature permits the due-execution assumption, including the listed adjacent role statements.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_unsealed (appears_signed_under_127_1 : Bool) : Bool :=
+  appears_signed_under_127_1
+theorem corp_s129_unsealed_satisfying_assignment :
+    corp_s129_unsealed true = true := rfl
+theorem corp_s129_unsealed_depends_on_appears_signed_under_127_1 :
+    (corp_s129_unsealed false = false) ∧
+      corp_s129_unsealed true = true := by constructor <;> rfl
+theorem corp_s129_unsealed_rejecting_assignment :
+    corp_s129_unsealed false = false := rfl
+
+/- Reviewed on 2026-12-16. Apparent fixing and witnessing under section 127(2) and (2A) permits the due-execution assumption.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_sealed (appears_seal_under_127_2 appears_witnessed_under_127 : Bool) : Bool :=
+  (appears_seal_under_127_2 && appears_witnessed_under_127)
+theorem corp_s129_sealed_satisfying_assignment :
+    corp_s129_sealed true true = true := rfl
+theorem corp_s129_sealed_depends_on_appears_seal_under_127_2 :
+    (corp_s129_sealed false true = false) ∧
+      corp_s129_sealed true true = true := by constructor <;> rfl
+theorem corp_s129_sealed_depends_on_appears_witnessed_under_127 :
+    (corp_s129_sealed true false = false) ∧
+      corp_s129_sealed true true = true := by constructor <;> rfl
+theorem corp_s129_sealed_rejecting_assignment :
+    corp_s129_sealed false false = false := rfl
+
+/- Reviewed on 2026-12-16. An officer or agent authorised to issue a document or certified copy may be assumed authorised to warrant genuineness or a true copy.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d. -/
+def corp_s129_warrant (officer_or_agent authority_to_issue : Bool) : Bool :=
+  (officer_or_agent && authority_to_issue)
+theorem corp_s129_warrant_satisfying_assignment :
+    corp_s129_warrant true true = true := rfl
+theorem corp_s129_warrant_depends_on_officer_or_agent :
+    (corp_s129_warrant false true = false) ∧
+      corp_s129_warrant true true = true := by constructor <;> rfl
+theorem corp_s129_warrant_depends_on_authority_to_issue :
+    (corp_s129_warrant true false = false) ∧
+      corp_s129_warrant true true = true := by constructor <;> rfl
+theorem corp_s129_warrant_rejecting_assignment :
+    corp_s129_warrant false false = false := rfl
+
+/- Reviewed on 2026-12-16. Public ASIC availability alone does not impute knowledge.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 130 Information available to the public from ASIC does not constitute constructive notice.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c3990e90c08942fe29ed0dbfff1975e7810f1d1b31ce63801054e7653eaed289. -/
+def corp_s130_no_constructive_notice (public_asic only_public_availability : Bool) : Bool :=
+  (public_asic && only_public_availability)
+theorem corp_s130_no_constructive_notice_satisfying_assignment :
+    corp_s130_no_constructive_notice true true = true := rfl
+theorem corp_s130_no_constructive_notice_depends_on_public_asic :
+    (corp_s130_no_constructive_notice false true = false) ∧
+      corp_s130_no_constructive_notice true true = true := by constructor <;> rfl
+theorem corp_s130_no_constructive_notice_depends_on_only_public_availability :
+    (corp_s130_no_constructive_notice true false = false) ∧
+      corp_s130_no_constructive_notice true true = true := by constructor <;> rfl
+theorem corp_s130_no_constructive_notice_rejecting_assignment :
+    corp_s130_no_constructive_notice false false = false := rfl
+
+/- Reviewed on 2026-12-16. Registration of the company or a reasonably identifiable company and timely ratification binds and benefits the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5. -/
+def corp_s131_bound (pre_registration_contract registered_or_identifiable timely_ratification : Bool) : Bool :=
+  (pre_registration_contract && registered_or_identifiable && timely_ratification)
+theorem corp_s131_bound_satisfying_assignment :
+    corp_s131_bound true true true = true := rfl
+theorem corp_s131_bound_depends_on_pre_registration_contract :
+    (corp_s131_bound false true true = false) ∧
+      corp_s131_bound true true true = true := by constructor <;> rfl
+theorem corp_s131_bound_depends_on_registered_or_identifiable :
+    (corp_s131_bound true false true = false) ∧
+      corp_s131_bound true true true = true := by constructor <;> rfl
+theorem corp_s131_bound_depends_on_timely_ratification :
+    (corp_s131_bound true true false = false) ∧
+      corp_s131_bound true true true = true := by constructor <;> rfl
+theorem corp_s131_bound_rejecting_assignment :
+    corp_s131_bound false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Use the agreed time or, absent agreement, a reasonable time after contracting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5. -/
+def corp_s131_timely (agreed_time_exists within_agreed_time within_reasonable_time : Bool) : Bool :=
+  ((agreed_time_exists && within_agreed_time) || ((!agreed_time_exists) && within_reasonable_time))
+theorem corp_s131_timely_satisfying_assignment :
+    corp_s131_timely false false true = true := rfl
+theorem corp_s131_timely_depends_on_agreed_time_exists :
+    (corp_s131_timely false false true = true) ∧
+      corp_s131_timely true false true = false := by constructor <;> rfl
+theorem corp_s131_timely_depends_on_within_agreed_time :
+    (corp_s131_timely true false false = false) ∧
+      corp_s131_timely true true false = true := by constructor <;> rfl
+theorem corp_s131_timely_depends_on_within_reasonable_time :
+    (corp_s131_timely false false false = false) ∧
+      corp_s131_timely false false true = true := by constructor <;> rfl
+theorem corp_s131_timely_rejecting_assignment :
+    corp_s131_timely false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The person faces damages if the company is not registered or does not timely ratify or substitute the contract.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5. -/
+def corp_s131_promoter_liability (pre_registration_contract registered timely_ratification_or_substitute : Bool) : Bool :=
+  (pre_registration_contract && ((!registered) || (!timely_ratification_or_substitute)))
+theorem corp_s131_promoter_liability_satisfying_assignment :
+    corp_s131_promoter_liability true false false = true := rfl
+theorem corp_s131_promoter_liability_depends_on_pre_registration_contract :
+    (corp_s131_promoter_liability false false false = false) ∧
+      corp_s131_promoter_liability true false false = true := by constructor <;> rfl
+theorem corp_s131_promoter_liability_depends_on_registered :
+    (corp_s131_promoter_liability true false true = true) ∧
+      corp_s131_promoter_liability true true true = false := by constructor <;> rfl
+theorem corp_s131_promoter_liability_depends_on_timely_ratification_or_substitute :
+    (corp_s131_promoter_liability true true false = true) ∧
+      corp_s131_promoter_liability true true true = false := by constructor <;> rfl
+theorem corp_s131_promoter_liability_rejecting_assignment :
+    corp_s131_promoter_liability false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In the specified proceedings the court may make appropriate orders, including payment or property transfer.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5. -/
+def corp_s131_court_orders (damages_proceedings registered no_ratification_or_substitute : Bool) : Bool :=
+  (damages_proceedings && registered && no_ratification_or_substitute)
+theorem corp_s131_court_orders_satisfying_assignment :
+    corp_s131_court_orders true true true = true := rfl
+theorem corp_s131_court_orders_depends_on_damages_proceedings :
+    (corp_s131_court_orders false true true = false) ∧
+      corp_s131_court_orders true true true = true := by constructor <;> rfl
+theorem corp_s131_court_orders_depends_on_registered :
+    (corp_s131_court_orders true false true = false) ∧
+      corp_s131_court_orders true true true = true := by constructor <;> rfl
+theorem corp_s131_court_orders_depends_on_no_ratification_or_substitute :
+    (corp_s131_court_orders true true false = false) ∧
+      corp_s131_court_orders true true true = true := by constructor <;> rfl
+theorem corp_s131_court_orders_rejecting_assignment :
+    corp_s131_court_orders false false false = false := rfl
+
+/- Reviewed on 2026-12-16. After ratification and nonperformance, the court may order the person to pay some or all damages ordered against the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 131 Contracts before registration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0a922116eec3792bccf80d1644ca0c9c5781b44b0bd75f98394cd013defc74e5. -/
+def corp_s131_court_recourse (ratified nonperformance damages_ordered : Bool) : Bool :=
+  (ratified && nonperformance && damages_ordered)
+theorem corp_s131_court_recourse_satisfying_assignment :
+    corp_s131_court_recourse true true true = true := rfl
+theorem corp_s131_court_recourse_depends_on_ratified :
+    (corp_s131_court_recourse false true true = false) ∧
+      corp_s131_court_recourse true true true = true := by constructor <;> rfl
+theorem corp_s131_court_recourse_depends_on_nonperformance :
+    (corp_s131_court_recourse true false true = false) ∧
+      corp_s131_court_recourse true true true = true := by constructor <;> rfl
+theorem corp_s131_court_recourse_depends_on_damages_ordered :
+    (corp_s131_court_recourse true true false = false) ∧
+      corp_s131_court_recourse true true true = true := by constructor <;> rfl
+theorem corp_s131_court_recourse_rejecting_assignment :
+    corp_s131_court_recourse false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A party may release the person from all or part of section 131 liability by signing a release.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 132 Person may be released from liability but is not entitled to indemnity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32. -/
+def corp_s132_release (party_to_contract signed_release : Bool) : Bool :=
+  (party_to_contract && signed_release)
+theorem corp_s132_release_satisfying_assignment :
+    corp_s132_release true true = true := rfl
+theorem corp_s132_release_depends_on_party_to_contract :
+    (corp_s132_release false true = false) ∧
+      corp_s132_release true true = true := by constructor <;> rfl
+theorem corp_s132_release_depends_on_signed_release :
+    (corp_s132_release true false = false) ∧
+      corp_s132_release true true = true := by constructor <;> rfl
+theorem corp_s132_release_rejecting_assignment :
+    corp_s132_release false false = false := rfl
+
+/- Reviewed on 2026-12-16. The person has no indemnity against the company for liability under this Part, including trustee cases.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2B — Basic features of a company / Part 2B.3 — Contracts before registration / section 132 Person may be released from liability but is not entitled to indemnity / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 12d2bc60e9be06263d62eed18d58eca0193f2c7b9b7cfcb7b0c81443e427af32. -/
+def corp_s132_no_indemnity (liability_under_part : Bool) : Bool :=
+  liability_under_part
+theorem corp_s132_no_indemnity_satisfying_assignment :
+    corp_s132_no_indemnity true = true := rfl
+theorem corp_s132_no_indemnity_depends_on_liability_under_part :
+    (corp_s132_no_indemnity false = false) ∧
+      corp_s132_no_indemnity true = true := by constructor <;> rfl
+theorem corp_s132_no_indemnity_rejecting_assignment :
+    corp_s132_no_indemnity false = false := rfl
+
+/- Reviewed on 2026-12-16. Registration requires lodging an application with ASIC.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_lodged (application_lodged_asic : Bool) : Bool :=
+  application_lodged_asic
+theorem corp_s117_lodged_satisfying_assignment :
+    corp_s117_lodged true = true := rfl
+theorem corp_s117_lodged_depends_on_application_lodged_asic :
+    (corp_s117_lodged false = false) ∧
+      corp_s117_lodged true = true := by constructor <;> rfl
+theorem corp_s117_lodged_rejecting_assignment :
+    corp_s117_lodged false = false := rfl
+
+/- Reviewed on 2026-12-16. The application states the company type, consenting members and officers, registered office and registration State or Territory. Officer details include required names, birth details and addresses.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_core (company_type member_details officer_details registered_office state_or_territory : Bool) : Bool :=
+  (company_type && member_details && officer_details && registered_office && state_or_territory)
+theorem corp_s117_core_satisfying_assignment :
+    corp_s117_core true true true true true = true := rfl
+theorem corp_s117_core_depends_on_company_type :
+    (corp_s117_core false true true true true = false) ∧
+      corp_s117_core true true true true true = true := by constructor <;> rfl
+theorem corp_s117_core_depends_on_member_details :
+    (corp_s117_core true false true true true = false) ∧
+      corp_s117_core true true true true true = true := by constructor <;> rfl
+theorem corp_s117_core_depends_on_officer_details :
+    (corp_s117_core true true false true true = false) ∧
+      corp_s117_core true true true true true = true := by constructor <;> rfl
+theorem corp_s117_core_depends_on_registered_office :
+    (corp_s117_core true true true false true = false) ∧
+      corp_s117_core true true true true true = true := by constructor <;> rfl
+theorem corp_s117_core_depends_on_state_or_territory :
+    (corp_s117_core true true true true false = false) ∧
+      corp_s117_core true true true true true = true := by constructor <;> rfl
+theorem corp_s117_core_rejecting_assignment :
+    corp_s117_core false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The proposed name is required unless the ACN is used in the name.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_name (acn_used proposed_name : Bool) : Bool :=
+  (acn_used || proposed_name)
+theorem corp_s117_name_satisfying_assignment :
+    corp_s117_name false true = true := rfl
+theorem corp_s117_name_depends_on_acn_used :
+    (corp_s117_name false false = false) ∧
+      corp_s117_name true false = true := by constructor <;> rfl
+theorem corp_s117_name_depends_on_proposed_name :
+    (corp_s117_name false false = false) ∧
+      corp_s117_name false true = true := by constructor <;> rfl
+theorem corp_s117_name_rejecting_assignment :
+    corp_s117_name false false = false := rfl
+
+/- Reviewed on 2026-12-16. A public company states nonstandard registered office opening hours.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_public_hours (public_company nonstandard_hours hours_stated : Bool) : Bool :=
+  ((!(public_company && nonstandard_hours)) || hours_stated)
+theorem corp_s117_public_hours_satisfying_assignment :
+    corp_s117_public_hours false false false = true := rfl
+theorem corp_s117_public_hours_depends_on_public_company :
+    (corp_s117_public_hours false true false = true) ∧
+      corp_s117_public_hours true true false = false := by constructor <;> rfl
+theorem corp_s117_public_hours_depends_on_nonstandard_hours :
+    (corp_s117_public_hours true false false = true) ∧
+      corp_s117_public_hours true true false = false := by constructor <;> rfl
+theorem corp_s117_public_hours_depends_on_hours_stated :
+    (corp_s117_public_hours true true false = false) ∧
+      corp_s117_public_hours true true true = true := by constructor <;> rfl
+theorem corp_s117_public_hours_rejecting_assignment :
+    corp_s117_public_hours true true false = false := rfl
+
+/- Reviewed on 2026-12-16. The principal place address is stated if different from the registered office.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_principal (different_principal_address address_stated : Bool) : Bool :=
+  ((!different_principal_address) || address_stated)
+theorem corp_s117_principal_satisfying_assignment :
+    corp_s117_principal false false = true := rfl
+theorem corp_s117_principal_depends_on_different_principal_address :
+    (corp_s117_principal false false = true) ∧
+      corp_s117_principal true false = false := by constructor <;> rfl
+theorem corp_s117_principal_depends_on_address_stated :
+    (corp_s117_principal true false = false) ∧
+      corp_s117_principal true true = true := by constructor <;> rfl
+theorem corp_s117_principal_rejecting_assignment :
+    corp_s117_principal true false = false := rfl
+
+/- Reviewed on 2026-12-16. For share or unlimited companies, state number, class, amounts, paid status, unpaid amount where relevant and beneficial ownership.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_shares (limited_by_shares_or_unlimited share_details_complete : Bool) : Bool :=
+  ((!limited_by_shares_or_unlimited) || share_details_complete)
+theorem corp_s117_shares_satisfying_assignment :
+    corp_s117_shares false false = true := rfl
+theorem corp_s117_shares_depends_on_limited_by_shares_or_unlimited :
+    (corp_s117_shares false false = true) ∧
+      corp_s117_shares true false = false := by constructor <;> rfl
+theorem corp_s117_shares_depends_on_share_details_complete :
+    (corp_s117_shares true false = false) ∧
+      corp_s117_shares true true = true := by constructor <;> rfl
+theorem corp_s117_shares_rejecting_assignment :
+    corp_s117_shares true false = false := rfl
+
+/- Reviewed on 2026-12-16. For applicable public or unlimited noncash issues, state prescribed particulars unless a written contract copy is lodged.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_noncash (public_share_or_unlimited noncash written_contract_lodged prescribed_details : Bool) : Bool :=
+  ((!(public_share_or_unlimited && noncash)) || written_contract_lodged || prescribed_details)
+theorem corp_s117_noncash_satisfying_assignment :
+    corp_s117_noncash false false false false = true := rfl
+theorem corp_s117_noncash_depends_on_public_share_or_unlimited :
+    (corp_s117_noncash false true false false = true) ∧
+      corp_s117_noncash true true false false = false := by constructor <;> rfl
+theorem corp_s117_noncash_depends_on_noncash :
+    (corp_s117_noncash true false false false = true) ∧
+      corp_s117_noncash true true false false = false := by constructor <;> rfl
+theorem corp_s117_noncash_depends_on_written_contract_lodged :
+    (corp_s117_noncash true true false false = false) ∧
+      corp_s117_noncash true true true false = true := by constructor <;> rfl
+theorem corp_s117_noncash_depends_on_prescribed_details :
+    (corp_s117_noncash true true false false = false) ∧
+      corp_s117_noncash true true false true = true := by constructor <;> rfl
+theorem corp_s117_noncash_rejecting_assignment :
+    corp_s117_noncash true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. A guarantee company states the written guarantee amount agreed by each member.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_guarantee (limited_by_guarantee guarantee_details : Bool) : Bool :=
+  ((!limited_by_guarantee) || guarantee_details)
+theorem corp_s117_guarantee_satisfying_assignment :
+    corp_s117_guarantee false false = true := rfl
+theorem corp_s117_guarantee_depends_on_limited_by_guarantee :
+    (corp_s117_guarantee false false = true) ∧
+      corp_s117_guarantee true false = false := by constructor <;> rfl
+theorem corp_s117_guarantee_depends_on_guarantee_details :
+    (corp_s117_guarantee true false = false) ∧
+      corp_s117_guarantee true true = true := by constructor <;> rfl
+theorem corp_s117_guarantee_rejecting_assignment :
+    corp_s117_guarantee true false = false := rfl
+
+/- Reviewed on 2026-12-16. State whether an ultimate holding company exists and, if so, its name and Australian identifier or overseas place of formation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_holding (has_ultimate_holding_company status_stated holding_details : Bool) : Bool :=
+  (status_stated && ((!has_ultimate_holding_company) || holding_details))
+theorem corp_s117_holding_satisfying_assignment :
+    corp_s117_holding false true false = true := rfl
+theorem corp_s117_holding_depends_on_has_ultimate_holding_company :
+    (corp_s117_holding false true false = true) ∧
+      corp_s117_holding true true false = false := by constructor <;> rfl
+theorem corp_s117_holding_depends_on_status_stated :
+    (corp_s117_holding false false false = false) ∧
+      corp_s117_holding false true false = true := by constructor <;> rfl
+theorem corp_s117_holding_depends_on_holding_details :
+    (corp_s117_holding true true false = false) ∧
+      corp_s117_holding true true true = true := by constructor <;> rfl
+theorem corp_s117_holding_rejecting_assignment :
+    corp_s117_holding false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A public company with a constitution on registration must lodge a copy.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_constitution (public_company constitution_on_registration copy_lodged : Bool) : Bool :=
+  ((!(public_company && constitution_on_registration)) || copy_lodged)
+theorem corp_s117_constitution_satisfying_assignment :
+    corp_s117_constitution false false false = true := rfl
+theorem corp_s117_constitution_depends_on_public_company :
+    (corp_s117_constitution false true false = true) ∧
+      corp_s117_constitution true true false = false := by constructor <;> rfl
+theorem corp_s117_constitution_depends_on_constitution_on_registration :
+    (corp_s117_constitution true false false = true) ∧
+      corp_s117_constitution true true false = false := by constructor <;> rfl
+theorem corp_s117_constitution_depends_on_copy_lodged :
+    (corp_s117_constitution true true false = false) ∧
+      corp_s117_constitution true true true = true := by constructor <;> rfl
+theorem corp_s117_constitution_rejecting_assignment :
+    corp_s117_constitution true true false = false := rfl
+
+/- Reviewed on 2026-12-16. The application must be in the prescribed form.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_form (prescribed_form : Bool) : Bool :=
+  prescribed_form
+theorem corp_s117_form_satisfying_assignment :
+    corp_s117_form true = true := rfl
+theorem corp_s117_form_depends_on_prescribed_form :
+    (corp_s117_form false = false) ∧
+      corp_s117_form true = true := by constructor <;> rfl
+theorem corp_s117_form_rejecting_assignment :
+    corp_s117_form false = false := rfl
+
+/- Reviewed on 2026-12-16. The applicant must hold the required consents and agreements at lodgment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_consents (consents_at_lodgment : Bool) : Bool :=
+  consents_at_lodgment
+theorem corp_s117_consents_satisfying_assignment :
+    corp_s117_consents true = true := rfl
+theorem corp_s117_consents_depends_on_consents_at_lodgment :
+    (corp_s117_consents false = false) ∧
+      corp_s117_consents true = true := by constructor <;> rfl
+theorem corp_s117_consents_rejecting_assignment :
+    corp_s117_consents false = false := rfl
+
+/- Reviewed on 2026-12-16. After registration the applicant gives the consents and agreements to the company, which must keep them.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_handover (registered applicant_gives company_keeps : Bool) : Bool :=
+  ((!registered) || (applicant_gives && company_keeps))
+theorem corp_s117_handover_satisfying_assignment :
+    corp_s117_handover false false false = true := rfl
+theorem corp_s117_handover_depends_on_registered :
+    (corp_s117_handover false false false = true) ∧
+      corp_s117_handover true false false = false := by constructor <;> rfl
+theorem corp_s117_handover_depends_on_applicant_gives :
+    (corp_s117_handover true false true = false) ∧
+      corp_s117_handover true true true = true := by constructor <;> rfl
+theorem corp_s117_handover_depends_on_company_keeps :
+    (corp_s117_handover true true false = false) ∧
+      corp_s117_handover true true true = true := by constructor <;> rfl
+theorem corp_s117_handover_rejecting_assignment :
+    corp_s117_handover true false false = false := rfl
+
+/- Reviewed on 2026-12-16. An offence based on subsection 5 is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a. -/
+def corp_s117_strict_liability (offence_based_on_5 : Bool) : Bool :=
+  offence_based_on_5
+theorem corp_s117_strict_liability_satisfying_assignment :
+    corp_s117_strict_liability true = true := rfl
+theorem corp_s117_strict_liability_depends_on_offence_based_on_5 :
+    (corp_s117_strict_liability false = false) ∧
+      corp_s117_strict_liability true = true := by constructor <;> rfl
+theorem corp_s117_strict_liability_rejecting_assignment :
+    corp_s117_strict_liability false = false := rfl
+
+/- Reviewed on 2026-12-16. ASIC may give an ACN, register the company and issue the specified certificate following an application under section 117.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300. -/
+def corp_s118_asic_registration (application_under_117 : Bool) : Bool :=
+  application_under_117
+theorem corp_s118_asic_registration_satisfying_assignment :
+    corp_s118_asic_registration true = true := rfl
+theorem corp_s118_asic_registration_depends_on_application_under_117 :
+    (corp_s118_asic_registration false = false) ∧
+      corp_s118_asic_registration true = true := by constructor <;> rfl
+theorem corp_s118_asic_registration_rejecting_assignment :
+    corp_s118_asic_registration false = false := rfl
+
+/- Reviewed on 2026-12-16. The certificate states the name, ACN, type, registration status, State or Territory and registration date.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300. -/
+def corp_s118_certificate (name acn type registered_status state_territory date : Bool) : Bool :=
+  (name && acn && type && registered_status && state_territory && date)
+theorem corp_s118_certificate_satisfying_assignment :
+    corp_s118_certificate true true true true true true = true := rfl
+theorem corp_s118_certificate_depends_on_name :
+    (corp_s118_certificate false true true true true true = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_depends_on_acn :
+    (corp_s118_certificate true false true true true true = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_depends_on_type :
+    (corp_s118_certificate true true false true true true = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_depends_on_registered_status :
+    (corp_s118_certificate true true true false true true = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_depends_on_state_territory :
+    (corp_s118_certificate true true true true false true = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_depends_on_date :
+    (corp_s118_certificate true true true true true false = false) ∧
+      corp_s118_certificate true true true true true true = true := by constructor <;> rfl
+theorem corp_s118_certificate_rejecting_assignment :
+    corp_s118_certificate false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. ASIC must keep a record of registration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 118 ASIC gives company ACN, registers company and issues certificate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a3b27fc258702517c6f9bfe6d9cbca85771ce8a265b08315b6abd2a630d80300. -/
+def corp_s118_record (registration : Bool) : Bool :=
+  registration
+theorem corp_s118_record_satisfying_assignment :
+    corp_s118_record true = true := rfl
+theorem corp_s118_record_depends_on_registration :
+    (corp_s118_record false = false) ∧
+      corp_s118_record true = true := by constructor <;> rfl
+theorem corp_s118_record_rejecting_assignment :
+    corp_s118_record false = false := rfl
+
+/- Reviewed on 2026-12-16. The proposed registered office address in the application becomes the registered office on registration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 121 Registered office.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 361328423cdd127c39f8ba44930b212462820bc2bdac7ea4290f458acc245e13. -/
+def corp_s121_office (specified_office registered : Bool) : Bool :=
+  (specified_office && registered)
+theorem corp_s121_office_satisfying_assignment :
+    corp_s121_office true true = true := rfl
+theorem corp_s121_office_depends_on_specified_office :
+    (corp_s121_office false true = false) ∧
+      corp_s121_office true true = true := by constructor <;> rfl
+theorem corp_s121_office_depends_on_registered :
+    (corp_s121_office true false = false) ∧
+      corp_s121_office true true = true := by constructor <;> rfl
+theorem corp_s121_office_rejecting_assignment :
+    corp_s121_office false false = false := rfl
+
+/- Reviewed on 2026-12-16. Promotion and setup expenses incurred before registration may be paid from company assets.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 122 Expenses incurred in promoting and setting up company.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9d16bf1e198eb01632c938410a2e12c0be6b3a31194b974132c4510b3c964d9a. -/
+def corp_s122_expenses (pre_registration promotion_or_setup : Bool) : Bool :=
+  (pre_registration && promotion_or_setup)
+theorem corp_s122_expenses_satisfying_assignment :
+    corp_s122_expenses true true = true := rfl
+theorem corp_s122_expenses_depends_on_pre_registration :
+    (corp_s122_expenses false true = false) ∧
+      corp_s122_expenses true true = true := by constructor <;> rfl
+theorem corp_s122_expenses_depends_on_promotion_or_setup :
+    (corp_s122_expenses true false = false) ∧
+      corp_s122_expenses true true = true := by constructor <;> rfl
+theorem corp_s122_expenses_rejecting_assignment :
+    corp_s122_expenses false false = false := rfl
+
+/- Reviewed on 2026-12-16. A common seal states the company name and, unless the ACN is in that name, the prescribed ACN or matching ABN expression and number.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8. -/
+def corp_s123_seal_name (acn_in_name name_stated acn_expression_and_number matching_abn_expression_and_number : Bool) : Bool :=
+  (name_stated && (acn_in_name || acn_expression_and_number || matching_abn_expression_and_number))
+theorem corp_s123_seal_name_satisfying_assignment :
+    corp_s123_seal_name false true false true = true := rfl
+theorem corp_s123_seal_name_depends_on_acn_in_name :
+    (corp_s123_seal_name false true false false = false) ∧
+      corp_s123_seal_name true true false false = true := by constructor <;> rfl
+theorem corp_s123_seal_name_depends_on_name_stated :
+    (corp_s123_seal_name false false false true = false) ∧
+      corp_s123_seal_name false true false true = true := by constructor <;> rfl
+theorem corp_s123_seal_name_depends_on_acn_expression_and_number :
+    (corp_s123_seal_name false true false false = false) ∧
+      corp_s123_seal_name false true true false = true := by constructor <;> rfl
+theorem corp_s123_seal_name_depends_on_matching_abn_expression_and_number :
+    (corp_s123_seal_name false true false false = false) ∧
+      corp_s123_seal_name false true false true = true := by constructor <;> rfl
+theorem corp_s123_seal_name_rejecting_assignment :
+    corp_s123_seal_name false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A duplicate is a copy with duplicate seal, share seal or certificate seal added.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8. -/
+def corp_s123_duplicate (copy_common_seal permitted_words : Bool) : Bool :=
+  (copy_common_seal && permitted_words)
+theorem corp_s123_duplicate_satisfying_assignment :
+    corp_s123_duplicate true true = true := rfl
+theorem corp_s123_duplicate_depends_on_copy_common_seal :
+    (corp_s123_duplicate false true = false) ∧
+      corp_s123_duplicate true true = true := by constructor <;> rfl
+theorem corp_s123_duplicate_depends_on_permitted_words :
+    (corp_s123_duplicate true false = false) ∧
+      corp_s123_duplicate true true = true := by constructor <;> rfl
+theorem corp_s123_duplicate_rejecting_assignment :
+    corp_s123_duplicate false false = false := rfl
+
+/- Reviewed on 2026-12-16. Use or authorisation of a purported noncompliant common or duplicate seal is prohibited.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8. -/
+def corp_s123_prohibited_use (uses_or_authorises purports_common_or_duplicate noncompliant : Bool) : Bool :=
+  (uses_or_authorises && purports_common_or_duplicate && noncompliant)
+theorem corp_s123_prohibited_use_satisfying_assignment :
+    corp_s123_prohibited_use true true true = true := rfl
+theorem corp_s123_prohibited_use_depends_on_uses_or_authorises :
+    (corp_s123_prohibited_use false true true = false) ∧
+      corp_s123_prohibited_use true true true = true := by constructor <;> rfl
+theorem corp_s123_prohibited_use_depends_on_purports_common_or_duplicate :
+    (corp_s123_prohibited_use true false true = false) ∧
+      corp_s123_prohibited_use true true true = true := by constructor <;> rfl
+theorem corp_s123_prohibited_use_depends_on_noncompliant :
+    (corp_s123_prohibited_use true true false = false) ∧
+      corp_s123_prohibited_use true true true = true := by constructor <;> rfl
+theorem corp_s123_prohibited_use_rejecting_assignment :
+    corp_s123_prohibited_use false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An offence based on subsection 3 is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8. -/
+def corp_s123_strict_liability (offence_based_on_3 : Bool) : Bool :=
+  offence_based_on_3
+theorem corp_s123_strict_liability_satisfying_assignment :
+    corp_s123_strict_liability true = true := rfl
+theorem corp_s123_strict_liability_depends_on_offence_based_on_3 :
+    (corp_s123_strict_liability false = false) ∧
+      corp_s123_strict_liability true = true := by constructor <;> rfl
+theorem corp_s123_strict_liability_rejecting_assignment :
+    corp_s123_strict_liability false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -494,5 +1724,797 @@ theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_input_as
 theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table_true_count : booleanTrueCount corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table = 5 := by decide
 theorem corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table_false_count : booleanFalseCount corporations_act_s5a_subsection_5_penalty_and_prosecution_limit_truth_table = 3 := by decide
+
+def corp_s119_existence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [registered] =>
+        corp_s119_existence registered
+    | _ => false)
+theorem corp_s119_existence_truth_table_row_count : corp_s119_existence_truth_table.length = 2 := by simp [corp_s119_existence_truth_table, booleanAssignments_length]
+theorem corp_s119_existence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s119_existence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s119_existence_truth_table_true_count : booleanTrueCount corp_s119_existence_truth_table = 1 := by decide
+theorem corp_s119_existence_truth_table_false_count : booleanFalseCount corp_s119_existence_truth_table = 1 := by decide
+
+def corp_s119a_incorporation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [company] =>
+        corp_s119a_incorporation company
+    | _ => false)
+theorem corp_s119a_incorporation_truth_table_row_count : corp_s119a_incorporation_truth_table.length = 2 := by simp [corp_s119a_incorporation_truth_table, booleanAssignments_length]
+theorem corp_s119a_incorporation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s119a_incorporation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s119a_incorporation_truth_table_true_count : booleanTrueCount corp_s119a_incorporation_truth_table = 1 := by decide
+theorem corp_s119a_incorporation_truth_table_false_count : booleanFalseCount corp_s119a_incorporation_truth_table = 1 := by decide
+
+def corp_s119a_registered_state_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application_state, state_law_registration] =>
+        corp_s119a_registered_state application_state state_law_registration
+    | _ => false)
+theorem corp_s119a_registered_state_truth_table_row_count : corp_s119a_registered_state_truth_table.length = 4 := by simp [corp_s119a_registered_state_truth_table, booleanAssignments_length]
+theorem corp_s119a_registered_state_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s119a_registered_state_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s119a_registered_state_truth_table_true_count : booleanTrueCount corp_s119a_registered_state_truth_table = 3 := by decide
+theorem corp_s119a_registered_state_truth_table_false_count : booleanFalseCount corp_s119a_registered_state_truth_table = 1 := by decide
+
+def corp_s119a_change_state_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nominated_in_jurisdiction, minister_approves, state_ceases_referring, procedural_requirements] =>
+        corp_s119a_change_state nominated_in_jurisdiction minister_approves state_ceases_referring procedural_requirements
+    | _ => false)
+theorem corp_s119a_change_state_truth_table_row_count : corp_s119a_change_state_truth_table.length = 16 := by simp [corp_s119a_change_state_truth_table, booleanAssignments_length]
+theorem corp_s119a_change_state_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_s119a_change_state_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_s119a_change_state_truth_table_true_count : booleanTrueCount corp_s119a_change_state_truth_table = 3 := by decide
+theorem corp_s119a_change_state_truth_table_false_count : booleanFalseCount corp_s119a_change_state_truth_table = 13 := by decide
+
+def corp_s119a_continued_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [state_ceases_referring] =>
+        corp_s119a_continued state_ceases_referring
+    | _ => false)
+theorem corp_s119a_continued_truth_table_row_count : corp_s119a_continued_truth_table.length = 2 := by simp [corp_s119a_continued_truth_table, booleanAssignments_length]
+theorem corp_s119a_continued_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s119a_continued_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s119a_continued_truth_table_true_count : booleanTrueCount corp_s119a_continued_truth_table = 1 := by decide
+theorem corp_s119a_continued_truth_table_false_count : booleanFalseCount corp_s119a_continued_truth_table = 1 := by decide
+
+def corp_s120_roles_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specified_as_proposed, consent, registration] =>
+        corp_s120_roles specified_as_proposed consent registration
+    | _ => false)
+theorem corp_s120_roles_truth_table_row_count : corp_s120_roles_truth_table.length = 8 := by simp [corp_s120_roles_truth_table, booleanAssignments_length]
+theorem corp_s120_roles_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s120_roles_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s120_roles_truth_table_true_count : booleanTrueCount corp_s120_roles_truth_table = 1 := by decide
+theorem corp_s120_roles_truth_table_false_count : booleanFalseCount corp_s120_roles_truth_table = 7 := by decide
+
+def corp_s120_shares_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified_shares, registration] =>
+        corp_s120_shares specified_shares registration
+    | _ => false)
+theorem corp_s120_shares_truth_table_row_count : corp_s120_shares_truth_table.length = 4 := by simp [corp_s120_shares_truth_table, booleanAssignments_length]
+theorem corp_s120_shares_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s120_shares_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s120_shares_truth_table_true_count : booleanTrueCount corp_s120_shares_truth_table = 1 := by decide
+theorem corp_s120_shares_truth_table_false_count : booleanFalseCount corp_s120_shares_truth_table = 3 := by decide
+
+def corp_s124_share_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [company, limited_by_guarantee] =>
+        corp_s124_share_power company limited_by_guarantee
+    | _ => false)
+theorem corp_s124_share_power_truth_table_row_count : corp_s124_share_power_truth_table.length = 4 := by simp [corp_s124_share_power_truth_table, booleanAssignments_length]
+theorem corp_s124_share_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s124_share_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s124_share_power_truth_table_true_count : booleanTrueCount corp_s124_share_power_truth_table = 1 := by decide
+theorem corp_s124_share_power_truth_table_false_count : booleanFalseCount corp_s124_share_power_truth_table = 3 := by decide
+
+def corp_s124_state_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [state_prohibits, state_denies_right] =>
+        corp_s124_state_limit state_prohibits state_denies_right
+    | _ => false)
+theorem corp_s124_state_limit_truth_table_row_count : corp_s124_state_limit_truth_table.length = 4 := by simp [corp_s124_state_limit_truth_table, booleanAssignments_length]
+theorem corp_s124_state_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s124_state_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s124_state_limit_truth_table_true_count : booleanTrueCount corp_s124_state_limit_truth_table = 3 := by decide
+theorem corp_s124_state_limit_truth_table_false_count : booleanFalseCount corp_s124_state_limit_truth_table = 1 := by decide
+
+def corp_s124_interests_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [capacity, otherwise_within_capacity, interests_not_served] =>
+        corp_s124_interests capacity otherwise_within_capacity interests_not_served
+    | _ => false)
+theorem corp_s124_interests_truth_table_row_count : corp_s124_interests_truth_table.length = 8 := by simp [corp_s124_interests_truth_table, booleanAssignments_length]
+theorem corp_s124_interests_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s124_interests_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s124_interests_truth_table_true_count : booleanTrueCount corp_s124_interests_truth_table = 1 := by decide
+theorem corp_s124_interests_truth_table_false_count : booleanFalseCount corp_s124_interests_truth_table = 7 := by decide
+
+def corp_s124_mci_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mutual_entity, limited_by_guarantee] =>
+        corp_s124_mci mutual_entity limited_by_guarantee
+    | _ => false)
+theorem corp_s124_mci_truth_table_row_count : corp_s124_mci_truth_table.length = 4 := by simp [corp_s124_mci_truth_table, booleanAssignments_length]
+theorem corp_s124_mci_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s124_mci_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s124_mci_truth_table_true_count : booleanTrueCount corp_s124_mci_truth_table = 1 := by decide
+theorem corp_s124_mci_truth_table_false_count : booleanFalseCount corp_s124_mci_truth_table = 3 := by decide
+
+def corp_s125_restriction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [constitution_restriction, contrary_to_restriction] =>
+        corp_s125_restriction constitution_restriction contrary_to_restriction
+    | _ => false)
+theorem corp_s125_restriction_truth_table_row_count : corp_s125_restriction_truth_table.length = 4 := by simp [corp_s125_restriction_truth_table, booleanAssignments_length]
+theorem corp_s125_restriction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s125_restriction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s125_restriction_truth_table_true_count : booleanTrueCount corp_s125_restriction_truth_table = 1 := by decide
+theorem corp_s125_restriction_truth_table_false_count : booleanFalseCount corp_s125_restriction_truth_table = 3 := by decide
+
+def corp_s125_objects_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [constitution_objects, beyond_or_contrary] =>
+        corp_s125_objects constitution_objects beyond_or_contrary
+    | _ => false)
+theorem corp_s125_objects_truth_table_row_count : corp_s125_objects_truth_table.length = 4 := by simp [corp_s125_objects_truth_table, booleanAssignments_length]
+theorem corp_s125_objects_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s125_objects_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s125_objects_truth_table_true_count : booleanTrueCount corp_s125_objects_truth_table = 1 := by decide
+theorem corp_s125_objects_truth_table_false_count : booleanFalseCount corp_s125_objects_truth_table = 3 := by decide
+
+def corp_s126_agent_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [individual, express_authority, implied_authority, on_behalf] =>
+        corp_s126_agent individual express_authority implied_authority on_behalf
+    | _ => false)
+theorem corp_s126_agent_truth_table_row_count : corp_s126_agent_truth_table.length = 16 := by simp [corp_s126_agent_truth_table, booleanAssignments_length]
+theorem corp_s126_agent_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_s126_agent_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_s126_agent_truth_table_true_count : booleanTrueCount corp_s126_agent_truth_table = 3 := by decide
+theorem corp_s126_agent_truth_table_false_count : booleanFalseCount corp_s126_agent_truth_table = 13 := by decide
+
+def corp_s126_no_seal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [authorized_exercise] =>
+        corp_s126_no_seal authorized_exercise
+    | _ => false)
+theorem corp_s126_no_seal_truth_table_row_count : corp_s126_no_seal_truth_table.length = 2 := by simp [corp_s126_no_seal_truth_table, booleanAssignments_length]
+theorem corp_s126_no_seal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s126_no_seal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s126_no_seal_truth_table_true_count : booleanTrueCount corp_s126_no_seal_truth_table = 1 := by decide
+theorem corp_s126_no_seal_truth_table_false_count : booleanFalseCount corp_s126_no_seal_truth_table = 1 := by decide
+
+def corp_s126_procedure_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [other_law_requires_procedure, inconsistent_with_section] =>
+        corp_s126_procedure_preserved other_law_requires_procedure inconsistent_with_section
+    | _ => false)
+theorem corp_s126_procedure_preserved_truth_table_row_count : corp_s126_procedure_preserved_truth_table.length = 4 := by simp [corp_s126_procedure_preserved_truth_table, booleanAssignments_length]
+theorem corp_s126_procedure_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s126_procedure_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s126_procedure_preserved_truth_table_true_count : booleanTrueCount corp_s126_procedure_preserved_truth_table = 1 := by decide
+theorem corp_s126_procedure_preserved_truth_table_false_count : booleanFalseCount corp_s126_procedure_preserved_truth_table = 3 := by decide
+
+def corp_s126_deed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorized_exercise, expressed_as_deed] =>
+        corp_s126_deed authorized_exercise expressed_as_deed
+    | _ => false)
+theorem corp_s126_deed_truth_table_row_count : corp_s126_deed_truth_table.length = 4 := by simp [corp_s126_deed_truth_table, booleanAssignments_length]
+theorem corp_s126_deed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s126_deed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s126_deed_truth_table_true_count : booleanTrueCount corp_s126_deed_truth_table = 1 := by decide
+theorem corp_s126_deed_truth_table_false_count : booleanFalseCount corp_s126_deed_truth_table = 3 := by decide
+
+def corp_s126_delivery_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [deed_under_section] =>
+        corp_s126_delivery deed_under_section
+    | _ => false)
+theorem corp_s126_delivery_truth_table_row_count : corp_s126_delivery_truth_table.length = 2 := by simp [corp_s126_delivery_truth_table, booleanAssignments_length]
+theorem corp_s126_delivery_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s126_delivery_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s126_delivery_truth_table_true_count : booleanTrueCount corp_s126_delivery_truth_table = 1 := by decide
+theorem corp_s126_delivery_truth_table_false_count : booleanFalseCount corp_s126_delivery_truth_table = 1 := by decide
+
+def corp_s127_signers_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [two_directors, director_and_secretary, proprietary_sole_director, sole_secretary, no_secretary] =>
+        corp_s127_signers two_directors director_and_secretary proprietary_sole_director sole_secretary no_secretary
+    | _ => false)
+theorem corp_s127_signers_truth_table_row_count : corp_s127_signers_truth_table.length = 32 := by simp [corp_s127_signers_truth_table, booleanAssignments_length]
+theorem corp_s127_signers_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_s127_signers_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_s127_signers_truth_table_true_count : booleanTrueCount corp_s127_signers_truth_table = 27 := by decide
+theorem corp_s127_signers_truth_table_false_count : booleanFalseCount corp_s127_signers_truth_table = 5 := by decide
+
+def corp_s127_seal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [common_seal, fixed_to_document, qualifying_witnesses] =>
+        corp_s127_seal common_seal fixed_to_document qualifying_witnesses
+    | _ => false)
+theorem corp_s127_seal_truth_table_row_count : corp_s127_seal_truth_table.length = 8 := by simp [corp_s127_seal_truth_table, booleanAssignments_length]
+theorem corp_s127_seal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s127_seal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s127_seal_truth_table_true_count : booleanTrueCount corp_s127_seal_truth_table = 1 := by decide
+theorem corp_s127_seal_truth_table_false_count : booleanFalseCount corp_s127_seal_truth_table = 7 := by decide
+
+def corp_s127_witness_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [observed, signed, method_indicates_observation] =>
+        corp_s127_witness observed signed method_indicates_observation
+    | _ => false)
+theorem corp_s127_witness_truth_table_row_count : corp_s127_witness_truth_table.length = 8 := by simp [corp_s127_witness_truth_table, booleanAssignments_length]
+theorem corp_s127_witness_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s127_witness_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s127_witness_truth_table_true_count : booleanTrueCount corp_s127_witness_truth_table = 1 := by decide
+theorem corp_s127_witness_truth_table_false_count : booleanFalseCount corp_s127_witness_truth_table = 7 := by decide
+
+def corp_s127_deed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [expressed_as_deed, valid_unsealed, valid_sealed] =>
+        corp_s127_deed expressed_as_deed valid_unsealed valid_sealed
+    | _ => false)
+theorem corp_s127_deed_truth_table_row_count : corp_s127_deed_truth_table.length = 8 := by simp [corp_s127_deed_truth_table, booleanAssignments_length]
+theorem corp_s127_deed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s127_deed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s127_deed_truth_table_true_count : booleanTrueCount corp_s127_deed_truth_table = 3 := by decide
+theorem corp_s127_deed_truth_table_false_count : booleanFalseCount corp_s127_deed_truth_table = 5 := by decide
+
+def corp_s127_unwitnessed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_unsealed_deed] =>
+        corp_s127_unwitnessed valid_unsealed_deed
+    | _ => false)
+theorem corp_s127_unwitnessed_truth_table_row_count : corp_s127_unwitnessed_truth_table.length = 2 := by simp [corp_s127_unwitnessed_truth_table, booleanAssignments_length]
+theorem corp_s127_unwitnessed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s127_unwitnessed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s127_unwitnessed_truth_table_true_count : booleanTrueCount corp_s127_unwitnessed_truth_table = 1 := by decide
+theorem corp_s127_unwitnessed_truth_table_false_count : booleanFalseCount corp_s127_unwitnessed_truth_table = 1 := by decide
+
+def corp_s127_delivery_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_deed_under_1_or_2] =>
+        corp_s127_delivery valid_deed_under_1_or_2
+    | _ => false)
+theorem corp_s127_delivery_truth_table_row_count : corp_s127_delivery_truth_table.length = 2 := by simp [corp_s127_delivery_truth_table, booleanAssignments_length]
+theorem corp_s127_delivery_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s127_delivery_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s127_delivery_truth_table_true_count : booleanTrueCount corp_s127_delivery_truth_table = 1 := by decide
+theorem corp_s127_delivery_truth_table_false_count : booleanFalseCount corp_s127_delivery_truth_table = 1 := by decide
+
+def corp_s128_dealings_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dealings_with_company] =>
+        corp_s128_dealings dealings_with_company
+    | _ => false)
+theorem corp_s128_dealings_truth_table_row_count : corp_s128_dealings_truth_table.length = 2 := by simp [corp_s128_dealings_truth_table, booleanAssignments_length]
+theorem corp_s128_dealings_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s128_dealings_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s128_dealings_truth_table_true_count : booleanTrueCount corp_s128_dealings_truth_table = 1 := by decide
+theorem corp_s128_dealings_truth_table_false_count : booleanFalseCount corp_s128_dealings_truth_table = 1 := by decide
+
+def corp_s128_property_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dealings_other_person, title_acquired_or_purported_from_company] =>
+        corp_s128_property dealings_other_person title_acquired_or_purported_from_company
+    | _ => false)
+theorem corp_s128_property_truth_table_row_count : corp_s128_property_truth_table.length = 4 := by simp [corp_s128_property_truth_table, booleanAssignments_length]
+theorem corp_s128_property_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s128_property_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s128_property_truth_table_true_count : booleanTrueCount corp_s128_property_truth_table = 1 := by decide
+theorem corp_s128_property_truth_table_false_count : booleanFalseCount corp_s128_property_truth_table = 3 := by decide
+
+def corp_s128_fraud_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [officer_or_agent_fraud_or_forgery] =>
+        corp_s128_fraud officer_or_agent_fraud_or_forgery
+    | _ => false)
+theorem corp_s128_fraud_truth_table_row_count : corp_s128_fraud_truth_table.length = 2 := by simp [corp_s128_fraud_truth_table, booleanAssignments_length]
+theorem corp_s128_fraud_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s128_fraud_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s128_fraud_truth_table_true_count : booleanTrueCount corp_s128_fraud_truth_table = 1 := by decide
+theorem corp_s128_fraud_truth_table_false_count : booleanFalseCount corp_s128_fraud_truth_table = 1 := by decide
+
+def corp_s128_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [knew, suspected] =>
+        corp_s128_bar knew suspected
+    | _ => false)
+theorem corp_s128_bar_truth_table_row_count : corp_s128_bar_truth_table.length = 4 := by simp [corp_s128_bar_truth_table, booleanAssignments_length]
+theorem corp_s128_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s128_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s128_bar_truth_table_true_count : booleanTrueCount corp_s128_bar_truth_table = 3 := by decide
+theorem corp_s128_bar_truth_table_false_count : booleanFalseCount corp_s128_bar_truth_table = 1 := by decide
+
+def corp_s129_constitution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [eligible_under_128] =>
+        corp_s129_constitution eligible_under_128
+    | _ => false)
+theorem corp_s129_constitution_truth_table_row_count : corp_s129_constitution_truth_table.length = 2 := by simp [corp_s129_constitution_truth_table, booleanAssignments_length]
+theorem corp_s129_constitution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s129_constitution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s129_constitution_truth_table_true_count : booleanTrueCount corp_s129_constitution_truth_table = 1 := by decide
+theorem corp_s129_constitution_truth_table_false_count : booleanFalseCount corp_s129_constitution_truth_table = 1 := by decide
+
+def corp_s129_director_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appears_director_or_secretary, company_information, public_asic] =>
+        corp_s129_director appears_director_or_secretary company_information public_asic
+    | _ => false)
+theorem corp_s129_director_truth_table_row_count : corp_s129_director_truth_table.length = 8 := by simp [corp_s129_director_truth_table, booleanAssignments_length]
+theorem corp_s129_director_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s129_director_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s129_director_truth_table_true_count : booleanTrueCount corp_s129_director_truth_table = 1 := by decide
+theorem corp_s129_director_truth_table_false_count : booleanFalseCount corp_s129_director_truth_table = 7 := by decide
+
+def corp_s129_agent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [held_out_by_company, officer_or_agent] =>
+        corp_s129_agent held_out_by_company officer_or_agent
+    | _ => false)
+theorem corp_s129_agent_truth_table_row_count : corp_s129_agent_truth_table.length = 4 := by simp [corp_s129_agent_truth_table, booleanAssignments_length]
+theorem corp_s129_agent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s129_agent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s129_agent_truth_table_true_count : booleanTrueCount corp_s129_agent_truth_table = 1 := by decide
+theorem corp_s129_agent_truth_table_false_count : booleanFalseCount corp_s129_agent_truth_table = 3 := by decide
+
+def corp_s129_duties_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [officer_or_agent] =>
+        corp_s129_duties officer_or_agent
+    | _ => false)
+theorem corp_s129_duties_truth_table_row_count : corp_s129_duties_truth_table.length = 2 := by simp [corp_s129_duties_truth_table, booleanAssignments_length]
+theorem corp_s129_duties_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s129_duties_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s129_duties_truth_table_true_count : booleanTrueCount corp_s129_duties_truth_table = 1 := by decide
+theorem corp_s129_duties_truth_table_false_count : booleanFalseCount corp_s129_duties_truth_table = 1 := by decide
+
+def corp_s129_unsealed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appears_signed_under_127_1] =>
+        corp_s129_unsealed appears_signed_under_127_1
+    | _ => false)
+theorem corp_s129_unsealed_truth_table_row_count : corp_s129_unsealed_truth_table.length = 2 := by simp [corp_s129_unsealed_truth_table, booleanAssignments_length]
+theorem corp_s129_unsealed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s129_unsealed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s129_unsealed_truth_table_true_count : booleanTrueCount corp_s129_unsealed_truth_table = 1 := by decide
+theorem corp_s129_unsealed_truth_table_false_count : booleanFalseCount corp_s129_unsealed_truth_table = 1 := by decide
+
+def corp_s129_sealed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appears_seal_under_127_2, appears_witnessed_under_127] =>
+        corp_s129_sealed appears_seal_under_127_2 appears_witnessed_under_127
+    | _ => false)
+theorem corp_s129_sealed_truth_table_row_count : corp_s129_sealed_truth_table.length = 4 := by simp [corp_s129_sealed_truth_table, booleanAssignments_length]
+theorem corp_s129_sealed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s129_sealed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s129_sealed_truth_table_true_count : booleanTrueCount corp_s129_sealed_truth_table = 1 := by decide
+theorem corp_s129_sealed_truth_table_false_count : booleanFalseCount corp_s129_sealed_truth_table = 3 := by decide
+
+def corp_s129_warrant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [officer_or_agent, authority_to_issue] =>
+        corp_s129_warrant officer_or_agent authority_to_issue
+    | _ => false)
+theorem corp_s129_warrant_truth_table_row_count : corp_s129_warrant_truth_table.length = 4 := by simp [corp_s129_warrant_truth_table, booleanAssignments_length]
+theorem corp_s129_warrant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s129_warrant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s129_warrant_truth_table_true_count : booleanTrueCount corp_s129_warrant_truth_table = 1 := by decide
+theorem corp_s129_warrant_truth_table_false_count : booleanFalseCount corp_s129_warrant_truth_table = 3 := by decide
+
+def corp_s130_no_constructive_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [public_asic, only_public_availability] =>
+        corp_s130_no_constructive_notice public_asic only_public_availability
+    | _ => false)
+theorem corp_s130_no_constructive_notice_truth_table_row_count : corp_s130_no_constructive_notice_truth_table.length = 4 := by simp [corp_s130_no_constructive_notice_truth_table, booleanAssignments_length]
+theorem corp_s130_no_constructive_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s130_no_constructive_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s130_no_constructive_notice_truth_table_true_count : booleanTrueCount corp_s130_no_constructive_notice_truth_table = 1 := by decide
+theorem corp_s130_no_constructive_notice_truth_table_false_count : booleanFalseCount corp_s130_no_constructive_notice_truth_table = 3 := by decide
+
+def corp_s131_bound_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [pre_registration_contract, registered_or_identifiable, timely_ratification] =>
+        corp_s131_bound pre_registration_contract registered_or_identifiable timely_ratification
+    | _ => false)
+theorem corp_s131_bound_truth_table_row_count : corp_s131_bound_truth_table.length = 8 := by simp [corp_s131_bound_truth_table, booleanAssignments_length]
+theorem corp_s131_bound_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s131_bound_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s131_bound_truth_table_true_count : booleanTrueCount corp_s131_bound_truth_table = 1 := by decide
+theorem corp_s131_bound_truth_table_false_count : booleanFalseCount corp_s131_bound_truth_table = 7 := by decide
+
+def corp_s131_timely_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agreed_time_exists, within_agreed_time, within_reasonable_time] =>
+        corp_s131_timely agreed_time_exists within_agreed_time within_reasonable_time
+    | _ => false)
+theorem corp_s131_timely_truth_table_row_count : corp_s131_timely_truth_table.length = 8 := by simp [corp_s131_timely_truth_table, booleanAssignments_length]
+theorem corp_s131_timely_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s131_timely_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s131_timely_truth_table_true_count : booleanTrueCount corp_s131_timely_truth_table = 4 := by decide
+theorem corp_s131_timely_truth_table_false_count : booleanFalseCount corp_s131_timely_truth_table = 4 := by decide
+
+def corp_s131_promoter_liability_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [pre_registration_contract, registered, timely_ratification_or_substitute] =>
+        corp_s131_promoter_liability pre_registration_contract registered timely_ratification_or_substitute
+    | _ => false)
+theorem corp_s131_promoter_liability_truth_table_row_count : corp_s131_promoter_liability_truth_table.length = 8 := by simp [corp_s131_promoter_liability_truth_table, booleanAssignments_length]
+theorem corp_s131_promoter_liability_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s131_promoter_liability_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s131_promoter_liability_truth_table_true_count : booleanTrueCount corp_s131_promoter_liability_truth_table = 3 := by decide
+theorem corp_s131_promoter_liability_truth_table_false_count : booleanFalseCount corp_s131_promoter_liability_truth_table = 5 := by decide
+
+def corp_s131_court_orders_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [damages_proceedings, registered, no_ratification_or_substitute] =>
+        corp_s131_court_orders damages_proceedings registered no_ratification_or_substitute
+    | _ => false)
+theorem corp_s131_court_orders_truth_table_row_count : corp_s131_court_orders_truth_table.length = 8 := by simp [corp_s131_court_orders_truth_table, booleanAssignments_length]
+theorem corp_s131_court_orders_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s131_court_orders_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s131_court_orders_truth_table_true_count : booleanTrueCount corp_s131_court_orders_truth_table = 1 := by decide
+theorem corp_s131_court_orders_truth_table_false_count : booleanFalseCount corp_s131_court_orders_truth_table = 7 := by decide
+
+def corp_s131_court_recourse_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ratified, nonperformance, damages_ordered] =>
+        corp_s131_court_recourse ratified nonperformance damages_ordered
+    | _ => false)
+theorem corp_s131_court_recourse_truth_table_row_count : corp_s131_court_recourse_truth_table.length = 8 := by simp [corp_s131_court_recourse_truth_table, booleanAssignments_length]
+theorem corp_s131_court_recourse_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s131_court_recourse_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s131_court_recourse_truth_table_true_count : booleanTrueCount corp_s131_court_recourse_truth_table = 1 := by decide
+theorem corp_s131_court_recourse_truth_table_false_count : booleanFalseCount corp_s131_court_recourse_truth_table = 7 := by decide
+
+def corp_s132_release_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [party_to_contract, signed_release] =>
+        corp_s132_release party_to_contract signed_release
+    | _ => false)
+theorem corp_s132_release_truth_table_row_count : corp_s132_release_truth_table.length = 4 := by simp [corp_s132_release_truth_table, booleanAssignments_length]
+theorem corp_s132_release_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s132_release_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s132_release_truth_table_true_count : booleanTrueCount corp_s132_release_truth_table = 1 := by decide
+theorem corp_s132_release_truth_table_false_count : booleanFalseCount corp_s132_release_truth_table = 3 := by decide
+
+def corp_s132_no_indemnity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [liability_under_part] =>
+        corp_s132_no_indemnity liability_under_part
+    | _ => false)
+theorem corp_s132_no_indemnity_truth_table_row_count : corp_s132_no_indemnity_truth_table.length = 2 := by simp [corp_s132_no_indemnity_truth_table, booleanAssignments_length]
+theorem corp_s132_no_indemnity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s132_no_indemnity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s132_no_indemnity_truth_table_true_count : booleanTrueCount corp_s132_no_indemnity_truth_table = 1 := by decide
+theorem corp_s132_no_indemnity_truth_table_false_count : booleanFalseCount corp_s132_no_indemnity_truth_table = 1 := by decide
+
+def corp_s117_lodged_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application_lodged_asic] =>
+        corp_s117_lodged application_lodged_asic
+    | _ => false)
+theorem corp_s117_lodged_truth_table_row_count : corp_s117_lodged_truth_table.length = 2 := by simp [corp_s117_lodged_truth_table, booleanAssignments_length]
+theorem corp_s117_lodged_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s117_lodged_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s117_lodged_truth_table_true_count : booleanTrueCount corp_s117_lodged_truth_table = 1 := by decide
+theorem corp_s117_lodged_truth_table_false_count : booleanFalseCount corp_s117_lodged_truth_table = 1 := by decide
+
+def corp_s117_core_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [company_type, member_details, officer_details, registered_office, state_or_territory] =>
+        corp_s117_core company_type member_details officer_details registered_office state_or_territory
+    | _ => false)
+theorem corp_s117_core_truth_table_row_count : corp_s117_core_truth_table.length = 32 := by simp [corp_s117_core_truth_table, booleanAssignments_length]
+theorem corp_s117_core_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_s117_core_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_s117_core_truth_table_true_count : booleanTrueCount corp_s117_core_truth_table = 1 := by decide
+theorem corp_s117_core_truth_table_false_count : booleanFalseCount corp_s117_core_truth_table = 31 := by decide
+
+def corp_s117_name_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acn_used, proposed_name] =>
+        corp_s117_name acn_used proposed_name
+    | _ => false)
+theorem corp_s117_name_truth_table_row_count : corp_s117_name_truth_table.length = 4 := by simp [corp_s117_name_truth_table, booleanAssignments_length]
+theorem corp_s117_name_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s117_name_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s117_name_truth_table_true_count : booleanTrueCount corp_s117_name_truth_table = 3 := by decide
+theorem corp_s117_name_truth_table_false_count : booleanFalseCount corp_s117_name_truth_table = 1 := by decide
+
+def corp_s117_public_hours_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [public_company, nonstandard_hours, hours_stated] =>
+        corp_s117_public_hours public_company nonstandard_hours hours_stated
+    | _ => false)
+theorem corp_s117_public_hours_truth_table_row_count : corp_s117_public_hours_truth_table.length = 8 := by simp [corp_s117_public_hours_truth_table, booleanAssignments_length]
+theorem corp_s117_public_hours_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s117_public_hours_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s117_public_hours_truth_table_true_count : booleanTrueCount corp_s117_public_hours_truth_table = 7 := by decide
+theorem corp_s117_public_hours_truth_table_false_count : booleanFalseCount corp_s117_public_hours_truth_table = 1 := by decide
+
+def corp_s117_principal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [different_principal_address, address_stated] =>
+        corp_s117_principal different_principal_address address_stated
+    | _ => false)
+theorem corp_s117_principal_truth_table_row_count : corp_s117_principal_truth_table.length = 4 := by simp [corp_s117_principal_truth_table, booleanAssignments_length]
+theorem corp_s117_principal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s117_principal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s117_principal_truth_table_true_count : booleanTrueCount corp_s117_principal_truth_table = 3 := by decide
+theorem corp_s117_principal_truth_table_false_count : booleanFalseCount corp_s117_principal_truth_table = 1 := by decide
+
+def corp_s117_shares_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [limited_by_shares_or_unlimited, share_details_complete] =>
+        corp_s117_shares limited_by_shares_or_unlimited share_details_complete
+    | _ => false)
+theorem corp_s117_shares_truth_table_row_count : corp_s117_shares_truth_table.length = 4 := by simp [corp_s117_shares_truth_table, booleanAssignments_length]
+theorem corp_s117_shares_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s117_shares_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s117_shares_truth_table_true_count : booleanTrueCount corp_s117_shares_truth_table = 3 := by decide
+theorem corp_s117_shares_truth_table_false_count : booleanFalseCount corp_s117_shares_truth_table = 1 := by decide
+
+def corp_s117_noncash_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [public_share_or_unlimited, noncash, written_contract_lodged, prescribed_details] =>
+        corp_s117_noncash public_share_or_unlimited noncash written_contract_lodged prescribed_details
+    | _ => false)
+theorem corp_s117_noncash_truth_table_row_count : corp_s117_noncash_truth_table.length = 16 := by simp [corp_s117_noncash_truth_table, booleanAssignments_length]
+theorem corp_s117_noncash_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_s117_noncash_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_s117_noncash_truth_table_true_count : booleanTrueCount corp_s117_noncash_truth_table = 15 := by decide
+theorem corp_s117_noncash_truth_table_false_count : booleanFalseCount corp_s117_noncash_truth_table = 1 := by decide
+
+def corp_s117_guarantee_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [limited_by_guarantee, guarantee_details] =>
+        corp_s117_guarantee limited_by_guarantee guarantee_details
+    | _ => false)
+theorem corp_s117_guarantee_truth_table_row_count : corp_s117_guarantee_truth_table.length = 4 := by simp [corp_s117_guarantee_truth_table, booleanAssignments_length]
+theorem corp_s117_guarantee_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s117_guarantee_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s117_guarantee_truth_table_true_count : booleanTrueCount corp_s117_guarantee_truth_table = 3 := by decide
+theorem corp_s117_guarantee_truth_table_false_count : booleanFalseCount corp_s117_guarantee_truth_table = 1 := by decide
+
+def corp_s117_holding_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [has_ultimate_holding_company, status_stated, holding_details] =>
+        corp_s117_holding has_ultimate_holding_company status_stated holding_details
+    | _ => false)
+theorem corp_s117_holding_truth_table_row_count : corp_s117_holding_truth_table.length = 8 := by simp [corp_s117_holding_truth_table, booleanAssignments_length]
+theorem corp_s117_holding_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s117_holding_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s117_holding_truth_table_true_count : booleanTrueCount corp_s117_holding_truth_table = 3 := by decide
+theorem corp_s117_holding_truth_table_false_count : booleanFalseCount corp_s117_holding_truth_table = 5 := by decide
+
+def corp_s117_constitution_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [public_company, constitution_on_registration, copy_lodged] =>
+        corp_s117_constitution public_company constitution_on_registration copy_lodged
+    | _ => false)
+theorem corp_s117_constitution_truth_table_row_count : corp_s117_constitution_truth_table.length = 8 := by simp [corp_s117_constitution_truth_table, booleanAssignments_length]
+theorem corp_s117_constitution_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s117_constitution_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s117_constitution_truth_table_true_count : booleanTrueCount corp_s117_constitution_truth_table = 7 := by decide
+theorem corp_s117_constitution_truth_table_false_count : booleanFalseCount corp_s117_constitution_truth_table = 1 := by decide
+
+def corp_s117_form_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribed_form] =>
+        corp_s117_form prescribed_form
+    | _ => false)
+theorem corp_s117_form_truth_table_row_count : corp_s117_form_truth_table.length = 2 := by simp [corp_s117_form_truth_table, booleanAssignments_length]
+theorem corp_s117_form_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s117_form_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s117_form_truth_table_true_count : booleanTrueCount corp_s117_form_truth_table = 1 := by decide
+theorem corp_s117_form_truth_table_false_count : booleanFalseCount corp_s117_form_truth_table = 1 := by decide
+
+def corp_s117_consents_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consents_at_lodgment] =>
+        corp_s117_consents consents_at_lodgment
+    | _ => false)
+theorem corp_s117_consents_truth_table_row_count : corp_s117_consents_truth_table.length = 2 := by simp [corp_s117_consents_truth_table, booleanAssignments_length]
+theorem corp_s117_consents_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s117_consents_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s117_consents_truth_table_true_count : booleanTrueCount corp_s117_consents_truth_table = 1 := by decide
+theorem corp_s117_consents_truth_table_false_count : booleanFalseCount corp_s117_consents_truth_table = 1 := by decide
+
+def corp_s117_handover_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [registered, applicant_gives, company_keeps] =>
+        corp_s117_handover registered applicant_gives company_keeps
+    | _ => false)
+theorem corp_s117_handover_truth_table_row_count : corp_s117_handover_truth_table.length = 8 := by simp [corp_s117_handover_truth_table, booleanAssignments_length]
+theorem corp_s117_handover_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s117_handover_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s117_handover_truth_table_true_count : booleanTrueCount corp_s117_handover_truth_table = 5 := by decide
+theorem corp_s117_handover_truth_table_false_count : booleanFalseCount corp_s117_handover_truth_table = 3 := by decide
+
+def corp_s117_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offence_based_on_5] =>
+        corp_s117_strict_liability offence_based_on_5
+    | _ => false)
+theorem corp_s117_strict_liability_truth_table_row_count : corp_s117_strict_liability_truth_table.length = 2 := by simp [corp_s117_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_s117_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s117_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s117_strict_liability_truth_table_true_count : booleanTrueCount corp_s117_strict_liability_truth_table = 1 := by decide
+theorem corp_s117_strict_liability_truth_table_false_count : booleanFalseCount corp_s117_strict_liability_truth_table = 1 := by decide
+
+def corp_s118_asic_registration_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application_under_117] =>
+        corp_s118_asic_registration application_under_117
+    | _ => false)
+theorem corp_s118_asic_registration_truth_table_row_count : corp_s118_asic_registration_truth_table.length = 2 := by simp [corp_s118_asic_registration_truth_table, booleanAssignments_length]
+theorem corp_s118_asic_registration_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s118_asic_registration_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s118_asic_registration_truth_table_true_count : booleanTrueCount corp_s118_asic_registration_truth_table = 1 := by decide
+theorem corp_s118_asic_registration_truth_table_false_count : booleanFalseCount corp_s118_asic_registration_truth_table = 1 := by decide
+
+def corp_s118_certificate_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [name, acn, type, registered_status, state_territory, date] =>
+        corp_s118_certificate name acn type registered_status state_territory date
+    | _ => false)
+theorem corp_s118_certificate_truth_table_row_count : corp_s118_certificate_truth_table.length = 64 := by simp [corp_s118_certificate_truth_table, booleanAssignments_length]
+theorem corp_s118_certificate_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_s118_certificate_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_s118_certificate_truth_table_true_count : booleanTrueCount corp_s118_certificate_truth_table = 1 := by decide
+theorem corp_s118_certificate_truth_table_false_count : booleanFalseCount corp_s118_certificate_truth_table = 63 := by decide
+
+def corp_s118_record_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [registration] =>
+        corp_s118_record registration
+    | _ => false)
+theorem corp_s118_record_truth_table_row_count : corp_s118_record_truth_table.length = 2 := by simp [corp_s118_record_truth_table, booleanAssignments_length]
+theorem corp_s118_record_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s118_record_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s118_record_truth_table_true_count : booleanTrueCount corp_s118_record_truth_table = 1 := by decide
+theorem corp_s118_record_truth_table_false_count : booleanFalseCount corp_s118_record_truth_table = 1 := by decide
+
+def corp_s121_office_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified_office, registered] =>
+        corp_s121_office specified_office registered
+    | _ => false)
+theorem corp_s121_office_truth_table_row_count : corp_s121_office_truth_table.length = 4 := by simp [corp_s121_office_truth_table, booleanAssignments_length]
+theorem corp_s121_office_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s121_office_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s121_office_truth_table_true_count : booleanTrueCount corp_s121_office_truth_table = 1 := by decide
+theorem corp_s121_office_truth_table_false_count : booleanFalseCount corp_s121_office_truth_table = 3 := by decide
+
+def corp_s122_expenses_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pre_registration, promotion_or_setup] =>
+        corp_s122_expenses pre_registration promotion_or_setup
+    | _ => false)
+theorem corp_s122_expenses_truth_table_row_count : corp_s122_expenses_truth_table.length = 4 := by simp [corp_s122_expenses_truth_table, booleanAssignments_length]
+theorem corp_s122_expenses_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s122_expenses_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s122_expenses_truth_table_true_count : booleanTrueCount corp_s122_expenses_truth_table = 1 := by decide
+theorem corp_s122_expenses_truth_table_false_count : booleanFalseCount corp_s122_expenses_truth_table = 3 := by decide
+
+def corp_s123_seal_name_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acn_in_name, name_stated, acn_expression_and_number, matching_abn_expression_and_number] =>
+        corp_s123_seal_name acn_in_name name_stated acn_expression_and_number matching_abn_expression_and_number
+    | _ => false)
+theorem corp_s123_seal_name_truth_table_row_count : corp_s123_seal_name_truth_table.length = 16 := by simp [corp_s123_seal_name_truth_table, booleanAssignments_length]
+theorem corp_s123_seal_name_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_s123_seal_name_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_s123_seal_name_truth_table_true_count : booleanTrueCount corp_s123_seal_name_truth_table = 7 := by decide
+theorem corp_s123_seal_name_truth_table_false_count : booleanFalseCount corp_s123_seal_name_truth_table = 9 := by decide
+
+def corp_s123_duplicate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [copy_common_seal, permitted_words] =>
+        corp_s123_duplicate copy_common_seal permitted_words
+    | _ => false)
+theorem corp_s123_duplicate_truth_table_row_count : corp_s123_duplicate_truth_table.length = 4 := by simp [corp_s123_duplicate_truth_table, booleanAssignments_length]
+theorem corp_s123_duplicate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_s123_duplicate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_s123_duplicate_truth_table_true_count : booleanTrueCount corp_s123_duplicate_truth_table = 1 := by decide
+theorem corp_s123_duplicate_truth_table_false_count : booleanFalseCount corp_s123_duplicate_truth_table = 3 := by decide
+
+def corp_s123_prohibited_use_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [uses_or_authorises, purports_common_or_duplicate, noncompliant] =>
+        corp_s123_prohibited_use uses_or_authorises purports_common_or_duplicate noncompliant
+    | _ => false)
+theorem corp_s123_prohibited_use_truth_table_row_count : corp_s123_prohibited_use_truth_table.length = 8 := by simp [corp_s123_prohibited_use_truth_table, booleanAssignments_length]
+theorem corp_s123_prohibited_use_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_s123_prohibited_use_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_s123_prohibited_use_truth_table_true_count : booleanTrueCount corp_s123_prohibited_use_truth_table = 1 := by decide
+theorem corp_s123_prohibited_use_truth_table_false_count : booleanFalseCount corp_s123_prohibited_use_truth_table = 7 := by decide
+
+def corp_s123_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offence_based_on_3] =>
+        corp_s123_strict_liability offence_based_on_3
+    | _ => false)
+theorem corp_s123_strict_liability_truth_table_row_count : corp_s123_strict_liability_truth_table.length = 2 := by simp [corp_s123_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_s123_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_s123_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_s123_strict_liability_truth_table_true_count : booleanTrueCount corp_s123_strict_liability_truth_table = 1 := by decide
+theorem corp_s123_strict_liability_truth_table_false_count : booleanFalseCount corp_s123_strict_liability_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

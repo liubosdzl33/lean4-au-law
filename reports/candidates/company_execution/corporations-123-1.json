@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:38:47.959091+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "123",
+  "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+  "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal",
+  "extractor_version": 5,
+  "provision_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+  "focus": "1",
+  "focus_span": {
+    "start": 33,
+    "end": 691,
+    "sha256": "a0589bb8f83de2bb573ce9dabf3e7c1974b8cb5db7fc80dba96e5df1cbbb9320"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the common seal states the required name and number.",
+  "usage": {
+    "elapsed_ms": 3158.8,
+    "prompt_tokens": 447,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 310,
+    "load_duration_ns": 130058105
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3158.8,
+        "prompt_tokens": 447,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 310,
+        "load_duration_ns": 130058105
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "common_seal_states_required_name_and_number",
+    "meaning": "true means the common seal includes the company’s name and either the ACN with 'Australian Company Number' or the ABN with 'Australian Business Number' as specified in L5",
+    "inputs": [
+      "has_common_seal",
+      "name_included",
+      "acn_expression_included",
+      "abn_expression_included",
+      "abn_last_9_digits_match_acn_last_9_digits"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_common_seal",
+          "value": true
+        },
+        {
+          "input": "name_included",
+          "value": true
+        },
+        {
+          "input": "acn_expression_included",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "has_common_seal",
+          "value": true
+        },
+        {
+          "input": "name_included",
+          "value": true
+        },
+        {
+          "input": "abn_expression_included",
+          "value": true
+        },
+        {
+          "input": "abn_last_9_digits_match_acn_last_9_digits",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the conditions under which a company may choose to have a common seal",
+      "does not model the distinction between ACN and ABN in cases where both are present",
+      "does not model the implications of not having a common seal"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "has_common_seal"
+          },
+          {
+            "var": "name_included"
+          },
+          {
+            "var": "acn_expression_included"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "has_common_seal"
+          },
+          {
+            "var": "name_included"
+          },
+          {
+            "var": "abn_expression_included"
+          },
+          {
+            "var": "abn_last_9_digits_match_acn_last_9_digits"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 329,
+    "end": 511,
+    "sha256": "293e2c8656b92e5639a03b05a9d01a4e12f8ff9abf0ec03897203dcb1db13f3c"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

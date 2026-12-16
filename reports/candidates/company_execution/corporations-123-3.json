@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:38:52.731562+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "123",
+  "provision_key": "v3:583ff5724b210446729c58ccbf71b246b9559de50b7cf4cf5226db7a242b239e",
+  "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal",
+  "extractor_version": 5,
+  "provision_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
+  "focus": "3",
+  "focus_span": {
+    "start": 862,
+    "end": 1069,
+    "sha256": "3970ad88c470c6b7a489e6e96153307f09ce84b6c7f4c231881633f40801696f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether use of a purported common seal is prohibited.",
+  "usage": {
+    "elapsed_ms": 1814.65,
+    "prompt_tokens": 301,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 129107950
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1814.65,
+        "prompt_tokens": 301,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 129107950
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "use_of_purported_common_seal_prohibited",
+    "meaning": "true means the seal does not comply with the requirements set out in subsection (1) or (2) of section 123",
+    "inputs": [
+      "seal_complies_with_requirements"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "seal_complies_with_requirements",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific requirements in subsections (1) and (2) are not modeled",
+      "the definition of 'seal that purports to be the common seal' is not modeled",
+      "the consequences of prohibited use are not modeled"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "seal_complies_with_requirements"
+    }
+  },
+  "evidence_span": {
+    "start": 862,
+    "end": 1068,
+    "sha256": "963a1fcb617c1ba86f1e005faee00f5521b2cbd8aaf344820b00459f8c11bbdc"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

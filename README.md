@@ -44,6 +44,8 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Company registration and execution are documented in
+[`docs/CORPORATIONS_EXECUTION.md`](docs/CORPORATIONS_EXECUTION.md).
 The pinned-source formalization gap is measured in
 [`docs/FORMALIZATION_GAP.md`](docs/FORMALIZATION_GAP.md).
 Fair Work community service and public holidays are documented in

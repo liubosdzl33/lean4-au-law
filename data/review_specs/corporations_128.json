@@ -1,0 +1,114 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "128",
+  "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+  "provision_sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "128": {
+      "start": 0,
+      "end": 917,
+      "sha256": "d96c5f1eda8ddf6bec40f2752beda9d3bbb21554c904595fae33a729a6e4db1a"
+    },
+    "128(1)": {
+      "start": 36,
+      "end": 263,
+      "sha256": "83a3d522ede7684881c98c8b53c217d608cef27558f51346f3033a9e814ae982"
+    },
+    "128(2)": {
+      "start": 264,
+      "end": 613,
+      "sha256": "a093f0404e1b29c48d35176689a55e1e81f3c371cf1519517845e666d0b779cb"
+    },
+    "128(3)": {
+      "start": 614,
+      "end": 762,
+      "sha256": "a6681aeb7ba7e04486dac5efe625de406e11f1a5d8c8d2c7c6a633d13e43fcf0"
+    },
+    "128(4)": {
+      "start": 763,
+      "end": 917,
+      "sha256": "700312c1a4c7a60ddca59eb40d87933c86fdc51e96fb899b1e78fcadd9c2e185"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s128_dealings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "dealings_with_company"
+      ],
+      "formula": {
+        "var": "dealings_with_company"
+      },
+      "review_note": "A person may make section 129 assumptions in dealings with a company, subject to subsection 4.",
+      "passage_ids": [
+        "128(1)"
+      ]
+    },
+    {
+      "id": "corp_s128_property",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dealings_other_person",
+        "title_acquired_or_purported_from_company"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealings_other_person"
+          },
+          {
+            "var": "title_acquired_or_purported_from_company"
+          }
+        ]
+      },
+      "review_note": "The route extends to dealings with a person directly or indirectly acquiring or purporting to acquire company property.",
+      "passage_ids": [
+        "128(2)"
+      ]
+    },
+    {
+      "id": "corp_s128_fraud",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "officer_or_agent_fraud_or_forgery"
+      ],
+      "formula": {
+        "var": "officer_or_agent_fraud_or_forgery"
+      },
+      "review_note": "Fraud or forgery by an officer or agent does not itself prevent an assumption.",
+      "passage_ids": [
+        "128(3)"
+      ]
+    },
+    {
+      "id": "corp_s128_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "knew",
+        "suspected"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "knew"
+          },
+          {
+            "var": "suspected"
+          }
+        ]
+      },
+      "review_note": "Knowledge or suspicion of the incorrect assumption at the time of dealings bars that assumption.",
+      "passage_ids": [
+        "128(4)"
+      ]
+    }
+  ]
+}

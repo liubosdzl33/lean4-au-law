@@ -1,0 +1,136 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "124",
+  "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+  "provision_sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "124": {
+      "start": 0,
+      "end": 1773,
+      "sha256": "7df24cb51c310abda2cb9d2d38f6ac4dd51ed6b2e501c5399acef7f09e24055d"
+    },
+    "124(1)": {
+      "start": 43,
+      "end": 1285,
+      "sha256": "82715b09d8cac901875615fb1c1f7149053f0b374495392a821d38bb577b23de"
+    },
+    "124(2)": {
+      "start": 1286,
+      "end": 1435,
+      "sha256": "eb0dad31cd7592d1f98f0016e3e5b19cb3baac28927b03121a8d2bcf73553a2b"
+    },
+    "124(3)": {
+      "start": 1436,
+      "end": 1668,
+      "sha256": "8a9f1178a81aa777d5a1cd9d0a2b119cc73c969b21c7b0e7457d974b00f6353f"
+    },
+    "124(4)": {
+      "start": 1669,
+      "end": 1773,
+      "sha256": "6f7416a0f3fa8b9b42d015596bb190ffac89626f68177bded21997a3b03c9610"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s124_share_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "company",
+        "limited_by_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "not": {
+              "var": "limited_by_guarantee"
+            }
+          }
+        ]
+      },
+      "review_note": "A company limited by guarantee lacks the general power to issue shares.",
+      "passage_ids": [
+        "124(1)"
+      ]
+    },
+    {
+      "id": "corp_s124_state_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "state_prohibits",
+        "state_denies_right"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "state_prohibits"
+          },
+          {
+            "var": "state_denies_right"
+          }
+        ]
+      },
+      "review_note": "Section 124 does not authorise State-prohibited acts or confer State-denied rights.",
+      "passage_ids": [
+        "124(3)"
+      ]
+    },
+    {
+      "id": "corp_s124_interests",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "capacity",
+        "otherwise_within_capacity",
+        "interests_not_served"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "capacity"
+          },
+          {
+            "var": "otherwise_within_capacity"
+          },
+          {
+            "var": "interests_not_served"
+          }
+        ]
+      },
+      "review_note": "Lack of benefit to the company does not itself affect otherwise existing capacity.",
+      "passage_ids": [
+        "124(2)"
+      ]
+    },
+    {
+      "id": "corp_s124_mci",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "mutual_entity",
+        "limited_by_guarantee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mutual_entity"
+          },
+          {
+            "var": "limited_by_guarantee"
+          }
+        ]
+      },
+      "review_note": "Subsection 1 does not prevent a mutual entity limited by guarantee issuing MCIs.",
+      "passage_ids": [
+        "124(4)"
+      ]
+    }
+  ]
+}

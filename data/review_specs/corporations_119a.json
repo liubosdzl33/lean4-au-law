@@ -1,0 +1,126 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "119A",
+  "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+  "provision_sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "119A": {
+      "start": 0,
+      "end": 2198,
+      "sha256": "735d1c64d890c1331ae59954261b6de033f2c3138b6717641988570aded8e39a"
+    },
+    "119A(1)": {
+      "start": 111,
+      "end": 191,
+      "sha256": "fc6eccf6a65889a7aadfe37ea2d243b5e7341f1f0943cb68981d23beb8777ffb"
+    },
+    "119A(2)": {
+      "start": 192,
+      "end": 1562,
+      "sha256": "3feb01987b1ea8bafe2b469dd1e3f5a1ea74955bce4baa1ab6702e152cab88e8"
+    },
+    "119A(3)": {
+      "start": 1563,
+      "end": 2045,
+      "sha256": "666470cc7e68cdf2f4ba4156ab158d74646ae56a6489ee9bedaf82a564096e3d"
+    },
+    "119A(4)": {
+      "start": 2046,
+      "end": 2198,
+      "sha256": "39548ec59207315fd500fc3ceedebf7a5202b2143a426447681923d230ec7c50"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s119a_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "company"
+      ],
+      "formula": {
+        "var": "company"
+      },
+      "review_note": "A company is incorporated in this jurisdiction.",
+      "passage_ids": [
+        "119A(1)"
+      ]
+    },
+    {
+      "id": "corp_s119a_registered_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "application_state",
+        "state_law_registration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_state"
+          },
+          {
+            "var": "state_law_registration"
+          }
+        ]
+      },
+      "review_note": "Registration is attributed to the specified application State or Territory or the State-law registration route, subject to subsection 3.",
+      "passage_ids": [
+        "119A(2)"
+      ]
+    },
+    {
+      "id": "corp_s119a_change_state",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "nominated_in_jurisdiction",
+        "minister_approves",
+        "state_ceases_referring",
+        "procedural_requirements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominated_in_jurisdiction"
+          },
+          {
+            "or": [
+              {
+                "var": "minister_approves"
+              },
+              {
+                "var": "state_ceases_referring"
+              }
+            ]
+          },
+          {
+            "var": "procedural_requirements"
+          }
+        ]
+      },
+      "review_note": "The nominated State or Territory changes upon ministerial approval or cessation as a referring State, and procedural compliance.",
+      "passage_ids": [
+        "119A(3)"
+      ]
+    },
+    {
+      "id": "corp_s119a_continued",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "state_ceases_referring"
+      ],
+      "formula": {
+        "var": "state_ceases_referring"
+      },
+      "review_note": "Registration continues despite the State ceasing to be a referring State.",
+      "passage_ids": [
+        "119A(4)"
+      ]
+    }
+  ]
+}

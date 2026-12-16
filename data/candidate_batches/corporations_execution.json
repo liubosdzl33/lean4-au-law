@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "name": "corporations-119",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3c7f9d22772602042b625c6be4b2c20d21d6abb692fddd0d7957c0847a667345",
+      "focus": "",
+      "task": "When does the company come into existence?"
+    },
+    {
+      "name": "corporations-119a-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:17911f1b4af4d8feff60fb3dee9f8458f02ddcfc6b44b76b9d009ecf507142b2",
+      "focus": "3",
+      "task": "When does the registered State change?"
+    },
+    {
+      "name": "corporations-120-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:53cc02a969b3a28e2f78d42946674fdd703f786028e07bb10cde51868e8a9448",
+      "focus": "1",
+      "task": "When does a proposed director take office?"
+    },
+    {
+      "name": "corporations-124-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2c8cefcfe572bf030308e4f72596d58806f2f4a783f18992d3e9adfb161dbe53",
+      "focus": "1",
+      "task": "When can a company issue shares?"
+    },
+    {
+      "name": "corporations-125-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:518577b66dd289495c98027b0505fec8a304cb4564a7bd9d796e37ef245b7b91",
+      "focus": "1",
+      "task": "Does a constitutional restriction alone invalidate an exercise of power?"
+    },
+    {
+      "name": "corporations-126-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+      "focus": "1",
+      "task": "When may an agent execute a document?"
+    },
+    {
+      "name": "corporations-127-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "focus": "1",
+      "task": "When may a company sign without a seal?"
+    },
+    {
+      "name": "corporations-127-2a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+      "focus": "2A",
+      "task": "When is fixing of a seal witnessed?"
+    },
+    {
+      "name": "corporations-128-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0113a23c7754b196a6238500f08e4ab7b77da9276d3986cabce8ed9065306db3",
+      "focus": "4",
+      "task": "When is an assumption barred?"
+    },
+    {
+      "name": "corporations-129-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+      "focus": "5",
+      "task": "When may a document be assumed duly executed without seal?"
+    },
+    {
+      "name": "corporations-130",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:66af452b97dbb52f5351e0f2c947bff4a021d803211a6dbd87ea66ea0682c67b",
+      "focus": "",
+      "task": "Does public ASIC availability alone impute knowledge?"
+    },
+    {
+      "name": "corporations-131-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6cba2e4267a16b43c0fe889e5ac4311953ee6381ffeb0e6d552e65009af261a5",
+      "focus": "1",
+      "task": "When does a pre-registration contract bind the company?"
+    },
+    {
+      "name": "corporations-132-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:6ca841f5021726cda558cc40ea8041ebd10f2882f9ebb03408c00bae638ae9a2",
+      "focus": "2",
+      "task": "Does the promoter have a right of indemnity?"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:39:15.497097+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "117",
+  "provision_key": "v3:2e626b52e66c7f248af4c605b3011bc6c7a2b39627123dc6fc2fdb1136e9fe35",
+  "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 117 Applying for registration",
+  "extractor_version": 5,
+  "provision_sha256": "2a9bcd2397b525d91cb0ef33c045362e2ed63848e51988e42a9e349a0c1ebc0a",
+  "focus": "2",
+  "focus_span": {
+    "start": 319,
+    "end": 3517,
+    "sha256": "0b8f87fdcc8eaf37b2e58d50e4065fe62d279724b2cf1d2b63a2bd61e7aae308"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the application must state the company type and registered office.",
+  "usage": {
+    "elapsed_ms": 2032.13,
+    "prompt_tokens": 1074,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 148020832
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2391.73,
+        "prompt_tokens": 1055,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 212,
+        "load_duration_ns": 131142493
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2032.13,
+        "prompt_tokens": 1074,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 148020832
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_state_company_type_and_registered_office",
+    "meaning": "true means the application must include the type of company and the address of the proposed registered office",
+    "inputs": [
+      "must_state_company_type",
+      "must_state_registered_office_address"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "must_state_company_type",
+          "value": true
+        },
+        {
+          "input": "must_state_registered_office_address",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exceptions for public companies under subsection (h)",
+      "does not model the conditional requirements under subsection (k), (l), (m), (ma), (mb), (n)",
+      "does not model the notes provided for clarification of specific requirements"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "must_state_company_type"
+      },
+      {
+        "var": "must_state_registered_office_address"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 319,
+    "end": 364,
+    "sha256": "70e12c66096a9447cb2ba1c011108c764450d0368c2674bdf9df4d72bca8d7b6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

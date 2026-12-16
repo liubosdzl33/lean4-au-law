@@ -1,0 +1,74 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "125",
+  "provision_key": "v3:518577b66dd289495c98027b0505fec8a304cb4564a7bd9d796e37ef245b7b91",
+  "provision_sha256": "a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "125": {
+      "start": 0,
+      "end": 552,
+      "sha256": "a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3"
+    },
+    "125(1)": {
+      "start": 54,
+      "end": 354,
+      "sha256": "a5205bec1647970fa68c7d7e83af25451afaadf96529cc714be4a10d7782598e"
+    },
+    "125(2)": {
+      "start": 355,
+      "end": 552,
+      "sha256": "224bd097daa0d1c57ba6ae5d68106cfea062d1f055aea7b08a45ef5436719541"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s125_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "constitution_restriction",
+        "contrary_to_restriction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitution_restriction"
+          },
+          {
+            "var": "contrary_to_restriction"
+          }
+        ]
+      },
+      "review_note": "Contravention of an express constitutional restriction alone does not invalidate the exercise of power.",
+      "passage_ids": [
+        "125(1)"
+      ]
+    },
+    {
+      "id": "corp_s125_objects",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "constitution_objects",
+        "beyond_or_contrary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitution_objects"
+          },
+          {
+            "var": "beyond_or_contrary"
+          }
+        ]
+      },
+      "review_note": "An act is not invalid merely because it is beyond or contrary to constitutional objects.",
+      "passage_ids": [
+        "125(2)"
+      ]
+    }
+  ]
+}

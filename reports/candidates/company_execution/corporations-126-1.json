@@ -1,0 +1,100 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:32.676647+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "126",
+  "provision_key": "v3:20efbc2c51a067bf653882304f66ead852357192a3e2dc3ceac66145b6b06f7b",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 126 Agent exercising a company’s power to make contracts and execute documents (including deeds)",
+  "extractor_version": 5,
+  "provision_sha256": "7fd4c25fa390de3e07aa3a4e41b2fa8a897d9f5f57022cd9b39ac1855058ee0c",
+  "focus": "1",
+  "focus_span": {
+    "start": 97,
+    "end": 577,
+    "sha256": "0f92e9892acb170fcdb1c79db8b5e07bc3b68511176c0c62fb3affc327ad00db"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an agent execute a document?",
+  "usage": {
+    "elapsed_ms": 1984.99,
+    "prompt_tokens": 379,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 130137094
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1984.99,
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 130137094
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "agent_execute_document",
+    "meaning": "true means the agent has the company's express or implied authority and is acting on behalf of the company",
+    "inputs": [
+      "authority_express",
+      "authority_implied",
+      "acting_on_behalf"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "authority_express",
+          "value": true
+        },
+        {
+          "input": "authority_implied",
+          "value": true
+        },
+        {
+          "input": "acting_on_behalf",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature or scope of the power being exercised",
+      "does not model the legal consequences of execution",
+      "does not model the requirements for express or implied authority",
+      "does not model the context of dealings with the company"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "authority_express"
+      },
+      {
+        "var": "authority_implied"
+      },
+      {
+        "var": "acting_on_behalf"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 97,
+    "end": 326,
+    "sha256": "822aa6f6ca1487f3fe00407cbf4d359a956cf62286d2f315512690f25bfc85e3"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,211 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "127",
+  "provision_key": "v3:9048e09cc3b27dce7f64c172a8db44baa45492e09264342e5c1a2349cdd30758",
+  "provision_sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "127": {
+      "start": 0,
+      "end": 3401,
+      "sha256": "021571ffd32aa11b35db6aa583a75121eb34a11905cd3b6783885f2bafa39a44"
+    },
+    "127(1)": {
+      "start": 110,
+      "end": 1004,
+      "sha256": "c16efe70b2621f641ef536402edee3e3c1954712e26a3bbac9c76aa63fd08907"
+    },
+    "127(2)": {
+      "start": 1005,
+      "end": 1771,
+      "sha256": "79df9bc33975b1821174f4cc0838e295c52f1f8f9dc137ba6e53f300a8f820c8"
+    },
+    "127(2A)": {
+      "start": 1772,
+      "end": 2318,
+      "sha256": "ca4662cc2b5446e69cacdebe52c00c3e2c9d5714d749e4ccf7ebee7778a3f229"
+    },
+    "127(3)": {
+      "start": 2319,
+      "end": 2562,
+      "sha256": "ceaca9e0f1247f72143bfad5c20275d9154dbcca9e70544e971f47bcee163eaf"
+    },
+    "127(3A)": {
+      "start": 2563,
+      "end": 3013,
+      "sha256": "b36c42b4f1eda9409799ee77fb9b843179d1afc5782ad37b868fe6b85b191359"
+    },
+    "127(3B)": {
+      "start": 3014,
+      "end": 3175,
+      "sha256": "42e06ba039af1fd3002ff13f54a13d1ff56dab3d157cdc9bf2094d2edd597dc3"
+    },
+    "127(4)": {
+      "start": 3176,
+      "end": 3401,
+      "sha256": "eee7c3b31212c9a49c48c9a7c7eb6f18889e4be0bd6fda4ff647ac7f9a553b1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s127_signers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "two_directors",
+        "director_and_secretary",
+        "proprietary_sole_director",
+        "sole_secretary",
+        "no_secretary"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "two_directors"
+          },
+          {
+            "var": "director_and_secretary"
+          },
+          {
+            "and": [
+              {
+                "var": "proprietary_sole_director"
+              },
+              {
+                "or": [
+                  {
+                    "var": "sole_secretary"
+                  },
+                  {
+                    "var": "no_secretary"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Two directors, a director and secretary, or the qualifying sole director may sign without seal. Two directors means distinct directors.",
+      "passage_ids": [
+        "127(1)"
+      ]
+    },
+    {
+      "id": "corp_s127_seal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "common_seal",
+        "fixed_to_document",
+        "qualifying_witnesses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "common_seal"
+          },
+          {
+            "var": "fixed_to_document"
+          },
+          {
+            "var": "qualifying_witnesses"
+          }
+        ]
+      },
+      "review_note": "A common seal must be fixed to the document and witnessed by the required officer combination.",
+      "passage_ids": [
+        "127(2)"
+      ]
+    },
+    {
+      "id": "corp_s127_witness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "observed",
+        "signed",
+        "method_indicates_observation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "observed"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "method_indicates_observation"
+          }
+        ]
+      },
+      "review_note": "A witness observes physically or electronically, signs, and a method indicates the observation.",
+      "passage_ids": [
+        "127(2A)"
+      ]
+    },
+    {
+      "id": "corp_s127_deed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "expressed_as_deed",
+        "valid_unsealed",
+        "valid_sealed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "expressed_as_deed"
+          },
+          {
+            "or": [
+              {
+                "var": "valid_unsealed"
+              },
+              {
+                "var": "valid_sealed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A deed must be expressed as a deed and executed under subsection 1 or 2.",
+      "passage_ids": [
+        "127(3)"
+      ]
+    },
+    {
+      "id": "corp_s127_unwitnessed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "valid_unsealed_deed"
+      ],
+      "formula": {
+        "var": "valid_unsealed_deed"
+      },
+      "review_note": "An unsealed deed under subsection 1 need not be witnessed and may be physical or electronic.",
+      "passage_ids": [
+        "127(3A)"
+      ]
+    },
+    {
+      "id": "corp_s127_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "valid_deed_under_1_or_2"
+      ],
+      "formula": {
+        "var": "valid_deed_under_1_or_2"
+      },
+      "review_note": "Delivery is not necessary for a deed executed under subsection 1 or 2.",
+      "passage_ids": [
+        "127(3B)"
+      ]
+    }
+  ]
+}

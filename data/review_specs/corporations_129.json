@@ -1,0 +1,199 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "129",
+  "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+  "provision_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "129": {
+      "start": 0,
+      "end": 3312,
+      "sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d"
+    },
+    "129(1)": {
+      "start": 100,
+      "end": 299,
+      "sha256": "d09e54d74d099115a5a50aa53e87c94562f9309ec81591d45d64b61e141f1fdd"
+    },
+    "129(2)": {
+      "start": 300,
+      "end": 694,
+      "sha256": "b618b7fd88353b65b05dd8b835f7de685812cac644b6864e23ad7d6ecdbbe27c"
+    },
+    "129(3)": {
+      "start": 695,
+      "end": 1019,
+      "sha256": "acfd86d0e981db57c0634e3ff6b3b3fe69fcec2fc3f1dd6a7bb407e15a8295c4"
+    },
+    "129(4)": {
+      "start": 1020,
+      "end": 1169,
+      "sha256": "13ba33f2168e4304ef378ee268478d33ca55d348a6771ad09d0d75a11b6aa15d"
+    },
+    "129(5)": {
+      "start": 1170,
+      "end": 1939,
+      "sha256": "0b9af6acd0fe7b4d235c63e9e38a1030d0e705cc8a1018daee8d40c8386b6411"
+    },
+    "129(6)": {
+      "start": 1940,
+      "end": 2939,
+      "sha256": "8bdf444cb2e79657ff234f7452eba5f83f6bc2b9b3fe678397e69fde2af08889"
+    },
+    "129(7)": {
+      "start": 2940,
+      "end": 3167,
+      "sha256": "1e573ea1e9eae245217130cb6f418f327bb7f1fc76d51182dfca15425237a05f"
+    },
+    "129(8)": {
+      "start": 3168,
+      "end": 3312,
+      "sha256": "7f89d065cc0edc6f6ab2b5240d2164c917fc9c6301ee284928c8ba4e4f9858da"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s129_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligible_under_128"
+      ],
+      "formula": {
+        "var": "eligible_under_128"
+      },
+      "review_note": "An eligible person may assume compliance with the constitution and applicable replaceable rules.",
+      "passage_ids": [
+        "129(1)"
+      ]
+    },
+    {
+      "id": "corp_s129_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appears_director_or_secretary",
+        "company_information",
+        "public_asic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appears_director_or_secretary"
+          },
+          {
+            "var": "company_information"
+          },
+          {
+            "var": "public_asic"
+          }
+        ]
+      },
+      "review_note": "An apparent director or secretary from public ASIC information provided by the company may be assumed duly appointed and customarily authorised.",
+      "passage_ids": [
+        "129(2)"
+      ]
+    },
+    {
+      "id": "corp_s129_agent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "held_out_by_company",
+        "officer_or_agent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "held_out_by_company"
+          },
+          {
+            "var": "officer_or_agent"
+          }
+        ]
+      },
+      "review_note": "An officer or agent held out by the company may be assumed duly appointed and customarily authorised.",
+      "passage_ids": [
+        "129(3)"
+      ]
+    },
+    {
+      "id": "corp_s129_duties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "officer_or_agent"
+      ],
+      "formula": {
+        "var": "officer_or_agent"
+      },
+      "review_note": "The eligible person may assume officers and agents properly perform their duties.",
+      "passage_ids": [
+        "129(4)"
+      ]
+    },
+    {
+      "id": "corp_s129_unsealed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "appears_signed_under_127_1"
+      ],
+      "formula": {
+        "var": "appears_signed_under_127_1"
+      },
+      "review_note": "An apparent section 127(1) signature permits the due-execution assumption, including the listed adjacent role statements.",
+      "passage_ids": [
+        "129(5)"
+      ]
+    },
+    {
+      "id": "corp_s129_sealed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "appears_seal_under_127_2",
+        "appears_witnessed_under_127"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appears_seal_under_127_2"
+          },
+          {
+            "var": "appears_witnessed_under_127"
+          }
+        ]
+      },
+      "review_note": "Apparent fixing and witnessing under section 127(2) and (2A) permits the due-execution assumption.",
+      "passage_ids": [
+        "129(6)"
+      ]
+    },
+    {
+      "id": "corp_s129_warrant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "officer_or_agent",
+        "authority_to_issue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officer_or_agent"
+          },
+          {
+            "var": "authority_to_issue"
+          }
+        ]
+      },
+      "review_note": "An officer or agent authorised to issue a document or certified copy may be assumed authorised to warrant genuineness or a true copy.",
+      "passage_ids": [
+        "129(7)"
+      ]
+    }
+  ]
+}

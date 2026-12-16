@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:27.711851+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "125",
+  "provision_key": "v3:518577b66dd289495c98027b0505fec8a304cb4564a7bd9d796e37ef245b7b91",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.1 — Company powers and how they are exercised / section 125 Constitution may limit powers and set out objects",
+  "extractor_version": 5,
+  "provision_sha256": "a80d9856ab1d371d930da33d458b6e58f1057243c388033ae6881063849c74e3",
+  "focus": "1",
+  "focus_span": {
+    "start": 54,
+    "end": 355,
+    "sha256": "9039e3e61965e0a6af6175295262ee52a9f35e6d973c0326b70e3579606fa704"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does a constitutional restriction alone invalidate an exercise of power?",
+  "usage": {
+    "elapsed_ms": 1711.27,
+    "prompt_tokens": 317,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 133902987
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1711.27,
+        "prompt_tokens": 317,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 133902987
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "constitutional_restriction_invalidates_power",
+    "meaning": "true means the exercise of power is invalid due to a constitutional restriction",
+    "inputs": [
+      "constitutional_restriction",
+      "power_exercise"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "constitutional_restriction",
+          "value": true
+        },
+        {
+          "input": "power_exercise",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the restriction (express vs implied)",
+      "does not model the specific power being exercised",
+      "does not model the legal consequences beyond invalidity"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "constitutional_restriction"
+      },
+      {
+        "var": "power_exercise"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 54,
+    "end": 354,
+    "sha256": "a5205bec1647970fa68c7d7e83af25451afaadf96529cc714be4a10d7782598e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

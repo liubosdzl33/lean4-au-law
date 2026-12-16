@@ -1,0 +1,33 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "119",
+  "provision_key": "v3:3c7f9d22772602042b625c6be4b2c20d21d6abb692fddd0d7957c0847a667345",
+  "provision_sha256": "2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "119": {
+      "start": 0,
+      "end": 313,
+      "sha256": "2e78c2780d31fefed9308cc2bbea85b66365fb5e22a38236ebbe7b006ea5bdda"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s119_existence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "registered"
+      ],
+      "formula": {
+        "var": "registered"
+      },
+      "review_note": "A company comes into existence at the beginning of its registration day; its name is the certificate name.",
+      "passage_ids": [
+        "119"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "120",
+  "provision_key": "v3:53cc02a969b3a28e2f78d42946674fdd703f786028e07bb10cde51868e8a9448",
+  "provision_sha256": "d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 577,
+      "sha256": "d01f5ecb47ca635ab569aa20fb718ce0bb42ccd540aff29edbbca433a4b8da29"
+    },
+    "120(1)": {
+      "start": 58,
+      "end": 346,
+      "sha256": "34c2ff24a972453a545f358cbbe3cc828f56fdc944dc6fd551e41eb7e1f08d84"
+    },
+    "120(2)": {
+      "start": 347,
+      "end": 577,
+      "sha256": "c76f55cdad1142ebba1affa22c644136ef8a1fb7f813a049cd65fc3e79b55c1c"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_s120_roles",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specified_as_proposed",
+        "consent",
+        "registration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_as_proposed"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "registration"
+          }
+        ]
+      },
+      "review_note": "A consenting person specified as a proposed member, director or secretary takes that role on registration.",
+      "passage_ids": [
+        "120(1)"
+      ]
+    },
+    {
+      "id": "corp_s120_shares",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specified_shares",
+        "registration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_shares"
+          },
+          {
+            "var": "registration"
+          }
+        ]
+      },
+      "review_note": "Specified shares are taken to be issued on registration.",
+      "passage_ids": [
+        "120(2)"
+      ]
+    }
+  ]
+}

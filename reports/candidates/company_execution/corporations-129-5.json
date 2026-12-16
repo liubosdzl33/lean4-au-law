@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:36:59.022578+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "129",
+  "provision_key": "v3:c762a0f91ac6326bab03b0d66635cc7d29d65a52f4f2df2c110c8593bb4df998",
+  "locator": "Chapter 2B — Basic features of a company / Part 2B.2 — Assumptions people dealing with companies are entitled to make / section 129 Assumptions that can be made under section 128",
+  "extractor_version": 5,
+  "provision_sha256": "5f1a9418899cbe317ee0eb362f249e73e18af0d5558891d548a54ee0b056ce0d",
+  "focus": "5",
+  "focus_span": {
+    "start": 1170,
+    "end": 1940,
+    "sha256": "32e3488456485db58ec8144e1811e4632c1dd37fdb651000961b24b49f4b3867"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a document be assumed duly executed without seal?",
+  "usage": {
+    "elapsed_ms": 3149.08,
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 312,
+    "load_duration_ns": 131008484
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3149.08,
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 312,
+        "load_duration_ns": 131008484
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "document_assumed_duly_executed_without_seal",
+    "meaning": "true means the document is assumed to be duly executed by the company without the need for a seal",
+    "inputs": [
+      "signature_appears_valid",
+      "signatory_is_director",
+      "signatory_is_secretary",
+      "signatory_is_sole_director_and_no_secretary",
+      "signatory_is_sole_director_and_sole_secretary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "signature_appears_valid",
+          "value": true
+        },
+        {
+          "input": "signatory_is_director",
+          "value": true
+        },
+        {
+          "input": "signatory_is_secretary",
+          "value": true
+        },
+        {
+          "input": "signatory_is_sole_director_and_no_secretary",
+          "value": true
+        },
+        {
+          "input": "signatory_is_sole_director_and_sole_secretary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the requirement for the document to be in writing",
+      "does not model the requirement for the document to be signed by a person who is authorized to sign",
+      "does not model the requirement for the document to be signed in accordance with subsection 127(1)",
+      "does not model the exclusion of cases where the signatory is not a director, secretary, or sole director and secretary"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "signature_appears_valid"
+      },
+      {
+        "var": "signatory_is_director"
+      },
+      {
+        "var": "signatory_is_secretary"
+      },
+      {
+        "var": "signatory_is_sole_director_and_no_secretary"
+      },
+      {
+        "var": "signatory_is_sole_director_and_sole_secretary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1170,
+    "end": 1477,
+    "sha256": "1b4345cb8370932c1a0256d88147f69f368d0de7b407630ceee9816926abda32"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

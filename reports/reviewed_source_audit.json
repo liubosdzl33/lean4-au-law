@@ -1,12 +1,12 @@
 {
-  "created_at_utc": "2026-12-16T08:31:23.480366+00:00",
-  "ledger_sha256": "98166ba1e526377ea5cfd1ebbea58cb06b988fae496d0aba6361d19ca99f7053",
+  "created_at_utc": "2026-12-16T08:38:44.411404+00:00",
+  "ledger_sha256": "18c0e42247fc3b48ca5bce9ce61bd87ef61204373abff05dce9a62ede3601ed9",
   "manifest_sha256": "4161be49fe79f89d829b6931ce1c6d29aaafec426817383a3d156dfc08f025bc",
   "checked_in_lean_sha256": "a24eebbe3d20fb45b91884d070b76f88fdbe86889ed9eeac11b914706f9cad4d",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "6237738e8aa6d19697eb63ce47376c5893ccbba65e66a574d85fadef633c71d4",
-    "Reviewed/SourceCorporationsAct2001.lean": "f8b641545e0da2af817b80b3b1049e9067b32fe7258c75dbb90d66cb699497b4",
+    "Reviewed/SourceCorporationsAct2001.lean": "234dbb29fe98431736dbaa1a0a3eab875e27868024884ac5d460b7aba93b4c58",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
     "Reviewed/SourceEvidenceAct1995.lean": "40b43194c2867375e506091e33dcb7120da3085dcae0caf2bcab158fa8d4019a",
@@ -21,8 +21,8 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "6326eb80a22dcd6646cf9582f893d22fe59a966eeb8657f12bcfd1d734ebe5f9",
     "ReviewedRules.lean": "a24eebbe3d20fb45b91884d070b76f88fdbe86889ed9eeac11b914706f9cad4d"
   },
-  "rule_count": 1557,
-  "title_section_pairs": 399,
+  "rule_count": 1623,
+  "title_section_pairs": 416,
   "sources": [
     {
       "key": "competition-consumer-act-2010",
@@ -97,6 +97,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 30.843,
+  "elapsed_seconds": 31.128,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

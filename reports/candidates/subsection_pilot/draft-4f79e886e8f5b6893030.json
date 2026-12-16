@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:17:06.009520+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "25-25",
+  "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses",
+  "extractor_version": 5,
+  "provision_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+  "focus": "2",
+  "focus_span": {
+    "start": 550,
+    "end": 4629,
+    "sha256": "b31ffead6bd01a28e2523beed1f91b78a9c714ebbcf43021011a3f5cb6dd3ff3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4f79e886e8f5b6893030. Existing passage links cover character ranges 0–543, 544–944, 3098–3441, 3442–4079 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage.",
+  "usage": {
+    "elapsed_ms": 2389.96,
+    "prompt_sha256": "ec6ffc683f81e1935e8645aca3cde51489a1e1099f80a09fad50e4f5749b1b19",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1611,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 137843134
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2389.96,
+        "prompt_sha256": "ec6ffc683f81e1935e8645aca3cde51489a1e1099f80a09fad50e4f5749b1b19",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1611,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 137843134
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_4f79e886e8f5b6893030",
+    "meaning": "true means the borrowed money was used solely for the purpose of producing assessable income during the income year",
+    "inputs": [
+      "money_used_solely_for_assessable_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "money_used_solely_for_assessable_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the purpose must be for producing assessable income",
+      "the use must be during the income year",
+      "the condition does not cover partial use or non-use",
+      "the rule does not account for the calculation of the maximum deduction"
+    ]
+  },
+  "formula": {
+    "var": "money_used_solely_for_assessable_income"
+  },
+  "evidence_span": {
+    "start": 550,
+    "end": 751,
+    "sha256": "cc9d4a5aeb12e595b59994d3d6d523f907e90c478b15e4293e401febb91c9045"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

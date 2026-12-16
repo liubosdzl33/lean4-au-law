@@ -1,0 +1,123 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-4f79e886e8f5b6893030.json",
+      "reviewed_rule": "tax_s25_25_sole",
+      "variables": [
+        "sole"
+      ],
+      "candidate_bindings": {
+        "money_used_solely_for_assessable_income": {
+          "var": "sole"
+        }
+      },
+      "reviewed_bindings": {
+        "sole_income_use_in_year": {
+          "var": "sole"
+        }
+      },
+      "assumptions": "Compare only the sole-use condition, not entitlement to deduct borrowing expenditure."
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-78e81fc73aab44a600d5.json",
+      "reviewed_rule": "tax_stock_notional_disposal",
+      "variables": [
+        "stops",
+        "sole",
+        "transferor",
+        "other"
+      ],
+      "candidate_bindings": {
+        "transferor_not_sole_owner": {
+          "not": {
+            "var": "sole"
+          }
+        },
+        "transferor_interest_still_exists": {
+          "var": "transferor"
+        }
+      },
+      "reviewed_bindings": {
+        "stops_being_transferor_stock": {
+          "var": "stops"
+        },
+        "transferor_sole_owner_immediately_after": {
+          "var": "sole"
+        },
+        "prior_owner_retains_interest": {
+          "or": [
+            {
+              "var": "transferor"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft omits cessation as trading stock and considers the transferor rather than any prior owner."
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-0f6409813e873c2b2b7c.json",
+      "reviewed_rule": "tax_cgt_a1_disposal",
+      "variables": [
+        "change",
+        "legal",
+        "beneficial"
+      ],
+      "candidate_bindings": {
+        "change_of_ownership": {
+          "var": "change"
+        },
+        "stop_being_legal_owner": {
+          "var": "legal"
+        },
+        "continue_being_beneficial_owner": {
+          "var": "beneficial"
+        }
+      },
+      "reviewed_bindings": {
+        "ownershipChangeFromYouToAnother": {
+          "var": "change"
+        },
+        "ceasesLegalOwnership": {
+          "var": "legal"
+        },
+        "continuesBeneficialOwnership": {
+          "var": "beneficial"
+        }
+      },
+      "assumptions": "Compare the literal formulas. Some Boolean combinations may be factually impossible; the draft additionally requires cessation of legal ownership."
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-4fa699ac30938abc90b9.json",
+      "reviewed_rule": "tax_cgt_c2_disregard",
+      "variables": [
+        "acquired",
+        "lease",
+        "granted",
+        "renewed"
+      ],
+      "candidate_bindings": {
+        "asset_acquired_before_1985": {
+          "var": "acquired"
+        }
+      },
+      "reviewed_bindings": {
+        "acquiredBeforeCutoff": {
+          "var": "acquired"
+        },
+        "leaseGrantedByYou": {
+          "var": "lease"
+        },
+        "grantedBeforeCutoff": {
+          "var": "granted"
+        },
+        "lastRenewalStartedBeforeCutoff": {
+          "var": "renewed"
+        }
+      },
+      "assumptions": "The draft captures the acquisition branch but omits the alternative lease grant and renewal conditions."
+    }
+  ]
+}

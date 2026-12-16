@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+  "focus": "3",
+  "focus_sha256": "caf8ffeac3ee2a54bbc4325e683ff19a41d9e213fbf3e75b0563432145561085",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 13801.94,
+        "prompt_sha256": "cbfaaa3c1e85d0bb17a43305015c9d984b53eb98c8ca5b113bbd471c50c87865",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1306,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 133652143
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5485.57,
+        "prompt_sha256": "df26c0e780bfd8aea8123492c7e52cd4b1bf38622b1d10ddfc493f5a4a0c5479",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1323,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 420,
+        "load_duration_ns": 134527496
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5133.76,
+        "prompt_sha256": "7e402cd10214673618cd992a0f9d22921262a17753223d404ff5494b85b2d875",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1699,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 392,
+        "load_duration_ns": 127261348
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    }
+  ]
+}

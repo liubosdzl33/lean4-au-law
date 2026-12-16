@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:18:24.925969+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-25",
+  "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2",
+  "extractor_version": 5,
+  "provision_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+  "focus": "5",
+  "focus_span": {
+    "start": 1236,
+    "end": 3089,
+    "sha256": "4b2ef3993e06cce76472dd362eb7a19918187fb6710694417638f0c2c83a1513"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4fa699ac30938abc90b9. Existing passage links cover character ranges 0–306 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage.",
+  "usage": {
+    "elapsed_ms": 1755.96,
+    "prompt_sha256": "23d3fdaacddfbfdb9da96f3e8769440ca0ea3e3b10787a20f8c7a7783dd92249",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 985,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 139005348
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 13030.03,
+        "prompt_sha256": "f270e9f7ac8b6318c7db5f9cb3585071d2ed3a38e467722d1ab3efec04ae172e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 968,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 130405747
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1755.96,
+        "prompt_sha256": "23d3fdaacddfbfdb9da96f3e8769440ca0ea3e3b10787a20f8c7a7783dd92249",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 985,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 139005348
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_4fa699ac30938abc90b9",
+    "meaning": "A capital gain or capital loss is disregarded if the asset was acquired before 20 September 1985.",
+    "inputs": [
+      "asset_acquired_before_1985"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "asset_acquired_before_1985",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "Other exceptions are not modeled",
+      "Lease conditions and renewals are not modeled",
+      "Notes and additional exceptions are not modeled"
+    ]
+  },
+  "formula": {
+    "var": "asset_acquired_before_1985"
+  },
+  "evidence_span": {
+    "start": 1236,
+    "end": 1360,
+    "sha256": "c354ab3b83a1fbd9fe14190f6c6cd0f54207bffc4ff0b34f4ce2403413538e9b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

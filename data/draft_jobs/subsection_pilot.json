@@ -1,0 +1,42 @@
+{
+  "jobs": [
+    {
+      "name": "draft-4f79e886e8f5b6893030",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "focus": "2",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4f79e886e8f5b6893030. Existing passage links cover character ranges 0–543, 544–944, 3098–3441, 3442–4079 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage."
+    },
+    {
+      "name": "draft-78e81fc73aab44a600d5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_78e81fc73aab44a600d5. Existing passage links cover character ranges 0–927, 927–1088, 1088–1351, 1351–1564, 1564–1785, 1785–2330, 2330–2571, 2571–2814, 2814–2991, 2991–3652 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage."
+    },
+    {
+      "name": "draft-0f6409813e873c2b2b7c",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "focus": "2",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0f6409813e873c2b2b7c. Existing passage links cover character ranges 0–287 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage."
+    },
+    {
+      "name": "draft-bb0bc2f0d61a7a628218",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "focus": "3",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_bb0bc2f0d61a7a628218. Existing passage links cover character ranges 876–1182, 2473–2871 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage."
+    },
+    {
+      "name": "draft-4fa699ac30938abc90b9",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "focus": "5",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_4fa699ac30938abc90b9. Existing passage links cover character ranges 0–306 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage."
+    }
+  ],
+  "skipped": [],
+  "limits": "Drafts require independent source review.",
+  "worklist_sha256": "8fb0631c605585fd2a6d6d39acd00adf0e2164736426dfef76d8a367e9ce529a"
+}

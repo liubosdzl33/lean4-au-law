@@ -1,0 +1,222 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-4f79e886e8f5b6893030.json",
+      "candidate_sha256": "d2313b7b7370f984bdbe0c418e90fe7c053cf47c3edb9267121fa55438839f06",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "reviewed_rule": "tax_s25_25_sole",
+      "reviewed_formula_sha256": "ec4ff6edc9d0db23d2f32946d288437857891b880a5ea4fc271b154c1b82913c",
+      "assumptions": "Compare only the sole-use condition, not entitlement to deduct borrowing expenditure.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-78e81fc73aab44a600d5.json",
+      "candidate_sha256": "9bd354a5b42a51711c363fd2001ebf17fdb620a1630c819a45e345d18a3c5b81",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "reviewed_rule": "tax_stock_notional_disposal",
+      "reviewed_formula_sha256": "31bc0bebd075262ecde9f1d2a77d108ce3a8fadee7a969e8ea7c783412498369",
+      "assumptions": "The draft omits cessation as trading stock and considers the transferor rather than any prior owner.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "stops": false,
+            "sole": false,
+            "transferor": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "transferor_not_sole_owner": true,
+            "transferor_interest_still_exists": true
+          },
+          "reviewed_inputs": {
+            "stops_being_transferor_stock": false,
+            "transferor_sole_owner_immediately_after": false,
+            "prior_owner_retains_interest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "stops": false,
+            "sole": false,
+            "transferor": true,
+            "other": true
+          },
+          "candidate_inputs": {
+            "transferor_not_sole_owner": true,
+            "transferor_interest_still_exists": true
+          },
+          "reviewed_inputs": {
+            "stops_being_transferor_stock": false,
+            "transferor_sole_owner_immediately_after": false,
+            "prior_owner_retains_interest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "stops": true,
+            "sole": false,
+            "transferor": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "transferor_not_sole_owner": true,
+            "transferor_interest_still_exists": false
+          },
+          "reviewed_inputs": {
+            "stops_being_transferor_stock": true,
+            "transferor_sole_owner_immediately_after": false,
+            "prior_owner_retains_interest": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-0f6409813e873c2b2b7c.json",
+      "candidate_sha256": "69d2b5aea302f7208ac23fc7275de69ccee71042f92ce11ce95650b44bb8ba61",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "reviewed_rule": "tax_cgt_a1_disposal",
+      "reviewed_formula_sha256": "3e84198dfece47c1a1a7cec5253352bf66317cd59135158d835116342d5da696",
+      "assumptions": "Compare the literal formulas. Some Boolean combinations may be factually impossible; the draft additionally requires cessation of legal ownership.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "change": true,
+            "legal": false,
+            "beneficial": false
+          },
+          "candidate_inputs": {
+            "change_of_ownership": true,
+            "stop_being_legal_owner": false,
+            "continue_being_beneficial_owner": false
+          },
+          "reviewed_inputs": {
+            "ownershipChangeFromYouToAnother": true,
+            "ceasesLegalOwnership": false,
+            "continuesBeneficialOwnership": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "change": true,
+            "legal": false,
+            "beneficial": true
+          },
+          "candidate_inputs": {
+            "change_of_ownership": true,
+            "stop_being_legal_owner": false,
+            "continue_being_beneficial_owner": true
+          },
+          "reviewed_inputs": {
+            "ownershipChangeFromYouToAnother": true,
+            "ceasesLegalOwnership": false,
+            "continuesBeneficialOwnership": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/subsection_pilot/draft-4fa699ac30938abc90b9.json",
+      "candidate_sha256": "538d3a4f892ae1c839a9f6e99b929d744ca133f8d441a0dd922121874f505ad6",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "reviewed_rule": "tax_cgt_c2_disregard",
+      "reviewed_formula_sha256": "fded1716c4cf54c84a9a7169cb3524463eae3aba3e39fbc4ebfd0c0119abfcba",
+      "assumptions": "The draft captures the acquisition branch but omits the alternative lease grant and renewal conditions.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acquired": false,
+            "lease": true,
+            "granted": false,
+            "renewed": true
+          },
+          "candidate_inputs": {
+            "asset_acquired_before_1985": false
+          },
+          "reviewed_inputs": {
+            "acquiredBeforeCutoff": false,
+            "leaseGrantedByYou": true,
+            "grantedBeforeCutoff": false,
+            "lastRenewalStartedBeforeCutoff": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquired": false,
+            "lease": true,
+            "granted": true,
+            "renewed": false
+          },
+          "candidate_inputs": {
+            "asset_acquired_before_1985": false
+          },
+          "reviewed_inputs": {
+            "acquiredBeforeCutoff": false,
+            "leaseGrantedByYou": true,
+            "grantedBeforeCutoff": true,
+            "lastRenewalStartedBeforeCutoff": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquired": false,
+            "lease": true,
+            "granted": true,
+            "renewed": true
+          },
+          "candidate_inputs": {
+            "asset_acquired_before_1985": false
+          },
+          "reviewed_inputs": {
+            "acquiredBeforeCutoff": false,
+            "leaseGrantedByYou": true,
+            "grantedBeforeCutoff": true,
+            "lastRenewalStartedBeforeCutoff": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "2392cd86a0331f4458e32ef66c6c242878b50caed8f497d0819c44b34906e826"
+}

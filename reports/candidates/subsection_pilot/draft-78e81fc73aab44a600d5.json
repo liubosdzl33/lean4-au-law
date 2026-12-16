@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:17:14.005127+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "70-100",
+  "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock",
+  "extractor_version": 5,
+  "provision_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+  "focus": "1",
+  "focus_span": {
+    "start": 74,
+    "end": 3953,
+    "sha256": "2526102dab39f2df5cf1d6c5a52fab33f85e4cb960f31416fad97247ad9f20c5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_78e81fc73aab44a600d5. Existing passage links cover character ranges 0–927, 927–1088, 1088–1351, 1351–1564, 1564–1785, 1785–2330, 2330–2571, 2571–2814, 2814–2991, 2991–3652 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage.",
+  "usage": {
+    "elapsed_ms": 3077.35,
+    "prompt_sha256": "57ecde63d616eed7500c7651355c2d25dfc13d169a9e243fd980eb170a70d650",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1431,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 133913379
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3077.35,
+        "prompt_sha256": "57ecde63d616eed7500c7651355c2d25dfc13d169a9e243fd980eb170a70d650",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1431,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 133913379
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_78e81fc73aab44a600d5",
+    "meaning": "the item is treated as having been disposed of outside the ordinary course of business",
+    "inputs": [
+      "transferor_not_sole_owner",
+      "transferor_interest_still_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "transferor_not_sole_owner",
+          "value": true
+        },
+        {
+          "input": "transferor_interest_still_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the item must stop being trading stock on hand of the transferor",
+      "the election rules in subsection (4)–(9) may override this rule",
+      "the note in subsection (10) may exclude this rule if the transfer is outside the ordinary course of family or commercial dealing",
+      "the value elected under subsection (4) may affect the outcome"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "transferor_not_sole_owner"
+      },
+      {
+        "var": "transferor_interest_still_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 74,
+    "end": 284,
+    "sha256": "91960cd9d9010d36e09a1d0a64040d39cbc87497cf8971f62eddc2224fe95c06"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

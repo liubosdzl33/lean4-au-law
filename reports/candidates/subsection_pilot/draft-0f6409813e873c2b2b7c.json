@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:17:29.315814+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-10",
+  "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1",
+  "extractor_version": 5,
+  "provision_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+  "focus": "2",
+  "focus_span": {
+    "start": 107,
+    "end": 631,
+    "sha256": "7368cb61cbfb066eb904b9b9399c00dd104bad8c9b33beba04ad49cd36c06371"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0f6409813e873c2b2b7c. Existing passage links cover character ranges 0–287 within this focus. Prefer a distinct condition in the remaining text. A link does not establish complete legal coverage.",
+  "usage": {
+    "elapsed_ms": 2540.49,
+    "prompt_sha256": "0df6073af64a458c10180e56c1bfe0676fb5cb31cb5cef20690f61600179681e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 525,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 133520711
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2540.49,
+        "prompt_sha256": "0df6073af64a458c10180e56c1bfe0676fb5cb31cb5cef20690f61600179681e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 525,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 133520711
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0f6409813e873c2b2b7c",
+    "meaning": "true means a change of ownership occurs from you to another entity, and you stop being the legal owner of the asset",
+    "inputs": [
+      "change_of_ownership",
+      "stop_being_legal_owner",
+      "continue_being_beneficial_owner"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "change_of_ownership",
+          "value": true
+        },
+        {
+          "input": "stop_being_legal_owner",
+          "value": true
+        },
+        {
+          "input": "continue_being_beneficial_owner",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "change_in_trustee",
+      "cg_event_a1_not_happen"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "change_of_ownership"
+      },
+      {
+        "var": "stop_being_legal_owner"
+      },
+      {
+        "not": {
+          "var": "continue_being_beneficial_owner"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 107,
+    "end": 394,
+    "sha256": "6d92d0b5636cdfa0ec1a5ae0528a8289eea0bc884d3987e4dbb0f943f2055943"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

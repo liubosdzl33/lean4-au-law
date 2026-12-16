@@ -3,16 +3,31 @@
 ## Current answer
 
 At the observed local drafting pace, the first pass of the pinned 26-source
-queue has approximately **25 hours** left, assuming uninterrupted operation.
+queue has approximately **24 hours** left, assuming uninterrupted operation.
 This is an estimate for processing pending segments, including unsuccessful
 attempts. It excludes retries, semantic review, Lean modelling and legal
 validation. There is no defensible completion date for all Australian law.
 
-The [live checkpoint estimate](segment_campaign_estimate.json), observed at
-09:20 AEDT, counted 28,054 expected segments, 8,017 unreviewed drafts,
-1,206 failures and 18,831 pending. Across 11.91 hours since the baseline,
-the net rate was approximately 760 segments per hour. The projection is
+The [checkpoint estimate](segment_campaign_estimate.json), observed at
+10:22 AEDT, counted 28,054 expected segments, 8,637 unreviewed drafts,
+1,278 failures and 18,139 pending. Across 12.94 hours since the baseline,
+the net rate was approximately 753 segments per hour. The projection is
 sensitive to model availability, retries and segment complexity.
+
+## Review pace and illustrative scale
+
+The ledger grew by 2,651 records over the preceding 24 hours and 579 over
+the preceding six hours, based on Git commit snapshots. That is roughly
+97–110 records per hour. Records are modelled rules, not independent legal
+certifications, and commit timing is an imperfect measure of work.
+
+The [subsection inventory](next_subsection_batch.json) finds 68,828 structural
+units without linked spans and 34 with partial links across 18 pinned sources.
+If each needed one new rule and the recent ledger rate continued, that would
+be roughly **26–30 days** of continuous work for those units alone. This is a
+scale illustration, not a forecast. Units can need multiple rules, no rules,
+or further review even when fully linked. The source set is incomplete and
+the drafting and review stages can overlap.
 
 ## Formalisation coverage
 

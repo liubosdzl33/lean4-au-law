@@ -1,0 +1,228 @@
+{
+  "manifest_sha256": "1903106c780b30581767463629d68ee6dd53fc9617f4a743a86f1d73fcb81139",
+  "ledger_sha256": "cf0f94c22210bfc86573649b160fc14763241483418a76ff3cd4f027f923067a",
+  "evidence_sha256": "5bd52635dcfc92959592f863e8e1c0c2b489074cfcbcc4170f61cedf3392540f",
+  "offset": 0,
+  "limit": 5,
+  "include_linked": false,
+  "status_selection": [
+    "partly_linked_text"
+  ],
+  "source_summaries": [
+    {
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "units": 13265,
+      "statuses": {
+        "no_linked_span": 13043,
+        "partly_linked_text": 17,
+        "entire_text_linked": 205
+      },
+      "different_extractor_rule_ids": []
+    }
+  ],
+  "items": [
+    {
+      "id": "4f79e886e8f5b6893030b4f6e27acf042a4cd78aea11af49bdfe1293c456c8fd",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "25-25",
+      "provision_key": "v3:e4fee0eddf7992f63f6aecb844a237d2011ece106dde7edbe08429df265536c0",
+      "provision_sha256": "a6a2d5846cc7b86c2ec942fab4e04a9a4b70d299f29a491ccaa9367f08d8ec94",
+      "extractor_version": 5,
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 25 — Some amounts you can deduct / Operative provisions / section 25-25 Borrowing expenses",
+      "unit": "25-25(2)",
+      "start": 550,
+      "end": 4629,
+      "text_sha256": "b31ffead6bd01a28e2523beed1f91b78a9c714ebbcf43021011a3f5cb6dd3ff3",
+      "status": "partly_linked_text",
+      "span_rule_ids": [
+        "tax_s25_25_immediate",
+        "tax_s25_25_immediate_limit",
+        "tax_s25_25_partial",
+        "tax_s25_25_period_years",
+        "tax_s25_25_sole"
+      ],
+      "linked_ranges": [
+        [
+          550,
+          1093
+        ],
+        [
+          1094,
+          1494
+        ],
+        [
+          3648,
+          3991
+        ],
+        [
+          3992,
+          4629
+        ]
+      ],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "78e81fc73aab44a600d5a6bd4102dfe5b149469edd0cbb0e37303c423fb551dc",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "provision_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "extractor_version": 5,
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock",
+      "unit": "70-100(1)",
+      "start": 74,
+      "end": 3953,
+      "text_sha256": "2526102dab39f2df5cf1d6c5a52fab33f85e4cb960f31416fad97247ad9f20c5",
+      "status": "partly_linked_text",
+      "span_rule_ids": [
+        "tax_stock_closing_election",
+        "tax_stock_closing_value_choice",
+        "tax_stock_deceased_signatory",
+        "tax_stock_elected_inclusion",
+        "tax_stock_election_ineffective",
+        "tax_stock_election_time",
+        "tax_stock_election_written",
+        "tax_stock_market_value",
+        "tax_stock_notional_disposal",
+        "tax_stock_transferee_price"
+      ],
+      "linked_ranges": [
+        [
+          74,
+          1001
+        ],
+        [
+          1001,
+          1162
+        ],
+        [
+          1162,
+          1425
+        ],
+        [
+          1425,
+          1638
+        ],
+        [
+          1638,
+          1859
+        ],
+        [
+          1859,
+          2404
+        ],
+        [
+          2404,
+          2645
+        ],
+        [
+          2645,
+          2888
+        ],
+        [
+          2888,
+          3065
+        ],
+        [
+          3065,
+          3726
+        ]
+      ],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "0f6409813e873c2b2b7c8636b0ff3bce149b68c7a682376d8bfec06d3d0a12be",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "provision_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "extractor_version": 5,
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1",
+      "unit": "104-10(2)",
+      "start": 107,
+      "end": 631,
+      "text_sha256": "7368cb61cbfb066eb904b9b9399c00dd104bad8c9b33beba04ad49cd36c06371",
+      "status": "partly_linked_text",
+      "span_rule_ids": [
+        "tax_cgt_a1_disposal"
+      ],
+      "linked_ranges": [
+        [
+          107,
+          394
+        ]
+      ],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "bb0bc2f0d61a7a628218a429540a4efcb1502e39df8ddce7e9e29841000a4a82",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "provision_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "extractor_version": 5,
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1",
+      "unit": "104-10(3)",
+      "start": 631,
+      "end": 3611,
+      "text_sha256": "caf8ffeac3ee2a54bbc4325e683ff19a41d9e213fbf3e75b0563432145561085",
+      "status": "partly_linked_text",
+      "span_rule_ids": [
+        "tax_cgt_a1_compulsory_timing",
+        "tax_cgt_a1_disregard"
+      ],
+      "linked_ranges": [
+        [
+          1507,
+          1813
+        ],
+        [
+          3104,
+          3502
+        ]
+      ],
+      "unlocalized_rule_ids": []
+    },
+    {
+      "id": "4fa699ac30938abc90b94d2df66ed9dc253859fbed732873586af7e69187e802",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "104-25",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "provision_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+      "extractor_version": 5,
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2",
+      "unit": "104-25(5)",
+      "start": 1236,
+      "end": 3089,
+      "text_sha256": "4b2ef3993e06cce76472dd362eb7a19918187fb6710694417638f0c2c83a1513",
+      "status": "partly_linked_text",
+      "span_rule_ids": [
+        "tax_cgt_c2_disregard"
+      ],
+      "linked_ranges": [
+        [
+          1236,
+          1542
+        ]
+      ],
+      "unlocalized_rule_ids": []
+    }
+  ],
+  "limits": "Structural spans and numbered lines are parser candidates. Even an entire linked span does not prove legal coverage. Legacy rules without passage links are unlocalized."
+}

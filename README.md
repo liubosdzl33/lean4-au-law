@@ -143,6 +143,8 @@ conditions. National coverage is incomplete. The [WA statutory powers pilot](doc
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the review and test workflow.
 Use the [review worklist](docs/REVIEW_WORKLIST.md) to plan the next batch.
+The [subsection guide](docs/SUBSECTION_WORKLIST.md) explains passage-level
+planning and the local drafting pilot.
 The [review packet and PDF guide](docs/PDF_REVIEW_PACKETS.md) explains how to
 inspect local drafts and check page continuations. The
 [relationship rules](docs/INTERPRETATION_RELATIONSHIPS.md) show a recent

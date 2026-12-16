@@ -1,0 +1,105 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "9B",
+  "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+  "provision_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9B(2)": {
+      "start": 363,
+      "end": 503,
+      "sha256": "06918342951a0a9ccb61e92d05e7223825df2bf12e6bc4606a60f4a426950c1a"
+    },
+    "9B(1)": {
+      "start": 52,
+      "end": 363,
+      "sha256": "22af46e68e15abea087e9263d169e5feb876aace381f6c236868ac23eedef304"
+    },
+    "9B(3)": {
+      "start": 503,
+      "end": 698,
+      "sha256": "3f0316cd93848b68618823c5e6347e202d04c23ad74a18fa624909a264c0a205"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_9b_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "body_has_section_9_authority",
+        "apra_satisfied_body_ceased_to_exist",
+        "apra_satisfied_body_changed_name"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_has_section_9_authority"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_satisfied_body_ceased_to_exist"
+              },
+              {
+                "var": "apra_satisfied_body_changed_name"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires Gazette publication on APRA satisfaction of cessation or change of name.",
+      "passage_ids": [
+        "9B(1)"
+      ]
+    },
+    {
+      "id": "banking_9b_revoked",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "body_ceased_to_exist",
+        "cessation_notice_published_in_gazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_ceased_to_exist"
+          },
+          {
+            "var": "cessation_notice_published_in_gazette"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) deems the authority revoked on Gazette publication of cessation.",
+      "passage_ids": [
+        "9B(2)"
+      ]
+    },
+    {
+      "id": "banking_9b_renamed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "body_changed_name",
+        "name_change_notice_published_in_gazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_changed_name"
+          },
+          {
+            "var": "name_change_notice_published_in_gazette"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) gives the authority effect under the changed name after Gazette publication.",
+      "passage_ids": [
+        "9B(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "9",
+  "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+  "provision_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9(3)": {
+      "start": 486,
+      "end": 797,
+      "sha256": "3a7580c6a34fa4eee0e72af79edfac2acfc0682958ab8447046b69cc5680bdf0"
+    },
+    "9(2)": {
+      "start": 41,
+      "end": 355,
+      "sha256": "b8fdd75c0cde11e2ce4bb45f0b0c6adf898bec18b183ddf25cb8e6b763b4b8e5"
+    },
+    "9(5)": {
+      "start": 1323,
+      "end": 1414,
+      "sha256": "81bf1cf803886338becb53f09646b69043b84edaef2bd6330be007ee35ab5b0a"
+    },
+    "9(4)": {
+      "start": 1091,
+      "end": 1323,
+      "sha256": "ccfdd06724153751d98e0ce94f11aa78e110f8a1fd3bd1563337f6343fd99229"
+    },
+    "9(3A)": {
+      "start": 797,
+      "end": 1091,
+      "sha256": "8108ed5ca48476b59fdd800ed8ef7816feb8dcc7b998cc84446d38454684ddf8"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_9_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "body_is_corporate",
+        "desires_authority_for_banking_business_in_australia",
+        "application_in_writing_to_apra"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_corporate"
+          },
+          {
+            "var": "desires_authority_for_banking_business_in_australia"
+          },
+          {
+            "var": "application_in_writing_to_apra"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) permits a body corporate seeking authority to apply in writing to APRA.",
+      "passage_ids": [
+        "9(2)"
+      ]
+    },
+    {
+      "id": "banking_9_grant_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "body_corporate_application_made"
+      ],
+      "formula": {
+        "var": "body_corporate_application_made"
+      },
+      "review_note": "Subsection (3) permits a grant on application. The power does not compel a grant.",
+      "passage_ids": [
+        "9(3)"
+      ]
+    },
+    {
+      "id": "banking_9_grant_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "authority_in_writing",
+        "written_notice_to_body"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authority_in_writing"
+          },
+          {
+            "var": "written_notice_to_body"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires the authority and notice to the body to be in writing.",
+      "passage_ids": [
+        "9(3)"
+      ]
+    },
+    {
+      "id": "banking_9_refusal_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "applicant_is_subsidiary_of_body_corporate",
+        "holding_body_has_nohc_authority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_is_subsidiary_of_body_corporate"
+          },
+          {
+            "not": {
+              "var": "holding_body_has_nohc_authority"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3A) identifies a non-exhaustive ground on which APRA may refuse.",
+      "passage_ids": [
+        "9(3A)"
+      ]
+    },
+    {
+      "id": "banking_9_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "authority_granted_under_subsection_3"
+      ],
+      "formula": {
+        "var": "authority_granted_under_subsection_3"
+      },
+      "review_note": "Subsection (4) requires Gazette publication after a grant and permits other publication.",
+      "passage_ids": [
+        "9(4)"
+      ]
+    },
+    {
+      "id": "banking_9_publication_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "failure_to_comply_with_subsection_4"
+      ],
+      "formula": {
+        "var": "failure_to_comply_with_subsection_4"
+      },
+      "review_note": "Subsection (5) preserves validity despite failure to comply with subsection (4).",
+      "passage_ids": [
+        "9(5)"
+      ]
+    }
+  ]
+}

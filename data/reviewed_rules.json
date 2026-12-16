@@ -113893,6 +113893,1530 @@
       "excerpt_sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / General / section 12-300 Limits on amount withheld under this Subdivision"
+    },
+    {
+      "id": "taa_12_280_royalty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-280 covers royalties where any recipient has an overseas address on a relevant transaction record or payment is authorised overseas. Section 12-300 limits the amount.",
+      "boolean_inputs": [
+        "payment_is_royalty",
+        "recipient_address_outside_australia_on_transaction_record",
+        "payer_authorised_to_pay_at_place_outside_australia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_is_royalty"
+          },
+          {
+            "or": [
+              {
+                "var": "recipient_address_outside_australia_on_transaction_record"
+              },
+              {
+                "var": "payer_authorised_to_pay_at_place_outside_australia"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-280",
+      "provision_key": "v3:4cf17a3e4488635188a7297ad93920022f0fbf827d675d58c4eef88cb43db381",
+      "extractor_version": 5,
+      "excerpt_sha256": "8897400aff0a92748125fab3b196e7f282a32ad42b6662091528c0cfc801845f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-280 Royalty payment to overseas person"
+    },
+    {
+      "id": "taa_12_285_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers a person in Australia or Australian government agency receiving a royalty for a foreign resident, including a part or amount. Section 12-300 limits the amount.",
+      "boolean_inputs": [
+        "recipient_is_person_in_australia_or_government_agency",
+        "receives_payment_of_royalty",
+        "foreign_resident_entitled_to_receive_royalty_or_amount",
+        "foreign_resident_entitled_to_credit_or_dealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_person_in_australia_or_government_agency"
+          },
+          {
+            "var": "receives_payment_of_royalty"
+          },
+          {
+            "or": [
+              {
+                "var": "foreign_resident_entitled_to_receive_royalty_or_amount"
+              },
+              {
+                "var": "foreign_resident_entitled_to_credit_or_dealing"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-285",
+      "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (1)"
+    },
+    {
+      "id": "taa_12_285_at_receipt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a) requires withholding immediately after receipt when entitlement exists then.",
+      "boolean_inputs": [
+        "section_12_285_scope_applies",
+        "foreign_resident_entitled_at_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_285_scope_applies"
+          },
+          {
+            "var": "foreign_resident_entitled_at_receipt"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-285",
+      "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (2)"
+    },
+    {
+      "id": "taa_12_285_later",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(b) requires withholding immediately after later entitlement.",
+      "boolean_inputs": [
+        "section_12_285_scope_applies",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_285_scope_applies"
+          },
+          {
+            "var": "foreign_resident_becomes_entitled_after_receipt"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-285",
+      "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+      "extractor_version": 5,
+      "excerpt_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (2)"
+    },
+    {
+      "id": "banking_7_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) states the offence elements for a non-corporate person. General criminal responsibility remains to be assessed.",
+      "boolean_inputs": [
+        "carries_on_banking_business_in_australia",
+        "person_is_body_corporate",
+        "section_11_determination_in_force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "carries_on_banking_business_in_australia"
+          },
+          {
+            "not": {
+              "var": "person_is_body_corporate"
+            }
+          },
+          {
+            "not": {
+              "var": "section_11_determination_in_force"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "7",
+      "provision_key": "v3:0860cd3c7f19de7af2129aa45cbba434174c8f262b4cd89248a87536dcfb0889",
+      "extractor_version": 5,
+      "excerpt_sha256": "e208e8ca29b482feeeaa665004e22957581e68116228522863c1cfde4051be9e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 7 Person other than a body corporate must not carry on banking business / subsection (1)"
+    },
+    {
+      "id": "banking_7_indictable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) classifies an offence against subsection (1) as indictable.",
+      "boolean_inputs": [
+        "offence_against_section_7_1"
+      ],
+      "formula": {
+        "var": "offence_against_section_7_1"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "7",
+      "provision_key": "v3:0860cd3c7f19de7af2129aa45cbba434174c8f262b4cd89248a87536dcfb0889",
+      "extractor_version": 5,
+      "excerpt_sha256": "e208e8ca29b482feeeaa665004e22957581e68116228522863c1cfde4051be9e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 7 Person other than a body corporate must not carry on banking business / subsection (2)"
+    },
+    {
+      "id": "banking_7_daily",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) provides for the first day and subsequent days on which the circumstances continue.",
+      "boolean_inputs": [
+        "section_7_1_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_7_1_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "7",
+      "provision_key": "v3:0860cd3c7f19de7af2129aa45cbba434174c8f262b4cd89248a87536dcfb0889",
+      "extractor_version": 5,
+      "excerpt_sha256": "e208e8ca29b482feeeaa665004e22957581e68116228522863c1cfde4051be9e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 7 Person other than a body corporate must not carry on banking business / subsection (3)"
+    },
+    {
+      "id": "banking_8_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) states the offence elements for a body corporate. General criminal responsibility remains to be assessed.",
+      "boolean_inputs": [
+        "body_corporate_carries_on_banking_business_in_australia",
+        "body_is_reserve_bank",
+        "body_is_adi",
+        "section_11_determination_in_force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_corporate_carries_on_banking_business_in_australia"
+          },
+          {
+            "not": {
+              "var": "body_is_reserve_bank"
+            }
+          },
+          {
+            "not": {
+              "var": "body_is_adi"
+            }
+          },
+          {
+            "not": {
+              "var": "section_11_determination_in_force"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "8",
+      "provision_key": "v3:c05bc2db95e297b0bfed4631030b7470cdc721e296bca430084ee679a9d86a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 8 Only the Reserve Bank and bodies corporate that are ADIs may carry on banking business / subsection (1)"
+    },
+    {
+      "id": "banking_8_indictable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) classifies an offence against subsection (1) as indictable.",
+      "boolean_inputs": [
+        "offence_against_section_8_1"
+      ],
+      "formula": {
+        "var": "offence_against_section_8_1"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "8",
+      "provision_key": "v3:c05bc2db95e297b0bfed4631030b7470cdc721e296bca430084ee679a9d86a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 8 Only the Reserve Bank and bodies corporate that are ADIs may carry on banking business / subsection (2)"
+    },
+    {
+      "id": "banking_8_daily",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) provides for the first day and subsequent days on which the circumstances continue.",
+      "boolean_inputs": [
+        "section_8_1_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_8_1_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "8",
+      "provision_key": "v3:c05bc2db95e297b0bfed4631030b7470cdc721e296bca430084ee679a9d86a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 8 Only the Reserve Bank and bodies corporate that are ADIs may carry on banking business / subsection (3)"
+    },
+    {
+      "id": "banking_9_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) permits a body corporate seeking authority to apply in writing to APRA.",
+      "boolean_inputs": [
+        "body_is_corporate",
+        "desires_authority_for_banking_business_in_australia",
+        "application_in_writing_to_apra"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_corporate"
+          },
+          {
+            "var": "desires_authority_for_banking_business_in_australia"
+          },
+          {
+            "var": "application_in_writing_to_apra"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (2)"
+    },
+    {
+      "id": "banking_9_grant_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) permits a grant on application. The power does not compel a grant.",
+      "boolean_inputs": [
+        "body_corporate_application_made"
+      ],
+      "formula": {
+        "var": "body_corporate_application_made"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (3)"
+    },
+    {
+      "id": "banking_9_grant_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires the authority and notice to the body to be in writing.",
+      "boolean_inputs": [
+        "authority_in_writing",
+        "written_notice_to_body"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authority_in_writing"
+          },
+          {
+            "var": "written_notice_to_body"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (3)"
+    },
+    {
+      "id": "banking_9_refusal_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3A) identifies a non-exhaustive ground on which APRA may refuse.",
+      "boolean_inputs": [
+        "applicant_is_subsidiary_of_body_corporate",
+        "holding_body_has_nohc_authority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_is_subsidiary_of_body_corporate"
+          },
+          {
+            "not": {
+              "var": "holding_body_has_nohc_authority"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (3A)"
+    },
+    {
+      "id": "banking_9_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) requires Gazette publication after a grant and permits other publication.",
+      "boolean_inputs": [
+        "authority_granted_under_subsection_3"
+      ],
+      "formula": {
+        "var": "authority_granted_under_subsection_3"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (4)"
+    },
+    {
+      "id": "banking_9_publication_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) preserves validity despite failure to comply with subsection (4).",
+      "boolean_inputs": [
+        "failure_to_comply_with_subsection_4"
+      ],
+      "formula": {
+        "var": "failure_to_comply_with_subsection_4"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business / subsection (5)"
+    },
+    {
+      "id": "banking_9a_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires revocation on written request and both APRA satisfaction findings.",
+      "boolean_inputs": [
+        "written_revocation_request_to_apra",
+        "apra_satisfied_not_contrary_national_interest",
+        "apra_satisfied_not_contrary_depositor_interests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_revocation_request_to_apra"
+          },
+          {
+            "var": "apra_satisfied_not_contrary_national_interest"
+          },
+          {
+            "var": "apra_satisfied_not_contrary_depositor_interests"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (1)"
+    },
+    {
+      "id": "banking_9a_discretion_a_c",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a)–(c) provides discretionary grounds. The compliance finding covers the listed Acts, instruments, directions and authority conditions.",
+      "boolean_inputs": [
+        "apra_satisfied_material_false_or_misleading_application_information",
+        "apra_satisfied_failure_to_comply_with_listed_requirement",
+        "apra_satisfied_contrary_national_interest"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_material_false_or_misleading_application_information"
+          },
+          {
+            "var": "apra_satisfied_failure_to_comply_with_listed_requirement"
+          },
+          {
+            "var": "apra_satisfied_contrary_national_interest"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (2)"
+    },
+    {
+      "id": "banking_9a_discretion_d_g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(d)–(g) provides further discretionary grounds, including insolvency with unlikely timely return to solvency.",
+      "boolean_inputs": [
+        "apra_satisfied_contrary_financial_system_stability",
+        "apra_satisfied_contrary_depositor_interests",
+        "apra_satisfied_unpaid_specified_levy_penalty_or_charge",
+        "apra_satisfied_insolvent_unlikely_to_recover_in_reasonable_time"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_contrary_financial_system_stability"
+          },
+          {
+            "var": "apra_satisfied_contrary_depositor_interests"
+          },
+          {
+            "var": "apra_satisfied_unpaid_specified_levy_penalty_or_charge"
+          },
+          {
+            "var": "apra_satisfied_insolvent_unlikely_to_recover_in_reasonable_time"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (2)"
+    },
+    {
+      "id": "banking_9a_discretion_h_k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(h), (j) and (k) provides cessation, foreign-corporation and time-limited authority grounds.",
+      "boolean_inputs": [
+        "apra_satisfied_banking_business_in_australia_ceased",
+        "apra_satisfied_foreign_corporation",
+        "apra_satisfied_unlikely_to_meet_australian_liabilities_in_reasonable_time",
+        "apra_satisfied_foreign_banking_authority_withdrawn",
+        "authority_has_specified_end_day",
+        "apra_satisfied_unlikely_appropriate_to_grant_unlimited_authority_by_end_day"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_banking_business_in_australia_ceased"
+          },
+          {
+            "and": [
+              {
+                "var": "apra_satisfied_foreign_corporation"
+              },
+              {
+                "or": [
+                  {
+                    "var": "apra_satisfied_unlikely_to_meet_australian_liabilities_in_reasonable_time"
+                  },
+                  {
+                    "var": "apra_satisfied_foreign_banking_authority_withdrawn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "authority_has_specified_end_day"
+              },
+              {
+                "var": "apra_satisfied_unlikely_appropriate_to_grant_unlimited_authority_by_end_day"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (2)"
+    },
+    {
+      "id": "banking_9a_procedure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires notice and consideration of timely submissions before subsection (2) revocation, subject to subsection (4).",
+      "boolean_inputs": [
+        "written_notice_of_reasons_and_submission_right_and_date",
+        "timely_submissions_considered",
+        "submission_deadline_satisfies_3a"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice_of_reasons_and_submission_right_and_date"
+          },
+          {
+            "var": "timely_submissions_considered"
+          },
+          {
+            "var": "submission_deadline_satisfies_3a"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (3)"
+    },
+    {
+      "id": "banking_9a_waiver",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits APRA to determine that subsection (3) procedures do not apply in the stated delay circumstances.",
+      "boolean_inputs": [
+        "apra_satisfied_procedure_delay_could_be_contrary_national_interest",
+        "apra_satisfied_procedure_delay_could_be_contrary_depositor_interests"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_procedure_delay_could_be_contrary_national_interest"
+          },
+          {
+            "var": "apra_satisfied_procedure_delay_could_be_contrary_depositor_interests"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (4)"
+    },
+    {
+      "id": "banking_9a_written_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) requires a written revocation and written notice to the body.",
+      "boolean_inputs": [
+        "revocation_under_1_or_2",
+        "revocation_in_writing",
+        "written_notice_given_to_body"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revocation_under_1_or_2"
+          },
+          {
+            "var": "revocation_in_writing"
+          },
+          {
+            "var": "written_notice_given_to_body"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (5)"
+    },
+    {
+      "id": "banking_9a_gazette",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) requires Gazette notice after revocation and permits other publication.",
+      "boolean_inputs": [
+        "revocation_under_1_or_2"
+      ],
+      "formula": {
+        "var": "revocation_under_1_or_2"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (6)"
+    },
+    {
+      "id": "banking_9a_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) preserves validity despite failure to give the written notice under (5) or publish under (6).",
+      "boolean_inputs": [
+        "failure_to_give_5_notice_or_6_publication"
+      ],
+      "formula": {
+        "var": "failure_to_give_5_notice_or_6_publication"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (7)"
+    },
+    {
+      "id": "banking_9a_review",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (8) applies Part VI to refusal to revoke and to revocation except the specified waiver or time-limited cases.",
+      "boolean_inputs": [
+        "decision_refuses_revocation",
+        "decision_revokes_authority",
+        "procedures_waived_under_4",
+        "authority_has_specified_end_day"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "decision_refuses_revocation"
+          },
+          {
+            "and": [
+              {
+                "var": "decision_revokes_authority"
+              },
+              {
+                "not": {
+                  "var": "procedures_waived_under_4"
+                }
+              },
+              {
+                "not": {
+                  "var": "authority_has_specified_end_day"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9A",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc. / subsection (8)"
+    },
+    {
+      "id": "banking_9b_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires Gazette publication on APRA satisfaction of cessation or change of name.",
+      "boolean_inputs": [
+        "body_has_section_9_authority",
+        "apra_satisfied_body_ceased_to_exist",
+        "apra_satisfied_body_changed_name"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_has_section_9_authority"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_satisfied_body_ceased_to_exist"
+              },
+              {
+                "var": "apra_satisfied_body_changed_name"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9B",
+      "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+      "extractor_version": 5,
+      "excerpt_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9B Bodies that cease to exist or change their names / subsection (1)"
+    },
+    {
+      "id": "banking_9b_revoked",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) deems the authority revoked on Gazette publication of cessation.",
+      "boolean_inputs": [
+        "body_ceased_to_exist",
+        "cessation_notice_published_in_gazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_ceased_to_exist"
+          },
+          {
+            "var": "cessation_notice_published_in_gazette"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9B",
+      "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+      "extractor_version": 5,
+      "excerpt_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9B Bodies that cease to exist or change their names / subsection (2)"
+    },
+    {
+      "id": "banking_9b_renamed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) gives the authority effect under the changed name after Gazette publication.",
+      "boolean_inputs": [
+        "body_changed_name",
+        "name_change_notice_published_in_gazette"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_changed_name"
+          },
+          {
+            "var": "name_change_notice_published_in_gazette"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "9B",
+      "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+      "extractor_version": 5,
+      "excerpt_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9B Bodies that cease to exist or change their names / subsection (3)"
+    },
+    {
+      "id": "banking_10_documents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires the constituting document to accompany the application.",
+      "boolean_inputs": [
+        "body_corporate_application_under_part"
+      ],
+      "formula": {
+        "var": "body_corporate_application_under_part"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "10",
+      "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+      "extractor_version": 5,
+      "excerpt_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 10 APRA to be supplied with certain documents / subsection (1)"
+    },
+    {
+      "id": "banking_10_verification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires verification of each furnished copy by a senior officer’s statutory declaration.",
+      "boolean_inputs": [
+        "copy_furnished_under_10_1",
+        "verified_by_senior_officer_statutory_declaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copy_furnished_under_10_1"
+          },
+          {
+            "var": "verified_by_senior_officer_statutory_declaration"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "10",
+      "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+      "extractor_version": 5,
+      "excerpt_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 10 APRA to be supplied with certain documents / subsection (2)"
+    },
+    {
+      "id": "banking_10_alteration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) states offence elements for failure to provide the verified alteration statement within three months, subject to section 11.",
+      "boolean_inputs": [
+        "body_is_adi",
+        "constituting_document_altered",
+        "compliant_written_statement_within_three_months",
+        "section_11_determination_in_force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "constituting_document_altered"
+          },
+          {
+            "not": {
+              "var": "compliant_written_statement_within_three_months"
+            }
+          },
+          {
+            "not": {
+              "var": "section_11_determination_in_force"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "10",
+      "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+      "extractor_version": 5,
+      "excerpt_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 10 APRA to be supplied with certain documents / subsection (3)"
+    },
+    {
+      "id": "banking_13_information_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits a written requirement for specified financial-stability information within the notice time, including books, accounts or documents.",
+      "boolean_inputs": [
+        "recipient_is_adi",
+        "notice_in_writing",
+        "information_relates_to_adi_financial_stability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_adi"
+          },
+          {
+            "var": "notice_in_writing"
+          },
+          {
+            "var": "information_relates_to_adi_financial_stability"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "extractor_version": 5,
+      "excerpt_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA / subsection (1)"
+    },
+    {
+      "id": "banking_13_verification_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires verification of information supplied under subsection (1) when the notice requires it.",
+      "boolean_inputs": [
+        "information_supplied_under_13_1",
+        "notice_requires_verification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_supplied_under_13_1"
+          },
+          {
+            "var": "notice_requires_verification"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "extractor_version": 5,
+      "excerpt_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA / subsection (2)"
+    },
+    {
+      "id": "banking_13_verification_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires a statutory declaration by an officer authorised by the ADI.",
+      "boolean_inputs": [
+        "statutory_declaration_verifies_information",
+        "declarant_is_officer_authorised_by_adi"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statutory_declaration_verifies_information"
+          },
+          {
+            "var": "declarant_is_officer_authorised_by_adi"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "extractor_version": 5,
+      "excerpt_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA / subsection (2)"
+    },
+    {
+      "id": "banking_13_immediate_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) states offence elements for failure to inform APRA immediately. General criminal responsibility remains separate.",
+      "boolean_inputs": [
+        "body_is_adi",
+        "adi_considers_likely_unable_to_meet_obligations",
+        "adi_considers_about_to_suspend_payment",
+        "adi_immediately_informed_apra"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "or": [
+              {
+                "var": "adi_considers_likely_unable_to_meet_obligations"
+              },
+              {
+                "var": "adi_considers_about_to_suspend_payment"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "adi_immediately_informed_apra"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "extractor_version": 5,
+      "excerpt_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA / subsection (3)"
+    },
+    {
+      "id": "banking_13_investigate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits investigation or appointment of an investigator after noncompliance.",
+      "boolean_inputs": [
+        "body_is_adi",
+        "failed_to_comply_with_information_requirement_under_section_13"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "failed_to_comply_with_information_requirement_under_section_13"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "extractor_version": 5,
+      "excerpt_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA / subsection (4)"
+    },
+    {
+      "id": "banking_13a_adi_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) permits the listed interventions after the ADI informs APRA of the stated situation.",
+      "boolean_inputs": [
+        "adi_informs_apra_of_likely_inability_or_suspension"
+      ],
+      "formula": {
+        "var": "adi_informs_apra_of_likely_inability_or_suspension"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1)"
+    },
+    {
+      "id": "banking_13a_apra_assessment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) supplies alternative APRA assessments. External support is assessed subject to subsection (1A).",
+      "boolean_inputs": [
+        "apra_considers_without_external_support_adi_may_not_meet_obligations",
+        "apra_considers_without_external_support_adi_may_suspend",
+        "apra_considers_without_external_support_adi_likely_inconsistent_with_depositor_interests",
+        "apra_considers_without_external_support_adi_likely_inconsistent_with_system_stability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_considers_without_external_support_adi_may_not_meet_obligations"
+          },
+          {
+            "var": "apra_considers_without_external_support_adi_may_suspend"
+          },
+          {
+            "var": "apra_considers_without_external_support_adi_likely_inconsistent_with_depositor_interests"
+          },
+          {
+            "var": "apra_considers_without_external_support_adi_likely_inconsistent_with_system_stability"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1)"
+    },
+    {
+      "id": "banking_13a_actual_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) covers actual inability or suspension.",
+      "boolean_inputs": [
+        "adi_becomes_unable_to_meet_obligations",
+        "adi_suspends_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "adi_becomes_unable_to_meet_obligations"
+          },
+          {
+            "var": "adi_suspends_payment"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1)"
+    },
+    {
+      "id": "banking_13a_holding_administrator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) requires an appointment and an APRA significant-threat finding.",
+      "boolean_inputs": [
+        "holding_company_external_administrator_or_foreign_equivalent",
+        "apra_considers_significant_threat_to_adi_operation_or_soundness",
+        "apra_considers_significant_threat_to_depositors",
+        "apra_considers_significant_threat_to_system_stability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holding_company_external_administrator_or_foreign_equivalent"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_considers_significant_threat_to_adi_operation_or_soundness"
+              },
+              {
+                "var": "apra_considers_significant_threat_to_depositors"
+              },
+              {
+                "var": "apra_considers_significant_threat_to_system_stability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1)"
+    },
+    {
+      "id": "banking_13a_foreign_administration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) covers the stated foreign application or appointment for a foreign ADI.",
+      "boolean_inputs": [
+        "adi_is_foreign_adi",
+        "foreign_application_for_external_administrator_or_similar",
+        "foreign_external_administrator_or_similar_appointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adi_is_foreign_adi"
+          },
+          {
+            "or": [
+              {
+                "var": "foreign_application_for_external_administrator_or_similar"
+              },
+              {
+                "var": "foreign_external_administrator_or_similar_appointed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1)"
+    },
+    {
+      "id": "banking_13a_target_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1B) permits control or appointment for an eligible Australian target where a condition in (1D)–(1F) holds.",
+      "boolean_inputs": [
+        "target_is_authorised_nohc_or_qualifying_subsidiary",
+        "condition_1d_satisfied",
+        "condition_1e_satisfied",
+        "condition_1f_satisfied",
+        "target_incorporated_in_australia",
+        "target_kind_excluded_by_regulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "target_is_authorised_nohc_or_qualifying_subsidiary"
+          },
+          {
+            "or": [
+              {
+                "var": "condition_1d_satisfied"
+              },
+              {
+                "var": "condition_1e_satisfied"
+              },
+              {
+                "var": "condition_1f_satisfied"
+              }
+            ]
+          },
+          {
+            "var": "target_incorporated_in_australia"
+          },
+          {
+            "not": {
+              "var": "target_kind_excluded_by_regulations"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1B)"
+    },
+    {
+      "id": "banking_13a_essential_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1D) requires the manager-control or intended-control route and an essential-operations finding.",
+      "boolean_inputs": [
+        "statutory_manager_controls_relevant_adi",
+        "conditions_1a_e_and_apra_intends_manager",
+        "apra_considers_target_services_or_business_essential_to_adi"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "statutory_manager_controls_relevant_adi"
+              },
+              {
+                "var": "conditions_1a_e_and_apra_intends_manager"
+              }
+            ]
+          },
+          {
+            "var": "apra_considers_target_services_or_business_essential_to_adi"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1D)"
+    },
+    {
+      "id": "banking_13a_resolution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1E) requires the manager-control or intended-control route and necessity for a listed resolution.",
+      "boolean_inputs": [
+        "statutory_manager_controls_relevant_adi",
+        "conditions_1a_e_and_apra_intends_manager",
+        "apra_considers_target_control_necessary_for_specified_resolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "statutory_manager_controls_relevant_adi"
+              },
+              {
+                "var": "conditions_1a_e_and_apra_intends_manager"
+              }
+            ]
+          },
+          {
+            "var": "apra_considers_target_control_necessary_for_specified_resolution"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1E)"
+    },
+    {
+      "id": "banking_13a_target_distress",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1F) combines target distress or external administration with the APRA necessity finding.",
+      "boolean_inputs": [
+        "target_has_external_administrator",
+        "apra_considers_target_may_not_meet_obligations_without_external_support",
+        "apra_considers_target_may_suspend_without_external_support",
+        "apra_considers_action_necessary_for_adi_operations_or_specified_resolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "target_has_external_administrator"
+              },
+              {
+                "var": "apra_considers_target_may_not_meet_obligations_without_external_support"
+              },
+              {
+                "var": "apra_considers_target_may_suspend_without_external_support"
+              }
+            ]
+          },
+          {
+            "var": "apra_considers_action_necessary_for_adi_operations_or_specified_resolution"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (1F)"
+    },
+    {
+      "id": "banking_13a_manager_apra",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a) identifies APRA as statutory manager when it controls the business under this Subdivision.",
+      "boolean_inputs": [
+        "apra_controls_body_business_under_subdivision"
+      ],
+      "formula": {
+        "var": "apra_controls_body_business_under_subdivision"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (2)"
+    },
+    {
+      "id": "banking_13a_manager_appointee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(b) identifies the appointed administrator as statutory manager.",
+      "boolean_inputs": [
+        "apra_appointed_administrator_controls_business_under_subdivision"
+      ],
+      "formula": {
+        "var": "apra_appointed_administrator_controls_business_under_subdivision"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (2)"
+    },
+    {
+      "id": "banking_13a_priority_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (3) and (3A) apply the asset priority to Australian assets excluding the specified cover-pool interests. Subsection (3AA) preserves statutory-manager powers.",
+      "boolean_inputs": [
+        "adi_unable_to_meet_obligations_or_suspends_payment",
+        "asset_in_australia",
+        "interest_in_issuing_adi_cover_pool"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adi_unable_to_meet_obligations_or_suspends_payment"
+          },
+          {
+            "var": "asset_in_australia"
+          },
+          {
+            "not": {
+              "var": "interest_in_issuing_adi_cover_pool"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (3)"
+    },
+    {
+      "id": "banking_13a_asset_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (4) and (4A) specify shortfall offence elements after statutory exclusions. General criminal responsibility remains separate.",
+      "boolean_inputs": [
+        "body_is_adi",
+        "adjusted_australian_assets_below_adjusted_australian_deposit_liabilities",
+        "apra_authorised_lesser_asset_value"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "adjusted_australian_assets_below_adjusted_australian_deposit_liabilities"
+          },
+          {
+            "not": {
+              "var": "apra_authorised_lesser_asset_value"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (4)"
+    },
+    {
+      "id": "banking_13a_indictable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) classifies the subsection (4) offence as indictable.",
+      "boolean_inputs": [
+        "offence_against_13a_4"
+      ],
+      "formula": {
+        "var": "offence_against_13a_4"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (5)"
+    },
+    {
+      "id": "banking_13a_daily",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) applies to the first day and each subsequent day the offence circumstances continue.",
+      "boolean_inputs": [
+        "section_13a_4_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_13a_4_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "13A",
+      "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+      "extractor_version": 5,
+      "excerpt_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements / subsection (6)"
     }
   ]
 }

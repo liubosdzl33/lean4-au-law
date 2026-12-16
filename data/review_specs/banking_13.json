@@ -1,0 +1,166 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "13",
+  "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+  "provision_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "13(2)": {
+      "start": 388,
+      "end": 723,
+      "sha256": "747c7dd486b298c5fc962b00773556403d47da979fb6bf12220cae0ff627e133"
+    },
+    "13(4)": {
+      "start": 1421,
+      "end": 1633,
+      "sha256": "49df1fb5f612fa1ae8a968b1815cac2e6028861211d328318c5e1c01758b9671"
+    },
+    "13(1)": {
+      "start": 72,
+      "end": 388,
+      "sha256": "3bab0a05a587b972d57751f99c49baf5281c12387c4cf28b164783afe75a3617"
+    },
+    "13(3)": {
+      "start": 723,
+      "end": 1268,
+      "sha256": "c10b227cb5992acce7eb0d4707710bdce0725a47ee2fa621bb27232c0810079d"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_13_information_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipient_is_adi",
+        "notice_in_writing",
+        "information_relates_to_adi_financial_stability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_adi"
+          },
+          {
+            "var": "notice_in_writing"
+          },
+          {
+            "var": "information_relates_to_adi_financial_stability"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits a written requirement for specified financial-stability information within the notice time, including books, accounts or documents.",
+      "passage_ids": [
+        "13(1)"
+      ]
+    },
+    {
+      "id": "banking_13_verification_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "information_supplied_under_13_1",
+        "notice_requires_verification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_supplied_under_13_1"
+          },
+          {
+            "var": "notice_requires_verification"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires verification of information supplied under subsection (1) when the notice requires it.",
+      "passage_ids": [
+        "13(2)"
+      ]
+    },
+    {
+      "id": "banking_13_verification_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "statutory_declaration_verifies_information",
+        "declarant_is_officer_authorised_by_adi"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statutory_declaration_verifies_information"
+          },
+          {
+            "var": "declarant_is_officer_authorised_by_adi"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires a statutory declaration by an officer authorised by the ADI.",
+      "passage_ids": [
+        "13(2)"
+      ]
+    },
+    {
+      "id": "banking_13_immediate_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "body_is_adi",
+        "adi_considers_likely_unable_to_meet_obligations",
+        "adi_considers_about_to_suspend_payment",
+        "adi_immediately_informed_apra"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "or": [
+              {
+                "var": "adi_considers_likely_unable_to_meet_obligations"
+              },
+              {
+                "var": "adi_considers_about_to_suspend_payment"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "adi_immediately_informed_apra"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3) states offence elements for failure to inform APRA immediately. General criminal responsibility remains separate.",
+      "passage_ids": [
+        "13(3)"
+      ]
+    },
+    {
+      "id": "banking_13_investigate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "body_is_adi",
+        "failed_to_comply_with_information_requirement_under_section_13"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "failed_to_comply_with_information_requirement_under_section_13"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) permits investigation or appointment of an investigator after noncompliance.",
+      "passage_ids": [
+        "13(4)"
+      ]
+    }
+  ]
+}

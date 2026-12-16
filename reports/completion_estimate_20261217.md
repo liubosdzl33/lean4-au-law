@@ -1,47 +1,35 @@
-# Completion estimate — 17 December 2026
+# Completion estimate — 17 December 2026, Melbourne
 
-## Latest measured matching pace
+## Current answer
 
-The formalization audit at 05:02 Melbourne time matched 856 headings.
-The audit at 08:14 matched 875. That is 19 additional headings over
-approximately 3.21 hours, or 5.9 headings per hour. At that rate the
-20,726 unmatched headings would take about 3,500 hours, or 146 days of
-continuous work, to receive a first matching rule.
+At the observed local drafting pace, the first pass of the pinned 26-source
+queue has approximately **25 hours** left, assuming uninterrupted operation.
+This is an estimate for processing pending segments, including unsuccessful
+attempts. It excludes retries, semantic review, Lean modelling and legal
+validation. There is no defensible completion date for all Australian law.
 
-This short observation is sensitive to the work mix and time spent on
-other tasks. Matching a heading can cover only part of it. The estimate
-excludes full semantic verification and laws outside the 16-source audit.
-There is no measured nationwide completion time.
+The [live checkpoint estimate](segment_campaign_estimate.json), observed at
+09:20 AEDT, counted 28,054 expected segments, 8,017 unreviewed drafts,
+1,206 failures and 18,831 pending. Across 11.91 hours since the baseline,
+the net rate was approximately 760 segments per hour. The projection is
+sensitive to model availability, retries and segment complexity.
 
-The separate [segment queue report](segment_campaign_estimate.json)
-projects about 25 more hours for the first drafting pass across 26 pinned
-sources. Those drafts remain unreviewed.
+## Formalisation coverage
 
-## Observed pace
+The [coverage audit](formalization_gap.json) matches 3,309 source-bound rules
+to 919 of 23,111 extracted headings across 18 pinned sources, about 4%.
+The remaining 22,192 headings have no matching rule in this audit. A matching
+rule may cover only part of a heading. The heading audit and the segment queue
+use different units and source sets.
 
-Between the 05:30 and 06:42 Melbourne-time commits, Queensland tenancy
-section pins increased from 6 to 131. This is 125 additional pinned sections
-in about 72 minutes, or about 104 per hour. The subsequent entry batch takes
-the count to 141. These are selected source-bound screens, often covering
-only part of a section. The rate is not a rate of complete legal verification.
+The [proposal coverage audit](campaign_coverage_audit.md) is an earlier snapshot
+of draft identities and includes truncated excerpts. Drafts, source matches,
+and successful Lean proofs of model properties do not establish legal fidelity.
 
-The [Commonwealth coverage audit](campaign_coverage_audit.md) identified
-27,250 extracted provision candidates across 25 pinned source versions.
-It reported 2,468 proposals based on truncated excerpts. These are draft
-identities and do not establish complete formalisation or legal fidelity.
-The audit is a dated snapshot, and the local segment campaign is a separate
-unreviewed drafting pass.
+## What remains
 
-## Scale illustration
-
-If 27,250 candidates each took the same effort as one selected Queensland
-section, 104 per hour would imply about 262 hours, or 11 days of continuous
-work. The units and work differ, so this is a hypothetical scale illustration
-for the pinned Commonwealth sample only. It excludes semantic review,
-unmodeled conditions, cross-references, amendments and additional sources.
-
-There is no complete national inventory or measured end-to-end rate for
-fully verified provisions. State and territory laws, subordinate legislation,
-case-dependent interpretation and human legal review are outside this
-calculation. A defensible national completion date requires an inventory,
-a defined verification standard and measured review throughput.
+A nationwide estimate requires a complete inventory of Commonwealth, state
+and territory legislation and subordinate instruments, a defined standard
+for source fidelity, and measured end-to-end review throughput. The current
+checks cover selected logical interactions under supplied assumptions. They
+cannot establish the absence of conflicts across Australian law.

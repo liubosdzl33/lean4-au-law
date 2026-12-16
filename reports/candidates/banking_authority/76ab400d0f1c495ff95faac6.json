@@ -1,0 +1,85 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "8",
+  "provision_key": "v3:c05bc2db95e297b0bfed4631030b7470cdc721e296bca430084ee679a9d86a53",
+  "provision_sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7",
+  "extractor_version": 5,
+  "segment": {
+    "id": "dae134209c80d0de658dd113aabb180936adbec4447454f338a4971f48204919",
+    "provision": "8",
+    "provision_key": "v3:c05bc2db95e297b0bfed4631030b7470cdc721e296bca430084ee679a9d86a53",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 8 Only the Reserve Bank and bodies corporate that are ADIs may carry on banking business",
+    "provision_sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7",
+    "start": 0,
+    "end": 1438,
+    "sha256": "eb1710f5058737906f4ec036ce2c52bf3e204f12cb856281706805204609abd7"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_authorized_to_carry_on_banking_business",
+    "meaning": "true means the entity is the Reserve Bank or an ADI",
+    "inputs": [
+      "is_reserve_bank",
+      "is_adi"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_reserve_bank",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_adi",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "missing context on what constitutes an ADI",
+      "missing context on what constitutes a body corporate",
+      "missing context on what constitutes carrying on banking business"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "is_reserve_bank"
+      },
+      {
+        "var": "is_adi"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 88,
+    "sha256": "f1f01409d91e72c27b077bbbe1ab643090ee6f4b5ef4398fe0415460bc5f1bd2"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1889.58,
+        "prompt_sha256": "a2a4a84bb022a4ab5366172314c477f89221537bf32371bf56ac4c3681e43c2a",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 646,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 130704715
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_royalty/b4b3fb1a7f60317a4fb3b895.json",
+      "reviewed_rule": "taa_12_280_royalty",
+      "variables": [
+        "address",
+        "direction",
+        "royalty"
+      ],
+      "candidate_bindings": {
+        "recipient_address_outside_australia": {
+          "var": "address"
+        },
+        "payer_authorised_to_pay_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_is_royalty": {
+          "var": "royalty"
+        },
+        "recipient_address_outside_australia_on_transaction_record": {
+          "var": "address"
+        },
+        "payer_authorised_to_pay_at_place_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "assumptions": "Assume the address is on a relevant transaction record. The draft omits royalty classification."
+    },
+    {
+      "candidate": "reports/candidates/taa_royalty/2db844d3103ea7ba6c183aca.json",
+      "reviewed_rule": "taa_12_285_scope",
+      "variables": [
+        "person",
+        "agency",
+        "receive",
+        "credit",
+        "payment",
+        "later"
+      ],
+      "candidate_bindings": {
+        "entity_is_person_in_australia": {
+          "var": "person"
+        },
+        "foreign_resident_entitled": {
+          "or": [
+            {
+              "var": "receive"
+            },
+            {
+              "var": "credit"
+            }
+          ]
+        },
+        "payment_received": {
+          "var": "payment"
+        },
+        "entitlement_occurs_after_payment": {
+          "var": "later"
+        }
+      },
+      "reviewed_bindings": {
+        "recipient_is_person_in_australia_or_government_agency": {
+          "or": [
+            {
+              "var": "person"
+            },
+            {
+              "var": "agency"
+            }
+          ]
+        },
+        "receives_payment_of_royalty": {
+          "var": "payment"
+        },
+        "foreign_resident_entitled_to_receive_royalty_or_amount": {
+          "var": "receive"
+        },
+        "foreign_resident_entitled_to_credit_or_dealing": {
+          "var": "credit"
+        }
+      },
+      "assumptions": "Assume the payment is a royalty and entitlement includes receipt or dealing. The draft combines incomplete alternatives and omits the agency route."
+    }
+  ]
+}

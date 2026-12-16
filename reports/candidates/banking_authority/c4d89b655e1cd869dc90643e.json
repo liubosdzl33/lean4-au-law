@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "13",
+  "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+  "provision_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+  "extractor_version": 5,
+  "segment": {
+    "id": "a9cf8a4c6e750711a47befeb9132a444f8ec2736cbc5a75aadeb475363bb3cd9",
+    "provision": "13",
+    "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13 ADI to supply information to APRA",
+    "provision_sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d",
+    "start": 0,
+    "end": 1935,
+    "sha256": "929d3e2dd51a51d4a60c9bd7fdb61ef5d5767e5d2c0ef1a6564ca32b55a6169d"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "adi_must_immediately_inform_apra",
+    "meaning": "true means the ADI must inform APRA without delay when it considers it likely to become unable to meet its obligations or about to suspend payment",
+    "inputs": [
+      "adi_considers_likely_unable_to_meet_obligations",
+      "adi_considers_about_to_suspend_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "adi_considers_likely_unable_to_meet_obligations",
+          "value": true
+        },
+        {
+          "input": "adi_considers_about_to_suspend_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "the context of 'consider' is not modeled",
+      "the obligation to inform is conditional on the ADI's assessment",
+      "the penalty and legal consequences are not modeled as part of the gate"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "adi_considers_likely_unable_to_meet_obligations"
+      },
+      {
+        "var": "adi_considers_about_to_suspend_payment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 757,
+    "end": 882,
+    "sha256": "862c68ca0aa11006261e388f426dc0d4dde93dc9406b11cbc3a3dbfe981a66b8"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2566.32,
+        "prompt_sha256": "786a159346462cf14d33167f492dba4a821e1b11d59c041187def9b12b043ed0",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 799,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 130178401
+      },
+      "error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1745.01,
+        "prompt_sha256": "34aab14b7376f4f182800c0f440cb4466e49248a2c7069d35831868a29896dfe",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 816,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 135145239
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2238.76,
+        "prompt_sha256": "d2da4c5933b9c402ddbb35d2f83f4067cde52d0531f077dd3ba26f7e725db4c9",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 816,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 132705200
+      }
+    }
+  ]
+}

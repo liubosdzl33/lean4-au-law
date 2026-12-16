@@ -1,0 +1,573 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_royalty/b4b3fb1a7f60317a4fb3b895.json",
+      "candidate_sha256": "0905132ad7048da8efcac314c231bfdf5f8958c54456068089f87c75010687e1",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:4cf17a3e4488635188a7297ad93920022f0fbf827d675d58c4eef88cb43db381",
+      "reviewed_rule": "taa_12_280_royalty",
+      "reviewed_formula_sha256": "514fdbec58bbaded40d3063896a8f53a187a7ce86cc6de56ec44a17a3fa0e1c2",
+      "assumptions": "Assume the address is on a relevant transaction record. The draft omits royalty classification.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "address": false,
+            "direction": true,
+            "royalty": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": false,
+            "payer_authorised_to_pay_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payment_is_royalty": false,
+            "recipient_address_outside_australia_on_transaction_record": false,
+            "payer_authorised_to_pay_at_place_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": false,
+            "royalty": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": true,
+            "payer_authorised_to_pay_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "payment_is_royalty": false,
+            "recipient_address_outside_australia_on_transaction_record": true,
+            "payer_authorised_to_pay_at_place_outside_australia": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": true,
+            "royalty": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": true,
+            "payer_authorised_to_pay_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payment_is_royalty": false,
+            "recipient_address_outside_australia_on_transaction_record": true,
+            "payer_authorised_to_pay_at_place_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_royalty/2db844d3103ea7ba6c183aca.json",
+      "candidate_sha256": "abcdf345c39c9c72a59bb04d52c803c828f9bedd282b0ffd2fbc08d549454c45",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+      "reviewed_rule": "taa_12_285_scope",
+      "reviewed_formula_sha256": "fdcd0e9a057a3bc8fcd6428b8be2b200960e45dbc26516708ed5a352f584688c",
+      "assumptions": "Assume the payment is a royalty and entitlement includes receipt or dealing. The draft combines incomplete alternatives and omits the agency route.",
+      "assignments": 64,
+      "differences": 24,
+      "counterexamples": [
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": false,
+            "credit": true,
+            "payment": true,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": false,
+            "credit": true,
+            "payment": true,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": false,
+            "payment": true,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": false,
+            "payment": true,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": true,
+            "payment": true,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": true,
+            "payment": true,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": false,
+            "foreign_resident_entitled": true,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": false,
+            "credit": false,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": false,
+            "credit": false,
+            "payment": true,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": false,
+            "credit": false,
+            "payment": true,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": false,
+            "credit": true,
+            "payment": false,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": false,
+            "credit": true,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": true,
+            "credit": false,
+            "payment": false,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": true,
+            "credit": false,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": true,
+            "credit": true,
+            "payment": false,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": false,
+            "receive": true,
+            "credit": true,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": true,
+            "receive": false,
+            "credit": false,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": true,
+            "receive": false,
+            "credit": false,
+            "payment": true,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": true,
+            "receive": false,
+            "credit": false,
+            "payment": true,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": false,
+            "payment_received": true,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": true,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": true,
+            "receive": false,
+            "credit": true,
+            "payment": false,
+            "later": false
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": false
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "person": true,
+            "agency": true,
+            "receive": false,
+            "credit": true,
+            "payment": false,
+            "later": true
+          },
+          "candidate_inputs": {
+            "entity_is_person_in_australia": true,
+            "foreign_resident_entitled": true,
+            "payment_received": false,
+            "entitlement_occurs_after_payment": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_royalty": false,
+            "foreign_resident_entitled_to_receive_royalty_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "0a4c996cb3cb356da5a9953fdcdf24b6f000b70991dae42a031c44caf3ec54de"
+}

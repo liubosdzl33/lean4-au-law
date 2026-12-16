@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "9B",
+  "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+  "provision_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+  "extractor_version": 5,
+  "segment": {
+    "id": "f5f2d0a4279dba0f11a5d61e58799dfd480c366599e439ed4ce0de9e422c0d26",
+    "provision": "9B",
+    "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9B Bodies that cease to exist or change their names",
+    "provision_sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724",
+    "start": 0,
+    "end": 698,
+    "sha256": "a36488c4954b5e7ead768a428933d17cd5745d6e7720c9f0fe13f26c3f565724"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "notice_given",
+    "meaning": "true means the notice of the fact (cessation of existence or name change) has been published in the Gazette",
+    "inputs": [
+      "apra_satisfied",
+      "body_ceased_to_exist",
+      "body_changed_name"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "apra_satisfied",
+          "value": true
+        },
+        {
+          "input": "body_ceased_to_exist",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "apra_satisfied",
+          "value": true
+        },
+        {
+          "input": "body_changed_name",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the method of publication (other than Gazette) is not modeled",
+      "the legal effect of notice is not fully modeled beyond the publication requirement",
+      "the conditions for APRA's satisfaction are not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "apra_satisfied"
+          },
+          {
+            "var": "body_ceased_to_exist"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "apra_satisfied"
+          },
+          {
+            "var": "body_changed_name"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 198,
+    "end": 362,
+    "sha256": "4c330e5613a076f345004abaf17e86ed570615b6044f2bb34231abe1622a8e05"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2541.46,
+        "prompt_sha256": "7deb5cf5227c4170d07e7eab5a556ec0722f5a2fc827f93fd930d4d5b4b095f8",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 139816964
+      }
+    }
+  ]
+}

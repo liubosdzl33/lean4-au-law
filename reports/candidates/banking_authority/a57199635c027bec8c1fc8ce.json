@@ -1,0 +1,72 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "13A",
+  "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+  "provision_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+  "extractor_version": 5,
+  "segment": {
+    "id": "82bc2facc4d7f41720f2b3ee49c40a0bb067be02e3f2b46b3c4fa707cde98384",
+    "provision": "13A",
+    "provision_key": "v3:227b2c5bf5cee85b9ed481c7be2ca34421688cc52a64b060ccb1abad462c7715",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 13A Consequences of inability or failure of ADI etc. to meet certain requirements",
+    "provision_sha256": "71c4627ff77d382c4ea4b7ec4dfcf0789ba6add80cfc252a1ee1514efb87e363",
+    "start": 5895,
+    "end": 10284,
+    "sha256": "e2b39bc2e7d2f258a70293361cfe236f80f6427fee8cecc26bbdf31c4f12ef95"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "assets_equal_deposit_liabilities",
+    "meaning": "true means the ADI's assets (excluding goodwill and excluded assets) in Australia are equal to or greater than its deposit liabilities in Australia",
+    "inputs": [
+      "assets_equal_deposit_liabilities"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "assets_equal_deposit_liabilities",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L18",
+    "limitations": [
+      "the definition of 'assets' and 'deposit liabilities' is not fully modeled",
+      "the exclusion of goodwill and other assets is not explicitly modeled",
+      "the role of APRA authorization is not modeled as a condition",
+      "the distinction between covered bonds and other assets is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "assets_equal_deposit_liabilities"
+  },
+  "evidence_span": {
+    "start": 8106,
+    "end": 8162,
+    "sha256": "af30a9d25c9e47712f7118390a014c6921edef48b315f4433febd963c9f8e687"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2215.49,
+        "prompt_sha256": "5a7612903e8f5f1a23773686fdb76376222b3ccb214b1d20b424d8899111dc05",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 1465,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 143172631
+      }
+    }
+  ]
+}

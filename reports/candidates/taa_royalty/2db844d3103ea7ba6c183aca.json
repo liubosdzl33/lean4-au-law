@@ -1,0 +1,154 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-285",
+  "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+  "provision_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+  "extractor_version": 5,
+  "segment": {
+    "id": "74ecfeac763005435fd287cd3f4c3ae5af97ea96da49a79ab40241fb1dc84ca3",
+    "provision": "12-285",
+    "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident",
+    "provision_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+    "start": 0,
+    "end": 1022,
+    "sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_amount",
+    "meaning": "true means the entity must withhold the amount from the royalty payment",
+    "inputs": [
+      "entity_is_person_in_australia",
+      "foreign_resident_entitled",
+      "payment_received",
+      "entitlement_occurs_after_payment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_is_person_in_australia",
+          "value": true
+        },
+        {
+          "input": "foreign_resident_entitled",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "entity_is_person_in_australia",
+          "value": true
+        },
+        {
+          "input": "payment_received",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "entity_is_person_in_australia",
+          "value": true
+        },
+        {
+          "input": "entitlement_occurs_after_payment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L8",
+    "limitations": [
+      "the exact timing of withholding is not modeled",
+      "the definition of 'foreign resident' is not modeled",
+      "the definition of 'royalty' is not modeled",
+      "the conditions under which entitlement arises are not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "entity_is_person_in_australia"
+          },
+          {
+            "var": "foreign_resident_entitled"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "entity_is_person_in_australia"
+          },
+          {
+            "var": "payment_received"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "entity_is_person_in_australia"
+          },
+          {
+            "var": "entitlement_occurs_after_payment"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 702,
+    "end": 742,
+    "sha256": "75317f181c54615966fa8f7af7d90f41fb031b61902faa49253c1dd07c9bfb84"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3700.94,
+        "prompt_sha256": "50c0cf196cf3924ea2f146af682a3a673f8456e3a39c2ba951125b34ba182af8",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 568,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 326,
+        "load_duration_ns": 139546716
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4236.62,
+        "prompt_sha256": "48ce11577c8a2c912e073a856b40b8ac11011d2dab72b728a88e2f74637a2677",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 585,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 324,
+        "load_duration_ns": 127437228
+      },
+      "error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3336.99,
+        "prompt_sha256": "dda114b4d5e7e93f3c4c5d9534438edb3d70acf75fbd19f230e4484afca0e2a2",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 588,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 128103020
+      }
+    }
+  ]
+}

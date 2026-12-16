@@ -1,0 +1,104 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-285",
+  "provision_key": "v3:61a14d4d098f9b3874b4f6e47a04ce5bdc6302850e6732114d4596d1222f3354",
+  "provision_sha256": "d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-285(1)": {
+      "start": 55,
+      "end": 702,
+      "sha256": "fb746270b53f4617230f6989a7e167ae99d774f15ba46f3bc8652509b5128bee"
+    },
+    "12-285(2)": {
+      "start": 702,
+      "end": 1022,
+      "sha256": "a4d98bb545e590a180ae11e134c2563ea0470740471c6934afbaa0ecdacf4fdb"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_285_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipient_is_person_in_australia_or_government_agency",
+        "receives_payment_of_royalty",
+        "foreign_resident_entitled_to_receive_royalty_or_amount",
+        "foreign_resident_entitled_to_credit_or_dealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_person_in_australia_or_government_agency"
+          },
+          {
+            "var": "receives_payment_of_royalty"
+          },
+          {
+            "or": [
+              {
+                "var": "foreign_resident_entitled_to_receive_royalty_or_amount"
+              },
+              {
+                "var": "foreign_resident_entitled_to_credit_or_dealing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers a person in Australia or Australian government agency receiving a royalty for a foreign resident, including a part or amount. Section 12-300 limits the amount.",
+      "passage_ids": [
+        "12-285(1)"
+      ]
+    },
+    {
+      "id": "taa_12_285_at_receipt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_285_scope_applies",
+        "foreign_resident_entitled_at_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_285_scope_applies"
+          },
+          {
+            "var": "foreign_resident_entitled_at_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a) requires withholding immediately after receipt when entitlement exists then.",
+      "passage_ids": [
+        "12-285(2)"
+      ]
+    },
+    {
+      "id": "taa_12_285_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_285_scope_applies",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_285_scope_applies"
+          },
+          {
+            "var": "foreign_resident_becomes_entitled_after_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(b) requires withholding immediately after later entitlement.",
+      "passage_ids": [
+        "12-285(2)"
+      ]
+    }
+  ]
+}

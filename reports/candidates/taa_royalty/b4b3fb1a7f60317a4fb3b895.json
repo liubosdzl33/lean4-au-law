@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-280",
+  "provision_key": "v3:4cf17a3e4488635188a7297ad93920022f0fbf827d675d58c4eef88cb43db381",
+  "provision_sha256": "8897400aff0a92748125fab3b196e7f282a32ad42b6662091528c0cfc801845f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "ad20e3edb09e1ffb35f13b3c93d60a106d67d44288df07f10695fe03ee7cc5b4",
+    "provision": "12-280",
+    "provision_key": "v3:4cf17a3e4488635188a7297ad93920022f0fbf827d675d58c4eef88cb43db381",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-280 Royalty payment to overseas person",
+    "provision_sha256": "8897400aff0a92748125fab3b196e7f282a32ad42b6662091528c0cfc801845f",
+    "start": 0,
+    "end": 592,
+    "sha256": "8897400aff0a92748125fab3b196e7f282a32ad42b6662091528c0cfc801845f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_royalty",
+    "meaning": "true means the entity must withhold an amount from a royalty it pays to an entity, or to entities jointly",
+    "inputs": [
+      "recipient_address_outside_australia",
+      "payer_authorised_to_pay_outside_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "recipient_address_outside_australia",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payer_authorised_to_pay_outside_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'any record that is in the payer’s possession, or is kept or maintained on the payer’s behalf, about the transaction to which the royalty relates'",
+      "missing context on what constitutes 'authorised to pay the royalty at a place outside Australia'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "recipient_address_outside_australia"
+      },
+      {
+        "var": "payer_authorised_to_pay_outside_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 144,
+    "sha256": "733f99bce1a40309df61671b1b70afeaa9892c1d3640af90556621f056f363b7"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2341.65,
+        "prompt_sha256": "7d357dc92cb481212507582fdc7a2d6a5c5da6993a8c6e3df8046e1fff6115df",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 452,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 131914075
+      }
+    }
+  ]
+}

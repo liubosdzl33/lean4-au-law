@@ -17,3 +17,4 @@ import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceCompetitionAndConsumerReg
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceActsInterpretationAct1901
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceSocialSecurityAct1991
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceTaxationAdministrationAct1953
+import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceBankingAct1959

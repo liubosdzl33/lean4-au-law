@@ -157,6 +157,8 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/taa_trust.json --output reports/taa_trust_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/taa_abn.json --output reports/taa_abn_bindings.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/taa_foreign.json --output reports/taa_foreign_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/taa_royalty.json --output reports/taa_royalty_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/banking_authority.json --output reports/banking_authority_bindings.json --check
           for candidate in reports/candidates/taa_abn/*.lean; do lake env lean "$candidate"; done
           python3 tools/audit_draft_usage.py --batch reports/next_review_v8_drafts.json,reports/candidates/next_review_v8 --output reports/next_review_v8_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/notices_streams.json --output reports/notices_streams_bindings.json --check

@@ -1,0 +1,335 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "9A",
+  "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+  "provision_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9A(6)": {
+      "start": 4783,
+      "end": 5049,
+      "sha256": "732a762db9a6408b227a60af11e329ffa38b6e4a538e33bbafc8d09600756210"
+    },
+    "9A(7)": {
+      "start": 5049,
+      "end": 5246,
+      "sha256": "0083f11663bdbc41c49bb394024ff3a92ef6560c2b9be8e1f828689a36805de7"
+    },
+    "9A(3)": {
+      "start": 2907,
+      "end": 3499,
+      "sha256": "c546b0fc46306f78bf8d24a76ebe9124213fa72ee1f36ac7bf692906aac31fc7"
+    },
+    "9A(8)": {
+      "start": 5246,
+      "end": 5676,
+      "sha256": "a091be92d238b0d76fe9da43b7c877cfa2a06fab325dcfe399c298adea3992a6"
+    },
+    "9A(1)": {
+      "start": 32,
+      "end": 393,
+      "sha256": "dbd44a78f91f06ea54911bf28a510b9395cabdd076060198ea5d0a6816751688"
+    },
+    "9A(2)": {
+      "start": 393,
+      "end": 2907,
+      "sha256": "ad7ab4abc94fd8abfe3c5404b0578e675e99da820b7efe9e4d2b72681f0d4f02"
+    },
+    "9A(5)": {
+      "start": 4120,
+      "end": 4316,
+      "sha256": "a2537a4664fde5a0bd2abf21d723a4b9f0b0886d5f6785c5fa6ab1c081a12ac1"
+    },
+    "9A(4)": {
+      "start": 3829,
+      "end": 4120,
+      "sha256": "1a258f9133945dabe5557bd2322f67b1a7f16839eb642fe49d2d0f779bac2278"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_9a_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written_revocation_request_to_apra",
+        "apra_satisfied_not_contrary_national_interest",
+        "apra_satisfied_not_contrary_depositor_interests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_revocation_request_to_apra"
+          },
+          {
+            "var": "apra_satisfied_not_contrary_national_interest"
+          },
+          {
+            "var": "apra_satisfied_not_contrary_depositor_interests"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires revocation on written request and both APRA satisfaction findings.",
+      "passage_ids": [
+        "9A(1)"
+      ]
+    },
+    {
+      "id": "banking_9a_discretion_a_c",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "apra_satisfied_material_false_or_misleading_application_information",
+        "apra_satisfied_failure_to_comply_with_listed_requirement",
+        "apra_satisfied_contrary_national_interest"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_material_false_or_misleading_application_information"
+          },
+          {
+            "var": "apra_satisfied_failure_to_comply_with_listed_requirement"
+          },
+          {
+            "var": "apra_satisfied_contrary_national_interest"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a)–(c) provides discretionary grounds. The compliance finding covers the listed Acts, instruments, directions and authority conditions.",
+      "passage_ids": [
+        "9A(2)"
+      ]
+    },
+    {
+      "id": "banking_9a_discretion_d_g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "apra_satisfied_contrary_financial_system_stability",
+        "apra_satisfied_contrary_depositor_interests",
+        "apra_satisfied_unpaid_specified_levy_penalty_or_charge",
+        "apra_satisfied_insolvent_unlikely_to_recover_in_reasonable_time"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_contrary_financial_system_stability"
+          },
+          {
+            "var": "apra_satisfied_contrary_depositor_interests"
+          },
+          {
+            "var": "apra_satisfied_unpaid_specified_levy_penalty_or_charge"
+          },
+          {
+            "var": "apra_satisfied_insolvent_unlikely_to_recover_in_reasonable_time"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(d)–(g) provides further discretionary grounds, including insolvency with unlikely timely return to solvency.",
+      "passage_ids": [
+        "9A(2)"
+      ]
+    },
+    {
+      "id": "banking_9a_discretion_h_k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "apra_satisfied_banking_business_in_australia_ceased",
+        "apra_satisfied_foreign_corporation",
+        "apra_satisfied_unlikely_to_meet_australian_liabilities_in_reasonable_time",
+        "apra_satisfied_foreign_banking_authority_withdrawn",
+        "authority_has_specified_end_day",
+        "apra_satisfied_unlikely_appropriate_to_grant_unlimited_authority_by_end_day"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_banking_business_in_australia_ceased"
+          },
+          {
+            "and": [
+              {
+                "var": "apra_satisfied_foreign_corporation"
+              },
+              {
+                "or": [
+                  {
+                    "var": "apra_satisfied_unlikely_to_meet_australian_liabilities_in_reasonable_time"
+                  },
+                  {
+                    "var": "apra_satisfied_foreign_banking_authority_withdrawn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "authority_has_specified_end_day"
+              },
+              {
+                "var": "apra_satisfied_unlikely_appropriate_to_grant_unlimited_authority_by_end_day"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(h), (j) and (k) provides cessation, foreign-corporation and time-limited authority grounds.",
+      "passage_ids": [
+        "9A(2)"
+      ]
+    },
+    {
+      "id": "banking_9a_procedure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "written_notice_of_reasons_and_submission_right_and_date",
+        "timely_submissions_considered",
+        "submission_deadline_satisfies_3a"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice_of_reasons_and_submission_right_and_date"
+          },
+          {
+            "var": "timely_submissions_considered"
+          },
+          {
+            "var": "submission_deadline_satisfies_3a"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires notice and consideration of timely submissions before subsection (2) revocation, subject to subsection (4).",
+      "passage_ids": [
+        "9A(3)"
+      ]
+    },
+    {
+      "id": "banking_9a_waiver",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "apra_satisfied_procedure_delay_could_be_contrary_national_interest",
+        "apra_satisfied_procedure_delay_could_be_contrary_depositor_interests"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apra_satisfied_procedure_delay_could_be_contrary_national_interest"
+          },
+          {
+            "var": "apra_satisfied_procedure_delay_could_be_contrary_depositor_interests"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) permits APRA to determine that subsection (3) procedures do not apply in the stated delay circumstances.",
+      "passage_ids": [
+        "9A(4)"
+      ]
+    },
+    {
+      "id": "banking_9a_written_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "revocation_under_1_or_2",
+        "revocation_in_writing",
+        "written_notice_given_to_body"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "revocation_under_1_or_2"
+          },
+          {
+            "var": "revocation_in_writing"
+          },
+          {
+            "var": "written_notice_given_to_body"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) requires a written revocation and written notice to the body.",
+      "passage_ids": [
+        "9A(5)"
+      ]
+    },
+    {
+      "id": "banking_9a_gazette",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "revocation_under_1_or_2"
+      ],
+      "formula": {
+        "var": "revocation_under_1_or_2"
+      },
+      "review_note": "Subsection (6) requires Gazette notice after revocation and permits other publication.",
+      "passage_ids": [
+        "9A(6)"
+      ]
+    },
+    {
+      "id": "banking_9a_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "failure_to_give_5_notice_or_6_publication"
+      ],
+      "formula": {
+        "var": "failure_to_give_5_notice_or_6_publication"
+      },
+      "review_note": "Subsection (7) preserves validity despite failure to give the written notice under (5) or publish under (6).",
+      "passage_ids": [
+        "9A(7)"
+      ]
+    },
+    {
+      "id": "banking_9a_review",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "decision_refuses_revocation",
+        "decision_revokes_authority",
+        "procedures_waived_under_4",
+        "authority_has_specified_end_day"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "decision_refuses_revocation"
+          },
+          {
+            "and": [
+              {
+                "var": "decision_revokes_authority"
+              },
+              {
+                "not": {
+                  "var": "procedures_waived_under_4"
+                }
+              },
+              {
+                "not": {
+                  "var": "authority_has_specified_end_day"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (8) applies Part VI to refusal to revoke and to revocation except the specified waiver or time-limited cases.",
+      "passage_ids": [
+        "9A(8)"
+      ]
+    }
+  ]
+}

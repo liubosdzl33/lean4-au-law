@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "10",
+  "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+  "provision_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+  "extractor_version": 5,
+  "segment": {
+    "id": "2de38e09bf645f7ec144f06ecc909458aa6aaca39f4146fd9fa52f009f93e439",
+    "provision": "10",
+    "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 10 APRA to be supplied with certain documents",
+    "provision_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+    "start": 0,
+    "end": 1492,
+    "sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "gate_alteration_notified",
+    "meaning": "true means the ADI has made an alteration to its constitutive documents and has provided a verified written statement to APRA within 3 months",
+    "inputs": [
+      "alteration_made",
+      "statement_given",
+      "statement_verified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "alteration_made",
+          "value": true
+        },
+        {
+          "input": "statement_given",
+          "value": true
+        },
+        {
+          "input": "statement_verified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "missing context on what constitutes an alteration",
+      "missing context on what is required in the written statement",
+      "missing context on what constitutes a senior officer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "alteration_made"
+      },
+      {
+        "var": "statement_given"
+      },
+      {
+        "var": "statement_verified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1068,
+    "end": 1171,
+    "sha256": "eca55c80c196d9e6af946fcfc36d9653e637ad2d4fb5515f2ed17558f154fabe"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2210.09,
+        "prompt_sha256": "da8c10f147bc46c12fdc3f43e0b1b9dea84e4b9d1eba0d03a84584032787c2e8",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 642,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 128717120
+      }
+    }
+  ]
+}

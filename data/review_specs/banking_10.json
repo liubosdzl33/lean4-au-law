@@ -1,0 +1,101 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "10",
+  "provision_key": "v3:11281ad2efed2db134988806d09037273f93685bf63b266150401becd6ef8709",
+  "provision_sha256": "d63622c4751421e1933089b3c0a64c3b527516c5042f8a829c4e2e000d2441c8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "10(2)": {
+      "start": 312,
+      "end": 578,
+      "sha256": "c33adcc63beec8ce3fd59a382a07c604e65eed471ab0da2afbf4f664b12a3050"
+    },
+    "10(1)": {
+      "start": 46,
+      "end": 312,
+      "sha256": "e3057f3f401c8ee145466a3769620d6b3404abb30da179596d9f8f756e1e8aef"
+    },
+    "10(3)": {
+      "start": 578,
+      "end": 1492,
+      "sha256": "1ec2f9bd5348e108dfe99f1503f39b81bb5b3af33c5e24c1527b81ac47df4dcd"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_10_documents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "body_corporate_application_under_part"
+      ],
+      "formula": {
+        "var": "body_corporate_application_under_part"
+      },
+      "review_note": "Subsection (1) requires the constituting document to accompany the application.",
+      "passage_ids": [
+        "10(1)"
+      ]
+    },
+    {
+      "id": "banking_10_verification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "copy_furnished_under_10_1",
+        "verified_by_senior_officer_statutory_declaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copy_furnished_under_10_1"
+          },
+          {
+            "var": "verified_by_senior_officer_statutory_declaration"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires verification of each furnished copy by a senior officer’s statutory declaration.",
+      "passage_ids": [
+        "10(2)"
+      ]
+    },
+    {
+      "id": "banking_10_alteration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "body_is_adi",
+        "constituting_document_altered",
+        "compliant_written_statement_within_three_months",
+        "section_11_determination_in_force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "constituting_document_altered"
+          },
+          {
+            "not": {
+              "var": "compliant_written_statement_within_three_months"
+            }
+          },
+          {
+            "not": {
+              "var": "section_11_determination_in_force"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3) states offence elements for failure to provide the verified alteration statement within three months, subject to section 11.",
+      "passage_ids": [
+        "10(3)"
+      ]
+    }
+  ]
+}

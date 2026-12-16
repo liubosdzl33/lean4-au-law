@@ -1,0 +1,342 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_authority/9ef2b4489020910774b15a3e.json",
+      "candidate_sha256": "8bff383a26ff00ec7ae187de8bca1e8aef7133ecd7cf8cfff21211d8f45ef711",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+      "reviewed_rule": "banking_9_grant_form",
+      "reviewed_formula_sha256": "2d5bebc04d3efd8bb8cca0791264ca33c9b88ab36dae57279ef8a7d9903df085",
+      "assumptions": "The reviewed screen checks form only. The draft also requires application and grant.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "application": false,
+            "grant": false,
+            "writing": true,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "application_made": false,
+            "apra_grants_authority": false,
+            "authority_in_writing": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "authority_in_writing": true,
+            "written_notice_to_body": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "application": false,
+            "grant": true,
+            "writing": true,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "application_made": false,
+            "apra_grants_authority": true,
+            "authority_in_writing": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "authority_in_writing": true,
+            "written_notice_to_body": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "application": true,
+            "grant": false,
+            "writing": true,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "apra_grants_authority": false,
+            "authority_in_writing": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "authority_in_writing": true,
+            "written_notice_to_body": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/4483e55ab3231ad25ddd461d.json",
+      "candidate_sha256": "462f2ba619199dd29464c85209215c9a7fd4589f0cb9d4820670a6d8c3f75e22",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+      "reviewed_rule": "banking_9a_written_notice",
+      "reviewed_formula_sha256": "5a9aecb52737014b86ea078067c4ab533d9a7f08df107ebccad69eba2a003a9a",
+      "assumptions": "Interpret the draft as the writing requirement. It omits the scope and written notice to the body.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "writing": true,
+            "revocation": false,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "revocation_must_be_in_writing": true
+          },
+          "reviewed_inputs": {
+            "revocation_under_1_or_2": false,
+            "revocation_in_writing": true,
+            "written_notice_given_to_body": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "writing": true,
+            "revocation": false,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "revocation_must_be_in_writing": true
+          },
+          "reviewed_inputs": {
+            "revocation_under_1_or_2": false,
+            "revocation_in_writing": true,
+            "written_notice_given_to_body": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "writing": true,
+            "revocation": true,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "revocation_must_be_in_writing": true
+          },
+          "reviewed_inputs": {
+            "revocation_under_1_or_2": true,
+            "revocation_in_writing": true,
+            "written_notice_given_to_body": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/41457974f5f5f363dfb10b4e.json",
+      "candidate_sha256": "77d47b7be488ac27c284a3e9a113d4b71fa6f518a77c4fcf731cf7dd3341bc4c",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:674b9a6698956457eca4733b6d21a7f21cf7d8c64bc6321c956121247c6f4779",
+      "reviewed_rule": "banking_9b_publish",
+      "reviewed_formula_sha256": "34e29edbe3f94f3fe2a01ccb84cba42f11d66b3e995e6a4fc276fb57f00cd8d0",
+      "assumptions": "Assume APRA satisfaction concerns the stated event. The draft omits section 9 authority.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "satisfied": true,
+            "ceased": false,
+            "renamed": true,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "apra_satisfied": true,
+            "body_ceased_to_exist": false,
+            "body_changed_name": true
+          },
+          "reviewed_inputs": {
+            "body_has_section_9_authority": false,
+            "apra_satisfied_body_ceased_to_exist": false,
+            "apra_satisfied_body_changed_name": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "satisfied": true,
+            "ceased": true,
+            "renamed": false,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "apra_satisfied": true,
+            "body_ceased_to_exist": true,
+            "body_changed_name": false
+          },
+          "reviewed_inputs": {
+            "body_has_section_9_authority": false,
+            "apra_satisfied_body_ceased_to_exist": true,
+            "apra_satisfied_body_changed_name": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "satisfied": true,
+            "ceased": true,
+            "renamed": true,
+            "authority": false
+          },
+          "candidate_inputs": {
+            "apra_satisfied": true,
+            "body_ceased_to_exist": true,
+            "body_changed_name": true
+          },
+          "reviewed_inputs": {
+            "body_has_section_9_authority": false,
+            "apra_satisfied_body_ceased_to_exist": true,
+            "apra_satisfied_body_changed_name": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/c4d89b655e1cd869dc90643e.json",
+      "candidate_sha256": "7625f4b00ceb88c16e2f2d19422ef2e44f39cf0e4416396157dd3dd274c90329",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:b13d04d1844ac57438fe00f6bc47366dccd89553a59acbe6ba42bd582d17b935",
+      "reviewed_rule": "banking_13_immediate_notice",
+      "reviewed_formula_sha256": "f1f0d19df24ad4e84234a077e0c916a6c27eb6cce31b9b133e819cda690bad2e",
+      "assumptions": "The draft requires both risk findings and omits ADI status and failure to notify immediately.",
+      "assignments": 16,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "unable": false,
+            "suspend": true,
+            "adi": true,
+            "informed": false
+          },
+          "candidate_inputs": {
+            "adi_considers_likely_unable_to_meet_obligations": false,
+            "adi_considers_about_to_suspend_payment": true
+          },
+          "reviewed_inputs": {
+            "body_is_adi": true,
+            "adi_considers_likely_unable_to_meet_obligations": false,
+            "adi_considers_about_to_suspend_payment": true,
+            "adi_immediately_informed_apra": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unable": true,
+            "suspend": false,
+            "adi": true,
+            "informed": false
+          },
+          "candidate_inputs": {
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": false
+          },
+          "reviewed_inputs": {
+            "body_is_adi": true,
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": false,
+            "adi_immediately_informed_apra": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unable": true,
+            "suspend": true,
+            "adi": false,
+            "informed": false
+          },
+          "candidate_inputs": {
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true
+          },
+          "reviewed_inputs": {
+            "body_is_adi": false,
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true,
+            "adi_immediately_informed_apra": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unable": true,
+            "suspend": true,
+            "adi": false,
+            "informed": true
+          },
+          "candidate_inputs": {
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true
+          },
+          "reviewed_inputs": {
+            "body_is_adi": false,
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true,
+            "adi_immediately_informed_apra": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unable": true,
+            "suspend": true,
+            "adi": true,
+            "informed": true
+          },
+          "candidate_inputs": {
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true
+          },
+          "reviewed_inputs": {
+            "body_is_adi": true,
+            "adi_considers_likely_unable_to_meet_obligations": true,
+            "adi_considers_about_to_suspend_payment": true,
+            "adi_immediately_informed_apra": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d99282c1a1199b0a4330f103cfe63cb1df79818d01c42b291bdbe74bf2470efc"
+}

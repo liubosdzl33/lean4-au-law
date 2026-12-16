@@ -1,0 +1,143 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_authority/9ef2b4489020910774b15a3e.json",
+      "reviewed_rule": "banking_9_grant_form",
+      "variables": [
+        "application",
+        "grant",
+        "writing",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "apra_grants_authority": {
+          "var": "grant"
+        },
+        "authority_in_writing": {
+          "var": "writing"
+        },
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "authority_in_writing": {
+          "var": "writing"
+        },
+        "written_notice_to_body": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "The reviewed screen checks form only. The draft also requires application and grant."
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/4483e55ab3231ad25ddd461d.json",
+      "reviewed_rule": "banking_9a_written_notice",
+      "variables": [
+        "writing",
+        "revocation",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "revocation_must_be_in_writing": {
+          "var": "writing"
+        }
+      },
+      "reviewed_bindings": {
+        "revocation_under_1_or_2": {
+          "var": "revocation"
+        },
+        "revocation_in_writing": {
+          "var": "writing"
+        },
+        "written_notice_given_to_body": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "Interpret the draft as the writing requirement. It omits the scope and written notice to the body."
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/41457974f5f5f363dfb10b4e.json",
+      "reviewed_rule": "banking_9b_publish",
+      "variables": [
+        "satisfied",
+        "ceased",
+        "renamed",
+        "authority"
+      ],
+      "candidate_bindings": {
+        "apra_satisfied": {
+          "var": "satisfied"
+        },
+        "body_ceased_to_exist": {
+          "var": "ceased"
+        },
+        "body_changed_name": {
+          "var": "renamed"
+        }
+      },
+      "reviewed_bindings": {
+        "body_has_section_9_authority": {
+          "var": "authority"
+        },
+        "apra_satisfied_body_ceased_to_exist": {
+          "and": [
+            {
+              "var": "satisfied"
+            },
+            {
+              "var": "ceased"
+            }
+          ]
+        },
+        "apra_satisfied_body_changed_name": {
+          "and": [
+            {
+              "var": "satisfied"
+            },
+            {
+              "var": "renamed"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume APRA satisfaction concerns the stated event. The draft omits section 9 authority."
+    },
+    {
+      "candidate": "reports/candidates/banking_authority/c4d89b655e1cd869dc90643e.json",
+      "reviewed_rule": "banking_13_immediate_notice",
+      "variables": [
+        "unable",
+        "suspend",
+        "adi",
+        "informed"
+      ],
+      "candidate_bindings": {
+        "adi_considers_likely_unable_to_meet_obligations": {
+          "var": "unable"
+        },
+        "adi_considers_about_to_suspend_payment": {
+          "var": "suspend"
+        }
+      },
+      "reviewed_bindings": {
+        "body_is_adi": {
+          "var": "adi"
+        },
+        "adi_considers_likely_unable_to_meet_obligations": {
+          "var": "unable"
+        },
+        "adi_considers_about_to_suspend_payment": {
+          "var": "suspend"
+        },
+        "adi_immediately_informed_apra": {
+          "var": "informed"
+        }
+      },
+      "assumptions": "The draft requires both risk findings and omits ADI status and failure to notify immediately."
+    }
+  ]
+}

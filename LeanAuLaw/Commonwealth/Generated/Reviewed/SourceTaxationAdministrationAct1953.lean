@@ -1696,6 +1696,87 @@ theorem taa_12_300_cap_depends_on_amount_withheld_does_not_exceed_remaining_with
 theorem taa_12_300_cap_rejecting_assignment :
     taa_12_300_cap false false = false := rfl
 
+/- Reviewed on 2026-12-17. Section 12-280 covers royalties where any recipient has an overseas address on a relevant transaction record or payment is authorised overseas. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-280 Royalty payment to overseas person.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 8897400aff0a92748125fab3b196e7f282a32ad42b6662091528c0cfc801845f. -/
+def taa_12_280_royalty (payment_is_royalty recipient_address_outside_australia_on_transaction_record payer_authorised_to_pay_at_place_outside_australia : Bool) : Bool :=
+  (payment_is_royalty && (recipient_address_outside_australia_on_transaction_record || payer_authorised_to_pay_at_place_outside_australia))
+theorem taa_12_280_royalty_satisfying_assignment :
+    taa_12_280_royalty true false true = true := rfl
+theorem taa_12_280_royalty_depends_on_payment_is_royalty :
+    (taa_12_280_royalty false false true = false) ∧
+      taa_12_280_royalty true false true = true := by constructor <;> rfl
+theorem taa_12_280_royalty_depends_on_recipient_address_outside_australia_on_transaction_record :
+    (taa_12_280_royalty true false false = false) ∧
+      taa_12_280_royalty true true false = true := by constructor <;> rfl
+theorem taa_12_280_royalty_depends_on_payer_authorised_to_pay_at_place_outside_australia :
+    (taa_12_280_royalty true false false = false) ∧
+      taa_12_280_royalty true false true = true := by constructor <;> rfl
+theorem taa_12_280_royalty_rejecting_assignment :
+    taa_12_280_royalty false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers a person in Australia or Australian government agency receiving a royalty for a foreign resident, including a part or amount. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867. -/
+def taa_12_285_scope (recipient_is_person_in_australia_or_government_agency receives_payment_of_royalty foreign_resident_entitled_to_receive_royalty_or_amount foreign_resident_entitled_to_credit_or_dealing : Bool) : Bool :=
+  (recipient_is_person_in_australia_or_government_agency && receives_payment_of_royalty && (foreign_resident_entitled_to_receive_royalty_or_amount || foreign_resident_entitled_to_credit_or_dealing))
+theorem taa_12_285_scope_satisfying_assignment :
+    taa_12_285_scope true true false true = true := rfl
+theorem taa_12_285_scope_depends_on_recipient_is_person_in_australia_or_government_agency :
+    (taa_12_285_scope false true false true = false) ∧
+      taa_12_285_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_285_scope_depends_on_receives_payment_of_royalty :
+    (taa_12_285_scope true false false true = false) ∧
+      taa_12_285_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_285_scope_depends_on_foreign_resident_entitled_to_receive_royalty_or_amount :
+    (taa_12_285_scope true true false false = false) ∧
+      taa_12_285_scope true true true false = true := by constructor <;> rfl
+theorem taa_12_285_scope_depends_on_foreign_resident_entitled_to_credit_or_dealing :
+    (taa_12_285_scope true true false false = false) ∧
+      taa_12_285_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_285_scope_rejecting_assignment :
+    taa_12_285_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) requires withholding immediately after receipt when entitlement exists then.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867. -/
+def taa_12_285_at_receipt (section_12_285_scope_applies foreign_resident_entitled_at_receipt : Bool) : Bool :=
+  (section_12_285_scope_applies && foreign_resident_entitled_at_receipt)
+theorem taa_12_285_at_receipt_satisfying_assignment :
+    taa_12_285_at_receipt true true = true := rfl
+theorem taa_12_285_at_receipt_depends_on_section_12_285_scope_applies :
+    (taa_12_285_at_receipt false true = false) ∧
+      taa_12_285_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_285_at_receipt_depends_on_foreign_resident_entitled_at_receipt :
+    (taa_12_285_at_receipt true false = false) ∧
+      taa_12_285_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_285_at_receipt_rejecting_assignment :
+    taa_12_285_at_receipt false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(b) requires withholding immediately after later entitlement.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Royalties / section 12-285 Royalty payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: d1d487afc6269a5b4349c175d214fffc7d911b71b34fade51d607a5ee5793867. -/
+def taa_12_285_later (section_12_285_scope_applies foreign_resident_becomes_entitled_after_receipt : Bool) : Bool :=
+  (section_12_285_scope_applies && foreign_resident_becomes_entitled_after_receipt)
+theorem taa_12_285_later_satisfying_assignment :
+    taa_12_285_later true true = true := rfl
+theorem taa_12_285_later_depends_on_section_12_285_scope_applies :
+    (taa_12_285_later false true = false) ∧
+      taa_12_285_later true true = true := by constructor <;> rfl
+theorem taa_12_285_later_depends_on_foreign_resident_becomes_entitled_after_receipt :
+    (taa_12_285_later true false = false) ∧
+      taa_12_285_later true true = true := by constructor <;> rfl
+theorem taa_12_285_later_rejecting_assignment :
+    taa_12_285_later false false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -2583,5 +2664,53 @@ theorem taa_12_300_cap_input_assignments_are_distinct : (booleanAssignments 2).N
 theorem taa_12_300_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem taa_12_300_cap_truth_table_true_count : booleanTrueCount taa_12_300_cap_truth_table = 1 := by decide
 theorem taa_12_300_cap_truth_table_false_count : booleanFalseCount taa_12_300_cap_truth_table = 3 := by decide
+
+def taa_12_280_royalty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payment_is_royalty, recipient_address_outside_australia_on_transaction_record, payer_authorised_to_pay_at_place_outside_australia] =>
+        taa_12_280_royalty payment_is_royalty recipient_address_outside_australia_on_transaction_record payer_authorised_to_pay_at_place_outside_australia
+    | _ => false)
+theorem taa_12_280_royalty_truth_table_row_count : taa_12_280_royalty_truth_table.length = 8 := by simp [taa_12_280_royalty_truth_table, booleanAssignments_length]
+theorem taa_12_280_royalty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_280_royalty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_280_royalty_truth_table_true_count : booleanTrueCount taa_12_280_royalty_truth_table = 3 := by decide
+theorem taa_12_280_royalty_truth_table_false_count : booleanFalseCount taa_12_280_royalty_truth_table = 5 := by decide
+
+def taa_12_285_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [recipient_is_person_in_australia_or_government_agency, receives_payment_of_royalty, foreign_resident_entitled_to_receive_royalty_or_amount, foreign_resident_entitled_to_credit_or_dealing] =>
+        taa_12_285_scope recipient_is_person_in_australia_or_government_agency receives_payment_of_royalty foreign_resident_entitled_to_receive_royalty_or_amount foreign_resident_entitled_to_credit_or_dealing
+    | _ => false)
+theorem taa_12_285_scope_truth_table_row_count : taa_12_285_scope_truth_table.length = 16 := by simp [taa_12_285_scope_truth_table, booleanAssignments_length]
+theorem taa_12_285_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_285_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_285_scope_truth_table_true_count : booleanTrueCount taa_12_285_scope_truth_table = 3 := by decide
+theorem taa_12_285_scope_truth_table_false_count : booleanFalseCount taa_12_285_scope_truth_table = 13 := by decide
+
+def taa_12_285_at_receipt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_285_scope_applies, foreign_resident_entitled_at_receipt] =>
+        taa_12_285_at_receipt section_12_285_scope_applies foreign_resident_entitled_at_receipt
+    | _ => false)
+theorem taa_12_285_at_receipt_truth_table_row_count : taa_12_285_at_receipt_truth_table.length = 4 := by simp [taa_12_285_at_receipt_truth_table, booleanAssignments_length]
+theorem taa_12_285_at_receipt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_285_at_receipt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_285_at_receipt_truth_table_true_count : booleanTrueCount taa_12_285_at_receipt_truth_table = 1 := by decide
+theorem taa_12_285_at_receipt_truth_table_false_count : booleanFalseCount taa_12_285_at_receipt_truth_table = 3 := by decide
+
+def taa_12_285_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_285_scope_applies, foreign_resident_becomes_entitled_after_receipt] =>
+        taa_12_285_later section_12_285_scope_applies foreign_resident_becomes_entitled_after_receipt
+    | _ => false)
+theorem taa_12_285_later_truth_table_row_count : taa_12_285_later_truth_table.length = 4 := by simp [taa_12_285_later_truth_table, booleanAssignments_length]
+theorem taa_12_285_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_285_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_285_later_truth_table_true_count : booleanTrueCount taa_12_285_later_truth_table = 1 := by decide
+theorem taa_12_285_later_truth_table_false_count : booleanFalseCount taa_12_285_later_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

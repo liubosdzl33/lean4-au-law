@@ -1,0 +1,100 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "9",
+  "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+  "provision_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+  "extractor_version": 5,
+  "segment": {
+    "id": "b8f725dc9e7f212915a8975b0eea45c202842981d550d727cb2ad134a76b2266",
+    "provision": "9",
+    "provision_key": "v3:3f2e7f430aff943948fba0f72b500f85694bf348f007bc8d863b8b9ada151c50",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9 Authority to carry on banking business",
+    "provision_sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721",
+    "start": 0,
+    "end": 1492,
+    "sha256": "1f5131d0b52c7b3ec22d44f0fc96a93864e6a41ff1f56b52303bd49eaa26d721"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "authority_granted",
+    "meaning": "true means APRA has granted the body corporate an authority to carry on banking business in Australia",
+    "inputs": [
+      "application_made",
+      "apra_grants_authority",
+      "authority_in_writing",
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_made",
+          "value": true
+        },
+        {
+          "input": "apra_grants_authority",
+          "value": true
+        },
+        {
+          "input": "authority_in_writing",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the condition does not account for the revocation power under section 9A",
+      "the condition does not account for the refusal criteria under subsection (3A)",
+      "the condition does not account for the publication requirement under subsection (4)",
+      "the condition does not account for the applicability of Part VI under subsection (6)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_made"
+      },
+      {
+        "var": "apra_grants_authority"
+      },
+      {
+        "var": "authority_in_writing"
+      },
+      {
+        "var": "notice_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 486,
+    "end": 733,
+    "sha256": "8226e86d042f8eb35e8b26ca97533c6e035fc134f7da48336ed6d8e23476d76c"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2467.88,
+        "prompt_sha256": "2103c38dfd808ac2ebf0225aa5e94c107e6025ebb2338cf2c4975a2ab5d6f35d",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 613,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 130959125
+      }
+    }
+  ]
+}

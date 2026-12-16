@@ -23,6 +23,7 @@ import LeanAuLaw.Commonwealth.InvestmentWithholding
 import LeanAuLaw.Commonwealth.TrustWithholding
 import LeanAuLaw.Commonwealth.AbnWithholding
 import LeanAuLaw.Commonwealth.ForeignWithholding
+import LeanAuLaw.Commonwealth.BankingAuthority
 import LeanAuLaw.Commonwealth.CompanyExecution
 import LeanAuLaw.Commonwealth.FairWork
 import LeanAuLaw.Commonwealth.MaximumWeeklyHours

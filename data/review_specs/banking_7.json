@@ -1,0 +1,105 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "7",
+  "provision_key": "v3:0860cd3c7f19de7af2129aa45cbba434174c8f262b4cd89248a87536dcfb0889",
+  "provision_sha256": "e208e8ca29b482feeeaa665004e22957581e68116228522863c1cfde4051be9e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "7(2)": {
+      "start": 449,
+      "end": 513,
+      "sha256": "eab2454a7c35face6624eb6eebf197c8d63998d4e71d8a71e304459929afe1fd"
+    },
+    "7(1)": {
+      "start": 72,
+      "end": 449,
+      "sha256": "c505b030e105105b25378740c8ae18afbd73ecf991511e37dc8e715821f32e7f"
+    },
+    "7(3)": {
+      "start": 513,
+      "end": 1118,
+      "sha256": "4427d1188fb01a31a10a7dbf5fc88c6fec2387594591fadec4e1ae35a9cf49d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_7_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "carries_on_banking_business_in_australia",
+        "person_is_body_corporate",
+        "section_11_determination_in_force"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "carries_on_banking_business_in_australia"
+          },
+          {
+            "not": {
+              "var": "person_is_body_corporate"
+            }
+          },
+          {
+            "not": {
+              "var": "section_11_determination_in_force"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) states the offence elements for a non-corporate person. General criminal responsibility remains to be assessed.",
+      "passage_ids": [
+        "7(1)"
+      ]
+    },
+    {
+      "id": "banking_7_indictable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offence_against_section_7_1"
+      ],
+      "formula": {
+        "var": "offence_against_section_7_1"
+      },
+      "review_note": "Subsection (2) classifies an offence against subsection (1) as indictable.",
+      "passage_ids": [
+        "7(2)"
+      ]
+    },
+    {
+      "id": "banking_7_daily",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_7_1_offence_circumstances",
+        "first_day_of_offence",
+        "subsequent_day_circumstances_continue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_7_1_offence_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "first_day_of_offence"
+              },
+              {
+                "var": "subsequent_day_circumstances_continue"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) provides for the first day and subsequent days on which the circumstances continue.",
+      "passage_ids": [
+        "7(3)"
+      ]
+    }
+  ]
+}

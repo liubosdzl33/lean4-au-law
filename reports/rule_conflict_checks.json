@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f4ef504bc74d34960ad1be9137b1a448521f289ded8c07a235adcc762599f04e",
+  "scenarios_sha256": "308f53a6170950bb821ec0e6304f7d0e2c4fc23bf835fbe4ac83984d9aca267c",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8658,6 +8658,113 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-255",
           "sha256": "4b790af684dec82a5992bf5f734036fc495003bd164782e9870a68fe70df28af"
+        }
+      ]
+    },
+    {
+      "id": "banking-noncorp-corp-elements",
+      "interpretation": "Sections 7 and 8 have different corporate status requirements for the same person.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_7_elements",
+          "source_key": "banking-act-1959",
+          "provision": "7",
+          "sha256": "e205432ff8fdc1d17b84f67990ed409daa53b1b55fdf414a50381b044af41c11"
+        },
+        {
+          "id": "banking_8_elements",
+          "source_key": "banking-act-1959",
+          "provision": "8",
+          "sha256": "9ca3839c72125047476fef4b59123dc2f8195e920159292a107371157d44eb71"
+        }
+      ]
+    },
+    {
+      "id": "banking-shortfall-authorised",
+      "interpretation": "An authorised lesser asset value excludes the 13A(4) offence screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_13a_asset_shortfall",
+          "source_key": "banking-act-1959",
+          "provision": "13A",
+          "sha256": "bbe83c8280d1bd3908b8662e31db653b27daa49fca2a224efc24d4ccc9330ffd"
+        }
+      ]
+    },
+    {
+      "id": "banking-immediate-notice-given",
+      "interpretation": "Immediate notification excludes the 13(3) failure screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_13_immediate_notice",
+          "source_key": "banking-act-1959",
+          "provision": "13",
+          "sha256": "11979dd2a1e4c29ba93196a3904af770f13cf728547d512311243bcd88961232"
+        }
+      ]
+    },
+    {
+      "id": "banking-revocation-missing-notice",
+      "interpretation": "The 9A(5) notice requirement screen needs written notice to the body.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_9a_written_notice",
+          "source_key": "banking-act-1959",
+          "provision": "9A",
+          "sha256": "c944e1fbe4db2dd123fa905734c4df6199c9a85eb8a86a98c0bd39fd9ba41965"
+        }
+      ]
+    },
+    {
+      "id": "taa-royalty-timing",
+      "interpretation": "Receipt-time and subsequent entitlement refer to distinct times for the same entitlement.",
+      "expect": "disjoint",
+      "assignments": 6,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_285_at_receipt",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-285",
+          "sha256": "c840d31c720357ad5f21d1f79e949935baf637fa79fc024c1810ef1fc0d8aac0"
+        },
+        {
+          "id": "taa_12_285_later",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-285",
+          "sha256": "b56585c79835f74a9df8d939d89315aa88dfe7bd2ffa50cb40833559d3943aca"
         }
       ]
     }

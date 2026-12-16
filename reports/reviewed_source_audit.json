@@ -1,11 +1,12 @@
 {
-  "created_at_utc": "2026-12-16T22:09:28.578947+00:00",
-  "ledger_sha256": "417b105c83c5d4c3b6ed960797b6abc15aae5ea14b6ae40cda8c7ac64f0e9c92",
-  "manifest_sha256": "32621e928794874911ce389bea3e94903dedb69169ac71635d4f3c9a12adde78",
-  "checked_in_lean_sha256": "91b4e3100b85af8e03475a6c34eb9c6debcc7f2384e27f70bfd6d4ae27c511dc",
+  "created_at_utc": "2026-12-16T22:20:15.736773+00:00",
+  "ledger_sha256": "8068e449aa3fa541e170a04111658f3eac2b3bfdfe244364543c82135093cd4d",
+  "manifest_sha256": "1903106c780b30581767463629d68ee6dd53fc9617f4a743a86f1d73fcb81139",
+  "checked_in_lean_sha256": "becd26077022a5dd8acffb1eaeb49ca6d7832e7ae3eaa49722570e0e703eef83",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "25a380805bcc57bf5002814033735d6491bb20ee5880ec4b97c38c94eea2945e",
+    "Reviewed/SourceBankingAct1959.lean": "b9a1f308dec3d03c1280b6c9b8027a2c5c3f2226710c0038c13b287bd2d51f2d",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "73c1f0c13cf27bedadace375c309254f0f3f99ea2b2d3c282f5fe21bab2ca148",
     "Reviewed/SourceCorporationsAct2001.lean": "5b53e6680edae258acc3923c181d4fdc15f7fb44d7799cc9f80a5e0db9239513",
@@ -21,16 +22,21 @@
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "42dab513ce398091bdc3146be86d1899432a77a13bfa03e4da54517729c527cf",
     "Reviewed/SourceNdisSupportsForParticipantsRules2013.lean": "d1d9fc08365f75252bd462d294f7ff6f625d169a03f6dba5eb7e0b7a8286a88c",
     "Reviewed/SourceSocialSecurityAct1991.lean": "912e895ad179a061ded5ca7b81852937a7cf73fc1f2d053a3c3b74f90d3de532",
-    "Reviewed/SourceTaxationAdministrationAct1953.lean": "96c57520ee55d13f610e5e7a0d86ee7f7b168d4d2886d2226416674cbb9e0f95",
-    "ReviewedRules.lean": "91b4e3100b85af8e03475a6c34eb9c6debcc7f2384e27f70bfd6d4ae27c511dc"
+    "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
+    "ReviewedRules.lean": "becd26077022a5dd8acffb1eaeb49ca6d7832e7ae3eaa49722570e0e703eef83"
   },
-  "rule_count": 3257,
-  "title_section_pairs": 908,
+  "rule_count": 3309,
+  "title_section_pairs": 918,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
       "version_id": "C2026C00117",
       "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+    },
+    {
+      "key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
     },
     {
       "key": "competition-and-consumer-regulations-2010",
@@ -120,6 +126,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 42.407,
+  "elapsed_seconds": 42.362,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

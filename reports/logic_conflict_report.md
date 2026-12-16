@@ -3386,3 +3386,17 @@ checks that an order under sections 243, 245 or 246 requires an opportunity
 for the lessor to be heard. It also distinguishes a retaliation application
 from the tribunal's finding about likely purpose. The local draft comparisons
 for sections 245 and 246 remain unvalidated.
+
+## Banking authority and royalty timing
+
+The [banking and royalty increment](../docs/BANKING_AND_ROYALTIES.md) adds
+five configured interaction checks. They distinguish the corporate and
+non-corporate banking provisions, an authorised shortfall exception, immediate
+notice, revocation procedure and the two royalty entitlement times. All five
+meet their stated disjointness expectations under the supplied inputs.
+
+The [banking](banking_authority_bindings.json) and
+[royalty](taa_royalty_bindings.json) draft comparisons record differences in
+candidate encodings. These are model discrepancies requiring review, not
+findings that the legislation conflicts. The full configured suite contains
+353 checks and all meet their stated expectations.

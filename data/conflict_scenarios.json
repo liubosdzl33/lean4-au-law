@@ -14398,6 +14398,205 @@
       "expect": "disjoint",
       "interpretation": "Section 12-255 requires the specified notice to the payer.",
       "domain": true
+    },
+    {
+      "id": "banking-noncorp-corp-elements",
+      "variables": [
+        "business",
+        "corporate",
+        "determination",
+        "reserve",
+        "adi"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_7_elements",
+          "inputs": {
+            "carries_on_banking_business_in_australia": {
+              "var": "business"
+            },
+            "person_is_body_corporate": {
+              "var": "corporate"
+            },
+            "section_11_determination_in_force": {
+              "var": "determination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "banking_8_elements",
+          "inputs": {
+            "body_corporate_carries_on_banking_business_in_australia": {
+              "and": [
+                {
+                  "var": "corporate"
+                },
+                {
+                  "var": "business"
+                }
+              ]
+            },
+            "body_is_reserve_bank": {
+              "var": "reserve"
+            },
+            "body_is_adi": {
+              "var": "adi"
+            },
+            "section_11_determination_in_force": {
+              "var": "determination"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Sections 7 and 8 have different corporate status requirements for the same person.",
+      "domain": true
+    },
+    {
+      "id": "banking-shortfall-authorised",
+      "variables": [
+        "body_is_adi",
+        "adjusted_australian_assets_below_adjusted_australian_deposit_liabilities",
+        "apra_authorised_lesser_asset_value"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_13a_asset_shortfall",
+          "inputs": {
+            "body_is_adi": {
+              "var": "body_is_adi"
+            },
+            "adjusted_australian_assets_below_adjusted_australian_deposit_liabilities": {
+              "var": "adjusted_australian_assets_below_adjusted_australian_deposit_liabilities"
+            },
+            "apra_authorised_lesser_asset_value": {
+              "var": "apra_authorised_lesser_asset_value"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "apra_authorised_lesser_asset_value"
+      },
+      "expect": "disjoint",
+      "interpretation": "An authorised lesser asset value excludes the 13A(4) offence screen.",
+      "domain": true
+    },
+    {
+      "id": "banking-immediate-notice-given",
+      "variables": [
+        "body_is_adi",
+        "adi_considers_likely_unable_to_meet_obligations",
+        "adi_considers_about_to_suspend_payment",
+        "adi_immediately_informed_apra"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_13_immediate_notice",
+          "inputs": {
+            "body_is_adi": {
+              "var": "body_is_adi"
+            },
+            "adi_considers_likely_unable_to_meet_obligations": {
+              "var": "adi_considers_likely_unable_to_meet_obligations"
+            },
+            "adi_considers_about_to_suspend_payment": {
+              "var": "adi_considers_about_to_suspend_payment"
+            },
+            "adi_immediately_informed_apra": {
+              "var": "adi_immediately_informed_apra"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "adi_immediately_informed_apra"
+      },
+      "expect": "disjoint",
+      "interpretation": "Immediate notification excludes the 13(3) failure screen.",
+      "domain": true
+    },
+    {
+      "id": "banking-revocation-missing-notice",
+      "variables": [
+        "revocation_under_1_or_2",
+        "revocation_in_writing",
+        "written_notice_given_to_body"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_9a_written_notice",
+          "inputs": {
+            "revocation_under_1_or_2": {
+              "var": "revocation_under_1_or_2"
+            },
+            "revocation_in_writing": {
+              "var": "revocation_in_writing"
+            },
+            "written_notice_given_to_body": {
+              "var": "written_notice_given_to_body"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written_notice_given_to_body"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The 9A(5) notice requirement screen needs written notice to the body.",
+      "domain": true
+    },
+    {
+      "id": "taa-royalty-timing",
+      "variables": [
+        "section_12_285_scope_applies",
+        "foreign_resident_entitled_at_receipt",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_285_at_receipt",
+          "inputs": {
+            "section_12_285_scope_applies": {
+              "var": "section_12_285_scope_applies"
+            },
+            "foreign_resident_entitled_at_receipt": {
+              "var": "foreign_resident_entitled_at_receipt"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_285_later",
+          "inputs": {
+            "section_12_285_scope_applies": {
+              "var": "section_12_285_scope_applies"
+            },
+            "foreign_resident_becomes_entitled_after_receipt": {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Receipt-time and subsequent entitlement refer to distinct times for the same entitlement.",
+      "domain": {
+        "not": {
+          "and": [
+            {
+              "var": "foreign_resident_entitled_at_receipt"
+            },
+            {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          ]
+        }
+      }
     }
   ]
 }

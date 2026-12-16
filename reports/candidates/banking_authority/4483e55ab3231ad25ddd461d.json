@@ -1,0 +1,69 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "9A",
+  "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+  "provision_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+  "extractor_version": 5,
+  "segment": {
+    "id": "94a86b9f3521079bed921afc3f0e0cb3b7c5ac65c679236601e55aa8fa97a79e",
+    "provision": "9A",
+    "provision_key": "v3:9cbd863fc7ee47b5844248ef1c99a5fc7b82a6a7d355f931af1655067ced0e7c",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 1 — Authority to carry on banking business / section 9A Revocation of authority etc.",
+    "provision_sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2",
+    "start": 0,
+    "end": 5676,
+    "sha256": "dadbbf20c1d273b7170e88effdfe200365cd1e14240093012a7ded1374a7fae2"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "revocation_must_be_in_writing",
+    "meaning": "true means the revocation of a body corporate’s section 9 authority must be in writing",
+    "inputs": [
+      "revocation_must_be_in_writing"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "revocation_must_be_in_writing",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L45",
+    "limitations": [
+      "The condition does not specify the consequences of non-compliance with the written revocation requirement."
+    ]
+  },
+  "formula": {
+    "var": "revocation_must_be_in_writing"
+  },
+  "evidence_span": {
+    "start": 4592,
+    "end": 4685,
+    "sha256": "ec66f3a16b6988510b5adbae0fce0da420d9cadfbd43f71e6165bb08689a3b9f"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1814.41,
+        "prompt_sha256": "b514eb542878b377ce3cd54479e066310907b07e4c19cb46a77238346a200659",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 1786,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 115,
+        "load_duration_ns": 135935784
+      }
+    }
+  ]
+}

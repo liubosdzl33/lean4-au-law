@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:15.344892+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15AA",
+  "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer",
+  "extractor_version": 5,
+  "provision_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+  "focus": "3",
+  "focus_span": {
+    "start": 1221,
+    "end": 1448,
+    "sha256": "92dee5b115109e802810c4fe6387ff22268a3c982d266ea267eaf1fa01fe62b8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When do subsections 15AA(1) and (2) not apply?",
+  "usage": {
+    "elapsed_ms": 2387.06,
+    "prompt_sha256": "3174b6fd6b07e2bf1bc5f5afae4950f6b9f536100f851e2e475a6ed9f0d1e0fa",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 131464788
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2387.06,
+        "prompt_sha256": "3174b6fd6b07e2bf1bc5f5afae4950f6b9f536100f851e2e475a6ed9f0d1e0fa",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 131464788
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_subsections_15aa_1_2_not_apply",
+    "meaning": "true means subsections 15AA(1) and (2) do not apply",
+    "inputs": [
+      "division_2a_2b_part_1_3",
+      "part_3_1_section_30g_30r"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "division_2a_2b_part_1_3",
+          "value": true
+        },
+        {
+          "input": "part_3_1_section_30g_30r",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the extent to which part 3‑1 applies only because of the operation of section 30G or 30R is not modeled",
+      "the application of subsections (1) and (2) to other provisions is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "division_2a_2b_part_1_3"
+      },
+      {
+        "var": "part_3_1_section_30g_30r"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1221,
+    "end": 1302,
+    "sha256": "a20fd4bb610dcd41f235dce8cb1ce49bd1ecd9697c02f52b87df71cc5c891bb4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

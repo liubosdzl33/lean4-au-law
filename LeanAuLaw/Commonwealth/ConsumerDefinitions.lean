@@ -124,6 +124,43 @@ def associateRegulator (commonwealthApplication stateOrTerritoryApplication stat
   acl_def_associate_regulator_scope commonwealthApplication stateOrTerritoryApplication stateRegulator
     commission otherJurisdictionRegulator
 
+def stateAuthority (establishedBodyForStatePurpose establishedUnderStateLaw incorporatedCompany
+    stateControls qualifyingBodyControls : Bool) : Bool :=
+  acl_def_state_authority_scope establishedBodyForStatePurpose establishedUnderStateLaw
+    incorporatedCompany stateControls qualifyingBodyControls
+
+def commonwealthAuthority (establishedBodyForCommonwealthPurpose establishedUnderCommonwealthOrTerritoryLaw
+    incorporatedCompany commonwealthControls qualifyingBodyControls : Bool) : Bool :=
+  acl_def_commonwealth_authority_scope establishedBodyForCommonwealthPurpose
+    establishedUnderCommonwealthOrTerritoryLaw incorporatedCompany commonwealthControls qualifyingBodyControls
+
+def regulator (commonwealthApplication stateOrTerritoryApplication commission localRegulator : Bool) : Bool :=
+  acl_def_regulator_scope commonwealthApplication stateOrTerritoryApplication commission localRegulator
+
+def enforcementProceeding (offenceChapter4 institutedChapter5 underSection237 underSection239
+    underSection243A underSection243B : Bool) : Bool :=
+  acl_def_enforcement_proceeding_scope offenceChapter4 institutedChapter5 underSection237
+    underSection239 underSection243A underSection243B
+
+def publishAdvertisement (includedInPublication intendedForSale publicDistribution publicDisplay : Bool) : Bool :=
+  acl_def_advertisement_publish_scope includedInPublication intendedForSale publicDistribution publicDisplay
+
+def jointLiabilityProceedings (proceeding relatesToJointAndSeveralLiability underSection278
+    linkedCreditProvider supplierOfGoodsOrServices : Bool) : Bool :=
+  acl_def_joint_liability_proceedings_scope proceeding relatesToJointAndSeveralLiability
+    underSection278 linkedCreditProvider supplierOfGoodsOrServices
+
+theorem excludedChapter5StillAllowsChapter4 (a b c d e : Bool) :
+    enforcementProceeding true a b c d e = true := rfl
+
+theorem regulatorRequiresApplicableGround (commission localRegulator : Bool) :
+    regulator false false commission localRegulator = false := rfl
+
+example : commonwealthAuthority false false true false true = true := rfl
+example : stateAuthority false false false true true = false := rfl
+example : enforcementProceeding false true false true false false = false := rfl
+example : publishAdvertisement true false false true = true := rfl
+
 theorem excludedInjuryCannotQualify (acute treatment : Bool) :
     seriousInjuryOrIllness acute treatment true false = false := by
   cases acute <;> cases treatment <;> decide

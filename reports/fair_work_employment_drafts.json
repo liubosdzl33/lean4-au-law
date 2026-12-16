@@ -1,0 +1,49 @@
+{
+  "updated_at_utc": "2026-12-16T11:28:51.241751+00:00",
+  "jobs_sha256": "4c36a1db67c9526f95f338ad787ebef59b34b8dc01517ffbdd64ab9fdfbef0c0",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fwa-15aa-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "eaa6491fa998b9dc9bf83227d56bb4b939ae30ad8637829780651c577a5b06dc"
+    },
+    {
+      "name": "fwa-15aa-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c0debeec4874b44c7aaa7e01ed25d0bfa5cb805a09b484107ec61ad73688fd5b"
+    },
+    {
+      "name": "fwa-15ab-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/fair_work_employment/fwa-15ab-2.failure.json",
+      "failure_report_sha256": "a4ea6ba381e7bc603eec911ef074f43ab94fa92558cf689666bd3ae7d06f098b"
+    },
+    {
+      "name": "fwa-15ab-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0093d0dca6487dff9bc998843158f2dead4b2d4ba5841cc84fd2b198e01fd5ff"
+    },
+    {
+      "name": "fwa-15ab-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2bc4cdadc37c4d32a6997b8fa814e5785c219484776d43cb26cfcd27e7271cfb"
+    },
+    {
+      "name": "fwa-15ad-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "73f9b301b5b0348877199680731051d6712e16beae8a1a462871f15c77b1ec54"
+    },
+    {
+      "name": "fwa-15a-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f3bc1cf37a7e7a0c634e2f77b1313ad0d67b4c309ec8c8db42f4093c4f3f1c7"
+    },
+    {
+      "name": "fwa-15a-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0d6439a1ef7da37338de48fa9a808c2d6d61b7abe720455226cc8196ca4764d3"
+    }
+  ]
+}

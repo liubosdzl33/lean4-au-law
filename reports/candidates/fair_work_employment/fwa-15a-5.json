@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:51.227474+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15A",
+  "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee",
+  "extractor_version": 5,
+  "provision_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+  "focus": "5",
+  "focus_span": {
+    "start": 4727,
+    "end": 5432,
+    "sha256": "2462ce047fc525ef61305f4595eaffb44f3e9367da8b6005df0f4a97ee8a32c3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What events end the statutory retention of casual status?",
+  "usage": {
+    "elapsed_ms": 2670.32,
+    "prompt_sha256": "023017140f6df0757cc4dc7c220ade97e3f6cd06d2a5ea8a7996aa9335fb2687",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 465,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 227,
+    "load_duration_ns": 132304840
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2670.32,
+        "prompt_sha256": "023017140f6df0757cc4dc7c220ade97e3f6cd06d2a5ea8a7996aa9335fb2687",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 465,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 132304840
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "ends_casual_status",
+    "meaning": "true means the statutory retention of casual status ends",
+    "inputs": [
+      "status_changed_to_full_time",
+      "status_changed_by_fwc_order",
+      "status_changed_by_fair_work_instrument",
+      "accepts_alternative_offer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "status_changed_to_full_time",
+          "value": true
+        },
+        {
+          "input": "status_changed_by_fwc_order",
+          "value": true
+        },
+        {
+          "input": "status_changed_by_fair_work_instrument",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "accepts_alternative_offer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing or process of status change",
+      "does not model the conditions under which status change occurs",
+      "does not model the definition of full-time or part-time employment",
+      "does not model the definition of fair work instrument"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "status_changed_to_full_time"
+          },
+          {
+            "var": "status_changed_by_fwc_order"
+          },
+          {
+            "var": "status_changed_by_fair_work_instrument"
+          }
+        ]
+      },
+      {
+        "var": "accepts_alternative_offer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4727,
+    "end": 4879,
+    "sha256": "2ec2f2b860111602f8417ed1d7f6f5ece9a5a81f337426dd862c524412442280"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

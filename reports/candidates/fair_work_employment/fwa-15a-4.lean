@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_fixed_term_higher_education_exception_applies (arg_contract_terminates_at_identifiable_period arg_employee_is_academic_or_teaching_staff arg_employee_covered_by_modern_award arg_employee_not_state_public_sector : Bool) : Bool :=
+  (arg_contract_terminates_at_identifiable_period && arg_employee_is_academic_or_teaching_staff && arg_employee_covered_by_modern_award && arg_employee_not_state_public_sector)
+theorem candidate_fixed_term_higher_education_exception_applies_has_true_case : candidate_fixed_term_higher_education_exception_applies true true true true = true := by decide
+theorem candidate_fixed_term_higher_education_exception_applies_has_false_case : candidate_fixed_term_higher_education_exception_applies false false false false = false := by decide
+end LeanAuLawCandidate

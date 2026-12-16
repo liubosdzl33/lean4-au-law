@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "fwa-15aa-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "focus": "1",
+      "task": "What assessment determines ordinary employee or employer status?"
+    },
+    {
+      "name": "fwa-15aa-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "focus": "3",
+      "task": "When do subsections 15AA(1) and (2) not apply?"
+    },
+    {
+      "name": "fwa-15ab-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "focus": "2",
+      "task": "When may the person give a written notice before commencement?"
+    },
+    {
+      "name": "fwa-15ab-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "focus": "4",
+      "task": "When must the person not give the notice?"
+    },
+    {
+      "name": "fwa-15ab-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "focus": "5",
+      "task": "When may the individual give an opt out notice?"
+    },
+    {
+      "name": "fwa-15ad-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+      "focus": "1",
+      "task": "When may an individual revoke an opt out notice?"
+    },
+    {
+      "name": "fwa-15a-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "focus": "4",
+      "task": "When does the fixed term higher education exception apply?"
+    },
+    {
+      "name": "fwa-15a-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "focus": "5",
+      "task": "What events end the statutory retention of casual status?"
+    }
+  ]
+}

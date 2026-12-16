@@ -1,0 +1,223 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15AB",
+  "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+  "provision_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "15AB": {
+      "start": 0,
+      "end": 2622,
+      "sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029"
+    },
+    "15AB(1)": {
+      "start": 59,
+      "end": 240,
+      "sha256": "56d3ebac37082ff65235af2ae2fa0b125c8a890f1babedaee978dc70128c0734"
+    },
+    "15AB(2)": {
+      "start": 241,
+      "end": 711,
+      "sha256": "0d38388e5e8ac60969c1fe07bfe6fad80745abdcb9fdad24d8f6d990ab8494da"
+    },
+    "15AB(3)": {
+      "start": 712,
+      "end": 1061,
+      "sha256": "1a89834b108dfcc1d60f4da8e2083a8599d5909505cddba14b2dbb95d8b2a2ca"
+    },
+    "15AB(4)": {
+      "start": 1062,
+      "end": 1353,
+      "sha256": "cb287825a847a78293ab51ed8443d62c8fdb5f095539444e9575e665e577c384"
+    },
+    "15AB(5)": {
+      "start": 1354,
+      "end": 1843,
+      "sha256": "c53de9bbf332dfb4e09081be6f5e1183f028e5ab4a1fd534258108e7299495df"
+    },
+    "15AB(6)": {
+      "start": 1844,
+      "end": 1980,
+      "sha256": "206d050b432157e3f0a1cd76534b716fd496e63a71ae32590157bf6fa8df828e"
+    },
+    "15AB(7)": {
+      "start": 1981,
+      "end": 2207,
+      "sha256": "5085ed71cc0e27b12906579656767ae4f65f2709c7ee54fbf7083565e45fd866"
+    },
+    "15AB(8)": {
+      "start": 2208,
+      "end": 2622,
+      "sha256": "0fcf38c89493b469af91923c12804218a7be34f5173447588ef9610352cd08b3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_precommencement_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "beforeCommencement",
+        "writtenNotice",
+        "statesMayOptOut",
+        "considersMayBecomeEmployerBy15AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeCommencement"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "statesMayOptOut"
+          },
+          {
+            "var": "considersMayBecomeEmployerBy15AA"
+          }
+        ]
+      },
+      "review_note": "The relationship is between the person and individual. Subsection (4) also applies.",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "fwa_postcommencement_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "onOrAfterCommencement",
+        "writtenNotice",
+        "statesMayOptOut",
+        "considersMayBeEmployerBy15AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onOrAfterCommencement"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "statesMayOptOut"
+          },
+          {
+            "var": "considersMayBeEmployerBy15AA"
+          }
+        ]
+      },
+      "review_note": "The relationship is between the person and individual. Subsection (4) also applies.",
+      "passage_ids": [
+        "15AB(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_earnings_requirement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "considersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "var": "considersEarningsExceedAtNotice"
+      },
+      "review_note": "This is the person’s consideration at the time of notice.",
+      "passage_ids": [
+        "15AB(4)"
+      ]
+    },
+    {
+      "id": "fwa_opt_out_notice_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "givenQualifyingPersonNotice",
+        "within21Days",
+        "noQualifyingPersonNotice",
+        "afterSectionCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "givenQualifyingPersonNotice"
+              },
+              {
+                "var": "within21Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "noQualifyingPersonNotice"
+              },
+              {
+                "var": "afterSectionCommencement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The timing rule is combined with the one-notice and statement requirements.",
+      "passage_ids": [
+        "15AB(5)"
+      ]
+    },
+    {
+      "id": "fwa_opt_out_once",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "previousOptOutNotice"
+      ],
+      "formula": {
+        "not": {
+          "var": "previousOptOutNotice"
+        }
+      },
+      "review_note": "The limit applies to the particular relationship.",
+      "passage_ids": [
+        "15AB(6)"
+      ]
+    },
+    {
+      "id": "fwa_opt_out_earnings_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "statesIndividualConsidersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "var": "statesIndividualConsidersEarningsExceedAtNotice"
+      },
+      "review_note": "The statement is of the individual’s consideration when the notice is given.",
+      "passage_ids": [
+        "15AB(7)"
+      ]
+    },
+    {
+      "id": "fwa_notice_prohibited_for_earnings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "considersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "not": {
+          "var": "considersEarningsExceedAtNotice"
+        }
+      },
+      "review_note": "The prohibition depends on the person’s consideration at the time of notice. Other requirements can also prevent a notice.",
+      "passage_ids": [
+        "15AB(4)"
+      ]
+    }
+  ]
+}

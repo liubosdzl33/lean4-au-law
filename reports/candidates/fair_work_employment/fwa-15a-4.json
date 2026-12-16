@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:45.090461+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15A",
+  "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee",
+  "extractor_version": 5,
+  "provision_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+  "focus": "4",
+  "focus_span": {
+    "start": 3195,
+    "end": 4727,
+    "sha256": "045363b7907f130575197c4f548a3a5389cd518a84934bae8f321a2c28ecde02"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the fixed term higher education exception apply?",
+  "usage": {
+    "elapsed_ms": 2732.8,
+    "prompt_sha256": "57ebd76aacd1cb633f087a3aa39a5b3c9c2b83f9e10d4f48ab3dd593415ae241",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 643,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 261,
+    "load_duration_ns": 138699237
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2732.8,
+        "prompt_sha256": "57ebd76aacd1cb633f087a3aa39a5b3c9c2b83f9e10d4f48ab3dd593415ae241",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 643,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 138699237
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "fixed_term_higher_education_exception_applies",
+    "meaning": "true means the employee is not a casual employee under section 15A(4) of the Fair Work Act 2009",
+    "inputs": [
+      "contract_terminates_at_identifiable_period",
+      "employee_is_academic_or_teaching_staff",
+      "employee_covered_by_modern_award",
+      "employee_not_state_public_sector"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contract_terminates_at_identifiable_period",
+          "value": true
+        },
+        {
+          "input": "employee_is_academic_or_teaching_staff",
+          "value": true
+        },
+        {
+          "input": "employee_covered_by_modern_award",
+          "value": true
+        },
+        {
+          "input": "employee_not_state_public_sector",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interaction between modern awards and enterprise agreements is not modeled",
+      "the note on fixed term contracts not covered by (4)(b) and (c) is not modeled",
+      "the status of employees engaged as casual employees until a specified event is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "contract_terminates_at_identifiable_period"
+      },
+      {
+        "var": "employee_is_academic_or_teaching_staff"
+      },
+      {
+        "var": "employee_covered_by_modern_award"
+      },
+      {
+        "var": "employee_not_state_public_sector"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3195,
+    "end": 3278,
+    "sha256": "317e3cca7acdde519d8f9d5bae71b8663df97553943cd19ca1794ba78cafb582"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

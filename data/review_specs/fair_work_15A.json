@@ -1,0 +1,243 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15A",
+  "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+  "provision_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "15A": {
+      "start": 0,
+      "end": 5432,
+      "sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536"
+    },
+    "15A(1)": {
+      "start": 44,
+      "end": 716,
+      "sha256": "6e0d08ca0cd63d3c1769aafb61bd1fd6eff3483c3376b57fa5f03ddf896999bf"
+    },
+    "15A(2)": {
+      "start": 717,
+      "end": 2420,
+      "sha256": "bde8897a104a629c19f7a1d53a6541616164477a01110f2cdec9381d5ec0223d"
+    },
+    "15A(3)": {
+      "start": 2421,
+      "end": 3194,
+      "sha256": "5eea5fbee8031b3029c3b6888eb58e5a6a7e6661317ced715d0509c02f16d87c"
+    },
+    "15A(4)": {
+      "start": 3195,
+      "end": 4726,
+      "sha256": "4d9d7c5f82f34a00203a9e03aaaf6d2534b10378d2b0fa450b183e9a07af9d31"
+    },
+    "15A(5)": {
+      "start": 4727,
+      "end": 5432,
+      "sha256": "2462ce047fc525ef61305f4595eaffb44f3e9367da8b6005df0f4a97ee8a32c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_casual_necessary_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "absenceFirmAdvanceCommitment",
+        "instrumentCasualPayEntitlement",
+        "contractCasualPayEntitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "absenceFirmAdvanceCommitment"
+          },
+          {
+            "or": [
+              {
+                "var": "instrumentCasualPayEntitlement"
+              },
+              {
+                "var": "contractCasualPayEntitlement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Necessary conditions only. Subsection (4) is an exception and subsection (5) governs retention.",
+      "passage_ids": [
+        "15A(1)"
+      ]
+    },
+    {
+      "id": "fwa_casual_assessment_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "realSubstanceConsidered",
+        "practicalRealityConsidered",
+        "trueNatureConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "realSubstanceConsidered"
+          },
+          {
+            "var": "practicalRealityConsidered"
+          },
+          {
+            "var": "trueNatureConsidered"
+          }
+        ]
+      },
+      "review_note": "The real substance, practical reality and true nature guide assessment. This does not determine whether a firm advance commitment exists.",
+      "passage_ids": [
+        "15A(2)"
+      ]
+    },
+    {
+      "id": "fwa_casual_considerations_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offerOrAcceptFreedomConsidered",
+        "futureAvailabilityConsidered",
+        "comparableEmployeesConsidered",
+        "regularPatternConsidered",
+        "noSingleFactorDeterminative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offerOrAcceptFreedomConsidered"
+          },
+          {
+            "var": "futureAvailabilityConsidered"
+          },
+          {
+            "var": "comparableEmployeesConsidered"
+          },
+          {
+            "var": "regularPatternConsidered"
+          },
+          {
+            "var": "noSingleFactorDeterminative"
+          }
+        ]
+      },
+      "review_note": "The considerations are not exhaustive. Their truth values are not a deterministic status test.",
+      "passage_ids": [
+        "15A(3)"
+      ]
+    },
+    {
+      "id": "fwa_casual_fixed_term_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "fixedIdentifiableTerm",
+        "academicOrTeachingStaff",
+        "higherEducationInstitution",
+        "academicAwardCovers",
+        "generalAwardCovers",
+        "statePublicSectorEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fixedIdentifiableTerm"
+          },
+          {
+            "var": "academicOrTeachingStaff"
+          },
+          {
+            "var": "higherEducationInstitution"
+          },
+          {
+            "or": [
+              {
+                "var": "academicAwardCovers"
+              },
+              {
+                "var": "generalAwardCovers"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "statePublicSectorEmployee"
+            }
+          }
+        ]
+      },
+      "review_note": "Award coverage is a supplied finding, including when an enterprise agreement applies.",
+      "passage_ids": [
+        "15A(4)"
+      ]
+    },
+    {
+      "id": "fwa_casual_status_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "changedUnderDivision4A",
+        "changedByFWCOrder66MAor739",
+        "changedUnderApplicableInstrument",
+        "acceptedAlternativeNonCasualOffer",
+        "commencedOnAlternativeBasis"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "changedUnderDivision4A"
+          },
+          {
+            "var": "changedByFWCOrder66MAor739"
+          },
+          {
+            "var": "changedUnderApplicableInstrument"
+          },
+          {
+            "and": [
+              {
+                "var": "acceptedAlternativeNonCasualOffer"
+              },
+              {
+                "var": "commencedOnAlternativeBasis"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The first three findings require the specified full-time or part-time status change where applicable.",
+      "passage_ids": [
+        "15A(5)"
+      ]
+    },
+    {
+      "id": "fwa_casual_commitment_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "commitmentInContract",
+        "qualifyingMutualUnderstanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commitmentInContract"
+          },
+          {
+            "var": "qualifyingMutualUnderstanding"
+          }
+        ]
+      },
+      "review_note": "A qualifying mutual understanding or expectation is additional to the contract terms and does not rise to a term or variation. The alternatives concern the form of a commitment.",
+      "passage_ids": [
+        "15A(2)"
+      ]
+    }
+  ]
+}

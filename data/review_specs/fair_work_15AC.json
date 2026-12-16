@@ -1,0 +1,56 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15AC",
+  "provision_key": "v3:9a0cc0f2dc1c6c74f66781611abac6ecc03ff6d32433ee724e032d7e4209d9d3",
+  "provision_sha256": "958b3d6bf70ea30d9d7eacc9caebacc3ebacb9b2ea8571feee6063003c554cec",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "15AC": {
+      "start": 0,
+      "end": 1260,
+      "sha256": "958b3d6bf70ea30d9d7eacc9caebacc3ebacb9b2ea8571feee6063003c554cec"
+    },
+    "15AC(1)": {
+      "start": 33,
+      "end": 270,
+      "sha256": "16ca7c208972e8924bf09eb8ba9270ea2e51087a6caf3487b93a14ebc63d3dbe"
+    },
+    "15AC(2)": {
+      "start": 271,
+      "end": 704,
+      "sha256": "48df9c98dbb91d0be4ee81ea1abd62a36b368a8ea2cbbef04f4bdf250e994bb3"
+    },
+    "15AC(3)": {
+      "start": 705,
+      "end": 1260,
+      "sha256": "f4e5ac4837fdc6bbec8442ef0375ff663c63e7617963e899e38e0f7da47a6dfc"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_valid_opt_out_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noticeInAccordanceWith15AB",
+        "sameRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeInAccordanceWith15AB"
+          },
+          {
+            "var": "sameRelationship"
+          }
+        ]
+      },
+      "review_note": "The timing and revocation effects are in subsections (2) and (3).",
+      "passage_ids": [
+        "15AC(1)"
+      ]
+    }
+  ]
+}

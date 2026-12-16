@@ -5983,6 +5983,294 @@ theorem acl_def_associate_regulator_scope_depends_on_otherJurisdictionRegulator 
 theorem acl_def_associate_regulator_scope_rejecting_assignment :
     acl_def_associate_regulator_scope false false false false false = false := rfl
 
+/- Reviewed on 2026-12-16. The context is a State or Territory, including an external Territory. The controlling body must satisfy paragraph (a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_state_authority_scope (establishedBodyForStatePurpose establishedUnderStateLaw incorporatedCompany stateControls qualifyingBodyControls : Bool) : Bool :=
+  ((establishedBodyForStatePurpose && establishedUnderStateLaw) || (incorporatedCompany && (stateControls || qualifyingBodyControls)))
+theorem acl_def_state_authority_scope_satisfying_assignment :
+    acl_def_state_authority_scope false false true false true = true := rfl
+theorem acl_def_state_authority_scope_depends_on_establishedBodyForStatePurpose :
+    (acl_def_state_authority_scope false true false false false = false) ∧
+      acl_def_state_authority_scope true true false false false = true := by constructor <;> rfl
+theorem acl_def_state_authority_scope_depends_on_establishedUnderStateLaw :
+    (acl_def_state_authority_scope true false false false false = false) ∧
+      acl_def_state_authority_scope true true false false false = true := by constructor <;> rfl
+theorem acl_def_state_authority_scope_depends_on_incorporatedCompany :
+    (acl_def_state_authority_scope false false false false true = false) ∧
+      acl_def_state_authority_scope false false true false true = true := by constructor <;> rfl
+theorem acl_def_state_authority_scope_depends_on_stateControls :
+    (acl_def_state_authority_scope false false true false false = false) ∧
+      acl_def_state_authority_scope false false true true false = true := by constructor <;> rfl
+theorem acl_def_state_authority_scope_depends_on_qualifyingBodyControls :
+    (acl_def_state_authority_scope false false true false false = false) ∧
+      acl_def_state_authority_scope false false true false true = true := by constructor <;> rfl
+theorem acl_def_state_authority_scope_rejecting_assignment :
+    acl_def_state_authority_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The controlling body must satisfy paragraph (a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_commonwealth_authority_scope (establishedBodyForCommonwealthPurpose establishedUnderCommonwealthOrTerritoryLaw incorporatedCompany commonwealthControls qualifyingBodyControls : Bool) : Bool :=
+  ((establishedBodyForCommonwealthPurpose && establishedUnderCommonwealthOrTerritoryLaw) || (incorporatedCompany && (commonwealthControls || qualifyingBodyControls)))
+theorem acl_def_commonwealth_authority_scope_satisfying_assignment :
+    acl_def_commonwealth_authority_scope false false true false true = true := rfl
+theorem acl_def_commonwealth_authority_scope_depends_on_establishedBodyForCommonwealthPurpose :
+    (acl_def_commonwealth_authority_scope false true false false false = false) ∧
+      acl_def_commonwealth_authority_scope true true false false false = true := by constructor <;> rfl
+theorem acl_def_commonwealth_authority_scope_depends_on_establishedUnderCommonwealthOrTerritoryLaw :
+    (acl_def_commonwealth_authority_scope true false false false false = false) ∧
+      acl_def_commonwealth_authority_scope true true false false false = true := by constructor <;> rfl
+theorem acl_def_commonwealth_authority_scope_depends_on_incorporatedCompany :
+    (acl_def_commonwealth_authority_scope false false false false true = false) ∧
+      acl_def_commonwealth_authority_scope false false true false true = true := by constructor <;> rfl
+theorem acl_def_commonwealth_authority_scope_depends_on_commonwealthControls :
+    (acl_def_commonwealth_authority_scope false false true false false = false) ∧
+      acl_def_commonwealth_authority_scope false false true true false = true := by constructor <;> rfl
+theorem acl_def_commonwealth_authority_scope_depends_on_qualifyingBodyControls :
+    (acl_def_commonwealth_authority_scope false false true false false = false) ∧
+      acl_def_commonwealth_authority_scope false false true false true = true := by constructor <;> rfl
+theorem acl_def_commonwealth_authority_scope_rejecting_assignment :
+    acl_def_commonwealth_authority_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The State or Territory regulator is determined by its application law.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_regulator_scope (commonwealthApplication stateOrTerritoryApplication commission stateApplicationLawRegulator : Bool) : Bool :=
+  ((commonwealthApplication && commission) || (stateOrTerritoryApplication && stateApplicationLawRegulator))
+theorem acl_def_regulator_scope_satisfying_assignment :
+    acl_def_regulator_scope false true false true = true := rfl
+theorem acl_def_regulator_scope_depends_on_commonwealthApplication :
+    (acl_def_regulator_scope false false true false = false) ∧
+      acl_def_regulator_scope true false true false = true := by constructor <;> rfl
+theorem acl_def_regulator_scope_depends_on_stateOrTerritoryApplication :
+    (acl_def_regulator_scope false false false true = false) ∧
+      acl_def_regulator_scope false true false true = true := by constructor <;> rfl
+theorem acl_def_regulator_scope_depends_on_commission :
+    (acl_def_regulator_scope true false false false = false) ∧
+      acl_def_regulator_scope true false true false = true := by constructor <;> rfl
+theorem acl_def_regulator_scope_depends_on_stateApplicationLawRegulator :
+    (acl_def_regulator_scope false true false false = false) ∧
+      acl_def_regulator_scope false true false true = true := by constructor <;> rfl
+theorem acl_def_regulator_scope_rejecting_assignment :
+    acl_def_regulator_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Commonwealth Minister is defined separately.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_responsible_minister_scope (commonwealthMinister stateMinisterAdministersApplicationLaw territoryMinisterAdministersApplicationLaw : Bool) : Bool :=
+  (commonwealthMinister || stateMinisterAdministersApplicationLaw || territoryMinisterAdministersApplicationLaw)
+theorem acl_def_responsible_minister_scope_satisfying_assignment :
+    acl_def_responsible_minister_scope false false true = true := rfl
+theorem acl_def_responsible_minister_scope_depends_on_commonwealthMinister :
+    (acl_def_responsible_minister_scope false false false = false) ∧
+      acl_def_responsible_minister_scope true false false = true := by constructor <;> rfl
+theorem acl_def_responsible_minister_scope_depends_on_stateMinisterAdministersApplicationLaw :
+    (acl_def_responsible_minister_scope false false false = false) ∧
+      acl_def_responsible_minister_scope false true false = true := by constructor <;> rfl
+theorem acl_def_responsible_minister_scope_depends_on_territoryMinisterAdministersApplicationLaw :
+    (acl_def_responsible_minister_scope false false false = false) ∧
+      acl_def_responsible_minister_scope false false true = true := by constructor <;> rfl
+theorem acl_def_responsible_minister_scope_rejecting_assignment :
+    acl_def_responsible_minister_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Chapter 5 exclusions apply to that branch. The Chapter 4 branch concerns proceedings for an offence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_enforcement_proceeding_scope (offenceChapter4 institutedChapter5 underSection237 underSection239 underSection243A underSection243B : Bool) : Bool :=
+  (offenceChapter4 || (institutedChapter5 && (!underSection237) && (!underSection239) && (!underSection243A) && (!underSection243B)))
+theorem acl_def_enforcement_proceeding_scope_satisfying_assignment :
+    acl_def_enforcement_proceeding_scope false true false false false false = true := rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_offenceChapter4 :
+    (acl_def_enforcement_proceeding_scope false false false false false false = false) ∧
+      acl_def_enforcement_proceeding_scope true false false false false false = true := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_institutedChapter5 :
+    (acl_def_enforcement_proceeding_scope false false false false false false = false) ∧
+      acl_def_enforcement_proceeding_scope false true false false false false = true := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_underSection237 :
+    (acl_def_enforcement_proceeding_scope false true false false false false = true) ∧
+      acl_def_enforcement_proceeding_scope false true true false false false = false := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_underSection239 :
+    (acl_def_enforcement_proceeding_scope false true false false false false = true) ∧
+      acl_def_enforcement_proceeding_scope false true false true false false = false := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_underSection243A :
+    (acl_def_enforcement_proceeding_scope false true false false false false = true) ∧
+      acl_def_enforcement_proceeding_scope false true false false true false = false := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_depends_on_underSection243B :
+    (acl_def_enforcement_proceeding_scope false true false false false false = true) ∧
+      acl_def_enforcement_proceeding_scope false true false false false true = false := by constructor <;> rfl
+theorem acl_def_enforcement_proceeding_scope_rejecting_assignment :
+    acl_def_enforcement_proceeding_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The last two findings concern an action of the listed kind by virtue of the specified provisions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_defective_goods_action_scope (underSection138 underSection139 underSection140 underSection141 becauseSection138Sub3 becauseSection145 : Bool) : Bool :=
+  (underSection138 || underSection139 || underSection140 || underSection141 || becauseSection138Sub3 || becauseSection145)
+theorem acl_def_defective_goods_action_scope_satisfying_assignment :
+    acl_def_defective_goods_action_scope false false false false false true = true := rfl
+theorem acl_def_defective_goods_action_scope_depends_on_underSection138 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope true false false false false false = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_depends_on_underSection139 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope false true false false false false = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_depends_on_underSection140 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope false false true false false false = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_depends_on_underSection141 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope false false false true false false = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_depends_on_becauseSection138Sub3 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope false false false false true false = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_depends_on_becauseSection145 :
+    (acl_def_defective_goods_action_scope false false false false false false = false) ∧
+      acl_def_defective_goods_action_scope false false false false false true = true := by constructor <;> rfl
+theorem acl_def_defective_goods_action_scope_rejecting_assignment :
+    acl_def_defective_goods_action_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The joint and several liability is between the linked credit provider and the supplier.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_joint_liability_proceedings_scope (proceeding relatesToJointAndSeveralLiability underSection278 linkedCreditProvider supplierOfGoodsOrServices : Bool) : Bool :=
+  (proceeding && relatesToJointAndSeveralLiability && underSection278 && linkedCreditProvider && supplierOfGoodsOrServices)
+theorem acl_def_joint_liability_proceedings_scope_satisfying_assignment :
+    acl_def_joint_liability_proceedings_scope true true true true true = true := rfl
+theorem acl_def_joint_liability_proceedings_scope_depends_on_proceeding :
+    (acl_def_joint_liability_proceedings_scope false true true true true = false) ∧
+      acl_def_joint_liability_proceedings_scope true true true true true = true := by constructor <;> rfl
+theorem acl_def_joint_liability_proceedings_scope_depends_on_relatesToJointAndSeveralLiability :
+    (acl_def_joint_liability_proceedings_scope true false true true true = false) ∧
+      acl_def_joint_liability_proceedings_scope true true true true true = true := by constructor <;> rfl
+theorem acl_def_joint_liability_proceedings_scope_depends_on_underSection278 :
+    (acl_def_joint_liability_proceedings_scope true true false true true = false) ∧
+      acl_def_joint_liability_proceedings_scope true true true true true = true := by constructor <;> rfl
+theorem acl_def_joint_liability_proceedings_scope_depends_on_linkedCreditProvider :
+    (acl_def_joint_liability_proceedings_scope true true true false true = false) ∧
+      acl_def_joint_liability_proceedings_scope true true true true true = true := by constructor <;> rfl
+theorem acl_def_joint_liability_proceedings_scope_depends_on_supplierOfGoodsOrServices :
+    (acl_def_joint_liability_proceedings_scope true true true true false = false) ∧
+      acl_def_joint_liability_proceedings_scope true true true true true = true := by constructor <;> rfl
+theorem acl_def_joint_liability_proceedings_scope_rejecting_assignment :
+    acl_def_joint_liability_proceedings_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The context is the goods concerned.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_commonwealth_mandatory_standard_scope (mandatoryStandard inRespectOfGoods imposedByCommonwealthLaw : Bool) : Bool :=
+  (mandatoryStandard && inRespectOfGoods && imposedByCommonwealthLaw)
+theorem acl_def_commonwealth_mandatory_standard_scope_satisfying_assignment :
+    acl_def_commonwealth_mandatory_standard_scope true true true = true := rfl
+theorem acl_def_commonwealth_mandatory_standard_scope_depends_on_mandatoryStandard :
+    (acl_def_commonwealth_mandatory_standard_scope false true true = false) ∧
+      acl_def_commonwealth_mandatory_standard_scope true true true = true := by constructor <;> rfl
+theorem acl_def_commonwealth_mandatory_standard_scope_depends_on_inRespectOfGoods :
+    (acl_def_commonwealth_mandatory_standard_scope true false true = false) ∧
+      acl_def_commonwealth_mandatory_standard_scope true true true = true := by constructor <;> rfl
+theorem acl_def_commonwealth_mandatory_standard_scope_depends_on_imposedByCommonwealthLaw :
+    (acl_def_commonwealth_mandatory_standard_scope true true false = false) ∧
+      acl_def_commonwealth_mandatory_standard_scope true true true = true := by constructor <;> rfl
+theorem acl_def_commonwealth_mandatory_standard_scope_rejecting_assignment :
+    acl_def_commonwealth_mandatory_standard_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The context is an advertisement. Public distribution may be to a restricted class and display may be electronic.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_advertisement_publish_scope (includedInPublication intendedForSale publicDistribution publicDisplay : Bool) : Bool :=
+  (includedInPublication && (intendedForSale || publicDistribution || publicDisplay))
+theorem acl_def_advertisement_publish_scope_satisfying_assignment :
+    acl_def_advertisement_publish_scope true false false true = true := rfl
+theorem acl_def_advertisement_publish_scope_depends_on_includedInPublication :
+    (acl_def_advertisement_publish_scope false false false true = false) ∧
+      acl_def_advertisement_publish_scope true false false true = true := by constructor <;> rfl
+theorem acl_def_advertisement_publish_scope_depends_on_intendedForSale :
+    (acl_def_advertisement_publish_scope true false false false = false) ∧
+      acl_def_advertisement_publish_scope true true false false = true := by constructor <;> rfl
+theorem acl_def_advertisement_publish_scope_depends_on_publicDistribution :
+    (acl_def_advertisement_publish_scope true false false false = false) ∧
+      acl_def_advertisement_publish_scope true false true false = true := by constructor <;> rfl
+theorem acl_def_advertisement_publish_scope_depends_on_publicDisplay :
+    (acl_def_advertisement_publish_scope true false false false = false) ∧
+      acl_def_advertisement_publish_scope true false false true = true := by constructor <;> rfl
+theorem acl_def_advertisement_publish_scope_rejecting_assignment :
+    acl_def_advertisement_publish_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. This is an inclusive ground. The exclusion applies to the listed container class.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_inner_container_included (containerGoodsPackedInto shippingOrAirlineContainer palletOrSimilarArticle : Bool) : Bool :=
+  (containerGoodsPackedInto && (!shippingOrAirlineContainer) && (!palletOrSimilarArticle))
+theorem acl_def_inner_container_included_satisfying_assignment :
+    acl_def_inner_container_included true false false = true := rfl
+theorem acl_def_inner_container_included_depends_on_containerGoodsPackedInto :
+    (acl_def_inner_container_included false false false = false) ∧
+      acl_def_inner_container_included true false false = true := by constructor <;> rfl
+theorem acl_def_inner_container_included_depends_on_shippingOrAirlineContainer :
+    (acl_def_inner_container_included true false false = true) ∧
+      acl_def_inner_container_included true true false = false := by constructor <;> rfl
+theorem acl_def_inner_container_included_depends_on_palletOrSimilarArticle :
+    (acl_def_inner_container_included true false false = true) ∧
+      acl_def_inner_container_included true false true = false := by constructor <;> rfl
+theorem acl_def_inner_container_included_rejecting_assignment :
+    acl_def_inner_container_included false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The listed relationships are inclusive.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_business_relationship_included (employerEmployeeRelationship similarRelationship : Bool) : Bool :=
+  (employerEmployeeRelationship || similarRelationship)
+theorem acl_def_business_relationship_included_satisfying_assignment :
+    acl_def_business_relationship_included false true = true := rfl
+theorem acl_def_business_relationship_included_depends_on_employerEmployeeRelationship :
+    (acl_def_business_relationship_included false false = false) ∧
+      acl_def_business_relationship_included true false = true := by constructor <;> rfl
+theorem acl_def_business_relationship_included_depends_on_similarRelationship :
+    (acl_def_business_relationship_included false false = false) ∧
+      acl_def_business_relationship_included false true = true := by constructor <;> rfl
+theorem acl_def_business_relationship_included_rejecting_assignment :
+    acl_def_business_relationship_included false false = false := rfl
+
+/- Reviewed on 2026-12-16. This states the exclusion in the specified context and does not define all other calls.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_call_on_telephone_excluded (negotiatingUnsolicitedConsumerAgreement callByTelephone : Bool) : Bool :=
+  (negotiatingUnsolicitedConsumerAgreement && callByTelephone)
+theorem acl_def_call_on_telephone_excluded_satisfying_assignment :
+    acl_def_call_on_telephone_excluded true true = true := rfl
+theorem acl_def_call_on_telephone_excluded_depends_on_negotiatingUnsolicitedConsumerAgreement :
+    (acl_def_call_on_telephone_excluded false true = false) ∧
+      acl_def_call_on_telephone_excluded true true = true := by constructor <;> rfl
+theorem acl_def_call_on_telephone_excluded_depends_on_callByTelephone :
+    (acl_def_call_on_telephone_excluded true false = false) ∧
+      acl_def_call_on_telephone_excluded true true = true := by constructor <;> rfl
+theorem acl_def_call_on_telephone_excluded_rejecting_assignment :
+    acl_def_call_on_telephone_excluded false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -9486,5 +9774,149 @@ theorem acl_def_associate_regulator_scope_input_assignments_are_distinct : (bool
 theorem acl_def_associate_regulator_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem acl_def_associate_regulator_scope_truth_table_true_count : booleanTrueCount acl_def_associate_regulator_scope_truth_table = 17 := by decide
 theorem acl_def_associate_regulator_scope_truth_table_false_count : booleanFalseCount acl_def_associate_regulator_scope_truth_table = 15 := by decide
+
+def acl_def_state_authority_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [establishedBodyForStatePurpose, establishedUnderStateLaw, incorporatedCompany, stateControls, qualifyingBodyControls] =>
+        acl_def_state_authority_scope establishedBodyForStatePurpose establishedUnderStateLaw incorporatedCompany stateControls qualifyingBodyControls
+    | _ => false)
+theorem acl_def_state_authority_scope_truth_table_row_count : acl_def_state_authority_scope_truth_table.length = 32 := by simp [acl_def_state_authority_scope_truth_table, booleanAssignments_length]
+theorem acl_def_state_authority_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_def_state_authority_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_def_state_authority_scope_truth_table_true_count : booleanTrueCount acl_def_state_authority_scope_truth_table = 17 := by decide
+theorem acl_def_state_authority_scope_truth_table_false_count : booleanFalseCount acl_def_state_authority_scope_truth_table = 15 := by decide
+
+def acl_def_commonwealth_authority_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [establishedBodyForCommonwealthPurpose, establishedUnderCommonwealthOrTerritoryLaw, incorporatedCompany, commonwealthControls, qualifyingBodyControls] =>
+        acl_def_commonwealth_authority_scope establishedBodyForCommonwealthPurpose establishedUnderCommonwealthOrTerritoryLaw incorporatedCompany commonwealthControls qualifyingBodyControls
+    | _ => false)
+theorem acl_def_commonwealth_authority_scope_truth_table_row_count : acl_def_commonwealth_authority_scope_truth_table.length = 32 := by simp [acl_def_commonwealth_authority_scope_truth_table, booleanAssignments_length]
+theorem acl_def_commonwealth_authority_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_def_commonwealth_authority_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_def_commonwealth_authority_scope_truth_table_true_count : booleanTrueCount acl_def_commonwealth_authority_scope_truth_table = 17 := by decide
+theorem acl_def_commonwealth_authority_scope_truth_table_false_count : booleanFalseCount acl_def_commonwealth_authority_scope_truth_table = 15 := by decide
+
+def acl_def_regulator_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealthApplication, stateOrTerritoryApplication, commission, stateApplicationLawRegulator] =>
+        acl_def_regulator_scope commonwealthApplication stateOrTerritoryApplication commission stateApplicationLawRegulator
+    | _ => false)
+theorem acl_def_regulator_scope_truth_table_row_count : acl_def_regulator_scope_truth_table.length = 16 := by simp [acl_def_regulator_scope_truth_table, booleanAssignments_length]
+theorem acl_def_regulator_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_def_regulator_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_def_regulator_scope_truth_table_true_count : booleanTrueCount acl_def_regulator_scope_truth_table = 7 := by decide
+theorem acl_def_regulator_scope_truth_table_false_count : booleanFalseCount acl_def_regulator_scope_truth_table = 9 := by decide
+
+def acl_def_responsible_minister_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealthMinister, stateMinisterAdministersApplicationLaw, territoryMinisterAdministersApplicationLaw] =>
+        acl_def_responsible_minister_scope commonwealthMinister stateMinisterAdministersApplicationLaw territoryMinisterAdministersApplicationLaw
+    | _ => false)
+theorem acl_def_responsible_minister_scope_truth_table_row_count : acl_def_responsible_minister_scope_truth_table.length = 8 := by simp [acl_def_responsible_minister_scope_truth_table, booleanAssignments_length]
+theorem acl_def_responsible_minister_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_def_responsible_minister_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_def_responsible_minister_scope_truth_table_true_count : booleanTrueCount acl_def_responsible_minister_scope_truth_table = 7 := by decide
+theorem acl_def_responsible_minister_scope_truth_table_false_count : booleanFalseCount acl_def_responsible_minister_scope_truth_table = 1 := by decide
+
+def acl_def_enforcement_proceeding_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [offenceChapter4, institutedChapter5, underSection237, underSection239, underSection243A, underSection243B] =>
+        acl_def_enforcement_proceeding_scope offenceChapter4 institutedChapter5 underSection237 underSection239 underSection243A underSection243B
+    | _ => false)
+theorem acl_def_enforcement_proceeding_scope_truth_table_row_count : acl_def_enforcement_proceeding_scope_truth_table.length = 64 := by simp [acl_def_enforcement_proceeding_scope_truth_table, booleanAssignments_length]
+theorem acl_def_enforcement_proceeding_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_def_enforcement_proceeding_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_def_enforcement_proceeding_scope_truth_table_true_count : booleanTrueCount acl_def_enforcement_proceeding_scope_truth_table = 33 := by decide
+theorem acl_def_enforcement_proceeding_scope_truth_table_false_count : booleanFalseCount acl_def_enforcement_proceeding_scope_truth_table = 31 := by decide
+
+def acl_def_defective_goods_action_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [underSection138, underSection139, underSection140, underSection141, becauseSection138Sub3, becauseSection145] =>
+        acl_def_defective_goods_action_scope underSection138 underSection139 underSection140 underSection141 becauseSection138Sub3 becauseSection145
+    | _ => false)
+theorem acl_def_defective_goods_action_scope_truth_table_row_count : acl_def_defective_goods_action_scope_truth_table.length = 64 := by simp [acl_def_defective_goods_action_scope_truth_table, booleanAssignments_length]
+theorem acl_def_defective_goods_action_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_def_defective_goods_action_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_def_defective_goods_action_scope_truth_table_true_count : booleanTrueCount acl_def_defective_goods_action_scope_truth_table = 63 := by decide
+theorem acl_def_defective_goods_action_scope_truth_table_false_count : booleanFalseCount acl_def_defective_goods_action_scope_truth_table = 1 := by decide
+
+def acl_def_joint_liability_proceedings_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [proceeding, relatesToJointAndSeveralLiability, underSection278, linkedCreditProvider, supplierOfGoodsOrServices] =>
+        acl_def_joint_liability_proceedings_scope proceeding relatesToJointAndSeveralLiability underSection278 linkedCreditProvider supplierOfGoodsOrServices
+    | _ => false)
+theorem acl_def_joint_liability_proceedings_scope_truth_table_row_count : acl_def_joint_liability_proceedings_scope_truth_table.length = 32 := by simp [acl_def_joint_liability_proceedings_scope_truth_table, booleanAssignments_length]
+theorem acl_def_joint_liability_proceedings_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_def_joint_liability_proceedings_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_def_joint_liability_proceedings_scope_truth_table_true_count : booleanTrueCount acl_def_joint_liability_proceedings_scope_truth_table = 1 := by decide
+theorem acl_def_joint_liability_proceedings_scope_truth_table_false_count : booleanFalseCount acl_def_joint_liability_proceedings_scope_truth_table = 31 := by decide
+
+def acl_def_commonwealth_mandatory_standard_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [mandatoryStandard, inRespectOfGoods, imposedByCommonwealthLaw] =>
+        acl_def_commonwealth_mandatory_standard_scope mandatoryStandard inRespectOfGoods imposedByCommonwealthLaw
+    | _ => false)
+theorem acl_def_commonwealth_mandatory_standard_scope_truth_table_row_count : acl_def_commonwealth_mandatory_standard_scope_truth_table.length = 8 := by simp [acl_def_commonwealth_mandatory_standard_scope_truth_table, booleanAssignments_length]
+theorem acl_def_commonwealth_mandatory_standard_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_def_commonwealth_mandatory_standard_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_def_commonwealth_mandatory_standard_scope_truth_table_true_count : booleanTrueCount acl_def_commonwealth_mandatory_standard_scope_truth_table = 1 := by decide
+theorem acl_def_commonwealth_mandatory_standard_scope_truth_table_false_count : booleanFalseCount acl_def_commonwealth_mandatory_standard_scope_truth_table = 7 := by decide
+
+def acl_def_advertisement_publish_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [includedInPublication, intendedForSale, publicDistribution, publicDisplay] =>
+        acl_def_advertisement_publish_scope includedInPublication intendedForSale publicDistribution publicDisplay
+    | _ => false)
+theorem acl_def_advertisement_publish_scope_truth_table_row_count : acl_def_advertisement_publish_scope_truth_table.length = 16 := by simp [acl_def_advertisement_publish_scope_truth_table, booleanAssignments_length]
+theorem acl_def_advertisement_publish_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_def_advertisement_publish_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_def_advertisement_publish_scope_truth_table_true_count : booleanTrueCount acl_def_advertisement_publish_scope_truth_table = 7 := by decide
+theorem acl_def_advertisement_publish_scope_truth_table_false_count : booleanFalseCount acl_def_advertisement_publish_scope_truth_table = 9 := by decide
+
+def acl_def_inner_container_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [containerGoodsPackedInto, shippingOrAirlineContainer, palletOrSimilarArticle] =>
+        acl_def_inner_container_included containerGoodsPackedInto shippingOrAirlineContainer palletOrSimilarArticle
+    | _ => false)
+theorem acl_def_inner_container_included_truth_table_row_count : acl_def_inner_container_included_truth_table.length = 8 := by simp [acl_def_inner_container_included_truth_table, booleanAssignments_length]
+theorem acl_def_inner_container_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_def_inner_container_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_def_inner_container_included_truth_table_true_count : booleanTrueCount acl_def_inner_container_included_truth_table = 1 := by decide
+theorem acl_def_inner_container_included_truth_table_false_count : booleanFalseCount acl_def_inner_container_included_truth_table = 7 := by decide
+
+def acl_def_business_relationship_included_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employerEmployeeRelationship, similarRelationship] =>
+        acl_def_business_relationship_included employerEmployeeRelationship similarRelationship
+    | _ => false)
+theorem acl_def_business_relationship_included_truth_table_row_count : acl_def_business_relationship_included_truth_table.length = 4 := by simp [acl_def_business_relationship_included_truth_table, booleanAssignments_length]
+theorem acl_def_business_relationship_included_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_def_business_relationship_included_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_def_business_relationship_included_truth_table_true_count : booleanTrueCount acl_def_business_relationship_included_truth_table = 3 := by decide
+theorem acl_def_business_relationship_included_truth_table_false_count : booleanFalseCount acl_def_business_relationship_included_truth_table = 1 := by decide
+
+def acl_def_call_on_telephone_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [negotiatingUnsolicitedConsumerAgreement, callByTelephone] =>
+        acl_def_call_on_telephone_excluded negotiatingUnsolicitedConsumerAgreement callByTelephone
+    | _ => false)
+theorem acl_def_call_on_telephone_excluded_truth_table_row_count : acl_def_call_on_telephone_excluded_truth_table.length = 4 := by simp [acl_def_call_on_telephone_excluded_truth_table, booleanAssignments_length]
+theorem acl_def_call_on_telephone_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_def_call_on_telephone_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_def_call_on_telephone_excluded_truth_table_true_count : booleanTrueCount acl_def_call_on_telephone_excluded_truth_table = 1 := by decide
+theorem acl_def_call_on_telephone_excluded_truth_table_false_count : booleanFalseCount acl_def_call_on_telephone_excluded_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

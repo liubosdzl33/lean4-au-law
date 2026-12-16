@@ -1,0 +1,186 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-authority-3080882c5d.json",
+      "reviewed_rule": "acl_def_state_authority_scope",
+      "variables": [
+        "stateEstablished",
+        "territoryEstablished",
+        "controls",
+        "incorporated"
+      ],
+      "candidate_bindings": {
+        "state_established_body_corporate": {
+          "var": "stateEstablished"
+        },
+        "territory_established_body_corporate": {
+          "var": "territoryEstablished"
+        },
+        "state_or_territory_controlling_interest": {
+          "var": "controls"
+        },
+        "incorporated_company": {
+          "var": "incorporated"
+        }
+      },
+      "reviewed_bindings": {
+        "establishedBodyForStatePurpose": {
+          "or": [
+            {
+              "var": "stateEstablished"
+            },
+            {
+              "var": "territoryEstablished"
+            }
+          ]
+        },
+        "establishedUnderStateLaw": true,
+        "incorporatedCompany": {
+          "var": "incorporated"
+        },
+        "stateControls": {
+          "var": "controls"
+        },
+        "qualifyingBodyControls": false
+      },
+      "assumptions": "State and Territory establishment findings each include the corresponding purpose and law. Control is by the State or Territory, without an additional controlling body."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-authority-of-the-commonwealth-d225add50b.json",
+      "reviewed_rule": "acl_def_commonwealth_authority_scope",
+      "variables": [
+        "established",
+        "incorporated",
+        "controls"
+      ],
+      "candidate_bindings": {
+        "body_corporate_established_by_commonwealth": {
+          "var": "established"
+        },
+        "incorporated_company_with_commonwealth_interest": {
+          "and": [
+            {
+              "var": "incorporated"
+            },
+            {
+              "var": "controls"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "establishedBodyForCommonwealthPurpose": {
+          "var": "established"
+        },
+        "establishedUnderCommonwealthOrTerritoryLaw": true,
+        "incorporatedCompany": {
+          "var": "incorporated"
+        },
+        "commonwealthControls": {
+          "var": "controls"
+        },
+        "qualifyingBodyControls": false
+      },
+      "assumptions": "Established means a body corporate established for a Commonwealth purpose under qualifying law. Control means Commonwealth control. Other controlling bodies are outside this comparison."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-regulator-101487bc71.json",
+      "reviewed_rule": "acl_def_regulator_scope",
+      "variables": [
+        "commonwealth",
+        "state",
+        "territory",
+        "commission",
+        "local"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_commonwealth": {
+          "var": "commonwealth"
+        },
+        "jurisdiction_state": {
+          "var": "state"
+        },
+        "jurisdiction_territory": {
+          "var": "territory"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthApplication": {
+          "var": "commonwealth"
+        },
+        "stateOrTerritoryApplication": {
+          "or": [
+            {
+              "var": "state"
+            },
+            {
+              "var": "territory"
+            }
+          ]
+        },
+        "commission": {
+          "var": "commission"
+        },
+        "stateApplicationLawRegulator": {
+          "var": "local"
+        }
+      },
+      "domain": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealth"
+              },
+              {
+                "not": {
+                  "var": "state"
+                }
+              },
+              {
+                "not": {
+                  "var": "territory"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "commonwealth"
+                }
+              },
+              {
+                "var": "state"
+              },
+              {
+                "not": {
+                  "var": "territory"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "commonwealth"
+                }
+              },
+              {
+                "not": {
+                  "var": "state"
+                }
+              },
+              {
+                "var": "territory"
+              }
+            ]
+          }
+        ]
+      },
+      "assumptions": "Exactly one application jurisdiction is selected. Commission and local application-law regulator are independent supplied findings."
+    }
+  ]
+}

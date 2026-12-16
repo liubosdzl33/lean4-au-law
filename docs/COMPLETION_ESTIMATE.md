@@ -1,11 +1,14 @@
 # Completion estimate and long-run operation
 
-The latest section 2 increment links 34 of 131 indexed ACL terms to 36 rules and adds one typed model.
-The ledger now has 2,001 records across 509 title-section pairs. See
+Fair Work sections 15A and 15AA–15AD add 20 rules across five sections.
+See [employment classification](FAIR_WORK_EMPLOYMENT.md).
+
+The latest section 2 increment links 46 of 131 indexed ACL terms to 48 rules and adds one typed model.
+The ledger now has 2,033 records across 514 title-section pairs. See
 [the definition review](ACL_DEFINITIONS.md). National coverage remains incomplete.
 
-**Snapshot:** 16 December 2026. The ledger covers 1,962
-Commonwealth rule records across 508 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 2,033
+Commonwealth rule records across 514 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 The [ten-source benchmark](BENCHMARK.md) now includes measured Luna CLI
 usage. Historical increment notes below describe their own local-only runs.

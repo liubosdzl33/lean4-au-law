@@ -208,6 +208,78 @@
       "rules": [
         "acl_def_associate_regulator_scope"
       ]
+    },
+    "authority": {
+      "sha256": "3080882c5d8420c41aa1918fbbcf7b82992fb4b2f6427aca5f011c429bb5178a",
+      "rules": [
+        "acl_def_state_authority_scope"
+      ]
+    },
+    "authority of the Commonwealth": {
+      "sha256": "d225add50b8349626b46e6300fe3625df11cc0d48881d3b8d31abdd90a73148a",
+      "rules": [
+        "acl_def_commonwealth_authority_scope"
+      ]
+    },
+    "regulator": {
+      "sha256": "101487bc719e527a92b4c38659f32f40a45e8b62d0403f9a26274cdae152695e",
+      "rules": [
+        "acl_def_regulator_scope"
+      ]
+    },
+    "responsible Minister": {
+      "sha256": "40f55c7a2e9932694190033f4931085ca73975c8dd8ddf24a27b8aa169326e65",
+      "rules": [
+        "acl_def_responsible_minister_scope"
+      ]
+    },
+    "enforcement proceeding": {
+      "sha256": "45b83c96b5485dabe2cdff8e7ae04bda9c2a2def224bf04fe1e64b6a983bc376",
+      "rules": [
+        "acl_def_enforcement_proceeding_scope"
+      ]
+    },
+    "defective goods action": {
+      "sha256": "76e89892bb3a44f9d0ef2505523ff1322babe3346e61dbeafd5b912a4c2fcb7b",
+      "rules": [
+        "acl_def_defective_goods_action_scope"
+      ]
+    },
+    "joint liability proceedings": {
+      "sha256": "7e9227a0857fe32e119c7c925050d5e93ce9aa80a4878ccb33da1a7f6e512d49",
+      "rules": [
+        "acl_def_joint_liability_proceedings_scope"
+      ]
+    },
+    "Commonwealth mandatory standard": {
+      "sha256": "1a7015b5dd960e2ce96537fadbc924f768b10a5b68c21e4306d4283b2328ffab",
+      "rules": [
+        "acl_def_commonwealth_mandatory_standard_scope"
+      ]
+    },
+    "publish": {
+      "sha256": "25345c25a547e64463145e86477a364c8c5d39133e02143b0d814229b7d2fd68",
+      "rules": [
+        "acl_def_advertisement_publish_scope"
+      ]
+    },
+    "inner container": {
+      "sha256": "74718653a71dbfe88e413df3ed0004b2862f305d75b7d650991d7fc0fbc30e34",
+      "rules": [
+        "acl_def_inner_container_included"
+      ]
+    },
+    "business or professional relationship": {
+      "sha256": "e933500c675276e20813ba2799d667f32d939c8940137b776a18adbed6301700",
+      "rules": [
+        "acl_def_business_relationship_included"
+      ]
+    },
+    "call on": {
+      "sha256": "ce1106c965c7b20fa7df6934def001575c8accb661d92cca7f8d77ffd56d6ae9",
+      "rules": [
+        "acl_def_call_on_telephone_excluded"
+      ]
     }
   },
   "subsection_2_rules": [

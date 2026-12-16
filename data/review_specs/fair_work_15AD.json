@@ -1,0 +1,92 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15AD",
+  "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+  "provision_sha256": "e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "15AD": {
+      "start": 0,
+      "end": 1102,
+      "sha256": "e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b"
+    },
+    "15AD(1)": {
+      "start": 52,
+      "end": 443,
+      "sha256": "ac007971f510d71373348654e795d902e2de5015f1c940796b3b39a75e7ff266"
+    },
+    "15AD(2)": {
+      "start": 444,
+      "end": 734,
+      "sha256": "9215fd5462d146dcb63b9f3a9c93f25151b7bdfb8f31ebadccc75a4604d812e3"
+    },
+    "15AD(3)": {
+      "start": 735,
+      "end": 1007,
+      "sha256": "e3160307ed2fa1b83a1a73f5df7a8d3c611b10fd1ca7406892ecd21204f087ce"
+    },
+    "15AD(4)": {
+      "start": 1008,
+      "end": 1102,
+      "sha256": "0f97125e21f7c55973d5812820c7dbf459a74d5f5f0831cabb463baf56db1fa3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_revocation_notice_requirements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "previousOptOutGiven",
+        "afterOptOutGiven",
+        "writtenNoticeToPerson",
+        "elects15AAApplies",
+        "previousRevocation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "previousOptOutGiven"
+          },
+          {
+            "var": "afterOptOutGiven"
+          },
+          {
+            "var": "writtenNoticeToPerson"
+          },
+          {
+            "var": "elects15AAApplies"
+          },
+          {
+            "not": {
+              "var": "previousRevocation"
+            }
+          }
+        ]
+      },
+      "review_note": "The one-revocation limit in subsection (4) applies to the particular relationship.",
+      "passage_ids": [
+        "15AD(1)"
+      ]
+    },
+    {
+      "id": "fwa_revocation_once",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "previousRevocationForRelationship"
+      ],
+      "formula": {
+        "not": {
+          "var": "previousRevocationForRelationship"
+        }
+      },
+      "review_note": "Only one revocation notice may be given for the relationship.",
+      "passage_ids": [
+        "15AD(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:39.744576+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15AD",
+  "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AD Opt out notice may be revoked by an individual",
+  "extractor_version": 5,
+  "provision_sha256": "e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b",
+  "focus": "1",
+  "focus_span": {
+    "start": 52,
+    "end": 444,
+    "sha256": "03e11e4bce42ee701f5e70a85c12c119fa16efcc6f5d902f24d164c538f555f4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an individual revoke an opt out notice?",
+  "usage": {
+    "elapsed_ms": 2197.18,
+    "prompt_sha256": "11dc26d297886a67c2784e1e3f0c7f3db796db2a4d9d701494d658c3ab67160f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 133514107
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2197.18,
+        "prompt_sha256": "11dc26d297886a67c2784e1e3f0c7f3db796db2a4d9d701494d658c3ab67160f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 133514107
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_revoke_opt_out_notice",
+    "meaning": "true means the individual may revoke the opt out notice as per subsection (1) of section 15AD",
+    "inputs": [
+      "notice_given",
+      "revocation_notice_given",
+      "after_opt_out_notice",
+      "not_before_section_15aa_start"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "revocation_notice_given",
+          "value": true
+        },
+        {
+          "input": "after_opt_out_notice",
+          "value": true
+        },
+        {
+          "input": "not_before_section_15aa_start",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "revocation must be in writing",
+      "subject to subsection (4)",
+      "revocation before section 15AA commencement is governed by L2"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "revocation_notice_given"
+      },
+      {
+        "var": "after_opt_out_notice"
+      },
+      {
+        "not": {
+          "var": "not_before_section_15aa_start"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 395,
+    "sha256": "a91f8d480685efdcaadff548a710a5939ebff2c01a0e0cb4d8c156ddaaa24a1a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

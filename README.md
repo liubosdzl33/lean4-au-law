@@ -8,6 +8,9 @@ draft until its source interpretation is reviewed and its Lean claims are checke
 Selected ACL definitions and their source-bound coverage are documented in
 [`docs/ACL_DEFINITIONS.md`](docs/ACL_DEFINITIONS.md).
 
+Fair Work classification and opt-out modeling is documented in
+[`docs/FAIR_WORK_EMPLOYMENT.md`](docs/FAIR_WORK_EMPLOYMENT.md).
+
 ## Evidence standard
 
 - Pin each official source by title, compilation/version, in-force status, date, format, URL, SHA-256, and applicable

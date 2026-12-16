@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the consumer-definition review
+**Prepared:** 16 December 2026, after the employment-classification review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
@@ -14,9 +14,23 @@ and parliamentary counts are supplied findings. The
 [WA draft comparisons](wa_interpretation_comparisons.json) identify four
 counterexamples across eleven cases; two drafts failed validation.
 
+## Fair Work employment classification
+
+The [employment model](../docs/FAIR_WORK_EMPLOYMENT.md) checks necessary
+casual conditions, the fixed-term exception, status-change events, opt-out
+and revocation timing. Lean proves that ordinary scope cannot overlap the
+section 15AA(3) exclusion, that the fixed-term exception bars the initial
+necessary-condition gate, and that the earnings prohibition bars a person
+notice. Classification and disputed event facts remain supplied findings.
+
+The [local comparisons](fair_work_employment_bindings.json) found 2/4,
+0/8, 1/32, 19/64 and 2/64 differences under the recorded assumptions.
+The timing-only agreement covers a limited domain. These are draft-model
+differences and do not establish a contradiction in the Act.
+
 ## Consumer definitions
 
-The section 2 index links 34 of 131 publisher-marked terms to 36 reviewed
+The section 2 index links 46 of 131 publisher-marked terms to 48 reviewed
 rules. The model composes trade or commerce with section 18 and checks
 selected exclusions and boundary cases. Its supplied findings and partial
 term coverage limit the conclusions. No statutory contradiction was
@@ -27,13 +41,15 @@ The typed turnover-period model proves a 12-month minimum for returned
 intervals. The [reference audit](acl_definition_references.json) resolves
 internal headings while leaving subsection fidelity open. See
 [the definition review](../docs/ACL_DEFINITIONS.md).
+The [authority comparisons](acl_authority_bindings.json) found 6/16, 4/8
+and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,001 source-bound records across 509 title-section
-pairs. The generator checks 1,863 Boolean tables over 114,910 assignments.
-Lean checks 1,862 tables over 82,142 rows. The build and axiom audit passed
-for 20,095 public theorem declarations. The 32,768-row Migration Act
+The ledger contains 2,033 source-bound records across 514 title-section
+pairs. The generator checks 1,895 Boolean tables over 115,492 assignments.
+Lean checks 1,894 tables over 82,724 rows. The build and axiom audit passed
+for 20,445 public theorem declarations. The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.
 
 The ACL interpretation model connects future representations to section 18

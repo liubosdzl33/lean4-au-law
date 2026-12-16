@@ -1,0 +1,247 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15aa-3.json",
+      "reviewed_rule": "fwa_ordinary_meaning_excluded",
+      "variables": [
+        "division",
+        "part"
+      ],
+      "candidate_bindings": {
+        "division_2a_2b_part_1_3": {
+          "var": "division"
+        },
+        "part_3_1_section_30g_30r": {
+          "var": "part"
+        }
+      },
+      "reviewed_bindings": {
+        "excludedDivision2Aor2B": {
+          "var": "division"
+        },
+        "part3OnlyBy30Gor30R": {
+          "var": "part"
+        }
+      },
+      "assumptions": "The Part 3-1 finding includes the statutory only-because limitation. The comparison is exclusion from subsections (1) and (2)."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15ab-5.json",
+      "reviewed_rule": "fwa_opt_out_notice_timing",
+      "variables": [
+        "given",
+        "within",
+        "after"
+      ],
+      "candidate_bindings": {
+        "notice_given_by_person": {
+          "var": "given"
+        },
+        "within_21_days": {
+          "var": "within"
+        },
+        "notice_not_given_by_person": {
+          "not": {
+            "var": "given"
+          }
+        },
+        "after_commencement": {
+          "var": "after"
+        }
+      },
+      "reviewed_bindings": {
+        "givenQualifyingPersonNotice": {
+          "var": "given"
+        },
+        "within21Days": {
+          "var": "within"
+        },
+        "noQualifyingPersonNotice": {
+          "not": {
+            "var": "given"
+          }
+        },
+        "afterSectionCommencement": {
+          "var": "after"
+        }
+      },
+      "assumptions": "Person notice means a qualifying notice under subsection (2) or (3). Only timing is compared, excluding content and one-notice requirements."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15a-4.json",
+      "reviewed_rule": "fwa_casual_fixed_term_exception",
+      "variables": [
+        "fixed",
+        "academic",
+        "higherEducation",
+        "award",
+        "state"
+      ],
+      "candidate_bindings": {
+        "contract_terminates_at_identifiable_period": {
+          "var": "fixed"
+        },
+        "employee_is_academic_or_teaching_staff": {
+          "var": "academic"
+        },
+        "employee_covered_by_modern_award": {
+          "var": "award"
+        },
+        "employee_not_state_public_sector": {
+          "not": {
+            "var": "state"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "fixedIdentifiableTerm": {
+          "var": "fixed"
+        },
+        "academicOrTeachingStaff": {
+          "var": "academic"
+        },
+        "higherEducationInstitution": {
+          "var": "higherEducation"
+        },
+        "academicAwardCovers": {
+          "var": "award"
+        },
+        "generalAwardCovers": false,
+        "statePublicSectorEmployee": {
+          "var": "state"
+        }
+      },
+      "assumptions": "Award means one of the two specified awards. Academic or teaching staff status alone does not establish a higher education institution."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15a-5.json",
+      "reviewed_rule": "fwa_casual_status_change",
+      "variables": [
+        "fullTime",
+        "division",
+        "order",
+        "instrument",
+        "accepted",
+        "commenced"
+      ],
+      "candidate_bindings": {
+        "status_changed_to_full_time": {
+          "var": "fullTime"
+        },
+        "status_changed_by_fwc_order": {
+          "and": [
+            {
+              "var": "fullTime"
+            },
+            {
+              "var": "order"
+            }
+          ]
+        },
+        "status_changed_by_fair_work_instrument": {
+          "and": [
+            {
+              "var": "fullTime"
+            },
+            {
+              "var": "instrument"
+            }
+          ]
+        },
+        "accepts_alternative_offer": {
+          "var": "accepted"
+        }
+      },
+      "reviewed_bindings": {
+        "changedUnderDivision4A": {
+          "and": [
+            {
+              "var": "fullTime"
+            },
+            {
+              "var": "division"
+            }
+          ]
+        },
+        "changedByFWCOrder66MAor739": {
+          "and": [
+            {
+              "var": "fullTime"
+            },
+            {
+              "var": "order"
+            }
+          ]
+        },
+        "changedUnderApplicableInstrument": {
+          "and": [
+            {
+              "var": "fullTime"
+            },
+            {
+              "var": "instrument"
+            }
+          ]
+        },
+        "acceptedAlternativeNonCasualOffer": {
+          "var": "accepted"
+        },
+        "commencedOnAlternativeBasis": {
+          "var": "commenced"
+        }
+      },
+      "assumptions": "Status changes are limited to full-time changes in this domain. Order and instrument findings refer to the qualifying statutory routes. Alternative offer is non-casual."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15ad-1.json",
+      "reviewed_rule": "fwa_revocation_notice_requirements",
+      "variables": [
+        "previousOpt",
+        "written",
+        "election",
+        "afterOpt",
+        "started",
+        "previousRevocation"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "previousOpt"
+        },
+        "revocation_notice_given": {
+          "and": [
+            {
+              "var": "written"
+            },
+            {
+              "var": "election"
+            }
+          ]
+        },
+        "after_opt_out_notice": {
+          "var": "afterOpt"
+        },
+        "not_before_section_15aa_start": {
+          "var": "started"
+        }
+      },
+      "reviewed_bindings": {
+        "previousOptOutGiven": {
+          "var": "previousOpt"
+        },
+        "afterOptOutGiven": {
+          "var": "afterOpt"
+        },
+        "writtenNoticeToPerson": {
+          "var": "written"
+        },
+        "elects15AAApplies": {
+          "var": "election"
+        },
+        "previousRevocation": {
+          "var": "previousRevocation"
+        }
+      },
+      "assumptions": "The prior opt-out is valid for this relationship. Revocation notice is written to the person and elects section 15AA application. The source permits revocation before commencement."
+    }
+  ]
+}

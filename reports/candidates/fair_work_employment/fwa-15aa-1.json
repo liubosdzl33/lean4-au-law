@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:09.594445+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15AA",
+  "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer",
+  "extractor_version": 5,
+  "provision_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 444,
+    "sha256": "d08054e9f1f188c1706c96294d52503f85e95354398dc30e9e88b2971140cdf0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What assessment determines ordinary employee or employer status?",
+  "usage": {
+    "elapsed_ms": 2098.69,
+    "prompt_sha256": "cef9048f8ee00104e62212a15522d873ab577dd45745ea0e1ff68b8ca7408050",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 358,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 134826384
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2098.69,
+        "prompt_sha256": "cef9048f8ee00104e62212a15522d873ab577dd45745ea0e1ff68b8ca7408050",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 134826384
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_ordinary_employee_or_employer",
+    "meaning": "true means the real substance, practical reality and true nature of the relationship between the individual and the person establishes the ordinary meaning of employee or employer",
+    "inputs": [
+      "real_substance_of_relationship",
+      "practical_reality_of_relationship",
+      "true_nature_of_relationship"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "real_substance_of_relationship",
+          "value": true
+        },
+        {
+          "input": "practical_reality_of_relationship",
+          "value": true
+        },
+        {
+          "input": "true_nature_of_relationship",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does_not_model_legal_interpretation",
+      "does_not_model_intention_of_legislator",
+      "does_not_model_context_of_relationship"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "real_substance_of_relationship"
+      },
+      {
+        "var": "practical_reality_of_relationship"
+      },
+      {
+        "var": "true_nature_of_relationship"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 443,
+    "sha256": "8cc27d5e56e1694f4eb0590cd5f50cccee414ebc16be81f832ecc8155a35d00e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

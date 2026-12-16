@@ -78536,6 +78536,1088 @@
       "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_state_authority_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The context is a State or Territory, including an external Territory. The controlling body must satisfy paragraph (a).",
+      "boolean_inputs": [
+        "establishedBodyForStatePurpose",
+        "establishedUnderStateLaw",
+        "incorporatedCompany",
+        "stateControls",
+        "qualifyingBodyControls"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "establishedBodyForStatePurpose"
+              },
+              {
+                "var": "establishedUnderStateLaw"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "incorporatedCompany"
+              },
+              {
+                "or": [
+                  {
+                    "var": "stateControls"
+                  },
+                  {
+                    "var": "qualifyingBodyControls"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_commonwealth_authority_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The controlling body must satisfy paragraph (a).",
+      "boolean_inputs": [
+        "establishedBodyForCommonwealthPurpose",
+        "establishedUnderCommonwealthOrTerritoryLaw",
+        "incorporatedCompany",
+        "commonwealthControls",
+        "qualifyingBodyControls"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "establishedBodyForCommonwealthPurpose"
+              },
+              {
+                "var": "establishedUnderCommonwealthOrTerritoryLaw"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "incorporatedCompany"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commonwealthControls"
+                  },
+                  {
+                    "var": "qualifyingBodyControls"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_regulator_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The State or Territory regulator is determined by its application law.",
+      "boolean_inputs": [
+        "commonwealthApplication",
+        "stateOrTerritoryApplication",
+        "commission",
+        "stateApplicationLawRegulator"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealthApplication"
+              },
+              {
+                "var": "commission"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "stateOrTerritoryApplication"
+              },
+              {
+                "var": "stateApplicationLawRegulator"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_responsible_minister_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Minister is defined separately.",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "stateMinisterAdministersApplicationLaw",
+        "territoryMinisterAdministersApplicationLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "stateMinisterAdministersApplicationLaw"
+          },
+          {
+            "var": "territoryMinisterAdministersApplicationLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_enforcement_proceeding_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Chapter 5 exclusions apply to that branch. The Chapter 4 branch concerns proceedings for an offence.",
+      "boolean_inputs": [
+        "offenceChapter4",
+        "institutedChapter5",
+        "underSection237",
+        "underSection239",
+        "underSection243A",
+        "underSection243B"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "offenceChapter4"
+          },
+          {
+            "and": [
+              {
+                "var": "institutedChapter5"
+              },
+              {
+                "not": {
+                  "var": "underSection237"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection239"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection243A"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection243B"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_defective_goods_action_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The last two findings concern an action of the listed kind by virtue of the specified provisions.",
+      "boolean_inputs": [
+        "underSection138",
+        "underSection139",
+        "underSection140",
+        "underSection141",
+        "becauseSection138Sub3",
+        "becauseSection145"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underSection138"
+          },
+          {
+            "var": "underSection139"
+          },
+          {
+            "var": "underSection140"
+          },
+          {
+            "var": "underSection141"
+          },
+          {
+            "var": "becauseSection138Sub3"
+          },
+          {
+            "var": "becauseSection145"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_joint_liability_proceedings_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The joint and several liability is between the linked credit provider and the supplier.",
+      "boolean_inputs": [
+        "proceeding",
+        "relatesToJointAndSeveralLiability",
+        "underSection278",
+        "linkedCreditProvider",
+        "supplierOfGoodsOrServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceeding"
+          },
+          {
+            "var": "relatesToJointAndSeveralLiability"
+          },
+          {
+            "var": "underSection278"
+          },
+          {
+            "var": "linkedCreditProvider"
+          },
+          {
+            "var": "supplierOfGoodsOrServices"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_commonwealth_mandatory_standard_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The context is the goods concerned.",
+      "boolean_inputs": [
+        "mandatoryStandard",
+        "inRespectOfGoods",
+        "imposedByCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mandatoryStandard"
+          },
+          {
+            "var": "inRespectOfGoods"
+          },
+          {
+            "var": "imposedByCommonwealthLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_advertisement_publish_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The context is an advertisement. Public distribution may be to a restricted class and display may be electronic.",
+      "boolean_inputs": [
+        "includedInPublication",
+        "intendedForSale",
+        "publicDistribution",
+        "publicDisplay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "includedInPublication"
+          },
+          {
+            "or": [
+              {
+                "var": "intendedForSale"
+              },
+              {
+                "var": "publicDistribution"
+              },
+              {
+                "var": "publicDisplay"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_inner_container_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This is an inclusive ground. The exclusion applies to the listed container class.",
+      "boolean_inputs": [
+        "containerGoodsPackedInto",
+        "shippingOrAirlineContainer",
+        "palletOrSimilarArticle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "containerGoodsPackedInto"
+          },
+          {
+            "not": {
+              "var": "shippingOrAirlineContainer"
+            }
+          },
+          {
+            "not": {
+              "var": "palletOrSimilarArticle"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_business_relationship_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed relationships are inclusive.",
+      "boolean_inputs": [
+        "employerEmployeeRelationship",
+        "similarRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employerEmployeeRelationship"
+          },
+          {
+            "var": "similarRelationship"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_call_on_telephone_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This states the exclusion in the specified context and does not define all other calls.",
+      "boolean_inputs": [
+        "negotiatingUnsolicitedConsumerAgreement",
+        "callByTelephone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "negotiatingUnsolicitedConsumerAgreement"
+          },
+          {
+            "var": "callByTelephone"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "fwa_ordinary_meaning_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Part 3-1 exclusion applies only to the extent the Part applies solely through section 30G or 30R.",
+      "boolean_inputs": [
+        "forActPurpose",
+        "ordinaryMeaning",
+        "excludedDivision2Aor2B",
+        "part3_1OnlyBy30Gor30R"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "forActPurpose"
+          },
+          {
+            "var": "ordinaryMeaning"
+          },
+          {
+            "not": {
+              "var": "excludedDivision2Aor2B"
+            }
+          },
+          {
+            "not": {
+              "var": "part3_1OnlyBy30Gor30R"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AA",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (3)"
+    },
+    {
+      "id": "fwa_real_nature_assessment_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ultimate employee or employer finding remains a legal assessment.",
+      "boolean_inputs": [
+        "withinSection15AAScope",
+        "realSubstanceConsidered",
+        "practicalRealityConsidered",
+        "trueNatureConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinSection15AAScope"
+          },
+          {
+            "var": "realSubstanceConsidered"
+          },
+          {
+            "var": "practicalRealityConsidered"
+          },
+          {
+            "var": "trueNatureConsidered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AA",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (1)"
+    },
+    {
+      "id": "fwa_totality_assessment_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other factors are not limited to practical performance. This models required consideration, not a conclusive classification.",
+      "boolean_inputs": [
+        "totalityConsidered",
+        "contractTermsConsidered",
+        "otherFactorsConsidered",
+        "practicalPerformanceConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "totalityConsidered"
+          },
+          {
+            "var": "contractTermsConsidered"
+          },
+          {
+            "var": "otherFactorsConsidered"
+          },
+          {
+            "var": "practicalPerformanceConsidered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AA",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (2)"
+    },
+    {
+      "id": "fwa_precommencement_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relationship is between the person and individual. Subsection (4) also applies.",
+      "boolean_inputs": [
+        "beforeCommencement",
+        "writtenNotice",
+        "statesMayOptOut",
+        "considersMayBecomeEmployerBy15AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeCommencement"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "statesMayOptOut"
+          },
+          {
+            "var": "considersMayBecomeEmployerBy15AA"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (2)"
+    },
+    {
+      "id": "fwa_postcommencement_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relationship is between the person and individual. Subsection (4) also applies.",
+      "boolean_inputs": [
+        "onOrAfterCommencement",
+        "writtenNotice",
+        "statesMayOptOut",
+        "considersMayBeEmployerBy15AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "onOrAfterCommencement"
+          },
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "statesMayOptOut"
+          },
+          {
+            "var": "considersMayBeEmployerBy15AA"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_earnings_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This is the person’s consideration at the time of notice.",
+      "boolean_inputs": [
+        "considersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "var": "considersEarningsExceedAtNotice"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (4)"
+    },
+    {
+      "id": "fwa_opt_out_notice_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The timing rule is combined with the one-notice and statement requirements.",
+      "boolean_inputs": [
+        "givenQualifyingPersonNotice",
+        "within21Days",
+        "noQualifyingPersonNotice",
+        "afterSectionCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "givenQualifyingPersonNotice"
+              },
+              {
+                "var": "within21Days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "noQualifyingPersonNotice"
+              },
+              {
+                "var": "afterSectionCommencement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (5)"
+    },
+    {
+      "id": "fwa_opt_out_once",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The limit applies to the particular relationship.",
+      "boolean_inputs": [
+        "previousOptOutNotice"
+      ],
+      "formula": {
+        "not": {
+          "var": "previousOptOutNotice"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (6)"
+    },
+    {
+      "id": "fwa_opt_out_earnings_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement is of the individual’s consideration when the notice is given.",
+      "boolean_inputs": [
+        "statesIndividualConsidersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "var": "statesIndividualConsidersEarningsExceedAtNotice"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (7)"
+    },
+    {
+      "id": "fwa_valid_opt_out_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The timing and revocation effects are in subsections (2) and (3).",
+      "boolean_inputs": [
+        "noticeInAccordanceWith15AB",
+        "sameRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeInAccordanceWith15AB"
+          },
+          {
+            "var": "sameRelationship"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AC",
+      "provision_key": "v3:9a0cc0f2dc1c6c74f66781611abac6ecc03ff6d32433ee724e032d7e4209d9d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "958b3d6bf70ea30d9d7eacc9caebacc3ebacb9b2ea8571feee6063003c554cec",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AC Effect of an opt out notice / subsection (1)"
+    },
+    {
+      "id": "fwa_revocation_notice_requirements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The one-revocation limit in subsection (4) applies to the particular relationship.",
+      "boolean_inputs": [
+        "previousOptOutGiven",
+        "afterOptOutGiven",
+        "writtenNoticeToPerson",
+        "elects15AAApplies",
+        "previousRevocation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "previousOptOutGiven"
+          },
+          {
+            "var": "afterOptOutGiven"
+          },
+          {
+            "var": "writtenNoticeToPerson"
+          },
+          {
+            "var": "elects15AAApplies"
+          },
+          {
+            "not": {
+              "var": "previousRevocation"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AD",
+      "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AD Opt out notice may be revoked by an individual / subsection (1)"
+    },
+    {
+      "id": "fwa_revocation_once",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only one revocation notice may be given for the relationship.",
+      "boolean_inputs": [
+        "previousRevocationForRelationship"
+      ],
+      "formula": {
+        "not": {
+          "var": "previousRevocationForRelationship"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AD",
+      "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AD Opt out notice may be revoked by an individual / subsection (4)"
+    },
+    {
+      "id": "fwa_casual_necessary_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Necessary conditions only. Subsection (4) is an exception and subsection (5) governs retention.",
+      "boolean_inputs": [
+        "absenceFirmAdvanceCommitment",
+        "instrumentCasualPayEntitlement",
+        "contractCasualPayEntitlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "absenceFirmAdvanceCommitment"
+          },
+          {
+            "or": [
+              {
+                "var": "instrumentCasualPayEntitlement"
+              },
+              {
+                "var": "contractCasualPayEntitlement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (1)"
+    },
+    {
+      "id": "fwa_casual_assessment_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The real substance, practical reality and true nature guide assessment. This does not determine whether a firm advance commitment exists.",
+      "boolean_inputs": [
+        "realSubstanceConsidered",
+        "practicalRealityConsidered",
+        "trueNatureConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "realSubstanceConsidered"
+          },
+          {
+            "var": "practicalRealityConsidered"
+          },
+          {
+            "var": "trueNatureConsidered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (2)"
+    },
+    {
+      "id": "fwa_casual_considerations_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The considerations are not exhaustive. Their truth values are not a deterministic status test.",
+      "boolean_inputs": [
+        "offerOrAcceptFreedomConsidered",
+        "futureAvailabilityConsidered",
+        "comparableEmployeesConsidered",
+        "regularPatternConsidered",
+        "noSingleFactorDeterminative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offerOrAcceptFreedomConsidered"
+          },
+          {
+            "var": "futureAvailabilityConsidered"
+          },
+          {
+            "var": "comparableEmployeesConsidered"
+          },
+          {
+            "var": "regularPatternConsidered"
+          },
+          {
+            "var": "noSingleFactorDeterminative"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (3)"
+    },
+    {
+      "id": "fwa_casual_fixed_term_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Award coverage is a supplied finding, including when an enterprise agreement applies.",
+      "boolean_inputs": [
+        "fixedIdentifiableTerm",
+        "academicOrTeachingStaff",
+        "higherEducationInstitution",
+        "academicAwardCovers",
+        "generalAwardCovers",
+        "statePublicSectorEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fixedIdentifiableTerm"
+          },
+          {
+            "var": "academicOrTeachingStaff"
+          },
+          {
+            "var": "higherEducationInstitution"
+          },
+          {
+            "or": [
+              {
+                "var": "academicAwardCovers"
+              },
+              {
+                "var": "generalAwardCovers"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "statePublicSectorEmployee"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (4)"
+    },
+    {
+      "id": "fwa_casual_status_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first three findings require the specified full-time or part-time status change where applicable.",
+      "boolean_inputs": [
+        "changedUnderDivision4A",
+        "changedByFWCOrder66MAor739",
+        "changedUnderApplicableInstrument",
+        "acceptedAlternativeNonCasualOffer",
+        "commencedOnAlternativeBasis"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "changedUnderDivision4A"
+          },
+          {
+            "var": "changedByFWCOrder66MAor739"
+          },
+          {
+            "var": "changedUnderApplicableInstrument"
+          },
+          {
+            "and": [
+              {
+                "var": "acceptedAlternativeNonCasualOffer"
+              },
+              {
+                "var": "commencedOnAlternativeBasis"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (5)"
+    },
+    {
+      "id": "fwa_casual_commitment_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying mutual understanding or expectation is additional to the contract terms and does not rise to a term or variation. The alternatives concern the form of a commitment.",
+      "boolean_inputs": [
+        "commitmentInContract",
+        "qualifyingMutualUnderstanding"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commitmentInContract"
+          },
+          {
+            "var": "qualifyingMutualUnderstanding"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15A",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "extractor_version": 5,
+      "excerpt_sha256": "201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (2)"
+    },
+    {
+      "id": "fwa_ordinary_meaning_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Either exclusion disapplies subsections (1) and (2), with the limited extent specified in paragraph (b).",
+      "boolean_inputs": [
+        "excludedDivision2Aor2B",
+        "part3OnlyBy30Gor30R"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "excludedDivision2Aor2B"
+          },
+          {
+            "var": "part3OnlyBy30Gor30R"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AA",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_prohibited_for_earnings",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prohibition depends on the person’s consideration at the time of notice. Other requirements can also prevent a notice.",
+      "boolean_inputs": [
+        "considersEarningsExceedAtNotice"
+      ],
+      "formula": {
+        "not": {
+          "var": "considersEarningsExceedAtNotice"
+        }
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15AB",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (4)"
     }
   ]
 }

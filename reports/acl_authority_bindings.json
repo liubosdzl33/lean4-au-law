@@ -1,0 +1,405 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-authority-3080882c5d.json",
+      "candidate_sha256": "0d36faa1a51de8072a851cb85b6601eca751898cb7299a3687bf9eb5231a4575",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_state_authority_scope",
+      "reviewed_formula_sha256": "44dbcdcb1111913f22817e195e3c1509cb62ed9de850050df068aeb35b0abf88",
+      "assumptions": "State and Territory establishment findings each include the corresponding purpose and law. Control is by the State or Territory, without an additional controlling body.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "stateEstablished": false,
+            "territoryEstablished": true,
+            "controls": false,
+            "incorporated": false
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": false,
+            "territory_established_body_corporate": true,
+            "state_or_territory_controlling_interest": false,
+            "incorporated_company": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": false,
+            "stateControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stateEstablished": false,
+            "territoryEstablished": true,
+            "controls": false,
+            "incorporated": true
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": false,
+            "territory_established_body_corporate": true,
+            "state_or_territory_controlling_interest": false,
+            "incorporated_company": true
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": true,
+            "stateControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stateEstablished": false,
+            "territoryEstablished": true,
+            "controls": true,
+            "incorporated": false
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": false,
+            "territory_established_body_corporate": true,
+            "state_or_territory_controlling_interest": true,
+            "incorporated_company": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": false,
+            "stateControls": true,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stateEstablished": true,
+            "territoryEstablished": false,
+            "controls": false,
+            "incorporated": false
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": true,
+            "territory_established_body_corporate": false,
+            "state_or_territory_controlling_interest": false,
+            "incorporated_company": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": false,
+            "stateControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stateEstablished": true,
+            "territoryEstablished": false,
+            "controls": false,
+            "incorporated": true
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": true,
+            "territory_established_body_corporate": false,
+            "state_or_territory_controlling_interest": false,
+            "incorporated_company": true
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": true,
+            "stateControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "stateEstablished": true,
+            "territoryEstablished": false,
+            "controls": true,
+            "incorporated": false
+          },
+          "candidate_inputs": {
+            "state_established_body_corporate": true,
+            "territory_established_body_corporate": false,
+            "state_or_territory_controlling_interest": true,
+            "incorporated_company": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForStatePurpose": true,
+            "establishedUnderStateLaw": true,
+            "incorporatedCompany": false,
+            "stateControls": true,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-authority-of-the-commonwealth-d225add50b.json",
+      "candidate_sha256": "756bfd92b448b7602030f26a7721c44ce586a4b2a033bdf9f7df4794aaf9b2f7",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_commonwealth_authority_scope",
+      "reviewed_formula_sha256": "fab66e55f5896f94a5c607c8139eda437edb1b86fc4bd7c38324e283aa87b39e",
+      "assumptions": "Established means a body corporate established for a Commonwealth purpose under qualifying law. Control means Commonwealth control. Other controlling bodies are outside this comparison.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "established": false,
+            "incorporated": true,
+            "controls": true
+          },
+          "candidate_inputs": {
+            "body_corporate_established_by_commonwealth": false,
+            "incorporated_company_with_commonwealth_interest": true
+          },
+          "reviewed_inputs": {
+            "establishedBodyForCommonwealthPurpose": false,
+            "establishedUnderCommonwealthOrTerritoryLaw": true,
+            "incorporatedCompany": true,
+            "commonwealthControls": true,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "established": true,
+            "incorporated": false,
+            "controls": false
+          },
+          "candidate_inputs": {
+            "body_corporate_established_by_commonwealth": true,
+            "incorporated_company_with_commonwealth_interest": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForCommonwealthPurpose": true,
+            "establishedUnderCommonwealthOrTerritoryLaw": true,
+            "incorporatedCompany": false,
+            "commonwealthControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "established": true,
+            "incorporated": false,
+            "controls": true
+          },
+          "candidate_inputs": {
+            "body_corporate_established_by_commonwealth": true,
+            "incorporated_company_with_commonwealth_interest": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForCommonwealthPurpose": true,
+            "establishedUnderCommonwealthOrTerritoryLaw": true,
+            "incorporatedCompany": false,
+            "commonwealthControls": true,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "established": true,
+            "incorporated": true,
+            "controls": false
+          },
+          "candidate_inputs": {
+            "body_corporate_established_by_commonwealth": true,
+            "incorporated_company_with_commonwealth_interest": false
+          },
+          "reviewed_inputs": {
+            "establishedBodyForCommonwealthPurpose": true,
+            "establishedUnderCommonwealthOrTerritoryLaw": true,
+            "incorporatedCompany": true,
+            "commonwealthControls": false,
+            "qualifyingBodyControls": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_remaining/competition-consumer-act-2010-def-regulator-101487bc71.json",
+      "candidate_sha256": "e96d97c5d55c69657fca67d5b9b4cbd8ac0c6bd47b6a08adfbe5664aec344553",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_regulator_scope",
+      "reviewed_formula_sha256": "8982f13dff14fb151479eac1f5ed44332766adfffbad075c9a0a885751941ca7",
+      "assumptions": "Exactly one application jurisdiction is selected. Commission and local application-law regulator are independent supplied findings.",
+      "assignments": 12,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "commonwealth": false,
+            "state": false,
+            "territory": true,
+            "commission": false,
+            "local": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": false,
+            "jurisdiction_state": false,
+            "jurisdiction_territory": true
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": false,
+            "stateOrTerritoryApplication": true,
+            "commission": false,
+            "stateApplicationLawRegulator": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "state": false,
+            "territory": true,
+            "commission": true,
+            "local": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": false,
+            "jurisdiction_state": false,
+            "jurisdiction_territory": true
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": false,
+            "stateOrTerritoryApplication": true,
+            "commission": true,
+            "stateApplicationLawRegulator": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "state": true,
+            "territory": false,
+            "commission": false,
+            "local": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": false,
+            "jurisdiction_state": true,
+            "jurisdiction_territory": false
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": false,
+            "stateOrTerritoryApplication": true,
+            "commission": false,
+            "stateApplicationLawRegulator": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "state": true,
+            "territory": false,
+            "commission": true,
+            "local": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": false,
+            "jurisdiction_state": true,
+            "jurisdiction_territory": false
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": false,
+            "stateOrTerritoryApplication": true,
+            "commission": true,
+            "stateApplicationLawRegulator": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": true,
+            "state": false,
+            "territory": false,
+            "commission": true,
+            "local": false
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": true,
+            "jurisdiction_state": false,
+            "jurisdiction_territory": false
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": true,
+            "stateOrTerritoryApplication": false,
+            "commission": true,
+            "stateApplicationLawRegulator": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": true,
+            "state": false,
+            "territory": false,
+            "commission": true,
+            "local": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_commonwealth": true,
+            "jurisdiction_state": false,
+            "jurisdiction_territory": false
+          },
+          "reviewed_inputs": {
+            "commonwealthApplication": true,
+            "stateOrTerritoryApplication": false,
+            "commission": true,
+            "stateApplicationLawRegulator": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "b90b8b02c548a6d457354f501b9804e4e3605af252179d58d44de5daf24a1ee1"
+}

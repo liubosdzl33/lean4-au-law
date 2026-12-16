@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:28:31.024936+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15AB",
+  "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply",
+  "extractor_version": 5,
+  "provision_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
+  "focus": "4",
+  "focus_span": {
+    "start": 1062,
+    "end": 1354,
+    "sha256": "a663a541fe270e7c46bc72afc1474e51fe3ef09e398f28282be1d66ccac8b209"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the person not give the notice?",
+  "usage": {
+    "elapsed_ms": 1519.73,
+    "prompt_sha256": "ffb0a2dbfc980172d7726d9183de767a56bcf932d6d88be8514c5a9a0d303ad5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 136,
+    "load_duration_ns": 137381917
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1519.73,
+        "prompt_sha256": "ffb0a2dbfc980172d7726d9183de767a56bcf932d6d88be8514c5a9a0d303ad5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 136,
+        "load_duration_ns": 137381917
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_not_give_notice",
+    "meaning": "true means the person is required to not give the notice",
+    "inputs": [
+      "notice_given",
+      "consideration_made",
+      "earnings_exceed_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "consideration_made",
+          "value": true
+        },
+        {
+          "input": "earnings_exceed_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition of the individual electing to opt out is not modeled",
+      "the exact timing of when the notice must not be given is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      {
+        "var": "consideration_made"
+      },
+      {
+        "var": "earnings_exceed_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1062,
+    "end": 1315,
+    "sha256": "eb1231e295efef8b5e82615e5d232cab9c6517ab57a22d98df7f5aa3b0ca7af2"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

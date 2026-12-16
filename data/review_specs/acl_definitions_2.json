@@ -1364,6 +1364,430 @@
       "passage_ids": [
         "2(1)"
       ]
+    },
+    {
+      "id": "acl_def_state_authority_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "establishedBodyForStatePurpose",
+        "establishedUnderStateLaw",
+        "incorporatedCompany",
+        "stateControls",
+        "qualifyingBodyControls"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "establishedBodyForStatePurpose"
+              },
+              {
+                "var": "establishedUnderStateLaw"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "incorporatedCompany"
+              },
+              {
+                "or": [
+                  {
+                    "var": "stateControls"
+                  },
+                  {
+                    "var": "qualifyingBodyControls"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The context is a State or Territory, including an external Territory. The controlling body must satisfy paragraph (a).",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_commonwealth_authority_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "establishedBodyForCommonwealthPurpose",
+        "establishedUnderCommonwealthOrTerritoryLaw",
+        "incorporatedCompany",
+        "commonwealthControls",
+        "qualifyingBodyControls"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "establishedBodyForCommonwealthPurpose"
+              },
+              {
+                "var": "establishedUnderCommonwealthOrTerritoryLaw"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "incorporatedCompany"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commonwealthControls"
+                  },
+                  {
+                    "var": "qualifyingBodyControls"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The controlling body must satisfy paragraph (a).",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_regulator_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthApplication",
+        "stateOrTerritoryApplication",
+        "commission",
+        "stateApplicationLawRegulator"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealthApplication"
+              },
+              {
+                "var": "commission"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "stateOrTerritoryApplication"
+              },
+              {
+                "var": "stateApplicationLawRegulator"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The State or Territory regulator is determined by its application law.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_responsible_minister_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthMinister",
+        "stateMinisterAdministersApplicationLaw",
+        "territoryMinisterAdministersApplicationLaw"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthMinister"
+          },
+          {
+            "var": "stateMinisterAdministersApplicationLaw"
+          },
+          {
+            "var": "territoryMinisterAdministersApplicationLaw"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Minister is defined separately.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_enforcement_proceeding_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "offenceChapter4",
+        "institutedChapter5",
+        "underSection237",
+        "underSection239",
+        "underSection243A",
+        "underSection243B"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "offenceChapter4"
+          },
+          {
+            "and": [
+              {
+                "var": "institutedChapter5"
+              },
+              {
+                "not": {
+                  "var": "underSection237"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection239"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection243A"
+                }
+              },
+              {
+                "not": {
+                  "var": "underSection243B"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Chapter 5 exclusions apply to that branch. The Chapter 4 branch concerns proceedings for an offence.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_defective_goods_action_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "underSection138",
+        "underSection139",
+        "underSection140",
+        "underSection141",
+        "becauseSection138Sub3",
+        "becauseSection145"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underSection138"
+          },
+          {
+            "var": "underSection139"
+          },
+          {
+            "var": "underSection140"
+          },
+          {
+            "var": "underSection141"
+          },
+          {
+            "var": "becauseSection138Sub3"
+          },
+          {
+            "var": "becauseSection145"
+          }
+        ]
+      },
+      "review_note": "The last two findings concern an action of the listed kind by virtue of the specified provisions.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_joint_liability_proceedings_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proceeding",
+        "relatesToJointAndSeveralLiability",
+        "underSection278",
+        "linkedCreditProvider",
+        "supplierOfGoodsOrServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceeding"
+          },
+          {
+            "var": "relatesToJointAndSeveralLiability"
+          },
+          {
+            "var": "underSection278"
+          },
+          {
+            "var": "linkedCreditProvider"
+          },
+          {
+            "var": "supplierOfGoodsOrServices"
+          }
+        ]
+      },
+      "review_note": "The joint and several liability is between the linked credit provider and the supplier.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_commonwealth_mandatory_standard_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "mandatoryStandard",
+        "inRespectOfGoods",
+        "imposedByCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mandatoryStandard"
+          },
+          {
+            "var": "inRespectOfGoods"
+          },
+          {
+            "var": "imposedByCommonwealthLaw"
+          }
+        ]
+      },
+      "review_note": "The context is the goods concerned.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_advertisement_publish_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "includedInPublication",
+        "intendedForSale",
+        "publicDistribution",
+        "publicDisplay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "includedInPublication"
+          },
+          {
+            "or": [
+              {
+                "var": "intendedForSale"
+              },
+              {
+                "var": "publicDistribution"
+              },
+              {
+                "var": "publicDisplay"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The context is an advertisement. Public distribution may be to a restricted class and display may be electronic.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_inner_container_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "containerGoodsPackedInto",
+        "shippingOrAirlineContainer",
+        "palletOrSimilarArticle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "containerGoodsPackedInto"
+          },
+          {
+            "not": {
+              "var": "shippingOrAirlineContainer"
+            }
+          },
+          {
+            "not": {
+              "var": "palletOrSimilarArticle"
+            }
+          }
+        ]
+      },
+      "review_note": "This is an inclusive ground. The exclusion applies to the listed container class.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_business_relationship_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employerEmployeeRelationship",
+        "similarRelationship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employerEmployeeRelationship"
+          },
+          {
+            "var": "similarRelationship"
+          }
+        ]
+      },
+      "review_note": "The listed relationships are inclusive.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_call_on_telephone_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "negotiatingUnsolicitedConsumerAgreement",
+        "callByTelephone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "negotiatingUnsolicitedConsumerAgreement"
+          },
+          {
+            "var": "callByTelephone"
+          }
+        ]
+      },
+      "review_note": "This states the exclusion in the specified context and does not define all other calls.",
+      "passage_ids": [
+        "2(1)"
+      ]
     }
   ]
 }

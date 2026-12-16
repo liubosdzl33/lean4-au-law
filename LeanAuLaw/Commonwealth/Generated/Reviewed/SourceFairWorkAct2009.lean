@@ -6035,6 +6035,432 @@ theorem fair_work_s116_payment_depends_on_ordinary_hours :
 theorem fair_work_s116_payment_rejecting_assignment :
     fair_work_s116_payment false false = false := rfl
 
+/- Reviewed on 2026-12-16. The Part 3-1 exclusion applies only to the extent the Part applies solely through section 30G or 30R.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf. -/
+def fwa_ordinary_meaning_scope (forActPurpose ordinaryMeaning excludedDivision2Aor2B part3_1OnlyBy30Gor30R : Bool) : Bool :=
+  (forActPurpose && ordinaryMeaning && (!excludedDivision2Aor2B) && (!part3_1OnlyBy30Gor30R))
+theorem fwa_ordinary_meaning_scope_satisfying_assignment :
+    fwa_ordinary_meaning_scope true true false false = true := rfl
+theorem fwa_ordinary_meaning_scope_depends_on_forActPurpose :
+    (fwa_ordinary_meaning_scope false true false false = false) ∧
+      fwa_ordinary_meaning_scope true true false false = true := by constructor <;> rfl
+theorem fwa_ordinary_meaning_scope_depends_on_ordinaryMeaning :
+    (fwa_ordinary_meaning_scope true false false false = false) ∧
+      fwa_ordinary_meaning_scope true true false false = true := by constructor <;> rfl
+theorem fwa_ordinary_meaning_scope_depends_on_excludedDivision2Aor2B :
+    (fwa_ordinary_meaning_scope true true false false = true) ∧
+      fwa_ordinary_meaning_scope true true true false = false := by constructor <;> rfl
+theorem fwa_ordinary_meaning_scope_depends_on_part3_1OnlyBy30Gor30R :
+    (fwa_ordinary_meaning_scope true true false false = true) ∧
+      fwa_ordinary_meaning_scope true true false true = false := by constructor <;> rfl
+theorem fwa_ordinary_meaning_scope_rejecting_assignment :
+    fwa_ordinary_meaning_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The ultimate employee or employer finding remains a legal assessment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf. -/
+def fwa_real_nature_assessment_required (withinSection15AAScope realSubstanceConsidered practicalRealityConsidered trueNatureConsidered : Bool) : Bool :=
+  (withinSection15AAScope && realSubstanceConsidered && practicalRealityConsidered && trueNatureConsidered)
+theorem fwa_real_nature_assessment_required_satisfying_assignment :
+    fwa_real_nature_assessment_required true true true true = true := rfl
+theorem fwa_real_nature_assessment_required_depends_on_withinSection15AAScope :
+    (fwa_real_nature_assessment_required false true true true = false) ∧
+      fwa_real_nature_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_real_nature_assessment_required_depends_on_realSubstanceConsidered :
+    (fwa_real_nature_assessment_required true false true true = false) ∧
+      fwa_real_nature_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_real_nature_assessment_required_depends_on_practicalRealityConsidered :
+    (fwa_real_nature_assessment_required true true false true = false) ∧
+      fwa_real_nature_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_real_nature_assessment_required_depends_on_trueNatureConsidered :
+    (fwa_real_nature_assessment_required true true true false = false) ∧
+      fwa_real_nature_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_real_nature_assessment_required_rejecting_assignment :
+    fwa_real_nature_assessment_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Other factors are not limited to practical performance. This models required consideration, not a conclusive classification.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf. -/
+def fwa_totality_assessment_required (totalityConsidered contractTermsConsidered otherFactorsConsidered practicalPerformanceConsidered : Bool) : Bool :=
+  (totalityConsidered && contractTermsConsidered && otherFactorsConsidered && practicalPerformanceConsidered)
+theorem fwa_totality_assessment_required_satisfying_assignment :
+    fwa_totality_assessment_required true true true true = true := rfl
+theorem fwa_totality_assessment_required_depends_on_totalityConsidered :
+    (fwa_totality_assessment_required false true true true = false) ∧
+      fwa_totality_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_totality_assessment_required_depends_on_contractTermsConsidered :
+    (fwa_totality_assessment_required true false true true = false) ∧
+      fwa_totality_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_totality_assessment_required_depends_on_otherFactorsConsidered :
+    (fwa_totality_assessment_required true true false true = false) ∧
+      fwa_totality_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_totality_assessment_required_depends_on_practicalPerformanceConsidered :
+    (fwa_totality_assessment_required true true true false = false) ∧
+      fwa_totality_assessment_required true true true true = true := by constructor <;> rfl
+theorem fwa_totality_assessment_required_rejecting_assignment :
+    fwa_totality_assessment_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The relationship is between the person and individual. Subsection (4) also applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_precommencement_notice (beforeCommencement writtenNotice statesMayOptOut considersMayBecomeEmployerBy15AA : Bool) : Bool :=
+  (beforeCommencement && writtenNotice && statesMayOptOut && considersMayBecomeEmployerBy15AA)
+theorem fwa_precommencement_notice_satisfying_assignment :
+    fwa_precommencement_notice true true true true = true := rfl
+theorem fwa_precommencement_notice_depends_on_beforeCommencement :
+    (fwa_precommencement_notice false true true true = false) ∧
+      fwa_precommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_precommencement_notice_depends_on_writtenNotice :
+    (fwa_precommencement_notice true false true true = false) ∧
+      fwa_precommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_precommencement_notice_depends_on_statesMayOptOut :
+    (fwa_precommencement_notice true true false true = false) ∧
+      fwa_precommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_precommencement_notice_depends_on_considersMayBecomeEmployerBy15AA :
+    (fwa_precommencement_notice true true true false = false) ∧
+      fwa_precommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_precommencement_notice_rejecting_assignment :
+    fwa_precommencement_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The relationship is between the person and individual. Subsection (4) also applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_postcommencement_notice (onOrAfterCommencement writtenNotice statesMayOptOut considersMayBeEmployerBy15AA : Bool) : Bool :=
+  (onOrAfterCommencement && writtenNotice && statesMayOptOut && considersMayBeEmployerBy15AA)
+theorem fwa_postcommencement_notice_satisfying_assignment :
+    fwa_postcommencement_notice true true true true = true := rfl
+theorem fwa_postcommencement_notice_depends_on_onOrAfterCommencement :
+    (fwa_postcommencement_notice false true true true = false) ∧
+      fwa_postcommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_postcommencement_notice_depends_on_writtenNotice :
+    (fwa_postcommencement_notice true false true true = false) ∧
+      fwa_postcommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_postcommencement_notice_depends_on_statesMayOptOut :
+    (fwa_postcommencement_notice true true false true = false) ∧
+      fwa_postcommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_postcommencement_notice_depends_on_considersMayBeEmployerBy15AA :
+    (fwa_postcommencement_notice true true true false = false) ∧
+      fwa_postcommencement_notice true true true true = true := by constructor <;> rfl
+theorem fwa_postcommencement_notice_rejecting_assignment :
+    fwa_postcommencement_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. This is the person’s consideration at the time of notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_notice_earnings_requirement (considersEarningsExceedAtNotice : Bool) : Bool :=
+  considersEarningsExceedAtNotice
+theorem fwa_notice_earnings_requirement_satisfying_assignment :
+    fwa_notice_earnings_requirement true = true := rfl
+theorem fwa_notice_earnings_requirement_depends_on_considersEarningsExceedAtNotice :
+    (fwa_notice_earnings_requirement false = false) ∧
+      fwa_notice_earnings_requirement true = true := by constructor <;> rfl
+theorem fwa_notice_earnings_requirement_rejecting_assignment :
+    fwa_notice_earnings_requirement false = false := rfl
+
+/- Reviewed on 2026-12-16. The timing rule is combined with the one-notice and statement requirements.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_opt_out_notice_timing (givenQualifyingPersonNotice within21Days noQualifyingPersonNotice afterSectionCommencement : Bool) : Bool :=
+  ((givenQualifyingPersonNotice && within21Days) || (noQualifyingPersonNotice && afterSectionCommencement))
+theorem fwa_opt_out_notice_timing_satisfying_assignment :
+    fwa_opt_out_notice_timing false false true true = true := rfl
+theorem fwa_opt_out_notice_timing_depends_on_givenQualifyingPersonNotice :
+    (fwa_opt_out_notice_timing false true false false = false) ∧
+      fwa_opt_out_notice_timing true true false false = true := by constructor <;> rfl
+theorem fwa_opt_out_notice_timing_depends_on_within21Days :
+    (fwa_opt_out_notice_timing true false false false = false) ∧
+      fwa_opt_out_notice_timing true true false false = true := by constructor <;> rfl
+theorem fwa_opt_out_notice_timing_depends_on_noQualifyingPersonNotice :
+    (fwa_opt_out_notice_timing false false false true = false) ∧
+      fwa_opt_out_notice_timing false false true true = true := by constructor <;> rfl
+theorem fwa_opt_out_notice_timing_depends_on_afterSectionCommencement :
+    (fwa_opt_out_notice_timing false false true false = false) ∧
+      fwa_opt_out_notice_timing false false true true = true := by constructor <;> rfl
+theorem fwa_opt_out_notice_timing_rejecting_assignment :
+    fwa_opt_out_notice_timing false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The limit applies to the particular relationship.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_opt_out_once (previousOptOutNotice : Bool) : Bool :=
+  (!previousOptOutNotice)
+theorem fwa_opt_out_once_satisfying_assignment :
+    fwa_opt_out_once false = true := rfl
+theorem fwa_opt_out_once_depends_on_previousOptOutNotice :
+    (fwa_opt_out_once false = true) ∧
+      fwa_opt_out_once true = false := by constructor <;> rfl
+theorem fwa_opt_out_once_rejecting_assignment :
+    fwa_opt_out_once true = false := rfl
+
+/- Reviewed on 2026-12-16. The statement is of the individual’s consideration when the notice is given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_opt_out_earnings_statement (statesIndividualConsidersEarningsExceedAtNotice : Bool) : Bool :=
+  statesIndividualConsidersEarningsExceedAtNotice
+theorem fwa_opt_out_earnings_statement_satisfying_assignment :
+    fwa_opt_out_earnings_statement true = true := rfl
+theorem fwa_opt_out_earnings_statement_depends_on_statesIndividualConsidersEarningsExceedAtNotice :
+    (fwa_opt_out_earnings_statement false = false) ∧
+      fwa_opt_out_earnings_statement true = true := by constructor <;> rfl
+theorem fwa_opt_out_earnings_statement_rejecting_assignment :
+    fwa_opt_out_earnings_statement false = false := rfl
+
+/- Reviewed on 2026-12-16. The timing and revocation effects are in subsections (2) and (3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AC Effect of an opt out notice / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 958b3d6bf70ea30d9d7eacc9caebacc3ebacb9b2ea8571feee6063003c554cec. -/
+def fwa_valid_opt_out_effect (noticeInAccordanceWith15AB sameRelationship : Bool) : Bool :=
+  (noticeInAccordanceWith15AB && sameRelationship)
+theorem fwa_valid_opt_out_effect_satisfying_assignment :
+    fwa_valid_opt_out_effect true true = true := rfl
+theorem fwa_valid_opt_out_effect_depends_on_noticeInAccordanceWith15AB :
+    (fwa_valid_opt_out_effect false true = false) ∧
+      fwa_valid_opt_out_effect true true = true := by constructor <;> rfl
+theorem fwa_valid_opt_out_effect_depends_on_sameRelationship :
+    (fwa_valid_opt_out_effect true false = false) ∧
+      fwa_valid_opt_out_effect true true = true := by constructor <;> rfl
+theorem fwa_valid_opt_out_effect_rejecting_assignment :
+    fwa_valid_opt_out_effect false false = false := rfl
+
+/- Reviewed on 2026-12-16. The one-revocation limit in subsection (4) applies to the particular relationship.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AD Opt out notice may be revoked by an individual / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b. -/
+def fwa_revocation_notice_requirements (previousOptOutGiven afterOptOutGiven writtenNoticeToPerson elects15AAApplies previousRevocation : Bool) : Bool :=
+  (previousOptOutGiven && afterOptOutGiven && writtenNoticeToPerson && elects15AAApplies && (!previousRevocation))
+theorem fwa_revocation_notice_requirements_satisfying_assignment :
+    fwa_revocation_notice_requirements true true true true false = true := rfl
+theorem fwa_revocation_notice_requirements_depends_on_previousOptOutGiven :
+    (fwa_revocation_notice_requirements false true true true false = false) ∧
+      fwa_revocation_notice_requirements true true true true false = true := by constructor <;> rfl
+theorem fwa_revocation_notice_requirements_depends_on_afterOptOutGiven :
+    (fwa_revocation_notice_requirements true false true true false = false) ∧
+      fwa_revocation_notice_requirements true true true true false = true := by constructor <;> rfl
+theorem fwa_revocation_notice_requirements_depends_on_writtenNoticeToPerson :
+    (fwa_revocation_notice_requirements true true false true false = false) ∧
+      fwa_revocation_notice_requirements true true true true false = true := by constructor <;> rfl
+theorem fwa_revocation_notice_requirements_depends_on_elects15AAApplies :
+    (fwa_revocation_notice_requirements true true true false false = false) ∧
+      fwa_revocation_notice_requirements true true true true false = true := by constructor <;> rfl
+theorem fwa_revocation_notice_requirements_depends_on_previousRevocation :
+    (fwa_revocation_notice_requirements true true true true false = true) ∧
+      fwa_revocation_notice_requirements true true true true true = false := by constructor <;> rfl
+theorem fwa_revocation_notice_requirements_rejecting_assignment :
+    fwa_revocation_notice_requirements false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Only one revocation notice may be given for the relationship.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AD Opt out notice may be revoked by an individual / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e3164a08a20ff629cf32ee127e5970a54e4ebe4a2ca83091168debd916ab585b. -/
+def fwa_revocation_once (previousRevocationForRelationship : Bool) : Bool :=
+  (!previousRevocationForRelationship)
+theorem fwa_revocation_once_satisfying_assignment :
+    fwa_revocation_once false = true := rfl
+theorem fwa_revocation_once_depends_on_previousRevocationForRelationship :
+    (fwa_revocation_once false = true) ∧
+      fwa_revocation_once true = false := by constructor <;> rfl
+theorem fwa_revocation_once_rejecting_assignment :
+    fwa_revocation_once true = false := rfl
+
+/- Reviewed on 2026-12-16. Necessary conditions only. Subsection (4) is an exception and subsection (5) governs retention.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_necessary_conditions (absenceFirmAdvanceCommitment instrumentCasualPayEntitlement contractCasualPayEntitlement : Bool) : Bool :=
+  (absenceFirmAdvanceCommitment && (instrumentCasualPayEntitlement || contractCasualPayEntitlement))
+theorem fwa_casual_necessary_conditions_satisfying_assignment :
+    fwa_casual_necessary_conditions true false true = true := rfl
+theorem fwa_casual_necessary_conditions_depends_on_absenceFirmAdvanceCommitment :
+    (fwa_casual_necessary_conditions false false true = false) ∧
+      fwa_casual_necessary_conditions true false true = true := by constructor <;> rfl
+theorem fwa_casual_necessary_conditions_depends_on_instrumentCasualPayEntitlement :
+    (fwa_casual_necessary_conditions true false false = false) ∧
+      fwa_casual_necessary_conditions true true false = true := by constructor <;> rfl
+theorem fwa_casual_necessary_conditions_depends_on_contractCasualPayEntitlement :
+    (fwa_casual_necessary_conditions true false false = false) ∧
+      fwa_casual_necessary_conditions true false true = true := by constructor <;> rfl
+theorem fwa_casual_necessary_conditions_rejecting_assignment :
+    fwa_casual_necessary_conditions false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The real substance, practical reality and true nature guide assessment. This does not determine whether a firm advance commitment exists.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_assessment_basis (realSubstanceConsidered practicalRealityConsidered trueNatureConsidered : Bool) : Bool :=
+  (realSubstanceConsidered && practicalRealityConsidered && trueNatureConsidered)
+theorem fwa_casual_assessment_basis_satisfying_assignment :
+    fwa_casual_assessment_basis true true true = true := rfl
+theorem fwa_casual_assessment_basis_depends_on_realSubstanceConsidered :
+    (fwa_casual_assessment_basis false true true = false) ∧
+      fwa_casual_assessment_basis true true true = true := by constructor <;> rfl
+theorem fwa_casual_assessment_basis_depends_on_practicalRealityConsidered :
+    (fwa_casual_assessment_basis true false true = false) ∧
+      fwa_casual_assessment_basis true true true = true := by constructor <;> rfl
+theorem fwa_casual_assessment_basis_depends_on_trueNatureConsidered :
+    (fwa_casual_assessment_basis true true false = false) ∧
+      fwa_casual_assessment_basis true true true = true := by constructor <;> rfl
+theorem fwa_casual_assessment_basis_rejecting_assignment :
+    fwa_casual_assessment_basis false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The considerations are not exhaustive. Their truth values are not a deterministic status test.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_considerations_required (offerOrAcceptFreedomConsidered futureAvailabilityConsidered comparableEmployeesConsidered regularPatternConsidered noSingleFactorDeterminative : Bool) : Bool :=
+  (offerOrAcceptFreedomConsidered && futureAvailabilityConsidered && comparableEmployeesConsidered && regularPatternConsidered && noSingleFactorDeterminative)
+theorem fwa_casual_considerations_required_satisfying_assignment :
+    fwa_casual_considerations_required true true true true true = true := rfl
+theorem fwa_casual_considerations_required_depends_on_offerOrAcceptFreedomConsidered :
+    (fwa_casual_considerations_required false true true true true = false) ∧
+      fwa_casual_considerations_required true true true true true = true := by constructor <;> rfl
+theorem fwa_casual_considerations_required_depends_on_futureAvailabilityConsidered :
+    (fwa_casual_considerations_required true false true true true = false) ∧
+      fwa_casual_considerations_required true true true true true = true := by constructor <;> rfl
+theorem fwa_casual_considerations_required_depends_on_comparableEmployeesConsidered :
+    (fwa_casual_considerations_required true true false true true = false) ∧
+      fwa_casual_considerations_required true true true true true = true := by constructor <;> rfl
+theorem fwa_casual_considerations_required_depends_on_regularPatternConsidered :
+    (fwa_casual_considerations_required true true true false true = false) ∧
+      fwa_casual_considerations_required true true true true true = true := by constructor <;> rfl
+theorem fwa_casual_considerations_required_depends_on_noSingleFactorDeterminative :
+    (fwa_casual_considerations_required true true true true false = false) ∧
+      fwa_casual_considerations_required true true true true true = true := by constructor <;> rfl
+theorem fwa_casual_considerations_required_rejecting_assignment :
+    fwa_casual_considerations_required false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Award coverage is a supplied finding, including when an enterprise agreement applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_fixed_term_exception (fixedIdentifiableTerm academicOrTeachingStaff higherEducationInstitution academicAwardCovers generalAwardCovers statePublicSectorEmployee : Bool) : Bool :=
+  (fixedIdentifiableTerm && academicOrTeachingStaff && higherEducationInstitution && (academicAwardCovers || generalAwardCovers) && (!statePublicSectorEmployee))
+theorem fwa_casual_fixed_term_exception_satisfying_assignment :
+    fwa_casual_fixed_term_exception true true true false true false = true := rfl
+theorem fwa_casual_fixed_term_exception_depends_on_fixedIdentifiableTerm :
+    (fwa_casual_fixed_term_exception false true true false true false = false) ∧
+      fwa_casual_fixed_term_exception true true true false true false = true := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_depends_on_academicOrTeachingStaff :
+    (fwa_casual_fixed_term_exception true false true false true false = false) ∧
+      fwa_casual_fixed_term_exception true true true false true false = true := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_depends_on_higherEducationInstitution :
+    (fwa_casual_fixed_term_exception true true false false true false = false) ∧
+      fwa_casual_fixed_term_exception true true true false true false = true := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_depends_on_academicAwardCovers :
+    (fwa_casual_fixed_term_exception true true true false false false = false) ∧
+      fwa_casual_fixed_term_exception true true true true false false = true := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_depends_on_generalAwardCovers :
+    (fwa_casual_fixed_term_exception true true true false false false = false) ∧
+      fwa_casual_fixed_term_exception true true true false true false = true := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_depends_on_statePublicSectorEmployee :
+    (fwa_casual_fixed_term_exception true true true false true false = true) ∧
+      fwa_casual_fixed_term_exception true true true false true true = false := by constructor <;> rfl
+theorem fwa_casual_fixed_term_exception_rejecting_assignment :
+    fwa_casual_fixed_term_exception false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The first three findings require the specified full-time or part-time status change where applicable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_status_change (changedUnderDivision4A changedByFWCOrder66MAor739 changedUnderApplicableInstrument acceptedAlternativeNonCasualOffer commencedOnAlternativeBasis : Bool) : Bool :=
+  (changedUnderDivision4A || changedByFWCOrder66MAor739 || changedUnderApplicableInstrument || (acceptedAlternativeNonCasualOffer && commencedOnAlternativeBasis))
+theorem fwa_casual_status_change_satisfying_assignment :
+    fwa_casual_status_change false false false true true = true := rfl
+theorem fwa_casual_status_change_depends_on_changedUnderDivision4A :
+    (fwa_casual_status_change false false false false false = false) ∧
+      fwa_casual_status_change true false false false false = true := by constructor <;> rfl
+theorem fwa_casual_status_change_depends_on_changedByFWCOrder66MAor739 :
+    (fwa_casual_status_change false false false false false = false) ∧
+      fwa_casual_status_change false true false false false = true := by constructor <;> rfl
+theorem fwa_casual_status_change_depends_on_changedUnderApplicableInstrument :
+    (fwa_casual_status_change false false false false false = false) ∧
+      fwa_casual_status_change false false true false false = true := by constructor <;> rfl
+theorem fwa_casual_status_change_depends_on_acceptedAlternativeNonCasualOffer :
+    (fwa_casual_status_change false false false false true = false) ∧
+      fwa_casual_status_change false false false true true = true := by constructor <;> rfl
+theorem fwa_casual_status_change_depends_on_commencedOnAlternativeBasis :
+    (fwa_casual_status_change false false false true false = false) ∧
+      fwa_casual_status_change false false false true true = true := by constructor <;> rfl
+theorem fwa_casual_status_change_rejecting_assignment :
+    fwa_casual_status_change false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A qualifying mutual understanding or expectation is additional to the contract terms and does not rise to a term or variation. The alternatives concern the form of a commitment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15A Meaning of casual employee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 201afb6880276f24415b1d4b8d9afcdf0003f8380863d500b500be12ea199536. -/
+def fwa_casual_commitment_form (commitmentInContract qualifyingMutualUnderstanding : Bool) : Bool :=
+  (commitmentInContract || qualifyingMutualUnderstanding)
+theorem fwa_casual_commitment_form_satisfying_assignment :
+    fwa_casual_commitment_form false true = true := rfl
+theorem fwa_casual_commitment_form_depends_on_commitmentInContract :
+    (fwa_casual_commitment_form false false = false) ∧
+      fwa_casual_commitment_form true false = true := by constructor <;> rfl
+theorem fwa_casual_commitment_form_depends_on_qualifyingMutualUnderstanding :
+    (fwa_casual_commitment_form false false = false) ∧
+      fwa_casual_commitment_form false true = true := by constructor <;> rfl
+theorem fwa_casual_commitment_form_rejecting_assignment :
+    fwa_casual_commitment_form false false = false := rfl
+
+/- Reviewed on 2026-12-16. Either exclusion disapplies subsections (1) and (2), with the limited extent specified in paragraph (b).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AA Determining the ordinary meanings of employee and employer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e9acdb9292dd26defec7c6a0eb3b1abe467d1f627cff755175e84b41f72164cf. -/
+def fwa_ordinary_meaning_excluded (excludedDivision2Aor2B part3OnlyBy30Gor30R : Bool) : Bool :=
+  (excludedDivision2Aor2B || part3OnlyBy30Gor30R)
+theorem fwa_ordinary_meaning_excluded_satisfying_assignment :
+    fwa_ordinary_meaning_excluded false true = true := rfl
+theorem fwa_ordinary_meaning_excluded_depends_on_excludedDivision2Aor2B :
+    (fwa_ordinary_meaning_excluded false false = false) ∧
+      fwa_ordinary_meaning_excluded true false = true := by constructor <;> rfl
+theorem fwa_ordinary_meaning_excluded_depends_on_part3OnlyBy30Gor30R :
+    (fwa_ordinary_meaning_excluded false false = false) ∧
+      fwa_ordinary_meaning_excluded false true = true := by constructor <;> rfl
+theorem fwa_ordinary_meaning_excluded_rejecting_assignment :
+    fwa_ordinary_meaning_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. The prohibition depends on the person’s consideration at the time of notice. Other requirements can also prevent a notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029. -/
+def fwa_notice_prohibited_for_earnings (considersEarningsExceedAtNotice : Bool) : Bool :=
+  (!considersEarningsExceedAtNotice)
+theorem fwa_notice_prohibited_for_earnings_satisfying_assignment :
+    fwa_notice_prohibited_for_earnings false = true := rfl
+theorem fwa_notice_prohibited_for_earnings_depends_on_considersEarningsExceedAtNotice :
+    (fwa_notice_prohibited_for_earnings false = true) ∧
+      fwa_notice_prohibited_for_earnings true = false := by constructor <;> rfl
+theorem fwa_notice_prohibited_for_earnings_rejecting_assignment :
+    fwa_notice_prohibited_for_earnings true = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -9598,5 +10024,245 @@ theorem fair_work_s116_payment_input_assignments_are_distinct : (booleanAssignme
 theorem fair_work_s116_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_s116_payment_truth_table_true_count : booleanTrueCount fair_work_s116_payment_truth_table = 1 := by decide
 theorem fair_work_s116_payment_truth_table_false_count : booleanFalseCount fair_work_s116_payment_truth_table = 3 := by decide
+
+def fwa_ordinary_meaning_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [forActPurpose, ordinaryMeaning, excludedDivision2Aor2B, part3_1OnlyBy30Gor30R] =>
+        fwa_ordinary_meaning_scope forActPurpose ordinaryMeaning excludedDivision2Aor2B part3_1OnlyBy30Gor30R
+    | _ => false)
+theorem fwa_ordinary_meaning_scope_truth_table_row_count : fwa_ordinary_meaning_scope_truth_table.length = 16 := by simp [fwa_ordinary_meaning_scope_truth_table, booleanAssignments_length]
+theorem fwa_ordinary_meaning_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_ordinary_meaning_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_ordinary_meaning_scope_truth_table_true_count : booleanTrueCount fwa_ordinary_meaning_scope_truth_table = 1 := by decide
+theorem fwa_ordinary_meaning_scope_truth_table_false_count : booleanFalseCount fwa_ordinary_meaning_scope_truth_table = 15 := by decide
+
+def fwa_real_nature_assessment_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinSection15AAScope, realSubstanceConsidered, practicalRealityConsidered, trueNatureConsidered] =>
+        fwa_real_nature_assessment_required withinSection15AAScope realSubstanceConsidered practicalRealityConsidered trueNatureConsidered
+    | _ => false)
+theorem fwa_real_nature_assessment_required_truth_table_row_count : fwa_real_nature_assessment_required_truth_table.length = 16 := by simp [fwa_real_nature_assessment_required_truth_table, booleanAssignments_length]
+theorem fwa_real_nature_assessment_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_real_nature_assessment_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_real_nature_assessment_required_truth_table_true_count : booleanTrueCount fwa_real_nature_assessment_required_truth_table = 1 := by decide
+theorem fwa_real_nature_assessment_required_truth_table_false_count : booleanFalseCount fwa_real_nature_assessment_required_truth_table = 15 := by decide
+
+def fwa_totality_assessment_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [totalityConsidered, contractTermsConsidered, otherFactorsConsidered, practicalPerformanceConsidered] =>
+        fwa_totality_assessment_required totalityConsidered contractTermsConsidered otherFactorsConsidered practicalPerformanceConsidered
+    | _ => false)
+theorem fwa_totality_assessment_required_truth_table_row_count : fwa_totality_assessment_required_truth_table.length = 16 := by simp [fwa_totality_assessment_required_truth_table, booleanAssignments_length]
+theorem fwa_totality_assessment_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_totality_assessment_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_totality_assessment_required_truth_table_true_count : booleanTrueCount fwa_totality_assessment_required_truth_table = 1 := by decide
+theorem fwa_totality_assessment_required_truth_table_false_count : booleanFalseCount fwa_totality_assessment_required_truth_table = 15 := by decide
+
+def fwa_precommencement_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beforeCommencement, writtenNotice, statesMayOptOut, considersMayBecomeEmployerBy15AA] =>
+        fwa_precommencement_notice beforeCommencement writtenNotice statesMayOptOut considersMayBecomeEmployerBy15AA
+    | _ => false)
+theorem fwa_precommencement_notice_truth_table_row_count : fwa_precommencement_notice_truth_table.length = 16 := by simp [fwa_precommencement_notice_truth_table, booleanAssignments_length]
+theorem fwa_precommencement_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_precommencement_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_precommencement_notice_truth_table_true_count : booleanTrueCount fwa_precommencement_notice_truth_table = 1 := by decide
+theorem fwa_precommencement_notice_truth_table_false_count : booleanFalseCount fwa_precommencement_notice_truth_table = 15 := by decide
+
+def fwa_postcommencement_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [onOrAfterCommencement, writtenNotice, statesMayOptOut, considersMayBeEmployerBy15AA] =>
+        fwa_postcommencement_notice onOrAfterCommencement writtenNotice statesMayOptOut considersMayBeEmployerBy15AA
+    | _ => false)
+theorem fwa_postcommencement_notice_truth_table_row_count : fwa_postcommencement_notice_truth_table.length = 16 := by simp [fwa_postcommencement_notice_truth_table, booleanAssignments_length]
+theorem fwa_postcommencement_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_postcommencement_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_postcommencement_notice_truth_table_true_count : booleanTrueCount fwa_postcommencement_notice_truth_table = 1 := by decide
+theorem fwa_postcommencement_notice_truth_table_false_count : booleanFalseCount fwa_postcommencement_notice_truth_table = 15 := by decide
+
+def fwa_notice_earnings_requirement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [considersEarningsExceedAtNotice] =>
+        fwa_notice_earnings_requirement considersEarningsExceedAtNotice
+    | _ => false)
+theorem fwa_notice_earnings_requirement_truth_table_row_count : fwa_notice_earnings_requirement_truth_table.length = 2 := by simp [fwa_notice_earnings_requirement_truth_table, booleanAssignments_length]
+theorem fwa_notice_earnings_requirement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_notice_earnings_requirement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_notice_earnings_requirement_truth_table_true_count : booleanTrueCount fwa_notice_earnings_requirement_truth_table = 1 := by decide
+theorem fwa_notice_earnings_requirement_truth_table_false_count : booleanFalseCount fwa_notice_earnings_requirement_truth_table = 1 := by decide
+
+def fwa_opt_out_notice_timing_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [givenQualifyingPersonNotice, within21Days, noQualifyingPersonNotice, afterSectionCommencement] =>
+        fwa_opt_out_notice_timing givenQualifyingPersonNotice within21Days noQualifyingPersonNotice afterSectionCommencement
+    | _ => false)
+theorem fwa_opt_out_notice_timing_truth_table_row_count : fwa_opt_out_notice_timing_truth_table.length = 16 := by simp [fwa_opt_out_notice_timing_truth_table, booleanAssignments_length]
+theorem fwa_opt_out_notice_timing_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_opt_out_notice_timing_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_opt_out_notice_timing_truth_table_true_count : booleanTrueCount fwa_opt_out_notice_timing_truth_table = 7 := by decide
+theorem fwa_opt_out_notice_timing_truth_table_false_count : booleanFalseCount fwa_opt_out_notice_timing_truth_table = 9 := by decide
+
+def fwa_opt_out_once_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [previousOptOutNotice] =>
+        fwa_opt_out_once previousOptOutNotice
+    | _ => false)
+theorem fwa_opt_out_once_truth_table_row_count : fwa_opt_out_once_truth_table.length = 2 := by simp [fwa_opt_out_once_truth_table, booleanAssignments_length]
+theorem fwa_opt_out_once_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_opt_out_once_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_opt_out_once_truth_table_true_count : booleanTrueCount fwa_opt_out_once_truth_table = 1 := by decide
+theorem fwa_opt_out_once_truth_table_false_count : booleanFalseCount fwa_opt_out_once_truth_table = 1 := by decide
+
+def fwa_opt_out_earnings_statement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [statesIndividualConsidersEarningsExceedAtNotice] =>
+        fwa_opt_out_earnings_statement statesIndividualConsidersEarningsExceedAtNotice
+    | _ => false)
+theorem fwa_opt_out_earnings_statement_truth_table_row_count : fwa_opt_out_earnings_statement_truth_table.length = 2 := by simp [fwa_opt_out_earnings_statement_truth_table, booleanAssignments_length]
+theorem fwa_opt_out_earnings_statement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_opt_out_earnings_statement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_opt_out_earnings_statement_truth_table_true_count : booleanTrueCount fwa_opt_out_earnings_statement_truth_table = 1 := by decide
+theorem fwa_opt_out_earnings_statement_truth_table_false_count : booleanFalseCount fwa_opt_out_earnings_statement_truth_table = 1 := by decide
+
+def fwa_valid_opt_out_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeInAccordanceWith15AB, sameRelationship] =>
+        fwa_valid_opt_out_effect noticeInAccordanceWith15AB sameRelationship
+    | _ => false)
+theorem fwa_valid_opt_out_effect_truth_table_row_count : fwa_valid_opt_out_effect_truth_table.length = 4 := by simp [fwa_valid_opt_out_effect_truth_table, booleanAssignments_length]
+theorem fwa_valid_opt_out_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_valid_opt_out_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_valid_opt_out_effect_truth_table_true_count : booleanTrueCount fwa_valid_opt_out_effect_truth_table = 1 := by decide
+theorem fwa_valid_opt_out_effect_truth_table_false_count : booleanFalseCount fwa_valid_opt_out_effect_truth_table = 3 := by decide
+
+def fwa_revocation_notice_requirements_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [previousOptOutGiven, afterOptOutGiven, writtenNoticeToPerson, elects15AAApplies, previousRevocation] =>
+        fwa_revocation_notice_requirements previousOptOutGiven afterOptOutGiven writtenNoticeToPerson elects15AAApplies previousRevocation
+    | _ => false)
+theorem fwa_revocation_notice_requirements_truth_table_row_count : fwa_revocation_notice_requirements_truth_table.length = 32 := by simp [fwa_revocation_notice_requirements_truth_table, booleanAssignments_length]
+theorem fwa_revocation_notice_requirements_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_revocation_notice_requirements_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_revocation_notice_requirements_truth_table_true_count : booleanTrueCount fwa_revocation_notice_requirements_truth_table = 1 := by decide
+theorem fwa_revocation_notice_requirements_truth_table_false_count : booleanFalseCount fwa_revocation_notice_requirements_truth_table = 31 := by decide
+
+def fwa_revocation_once_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [previousRevocationForRelationship] =>
+        fwa_revocation_once previousRevocationForRelationship
+    | _ => false)
+theorem fwa_revocation_once_truth_table_row_count : fwa_revocation_once_truth_table.length = 2 := by simp [fwa_revocation_once_truth_table, booleanAssignments_length]
+theorem fwa_revocation_once_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_revocation_once_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_revocation_once_truth_table_true_count : booleanTrueCount fwa_revocation_once_truth_table = 1 := by decide
+theorem fwa_revocation_once_truth_table_false_count : booleanFalseCount fwa_revocation_once_truth_table = 1 := by decide
+
+def fwa_casual_necessary_conditions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [absenceFirmAdvanceCommitment, instrumentCasualPayEntitlement, contractCasualPayEntitlement] =>
+        fwa_casual_necessary_conditions absenceFirmAdvanceCommitment instrumentCasualPayEntitlement contractCasualPayEntitlement
+    | _ => false)
+theorem fwa_casual_necessary_conditions_truth_table_row_count : fwa_casual_necessary_conditions_truth_table.length = 8 := by simp [fwa_casual_necessary_conditions_truth_table, booleanAssignments_length]
+theorem fwa_casual_necessary_conditions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_casual_necessary_conditions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_casual_necessary_conditions_truth_table_true_count : booleanTrueCount fwa_casual_necessary_conditions_truth_table = 3 := by decide
+theorem fwa_casual_necessary_conditions_truth_table_false_count : booleanFalseCount fwa_casual_necessary_conditions_truth_table = 5 := by decide
+
+def fwa_casual_assessment_basis_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [realSubstanceConsidered, practicalRealityConsidered, trueNatureConsidered] =>
+        fwa_casual_assessment_basis realSubstanceConsidered practicalRealityConsidered trueNatureConsidered
+    | _ => false)
+theorem fwa_casual_assessment_basis_truth_table_row_count : fwa_casual_assessment_basis_truth_table.length = 8 := by simp [fwa_casual_assessment_basis_truth_table, booleanAssignments_length]
+theorem fwa_casual_assessment_basis_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_casual_assessment_basis_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_casual_assessment_basis_truth_table_true_count : booleanTrueCount fwa_casual_assessment_basis_truth_table = 1 := by decide
+theorem fwa_casual_assessment_basis_truth_table_false_count : booleanFalseCount fwa_casual_assessment_basis_truth_table = 7 := by decide
+
+def fwa_casual_considerations_required_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [offerOrAcceptFreedomConsidered, futureAvailabilityConsidered, comparableEmployeesConsidered, regularPatternConsidered, noSingleFactorDeterminative] =>
+        fwa_casual_considerations_required offerOrAcceptFreedomConsidered futureAvailabilityConsidered comparableEmployeesConsidered regularPatternConsidered noSingleFactorDeterminative
+    | _ => false)
+theorem fwa_casual_considerations_required_truth_table_row_count : fwa_casual_considerations_required_truth_table.length = 32 := by simp [fwa_casual_considerations_required_truth_table, booleanAssignments_length]
+theorem fwa_casual_considerations_required_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_casual_considerations_required_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_casual_considerations_required_truth_table_true_count : booleanTrueCount fwa_casual_considerations_required_truth_table = 1 := by decide
+theorem fwa_casual_considerations_required_truth_table_false_count : booleanFalseCount fwa_casual_considerations_required_truth_table = 31 := by decide
+
+def fwa_casual_fixed_term_exception_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [fixedIdentifiableTerm, academicOrTeachingStaff, higherEducationInstitution, academicAwardCovers, generalAwardCovers, statePublicSectorEmployee] =>
+        fwa_casual_fixed_term_exception fixedIdentifiableTerm academicOrTeachingStaff higherEducationInstitution academicAwardCovers generalAwardCovers statePublicSectorEmployee
+    | _ => false)
+theorem fwa_casual_fixed_term_exception_truth_table_row_count : fwa_casual_fixed_term_exception_truth_table.length = 64 := by simp [fwa_casual_fixed_term_exception_truth_table, booleanAssignments_length]
+theorem fwa_casual_fixed_term_exception_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fwa_casual_fixed_term_exception_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fwa_casual_fixed_term_exception_truth_table_true_count : booleanTrueCount fwa_casual_fixed_term_exception_truth_table = 3 := by decide
+theorem fwa_casual_fixed_term_exception_truth_table_false_count : booleanFalseCount fwa_casual_fixed_term_exception_truth_table = 61 := by decide
+
+def fwa_casual_status_change_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [changedUnderDivision4A, changedByFWCOrder66MAor739, changedUnderApplicableInstrument, acceptedAlternativeNonCasualOffer, commencedOnAlternativeBasis] =>
+        fwa_casual_status_change changedUnderDivision4A changedByFWCOrder66MAor739 changedUnderApplicableInstrument acceptedAlternativeNonCasualOffer commencedOnAlternativeBasis
+    | _ => false)
+theorem fwa_casual_status_change_truth_table_row_count : fwa_casual_status_change_truth_table.length = 32 := by simp [fwa_casual_status_change_truth_table, booleanAssignments_length]
+theorem fwa_casual_status_change_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_casual_status_change_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_casual_status_change_truth_table_true_count : booleanTrueCount fwa_casual_status_change_truth_table = 29 := by decide
+theorem fwa_casual_status_change_truth_table_false_count : booleanFalseCount fwa_casual_status_change_truth_table = 3 := by decide
+
+def fwa_casual_commitment_form_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commitmentInContract, qualifyingMutualUnderstanding] =>
+        fwa_casual_commitment_form commitmentInContract qualifyingMutualUnderstanding
+    | _ => false)
+theorem fwa_casual_commitment_form_truth_table_row_count : fwa_casual_commitment_form_truth_table.length = 4 := by simp [fwa_casual_commitment_form_truth_table, booleanAssignments_length]
+theorem fwa_casual_commitment_form_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_casual_commitment_form_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_casual_commitment_form_truth_table_true_count : booleanTrueCount fwa_casual_commitment_form_truth_table = 3 := by decide
+theorem fwa_casual_commitment_form_truth_table_false_count : booleanFalseCount fwa_casual_commitment_form_truth_table = 1 := by decide
+
+def fwa_ordinary_meaning_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [excludedDivision2Aor2B, part3OnlyBy30Gor30R] =>
+        fwa_ordinary_meaning_excluded excludedDivision2Aor2B part3OnlyBy30Gor30R
+    | _ => false)
+theorem fwa_ordinary_meaning_excluded_truth_table_row_count : fwa_ordinary_meaning_excluded_truth_table.length = 4 := by simp [fwa_ordinary_meaning_excluded_truth_table, booleanAssignments_length]
+theorem fwa_ordinary_meaning_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_ordinary_meaning_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_ordinary_meaning_excluded_truth_table_true_count : booleanTrueCount fwa_ordinary_meaning_excluded_truth_table = 3 := by decide
+theorem fwa_ordinary_meaning_excluded_truth_table_false_count : booleanFalseCount fwa_ordinary_meaning_excluded_truth_table = 1 := by decide
+
+def fwa_notice_prohibited_for_earnings_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [considersEarningsExceedAtNotice] =>
+        fwa_notice_prohibited_for_earnings considersEarningsExceedAtNotice
+    | _ => false)
+theorem fwa_notice_prohibited_for_earnings_truth_table_row_count : fwa_notice_prohibited_for_earnings_truth_table.length = 2 := by simp [fwa_notice_prohibited_for_earnings_truth_table, booleanAssignments_length]
+theorem fwa_notice_prohibited_for_earnings_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_notice_prohibited_for_earnings_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_notice_prohibited_for_earnings_truth_table_true_count : booleanTrueCount fwa_notice_prohibited_for_earnings_truth_table = 1 := by decide
+theorem fwa_notice_prohibited_for_earnings_truth_table_false_count : booleanFalseCount fwa_notice_prohibited_for_earnings_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

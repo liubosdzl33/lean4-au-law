@@ -1,0 +1,668 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15aa-3.json",
+      "candidate_sha256": "c0debeec4874b44c7aaa7e01ed25d0bfa5cb805a09b484107ec61ad73688fd5b",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:5e81680c804e8d08619a58fdf2b92f16dceb60149aee545e427d664be165eb57",
+      "reviewed_rule": "fwa_ordinary_meaning_excluded",
+      "reviewed_formula_sha256": "1bb5c2b37c6b52f0cac67245dc929e406b0940a3a84d84e932a63fb40147c49c",
+      "assumptions": "The Part 3-1 finding includes the statutory only-because limitation. The comparison is exclusion from subsections (1) and (2).",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "division": false,
+            "part": true
+          },
+          "candidate_inputs": {
+            "division_2a_2b_part_1_3": false,
+            "part_3_1_section_30g_30r": true
+          },
+          "reviewed_inputs": {
+            "excludedDivision2Aor2B": false,
+            "part3OnlyBy30Gor30R": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division": true,
+            "part": false
+          },
+          "candidate_inputs": {
+            "division_2a_2b_part_1_3": true,
+            "part_3_1_section_30g_30r": false
+          },
+          "reviewed_inputs": {
+            "excludedDivision2Aor2B": true,
+            "part3OnlyBy30Gor30R": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15ab-5.json",
+      "candidate_sha256": "2bc4cdadc37c4d32a6997b8fa814e5785c219484776d43cb26cfcd27e7271cfb",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:3846a1c8d79a5b5534e9b9d0ead45a1fdf3766b772d77aa5e054cd7edc85120a",
+      "reviewed_rule": "fwa_opt_out_notice_timing",
+      "reviewed_formula_sha256": "74ed2ebd80ee6a7d822d93d17389398b8fe706bc2ec3fa0727c993c62d93b56b",
+      "assumptions": "Person notice means a qualifying notice under subsection (2) or (3). Only timing is compared, excluding content and one-notice requirements.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15a-4.json",
+      "candidate_sha256": "8f3bc1cf37a7e7a0c634e2f77b1313ad0d67b4c309ec8c8db42f4093c4f3f1c7",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "reviewed_rule": "fwa_casual_fixed_term_exception",
+      "reviewed_formula_sha256": "4e1c301f0c51bb071120506a31ceafa98f9558f627b1b3c30349fcada03e3e55",
+      "assumptions": "Award means one of the two specified awards. Academic or teaching staff status alone does not establish a higher education institution.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fixed": true,
+            "academic": true,
+            "higherEducation": false,
+            "award": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "contract_terminates_at_identifiable_period": true,
+            "employee_is_academic_or_teaching_staff": true,
+            "employee_covered_by_modern_award": true,
+            "employee_not_state_public_sector": true
+          },
+          "reviewed_inputs": {
+            "fixedIdentifiableTerm": true,
+            "academicOrTeachingStaff": true,
+            "higherEducationInstitution": false,
+            "academicAwardCovers": true,
+            "generalAwardCovers": false,
+            "statePublicSectorEmployee": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15a-5.json",
+      "candidate_sha256": "0d6439a1ef7da37338de48fa9a808c2d6d61b7abe720455226cc8196ca4764d3",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7be75aa18f53d6170a3ddb9ae029ea0e931f60ffb74179d583e47df360ef967b",
+      "reviewed_rule": "fwa_casual_status_change",
+      "reviewed_formula_sha256": "33df8a13cdca2b35197b9363d7255b4bf8ddbee2ba17a84a39937d3128495c20",
+      "assumptions": "Status changes are limited to full-time changes in this domain. Order and instrument findings refer to the qualifying statutory routes. Alternative offer is non-casual.",
+      "assignments": 64,
+      "differences": 19,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": false,
+            "order": false,
+            "instrument": false,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": false,
+            "order": false,
+            "instrument": true,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": false,
+            "order": true,
+            "instrument": false,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": false,
+            "order": true,
+            "instrument": true,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": true,
+            "order": false,
+            "instrument": false,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": true,
+            "order": false,
+            "instrument": true,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": true,
+            "order": true,
+            "instrument": false,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": false,
+            "division": true,
+            "order": true,
+            "instrument": true,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": false,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": false,
+            "order": false,
+            "instrument": false,
+            "accepted": true,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": true
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": true,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": false,
+            "order": false,
+            "instrument": true,
+            "accepted": false,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": true,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": true,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": false,
+            "order": false,
+            "instrument": true,
+            "accepted": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": true,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": true,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": false,
+            "order": true,
+            "instrument": false,
+            "accepted": false,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": true,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": true,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": false,
+            "order": true,
+            "instrument": false,
+            "accepted": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": true,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": false,
+            "changedByFWCOrder66MAor739": true,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": false,
+            "instrument": false,
+            "accepted": false,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": false,
+            "instrument": false,
+            "accepted": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": false,
+            "instrument": true,
+            "accepted": false,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": true,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": true,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": false,
+            "instrument": true,
+            "accepted": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": false,
+            "status_changed_by_fair_work_instrument": true,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": false,
+            "changedUnderApplicableInstrument": true,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": true,
+            "instrument": false,
+            "accepted": false,
+            "commenced": false
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": true,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": true,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fullTime": true,
+            "division": true,
+            "order": true,
+            "instrument": false,
+            "accepted": false,
+            "commenced": true
+          },
+          "candidate_inputs": {
+            "status_changed_to_full_time": true,
+            "status_changed_by_fwc_order": true,
+            "status_changed_by_fair_work_instrument": false,
+            "accepts_alternative_offer": false
+          },
+          "reviewed_inputs": {
+            "changedUnderDivision4A": true,
+            "changedByFWCOrder66MAor739": true,
+            "changedUnderApplicableInstrument": false,
+            "acceptedAlternativeNonCasualOffer": false,
+            "commencedOnAlternativeBasis": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_employment/fwa-15ad-1.json",
+      "candidate_sha256": "73f9b301b5b0348877199680731051d6712e16beae8a1a462871f15c77b1ec54",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:e10da99173d6269af9a573fff9d7811567e9c811cb765437c11cfb61d9de17f8",
+      "reviewed_rule": "fwa_revocation_notice_requirements",
+      "reviewed_formula_sha256": "22b51e30425e8a8d3df4962c81c0080685d1b7298503980118869d99cbe508f4",
+      "assumptions": "The prior opt-out is valid for this relationship. Revocation notice is written to the person and elects section 15AA application. The source permits revocation before commencement.",
+      "assignments": 64,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "previousOpt": true,
+            "written": true,
+            "election": true,
+            "afterOpt": true,
+            "started": false,
+            "previousRevocation": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "revocation_notice_given": true,
+            "after_opt_out_notice": true,
+            "not_before_section_15aa_start": false
+          },
+          "reviewed_inputs": {
+            "previousOptOutGiven": true,
+            "afterOptOutGiven": true,
+            "writtenNoticeToPerson": true,
+            "elects15AAApplies": true,
+            "previousRevocation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "previousOpt": true,
+            "written": true,
+            "election": true,
+            "afterOpt": true,
+            "started": true,
+            "previousRevocation": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "revocation_notice_given": true,
+            "after_opt_out_notice": true,
+            "not_before_section_15aa_start": true
+          },
+          "reviewed_inputs": {
+            "previousOptOutGiven": true,
+            "afterOptOutGiven": true,
+            "writtenNoticeToPerson": true,
+            "elects15AAApplies": true,
+            "previousRevocation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "002f9b27249aa95e0a1872d0ff943d90b375bca6fda6f59d18c339229ca1d504"
+}

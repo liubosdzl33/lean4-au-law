@@ -151,3 +151,18 @@ establish that the entire Act has been formalised.
 
 To reproduce the comparisons, run
 `python3 -m tools.compare_queensland_entry --check --verify-lean`.
+
+## Entry orders, service details and fixtures
+
+[FixturesAndEntryOrders.lean](../LeanAuLaw/Queensland/FixturesAndEntryOrders.lean)
+adds selected rules in sections 201–209C. It distinguishes the two grounds
+for changing entry rules, written consent for advertising and open houses,
+service details, and the domestic-violence exception to the address duty.
+The fixture screens distinguish body corporate approval, ordinary lessor
+approval and prescribed safety circumstances. Tribunal discretion and
+regulatory requirements remain supplied findings.
+
+Run `python3 tools/draft_queensland.py --source tenancies --fixtures` to
+generate missing local drafts. Run
+`python3 -m tools.compare_queensland_fixtures --check --verify-lean`
+to reproduce the recorded restricted comparisons.

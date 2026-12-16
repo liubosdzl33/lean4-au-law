@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 158 pinned sections across two Acts. These are separate from the
+rules in 171 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -200,3 +200,19 @@ The 14 attempts used 11,733 prompt tokens, 3,512 generated tokens and
 42.76 seconds of model-call time. Waiting and compilation are excluded.
 These differences concern draft encodings and do not establish conflicts
 in the Act.
+
+
+## Entry orders, service details and fixtures
+
+The [model](../LeanAuLaw/Queensland/FixturesAndEntryOrders.lean) adds selected
+rules in sections 201–209C. It distinguishes orders following denied entry
+from orders following contravention. The fixture screens separate approval
+routes, deadlines, agreement contents and prescribed safety requirements.
+
+The [comparisons](qld_fixture_comparisons.json) cover 13 draft jobs. Ten were
+compared on restricted domains. Sections 202, 204, 206A and 208 differed
+on some assignments. Section 205 failed validation. Sections 206 and 207
+lack comparable timing or referral findings. Twenty attempts used 13,775
+prompt tokens, 3,932 generated tokens and 45.31 seconds of model-call time.
+Waiting and compilation are excluded. The Lean proofs establish properties
+of the encodings under supplied findings.

@@ -1,0 +1,163 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "8fd0dc7690f01502555f696857b3c12fe1916e8eca479125f21c454481040019",
+  "lean_sha256": "14781f41a268de6abeae42b16afc753388feb1e307a11843b3bd35ac0b25b0b8",
+  "usage": {
+    "attempts": 20,
+    "missing_usage": 0,
+    "prompt_tokens": 13775,
+    "generated_tokens": 3932,
+    "model_elapsed_ms": 45305.4
+  },
+  "comparisons": [
+    {
+      "section": "201",
+      "status": "unreviewed",
+      "assumptions": "The tribunal is satisfied on the denied-entry ground if the finding is true.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "202",
+      "status": "unreviewed",
+      "assumptions": "Entry occurred and the tribunal has not changed the rules.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "rules_of_entry_violated": true,
+            "rules_changed_by_tribunal": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "203",
+      "status": "unreviewed",
+      "assumptions": "The image is used in an advertisement. Consent means written tenant consent.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "204",
+      "status": "unreviewed",
+      "assumptions": "The lessor conducts the event and written tenant consent has not been obtained.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "open_house_conducted": false,
+            "on_site_auction_conducted": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "open_house_conducted": true,
+            "on_site_auction_conducted": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "205",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "206",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "206A",
+      "status": "unreviewed",
+      "assumptions": "The findings concern the proposed work and whether subdivision 2 applies.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "fixture_attached": false,
+            "structural_change_made": false,
+            "subdivision_2_does_not_apply": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "fixture_attached": true,
+            "structural_change_made": true,
+            "subdivision_2_does_not_apply": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "207",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "208",
+      "status": "unreviewed",
+      "assumptions": "Section 207 does not apply and no longer period was agreed. Compare the duty to decide, regardless of actual decision timing.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "request_received": true,
+            "lessor_decision_within_28_days": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "209",
+      "status": "unreviewed",
+      "assumptions": "Compare compliance with subsection 209(1), including any conditions.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "209A",
+      "status": "unreviewed",
+      "assumptions": "Compare the conditions for the lessor's option to waive the breach.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "209B",
+      "status": "unreviewed",
+      "assumptions": "Any other prescribed requirements are met. The draft has no finding for them.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "209C",
+      "status": "unreviewed",
+      "assumptions": "The request, if made, is under subdivision 1 or 2.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

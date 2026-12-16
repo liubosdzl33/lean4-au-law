@@ -158,6 +158,21 @@ ENTRY_JOBS = {
     "198": "When may a prospective buyer enter unaccompanied?",
     "199": "When may a secondary agent enter on the basis of tenant agreement or written appointment?",
 }
+FIXTURE_JOBS = {
+    "201": "When may the tribunal change the rules of entry?",
+    "202": "When is entry prohibited under section 202?",
+    "203": "When is using a photo of a tenant's possessions in an advertisement prohibited?",
+    "204": "When is written tenant consent required for an open house or on-site auction?",
+    "205": "When must the tenant give their new residential address?",
+    "206": "When must a change to service details be notified within 14 days?",
+    "206A": "When does the fixtures subdivision apply?",
+    "207": "When must an approved request be sent to the body corporate?",
+    "208": "When must a request for lessor approval be decided within 28 days?",
+    "209": "What must a lessor's agreement about a fixture contain?",
+    "209A": "When may the lessor waive a breach and treat a fixture as an improvement?",
+    "209B": "When may a safety, security or accessibility fixture be attached?",
+    "209C": "When may a tenant apply to the tribunal about a refused fixture request?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -201,6 +216,7 @@ def main() -> None:
     batch.add_argument("--occupation", action="store_true", help="use the occupation and pets batch")
     batch.add_argument("--standards", action="store_true", help="use the property standards batch")
     batch.add_argument("--entry", action="store_true", help="use the entry rules batch")
+    batch.add_argument("--fixtures", action="store_true", help="use the entry orders and fixtures batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -213,9 +229,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

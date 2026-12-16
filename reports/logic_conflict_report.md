@@ -3308,3 +3308,15 @@ screens distinguish inspection spacing, the post-notice entry count and
 the conditions for unaccompanied prospective tenants. Two jobs failed
 validation and one lacked a comparable finding. No contradiction in the
 legislation is established by these draft differences.
+
+
+## Queensland entry orders and fixtures
+
+The [fixture comparisons](qld_fixture_comparisons.json) found draft differences
+for sections 202, 204, 206A and 208. In particular, an order based on
+contravention requires the changed entry rules to be followed. The Lean
+model proves that permission under the applicable rules and unlawful entry
+under those same rules cannot coexist. It also checks that the ordinary
+lessor and body corporate approval routes are disjoint. These are
+restricted checks of the encodings and do not establish corpus-wide
+absence of conflicts.

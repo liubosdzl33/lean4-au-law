@@ -135,6 +135,19 @@ PROFILES = {
             "198": "Entry to show premises to a prospective buyer",
             "199": "Entry by secondary agents generally", "200": "Rules of entry",
             "201": "Entry by lessor or lessor’s agent under order of tribunal",
+            "202": "Unlawful entry of premises",
+            "203": "Lessor or lessor’s agent must not use photo or image",
+            "204": "Lessor or lessor’s agent must not conduct open house or",
+            "205": "Tenant’s name and other details",
+            "206": "Lessor’s or agent’s name and other details",
+            "206A": "Application of subdivision",
+            "207": "Process for approval to attach fixtures or make structural",
+            "208": "Process for approval to attach fixtures and make",
+            "209": "Agreement about fixtures and structural changes",
+            "209A": "Attaching fixture or making structural change without",
+            "209B": "Attaching fixtures or making structural changes for",
+            "209C": "Tribunal order about attaching fixtures or making",
+            "210": "Supply of locks and keys",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -165,7 +178,9 @@ PROFILES = {
                   ("185","186"),("186","187"),("187","188"),("188","189"),("189","190"),
                   ("190","191"),("191","192"),("192","193"),("193","194"),("194","195"),
                   ("195","195A"),("195A","196"),("196","197"),("197","198"),("198","199"),
-                  ("199","200"),("200","201")],
+                  ("199","200"),("200","201"),("201","202"),("202","203"),("203","204"),
+                  ("204","205"),("205","206"),("206","206A"),("206A","207"),("207","208"),
+                  ("208","209"),("209","209A"),("209A","209B"),("209B","209C"),("209C","210")],
     },
 }
 
@@ -218,7 +233,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                       "167": "premises"}[number]
             matches = [m for m in matches if m.group().rstrip().endswith(ending)]
         wrapped = {"184G": "working dog", "195A": "notice to leave",
-                   "196": "lessor and"}
+                   "196": "lessor and", "203": "photo or image", "204": "open house or",
+                   "207": "make structural", "208": "and make", "209A": "change without",
+                   "209B": "changes for", "209C": "or making"}
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

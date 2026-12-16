@@ -1,0 +1,1326 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "201": "When may the tribunal change the rules of entry?",
+      "202": "When is entry prohibited under section 202?",
+      "203": "When is using a photo of a tenant's possessions in an advertisement prohibited?",
+      "204": "When is written tenant consent required for an open house or on-site auction?",
+      "205": "When must the tenant give their new residential address?",
+      "206": "When must a change to service details be notified within 14 days?",
+      "206A": "When does the fixtures subdivision apply?",
+      "207": "When must an approved request be sent to the body corporate?",
+      "208": "When must a request for lessor approval be decided within 28 days?",
+      "209": "What must a lessor's agreement about a fixture contain?",
+      "209A": "When may the lessor waive a breach and treat a fixture as an improvement?",
+      "209B": "When may a safety, security or accessibility fixture be attached?",
+      "209C": "When may a tenant apply to the tribunal about a refused fixture request?"
+    }
+  },
+  "drafts": {
+    "201": {
+      "binding": {
+        "section": "201",
+        "text_sha256": "18a3b219607e34c38c5643b432c4e1ab6c2133870542c4b6228738e525ebaaca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2006.43,
+            "prompt_sha256": "a090491b4b2c5e5ee2397d829f5ea529c2210da0572b36b7c649cf947b4a5e78",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 612,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 131344261
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_change_rules_of_entry",
+        "meaning": "true means the tribunal may change the rules of entry in the way it considers appropriate",
+        "inputs": [
+          "application_made_by_lessor_or_tenant",
+          "tribunal_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_by_lessor_or_tenant",
+              "value": true
+            },
+            {
+              "input": "tribunal_satisfied",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_made_by_lessor_or_tenant",
+              "value": true
+            },
+            {
+              "input": "tribunal_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L8",
+        "limitations": [
+          "the tribunal must be satisfied under subsection (1)(a) or (1)(b)",
+          "the change must be in the way the tribunal considers appropriate"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_made_by_lessor_or_tenant"
+              },
+              {
+                "var": "tribunal_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_made_by_lessor_or_tenant"
+              },
+              {
+                "var": "tribunal_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 69,
+        "end": 574,
+        "sha256": "4c4c6391546088eac502949fc609fa449190e76ce444a0d46e977b254de518c6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_change_rules_of_entry (arg_application_made_by_lessor_or_tenant arg_tribunal_satisfied : Bool) : Bool :=\n  ((arg_application_made_by_lessor_or_tenant && arg_tribunal_satisfied) || (arg_application_made_by_lessor_or_tenant && arg_tribunal_satisfied))\ntheorem candidate_may_change_rules_of_entry_has_true_case : candidate_may_change_rules_of_entry true true = true := by decide\ntheorem candidate_may_change_rules_of_entry_has_false_case : candidate_may_change_rules_of_entry false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "202": {
+      "binding": {
+        "section": "202",
+        "text_sha256": "3193bf4d26a00793bc3a6041011e9a178c37a35f1b02f9180604038ef796b150"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2037.86,
+            "prompt_sha256": "bb0d27e15c15499d372c1c0d01743ff287aba92543e907c1d70ea978ddda764a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 358,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 138559647
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entry_prohibited",
+        "meaning": "true means the lessor or lessor’s agent is prohibited from entering the premises",
+        "inputs": [
+          "rules_of_entry_violated",
+          "rules_changed_by_tribunal"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rules_of_entry_violated",
+              "value": true
+            },
+            {
+              "input": "rules_changed_by_tribunal",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6",
+        "limitations": [
+          "does not model the definition of 'rules of entry'",
+          "does not model the definition of 'rules of entry as changed'",
+          "does not model the definition of 'penalty units'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rules_of_entry_violated"
+          },
+          {
+            "var": "rules_changed_by_tribunal"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 36,
+        "end": 304,
+        "sha256": "67d01ebe9f550cb98c855aee0d323124e5a67f26f280595362d9bdd1c288a809",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entry_prohibited (arg_rules_of_entry_violated arg_rules_changed_by_tribunal : Bool) : Bool :=\n  (arg_rules_of_entry_violated && arg_rules_changed_by_tribunal)\ntheorem candidate_entry_prohibited_has_true_case : candidate_entry_prohibited true true = true := by decide\ntheorem candidate_entry_prohibited_has_false_case : candidate_entry_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "203": {
+      "binding": {
+        "section": "203",
+        "text_sha256": "2fd15ebb1e0e011e6033f5acb3b2aacc4edea37340c6d6fd05ba029d1bd44335"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2117.91,
+            "prompt_sha256": "313726fc5d8dc86b0ed207adec43ea503c60aa34158e9d1ad74e36b7b6462449",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 372,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 130374990
+          }
+        }
+      ],
+      "candidate": {
+        "name": "photo_of_tenants_possession_prohibited",
+        "meaning": "true means the photo or image shows something belonging to the tenant and the lessor or agent does not have the tenant’s written consent",
+        "inputs": [
+          "tenant_possession_shown",
+          "consent_not_obtained"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_possession_shown",
+              "value": true
+            },
+            {
+              "input": "consent_not_obtained",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6",
+        "limitations": [
+          "does not model the definition of 'tenant’s possessions'",
+          "does not model the form or nature of the written consent",
+          "does not model the context in which the photo is used"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_possession_shown"
+          },
+          {
+            "var": "consent_not_obtained"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 397,
+        "sha256": "6d45f9f279f8d8ac5a20ed59941606d9fa3d8602c6a94daf411c3848523ee17e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_photo_of_tenants_possession_prohibited (arg_tenant_possession_shown arg_consent_not_obtained : Bool) : Bool :=\n  (arg_tenant_possession_shown && arg_consent_not_obtained)\ntheorem candidate_photo_of_tenants_possession_prohibited_has_true_case : candidate_photo_of_tenants_possession_prohibited true true = true := by decide\ntheorem candidate_photo_of_tenants_possession_prohibited_has_false_case : candidate_photo_of_tenants_possession_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "204": {
+      "binding": {
+        "section": "204",
+        "text_sha256": "5cd2b3cde7fc984b2f48d2311579148b0af6e63294b6973deb8256fd1a11b03c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2089.11,
+            "prompt_sha256": "7f3eb7c802662f76b076d86fb9f6c950bc37a995be51b8168ff2468e49c4edde",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 564,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 131884431
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_consent_required",
+        "meaning": "true means tenant's written consent is required before conducting an open house or on-site auction",
+        "inputs": [
+          "open_house_conducted",
+          "on_site_auction_conducted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "open_house_conducted",
+              "value": true
+            },
+            {
+              "input": "on_site_auction_conducted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L5, L7",
+        "limitations": [
+          "does not model the definition of 'open house' or 'on-site auction'",
+          "does not model the penalty for non-compliance",
+          "does not model the context of 'premises for sale or rent'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "open_house_conducted"
+          },
+          {
+            "var": "on_site_auction_conducted"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 443,
+        "sha256": "bdbdd17e1030105ac10ed3784ecc3c1c70f3c0f4a2b1e764c74585b734f1ae06",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L5",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_consent_required (arg_open_house_conducted arg_on_site_auction_conducted : Bool) : Bool :=\n  (arg_open_house_conducted && arg_on_site_auction_conducted)\ntheorem candidate_tenant_consent_required_has_true_case : candidate_tenant_consent_required true true = true := by decide\ntheorem candidate_tenant_consent_required_has_false_case : candidate_tenant_consent_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "205": {
+      "binding": {
+        "section": "205",
+        "text_sha256": "9e1a3e67f74131dcc9df78a6401cb6feb135ec8e8ab52611fdfa7ed109bd34af"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2625.65,
+            "prompt_sha256": "ac523fcd4e97284f2ce191eef86bc94f29864884cc5526c71c8be2335b84fed5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 551,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 136905415
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent when handing over possession of the premises",
+            "inputs": [
+              "handing_over_possession",
+              "not_exempt_by_domestic_violence",
+              "asked_in_writing"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "penalty_units_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2399.91,
+            "prompt_sha256": "db90d5fd2f5bb94d5a7085e401060c87c6d74dfaa3fc2e03b7fa74b1d2a3f6e7",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 795,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 130889139
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent when handing over possession of the premises and has not been exempted by domestic violence and was asked in writing",
+            "inputs": [
+              "handing_over_possession",
+              "asked_in_writing",
+              "not_exempt_by_domestic_violence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "penalty_units_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2509.95,
+            "prompt_sha256": "a0fce048221dca7c795d7b93f80877c0af352eafaf9add6900afa7f3256250d3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 809,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 128102165
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent when handing over possession of the premises and has not been exempted by domestic violence and was asked in writing",
+            "inputs": [
+              "handing_over_possession",
+              "asked_in_writing",
+              "not_exempt_by_domestic_violence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "penalty_units_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2183.12,
+            "prompt_sha256": "26d61ad3107c9492717362ee59e0733be28bb11750115ac122fb40edfe71634d",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 833,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 129088743
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent when handing over possession of the premises and has not been exempted by domestic violence and was asked in writing",
+            "inputs": [
+              "handing_over_possession",
+              "asked_in_writing",
+              "not_exempt_by_domestic_violence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "penalty_units_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2345.64,
+            "prompt_sha256": "a0fce048221dca7c795d7b93f80877c0af352eafaf9add6900afa7f3256250d3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 809,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 125940441
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent",
+            "inputs": [
+              "handing_over_possession",
+              "asked_in_writing",
+              "not_exempt_by_domestic_violence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2469.01,
+            "prompt_sha256": "d35e2919e97d53f44c40d927b765075fe8c76174562831393330e08822fceddd",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 780,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 135790850
+          },
+          "candidate": {
+            "name": "must_tell_new_address",
+            "meaning": "true means the tenant is required to provide their new residential address to the lessor or lessor’s agent",
+            "inputs": [
+              "handing_over_possession",
+              "asked_in_writing",
+              "not_exempt_by_domestic_violence"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "handing_over_possession",
+                  "value": true
+                },
+                {
+                  "input": "asked_in_writing",
+                  "value": true
+                },
+                {
+                  "input": "not_exempt_by_domestic_violence",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L6, L7, L8, L12, L14, L15, L16, L17, L18",
+            "limitations": [
+              "reasonable_excuse_not_modelled",
+              "exemption_for_domestic_violence_not_modelled_in_full"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "206": {
+      "binding": {
+        "section": "206",
+        "text_sha256": "a00b06bd78e502d9e738951643f8c92a595f151804981b7ce767dda9aa8bf88b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2383.74,
+            "prompt_sha256": "018465666a758738ee4d781416dde4938f46e6347eb80d0f679a5661ff17df83",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 868,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 129273153
+          },
+          "candidate": {
+            "name": "notice_of_change_must_be_given_within_14_days",
+            "meaning": "true means the lessor or agent must give written notice of a change to service details to the tenant within 14 days after the change",
+            "inputs": [
+              "change_to_service_details"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "change_to_service_details",
+                  "value": true
+                },
+                {
+                  "input": "days_passed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L16, L17, L18",
+            "limitations": [
+              "does not model the nature of the change",
+              "does not model the method of notice",
+              "does not model the definition of 'service details'"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2015.93,
+            "prompt_sha256": "fb399491c715a8a7e2b02b717809b775b14f000e0d020b6f651fca056b91ecb1",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1060,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 129858548
+          },
+          "original_name": "change_to_service_details_must_be_notified_within_14_days",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_206",
+        "meaning": "true means the lessor or agent must notify the tenant of a change to service details within 14 days after the change",
+        "inputs": [
+          "change_to_service_details",
+          "days_passed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "change_to_service_details",
+              "value": true
+            },
+            {
+              "input": "days_passed",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "change_to_service_details",
+              "value": true
+            },
+            {
+              "input": "days_passed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L16, L17, L18",
+        "limitations": [
+          "does not model the nature of the change",
+          "does not model the method of notice",
+          "does not model the definition of 'service details'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "change_to_service_details"
+              },
+              {
+                "var": "days_passed"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "change_to_service_details"
+              },
+              {
+                "var": "days_passed"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1073,
+        "end": 1259,
+        "sha256": "ebb6f021a87b0c76becf55ebea9978b691395054e27c2ea0e36a1908801d8fab",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L16",
+          "L17",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_206 (arg_change_to_service_details arg_days_passed : Bool) : Bool :=\n  ((arg_change_to_service_details && arg_days_passed) || (arg_change_to_service_details && arg_days_passed))\ntheorem candidate_qld_section_206_has_true_case : candidate_qld_section_206 true true = true := by decide\ntheorem candidate_qld_section_206_has_false_case : candidate_qld_section_206 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "206A": {
+      "binding": {
+        "section": "206A",
+        "text_sha256": "03a261210f0a715e39c1465e3c1b6adc8cfead118c2992b3b8ff1adf45975374"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2408.55,
+            "prompt_sha256": "ccb9c36e1e9c0aa69e4d1502556e9b18fa6666af0af1d73592713d1613603231",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 137418664
+          },
+          "candidate": {
+            "name": "fixtures_subdivision_applies",
+            "meaning": "true means the fixtures subdivision applies when a fixture is attached or a structural change is made to premises, and subdivision 2 does not apply.",
+            "inputs": [
+              "fixture_attached",
+              "structural_change_made",
+              "subdivision_2_does_not_apply"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "fixture_attached",
+                  "value": true
+                },
+                {
+                  "input": "structural_change_made",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L9, L10, L11",
+            "limitations": [
+              "does not model the definition of 'fixture' or 'structural change'",
+              "does not model the conditions under subdivision 2 that would exclude this subdivision",
+              "does not model the definition of 'premises'"
+            ]
+          },
+          "error": "formula must reference every declared input; unused inputs: ['subdivision_2_does_not_apply']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2196.58,
+            "prompt_sha256": "d860d69547f2252ae2e63d1bc7cd217d3a87bd8520f4801c7e61b389ed775320",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 642,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 128790752
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fixtures_subdivision_applies",
+        "meaning": "true means the fixtures subdivision applies when a fixture is attached or a structural change is made to premises, and subdivision 2 does not apply.",
+        "inputs": [
+          "fixture_attached",
+          "structural_change_made",
+          "subdivision_2_does_not_apply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "fixture_attached",
+              "value": true
+            },
+            {
+              "input": "structural_change_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "subdivision_2_does_not_apply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L9, L10, L11",
+        "limitations": [
+          "does not model the definition of 'fixture' or 'structural change'",
+          "does not model the conditions under subdivision 2 that would exclude this subdivision",
+          "does not model the definition of 'premises'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "fixture_attached"
+              },
+              {
+                "var": "structural_change_made"
+              }
+            ]
+          },
+          {
+            "var": "subdivision_2_does_not_apply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 32,
+        "end": 650,
+        "sha256": "304443815a691b0725ecc57544adbcc3777df8198fa89e56e868329f89876861",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L2",
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fixtures_subdivision_applies (arg_fixture_attached arg_structural_change_made arg_subdivision_2_does_not_apply : Bool) : Bool :=\n  ((arg_fixture_attached && arg_structural_change_made) || arg_subdivision_2_does_not_apply)\ntheorem candidate_fixtures_subdivision_applies_has_true_case : candidate_fixtures_subdivision_applies false false true = true := by decide\ntheorem candidate_fixtures_subdivision_applies_has_false_case : candidate_fixtures_subdivision_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "207": {
+      "binding": {
+        "section": "207",
+        "text_sha256": "bb4e271dc1f2031f8670cd7f61ebe92e8a77b70d6d2c4ee9ce79c8bbc7b3316e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2201.82,
+            "prompt_sha256": "c4a53d81af28ed8ab94e1afbe7c9f0d0e6067e1a67f9544fa4f5c13ccac0c26e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 818,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 135473669
+          }
+        }
+      ],
+      "candidate": {
+        "name": "approved_request_sent_to_body_corporate",
+        "meaning": "true means the lessor has given the approved request to the body corporate within 28 days after receiving the request",
+        "inputs": [
+          "request_approved",
+          "time_within_28_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_approved",
+              "value": true
+            },
+            {
+              "input": "time_within_28_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L18",
+        "limitations": [
+          "does not model the exact timing mechanism for determining time_within_28_days",
+          "does not model the process of receiving the request",
+          "does not model the form of the request",
+          "does not model the conditions under which the request is approved"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_approved"
+          },
+          {
+            "var": "time_within_28_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1080,
+        "end": 1154,
+        "sha256": "381d8e434f1bc6eb019d968ba4119d0c91890593941bdf02575af3fce3da6691",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_approved_request_sent_to_body_corporate (arg_request_approved arg_time_within_28_days : Bool) : Bool :=\n  (arg_request_approved && arg_time_within_28_days)\ntheorem candidate_approved_request_sent_to_body_corporate_has_true_case : candidate_approved_request_sent_to_body_corporate true true = true := by decide\ntheorem candidate_approved_request_sent_to_body_corporate_has_false_case : candidate_approved_request_sent_to_body_corporate false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "208": {
+      "binding": {
+        "section": "208",
+        "text_sha256": "26655440879996360039d915780e379093476bd89e9fc317ab668a3cd9c95abe"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2088.72,
+            "prompt_sha256": "c10bedace81871621a1f531c891acfbe825d37e2c1bbf057b976384937f1fa28",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 798,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 134188040
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_decided_within_28_days",
+        "meaning": "true means the lessor must decide the tenant’s request within 28 days after receiving the request",
+        "inputs": [
+          "request_received",
+          "lessor_decision_within_28_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            },
+            {
+              "input": "lessor_decision_within_28_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "unmodeled: agreement_to_longer_period",
+          "unmodeled: refusal_to_agree",
+          "unmodeled: conditions_on_agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_received"
+          },
+          {
+            "var": "lessor_decision_within_28_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 487,
+        "end": 615,
+        "sha256": "2601fd737721203386980c11899ac5419f6a178bdee344f76fbbb182d9eb16b3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_decided_within_28_days (arg_request_received arg_lessor_decision_within_28_days : Bool) : Bool :=\n  (arg_request_received && arg_lessor_decision_within_28_days)\ntheorem candidate_request_decided_within_28_days_has_true_case : candidate_request_decided_within_28_days true true = true := by decide\ntheorem candidate_request_decided_within_28_days_has_false_case : candidate_request_decided_within_28_days false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "209": {
+      "binding": {
+        "section": "209",
+        "text_sha256": "6b281fa60431ab899c8a22510ad06826c9d51e76699a237da95fc3523b49e1b4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2125.12,
+            "prompt_sha256": "1b95b003bdaf01c88d05800a003a00045b0b8829ce3b40a91de8e35c98766871",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 618,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 133649111
+          }
+        }
+      ],
+      "candidate": {
+        "name": "agreement_contains_conditions",
+        "meaning": "true means the agreement must state any conditions of the agreement as required by subsection (1)(c)",
+        "inputs": [
+          "agreement_in_writing",
+          "description_of_fixture",
+          "conditions_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_in_writing",
+              "value": true
+            },
+            {
+              "input": "description_of_fixture",
+              "value": true
+            },
+            {
+              "input": "conditions_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L8",
+        "limitations": [
+          "does not model the specific content of conditions (e.g., maintenance, removal, compensation)",
+          "does not model the distinction between removal allowed and not allowed",
+          "does not model the obligation to repair or compensate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_in_writing"
+          },
+          {
+            "var": "description_of_fixture"
+          },
+          {
+            "var": "conditions_stated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 233,
+        "end": 443,
+        "sha256": "d57d055ad319bfa5849faed6e1cb057b731a2923879a7afbebde8af40959150e",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_agreement_contains_conditions (arg_agreement_in_writing arg_description_of_fixture arg_conditions_stated : Bool) : Bool :=\n  (arg_agreement_in_writing && arg_description_of_fixture && arg_conditions_stated)\ntheorem candidate_agreement_contains_conditions_has_true_case : candidate_agreement_contains_conditions true true true = true := by decide\ntheorem candidate_agreement_contains_conditions_has_false_case : candidate_agreement_contains_conditions false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "209A": {
+      "binding": {
+        "section": "209A",
+        "text_sha256": "d4518297816d40d1a2daef0632e8e7f2e1899be142f3128b6403076b159836a9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2753.9,
+            "prompt_sha256": "b0dd71736e292ffffc6ef86da14e005dff4dd7981dd9627f7248b0d7b407e960",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 654,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 128990707
+          }
+        }
+      ],
+      "candidate": {
+        "name": "lessor_waive_breach_treat_fixture_as_improvement",
+        "meaning": "true means the lessor may waive the breach and treat the fixture as an improvement for the lessor’s benefit",
+        "inputs": [
+          "tenant_attach_fixture_or_make_structural_change",
+          "lessor_agreement_required_by_section_208",
+          "tenant_not_follow_lessor_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_attach_fixture_or_make_structural_change",
+              "value": true
+            },
+            {
+              "input": "lessor_agreement_required_by_section_208",
+              "value": true
+            },
+            {
+              "input": "tenant_not_follow_lessor_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L4, L6, L14, L18, L19, L23",
+        "limitations": [
+          "the condition does not model the specific terms of the residential tenancy agreement",
+          "the condition does not model the nature of the fixture or structural change",
+          "the condition does not model the lessor’s intent or benefit from the improvement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_attach_fixture_or_make_structural_change"
+          },
+          {
+            "var": "lessor_agreement_required_by_section_208"
+          },
+          {
+            "var": "tenant_not_follow_lessor_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 1456,
+        "sha256": "9835541dfb1c20f332a8df8faf2a8f620ab2faab199e9912f1e3d92c12c45dd9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L4",
+          "L6",
+          "L14",
+          "L18",
+          "L19",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_lessor_waive_breach_treat_fixture_as_improvement (arg_tenant_attach_fixture_or_make_structural_change arg_lessor_agreement_required_by_section_208 arg_tenant_not_follow_lessor_agreement : Bool) : Bool :=\n  (arg_tenant_attach_fixture_or_make_structural_change && arg_lessor_agreement_required_by_section_208 && arg_tenant_not_follow_lessor_agreement)\ntheorem candidate_lessor_waive_breach_treat_fixture_as_improvement_has_true_case : candidate_lessor_waive_breach_treat_fixture_as_improvement true true true = true := by decide\ntheorem candidate_lessor_waive_breach_treat_fixture_as_improvement_has_false_case : candidate_lessor_waive_breach_treat_fixture_as_improvement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "209B": {
+      "binding": {
+        "section": "209B",
+        "text_sha256": "0e6b810f0be29cde9a5bcdcb07c99842dbc225014a3ed0d292aac108e3835bef"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2169.89,
+            "prompt_sha256": "42864aaa14d9322bd50bb5e000e7e93c376b03e88990eb6b91cbca5ac64c106b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 407,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 133674088
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_attach_fixture",
+        "meaning": "true means the fixture is necessary for safety, security, or accessibility and is attached or made in prescribed circumstances",
+        "inputs": [
+          "is_necessary_for_safety_security_accessibility",
+          "is_attached_or_made_in_prescribed_circumstances"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_necessary_for_safety_security_accessibility",
+              "value": true
+            },
+            {
+              "input": "is_attached_or_made_in_prescribed_circumstances",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L8, L9",
+        "limitations": [
+          "does not model the specific nature of the fixture or structural change",
+          "does not model the regulatory requirements in detail",
+          "does not model the tenant's specific needs or circumstances"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_necessary_for_safety_security_accessibility"
+          },
+          {
+            "var": "is_attached_or_made_in_prescribed_circumstances"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 236,
+        "end": 516,
+        "sha256": "78e75fd3819e725fa6700ff90869d745517937130d7d18d2c696591afa30e0a1",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_attach_fixture (arg_is_necessary_for_safety_security_accessibility arg_is_attached_or_made_in_prescribed_circumstances : Bool) : Bool :=\n  (arg_is_necessary_for_safety_security_accessibility && arg_is_attached_or_made_in_prescribed_circumstances)\ntheorem candidate_may_attach_fixture_has_true_case : candidate_may_attach_fixture true true = true := by decide\ntheorem candidate_may_attach_fixture_has_false_case : candidate_may_attach_fixture false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "209C": {
+      "binding": {
+        "section": "209C",
+        "text_sha256": "cff9e224bfad512c576c63ee379e7397024c71b3e02bf49aa58a6aa2592f2cdb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2176.56,
+            "prompt_sha256": "85776c2bde531a91e1f5dea4b20c979eb04652b6ef526d65cafd51815f9799e3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1005,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 185,
+            "load_duration_ns": 139447890
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_tribunal",
+        "meaning": "true means the tenant is allowed to apply to the tribunal for an order regarding the fixture or structural change",
+        "inputs": [
+          "request_made",
+          "request_refused"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_made",
+              "value": true
+            },
+            {
+              "input": "request_refused",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L11, L12",
+        "limitations": [
+          "the tenant must be under subdivision 1 or 2",
+          "the request must be for attaching a fixture or making a structural change",
+          "the tribunal's discretion is not modeled",
+          "the conditions for the tribunal's decision are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_made"
+          },
+          {
+            "var": "request_refused"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 574,
+        "end": 647,
+        "sha256": "0b1a32c991da9f56b558cf59deb631d0afb9e92e8b2253d65c25f1e98d3e7eb6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_tribunal (arg_request_made arg_request_refused : Bool) : Bool :=\n  (arg_request_made && arg_request_refused)\ntheorem candidate_may_apply_to_tribunal_has_true_case : candidate_may_apply_to_tribunal true true = true := by decide\ntheorem candidate_may_apply_to_tribunal_has_false_case : candidate_may_apply_to_tribunal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

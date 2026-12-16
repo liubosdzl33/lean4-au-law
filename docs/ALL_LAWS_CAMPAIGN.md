@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, latest runtime sample 12:58 and Lean validation 13:15 AEDT
+## Live status: 16 December 2026, runtime and Lean validation sample at 13:29 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,24 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 13:29 AEDT, sections 73B–73D added 19 predicates over 134 Boolean
+assignments and eight penalty or time constants. Three saved Qwen3 8B drafts
+were reused: 1,957 prompt and 487 generated tokens in 6.304 seconds, with no
+new model call. All three were valid JSON, complete, and matched the live
+version C2026C00517 and the extracted provision hashes. Source review added the
+separate supply and holding-out contraventions, fault-based and strict-liability
+offences, application gates and withdrawals, false-information elements, and
+complementary penalty tiers. The source-hash generator rebuilt 1,011 records
+across 290 title-section pairs. The Lean build passed in 38 jobs; the axiom
+audit checked 10,888 declarations with no `sorry`, `native_decide`, or
+unapproved project axioms. The inventory contains 946 predicates over 99,162
+assignments: 945 Lean tables cover 66,394 rows, and the 32,768-row Migration
+Act section 46 table remains Python-enumerated. A selected section 33/73B
+compatibility witness found no contradiction in the encoded case. The queue
+worker remained active with zero restarts; Qwen3 8B was loaded at 100% GPU
+placement and the RTX 3080 sample showed 0% utilization and 7,504 MiB of
+10,240 MiB in use. See [`NDIS_ACT_73B_73D.md`](NDIS_ACT_73B_73D.md).
 
 At 13:15 AEDT, sections 67A–67H added 20 predicates over 1,188 Boolean
 assignments and nine penalty constants. We reused eight complete Qwen3 8B

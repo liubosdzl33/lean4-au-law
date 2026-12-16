@@ -1473,6 +1473,60 @@ theorem sections_67a_to_67h_selected_privacy_compatibility :
       ndis_act_s67h_disclosure_provisions_preserve_foi_act true true = true := by
   decide
 
+/-- Sections 73B–73D: registered-provider requirements, application routes,
+and information penalties. The section 33(6) Agency-managed plan gate is
+compatible with a registered provider satisfying the section 73B supply rule. -/
+theorem sections_73b_to_73d_provider_registration_and_penalties :
+    ndis_act_section_33_subsection_6_agency_managed_registered_provider_gate
+      true true true = true ∧
+      ndis_act_s73b_subsection_1_registration_rule_scope true true true = true ∧
+      ndis_act_s73b_subsection_2_unregistered_support_supply_contravention
+        true true true true = true ∧
+      ndis_act_s73b_subsection_2_unregistered_support_supply_contravention
+        true true true false = false ∧
+      ndis_act_s73b_subsection_3_unregistered_holding_out_contravention
+        true true true = true ∧
+      ndis_act_s73b_subsection_4_fault_based_offence true true = true ∧
+      ndis_act_s73b_subsection_4_fault_based_offence true false = false ∧
+      ndis_act_s73b_subsection_5_strict_liability_offence true = true ∧
+      ndis_act_s73b_subsection_6_civil_penalty_liability true = true ∧
+      ndis_act_s73b_subsection_6_serious_provider_penalty_tier true true = true ∧
+      ndis_act_s73b_subsection_6_serious_provider_penalty_tier true false = false ∧
+      ndis_act_s73b_subsection_6_other_penalty_tier true false = true ∧
+      ndis_act_s73b_fault_based_offence_maximum_imprisonment_years = 2 ∧
+      ndis_act_s73b_fault_based_offence_penalty_units = 120 ∧
+      ndis_act_s73b_strict_liability_offence_penalty_units = 60 ∧
+      ndis_act_s73b_serious_provider_civil_penalty_units = 10000 ∧
+      ndis_act_s73b_other_civil_penalty_units = 250 ∧
+      ndis_act_s73c_subsection_1_core_application_routes true false false = true ∧
+      ndis_act_s73c_subsection_1_core_application_routes false false false = false ∧
+      ndis_act_s73c_subsection_2_non_scheme_application_route true true true = true ∧
+      ndis_act_s73c_subsection_2_non_scheme_application_route true true false = false ∧
+      ndis_act_s73c_subsection_3_application_requirements true true true = true ∧
+      ndis_act_s73c_subsection_3_application_requirements true false true = false ∧
+      ndis_act_s73c_subsection_3_noncompliance_removes_decision_duty true = true ∧
+      ndis_act_s73c_subsection_3_noncompliance_removes_decision_duty false = false ∧
+      ndis_act_s73c_subsection_4_further_information_request
+        true true true true true = true ∧
+      ndis_act_s73c_subsection_4_further_information_request
+        true false true true true = false ∧
+      ndis_act_s73c_subsection_5_minimum_period_if_specified false false = true ∧
+      ndis_act_s73c_subsection_5_minimum_period_if_specified true true = true ∧
+      ndis_act_s73c_subsection_5_minimum_period_if_specified true false = false ∧
+      ndis_act_s73c_minimum_specified_response_period_days = 14 ∧
+      ndis_act_s73c_subsection_6_written_withdrawal true true = true ∧
+      ndis_act_s73c_subsection_6_written_withdrawal true false = false ∧
+      ndis_act_s73c_subsection_7_deemed_withdrawal_on_revocation true true = true ∧
+      ndis_act_s73c_subsection_7_deemed_withdrawal_on_revocation true false = false ∧
+      ndis_act_s73d_false_or_misleading_application_information true true true = true ∧
+      ndis_act_s73d_false_or_misleading_application_information true true false = false ∧
+      ndis_act_s73d_civil_penalty_serious_provider_tier true true = true ∧
+      ndis_act_s73d_civil_penalty_serious_provider_tier true false = false ∧
+      ndis_act_s73d_civil_penalty_other_tier true false = true ∧
+      ndis_act_s73d_serious_provider_civil_penalty_units = 10000 ∧
+      ndis_act_s73d_other_civil_penalty_units = 120 := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

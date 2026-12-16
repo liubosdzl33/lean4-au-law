@@ -49394,6 +49394,638 @@
       "value": 120,
       "unit": "penalty_units",
       "review_note": "Records the civil penalty of 120 penalty units in section 67D; it does not decide liability or convert units to dollars."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_1_registration_rule_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "support_class_is_specified_for_registration_by_rules",
+        "support_is_provided_under_a_participants_plan",
+        "rules_require_the_class_to_be_provided_only_by_registered_persons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "support_class_is_specified_for_registration_by_rules"
+          },
+          {
+            "var": "support_is_provided_under_a_participants_plan"
+          },
+          {
+            "var": "rules_require_the_class_to_be_provided_only_by_registered_persons"
+          }
+        ]
+      },
+      "review_note": "Models the scope in which s 73B(1) permits Rules to restrict specified participant-plan support classes to persons registered for those classes. The note points to ss 32D(7) and 33(6); the existing s 33(6) Agency-managed provider gate is checked separately. Actual Rules and prescribed classes remain inputs."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_2_unregistered_support_supply_contravention",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_provides_support_to_another_person",
+        "support_is_under_a_participants_plan",
+        "rules_require_this_person_to_be_registered_for_the_support",
+        "person_is_not_registered_for_the_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_provides_support_to_another_person"
+          },
+          {
+            "var": "support_is_under_a_participants_plan"
+          },
+          {
+            "var": "rules_require_this_person_to_be_registered_for_the_support"
+          },
+          {
+            "var": "person_is_not_registered_for_the_support"
+          }
+        ]
+      },
+      "review_note": "Models all four elements of s 73B(2). Rules coverage and registration status are external classifications."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_3_unregistered_holding_out_contravention",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_holds_out_as_able_to_provide_support_under_a_participants_plan",
+        "rules_require_this_person_to_be_registered_for_the_support",
+        "person_is_not_registered_for_the_support"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_holds_out_as_able_to_provide_support_under_a_participants_plan"
+          },
+          {
+            "var": "rules_require_this_person_to_be_registered_for_the_support"
+          },
+          {
+            "var": "person_is_not_registered_for_the_support"
+          }
+        ]
+      },
+      "review_note": "Models the separate holding-out contravention in s 73B(3); it does not require an actual supply of support."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_4_fault_based_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_contravenes_subsection_2_or_3",
+        "fault_elements_for_remaining_physical_elements_are_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_contravenes_subsection_2_or_3"
+          },
+          {
+            "var": "fault_elements_for_remaining_physical_elements_are_satisfied"
+          }
+        ]
+      },
+      "review_note": "Models the s 73B(4) fault-based offence conditional on a subsection (2) or (3) contravention and satisfaction of fault elements for the remaining physical elements. The section makes the registration-requirement elements in ss 73B(2)(c) and (3)(b) absolute liability; other fault classifications are not derived here."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_5_strict_liability_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_contravenes_subsection_2_or_3"
+      ],
+      "formula": {
+        "var": "person_contravenes_subsection_2_or_3"
+      },
+      "review_note": "Models the separate strict-liability offence in s 73B(5). The element predicate is shared with ss 73B(2) and (3); no fault input is added."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_6_civil_penalty_liability",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_contravenes_subsection_2_or_3"
+      ],
+      "formula": {
+        "var": "person_contravenes_subsection_2_or_3"
+      },
+      "review_note": "Models civil-penalty liability under s 73B(6) when a person contravenes subsection (2) or (3)."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_6_serious_provider_penalty_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_liable_to_s73b_civil_penalty",
+        "contravention_is_serious_and_by_an_ndis_provider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_liable_to_s73b_civil_penalty"
+          },
+          {
+            "var": "contravention_is_serious_and_by_an_ndis_provider"
+          }
+        ]
+      },
+      "review_note": "Selects s 73B(6)(a)'s penalty tier only when civil liability and the combined serious-contravention/NDIS-provider classification hold."
+    },
+    {
+      "id": "ndis_act_s73b_subsection_6_other_penalty_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_liable_to_s73b_civil_penalty",
+        "contravention_is_serious_and_by_an_ndis_provider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_liable_to_s73b_civil_penalty"
+          },
+          {
+            "not": {
+              "var": "contravention_is_serious_and_by_an_ndis_provider"
+            }
+          }
+        ]
+      },
+      "review_note": "Selects s 73B(6)(b)'s other-case penalty tier. Seriousness and provider status are combined as an external legal classification."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_1_core_application_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "application_is_for_chapter_2_supports_or_services",
+        "application_is_for_plan_funding_management",
+        "application_is_for_supports_under_a_participants_plan"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_is_for_chapter_2_supports_or_services"
+          },
+          {
+            "var": "application_is_for_plan_funding_management"
+          },
+          {
+            "var": "application_is_for_supports_under_a_participants_plan"
+          }
+        ]
+      },
+      "review_note": "Models the three alternative s 73C(1) application subjects. A person may apply in relation to one or more routes."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_2_non_scheme_application_route",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "applicant_is_a_person",
+        "application_is_for_disability_supports_or_services_outside_the_ndis",
+        "applicant_is_in_the_class_prescribed_for_s10c_1_b_ii"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_is_a_person"
+          },
+          {
+            "var": "application_is_for_disability_supports_or_services_outside_the_ndis"
+          },
+          {
+            "var": "applicant_is_in_the_class_prescribed_for_s10c_1_b_ii"
+          }
+        ]
+      },
+      "review_note": "Models s 73C(2)'s additional route for services or supports outside the Scheme, conditional on membership of the class prescribed for s 10C(1)(b)(ii)."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_3_application_requirements",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "application_is_in_writing",
+        "application_uses_the_commissioner_approved_form_if_any",
+        "application_includes_required_information_and_documents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_is_in_writing"
+          },
+          {
+            "var": "application_uses_the_commissioner_approved_form_if_any"
+          },
+          {
+            "var": "application_includes_required_information_and_documents"
+          }
+        ]
+      },
+      "review_note": "Models the written application, an approved written form if one exists, and the information/document requirements in s 73C(3)."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_3_noncompliance_removes_decision_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "application_does_not_comply_with_s73c_3"
+      ],
+      "formula": {
+        "var": "application_does_not_comply_with_s73c_3"
+      },
+      "review_note": "Records the consequence cross-referenced in s 73C(3)'s note to s 197B: noncompliance means the Commissioner is not required to decide the application. It does not say a decision is prohibited."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_4_further_information_request",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "request_is_made_by_the_commissioner",
+        "request_is_in_writing",
+        "recipient_is_an_applicant_for_registration",
+        "requested_material_relates_to_the_application",
+        "commissioner_reasonably_requires_the_material"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_is_made_by_the_commissioner"
+          },
+          {
+            "var": "request_is_in_writing"
+          },
+          {
+            "var": "recipient_is_an_applicant_for_registration"
+          },
+          {
+            "var": "requested_material_relates_to_the_application"
+          },
+          {
+            "var": "commissioner_reasonably_requires_the_material"
+          }
+        ]
+      },
+      "review_note": "Models the actor, written notice, recipient, application connection, and reasonable-need conditions for a further-information request under s 73C(4)."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_5_minimum_period_if_specified",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "notice_specifies_a_response_period",
+        "specified_response_period_is_at_least_14_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_specifies_a_response_period"
+            }
+          },
+          {
+            "var": "specified_response_period_is_at_least_14_days"
+          }
+        ]
+      },
+      "review_note": "Models s 73C(5): a specified response period must be at least 14 days; the subsection does not require a period to be specified."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_6_written_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_an_applicant_for_registration",
+        "withdrawal_is_in_writing_to_the_commissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_an_applicant_for_registration"
+          },
+          {
+            "var": "withdrawal_is_in_writing_to_the_commissioner"
+          }
+        ]
+      },
+      "review_note": "Models the applicant's right under s 73C(6) to withdraw by writing to the Commissioner; the subsection permits withdrawal at any time."
+    },
+    {
+      "id": "ndis_act_s73c_subsection_7_deemed_withdrawal_on_revocation",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "application_is_pending",
+        "applicants_registration_is_revoked_under_s73p"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_is_pending"
+          },
+          {
+            "var": "applicants_registration_is_revoked_under_s73p"
+          }
+        ]
+      },
+      "review_note": "Models s 73C(7)'s deemed-withdrawal consequence when registration is revoked under s 73P while the person's application is pending."
+    },
+    {
+      "id": "ndis_act_s73d_false_or_misleading_application_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73D",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73D False or misleading information or documents in application",
+      "provision_key": "v3:0b64049a6d629e69ad9e9dc95b36f10888902253890df291e37fe26f8ffab593",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e8ed0310d85dde30e4d525d3578d30aea05d193e844ba75f2783535c3577a70",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_provides_information_or_document",
+        "material_is_provided_in_or_in_connection_with_registration_application",
+        "person_knows_material_is_false_or_misleading_in_a_material_particular"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_provides_information_or_document"
+          },
+          {
+            "var": "material_is_provided_in_or_in_connection_with_registration_application"
+          },
+          {
+            "var": "person_knows_material_is_false_or_misleading_in_a_material_particular"
+          }
+        ]
+      },
+      "review_note": "Models the three s 73D contravention elements, including information or documents supplied in connection with an application and knowledge that the material is false or misleading in a material particular. The section provides a civil penalty; criminal offences under Criminal Code Part 7.4 are not encoded here."
+    },
+    {
+      "id": "ndis_act_s73d_civil_penalty_serious_provider_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73D",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73D False or misleading information or documents in application",
+      "provision_key": "v3:0b64049a6d629e69ad9e9dc95b36f10888902253890df291e37fe26f8ffab593",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e8ed0310d85dde30e4d525d3578d30aea05d193e844ba75f2783535c3577a70",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_liable_under_s73d",
+        "contravention_is_serious_and_by_an_ndis_provider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_liable_under_s73d"
+          },
+          {
+            "var": "contravention_is_serious_and_by_an_ndis_provider"
+          }
+        ]
+      },
+      "review_note": "Selects s 73D(a)'s civil-penalty tier for a serious contravention by an NDIS provider."
+    },
+    {
+      "id": "ndis_act_s73d_civil_penalty_other_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73D",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73D False or misleading information or documents in application",
+      "provision_key": "v3:0b64049a6d629e69ad9e9dc95b36f10888902253890df291e37fe26f8ffab593",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e8ed0310d85dde30e4d525d3578d30aea05d193e844ba75f2783535c3577a70",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_liable_under_s73d",
+        "contravention_is_serious_and_by_an_ndis_provider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_liable_under_s73d"
+          },
+          {
+            "not": {
+              "var": "contravention_is_serious_and_by_an_ndis_provider"
+            }
+          }
+        ]
+      },
+      "review_note": "Selects s 73D(b)'s civil-penalty tier for any other case."
+    },
+    {
+      "id": "ndis_act_s73b_fault_based_offence_maximum_imprisonment_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the two-year maximum for the fault-based offence in s 73B(4); sentencing choice and liability are not determined."
+    },
+    {
+      "id": "ndis_act_s73b_fault_based_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the alternative 120-penalty-unit maximum for the fault-based offence in s 73B(4)."
+    },
+    {
+      "id": "ndis_act_s73b_strict_liability_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "value": 60,
+      "unit": "penalty_units",
+      "review_note": "Records the 60-penalty-unit maximum for the strict-liability offence in s 73B(5)."
+    },
+    {
+      "id": "ndis_act_s73b_serious_provider_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "value": 10000,
+      "unit": "penalty_units",
+      "review_note": "Records s 73B(6)(a)'s 10,000-unit civil penalty for a serious contravention by an NDIS provider."
+    },
+    {
+      "id": "ndis_act_s73b_other_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73B",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73B Requirement to be a registered NDIS provider",
+      "provision_key": "v3:b485c6d4ef76ac735cf93076e862aaf888efabf129553b5ec44e38418f6e951f",
+      "extractor_version": 5,
+      "excerpt_sha256": "cb31ab912382e9c255c7efe0a843944d9b391cc422bc9f303047fcfe7361657d",
+      "reviewed_on": "2026-12-16",
+      "value": 250,
+      "unit": "penalty_units",
+      "review_note": "Records s 73B(6)(b)'s 250-unit civil penalty in any other case."
+    },
+    {
+      "id": "ndis_act_s73c_minimum_specified_response_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73C",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73C Application to be a registered NDIS provider",
+      "provision_key": "v3:05db6f6b4fc91650a7448f74800a22983a3bab037675d4956016ce16723dffd8",
+      "extractor_version": 5,
+      "excerpt_sha256": "c408c293ce07c39b52d366cc6d681b0c8272e5126cac2d718aa8cf1187e84dd8",
+      "reviewed_on": "2026-12-16",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Records s 73C(5)'s minimum 14-day response period when a notice specifies a period."
+    },
+    {
+      "id": "ndis_act_s73d_serious_provider_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73D",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73D False or misleading information or documents in application",
+      "provision_key": "v3:0b64049a6d629e69ad9e9dc95b36f10888902253890df291e37fe26f8ffab593",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e8ed0310d85dde30e4d525d3578d30aea05d193e844ba75f2783535c3577a70",
+      "reviewed_on": "2026-12-16",
+      "value": 10000,
+      "unit": "penalty_units",
+      "review_note": "Records s 73D(a)'s 10,000-unit civil penalty for a serious contravention by an NDIS provider."
+    },
+    {
+      "id": "ndis_act_s73d_other_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73D",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73D False or misleading information or documents in application",
+      "provision_key": "v3:0b64049a6d629e69ad9e9dc95b36f10888902253890df291e37fe26f8ffab593",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e8ed0310d85dde30e4d525d3578d30aea05d193e844ba75f2783535c3577a70",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records s 73D(b)'s 120-unit civil penalty in any other case."
     }
   ]
 }

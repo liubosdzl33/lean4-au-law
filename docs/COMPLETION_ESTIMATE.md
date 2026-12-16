@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after selected NDIS Act sections 67A–67H. The ledger covers 984
-Commonwealth rule records across 287 title-section pairs, including Criminal Code sections
+checks after selected NDIS Act sections 73B–73D. The ledger covers 1,011
+Commonwealth rule records across 290 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,23 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 73B–73D added 19 predicates over 134 assignments and eight constants.
+Three complete Qwen3 8B proposals were reused, so no new model call was needed;
+the saved results used 1,957 prompt and 487 generated tokens in 6.304 seconds.
+Their JSON was valid and untruncated, and the live Federal Register check
+confirmed compilation C2026C00517. Source review restored the separate
+registration, supply, and holding-out conditions, the fault-based versus
+strict-liability paths, the specified application routes and 14-day notice
+minimum, and both civil-penalty tiers. The 38-job Lean build passed. The axiom
+audit checked 10,888 public declarations with no `sorry`, `native_decide`, or
+unapproved project axiom dependency. The bounded Boolean inventory contains
+946 predicates over 99,162 assignments: 945 Lean tables check 66,394 rows, and
+the 15-input Migration Act section 46 table's 32,768 rows remain Python-
+enumerated. The selected section 33(6)/73B witness found no contradiction in
+the encoded case; it is not an exhaustive provider-law or national consistency
+check. No Luna usage was measured for this increment. See
+[`NDIS_ACT_73B_73D.md`](NDIS_ACT_73B_73D.md).
 
 Sections 67A–67H added 20 predicates over 1,188 assignments and nine
 penalty constants. Eight complete Qwen3 8B proposals were reused from the

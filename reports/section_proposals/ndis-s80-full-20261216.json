@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T05:15:53.966891+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "80",
+      "title": "Duties of nominees to participant etc.",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "excerpt_chars": 1688,
+      "source_section_chars": 1688,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1822.4,
+      "load_duration_ns": 135037912,
+      "total_duration_ns": 1821817554,
+      "prompt_tokens": 688,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 149267000,
+      "generated_tokens": 156,
+      "eval_duration_ns": 1466987000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 80\"],\n  \"conditions\": [\"nominee must ascertain participant's wishes\", \"nominee must act to promote personal and social wellbeing\"],\n  \"consequence\": [\"civil penalty of 60 penalty units for contravention\"],\n  \"exceptions_or_limits\": [\"reasonable belief may excuse breach of duty\", \"rules may prescribe additional duties\"],\n  \"unresolved_terms\": [\"'personal and social wellbeing' not defined\"],\n  \"lean_model_sketch\": \"Section 80 outlines nominee duties to participant, requiring actions that promote wellbeing, with exceptions for reasonable belief. It imposes a civil penalty for breaches.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1822.4,
+          "prompt_tokens": 688,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 149267000,
+          "generated_tokens": 156,
+          "eval_duration_ns": 1466987000,
+          "load_duration_ns": 135037912,
+          "total_duration_ns": 1821817554,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 80\"],\n  \"conditions\": [\"nominee must ascertain participant's wishes\", \"nominee must act to promote personal and social wellbeing\"],\n  \"consequence\": [\"civil penalty of 60 penalty units for contravention\"],\n  \"exceptions_or_limits\": [\"reasonable belief may excuse breach of duty\", \"rules may prescribe additional duties\"],\n  \"unresolved_terms\": [\"'personal and social wellbeing' not defined\"],\n  \"lean_model_sketch\": \"Section 80 outlines nominee duties to participant, requiring actions that promote wellbeing, with exceptions for reasonable belief. It imposes a civil penalty for breaches.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 688,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 156,
+    "prompt_eval_duration_ns_total": 149267000,
+    "eval_duration_ns_total": 1466987000,
+    "model_elapsed_ms_total": 1822.4,
+    "wall_elapsed_ms": 1822.47,
+    "wall_elapsed_ms_total": 1822.48
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

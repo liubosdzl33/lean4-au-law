@@ -2124,4 +2124,22 @@ theorem section_79_correspondence_nominee_exclusions_compose_with_section_78 :
       ndis_act_s79_subsection_4_personal_notice_limit true true = false := by
   decide
 
+/-- Section 80's nominee duty, safe harbours, delegated duties, and penalty trigger remain distinct. -/
+theorem section_80_nominee_duties_and_penalty_gates :
+    ndis_act_s80_subsection_1_nominee_duty_satisfaction true true = true ∧
+      ndis_act_s80_subsection_1_nominee_duty_satisfaction false true = false ∧
+      ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true true = true ∧
+      ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true false = false ∧
+      ndis_act_s80_subsection_3_safe_harbour_for_refraining true true true = true ∧
+      ndis_act_s80_subsection_3_safe_harbour_for_refraining true false true = false ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope false false false false false = true ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true true false false false = true ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false true = true ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true true true = true ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true true false = false ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true false true = false ∧
+      ndis_act_s80_subsection_5_civil_penalty_units = 60 := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

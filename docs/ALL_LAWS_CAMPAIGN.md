@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 16:14 AEDT
+## Live status: 16 December 2026; runtime sampled at 16:22 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -57,6 +57,25 @@ no contradiction in selected nominee-class cases. At 16:14 the queue service
 was active with zero restarts and exit status 0; Qwen3 8B remained resident at
 100% GPU placement, with 0% utilization and 7,498 MiB of 10,240 MiB in use.
 Luna usage remained unavailable. See [`NDIS_ACT_79.md`](NDIS_ACT_79.md).
+
+At 16:22 AEDT, section 80 added five predicates over 60 assignments and a
+60-penalty-unit constant. The complete 1,688-character section is pinned to
+C2026C00517. The Qwen3 8B full-text proposal used 688 prompt and 156 generated
+tokens in 1.822 seconds, including 0.135 seconds of reported model-load time;
+cached-token counts were unavailable. Source review kept the doing and
+refraining safe harbours separate, preserved both reasonable-belief
+conditions, represented the additional Rules duties as non-exhaustive, and
+kept all three civil-penalty elements conjunctive. The generator rebuilt
+1,109 records across 306 title-section pairs and checks 1,034 Boolean tables
+over 102,526 assignments: 1,033 Lean tables cover 69,758 rows; 32,768
+Migration Act section 46 rows remain Python-enumerated. The 38-job Lean build
+passed, and the axiom audit checked 11,859 public theorem declarations without
+`sorry`, `native_decide`, or unapproved project axiom dependency. The selected
+section 80 cases found no contradiction in the encoded predicates; this does
+not establish law-wide consistency. At 16:22 the queue service was active
+with zero restarts and exit status 0; Qwen3 8B remained resident at 100% GPU
+placement, with 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage
+remains unavailable. See [`NDIS_ACT_80.md`](NDIS_ACT_80.md).
 
 At 16:05 AEDT, section 78 added five predicates over 116 assignments for
 listed plan and funding acts by nominees, the separate participant-request

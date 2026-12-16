@@ -25146,6 +25146,123 @@ theorem ndis_act_s79_subsection_4_personal_notice_limit_depends_on_ceo_notice_re
 theorem ndis_act_s79_subsection_4_personal_notice_limit_rejecting_assignment :
     ndis_act_s79_subsection_4_personal_notice_limit true true = false := rfl
 
+/- Reviewed on 2026-12-16. Models the two stated requirements in s 80(1): ascertain the participant’s wishes and act in a manner promoting personal and social wellbeing. Each is an external classification; this predicate is not a complete adjudication of breach.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+def ndis_act_s80_subsection_1_nominee_duty_satisfaction (nominee_has_ascertained_participant_wishes nominee_acts_in_manner_promoting_personal_and_social_wellbeing : Bool) : Bool :=
+  (nominee_has_ascertained_participant_wishes && nominee_acts_in_manner_promoting_personal_and_social_wellbeing)
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_satisfying_assignment :
+    ndis_act_s80_subsection_1_nominee_duty_satisfaction true true = true := rfl
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_depends_on_nominee_has_ascertained_participant_wishes :
+    (ndis_act_s80_subsection_1_nominee_duty_satisfaction false true = false) ∧
+      ndis_act_s80_subsection_1_nominee_duty_satisfaction true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_depends_on_nominee_acts_in_manner_promoting_personal_and_social_wellbeing :
+    (ndis_act_s80_subsection_1_nominee_duty_satisfaction true false = false) ∧
+      ndis_act_s80_subsection_1_nominee_duty_satisfaction true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_rejecting_assignment :
+    ndis_act_s80_subsection_1_nominee_duty_satisfaction false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 80(2) no-breach safe harbour for doing an act: the act is done and the nominee reasonably believes both that the participant’s wishes for that act have been ascertained and that doing it promotes wellbeing. Reasonableness remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+def ndis_act_s80_subsection_2_safe_harbour_for_doing_act (nominee_does_the_act nominee_reasonably_believes_wishes_ascertained_for_act nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing : Bool) : Bool :=
+  (nominee_does_the_act && nominee_reasonably_believes_wishes_ascertained_for_act && nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing)
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_satisfying_assignment :
+    ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true true = true := rfl
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_depends_on_nominee_does_the_act :
+    (ndis_act_s80_subsection_2_safe_harbour_for_doing_act false true true = false) ∧
+      ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_depends_on_nominee_reasonably_believes_wishes_ascertained_for_act :
+    (ndis_act_s80_subsection_2_safe_harbour_for_doing_act true false true = false) ∧
+      ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_depends_on_nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing :
+    (ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true false = false) ∧
+      ndis_act_s80_subsection_2_safe_harbour_for_doing_act true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_rejecting_assignment :
+    ndis_act_s80_subsection_2_safe_harbour_for_doing_act false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 80(3) no-breach safe harbour for refraining from an act: the nominee refrains and reasonably believes both that the participant’s wishes for that act have been ascertained and that not doing it promotes wellbeing. Reasonableness remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+def ndis_act_s80_subsection_3_safe_harbour_for_refraining (nominee_refrains_from_doing_the_act nominee_reasonably_believes_wishes_ascertained_for_act nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing : Bool) : Bool :=
+  (nominee_refrains_from_doing_the_act && nominee_reasonably_believes_wishes_ascertained_for_act && nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing)
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_satisfying_assignment :
+    ndis_act_s80_subsection_3_safe_harbour_for_refraining true true true = true := rfl
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_depends_on_nominee_refrains_from_doing_the_act :
+    (ndis_act_s80_subsection_3_safe_harbour_for_refraining false true true = false) ∧
+      ndis_act_s80_subsection_3_safe_harbour_for_refraining true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_depends_on_nominee_reasonably_believes_wishes_ascertained_for_act :
+    (ndis_act_s80_subsection_3_safe_harbour_for_refraining true false true = false) ∧
+      ndis_act_s80_subsection_3_safe_harbour_for_refraining true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_depends_on_nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing :
+    (ndis_act_s80_subsection_3_safe_harbour_for_refraining true true false = false) ∧
+      ndis_act_s80_subsection_3_safe_harbour_for_refraining true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_rejecting_assignment :
+    ndis_act_s80_subsection_3_safe_harbour_for_refraining false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the non-exhaustive scope in s 80(4): Rules may prescribe additional duties of a nominee, including decision-making support, regard and appropriate weight to participant views, and notice of actual or potential conflicting interests to the CEO and participant. The final input preserves the statutory “including” as a catch-all; actual Rules remain external.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+def ndis_act_s80_subsection_4_rules_additional_duty_scope (rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4 duty_requires_support_for_participant_decision_making duty_requires_regard_and_appropriate_weight_to_participant_views duty_requires_notice_of_conflicting_interest_to_ceo_and_participant duty_is_another_duty_of_a_nominee : Bool) : Bool :=
+  ((!rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4) || (duty_requires_support_for_participant_decision_making || duty_requires_regard_and_appropriate_weight_to_participant_views || duty_requires_notice_of_conflicting_interest_to_ceo_and_participant || duty_is_another_duty_of_a_nominee))
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_satisfying_assignment :
+    ndis_act_s80_subsection_4_rules_additional_duty_scope false false false false false = true := rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_depends_on_rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4 :
+    (ndis_act_s80_subsection_4_rules_additional_duty_scope false false false false false = true) ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_depends_on_duty_requires_support_for_participant_decision_making :
+    (ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false) ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true true false false false = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_depends_on_duty_requires_regard_and_appropriate_weight_to_participant_views :
+    (ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false) ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false true false false = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_depends_on_duty_requires_notice_of_conflicting_interest_to_ceo_and_participant :
+    (ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false) ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false false true false = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_depends_on_duty_is_another_duty_of_a_nominee :
+    (ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false) ∧
+      ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_rejecting_assignment :
+    ndis_act_s80_subsection_4_rules_additional_duty_scope true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the contravention trigger in s 80(5): the person is a nominee, knowingly engages in conduct, and that conduct breaches the s 80(1) duty. The duty-breach classification must take the s 80(2) and (3) exceptions into account and remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+def ndis_act_s80_subsection_5_civil_penalty_contravention (person_is_nominee_of_a_participant person_knowingly_engages_in_conduct conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions : Bool) : Bool :=
+  (person_is_nominee_of_a_participant && person_knowingly_engages_in_conduct && conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions)
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_satisfying_assignment :
+    ndis_act_s80_subsection_5_civil_penalty_contravention true true true = true := rfl
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_depends_on_person_is_nominee_of_a_participant :
+    (ndis_act_s80_subsection_5_civil_penalty_contravention false true true = false) ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_depends_on_person_knowingly_engages_in_conduct :
+    (ndis_act_s80_subsection_5_civil_penalty_contravention true false true = false) ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_depends_on_conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions :
+    (ndis_act_s80_subsection_5_civil_penalty_contravention true true false = false) ∧
+      ndis_act_s80_subsection_5_civil_penalty_contravention true true true = true := by constructor <;> rfl
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_rejecting_assignment :
+    ndis_act_s80_subsection_5_civil_penalty_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the civil penalty of 60 penalty units stated for a s 80(5) contravention. This does not convert penalty units to dollars or decide liability.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s80_subsection_5_civil_penalty_units : Nat := 60
+theorem ndis_act_s80_subsection_5_civil_penalty_units_equals_60 : ndis_act_s80_subsection_5_civil_penalty_units = 60 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -37489,6 +37606,66 @@ theorem ndis_act_s79_subsection_4_personal_notice_limit_input_assignments_are_di
 theorem ndis_act_s79_subsection_4_personal_notice_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s79_subsection_4_personal_notice_limit_truth_table_true_count : booleanTrueCount ndis_act_s79_subsection_4_personal_notice_limit_truth_table = 3 := by decide
 theorem ndis_act_s79_subsection_4_personal_notice_limit_truth_table_false_count : booleanFalseCount ndis_act_s79_subsection_4_personal_notice_limit_truth_table = 1 := by decide
+
+def ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nominee_has_ascertained_participant_wishes, nominee_acts_in_manner_promoting_personal_and_social_wellbeing] =>
+        ndis_act_s80_subsection_1_nominee_duty_satisfaction nominee_has_ascertained_participant_wishes nominee_acts_in_manner_promoting_personal_and_social_wellbeing
+    | _ => false)
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table_row_count : ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table.length = 4 := by simp [ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table, booleanAssignments_length]
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table = 1 := by decide
+theorem ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_1_nominee_duty_satisfaction_truth_table = 3 := by decide
+
+def ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_does_the_act, nominee_reasonably_believes_wishes_ascertained_for_act, nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing] =>
+        ndis_act_s80_subsection_2_safe_harbour_for_doing_act nominee_does_the_act nominee_reasonably_believes_wishes_ascertained_for_act nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing
+    | _ => false)
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table_row_count : ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table.length = 8 := by simp [ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table, booleanAssignments_length]
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table = 1 := by decide
+theorem ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_2_safe_harbour_for_doing_act_truth_table = 7 := by decide
+
+def ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_refrains_from_doing_the_act, nominee_reasonably_believes_wishes_ascertained_for_act, nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing] =>
+        ndis_act_s80_subsection_3_safe_harbour_for_refraining nominee_refrains_from_doing_the_act nominee_reasonably_believes_wishes_ascertained_for_act nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing
+    | _ => false)
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table_row_count : ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table.length = 8 := by simp [ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table, booleanAssignments_length]
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table = 1 := by decide
+theorem ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_3_safe_harbour_for_refraining_truth_table = 7 := by decide
+
+def ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4, duty_requires_support_for_participant_decision_making, duty_requires_regard_and_appropriate_weight_to_participant_views, duty_requires_notice_of_conflicting_interest_to_ceo_and_participant, duty_is_another_duty_of_a_nominee] =>
+        ndis_act_s80_subsection_4_rules_additional_duty_scope rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4 duty_requires_support_for_participant_decision_making duty_requires_regard_and_appropriate_weight_to_participant_views duty_requires_notice_of_conflicting_interest_to_ceo_and_participant duty_is_another_duty_of_a_nominee
+    | _ => false)
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table_row_count : ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table.length = 32 := by simp [ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table = 31 := by decide
+theorem ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_4_rules_additional_duty_scope_truth_table = 1 := by decide
+
+def ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_nominee_of_a_participant, person_knowingly_engages_in_conduct, conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions] =>
+        ndis_act_s80_subsection_5_civil_penalty_contravention person_is_nominee_of_a_participant person_knowingly_engages_in_conduct conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions
+    | _ => false)
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table_row_count : ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table.length = 8 := by simp [ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table, booleanAssignments_length]
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table_true_count : booleanTrueCount ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table = 1 := by decide
+theorem ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table_false_count : booleanFalseCount ndis_act_s80_subsection_5_civil_penalty_contravention_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

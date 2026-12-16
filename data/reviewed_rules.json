@@ -53370,6 +53370,180 @@
         ]
       },
       "review_note": "Models s 79(4): where the CEO gives a notice to a participant with a correspondence nominee, s 79(1) does not extend to an act the notice requires the participant personally to do."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s80_subsection_1_nominee_duty_satisfaction",
+      "boolean_inputs": [
+        "nominee_has_ascertained_participant_wishes",
+        "nominee_acts_in_manner_promoting_personal_and_social_wellbeing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_has_ascertained_participant_wishes"
+          },
+          {
+            "var": "nominee_acts_in_manner_promoting_personal_and_social_wellbeing"
+          }
+        ]
+      },
+      "review_note": "Models the two stated requirements in s 80(1): ascertain the participant’s wishes and act in a manner promoting personal and social wellbeing. Each is an external classification; this predicate is not a complete adjudication of breach."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s80_subsection_2_safe_harbour_for_doing_act",
+      "boolean_inputs": [
+        "nominee_does_the_act",
+        "nominee_reasonably_believes_wishes_ascertained_for_act",
+        "nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_does_the_act"
+          },
+          {
+            "var": "nominee_reasonably_believes_wishes_ascertained_for_act"
+          },
+          {
+            "var": "nominee_reasonably_believes_act_promotes_personal_and_social_wellbeing"
+          }
+        ]
+      },
+      "review_note": "Models the s 80(2) no-breach safe harbour for doing an act: the act is done and the nominee reasonably believes both that the participant’s wishes for that act have been ascertained and that doing it promotes wellbeing. Reasonableness remains an input."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s80_subsection_3_safe_harbour_for_refraining",
+      "boolean_inputs": [
+        "nominee_refrains_from_doing_the_act",
+        "nominee_reasonably_believes_wishes_ascertained_for_act",
+        "nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_refrains_from_doing_the_act"
+          },
+          {
+            "var": "nominee_reasonably_believes_wishes_ascertained_for_act"
+          },
+          {
+            "var": "nominee_reasonably_believes_not_doing_act_promotes_personal_and_social_wellbeing"
+          }
+        ]
+      },
+      "review_note": "Models the s 80(3) no-breach safe harbour for refraining from an act: the nominee refrains and reasonably believes both that the participant’s wishes for that act have been ascertained and that not doing it promotes wellbeing. Reasonableness remains an input."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s80_subsection_4_rules_additional_duty_scope",
+      "boolean_inputs": [
+        "rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4",
+        "duty_requires_support_for_participant_decision_making",
+        "duty_requires_regard_and_appropriate_weight_to_participant_views",
+        "duty_requires_notice_of_conflicting_interest_to_ceo_and_participant",
+        "duty_is_another_duty_of_a_nominee"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "rules_prescribe_an_additional_nominee_duty_under_s80_subsection_4"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "duty_requires_support_for_participant_decision_making"
+              },
+              {
+                "var": "duty_requires_regard_and_appropriate_weight_to_participant_views"
+              },
+              {
+                "var": "duty_requires_notice_of_conflicting_interest_to_ceo_and_participant"
+              },
+              {
+                "var": "duty_is_another_duty_of_a_nominee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the non-exhaustive scope in s 80(4): Rules may prescribe additional duties of a nominee, including decision-making support, regard and appropriate weight to participant views, and notice of actual or potential conflicting interests to the CEO and participant. The final input preserves the statutory “including” as a catch-all; actual Rules remain external."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s80_subsection_5_civil_penalty_contravention",
+      "boolean_inputs": [
+        "person_is_nominee_of_a_participant",
+        "person_knowingly_engages_in_conduct",
+        "conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_nominee_of_a_participant"
+          },
+          {
+            "var": "person_knowingly_engages_in_conduct"
+          },
+          {
+            "var": "conduct_breaches_s80_subsection_1_duty_after_applicable_exceptions"
+          }
+        ]
+      },
+      "review_note": "Models the contravention trigger in s 80(5): the person is a nominee, knowingly engages in conduct, and that conduct breaches the s 80(1) duty. The duty-breach classification must take the s 80(2) and (3) exceptions into account and remains an input."
+    },
+    {
+      "id": "ndis_act_s80_subsection_5_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "80",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 80 Duties of nominees to participant etc.",
+      "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+      "reviewed_on": "2026-12-16",
+      "value": 60,
+      "unit": "penalty_units",
+      "review_note": "Records the civil penalty of 60 penalty units stated for a s 80(5) contravention. This does not convert penalty units to dollars or decide liability."
     }
   ]
 }

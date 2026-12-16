@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 16:14 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 79. The ledger covers 1,103
-Commonwealth rule records across 305 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 16:22 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 80. The ledger covers 1,109
+Commonwealth rule records across 306 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 80 adds five predicates over 60 assignments and a 60-penalty-unit
+constant. The complete 1,688-character source is pinned to C2026C00517. The
+Qwen3 8B proposal used 688 prompt and 156 generated tokens in 1.822 seconds,
+with 0.135 seconds of reported model-load time; cached-token counts were
+unavailable. Source review preserved the two separate safe harbours, their
+reasonable-belief conditions, the open-ended Rules-duty scope, and the
+conjunctive civil-penalty trigger. The 38-job Lean build passed; the axiom
+audit checked 11,859 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The generator checks 1,034
+Boolean tables over 102,526 assignments: 1,033 Lean tables cover 69,758 rows,
+with 32,768 Migration Act section 46 rows enumerated in Python. The selected
+section 80 cases show no contradiction within the encoded predicates, not a
+law-wide consistency result. GPU status and Luna unavailability are recorded
+in [`CONTINUOUS_QUEUE.md`](CONTINUOUS_QUEUE.md). See
+[`NDIS_ACT_80.md`](NDIS_ACT_80.md).
 
 Section 79 adds four predicates over 60 assignments for correspondence-nominee
 act exclusions, the separate section 29A request exception, the Part 5 effect

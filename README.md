@@ -152,6 +152,8 @@ gate are documented in [`docs/NDIS_ACT_78.md`](docs/NDIS_ACT_78.md).
 Section 79's correspondence-nominee exclusions, section 29A exception, and
 comparison with plan nominees are documented in
 [`docs/NDIS_ACT_79.md`](docs/NDIS_ACT_79.md).
+Section 80's nominee duty, two safe harbours, delegated-duty scope, and civil
+penalty trigger are in [`docs/NDIS_ACT_80.md`](docs/NDIS_ACT_80.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)
